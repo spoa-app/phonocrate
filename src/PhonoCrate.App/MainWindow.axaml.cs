@@ -35,6 +35,11 @@ public partial class MainWindow : Window
         _dvd.Starten();
         if (!Program.DemoMode || Program.ForceBackup) _model.StartAutoBackup();
         if (Program.Minimized) WindowState = WindowState.Minimized;
+        SingleInstance.OnSecondStart(() => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+            Activate();
+        }));
         Opened += async (_, _) => await LookForUpdateAsync();
         Closing += async (_, e) =>
         {
@@ -59,6 +64,7 @@ public partial class MainWindow : Window
         await _dvd.Beenden();
         await _model.StopAutoBackupAsync();
         _closing = true;
+        SingleInstance.EndSoon();
         Close();
     }
 
@@ -159,8 +165,8 @@ public partial class MainWindow : Window
         // Der Zugangsschlüssel aus der Zeit, als das Projekt privat war, wird nicht mehr gebraucht.
         try { Autostart.TakeOver(); File.Delete(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "github-zugang.dat")); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
-        await AppUpdate.CleanUpAsync(exe);
-        await ExeName.CleanUpAsync(exe);
+        _ = AppUpdate.CleanUpAsync(exe);
+        _ = ExeName.CleanUpAsync(exe);
         if (!_model.Settings.CheckForUpdates) return;
         try
         {

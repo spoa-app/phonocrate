@@ -1,5 +1,11 @@
 # Änderungen an PhonoCrate
 
+## 0.13.2 (25.12.2026)
+
+- Behoben: Nach dem Umbenennen blieben `CD-Ripper.exe` und `CD-Ripper.alt.exe` liegen. Das Programm räumt sie jetzt beim Start weg, auch später noch.
+- Behoben: Das alte Programm konnte nach einem Update unsichtbar weiterlaufen. Es beendet sich jetzt spätestens nach zehn Sekunden.
+- Neu: PhonoCrate läuft nur noch einmal. Ein zweiter Start holt das offene Fenster nach vorn.
+
 ## 0.13.1 (25.12.2026)
 
 - Geändert: Auch die Programmdatei heißt jetzt `PhonoCrate.exe`. Eine vorhandene `CD-Ripper.exe` wird beim Start umbenannt, Autostart und Verknüpfungen auf Desktop, Startmenü und Taskleiste werden angepasst.

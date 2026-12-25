@@ -26,6 +26,7 @@ public static class Program
     public static void Restart()
     {
         var start = new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!);
+        start.ArgumentList.Add(SingleInstance.RestartArgument);
         foreach (var a in _args) start.ArgumentList.Add(a);
         System.Diagnostics.Process.Start(start);
     }
@@ -33,7 +34,7 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        _args = args.Where(a => a != Autostart.Argument).ToArray();
+        _args = args.Where(a => a is not (Autostart.Argument or SingleInstance.RestartArgument)).ToArray();
         Minimized = args.Contains(Autostart.Argument);
         ForceBackup = args.Contains("--demo-sichern");
         DemoUnknown = args.Contains("--demo-unbekannt");
@@ -45,7 +46,9 @@ public static class Program
         AppDomain.CurrentDomain.UnhandledException += (_, e) => ErrorLog.Write(e.ExceptionObject);
         TaskScheduler.UnobservedTaskException += (_, e) => { ErrorLog.Write(e.Exception); e.SetObserved(); };
         Auswahl.Fehler = ErrorLog.Write;
-        if (!DemoMode && ExeName.Move(args)) return;
+        if (!DemoMode && ExeName.Move(args)) { SingleInstance.End(); return; }
+        // „Neu taggen“ von außen darf neben dem laufenden Programm öffnen.
+        if (!DemoMode && RetagFolder == null && !SingleInstance.Acquire(SettingsPath, args.Contains(SingleInstance.RestartArgument), Minimized)) return;
         var app = AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();
         // Hilft, wenn das Fenster wegen des Grafiktreibers leer bleibt.
         if (args.Contains("--ohne-grafikkarte"))

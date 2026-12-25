@@ -18,13 +18,14 @@ public static class ExeName
         var next = Path.Combine(Path.GetDirectoryName(exe)!, Current);
         try
         {
-            // Eine andere Fassung unter diesem Namen wird nicht überschrieben.
-            if (File.Exists(next)) { if (!SameFile(exe, next)) return false; }
-            else
+            // Liegt dort schon eine gleich neue oder neuere Fassung, wird nur sie gestartet. Fremdes bleibt unberührt.
+            var there = VersionOf(next);
+            if (File.Exists(next) && there == null) return false;
+            if (there == null || there < VersionOf(exe))
             {
                 var part = next + ".neu";
                 File.Copy(exe, part, true);
-                File.Move(part, next);
+                File.Move(part, next, true);
             }
             var start = new ProcessStartInfo(next);
             foreach (var a in args) start.ArgumentList.Add(a);
@@ -34,34 +35,47 @@ public static class ExeName
         // Ab hier läuft das neue Programm. Was jetzt scheitert, ist nur eine Verknüpfung.
         try { Autostart.Redirect(exe, next); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
-        RedirectShortcuts(exe, next);
+        // Windows kann an einer einzelnen Verknüpfung hängen bleiben. Das darf dieses Programm nicht am Beenden hindern.
+        var links = new Thread(() =>
+        {
+            try { if (OperatingSystem.IsWindows()) RedirectShortcuts(exe, next); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { ErrorLog.Write(e); }
+        }) { IsBackground = true };
+        links.SetApartmentState(ApartmentState.STA);
+        links.Start();
+        links.Join(10_000);
         return true;
     }
 
-    /// <summary>Entfernt nach dem Umbenennen die Datei mit dem alten Namen, sobald sie beendet ist.</summary>
+    /// <summary>Entfernt nach dem Umbenennen die Dateien mit dem alten Namen, sobald sie beendet sind. Klappt es nicht, versucht es der nächste Start wieder.</summary>
     public static async Task CleanUpAsync(string exe)
     {
         if (!Path.GetFileName(exe).Equals(Current, StringComparison.OrdinalIgnoreCase)) return;
-        var old = Path.Combine(Path.GetDirectoryName(exe)!, Old);
-        for (var i = 0; i < 10; i++)
+        foreach (var name in new[] { Old, Path.ChangeExtension(Old, ".alt.exe") })
         {
-            try
+            var old = Path.Combine(Path.GetDirectoryName(exe)!, name);
+            for (var i = 1; VersionOf(old) is { } version && version <= VersionOf(exe); i++)
             {
-                if (File.Exists(old) && !await Task.Run(() => SameFile(exe, old))) return;
-                File.Delete(old);
-                break;
+                try { File.Delete(old); }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+                {
+                    if (i == 30) { ErrorLog.Write(e); break; }
+                    await Task.Delay(2000);
+                }
             }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { await Task.Delay(2000); }
         }
-        await Core.AppUpdate.CleanUpAsync(old);
     }
 
-    private static bool SameFile(string a, string b)
+    /// <summary>Die Version einer Programmdatei von uns, sonst null.</summary>
+    private static Version? VersionOf(string file)
     {
-        if (new FileInfo(a).Length != new FileInfo(b).Length) return false;
-        using var x = new FileStream(a, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-        using var y = new FileStream(b, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-        return System.Security.Cryptography.SHA256.HashData(x).AsSpan().SequenceEqual(System.Security.Cryptography.SHA256.HashData(y));
+        if (!File.Exists(file)) return null;
+        try
+        {
+            var info = FileVersionInfo.GetVersionInfo(file);
+            return info.ProductName is "CD-Ripper" or "PhonoCrate" && Version.TryParse(info.FileVersion, out var v) ? v : null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
     }
 
     [SupportedOSPlatform("windows")]
