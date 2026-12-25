@@ -92,6 +92,7 @@ public partial class SettingsWindow : Window
         if (IsVisible) Restart = false;
     }
 
+    private async void OpenManual(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ManualUrl));
     private async void OpenProject(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ProjectUrl));
 
     private readonly CancellationTokenSource _closed = new();

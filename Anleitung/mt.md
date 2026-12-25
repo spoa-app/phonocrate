@@ -1,0 +1,266 @@
+# PhonoCrate 0.14.0
+
+Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
+
+## Biex tibda
+
+1. Oħroġ il-fajl ZIP u kklikkja darbtejn fuq `PhonoCrate.exe`. M'hemmx bżonn ta' installazzjoni.
+2. Jekk Windows iwissik dwar app mhux magħrufa, ikklikkja “More info” u mbagħad “Run anyway”. It-twissija tidher għax il-programm mhux iffirmat.
+3. Agħżel il-fowlders u l-formati taħt **Issettjar**. Normalment FLAC u MP3 imorru f'`PhonoCrate` fil-fowlder tal-mużika tiegħek.
+4. Daħħal CD tal-awdjo.
+
+## Lingwa
+
+Il-programm jeżisti bil-Ġermaniż, bl-Ingliż, bil-Franċiż, bl-Ispanjol u bil-Malti. Jimxi mal-lingwa ta' Windows; jekk din ma teżistix, juża l-Ingliż. Tista' tibdilha taħt Issettjar, Output, fuq nett. Wara, il-programm jerġa' jibda.
+
+Dan il-manwal jeżisti bil-ħames lingwi. Issibu fil-fajl ZIP u taħt Issettjar, Għajnuna, **Iftaħ il-manwal**; il-buttuna turih fil-browser. “X'hemm ġdid?” jeżisti bil-Ġermaniż biss. Il-kodiċijiet bħal `{titel}` u l-fowlders “Alte Fassungen” (verżjonijiet qodma) u “PhonoCrate-Protokolle” (reġistri) għandhom l-istess isem f'kull lingwa, biex kollezzjoni tibqa' taqbel wara li tibdel il-lingwa.
+
+## Biex tipprova mingħajr CD
+
+Fil-Command Prompt, fil-fowlder tal-programm:
+
+- `PhonoCrate.exe --demo` jissimula CD magħruf.
+- `PhonoCrate.exe --demo-unbekannt` jissimula CD mhux magħruf. Ikteb pereżempju “Die Demoband” bħala artist.
+
+Id-demo jissejvja fajls veri fil-fowlder tas-CDs estratti u juża dejta ivvintata.
+
+## X'jiġri meta ddaħħal CD
+
+- **Jinstab b'ċertezza:** Il-programm iġib id-dejta u l-qoxra, jissejvja kollox u joħroġ is-CD. Imbagħad tista' ddaħħal dak li jmiss.
+- **Ma jinstabx, jew mhux b'ċertezza:** Ma jiġi ssejvjat xejn. Il-programm idoqq ħoss. Ikteb l-artist u/jew l-album u agħfas Enter. Jekk jinstab album li jaqbel fin-numru u fit-tul tat-traċċi, il-bqija jsir waħdu. Inkella agħżel l-edizzjoni t-tajba mil-lista u kklikkja **Issejvja**.
+- **Ma jinstab imkien:** Ikteb it-titli bl-idejn u kklikkja **Issejvja**.
+- **Żbalji fil-qari:** Is-CD jibqa' fid-drajv, u t-traċċa kkonċernata tkun immarkata fil-lista tat-traċċi u fir-reġistru. L-album imbagħad jidher fil-lista **X'jitlesta**.
+
+Taħt Issettjar, Drajv, tista' titfi l-issejvjar awtomatiku. Hemm tista' tagħżel ukoll li CDs mhux magħrufa jiġu ssejvjati mingħajr mistoqsija, biex tittaggjahom aktar tard.
+
+## Ħafna CDs wara xulxin: modalità ta' sensiela
+
+Immarka **Modalità ta' sensiela** fuq fit-tieqa prinċipali. Il-programm imbagħad jaqra kull CD mingħajr ma jistaqsi u joħorġu, anke jekk xi ħaġa mhix ċara. Meta tixgħelha, it-trej jinfetaħ jekk ma jkunx hemm CD fid-drajv. Tibqa' mixgħula sakemm titfiha.
+
+Is-CDs mhux ċari jinġabru fil-lista **X'jitlesta**. Il-buttuna tidher hekk kif ikun hemm xi ħaġa fiha:
+
+- **Neqsin l-artist u t-titlu:** Il-mużika diġà hija ssejvjata, għalissa taħt “Artist mhux magħruf”. Ikklikkja **Żid id-dejta**, fittex l-album u kklikkja **Ikteb it-tags**. Il-fajls u l-fowlders imbagħad jieħdu l-ismijiet it-tajba. M'għandekx bżonn is-CD.
+- **Traċċi mhux żguri:** Naddaf is-CD u erġa' daħħlu. Il-programm jagħrfu u jerġa' jaqra dawn it-traċċi biss.
+
+L-albums lesti jisparixxu waħedhom. Il-lista taħdem ukoll mingħajr il-modalità ta' sensiela u tinsab f'`nacharbeiten.json` ħdejn l-issettjar.
+
+Jekk il-programm ma jistax jikteb, pereżempju għax id-diska mimlija, is-CD jibqa' fid-drajv u s-sensiela tieqaf.
+
+## Kollezzjoni
+
+Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfittxija ssib ukoll partijiet minn kliem fit-titlu, l-artist, l-album, il-ġeneru u s-sena. Aktar kliem idejqu t-tfittxija, l-aċċenti ma jgħoddux. Tista' wkoll tillimita s-snin u taqleb bejn **Albums** u **Traċċi waħidhom**. Tista' tiffiltra skont:
+
+- **Qari mhux żgur:** Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli jew hija differenti mill-kopji magħrufa kollha.
+- **Mhux kompluti:** Hemm fajls tal-mużika neqsin.
+- **Doppji:** L-istess CD jew l-istess album jinsab aktar minn darba.
+- **Bla dejta:** L-artist u t-titli għadhom neqsin.
+
+It-tieqa tista' tibqa' miftuħa waqt l-estrazzjoni. Turi biss CDs li dan il-programm issejvja jew importa, għax jagħrafhom mill-`cd-info.json`.
+
+Kollox jinsab f'database SQLite, `sammlung.db`, ħdejn l-issettjar. Tista' tiftaħha bi programmi bħal DB Browser for SQLite, imma tibdilhiex: dak li jgħodd huma l-fajls `cd-info.json` fil-fowlders tal-albums. Jekk tħassar id-database, il-programm jerġa' jibniha meta jinfetaħ li jmiss.
+
+Jekk il-fowlder tal-kollezzjoni ma jistax jintlaħaq, pereżempju għax in-NAS mitfi, il-kollezzjoni turi l-aħħar stat magħruf.
+
+**Issejvja l-inventarju** jissejvja s-CDs, it-traċċi u l-artisti kollha bħala tabella għal Excel.
+
+**Żid il-qxur neqsin:** Il-qoxra tiġi ssejvjata f'kull fowlder ta' album bħala `cover.jpg` u `folder.jpg`, għax il-plejers ifittxu ismijiet differenti. Il-buttuna żżid il-fajls neqsin fl-albums qodma u ma tibdilx dawk li hemm. L-ismijiet tagħżilhom taħt Issettjar, Qxur. Jekk stampa mniżżla tkun akbar minn 600 KB, il-programm jieħu waħdu l-verżjoni iżgħar.
+
+**CDs doppji:** Jekk iddaħħal CD li diġà huwa ssejvjat kompletament, tisma' ħoss ta' twissija u l-programm jgħidlek fejn jinsab. Ma jerġax jinqara. Jekk trid taqrah xorta waħda, agħżel “Ikteb fuqu” għal “Jekk il-fajl diġà jeżisti” fl-issettjar.
+
+## Kif teditja t-tags u l-qxur
+
+Agħżel album fil-**Kollezzjoni**, jew diversi b'Ctrl u Shift, u kklikkja **Editja**. Dan jaħdem ukoll bi traċċi waħidhom jekk taqleb fuq għal **Traċċi waħidhom**.
+
+- **Oqsma komuni:** L-artist, l-album, is-sena u l-ġeneru jgħoddu għall-albums magħżula kollha. Fejn huma differenti, il-qasam juri “‹żomm›” u kull album iżomm il-valur tiegħu. “‹battal›” ineħħi s-sena jew il-ġeneru. Il-lista fiha l-valuri li diġà jintużaw.
+- **Traċċi:** Fil-lista tibdel in-numri, it-titli u l-artisti waħda waħda. **Imla** jpoġġi artist wieħed għat-traċċi kollha fil-lista. Jekk tibdel l-artist tal-album, it-traċċi bl-istess artist jinbidlu wkoll, il-mistednin jibqgħu.
+- **Biex tgħaqqad diversi CDs:** Agħżilhom, agħtihom kollha l-istess isem tal-album u mmarka **Innumera s-CDs f'din l-ordni**. Tgħodd l-ordni fil-lista.
+- **Qoxra:** Stampa magħżula tieħu post il-qoxra tal-albums magħżula kollha. Għal album wieħed, il-programm jista' jfittex fuq l-Internet.
+- **Tibdil tal-ismijiet:** Il-fajls u l-fowlders jieħdu ismijiet skont il-mudell tiegħek. Mingħajr il-marka jinbidlu t-tags biss. Jekk għandek l-istess CD darbtejn, it-tieni wieħed jieħu fowlder tiegħu li jispiċċa b'“(2)”.
+
+**Previżjoni** turi kull bidla bil-valur il-qadim u l-ġdid, u l-ismijiet qodma u ġodda tal-fajls. **Issejvja** biss jiktibhom. Wara, tabella tal-bidliet tinsab fil-kollezzjoni taħt `PhonoCrate-Protokolle`.
+
+L-album, is-sena, il-ġeneru u l-qoxra dejjem jgħoddu għal album sħiħ, mhux għal traċċi waħidhom. Il-programm iħalli tags oħra kif inhuma, bħall-kompożitur jew il-kumment. Għal dawk hemm Mp3tag.
+
+## Estratti f'A, miġbura f'B
+
+Taħt Issettjar, Output, hemm żewġ fowlders: **Issejvja s-CDs estratti fi** u **Fowlder tal-kollezzjoni**. Jekk it-tieni wieħed ikun vojt, it-tnejn huma l-istess fowlder. Hekk tista' testratta malajr fuq id-diska lokali u żżomm il-kollezzjoni fuq in-NAS.
+
+Jekk il-fowlders ikunu differenti, fit-tieqa **Kollezzjoni** tidher buttuna biex **iżżid is-CDs estratti** hekk kif ikun hemm xi ħaġa tistenna. Turi previżjoni u tikkopja s-CDs fil-kollezzjoni b'verifika, checksums u reġistru. Il-fajls lokali jibqgħu sakemm tħassarhom int. Il-programm iwissik fiż-żewġ każi dwar CDs li diġà għandek. L-ebda wieħed mill-fowlders ma jista' jkun ġewwa l-ieħor.
+
+“Agħmel backup tal-kollezzjoni” u “Ittrasferixxi għall-plejer” dejjem jitilqu mill-kollezzjoni.
+
+## Kopji ta' DVDs
+
+It-tab **DVD** jibdel DVDs tal-films f'fajls MP4 u DVDs tad-dejta f'fajls ISO. Meta ddaħħal DVD, il-programm jaqleb hemm u jibda jekk “DVDs ġodda jiġu ssejvjati minnufih” ikun mixgħul. Il-fowlder, il-formati u l-kwalità jinsabu hemm taħt **Issettjar**.
+
+- Il-programm jagħraf DVDs protetti kontra l-ikkupjar u jgħidlek. Ma jissejvjahomx.
+- Waqt li jinqara CD jew meta l-modalità ta' sensiela tkun mixgħula, l-għarfien tad-DVDs jieqaf. Bil-maqlub, is-CDs jistennew waqt li jiġi ssejvjat DVD.
+- Għal MP4 hemm bżonn ta' ffmpeg, ara aktar 'l isfel.
+
+## Aġġornamenti
+
+Taħt Issettjar, **Aġġornamenti**, tara jekk hemmx verżjoni ġdida u x'jinbidel. Il-buttuna tal-aġġornament tniżżilha minn GitHub, tivverifika ċ-checksum u tibdel `PhonoCrate.exe`. L-issettjar u l-kollezzjoni jibqgħu. Fil-bidu l-programm jgħidlek b'verżjoni ġdida, imma ma jinstalla xejn waħdu. Il-programm jaħdem darba biss: jekk terġa' tiftħu, it-tieqa miftuħa tiġi quddiem.
+
+Jekk verżjoni ġdida ma tibdiex, dik ta' qabel tinsab ħdejha bħala `PhonoCrate.alt.exe`.
+
+## Qabel “CD-Ripper”
+
+Sal-verżjoni 0.12.0 il-programm kien jismu CD-Ripper. Jekk il-fajl tal-programm għadu jismu `CD-Ripper.exe`, isir `PhonoCrate.exe` meta jinfetaħ li jmiss. Il-bidu awtomatiku u x-shortcuts fuq id-desktop, fil-menu Start u fit-taskbar jiġu adattati. Erġa' oħloq shortcuts li jinsabu xi mkien ieħor.
+
+Dak li diġà jeżisti jibqa' jintuża u ma jiċċaqlaqx: l-issettjar u d-database f'`%APPDATA%\CdRipper`, il-fowlder tal-mużika `CD-Ripper`, ir-reġistri f'`CD-Ripper-Protokolle` u, għall-backups, il-fajl `cd-ripper-sicherung.json`. L-ismijiet il-ġodda f'dan il-manwal jgħoddu fejn il-qodma ma jeżistux.
+
+## ffmpeg
+
+Il-programm bla ħlas ffmpeg jikkonverti formati qodma tal-mużika u films fuq DVD. M'hemmx bżonnu biex testratta CDs. Mhuwiex parti mill-pakkett:
+
+- Jekk diġà hemm ffmpeg xieraq fuq il-PC, il-programm isibu u jużah. Ifittex ħdejn `PhonoCrate.exe`, fil-path ta' Windows, f'winget, Chocolatey u Scoop, taħt `C:\ffmpeg` u fil-fowlders tal-programmi. Verżjonijiet imnaqqsa mingħajr il-formati meħtieġa jiġu injorati.
+- Inkella klikk waħda tniżżlu (39 MB, ftit aktar minn 100 MB wara li jinħareġ): fejn ikun nieqes, jew taħt Issettjar, **Aġġornamenti**. Is-sors huwa l-pakkett [imageio-ffmpeg](https://pypi.org/project/imageio-ffmpeg/) bil-verżjoni għal Windows ta' [gyan.dev](https://www.gyan.dev/ffmpeg/builds/). Iċ-checksum u l-bidu jiġu vverifikati qabel ma jieħu post verżjoni eqdem. Wara jinsab f'`%LOCALAPPDATA%\PhonoCrate\ffmpeg`.
+- Taħt **Aġġornamenti** tara l-verżjoni, fejn jinsab u jekk hemmx verżjoni aktar ġdida ta' ffmpeg imniżżel. Il-programm ma jibdilx ffmpeg installat xi mkien ieħor.
+
+## Importa mużika antika
+
+Iġib fil-kollezzjoni tiegħek mużika minn fowlders qodma, pereżempju minn Bluesound Vault jew minn diska tal-backup.
+
+1. Iftaħ il-**Kollezzjoni** u kklikkja **Importa mużika antika**.
+2. Bħala destinazzjoni agħti l-fowlder tal-kollezzjoni l-ġdida, pereżempju `\\NAS\Mużika\Kollezzjoni`. Ma jistax ikun l-istess bħal fowlder qadim. Il-programm jiftakru.
+3. Żid fowlder qadim wieħed jew aktar, anke paths tan-network, u kklikkja **Oħloq previżjoni**. Dan il-pass jaqra biss.
+4. Għaddi mill-previżjoni. Il-marka tiddeċiedi x'jiddaħħal. Poġġi l-maws fuq album biex tara l-ismijiet qodma u ġodda tal-fajls.
+5. Ikklikkja **Ikkopja**.
+
+Xi tfisser il-previżjoni:
+
+- **Lest:** Id-dettalji kollha hemm. L-album jiġi kkupjat, jingħata isem ġdid u jiġi ttaggjat. Jekk jonqos xi ħaġa, il-programm ifittixha fuq l-Internet. Id-dettalji li diġà hemm jibqgħu.
+- **Doppju:** L-album diġà jinsab fil-kollezzjoni, jew f'verżjoni aħjar f'wieħed mill-fowlders qodma. FLAC jiġi qabel MP3, komplut qabel mhux komplut. La jiġi kkupjat u lanqas jitħassar. Jekk MP3 ikun mixgħul fl-issettjar, verżjonijiet MP3 li diġà hemm jiddaħħlu flimkien ma' FLAC.
+- **Mhux ċar:** L-artist, l-album jew it-titli neqsin u ma nstabux. Jekk timmarkah xorta waħda, l-album jiddaħħal u jidher fil-lista **X'jitlesta**.
+
+Il-buttuna **CDs estratti** żżid il-fowlder li fih jestratta l-programm. Jekk tibdel il-fowlder tal-kollezzjoni, agħti hawn dak ta' qabel bħala fowlder qadim. Iċ-checksums u r-reġistri tas-CDs estratti tiegħek jiġu magħhom.
+
+Il-fowlders qodma qatt ma jinbidlu. Kull kopja terġa' tinqara u titqabbel mal-oriġinal. X'mar fejn jiġi rreġistrat fil-kollezzjoni taħt `PhonoCrate-Protokolle`. Jekk tikkanċella, l-albums lesti jibqgħu, u dawra ġdida tkompli bil-bqija.
+
+**Kanzunetti waħidhom:** Fajls bħal `Ace of Base - Cool Summer.mp3` li ma jagħmlux parti minn album komplut imorru f'`Ace of Base/Traċċi waħidhom`. Jekk it-tags ikunu neqsin, il-programm jieħu l-artist u t-titlu mill-isem tal-fajl. Jekk it-tags isemmu album, ifittex in-numru t-tajjeb tat-traċċa f'MusicBrainz u jpoġġi l-kanzunetta fil-fowlder tal-album. Jekk l-istess kanzunetta diġà tinsab fil-kollezzjoni, tgħodd bħala doppja. Jibqgħu mhux ċari biss il-kanzunetti li l-artist jew it-titlu tagħhom ma jistax jinstab.
+
+**Formati:**
+
+| Fajl qadim | Fil-kollezzjoni |
+|---|---|
+| FLAC, MP3 | mhux mibdul |
+| WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, ivverifikat bit b'bit |
+| DSF (DSD) | FLAC bi 88.2 kHz u 24 bit |
+| M4A, OGG, WMA | mhux mibdul, jew MP3 jekk trid |
+| AAC | M4A mingħajr kodifikazzjoni ġdida, jew MP3 jekk trid |
+| Opus, Musepack | MP3 |
+
+Jekk iżżomm M4A, OGG u WMA jinstemgħu aħjar, għax kull konverżjoni oħra tnaqqas il-kwalità. Il-konverżjoni jagħmilha l-programm bla ħlas ffmpeg. Jekk ikun nieqes, tidher buttuna biex tniżżlu. Il-K-Lite Codec Pack ma jiħux post ffmpeg: huwa maħsub biex iddoqq. It-tnejn jaħdmu ħdejn xulxin. Fajls protetti (M4P), kotba bl-awdjo (M4B) u formati rari bħal DFF jingħaddu biss fil-previżjoni.
+
+F'kopji FLAC kompluti, il-programm jagħraf is-CD mit-tul tat-traċċi. Jekk iddaħħlu aktar tard, ikun jaf li diġà għandek. **Ivverifika l-kopja** taħdem ukoll b'dawn l-albums.
+
+## Backup tal-kollezzjoni
+
+Iżomm aġġornata kopja tal-kollezzjoni kollha fuq diska oħra. Issibu fit-tieqa **Kollezzjoni**.
+
+1. Agħżel fowlder fuq id-diska l-oħra. Jekk diġà jkun fih xi ħaġa oħra, il-programm jissuġġerixxi s-sottofowlder `Musik-Sicherung`, biex ma jitħallat xejn.
+2. Il-programm iqabbel u juri x'inhu ġdid, x'inbidel u x'sparixxa.
+3. **Agħmel backup issa** jittrasferixxi dawn il-fajls biss u jerġa' jaqra kull kopja biex jivverifikaha.
+
+Ma jitħassar xejn: fajls mibdula u li sparixxew imorru fil-fowlder `Alte Fassungen` tal-backup, skont id-data. Tista' tbattlu bl-idejn meta jonqos l-ispazju.
+
+Backup ikkanċellat ikompli minn hemm id-darba li jmiss. Jekk il-kollezzjoni ma tistax tintlaħaq jew tkun vojta, ma jiġri xejn. Jekk ikun hemm għadd kbir ta' fajls neqsin, il-programm iwissik qabel il-backup.
+
+**Backup awtomatiku:** Meta tkun għamilt backup wieħed bl-idejn, il-programm jagħmlu waħdu, normalment kull ġimgħa. Taħt Issettjar, **Backup**, tagħżel kuljum, kull ġimgħa, kull xahar, kull meta tqabbad id-diska jew qatt, u minn x'ħin.
+
+- Jekk id-diska ma tkunx hemm meta jmissu jsir, il-backup isir hekk kif tqabbadha. Jekk iddum nieqsa, il-programm ifakkrek.
+- Il-programm irid ikun miftuħ. Jekk trid, jibda minimizzat ma' Windows.
+- Il-progress u r-riżultat jidhru fuq fit-tieqa prinċipali. Tiskonnettjax id-diska qabel ma l-backup ikun lest.
+- Jekk fil-kollezzjoni jkun hemm għadd kbir ta' fajls neqsin, jieqaf u jistaqsik, minflok ma jwarrabhom fil-backup ukoll.
+- Ma jibda l-ebda backup waqt li jinqara CD.
+
+**Ivverifika l-backup** jaqra l-backup kollu u jqabblu maċ-checksums f'`phonocrate-sicherung.json`. Hekk toħroġ ħsara fid-diska. Jaqbel li tagħmlu wara l-ewwel backup u mbagħad darba jew darbtejn fis-sena.
+
+## Trasferiment għal plejer
+
+Iġib plejer bil-memorja tiegħu, pereżempju l-Bluesound Vault, fl-istess stat tal-kollezzjoni. Issibu fit-tieqa **Kollezzjoni**.
+
+- Jiġu ttrasferiti l-mużika u l-qxur biss. Jekk traċċa teżisti bħala FLAC u MP3, imur FLAC biss, inkella kull album jidher darbtejn fil-librerija.
+- Id-darba li jmiss jiġu ttrasferiti biss fajls ġodda u mibdula. Dak li tneħħi mill-kollezzjoni jisparixxi wkoll mill-plejer. Dan jgħodd biss għal fajls li poġġa hemm il-programm innifsu. Qatt ma jmiss fajls oħra.
+- Il-programm ma jżommx verżjonijiet qodma fuq il-plejer. Għal dan hemm il-backup.
+
+**Kif iġġib il-Vault aġġornat:**
+
+1. Ġib il-mużika tal-Vault fil-kollezzjoni b'**Importa mużika antika**.
+2. Erġa' oħloq il-previżjoni għall-Vault. Jekk issa l-albums kollha jgħidu “doppju” u l-ebda fajl ma jidher bħala li ma jinqarax jew mhux appoġġjat, daħal kollox.
+3. Agħmel backup tal-kollezzjoni u ħaddem **Ivverifika l-backup**.
+4. Biex tipprova, ittrasferixxi f'sottofowlder vojt fuq il-Vault u ismgħu.
+5. Imbagħad biss battal il-fowlder tal-mużika tal-Vault fil-Windows Explorer. Il-programm apposta ma jagħmilx dan waħdu.
+6. **Ittrasferixxi għall-plejer**, u mbagħad ibda “Reindex music collection” fl-app BluOS.
+
+Issib il-Vault fl-Explorer taħt “Network” jew bl-indirizz IP tiegħu, pereżempju `\\192.168.1.50`. Jekk Windows jitolbok tidħol, idħol bħala Guest. Skont il-manifattur, il-mużika tinsab fil-fowlder `Shared` jew `Music`.
+
+## Ittaggjar aktar tard
+
+Kull fowlder ta' album fih `cd-info.json` bl-ID tad-diska ta' MusicBrainz, l-ID ta' FreeDB, l-indiċi tas-CD u ċ-checksums. L-ID tad-diska jinsab ukoll fit-tags.
+
+B'**Erġa' ttaggja** tagħżel fowlder ta' album. Il-programm jerġa' jfittex, anke skont artist jew album mibdul. **Ikteb it-tags** imbagħad jaġġorna t-tags, l-ismijiet tal-fajls, il-fowlder u l-qoxra. M'għandekx bżonn is-CD. Mp3tag jista' jeditja l-fajls ukoll. Jekk tbiddlilhom isimhom hemm, Erġa' ttaggja ma jsibhomx aktar.
+
+## Issettjar
+
+Kollox jinsab fit-tieqa **Issettjar**. L-issettjar jiġi ssejvjat f'`%APPDATA%\PhonoCrate\einstellungen.json`. Jekk ħdejn l-EXE jkun hemm `einstellungen.json`, jgħodd dak.
+
+Kodiċijiet għall-fowlders u l-ismijiet tal-fajls:
+
+| Kodiċi | Tifsira |
+|---|---|
+| `{cdnr}` | Numru sħiħ tat-traċċa: 01, 02, jew 101, 201 b'diversi CDs |
+| `{nr}` | Numru tat-traċċa mingħajr in-numru tas-CD |
+| `{titel}`, `{kuenstler}` | Titlu u artist tat-traċċa |
+| `{albumkuenstler}`, `{album}` | Artist u isem tal-album |
+| `{jahr}`, `{genre}` | Sena, ġeneru |
+| `{cd}`, `{cds}` | Numru tas-CD, għadd ta' CDs |
+| `{cdordner}` | “CD 1” b'diversi CDs, inkella vojt |
+| `{format}` | FLAC jew MP3 |
+
+Slash tifred il-fowlders. Għal fowlder separat għal kull format, uża pereżempju `{format}/{albumkuenstler}/{album} ({jahr})`.
+
+Albums b'diversi CDs jinsabu f'fowlder wieħed, u `{cdnr}` ipoġġi n-numru tas-CD quddiem: 101, 102, 201, 202. Albums b'CD wieħed iżommu 01, 02. `{nr}` diġà jinsab f'`{cdnr}`. Bis-selettur **Numri** fuq fit-tieqa prinċipali tagħżel 01 jew 101 bl-idejn, anke qabel ma ddaħħal is-CD. Jgħodd sakemm tibdlu jew tagħlaq il-programm. Jekk tippreferi sottofowlders “CD 1” u “CD 2”, żid `/{cdordner}` mal-fowlder u uża `{nr}` fl-isem tal-fajl.
+
+DVDs bonus ma jingħaddux. Jekk in-numru tas-CD ikun nieqes mid-dejta, iktbu fit-tieqa prinċipali.
+
+## Minn fejn tiġi d-dejta
+
+- MusicBrainz għad-dejta tat-traċċi, Cover Art Archive għall-qxur: mixgħulin, bla ħlas, mingħajr kont.
+- GnuDB, is-suċċessur ta' freedb: jiġi mfittex meta MusicBrainz ma jkunx ċert. Is-servizz jitlob indirizz tal-imejl. Iktbu taħt Issettjar, Dejta, inkella jinqabeż.
+- Id-database ta' CUETools biex jitqabblu ċ-checksums: mixgħula, mingħajr kont. Jintbagħat biss l-indiċi tas-CD.
+- Qxur minn iTunes: mitfijin, għax Apple għandha l-kundizzjonijiet tagħha.
+
+## Il-kopja hija mingħajr żbalji?
+
+Wara l-qari, il-programm iqabbel kull traċċa maċ-checksums ta' nies oħra:
+
+- **Ikkonfermata (n kopji):** Oħrajn qraw eżattament l-istess dejta. Il-kopja hija mingħajr żbalji.
+- **Issejvjata, iżda mhux żgura:** Il-bqija tas-CD jaqbel ma' kopji oħra, din it-traċċa le. Naddaf is-CD u erġa' daħħlu, u terġa' tinqara din it-traċċa biss. Barra mill-modalità ta' sensiela ma joħroġx waħdu.
+- **Mhux ikkonfermata:** Id-database ma tafx din l-edizzjoni. Dan ma jfissirx li hemm żball.
+
+Iċ-checksums tal-kopja tiegħek jinsabu f'`cd-info.json` u fir-reġistru. Biex tivverifika mingħajr CD albums diġà ssejvjati: **Erġa' ttaggja**, agħżel il-fowlder tal-album, **Ivverifika l-kopja**. Dan jaħdem b'fajls FLAC biss. Jekk traċċa tkun differenti, l-album imur fil-lista **X'jitlesta**.
+
+AccurateRip mhuwiex inkluż, għax jeħtieġ permess mill-operaturi tiegħu.
+
+## Jekk xi ħaġa ma taħdimx
+
+Tista' tagħżel il-messaġġi bil-maws u tikkopjahom b'Ctrl+C, u r-ringieli fil-listi anke bi klikk tal-lemin. **Ikkopja d-dettalji** fit-tieqa prinċipali jpoġġi fil-clipboard dak kollu dwar is-CD li hemm fid-drajv.
+
+- It-tieqa tibqa' vojta: ibda b'`PhonoCrate.exe --ohne-grafikkarte`.
+- CD ma jintgħarafx: ikklikkja **Aqra s-CD** u ara l-qasam “Drajv” taħt Issettjar, Drajv.
+
+## Biex tibnih int
+
+Il-kodiċi sors jinsab fuq [GitHub](https://github.com/spoa-app/phonocrate). Bl-SDK ta' .NET 10:
+
+    dotnet test tests/PhonoCrate.Tests
+    dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
+
+It-testijiet jeħtieġu ffmpeg.
+
+Libreriji użati: Avalonia (MIT), Microsoft.Data.Sqlite (MIT), SQLite (dominju pubbliku), TagLibSharp (LGPL 2.1), libsndfile (LGPL 2.1, fiha fost oħrajn LAME, mpg123 u FLAC).
+
+## Liċenzja
+
+Copyright © 2026 SPoA.app. Taħt il-liċenzja EUPL, verżjoni 1.2 (`LICENSE.txt`, [verżjonijiet bil-lingwi kollha tal-UE](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)). Il-liċenzji tal-komponenti użati jinsabu fil-fowlder `Lizenzen`.

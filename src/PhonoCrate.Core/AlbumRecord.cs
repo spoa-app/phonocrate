@@ -97,65 +97,122 @@ public sealed class AlbumRecord
 /// <summary>Schreibt neue Tags in ein gespeichertes Album und benennt Dateien und Ordner passend um.</summary>
 public static class Retagger
 {
+    /// <summary>Eine Musikdatei des Albums und wohin sie gehört.</summary>
+    public sealed record FileMove(RecordedTrack Track, string From, string To);
+
     /// <returns>Der Ordner, in dem das Album jetzt liegt.</returns>
-    public static string Run(string recordPath, AlbumInfo album, Cover? cover, Settings settings)
+    public static string Run(string recordPath, AlbumInfo album, Cover? cover, Settings settings) => Path.GetDirectoryName(Write(recordPath, album, cover, settings)[^1])!;
+
+    /// <summary>Berechnet die neuen Dateinamen, ohne etwas zu ändern.</summary>
+    /// <param name="taken">Namen, die schon andere Alben derselben Vorschau bekommen.</param>
+    public static List<FileMove> Plan(string recordPath, AlbumRecord record, AlbumInfo album, Settings settings, bool rename = true, ISet<string>? taken = null)
     {
-        var record = AlbumRecord.Load(recordPath);
-        var toc = record.Toc;
         var folder = Path.GetDirectoryName(Path.GetFullPath(recordPath))!;
         var root = Path.GetFullPath(settings.EffectiveTargetFolder);
         // Außerhalb des Zielordners ist die Ordnerstruktur unbekannt, dort ändern sich nur die Dateinamen.
         var inRoot = folder.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
-
-        var moves = new List<(RecordedTrack Track, int Index, string From, string To)>();
-        var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        taken ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var moves = new List<FileMove>();
+        var free = new Dictionary<string, string>();
+        // Eigene Dateien machen ihren Namen frei, etwa wenn zwei Titel die Nummern tauschen.
+        var own = record.Tracks.Where(t => album.Tracks.Any(x => x.Number == t.Number)).SelectMany(t => t.Files)
+            .Select(f => Path.Combine(folder, Path.GetFileName(f))).ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var t in record.Tracks)
         {
-            var info = album.Tracks.FirstOrDefault(x => x.Number == t.Number);
-            if (info == null) continue;
-            for (var i = 0; i < t.Files.Count; i++)
+            if (album.Tracks.FirstOrDefault(x => x.Number == t.Number) is not { } info) continue;
+            foreach (var file in t.Files)
             {
                 // Nur Dateien in diesem Ordner anfassen, auch wenn jemand die JSON-Datei verändert hat.
-                var from = Path.Combine(folder, Path.GetFileName(t.Files[i]));
-                if (!File.Exists(from)) continue;
+                var from = Path.Combine(folder, Path.GetFileName(file));
                 var ext = Path.GetExtension(from).ToLowerInvariant();
-                if (!AudioFormats.Stored.Contains(ext)) continue;
-                Tagger.Write(from, ext, album, info, cover, settings, record.Approximate ? null : toc);
-                var name = NameTemplate.BuildPath(settings, album, info, ext[1..].ToUpperInvariant());
-                var stem = inRoot ? Path.Combine(root, name) : Path.Combine(folder, Path.GetFileName(name));
-                var to = stem + ext;
-                for (var n = 2; !taken.Add(to) || (File.Exists(to) && !to.Equals(from, StringComparison.OrdinalIgnoreCase)); n++) to = $"{stem} ({n}){ext}";
-                moves.Add((t, i, from, to));
+                if (!File.Exists(from) || !AudioFormats.Stored.Contains(ext)) continue;
+                var to = from;
+                if (rename)
+                {
+                    var name = NameTemplate.BuildPath(settings, album, info, ext[1..].ToUpperInvariant());
+                    var stem = inRoot ? Path.Combine(FreeFolder(Path.GetDirectoryName(Path.Combine(root, name))!), Path.GetFileName(name)) : Path.Combine(folder, Path.GetFileName(name));
+                    to = stem + ext;
+                    for (var n = 2; !taken.Add(to) || (File.Exists(to) && !own.Contains(to)); n++) to = $"{stem} ({n}){ext}";
+                }
+                moves.Add(new(t, from, to));
             }
         }
+        return moves;
 
+        // Dieselbe CD ein zweites Mal bekommt einen eigenen Ordner, sonst würden sich Musik und Angaben beider Kopien mischen.
+        string FreeFolder(string wanted)
+        {
+            if (free.TryGetValue(wanted, out var found)) return found;
+            found = wanted;
+            for (var n = 2; IsTaken(found); n++) found = $"{wanted} ({n})";
+            taken.Add(Key(found));
+            return free[wanted] = found;
+        }
+        string Key(string f) => $"{f}|{album.DiscNumber}";
+        bool IsTaken(string f) => taken.Contains(Key(f)) || (Directory.Exists(f) && AlbumRecord.FindIn(f).Any(r =>
+            !Path.GetFullPath(r).Equals(Path.GetFullPath(recordPath), StringComparison.OrdinalIgnoreCase) && IsSameDisc(r)));
+        bool IsSameDisc(string path)
+        {
+            try { return AlbumRecord.Load(path) is var other && (other.MusicBrainzDiscId == record.MusicBrainzDiscId || other.Album.DiscNumber == album.DiscNumber); }
+            catch (Exception e) when (e is JsonException or IOException) { return false; }
+        }
+    }
+
+    /// <param name="rename">Dateien und Ordner nach dem Muster benennen, sonst nur die Tags schreiben.</param>
+    /// <returns>Die cd-info.json des Albums, bei getrennten Ordnern je Format mehrere.</returns>
+    public static IReadOnlyList<string> Write(string recordPath, AlbumInfo album, Cover? cover, Settings settings, bool rename = true)
+    {
+        var record = AlbumRecord.Load(recordPath);
+        var toc = record.Toc;
+        var folder = Path.GetDirectoryName(Path.GetFullPath(recordPath))!;
+        var moves = Plan(recordPath, record, album, settings, rename);
+        // Ist eine Datei gesperrt, soll das auffallen, bevor die ersten geändert sind.
+        foreach (var m in moves) File.Open(m.From, FileMode.Open, FileAccess.ReadWrite, FileShare.Read).Dispose();
+        foreach (var m in moves)
+            Tagger.Write(m.From, Path.GetExtension(m.From).ToLowerInvariant(), album, album.Tracks.First(x => x.Number == m.Track.Number), cover, settings, record.Approximate ? null : toc);
+
+        static string Parked(FileMove m) => $"{m.To}.umbenennen";
+        var waiting = new List<FileMove>();
         var target = folder;
         foreach (var m in moves)
         {
             target = Path.GetDirectoryName(m.To)!;
             Directory.CreateDirectory(target);
-            if (m.From != m.To) File.Move(m.From, m.To);
+            // Belegt noch ein anderer Titel den Namen, wartet die Datei daneben, bis er frei ist.
+            if (m.From == m.To) continue;
+            var blocked = moves.Any(x => x != m && x.From.Equals(m.To, StringComparison.OrdinalIgnoreCase)) && File.Exists(m.To);
+            if (blocked) waiting.Add(m);
+            File.Move(m.From, blocked ? Parked(m) : m.To);
         }
+        foreach (var m in waiting) File.Move(Parked(m), m.To);
 
         var results = moves.GroupBy(m => m.Track).Select(g =>
             new TrackResult(g.Key.Number, g.Key.Unsure ? TrackState.Suspicious : TrackState.Done, g.Select(m => m.To).ToList(), "", g.Key.Checksum, g.Key.Confirmed)).ToList();
-        var folders = moves.Select(m => Path.GetDirectoryName(m.To)!).Distinct().ToList();
+        // Ohne Musikdateien bleiben die Angaben zur CD trotzdem, wo sie sind. Zuletzt steht der Ordner, in dem das Album jetzt liegt.
+        var folders = moves.Select(m => Path.GetDirectoryName(m.To)!).DefaultIfEmpty(folder).Where(f => f != target).Append(target).Distinct().ToList();
         if (!folders.Contains(folder)) MoveExtras(recordPath, folder, target, record.FreedbId);
         else UpdatePlaylists(folder, moves.Where(m => Path.GetDirectoryName(m.To) == folder).ToDictionary(m => Path.GetFileName(m.From), m => Path.GetFileName(m.To)));
+        var paths = new List<string>();
         foreach (var f in folders)
         {
             var path = f == folder ? recordPath : AlbumRecord.PathFor(f, toc);
             var fresh = AlbumRecord.Create(f, toc, album, results);
-            (fresh.Approximate, fresh.ImportedFrom) = (record.Approximate, record.ImportedFrom);
+            (fresh.Approximate, fresh.ImportedFrom, fresh.SavedAt) = (record.Approximate, record.ImportedFrom, record.SavedAt);
             fresh.Save(path);
+            paths.Add(path);
             if (cover != null && settings.SaveCoverFile) SaveCover(f, cover, settings);
         }
-        return target;
+        return paths;
     }
 
     private static void SaveCover(string folder, Cover cover, Settings settings)
     {
-        foreach (var name in settings.CoverFileNames) File.WriteAllBytes(Path.Combine(folder, name + cover.Extension), cover.Data);
+        foreach (var name in settings.CoverFileNames)
+        {
+            File.WriteAllBytes(Path.Combine(folder, name + cover.Extension), cover.Data);
+            // Das bisherige Bild in einem anderen Format würde sonst weiter angezeigt.
+            foreach (var other in new[] { ".jpg", ".png", ".gif" }.Where(e => e != cover.Extension)) File.Delete(Path.Combine(folder, name + other));
+        }
     }
 
     private static void UpdatePlaylists(string folder, Dictionary<string, string> renamed)

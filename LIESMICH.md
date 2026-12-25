@@ -1,4 +1,4 @@
-# PhonoCrate 0.13.2
+# PhonoCrate 0.14.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -13,7 +13,7 @@ Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, 
 
 Das Programm gibt es auf Deutsch, Englisch, Französisch, Spanisch und Maltesisch. Es richtet sich nach der Sprache von Windows, gibt es die hier nicht, ist es Englisch. Ändern kannst du das unter Einstellungen, Ausgabe, ganz oben. Danach startet das Programm neu.
 
-Diese Anleitung und „Was ist neu?“ gibt es nur auf Deutsch. Auch die Platzhalter wie `{titel}` und die Ordner „Alte Fassungen“ und „PhonoCrate-Protokolle“ heißen in jeder Sprache gleich, damit eine Sammlung beim Umstellen zusammenpasst.
+Diese Anleitung gibt es in allen fünf Sprachen. Du findest sie im ZIP und über Einstellungen, Hilfe und Info, **Anleitung öffnen**; der Knopf zeigt sie im Browser. „Was ist neu?“ gibt es nur auf Deutsch. Auch die Platzhalter wie `{titel}` und die Ordner „Alte Fassungen“ und „PhonoCrate-Protokolle“ heißen in jeder Sprache gleich, damit eine Sammlung beim Umstellen zusammenpasst.
 
 ## Ausprobieren ohne CD
 
@@ -67,6 +67,20 @@ Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt d
 
 **Doppelte CDs:** Legst du eine CD ein, die schon vollständig gespeichert ist, kommt ein Warnton, und das Programm sagt dir, wo sie liegt. Sie wird nicht noch einmal gelesen. Willst du sie trotzdem neu einlesen, stell in den Einstellungen „Datei schon vorhanden“ auf „Überschreiben“.
 
+## Tags und Cover bearbeiten
+
+Markiere in der **Sammlung** ein Album oder mit Strg und Umschalt mehrere und klick auf **Bearbeiten**. Das geht auch mit einzelnen Titeln, wenn du oben auf **Einzelne Titel** umschaltest.
+
+- **Felder für alle:** Künstler, Album, Jahr und Genre gelten für alle markierten Alben. Wo sie sich unterscheiden, steht „‹beibehalten›“, und jedes Album behält seinen Wert. „‹leeren›“ entfernt Jahr oder Genre. Im Auswahlfeld stehen die Werte, die schon vorkommen.
+- **Titel:** In der Liste änderst du Nummer, Titel und Künstler einzeln. **Eintragen** setzt einen Künstler für alle Titel der Liste. Änderst du den Künstler des Albums, gehen Titel mit demselben Künstler mit, Gäste bleiben.
+- **Mehrere CDs zusammenführen:** Markiere sie, gib allen denselben Albumnamen und setz den Haken bei **CDs in dieser Reihenfolge durchnummerieren**. Es gilt die Reihenfolge in der Liste.
+- **Cover:** Ein gewähltes Bild ersetzt das Cover aller markierten Alben. Bei einem einzelnen Album sucht das Programm auf Wunsch im Internet.
+- **Umbenennen:** Dateien und Ordner bekommen Namen nach deinem Muster. Ohne den Haken ändern sich nur die Tags. Hast du dieselbe CD zweimal, bekommt die zweite einen eigenen Ordner mit „(2)“ am Ende.
+
+**Vorschau** zeigt jede Änderung mit altem und neuem Wert und alten und neuen Dateinamen. Erst **Speichern** schreibt sie. Was geändert wurde, steht danach als Tabelle in der Sammlung unter `PhonoCrate-Protokolle`.
+
+Album, Jahr, Genre und Cover gelten immer für ein ganzes Album, nicht für einzelne Titel. Andere Tags, etwa Komponist oder Kommentar, lässt das Programm unverändert. Dafür gibt es Mp3tag.
+
 ## Rippen nach A, sammeln in B
 
 Unter Einstellungen, Ausgabe, gibt es zwei Ordner: **Gerippte CDs speichern in** und **Sammlung liegt in**. Bleibt der zweite leer, ist beides derselbe Ordner. So kannst du schnell auf die lokale Festplatte rippen und die Sammlung auf dem NAS halten.
@@ -85,7 +99,7 @@ Im Reiter **DVD** werden aus Film-DVDs MP4-Dateien und aus Daten-DVDs ISO-Dateie
 
 ## Updates
 
-Unter Einstellungen, **Updates**, siehst du, ob es eine neue Version gibt und was sich ändert. **Aktualisieren** lädt sie von GitHub, prüft die Prüfsumme und tauscht `PhonoCrate.exe` aus. Einstellungen und Sammlung bleiben. Beim Start weist das Programm auf eine neue Version hin, installiert aber nichts von selbst.
+Unter Einstellungen, **Updates**, siehst du, ob es eine neue Version gibt und was sich ändert. **Aktualisieren** lädt sie von GitHub, prüft die Prüfsumme und tauscht `PhonoCrate.exe` aus. Einstellungen und Sammlung bleiben. Beim Start weist das Programm auf eine neue Version hin, installiert aber nichts von selbst. Das Programm läuft nur einmal: Ein zweiter Start holt das offene Fenster nach vorn.
 
 Einen Zugangsschlüssel braucht es dafür nicht mehr. Startet eine neue Version nicht, liegt die vorige als `PhonoCrate.alt.exe` daneben.
 
@@ -102,8 +116,6 @@ Das kostenlose Programm ffmpeg wandelt alte Musikformate und DVD-Filme um. Das R
 - Ist ein passendes ffmpeg schon auf dem PC, findet und benutzt es das Programm. Gesucht wird neben `PhonoCrate.exe`, im Suchpfad von Windows, bei winget, Chocolatey und Scoop, unter `C:\ffmpeg` und in den Programmordnern. Abgespeckte Fassungen ohne die nötigen Formate bleiben außen vor.
 - Sonst lädt es ein Klick herunter (39 MB, entpackt gut 100 MB): dort, wo es fehlt, oder unter Einstellungen, **Updates**. Quelle ist das Paket [imageio-ffmpeg](https://pypi.org/project/imageio-ffmpeg/) mit der Windows-Fassung von [gyan.dev](https://www.gyan.dev/ffmpeg/builds/). Prüfsumme und Start werden kontrolliert, erst dann ersetzt es eine ältere Fassung. Es liegt danach in `%LOCALAPPDATA%\PhonoCrate\ffmpeg`.
 - Unter **Updates** siehst du Version und Ort und ob es für das heruntergeladene ffmpeg eine neuere Fassung gibt. Ein anderswo installiertes ffmpeg ändert das Programm nicht.
-
-Die `ffmpeg.exe` aus dem Paket 0.8.0 kannst du löschen oder weiterbenutzen.
 
 ## Alte Musik übernehmen
 
@@ -193,7 +205,20 @@ Mit **Neu taggen** wählst du einen Albumordner. Das Programm sucht erneut, auch
 
 Alle Einstellungen stehen im Fenster **Einstellungen**. Gespeichert werden sie in `%APPDATA%\PhonoCrate\einstellungen.json`. Liegt eine `einstellungen.json` neben der EXE, gilt stattdessen diese.
 
-Platzhalter für Ordner und Dateinamen: `{cdnr}` `{nr}` `{titel}` `{kuenstler}` `{albumkuenstler}` `{album}` `{jahr}` `{genre}` `{cd}` `{cds}` `{cdordner}` `{format}`. Ein Schrägstrich trennt Ordner. Für getrennte Ordner je Format zum Beispiel `{format}/{albumkuenstler}/{album} ({jahr})`.
+Platzhalter für Ordner und Dateinamen:
+
+| Platzhalter | Bedeutung |
+|---|---|
+| `{cdnr}` | Fertige Titelnummer: 01, 02 oder bei mehreren CDs 101, 201 |
+| `{nr}` | Titelnummer ohne CD-Nummer |
+| `{titel}`, `{kuenstler}` | Titel und Künstler des Stücks |
+| `{albumkuenstler}`, `{album}` | Künstler und Name des Albums |
+| `{jahr}`, `{genre}` | Jahr, Genre |
+| `{cd}`, `{cds}` | Nummer der CD, Anzahl der CDs |
+| `{cdordner}` | „CD 1“ bei mehreren CDs, sonst leer |
+| `{format}` | FLAC oder MP3 |
+
+Ein Schrägstrich trennt Ordner. Für getrennte Ordner je Format zum Beispiel `{format}/{albumkuenstler}/{album} ({jahr})`.
 
 Bei Alben mit mehreren CDs liegt alles in einem Ordner, und `{cdnr}` stellt die CD-Nummer voran: 101, 102, 201, 202. Alben mit einer CD behalten 01, 02. `{nr}` ist in `{cdnr}` schon enthalten. Mit dem Umschalter **Nummerierung** oben im Hauptfenster legst du 01 oder 101 von Hand fest, auch vor dem Einlegen. Er gilt, bis du ihn änderst oder das Programm beendest. Wer lieber Unterordner „CD 1“ und „CD 2“ hat, hängt `/{cdordner}` an den Ordner an und nimmt `{nr}` im Dateinamen.
 

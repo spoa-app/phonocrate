@@ -53,6 +53,7 @@ jobs:
           mkdir -p paket/PhonoCrate
           cp fertig/PhonoCrate.exe paket/PhonoCrate/
           cp LIESMICH.md paket/PhonoCrate/Anleitung.md
+          for l in en fr es mt; do cp "Anleitung/$l.md" "paket/PhonoCrate/Anleitung-$l.md"; done
           cp CHANGELOG.md paket/PhonoCrate/Changelog.md
           cp LICENSE.txt paket/PhonoCrate/
           cp -r Lizenzen paket/PhonoCrate/

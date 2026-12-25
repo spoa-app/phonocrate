@@ -11,6 +11,7 @@ PhonoCrate ist ein Windows-Programm, das Audio-CDs als FLAC, MP3 oder beides spe
 - Erkennt CDs über MusicBrainz und GnuDB, Cover vom Cover Art Archive
 - Liest jeden Titel zweimal und vergleicht die Prüfsumme mit der CUETools-Datenbank
 - Stapelbetrieb für viele CDs hintereinander
+- Tags und Cover bearbeiten, auch für mehrere Alben auf einmal, mit Vorschau
 - Durchsuchbare Sammlung, Übernahme alter Musikordner, geprüfte Sicherung auf eine andere Festplatte
 - Oberfläche auf Deutsch, Englisch, Französisch, Spanisch und Maltesisch
 
@@ -22,7 +23,7 @@ PhonoCrate ist ein Windows-Programm, das Audio-CDs als FLAC, MP3 oder beides spe
 2. `PhonoCrate.exe` starten. Eine Installation ist nicht nötig. Voraussetzung ist Windows 10 oder 11 mit 64 Bit.
 3. Warnt Windows vor einer unbekannten App: „Weitere Informationen“, dann „Trotzdem ausführen“. Das Programm ist nicht signiert.
 
-Die Anleitung liegt in der ZIP-Datei. Die Prüfsumme (SHA-256) der Datei steht bei jedem Release.
+Die [Anleitung](LIESMICH.md) liegt auch in der ZIP-Datei. Die Prüfsumme (SHA-256) der Datei steht bei jedem Release.
 
 ## English
 
@@ -33,6 +34,7 @@ PhonoCrate is a Windows program that saves audio CDs as FLAC, MP3 or both, with 
 - Recognises CDs through MusicBrainz and GnuDB, covers from the Cover Art Archive
 - Reads every track twice and compares its checksum with the CUETools database
 - Batch mode for many CDs in a row
+- Edits tags and covers, also for several albums at once, with preview
 - Searchable collection, import of old music folders, verified backup to another drive
 - Interface in English, German, French, Spanish and Maltese
 
@@ -44,7 +46,7 @@ PhonoCrate is a Windows program that saves audio CDs as FLAC, MP3 or both, with 
 2. Start `PhonoCrate.exe`. No installation is needed. It requires 64-bit Windows 10 or 11.
 3. If Windows warns about an unknown app, click “More info”, then “Run anyway”. The program is not signed.
 
-The manual in the ZIP file is in German only. The SHA-256 checksum is listed with every release.
+The [manual](Anleitung/en.md) is also in the ZIP file, as well as in [French](Anleitung/fr.md), [Spanish](Anleitung/es.md) and [Maltese](Anleitung/mt.md). The SHA-256 checksum is listed with every release.
 
 ## Entwicklung
 
@@ -54,7 +56,7 @@ Voraussetzung ist das .NET-10-SDK, für die Tests auch ffmpeg.
     dotnet test tests/DvdSicherung.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
 
-[Anleitung](LIESMICH.md) · [Änderungen](CHANGELOG.md)
+Anleitung: [Deutsch](LIESMICH.md) · [English](Anleitung/en.md) · [Français](Anleitung/fr.md) · [Español](Anleitung/es.md) · [Malti](Anleitung/mt.md) · [Änderungen](CHANGELOG.md)
 
 Eine neue Versionsnummer in `src/PhonoCrate.App/PhonoCrate.App.csproj` und `src/PhonoCrate.Core/Online.cs` auf `main` genügt: GitHub testet, baut und stellt die Version bereit.
 

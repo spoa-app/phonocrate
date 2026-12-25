@@ -156,7 +156,7 @@ public sealed class Collection
                         var length = toc.LengthOf(t);
                         return new[]
                         {
-                            i.Album.Artist, i.Album.Title, i.Album.Year, i.Album.Genre, i.Album.DiscNumber.ToString(), i.Album.DiscCount.ToString(), t.Number.ToString(),
+                            i.Album.Artist, i.Album.Title, i.Album.Year, i.Album.Genre, i.Album.DiscNumber.ToString(), i.Album.DiscCount.ToString(), (info?.ShownNumber ?? t.Number).ToString(),
                             info?.Title ?? "", info?.Artist ?? "", $"{(int)length.TotalMinutes}:{length.Seconds:00}", formats, i.Folder, i.Record.Approximate ? "" : i.Record.MusicBrainzDiscId,
                         };
                     });

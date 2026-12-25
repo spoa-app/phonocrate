@@ -14,12 +14,20 @@ public partial class TextsTests
     [GeneratedRegex(@"\{\w:T '((?:\\.|[^'\\])*)'\}")] private static partial Regex Markup();
     [GeneratedRegex(@"\{(\d+|[a-z]+)")] private static partial Regex Slot();
 
+    private static string Root
+    {
+        get
+        {
+            var root = AppContext.BaseDirectory;
+            while (!Directory.Exists(Path.Combine(root, "src"))) root = Path.GetDirectoryName(root)!;
+            return root;
+        }
+    }
+
     private static readonly Lazy<HashSet<string>> Used = new(() =>
     {
-        var root = AppContext.BaseDirectory;
-        while (!Directory.Exists(Path.Combine(root, "src"))) root = Path.GetDirectoryName(root)!;
         var found = new HashSet<string>();
-        foreach (var file in Directory.GetFiles(Path.Combine(root, "src"), "*.*", SearchOption.AllDirectories).Where(f => !f.Split('/', '\\').Any(p => p is "obj" or "bin")))
+        foreach (var file in Directory.GetFiles(Path.Combine(Root, "src"), "*.*", SearchOption.AllDirectories).Where(f => !f.Split('/', '\\').Any(p => p is "obj" or "bin")))
         {
             if (file.EndsWith(".axaml"))
                 foreach (System.Text.RegularExpressions.Match m in Markup().Matches(File.ReadAllText(file))) found.Add(Regex.Replace(m.Groups[1].Value, @"\\(.)", "$1"));
@@ -51,6 +59,19 @@ public partial class TextsTests
         Assert.Empty(texts.Where(t => t.Key.StartsWith(' ') != t.Value.StartsWith(' ') || t.Key.EndsWith(' ') != t.Value.EndsWith(' ')).Select(t => t.Value));
 
         static HashSet<string> Slots(string s) => Slot().Matches(s).Select(m => m.Value).ToHashSet();
+    }
+
+    /// <summary>Jede Fassung der Anleitung gehört zur aktuellen Version und hat denselben Aufbau wie die deutsche.</summary>
+    [Theory, MemberData(nameof(Codes))]
+    public void JedeAnleitungIstVollständig(string code)
+    {
+        var german = File.ReadAllLines(Path.Combine(Root, "LIESMICH.md"));
+        var manual = File.ReadAllLines(Path.Combine(Root, "Anleitung", code + ".md"));
+        Assert.Equal($"# PhonoCrate {OnlineData.Version}", manual[0]);
+        Assert.Equal(Outline(german), Outline(manual));
+
+        static IEnumerable<string> Outline(string[] lines) =>
+            lines.Select(l => l.Split(' ')[0]).Where(s => s is "#" or "##" or "-" or "|" || s.EndsWith('.') && char.IsDigit(s[0]));
     }
 
     /// <summary>Mit einer Konstante wird aus dem Text ein fertiger, für den es keine Übersetzung gibt.</summary>

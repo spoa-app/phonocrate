@@ -21,7 +21,7 @@ public static class Tagger
         tag.Album = album.Title;
         tag.Year = album.Year.Length >= 4 && uint.TryParse(album.Year[..4], out var year) ? year : 0;
         tag.Genres = album.Genre != "" ? [album.Genre] : [];
-        tag.Track = (uint)track.Number;
+        tag.Track = (uint)track.ShownNumber;
         tag.TrackCount = (uint)album.Tracks.Count;
         tag.Disc = (uint)album.DiscNumber;
         tag.DiscCount = (uint)album.DiscCount;

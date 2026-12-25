@@ -2,7 +2,12 @@ namespace PhonoCrate.Core;
 
 public sealed class TrackInfo
 {
+    /// <summary>Stelle auf der CD. Darüber gehören Titel, Datei und Prüfsumme zusammen, deshalb bleibt sie immer gleich.</summary>
     public int Number { get; set; }
+    /// <summary>Von Hand vergebene Nummer für Tags und Dateinamen, falls sie von der Stelle auf der CD abweicht.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public int? OwnNumber { get; set; }
+    [System.Text.Json.Serialization.JsonIgnore] public int ShownNumber => OwnNumber ?? Number;
     public string Title { get; set; } = "";
     public string Artist { get; set; } = "";
     public string? RecordingId { get; set; }

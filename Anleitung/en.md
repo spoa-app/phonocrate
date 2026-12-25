@@ -1,0 +1,266 @@
+# PhonoCrate 0.14.0
+
+Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
+
+## Getting started
+
+1. Extract the ZIP file and double-click `PhonoCrate.exe`. No installation is needed.
+2. If Windows warns about an unknown app, click “More info”, then “Run anyway”. The warning appears because the program is not signed.
+3. Set folders and formats under **Settings**. By default, FLAC and MP3 go to `PhonoCrate` in your music folder.
+4. Insert an audio CD.
+
+## Language
+
+The program is available in German, English, French, Spanish and Maltese. It follows the language of Windows; if that language is not available, it uses English. You can change it under Settings, Output, at the very top. The program then restarts.
+
+This manual is available in all five languages. You will find it in the ZIP file and through Settings, Help and info, **Open manual**; the button shows it in the browser. “What is new?” is in German only. Placeholders such as `{titel}` and the folders “Alte Fassungen” (old versions) and “PhonoCrate-Protokolle” (logs) have the same names in every language, so that a collection still fits together after switching.
+
+## Trying it without a CD
+
+In the command prompt, in the program folder:
+
+- `PhonoCrate.exe --demo` simulates a known CD.
+- `PhonoCrate.exe --demo-unbekannt` simulates an unknown CD. Enter “Die Demoband” as the artist, for example.
+
+The demo saves real files in the folder for ripped CDs and uses invented track data.
+
+## What happens when you insert a CD
+
+- **Clear match:** The program loads track data and cover, saves everything and ejects the CD. Then you can insert the next one.
+- **No match, or no certain one:** Nothing is saved. The program plays a sound instead. Enter artist and/or album and press Enter. If an album is found that fits in number and length of tracks, the rest runs automatically. Otherwise choose the right edition from the list and click **Save**.
+- **Not found anywhere:** Enter the titles by hand and click **Save**.
+- **Read errors:** The CD stays in the drive, and the affected track is marked in the track list and in the log. The album then appears in the **To complete** list.
+
+Under Settings, Drive, you can turn off automatic saving. There you can also choose to save unknown CDs without asking, so that you can tag them later.
+
+## Many CDs in a row: batch mode
+
+Tick **Batch mode** at the top of the main window. The program then reads every CD without asking and ejects it, even if something is unclear. When you turn it on, the tray opens if there is no CD in the drive. It stays on until you turn it off.
+
+Unclear CDs are collected in the **To complete** list. The button appears as soon as there is something in it:
+
+- **Artist and title are missing:** The music is already saved, for now under “Unknown Artist”. Click **Add track data**, search for the album and click **Write tags**. Files and folders then get the right names. You do not need the CD.
+- **Uncertain tracks:** Clean the CD and insert it again. The program recognises it and reads only these tracks again.
+
+Completed albums disappear by themselves. The list also works without batch mode and is stored as `nacharbeiten.json` next to the settings.
+
+If the program cannot write, for example because the disk is full, the CD stays in the drive and the batch stops.
+
+## Collection
+
+The **Collection** button shows all CDs in the collection folder. The search also finds parts of words in title, artist, album, genre and year. Several words narrow it down further, accents do not matter. You can also set a range of years and switch between **Albums** and **Single tracks**. You can filter by:
+
+- **Uncertain reads:** At least one track could not be read reliably or differs from all known copies.
+- **Incomplete:** Music files are missing.
+- **Duplicates:** The same CD or the same album is stored more than once.
+- **No track data:** Artist and title are still missing.
+
+The window can stay open while ripping. It only shows CDs that this program has saved or imported, because it recognises them by their `cd-info.json`.
+
+Everything is kept in an SQLite database, `sammlung.db` next to the settings. You can open it with programs such as DB Browser for SQLite, but do not change it: what counts are the `cd-info.json` files in the album folders. If you delete the database, the program rebuilds it at the next start.
+
+If the collection folder cannot be reached, for example because the NAS is off, the collection shows the last known state.
+
+**Save inventory** stores all CDs, tracks and artists as a table for Excel.
+
+**Add missing covers:** The cover is stored in every album folder as `cover.jpg` and `folder.jpg`, because players look for different names. The button adds missing files to older albums and does not change existing ones. You can set the names under Settings, Cover. If a downloaded image is larger than 600 KB, the program takes the smaller version by itself.
+
+**Duplicate CDs:** If you insert a CD that is already completely saved, you hear a warning sound and the program tells you where it is. It is not read again. If you want to read it again anyway, set “File already exists” to “Overwrite” in the settings.
+
+## Editing tags and covers
+
+Select an album in the **Collection**, or several with Ctrl and Shift, and click **Edit**. This also works with single tracks if you switch to **Single tracks** at the top.
+
+- **Fields for all:** Artist, album, year and genre apply to all selected albums. Where they differ, the field shows “‹keep›” and every album keeps its value. “‹clear›” removes year or genre. The drop-down list contains the values already in use.
+- **Tracks:** In the list you change numbers, titles and artists one by one. **Fill in** sets one artist for all tracks in the list. If you change the artist of the album, tracks with the same artist follow, guests stay.
+- **Merging several CDs:** Select them, give them all the same album name and tick **Number the CDs in this order**. The order in the list counts.
+- **Cover:** A chosen image replaces the cover of all selected albums. For a single album, the program can search the Internet.
+- **Renaming:** Files and folders are named by your pattern. Without the tick, only the tags change. If you have the same CD twice, the second one gets its own folder ending in “(2)”.
+
+**Preview** shows every change with old and new values and old and new file names. Only **Save** writes them. Afterwards, a table of the changes is stored in the collection under `PhonoCrate-Protokolle`.
+
+Album, year, genre and cover always apply to a whole album, not to single tracks. The program leaves other tags, such as composer or comment, unchanged. Mp3tag is the tool for those.
+
+## Rip to A, collect in B
+
+Under Settings, Output, there are two folders: **Save ripped CDs in** and **Collection folder**. If the second one is empty, both are the same folder. This lets you rip quickly to the local disk and keep the collection on the NAS.
+
+If the folders differ, a button to **add ripped CDs** appears in the **Collection** window as soon as something is waiting. It shows a preview and copies the CDs into the collection with verification, checksums and log. The local files stay until you delete them yourself. The program warns about CDs you already have in both cases. Neither folder may be inside the other.
+
+“Back up collection” and “Transfer to player” always start from the collection.
+
+## Backing up DVDs
+
+The **DVD** tab turns film DVDs into MP4 files and data DVDs into ISO files. When you insert a DVD, the program switches there and starts if “New DVDs are backed up immediately” is turned on. Target folder, formats and quality are under **Settings** there.
+
+- The program detects copy-protected DVDs and reports them. It does not back them up.
+- While a CD is being read or batch mode is on, DVD detection pauses. The other way round, CDs pause while a DVD is being backed up.
+- MP4 needs ffmpeg, see below.
+
+## Updates
+
+Under Settings, **Updates**, you can see whether there is a new version and what changes. **Update** downloads it from GitHub, verifies the checksum and replaces `PhonoCrate.exe`. Settings and collection stay. At startup the program points out a new version but never installs anything by itself. The program runs only once: starting it a second time brings the open window to the front.
+
+If a new version does not start, the previous one is next to it as `PhonoCrate.alt.exe`.
+
+## Formerly “CD-Ripper”
+
+Up to version 0.12.0 the program was called CD-Ripper. If the program file is still named `CD-Ripper.exe`, it becomes `PhonoCrate.exe` at the next start. Autostart and shortcuts on the desktop, in the Start menu and on the taskbar are adjusted. Create shortcuts in other places again.
+
+What already exists is still used and not moved: settings and database in `%APPDATA%\CdRipper`, the music folder `CD-Ripper`, the logs in `CD-Ripper-Protokolle` and, for backups, the file `cd-ripper-sicherung.json`. The new names in this manual apply where the old ones do not exist.
+
+## ffmpeg
+
+The free program ffmpeg converts old music formats and DVD films. It is not needed for ripping CDs. It is not part of the package:
+
+- If a suitable ffmpeg is already on the PC, the program finds and uses it. It looks next to `PhonoCrate.exe`, in the Windows search path, at winget, Chocolatey and Scoop, under `C:\ffmpeg` and in the program folders. Reduced builds without the necessary formats are ignored.
+- Otherwise one click downloads it (39 MB, just over 100 MB extracted): where it is missing, or under Settings, **Updates**. The source is the package [imageio-ffmpeg](https://pypi.org/project/imageio-ffmpeg/) with the Windows build by [gyan.dev](https://www.gyan.dev/ffmpeg/builds/). Checksum and start are verified before it replaces an older version. It is then stored in `%LOCALAPPDATA%\PhonoCrate\ffmpeg`.
+- Under **Updates** you see its version and location and whether there is a newer version of the downloaded ffmpeg. The program does not change an ffmpeg installed elsewhere.
+
+## Importing old music
+
+Brings music from older folders, such as a Bluesound Vault or a backup disk, into your collection.
+
+1. Open the **Collection** and click **Import old music**.
+2. As the target, enter the folder of the new collection, for example `\\NAS\Music\Collection`. It must not be the same as an old folder. The program remembers it.
+3. Enter one or more old folders, network paths included, and click **Create preview**. This only reads.
+4. Go through the preview. The tick decides what is included. Hover over an album to see the old and new file names.
+5. Click **Copy**.
+
+What the preview means:
+
+- **Ready:** All details are there. The album is copied, renamed and tagged. If something is missing, the program looks it up on the Internet. Existing details stay.
+- **Duplicate:** The album is already in the collection, or in a better version in one of the old folders. FLAC comes before MP3, complete before incomplete. It is neither copied nor deleted. If MP3 is turned on in the settings, existing MP3 versions are included in addition to FLAC.
+- **Unclear:** Artist, album or titles are missing and could not be found. If you tick it anyway, the album is included and appears in the **To complete** list.
+
+The **Ripped CDs** button enters the folder the program rips to. If you change the collection folder, enter the previous one here as an old folder. Checksums and logs of your ripped CDs then move along.
+
+The old folders are never changed. Every copy is read again and compared with the original. Which file went where is recorded in the collection under `PhonoCrate-Protokolle`. If you cancel, finished albums are kept, and a new run continues with the rest.
+
+**Loose songs:** Files such as `Ace of Base - Cool Summer.mp3` that do not belong to a complete album go to `Ace of Base/Single Tracks`. If tags are missing, the program takes artist and title from the file name. If the tags name an album, it looks up the right track number at MusicBrainz and puts the song into the album folder. If the same song is already in the collection, it counts as a duplicate. Only songs whose artist or title cannot be determined remain unclear.
+
+**Formats:**
+
+| Old file | In the collection |
+|---|---|
+| FLAC, MP3 | unchanged |
+| WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, verified bit by bit |
+| DSF (DSD) | FLAC at 88.2 kHz and 24 bit |
+| M4A, OGG, WMA | unchanged, or MP3 if you wish |
+| AAC | M4A without re-encoding, or MP3 if you wish |
+| Opus, Musepack | MP3 |
+
+Keeping M4A, OGG and WMA sounds better, because every further conversion costs quality. The free ffmpeg does the converting. If it is missing, a download button appears. The K-Lite Codec Pack does not replace ffmpeg: it is meant for playback. Both work side by side. Copy-protected files (M4P), audiobooks (M4B) and rare formats such as DFF are only counted in the preview.
+
+For complete FLAC copies, the program recognises the CD by its track lengths. If you insert it later, it knows that you already have it. **Verify copy** also works with these albums.
+
+## Backing up the collection
+
+Keeps a copy of the whole collection up to date on another drive. You will find it in the **Collection** window.
+
+1. Choose a folder on the other drive. If there is already something else in it, the program suggests the subfolder `Musik-Sicherung`, so that nothing gets mixed up.
+2. The program compares and shows what is new, changed or removed.
+3. **Back up now** transfers only these files and reads every copy again to verify it.
+
+Nothing is deleted: replaced and removed files go to the folder `Alte Fassungen` in the backup, sorted by date. You can empty it by hand when space runs low.
+
+A cancelled backup continues there next time. If the collection cannot be reached or is empty, nothing happens. If a striking number of files is missing, the program warns you before backing up.
+
+**Automatic backup:** Once you have backed up by hand, the program does it by itself, weekly by default. Under Settings, **Backup**, you choose daily, weekly, monthly, whenever the drive is connected, or off, and the earliest time of day.
+
+- If the drive is not there when a backup is due, it runs as soon as you connect it. If it stays away for long, the program reminds you.
+- The program has to be running. If you wish, it starts minimised with Windows.
+- Progress and result are shown at the top of the main window. Do not unplug the drive until the backup has finished there.
+- If a striking number of files is missing from the collection, it stops and asks you instead of setting them aside in the backup too.
+- No backup starts while a CD is being read.
+
+**Verify backup** reads the whole backup and compares it with the checksums in `phonocrate-sicherung.json`. This reveals damage to the disk. It is worth doing after the first backup and then once or twice a year.
+
+## Transferring to a player
+
+Brings a player with its own storage up to date with the collection, for example the Bluesound Vault. You will find it in the **Collection** window.
+
+- Only music and covers are transferred. If a track exists as FLAC and MP3, only FLAC is included, otherwise every album would appear twice in the library.
+- Next time, only new and changed files are transferred. What you remove from the collection also disappears from the player. This applies only to files the program put there itself. It never touches other files.
+- The program does not keep old versions on the player. That is what the backup is for.
+
+**How to bring the Vault up to date:**
+
+1. Bring the music from the Vault into the collection with **Import old music**.
+2. Create the preview for the Vault again. If every album now says “duplicate” and no file is reported as unreadable or unsupported, everything has been imported.
+3. Back up the collection and run **Verify backup**.
+4. To try it out, transfer to an empty subfolder on the Vault and listen to it.
+5. Only then empty the music folder on the Vault in Windows Explorer. The program deliberately does not do this itself.
+6. **Transfer to player**, then start “Reindex music collection” in the BluOS app.
+
+You will find the Vault in Explorer under “Network” or by its IP address, for example `\\192.168.1.50`. If Windows asks you to sign in, sign in as Guest. According to the manufacturer, the music is in the folder `Shared` or `Music`.
+
+## Retagging later
+
+Every album folder contains `cd-info.json` with the MusicBrainz disc ID, the FreeDB ID, the table of contents of the CD and the checksums. The disc ID is also in the tags.
+
+With **Retag** you choose an album folder. The program searches again, also by a changed artist or album. **Write tags** then updates tags, file names, folder and cover. You do not need the CD. Mp3tag can edit the files too. If you rename them there, Retag no longer finds them.
+
+## Settings
+
+All settings are in the **Settings** window. They are saved in `%APPDATA%\PhonoCrate\einstellungen.json`. If there is an `einstellungen.json` next to the EXE, that one is used instead.
+
+Placeholders for folders and file names:
+
+| Placeholder | Meaning |
+|---|---|
+| `{cdnr}` | Finished track number: 01, 02, or 101, 201 with several CDs |
+| `{nr}` | Track number without CD number |
+| `{titel}`, `{kuenstler}` | Title and artist of the track |
+| `{albumkuenstler}`, `{album}` | Artist and name of the album |
+| `{jahr}`, `{genre}` | Year, genre |
+| `{cd}`, `{cds}` | Number of the CD, number of CDs |
+| `{cdordner}` | “CD 1” with several CDs, otherwise empty |
+| `{format}` | FLAC or MP3 |
+
+A slash separates folders. For separate folders per format, use for example `{format}/{albumkuenstler}/{album} ({jahr})`.
+
+Albums with several CDs are kept in one folder, and `{cdnr}` puts the CD number first: 101, 102, 201, 202. Albums with one CD keep 01, 02. `{nr}` is already included in `{cdnr}`. With the **Numbering** switch at the top of the main window you set 01 or 101 by hand, even before inserting the CD. It applies until you change it or close the program. If you prefer subfolders “CD 1” and “CD 2”, add `/{cdordner}` to the folder and use `{nr}` in the file name.
+
+Bonus DVDs are not counted. If the CD number is missing in the track data, enter it in the main window at “CD … of …”.
+
+## Where the data comes from
+
+- MusicBrainz for track data, Cover Art Archive for covers: turned on, free, no account needed.
+- GnuDB, the successor to freedb: asked when MusicBrainz is not certain. The service requires an e-mail address. Enter it under Settings, Track data, otherwise it is skipped.
+- CUETools database for comparing checksums: turned on, no account needed. Only the table of contents of the CD is sent.
+- iTunes covers: turned off, because Apple has its own terms of use.
+
+## Is the copy free of errors?
+
+After reading, the program compares every track with the checksums of other people:
+
+- **Confirmed (n copies):** Others have read exactly the same data. The copy is free of errors.
+- **Saved, but uncertain:** The rest of the CD matches other copies, this track does not. Clean the CD and insert it again, then only this track is read again. Outside batch mode it is not ejected by itself.
+- **Not confirmed:** The database does not know this pressing. This does not point to an error.
+
+The checksums of your copy are in `cd-info.json` and in the log. To check albums already saved, without the CD: **Retag**, choose the album folder, **Verify copy**. This works with FLAC files only. If a track differs, the album goes to the **To complete** list.
+
+AccurateRip is not built in, because it requires permission from its operators.
+
+## If something does not work
+
+You can select messages with the mouse and copy them with Ctrl+C, and lines in lists with a right-click too. **Copy details** in the main window puts everything about the inserted CD on the clipboard.
+
+- The window stays empty: start with `PhonoCrate.exe --ohne-grafikkarte`.
+- A CD is not recognised: click **Read CD** and check the “Drive” field under Settings, Drive.
+
+## Building it yourself
+
+The source code is on [GitHub](https://github.com/spoa-app/phonocrate). With the .NET 10 SDK:
+
+    dotnet test tests/PhonoCrate.Tests
+    dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
+
+The tests need ffmpeg.
+
+Libraries used: Avalonia (MIT), Microsoft.Data.Sqlite (MIT), SQLite (public domain), TagLibSharp (LGPL 2.1), libsndfile (LGPL 2.1, contains LAME, mpg123 and FLAC, among others).
+
+## Licence
+
+Copyright © 2026 SPoA.app. Licensed under the EUPL, version 1.2 (`LICENSE.txt`, [versions in all EU languages](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)). The licences of the components used are in the folder `Lizenzen`.

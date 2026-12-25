@@ -28,7 +28,7 @@ public static partial class NameTemplate
     {
         var folder = BuildFolder(s, album, track, format);
         var file = Render(album.IsCompilation ? s.CompilationFilePattern : s.FilePattern, s, album, track, format);
-        if (file == "") file = track.Number.ToString("00");
+        if (file == "") file = track.ShownNumber.ToString("00");
         return Path.Combine(folder, file);
     }
 
@@ -40,7 +40,7 @@ public static partial class NameTemplate
         // Wer {cdnr}{nr} schreibt, meint 101 und nicht 10101.
         pattern = pattern.Replace("{cdnr}{nr}", "{cdnr}", StringComparison.OrdinalIgnoreCase);
         if (a.Numbering == Numbering.Plain) pattern = pattern.Replace("{cd}{nr}", "{nr}", StringComparison.OrdinalIgnoreCase);
-        var plain = t.Number.ToString("00");
+        var plain = t.ShownNumber.ToString("00");
         var withDisc = $"{a.DiscNumber}{plain}";
         // Der Umschalter soll auch bei Mustern wirken, die nur {nr} enthalten.
         var hasDisc = pattern.Contains("{cd}", StringComparison.OrdinalIgnoreCase) || pattern.Contains("{cdnr}", StringComparison.OrdinalIgnoreCase);

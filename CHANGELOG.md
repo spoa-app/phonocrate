@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.14.0 (25.12.2026)
+
+- Neu: Tags, Titelnummern und Cover direkt in der Sammlung bearbeiten, auch für mehrere Alben auf einmal. Eine Vorschau zeigt alte und neue Werte und Dateinamen, erst „Speichern“ schreibt sie. Was geändert wurde, steht im Protokollordner der Sammlung.
+- Neu: Mehrere einzeln gespeicherte CDs lassen sich zu einem Album zusammenführen und durchnummerieren.
+- Neu: Die Anleitung gibt es auch auf Englisch, Französisch, Spanisch und Maltesisch. „Anleitung öffnen“ steht unter Hilfe und Info.
+- Neu: In Listen lassen sich mehrere Zeilen auf einmal kopieren.
+
 ## 0.13.2 (25.12.2026)
 
 - Behoben: Nach dem Umbenennen blieben `CD-Ripper.exe` und `CD-Ripper.alt.exe` liegen. Das Programm räumt sie jetzt beim Start weg, auch später noch.

@@ -18,7 +18,8 @@ public sealed class CollectionWindow : Window
     private readonly TextBox _to = new() { MaxLength = 4, Width = 64 };
     private readonly ComboBox _filter = new() { ItemsSource = new[] { T("Alle CDs"), T("Unsicher gelesen"), T("Unvollständig"), T("Doppelt"), T("Ohne Titeldaten") }, SelectedIndex = 0, Width = 165 };
     private readonly SelectableTextBlock _summary = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
-    private readonly ListBox _list = new();
+    private readonly ListBox _list = new() { SelectionMode = SelectionMode.Multiple };
+    private readonly Button _edit = new() { Content = T("Bearbeiten") };
     private readonly Button _retag = new() { Content = T("Neu taggen") };
     private readonly Button _covers = new() { Content = T("Cover ergänzen") };
     private readonly Button _ripped = new() { IsVisible = false };
@@ -49,7 +50,7 @@ public sealed class CollectionWindow : Window
         _list.SelectionChanged += (_, _) => UpdateButtons();
         _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : Row(item));
         CopyText.Enable(_list, o => o is Entry { Item: var i, Track: var t }
-            ? $"{(t != null ? T($"{t.Title} – {t.Artist}, Titel {t.Number} auf ") : $"{i.Album.Artist} – ")}{i.Album.Title}{(i.Album.Year != "" ? $" ({i.Album.Year})" : "")}{Environment.NewLine}{i.Folder}" : "");
+            ? $"{(t != null ? T($"{t.Title} – {t.Artist}, Titel {Shown(i, t)} auf ") : $"{i.Album.Artist} – ")}{i.Album.Title}{(i.Album.Year != "" ? $" ({i.Album.Year})" : "")}{Environment.NewLine}{i.Folder}" : "");
         _list.DoubleTapped += (_, _) => OpenFolder();
         _folder.Click += (_, _) => OpenFolder();
         _retag.Click += async (_, _) =>
@@ -58,6 +59,8 @@ public sealed class CollectionWindow : Window
             (Owner as Window)?.Activate();
             await _model.OpenRecordAsync(item.RecordPath);
         };
+        _edit.Click += async (_, _) => await EditAsync();
+        ToolTip.SetTip(_edit, T("Tags und Cover ändern, auch für mehrere Alben oder Titel. Mit Strg oder Umschalt wählst du mehrere aus."));
         _covers.Click += async (_, _) =>
         {
             _covers.IsEnabled = false;
@@ -88,7 +91,7 @@ public sealed class CollectionWindow : Window
             Spacing = 8, Margin = new Thickness(0, 0, 0, 12),
             Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _search, sources } }, new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { limits, copies } } },
         };
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _inventory, _covers, _folder, _retag } };
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _inventory, _covers, _folder, _retag, _edit } };
         Grid.SetColumn(buttons, 1);
         var bottom = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(0, 12, 0, 0), Children = { _summary, buttons } };
         DockPanel.SetDock(top, Dock.Top);
@@ -126,8 +129,26 @@ public sealed class CollectionWindow : Window
 
     private void UpdateButtons()
     {
-        _folder.IsEnabled = _list.SelectedItem != null;
-        _retag.IsEnabled = _list.SelectedItem != null && _model.CanEdit;
+        var count = _list.SelectedItems?.Count ?? 0;
+        _folder.IsEnabled = count == 1;
+        _retag.IsEnabled = count == 1 && _model.CanEdit;
+        _edit.IsEnabled = count > 0 && _model.CanEdit && _model.Collection is { Offline: false };
+    }
+
+    /// <summary>Die markierten Zeilen in der Reihenfolge der Liste.</summary>
+    private List<Entry> Selection()
+    {
+        var chosen = _list.SelectedItems?.OfType<Entry>().ToHashSet() ?? [];
+        return (_list.ItemsSource as IEnumerable<Entry> ?? []).Where(chosen.Contains).ToList();
+    }
+
+    private async Task EditAsync()
+    {
+        var chosen = Selection();
+        if (chosen.Count == 0 || !_model.CanEdit) return;
+        var items = chosen.Select(e => e.Item).DistinctBy(i => i.RecordPath, StringComparer.OrdinalIgnoreCase).ToList();
+        var tracks = chosen[0].Track == null ? null : chosen.Select(e => (e.Item.RecordPath, e.Track!.Number)).ToHashSet();
+        await new EditWindow(_model, items, tracks).ShowDialog(this);
     }
 
     private void Fill()
@@ -140,7 +161,7 @@ public sealed class CollectionWindow : Window
         }
         var waiting = _model.Waiting;
         (_ripped.IsVisible, _ripped.Content) = (waiting > 0, waiting == 1 ? T("1 gerippte CD übernehmen") : T($"{waiting} gerippte CDs übernehmen"));
-        var selected = _list.SelectedItem as Entry;
+        var selected = Selection().Select(e => (e.Item.RecordPath, e.Track?.Number)).ToHashSet();
         var query = new SearchQuery(_search.Text ?? "", Year(_from), Year(_to));
         var chosen = collection.Items.Where(i => _filter.SelectedIndex switch
         {
@@ -167,7 +188,7 @@ public sealed class CollectionWindow : Window
             count = shown.Count == collection.Items.Count ? all : T($"{shown.Count} von {all}");
         }
         _list.ItemsSource = shown;
-        _list.SelectedItem = shown.FirstOrDefault(e => e.Item.RecordPath == selected?.Item.RecordPath && e.Track?.Number == selected.Track?.Number);
+        foreach (var e in shown.Where(e => selected.Contains((e.Item.RecordPath, e.Track?.Number)))) _list.SelectedItems!.Add(e);
         _summary.Text = collection.Items.Count == 0 ? T($"In der Sammlung ist noch keine CD: {_model.Settings.EffectiveCollectionFolder}") : count + (collection.Offline ? T(". Der Ordner der Sammlung ist nicht erreichbar, das ist der letzte bekannte Stand.") : "");
         UpdateButtons();
     }
@@ -175,6 +196,8 @@ public sealed class CollectionWindow : Window
     private static int? Year(TextBox box) => box.Text is { Length: 4 } t && int.TryParse(t, out var year) ? year : null;
 
     private static Control Row(Entry e) => e.Track is { } t ? TrackRow(e.Item, t) : AlbumRow(e.Item);
+
+    private static int Shown(CollectionItem i, TrackHit t) => i.Album.Tracks.FirstOrDefault(x => x.Number == t.Number)?.ShownNumber ?? t.Number;
 
     private static StackPanel TrackRow(CollectionItem i, TrackHit t)
     {
@@ -185,7 +208,7 @@ public sealed class CollectionWindow : Window
             Children =
             {
                 new TextBlock { Text = $"{t.Title} – {t.Artist}", FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis },
-                new TextBlock { Text = T($"{t.Seconds / 60}:{t.Seconds % 60:00}, Titel {t.Number} auf {a.Title}{(a.Year != "" ? $" ({a.Year})" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber}") : "")}"), Classes = { "hint" } },
+                new TextBlock { Text = T($"{t.Seconds / 60}:{t.Seconds % 60:00}, Titel {Shown(i, t)} auf {a.Title}{(a.Year != "" ? $" ({a.Year})" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber}") : "")}"), Classes = { "hint" } },
             },
         };
         ToolTip.SetTip(panel, i.Folder);

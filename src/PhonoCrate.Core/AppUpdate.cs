@@ -11,6 +11,9 @@ public sealed class AppUpdate(HttpClient http)
 {
     public const string Repository = "spoa-app/phonocrate";
     public const string ProjectUrl = "https://github.com/" + Repository;
+
+    /// <summary>Die Anleitung zur laufenden Version in der eingestellten Sprache.</summary>
+    public static string ManualUrl => $"{ProjectUrl}/blob/v{OnlineData.Version}/{(Texts.Language == "de" ? "LIESMICH" : "Anleitung/" + Texts.Language)}.md";
     private const string Api = "https://api.github.com/repos/" + Repository + "/releases/";
     private const string ExeName = "PhonoCrate.exe";
 

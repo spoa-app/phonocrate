@@ -141,6 +141,7 @@
         <ScrollViewer><StackPanel Classes="page">
           <SelectableTextBlock x:Name="VersionText" FontSize="18" FontWeight="SemiBold" />
           <SelectableTextBlock x:Name="PathText" TextWrapping="Wrap" FontSize="12" Opacity="0.7" />
+          <Button Content="{d:T 'Anleitung öffnen'}" Click="OpenManual" />
           <Expander Header="{d:T 'Was ist neu?'}" HorizontalAlignment="Stretch">
             <SelectableTextBlock x:Name="ChangesText" TextWrapping="Wrap" />
           </Expander>
@@ -150,6 +151,8 @@
           <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Mit „Stapelbetrieb“ liest das Programm jede CD ohne Rückfrage und wirft sie aus. Fehlen Künstler und Titel, trägst du sie später über „Nacharbeiten“ nach, ohne die CD. Sind Titel unsicher, reinige die CD und leg sie wieder ein. Dann werden nur diese Titel neu gelesen.'}" />
           <TextBlock Text="{d:T 'Sammlung'}" FontWeight="SemiBold" />
           <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Zeigt alle CDs im Ordner der Sammlung, mit Suche und Filtern für unsichere, unvollständige und doppelte CDs. Du kannst Teile von Titeln, Künstlern, Alben und Genres eingeben, auch mehrere Wörter, und die Jahre eingrenzen. Legst du eine CD ein, die du schon hast, meldet sich das Programm und liest sie nicht noch einmal.'}" />
+          <TextBlock Text="{d:T 'Tags und Cover bearbeiten'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Markiere in der „Sammlung“ ein oder mehrere Alben oder Titel und klick auf „Bearbeiten“. „‹beibehalten›“ lässt unterschiedliche Werte, wie sie sind. Die Vorschau zeigt jede Änderung, erst „Speichern“ schreibt sie.'}" />
           <TextBlock Text="{d:T 'Alte Musik übernehmen'}" FontWeight="SemiBold" />
           <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Der Knopf im Fenster „Sammlung“ liest alte Musikordner ein und zeigt eine Vorschau mit altem und neuem Namen. Erst „Kopieren“ legt die gewählten Alben im Zielordner an. Die alten Ordner bleiben unverändert.'}" />
           <TextBlock Text="{d:T 'Sammlung sichern'}" FontWeight="SemiBold" />

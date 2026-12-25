@@ -29,6 +29,7 @@ public sealed class TrackRow(int number, string length) : Observable
     public int Number => number;
     public string Length => length;
     public string? RecordingId { get; set; }
+    public int? OwnNumber { get; set; }
     public bool Selected { get => _selected; set => Set(ref _selected, value); }
     public string Title { get => _title; set => Set(ref _title, value); }
     public string Artist { get => _artist; set => Set(ref _artist, value); }
@@ -639,7 +640,7 @@ public sealed class MainModel : Observable
         Changed(nameof(SelectedAlbum));
         _cover = null;
         CoverImage = null;
-        foreach (var row in Tracks) { row.Title = T($"Titel {row.Number:00}"); row.Artist = ""; row.RecordingId = null; }
+        foreach (var row in Tracks) { row.Title = T($"Titel {row.Number:00}"); row.Artist = ""; row.RecordingId = null; row.OwnNumber = null; }
     }
 
     /// <summary>Speichert von selbst, wenn die Daten sicher sind. Sonst macht das Programm auf sich aufmerksam.</summary>
@@ -700,6 +701,7 @@ public sealed class MainModel : Observable
             row.Title = t?.Title ?? T($"Titel {row.Number:00}");
             row.Artist = t?.Artist ?? a.Artist;
             row.RecordingId = t?.RecordingId;
+            row.OwnNumber = t?.OwnNumber;
         }
         _coverTask = LoadCoverAsync(a);
     }
@@ -746,7 +748,7 @@ public sealed class MainModel : Observable
             Artist = Artist.Trim(), Title = Title.Trim(), Year = Year.Trim(), Genre = Genre.Trim(),
             DiscNumber = number, DiscCount = Math.Max(number, count),
             ReleaseId = _selected?.ReleaseId, ReleaseGroupId = _selected?.ReleaseGroupId, Numbering = _storedNumbering ?? (Numbering)NumberingIndex, Source = _selected?.Source ?? T("von Hand eingetragen"),
-            Tracks = Tracks.Select(t => new TrackInfo { Number = t.Number, Title = t.Title.Trim(), Artist = t.Artist.Trim(), RecordingId = t.RecordingId }).ToList(),
+            Tracks = Tracks.Select(t => new TrackInfo { Number = t.Number, OwnNumber = t.OwnNumber, Title = t.Title.Trim(), Artist = t.Artist.Trim(), RecordingId = t.RecordingId }).ToList(),
         };
         if (_recordPath != null) { await RetagAsync(_recordPath, album); return; }
         if (_drive == null) return;
@@ -824,6 +826,49 @@ public sealed class MainModel : Observable
         }
         catch (Exception e) { Status = T($"Taggen ging nicht: {e.Message}"); }
         finally { Busy = false; }
+    }
+
+    public sealed record AlbumChange(CollectionItem Item, AlbumInfo New);
+
+    public async Task<(Cover? Cover, string Problem)> FindCoverAsync(AlbumInfo album)
+    {
+        var problems = new List<string>();
+        var cover = await _online.FindCoverAsync(album, problems);
+        return (cover, problems.FirstOrDefault() ?? "");
+    }
+
+    /// <summary>Schreibt geänderte Tags und Cover in Alben der Sammlung.</summary>
+    /// <returns>Je Album, bei dem es nicht ging, eine Zeile.</returns>
+    public async Task<List<string>> EditAsync(IReadOnlyList<AlbumChange> changes, Cover? cover, bool rename, IProgress<int> progress)
+    {
+        Busy = true;
+        var (problems, paths, log) = (new List<string>(), new List<string>(), new List<(string, string, string, string)>());
+        var settings = Settings.ForCollection();
+        try
+        {
+            for (var i = 0; i < changes.Count; i++)
+            {
+                var c = changes[i];
+                progress.Report(i);
+                paths.Add(c.Item.RecordPath);
+                try
+                {
+                    var written = await Task.Run(() => Retagger.Write(c.Item.RecordPath, c.New, cover, settings, rename));
+                    paths.AddRange(written);
+                    log.AddRange(TagEdit.Changes(c.Item.Album, c.New).Select(f => (c.Item.Folder, f.Field, f.Old, f.New)));
+                    if (Path.GetDirectoryName(written[^1]) is { } now && now != c.Item.Folder) log.Add((c.Item.Folder, T("Ordner"), c.Item.Folder, now));
+                    if (cover != null) log.Add((c.Item.Folder, T("Cover"), "", T("ersetzt")));
+                    if (UpdateRework(() => Rework.AfterRetag(c.Item.RecordPath, written[^1], c.Item.Record.Toc, c.New)) is { Length: > 0 } problem) Status = problem.Trim();
+                }
+                catch (Exception e) { problems.Add($"{c.Item.Album.Artist} – {c.Item.Album.Title}: {e.Message}"); }
+            }
+            await Task.Run(() => TagEdit.WriteLog(settings.EffectiveTargetFolder, log));
+            await UpdateCollectionAsync([.. paths.Distinct(StringComparer.OrdinalIgnoreCase)]);
+            // Ist eines der Alben gerade im Hauptfenster offen, wären seine Angaben dort veraltet.
+            if (_recordPath != null && paths.Contains(_recordPath, StringComparer.OrdinalIgnoreCase)) { Clear(); Status = IdleText(); }
+        }
+        finally { Busy = false; }
+        return problems;
     }
 
     private void OnProgress(Progress p)
