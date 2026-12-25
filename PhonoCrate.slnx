@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PhonoCrate.App/PhonoCrate.App.csproj" />
+    <Project Path="src/PhonoCrate.Core/PhonoCrate.Core.csproj" />
+    <Project Path="src/DvdSicherung/DvdSicherung.csproj" />
+    <Project Path="src/DvdSicherung.Oberflaeche/DvdSicherung.Oberflaeche.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DvdSicherung.Tests/DvdSicherung.Tests.csproj" />
+    <Project Path="tests/PhonoCrate.Tests/PhonoCrate.Tests.csproj" />
+  </Folder>
+</Solution>

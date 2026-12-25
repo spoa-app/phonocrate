@@ -1,0 +1,363 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using Avalonia.Threading;
+using PhonoCrate.Core;
+
+namespace DvdSicherung.Oberflaeche;
+
+public abstract class Beobachtbar : INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void Melde([CallerMemberName] string? name = null) => PropertyChanged?.Invoke(this, new(name));
+
+    protected bool Setze<T>(ref T feld, T wert, [CallerMemberName] string? name = null)
+    {
+        if (EqualityComparer<T>.Default.Equals(feld, wert)) return false;
+        feld = wert;
+        Melde(name);
+        return true;
+    }
+}
+
+public sealed record TitelZeile(string Name, string Dauer, string Kapitel, string Sprachen, bool WirdGesichert)
+{
+    public double Deckkraft => WirdGesichert ? 1 : 0.55;
+}
+
+public sealed record ErgebnisZeile(string Name, string Zeit, string Zustand, bool Gut, string Meldung, IReadOnlyList<string> Hinweise, string? Ordner)
+{
+    public bool HatOrdner => Ordner != null;
+}
+
+/// <summary>Zustand der Oberfläche. Ein Hintergrundfaden beobachtet die Laufwerke und sichert nacheinander.</summary>
+public sealed class DvdModell : Beobachtbar
+{
+    private readonly string _einstellungsdatei;
+    private readonly Func<Einstellungen, IEnumerable<ILaufwerk>> _laufwerke;
+    private readonly CancellationTokenSource _ende = new();
+    private readonly AutoResetEvent _wecker = new(false);
+    private readonly Lock _sperre = new();
+    private CancellationTokenSource? _abbruch;
+    private ILaufwerk? _auftrag, _eingelegt;
+    private Task _arbeit = Task.CompletedTask;
+    private volatile Einstellungen _einstellungen;
+
+    public DvdModell(string einstellungsdatei, Func<Einstellungen, IEnumerable<ILaufwerk>>? laufwerke = null)
+    {
+        _einstellungsdatei = einstellungsdatei;
+        _laufwerke = laufwerke ?? (e => OperatingSystem.IsWindows() ? Waechter.EchteLaufwerke(e) : []);
+        try { _einstellungen = Einstellungen.Laden(einstellungsdatei); }
+        catch (Exception e) when (e is SicherungsFehler or IOException or UnauthorizedAccessException)
+        {
+            _einstellungen = new Einstellungen();
+            _stoerung = T($"Die gespeicherten Einstellungen sind nicht lesbar, es gelten die Vorgaben. {e.Message}");
+        }
+        Formular = new EinstellungenModell(_einstellungen, Uebernehmen);
+    }
+
+    public EinstellungenModell Formular { get; }
+    public ObservableCollection<TitelZeile> Titel { get; } = [];
+    public ObservableCollection<ErgebnisZeile> Ergebnisse { get; } = [];
+
+    private string _ueberschrift = T("Laufwerke werden gesucht …"), _untertitel = "", _schritt = "", _restzeit = "";
+    private string? _stoerung;
+    private double _anteil;
+    private bool _laeuft, _kannSichern, _ffmpegFehlt, _wirdInstalliert;
+
+    public string Ueberschrift { get => _ueberschrift; private set => Setze(ref _ueberschrift, value); }
+    public string Untertitel { get => _untertitel; private set => Setze(ref _untertitel, value); }
+    public string Schritt { get => _schritt; private set => Setze(ref _schritt, value); }
+    public string Restzeit { get => _restzeit; private set => Setze(ref _restzeit, value); }
+    public double Prozent { get => _anteil; private set => Setze(ref _anteil, value); }
+    public bool KannSichern { get => _kannSichern; private set => Setze(ref _kannSichern, value); }
+    public bool FfmpegFehlt { get => _ffmpegFehlt; private set => Setze(ref _ffmpegFehlt, value); }
+    public string? Stoerung { get => _stoerung; private set { if (Setze(ref _stoerung, value)) Melde(nameof(HatStoerung)); } }
+    public bool HatStoerung => Stoerung != null;
+    public bool HatTitel => Titel.Count > 0;
+    public bool HatErgebnisse => Ergebnisse.Count > 0;
+    public bool Bereit => !Laeuft;
+    public bool KannInstallieren => !_wirdInstalliert;
+    private const string InstallVorgabe = "ffmpeg herunterladen (39 MB)";
+    private string _installText = InstallVorgabe;
+    public string InstallText { get => _installText; private set => Setze(ref _installText, value); }
+    /// <summary>Solange das Hauptprogramm die Laufwerke selbst braucht, sieht die Überwachung nicht nach.</summary>
+    public Func<bool> Pausiert { get; init; } = () => false;
+    /// <summary>Eine DVD wurde eingelegt.</summary>
+    public event Action? DvdErkannt;
+    public string Zielordner => _einstellungen.ZielordnerPfad();
+
+    public bool Laeuft
+    {
+        get => _laeuft;
+        private set { if (Setze(ref _laeuft, value)) Melde(nameof(Bereit)); }
+    }
+
+    /// <summary>Der Schalter auf der Startseite wirkt sofort und wird gleich gespeichert.</summary>
+    public bool Automatik
+    {
+        get => _einstellungen.AutomatischSichern;
+        set
+        {
+            if (value == _einstellungen.AutomatischSichern) return;
+            var neu = _einstellungen.Kopie();
+            neu.AutomatischSichern = value;
+            try { neu.Speichern(_einstellungsdatei); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Stoerung = T($"Einstellung nicht gespeichert: {e.Message}"); }
+            _einstellungen = neu;
+            Formular.SetzeAutomatik(value);
+            Melde();
+        }
+    }
+
+    // ---- Aktionen aus der Oberfläche ----
+
+    public void Starten()
+    {
+        _arbeit = Task.Factory.StartNew(Arbeite, TaskCreationOptions.LongRunning);
+        PruefeFfmpeg();
+    }
+
+    public void JetztSichern()
+    {
+        if (Pausiert()) Stoerung = PauseText;
+        else Beauftrage(_eingelegt);
+    }
+    private const string PauseText = "Das Laufwerk gehört gerade den CDs: Es wird eine gelesen, oder der Stapelbetrieb ist an.";
+
+    public void IsoSichern(string pfad) => Beauftrage(new SimuliertesLaufwerk(pfad));
+    public void MeldeProblem(string text) { if (text != "") Stoerung = text; }
+    public void StoerungSchliessen() => Stoerung = null;
+
+    private void Beauftrage(ILaufwerk? laufwerk)
+    {
+        if (Laeuft || laufwerk == null) return;
+        lock (_sperre) _auftrag = laufwerk;
+        _wecker.Set();
+    }
+
+    public void Abbrechen()
+    {
+        lock (_sperre) _abbruch?.Cancel();
+        if (Laeuft) Schritt = T("Wird abgebrochen …");
+    }
+
+    public async Task Beenden()
+    {
+        _ende.Cancel();
+        _wecker.Set();
+        Abbrechen();
+        await _arbeit;
+    }
+
+    public async Task InstalliereFfmpeg()
+    {
+        if (!KannInstallieren) return;
+        _wirdInstalliert = true;
+        Melde(nameof(KannInstallieren));
+        try
+        {
+            using var http = OnlineData.CreateClient();
+            await FfmpegTool.DownloadAsync(http, new Progress<double>(a => { if (_wirdInstalliert) InstallText = T($"Wird geladen, {a * 100:0} %"); }), _ende.Token);
+            if (_einstellungen.FfmpegPfad != FfmpegTool.Automatic) WaehleFfmpeg(FfmpegTool.Automatic);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or OperationCanceledException) { Stoerung = e.Message; }
+        _wirdInstalliert = false;
+        InstallText = InstallVorgabe;
+        Melde(nameof(KannInstallieren));
+        PruefeFfmpeg();
+    }
+
+    public void WaehleFfmpeg(string pfad)
+    {
+        var neu = _einstellungen.Kopie();
+        neu.FfmpegPfad = pfad;
+        if (Uebernehmen(neu) is { } fehler) Stoerung = fehler;
+        else Formular.Lade(neu);
+    }
+
+    /// <summary>Speichert neue Einstellungen. Gibt bei Problemen den Fehlertext zurück.</summary>
+    private string? Uebernehmen(Einstellungen neu)
+    {
+        try { neu.Speichern(_einstellungsdatei); }
+        catch (Exception e) when (e is SicherungsFehler or IOException or UnauthorizedAccessException) { return e.Message; }
+        _einstellungen = neu.Kopie();
+        Melde(nameof(Automatik));
+        Melde(nameof(Zielordner));
+        PruefeFfmpeg();
+        _wecker.Set();
+        return null;
+    }
+
+    private void PruefeFfmpeg()
+    {
+        var e = _einstellungen;
+        var noetig = e.FormateVideoDvd.Any(f => f is Format.Mp4 or Format.Mkv);
+        Task.Run(() => noetig && FfmpegTool.Find(e.FfmpegPfad) == null).ContinueWith(t => Zeige(() => FfmpegFehlt = t.Result));
+    }
+
+    // ---- Hintergrund ----
+
+    private static void Zeige(Action aktion) => Dispatcher.UIThread.Post(aktion);
+
+    private void Arbeite()
+    {
+        var waechter = new Waechter(() => _laufwerke(_einstellungen), BeiNeuerDisc, t => Zeige(() => Stoerung = t));
+        var war = "";
+        while (!_ende.IsCancellationRequested)
+        {
+            ILaufwerk? auftrag;
+            lock (_sperre) (auftrag, _auftrag) = (_auftrag, null);
+            try
+            {
+                if (auftrag != null) Sichere(auftrag);
+                if (Pausiert())
+                {
+                    if (_eingelegt == null && war != PauseText)
+                    {
+                        war = PauseText;
+                        Zeige(() => (Ueberschrift, Untertitel) = (T("DVD-Erkennung pausiert"), PauseText));
+                    }
+                    _wecker.WaitOne(TimeSpan.FromSeconds(1));
+                    continue;
+                }
+                waechter.Runde(_ende.Token);
+                if (_eingelegt != null && _eingelegt.MediumKennung() == null) { _eingelegt = null; war = ""; }
+                if (_eingelegt == null)
+                {
+                    var namen = string.Join(", ", _laufwerke(_einstellungen).Select(l => l.Name));
+                    if (namen != war || war == "") ZeigeLeer(namen);
+                    war = namen;
+                }
+                else war = "";
+            }
+            catch (Exception e)
+            {
+                // Der Faden muss weiterlaufen, sonst würde keine DVD mehr erkannt.
+                Zeige(() => Stoerung = e.Message);
+            }
+            _wecker.WaitOne(TimeSpan.FromSeconds(_einstellungen.AbfrageSekunden));
+        }
+    }
+
+    private void ZeigeLeer(string namen) => Zeige(() =>
+    {
+        Titel.Clear();
+        Melde(nameof(HatTitel));
+        KannSichern = false;
+        Ueberschrift = namen == "" ? T("Kein DVD-Laufwerk gefunden") : T("Leg eine DVD ein");
+        Untertitel = namen == "" ? T("Schließ ein Laufwerk an oder sichere eine ISO-Datei.") : T($"Beobachtet: {namen}");
+    });
+
+    private void BeiNeuerDisc(ILaufwerk laufwerk)
+    {
+        _eingelegt = laufwerk;
+        Zeige(() => { Ueberschrift = T("Disc wird gelesen …"); Untertitel = laufwerk.Name; KannSichern = false; Titel.Clear(); Melde(nameof(HatTitel)); });
+        DiscAuskunft a;
+        try { a = DiscAuskunft.Lesen(laufwerk); }
+        catch (Exception e) when (e is SicherungsFehler or IOException or UnauthorizedAccessException)
+        {
+            Zeige(() => { Ueberschrift = T("Disc nicht lesbar"); Untertitel = e.Message; });
+            return;
+        }
+        var dvd = a.Art == MedienArt.Dvd;
+        Zeige(() => ZeigeDisc(laufwerk, a));
+        if (dvd && _einstellungen.AutomatischSichern && !_ende.IsCancellationRequested) Sichere(laufwerk);
+    }
+
+    private void ZeigeDisc(ILaufwerk laufwerk, DiscAuskunft a)
+    {
+        if (a.Art != MedienArt.Dvd)
+        {
+            Ueberschrift = a.Art switch { MedienArt.Cd => T("Das ist eine CD"), MedienArt.BluRay => T("Das ist eine Blu-ray"), _ => T("Disc nicht erkannt") };
+            Untertitel = a.Art == MedienArt.Cd ? T("Audio-CDs liest der Reiter „CD“.") : T("Hier lassen sich nur DVDs sichern.");
+            return;
+        }
+        Ueberschrift = a.Bezeichnung;
+        Untertitel = T($"{(a.IstVideo ? T("Film-DVD") : T("Daten-DVD"))} in {laufwerk.Name}, {Groesse(a.Groesse)}")
+            + (a.Geschuetzt ? T(". Kopiergeschützt, wird nicht gesichert.") : a.IstVideo ? "" : T($", {a.Dateien} Dateien"));
+        KannSichern = !a.Geschuetzt;
+        DvdErkannt?.Invoke();
+        // Die Mindestlänge gilt nur für Filmdateien. Sind alle Titel kürzer, wird der längste gesichert.
+        var filme = _einstellungen.FormateVideoDvd.Any(f => f is Format.Mp4 or Format.Mkv);
+        var grenze = Math.Min(_einstellungen.FilmMindestlaengeSekunden, a.Titel.Select(t => t.Dauer.TotalSeconds).DefaultIfEmpty().Max());
+        foreach (var t in a.Titel)
+            // D2 statt 00, damit der DVD-Titel anders übersetzt werden kann als ein CD-Titel.
+            Titel.Add(new(T($"Titel {t.Nummer:D2}"), $"{t.Dauer:h\\:mm\\:ss}", t.Kapitel.Count == 1 ? T("1 Kapitel") : T($"{t.Kapitel.Count} Kapitel"),
+                string.Join(", ", t.Tonspuren.Select(s => s.Sprache ?? "?").Distinct()), !filme || t.Dauer.TotalSeconds >= grenze));
+        Melde(nameof(HatTitel));
+    }
+
+    private void Sichere(ILaufwerk laufwerk)
+    {
+        using var abbruch = CancellationTokenSource.CreateLinkedTokenSource(_ende.Token);
+        lock (_sperre) _abbruch = abbruch;
+        Zeige(() => { Laeuft = true; Prozent = 0; Schritt = T("Vorbereiten"); Restzeit = ""; });
+        try
+        {
+            var ergebnis = new Sicherer(_einstellungen, new Melder(this)).Sichern(laufwerk, abbruch.Token);
+            Zeige(() => Eintragen(laufwerk, ergebnis));
+            string[] zeilen = [$"{laufwerk.Name}: {ergebnis.Status}: {ergebnis.Meldung}", .. ergebnis.Hinweise.Select(h => T("  Hinweis: ") + h), .. ergebnis.Pfade.Select(p => "  " + p)];
+            if (Protokoll.Schreiben(_einstellungen, zeilen) is { } fehler) Zeige(() => Stoerung = fehler);
+        }
+        finally
+        {
+            lock (_sperre) _abbruch = null;
+            Zeige(() => { Laeuft = false; Schritt = ""; Restzeit = ""; });
+        }
+    }
+
+    private void Eintragen(ILaufwerk laufwerk, Ergebnis e)
+    {
+        var erster = e.Pfade.FirstOrDefault();
+        var name = erster != null ? Path.GetFileName(Path.GetDirectoryName(erster))! : laufwerk == _eingelegt ? Ueberschrift : Path.GetFileName(laufwerk.Name);
+        Ergebnisse.Insert(0, new(name, T($"{DateTime.Now:HH:mm} Uhr"), Zustand(e.Status), e.Erfolgreich, e.Meldung, e.Hinweise,
+            erster != null ? Path.GetDirectoryName(erster) : null));
+        Melde(nameof(HatErgebnisse));
+    }
+
+    private static string Zustand(Status s) => s switch
+    {
+        Status.Gesichert => T("Gesichert"),
+        Status.TeilweiseGesichert => T("Teilweise gesichert"),
+        Status.MitLesefehlernGesichert => T("Mit Lesefehlern gesichert"),
+        Status.BereitsGesichert => T("Schon vorhanden"),
+        Status.Kopiergeschuetzt => T("Kopiergeschützt"),
+        Status.KeineDvd => T("Keine DVD"),
+        Status.Abgebrochen => T("Abgebrochen"),
+        _ => T("Fehlgeschlagen"),
+    };
+
+    private static string Groesse(long b) => b >= 1_000_000_000 ? T($"{b / 1e9:0.0} GB") : T($"{b / 1e6:0.0} MB");
+
+    /// <summary>Gibt den Fortschritt höchstens zehnmal je Sekunde weiter und schätzt die Restzeit.</summary>
+    private sealed class Melder(DvdModell modell) : IProgress<Fortschritt>
+    {
+        private readonly Stopwatch _uhr = new();
+        private string _schritt = "";
+        private TimeSpan _letzte;
+
+        public void Report(Fortschritt f)
+        {
+            if (f.Schritt != _schritt) { _schritt = f.Schritt; _uhr.Restart(); _letzte = TimeSpan.FromSeconds(-1); }
+            var jetzt = _uhr.Elapsed;
+            if (jetzt - _letzte < TimeSpan.FromMilliseconds(100) && f.Anteil < 1) return;
+            _letzte = jetzt;
+            var rest = f.Anteil > 0.01 && jetzt.TotalSeconds > 5 ? jetzt * ((1 - f.Anteil) / f.Anteil) : (TimeSpan?)null;
+            var text = rest switch
+            {
+                null => "",
+                { TotalMinutes: < 1 } => T("noch unter 1 Minute"),
+                { TotalMinutes: < 1.5 } => T("noch etwa 1 Minute"),
+                { TotalMinutes: < 90 } r => T($"noch etwa {r.TotalMinutes:0} Minuten"),
+                { } r => T($"noch etwa {r.TotalHours:0.0} Stunden"),
+            };
+            Zeige(() =>
+            {
+                if (modell._abbruch?.IsCancellationRequested == true) return;
+                modell.Schritt = f.Schritt; modell.Prozent = f.Anteil * 100; modell.Restzeit = text;
+            });
+        }
+    }
+}

@@ -1,0 +1,220 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Templates;
+using Avalonia.Layout;
+using Avalonia.Media;
+using PhonoCrate.Core;
+using DvdSicherung.Oberflaeche;
+
+namespace PhonoCrate.App;
+
+/// <summary>Alle gespeicherten CDs mit Suche und Filtern. Bleibt beim Rippen offen.</summary>
+public sealed class CollectionWindow : Window
+{
+    private readonly MainModel _model;
+    private readonly TextBox _search = new() { PlaceholderText = T("Suchen, auch Wortteile: Titel, Künstler, Album, Genre, Jahr") };
+    private readonly ComboBox _view = new() { ItemsSource = new[] { T("Alben"), T("Einzelne Titel") }, SelectedIndex = 0, Width = 140 };
+    private readonly TextBox _from = new() { MaxLength = 4, Width = 64 };
+    private readonly TextBox _to = new() { MaxLength = 4, Width = 64 };
+    private readonly ComboBox _filter = new() { ItemsSource = new[] { T("Alle CDs"), T("Unsicher gelesen"), T("Unvollständig"), T("Doppelt"), T("Ohne Titeldaten") }, SelectedIndex = 0, Width = 165 };
+    private readonly SelectableTextBlock _summary = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+    private readonly ListBox _list = new();
+    private readonly Button _retag = new() { Content = T("Neu taggen") };
+    private readonly Button _covers = new() { Content = T("Cover ergänzen") };
+    private readonly Button _ripped = new() { IsVisible = false };
+    private readonly Button _inventory = new() { Content = T("Inventar speichern") };
+    private readonly Button _import = new() { Content = T("Alte Musik übernehmen") };
+    private readonly Button _backup = new() { Content = T("Sammlung sichern") };
+    private readonly Button _player = new() { Content = T("Auf Player übertragen") };
+    private readonly Button _folder = new() { Content = T("Ordner öffnen") };
+
+    /// <summary>Eine Zeile: ein Album oder ein einzelner Titel daraus.</summary>
+    private sealed record Entry(CollectionItem Item, TrackHit? Track);
+
+    public CollectionWindow(MainModel model)
+    {
+        _model = model;
+        Title = T("Sammlung");
+        Width = 960;
+        Height = 600;
+        MinWidth = 920;
+        MinHeight = 320;
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
+
+        _search.TextChanged += (_, _) => Fill();
+        _from.TextChanged += (_, _) => Fill();
+        _to.TextChanged += (_, _) => Fill();
+        _view.SelectionChanged += (_, _) => Fill();
+        _filter.SelectionChanged += (_, _) => Fill();
+        _list.SelectionChanged += (_, _) => UpdateButtons();
+        _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : Row(item));
+        CopyText.Enable(_list, o => o is Entry { Item: var i, Track: var t }
+            ? $"{(t != null ? T($"{t.Title} – {t.Artist}, Titel {t.Number} auf ") : $"{i.Album.Artist} – ")}{i.Album.Title}{(i.Album.Year != "" ? $" ({i.Album.Year})" : "")}{Environment.NewLine}{i.Folder}" : "");
+        _list.DoubleTapped += (_, _) => OpenFolder();
+        _folder.Click += (_, _) => OpenFolder();
+        _retag.Click += async (_, _) =>
+        {
+            if (_list.SelectedItem is not Entry { Item: var item } || !_model.CanEdit) return;
+            (Owner as Window)?.Activate();
+            await _model.OpenRecordAsync(item.RecordPath);
+        };
+        _covers.Click += async (_, _) =>
+        {
+            _covers.IsEnabled = false;
+            _summary.Text = await _model.CompleteCoversAsync();
+            _covers.IsEnabled = true;
+        };
+        _ripped.Click += (_, _) => ImportWindow.Open(_model, (Window)Owner!, true);
+        ToolTip.SetTip(_ripped, T("Kopiert gerippte CDs, die noch nicht in der Sammlung sind, nach einer Vorschau dorthin"));
+        _import.Click += (_, _) => ImportWindow.Open(_model, (Window)Owner!);
+        _backup.Click += (_, _) => BackupWindow.Open(_model, (Window)Owner!, false);
+        _player.Click += (_, _) => BackupWindow.Open(_model, (Window)Owner!, true);
+        _inventory.Click += async (_, _) => await SaveInventoryAsync();
+        ToolTip.SetTip(_import, T("Alte Musikordner einlesen, Vorschau ansehen und in die Sammlung kopieren"));
+        ToolTip.SetTip(_player, T("Bringt zum Beispiel den Bluesound Vault auf den Stand der Sammlung"));
+        ToolTip.SetTip(_backup, T("Geprüfte Kopie der ganzen Sammlung auf einer anderen Festplatte anlegen oder aktualisieren"));
+        ToolTip.SetTip(_inventory, T("Alle CDs, Titel und Künstler als Tabelle für Excel"));
+        ToolTip.SetTip(_covers, T($"Legt in jedem Album das vorhandene Cover auch unter den fehlenden Namen ab: {string.Join(", ", _model.Settings.CoverFileNames)}"));
+        ToolTip.SetTip(_retag, T("Öffnet das Album im Hauptfenster, auch zum Prüfen der Kopie"));
+
+        var sources = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _ripped, _import } };
+        Grid.SetColumn(sources, 1);
+        var copies = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _player, _backup } };
+        Grid.SetColumn(copies, 1);
+        static TextBlock Label(string text) => new() { Text = text, VerticalAlignment = VerticalAlignment.Center };
+        var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _view, _filter, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
+        var top = new StackPanel
+        {
+            Spacing = 8, Margin = new Thickness(0, 0, 0, 12),
+            Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _search, sources } }, new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { limits, copies } } },
+        };
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _inventory, _covers, _folder, _retag } };
+        Grid.SetColumn(buttons, 1);
+        var bottom = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(0, 12, 0, 0), Children = { _summary, buttons } };
+        DockPanel.SetDock(top, Dock.Top);
+        DockPanel.SetDock(bottom, Dock.Bottom);
+        Content = new DockPanel { Margin = new Thickness(16), Children = { top, bottom, _list } };
+
+        _model.CollectionChanged += Fill;
+        _model.PropertyChanged += OnModelChanged;
+        Closed += (_, _) => { _model.CollectionChanged -= Fill; _model.PropertyChanged -= OnModelChanged; };
+        Opened += (_, _) =>
+        {
+            // Wie breit die Knöpfe sind, hängt von der Sprache ab.
+            limits.Measure(Size.Infinity);
+            copies.Measure(Size.Infinity);
+            MinWidth = Math.Max(MinWidth, limits.DesiredSize.Width + copies.DesiredSize.Width + 48);
+            Width = Math.Max(Width, MinWidth);
+        };
+        Fill();
+    }
+
+    private async Task SaveInventoryAsync()
+    {
+        if (_model.Collection is not { } collection) return;
+        var choice = await StorageProvider.SpeichernAsync(new Avalonia.Platform.Storage.FilePickerSaveOptions { Title = T("Inventar speichern"), SuggestedFileName = T($"Inventar {DateTime.Now:yyyy-MM-dd}.csv"), DefaultExtension = "csv" });
+        if (choice.Problem != "") _summary.Text = choice.Problem;
+        if (choice.Pfad is not { } path) return;
+        try { collection.SaveInventory(path); _summary.Text = T("Inventar gespeichert."); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _summary.Text = T($"Nicht gespeichert: {e.Message}"); }
+    }
+
+    private void OnModelChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MainModel.CanEdit)) UpdateButtons();
+    }
+
+    private void UpdateButtons()
+    {
+        _folder.IsEnabled = _list.SelectedItem != null;
+        _retag.IsEnabled = _list.SelectedItem != null && _model.CanEdit;
+    }
+
+    private void Fill()
+    {
+        if (_model.Collection is not { } collection)
+        {
+            _summary.Text = T("Die Sammlung wird durchsucht …");
+            UpdateButtons();
+            return;
+        }
+        var waiting = _model.Waiting;
+        (_ripped.IsVisible, _ripped.Content) = (waiting > 0, waiting == 1 ? T("1 gerippte CD übernehmen") : T($"{waiting} gerippte CDs übernehmen"));
+        var selected = _list.SelectedItem as Entry;
+        var query = new SearchQuery(_search.Text ?? "", Year(_from), Year(_to));
+        var chosen = collection.Items.Where(i => _filter.SelectedIndex switch
+        {
+            1 => i.BadTracks.Count > 0, 2 => i.Incomplete, 3 => i.Duplicate, 4 => i.Album.IsUnknown, _ => true,
+        });
+        List<Entry> shown;
+        string count;
+        if (_view.SelectedIndex == 1)
+        {
+            const int limit = 1000;
+            var byPath = chosen.ToDictionary(i => i.RecordPath, StringComparer.OrdinalIgnoreCase);
+            // Der Filter greift erst nach der Datenbank, deshalb dann alle Treffer holen.
+            var hits = collection.FindTracks(query, _filter.SelectedIndex > 0 ? int.MaxValue : limit + 1).Where(h => byPath.ContainsKey(h.RecordPath)).ToList();
+            shown = hits.Take(limit).Select(h => new Entry(byPath[h.RecordPath], h)).ToList();
+            count = hits.Count > limit ? T($"Die ersten {limit} Titel, grenze die Suche weiter ein") : hits.Count == 1 ? T("1 Titel") : T($"{hits.Count} Titel");
+        }
+        else
+        {
+            var matches = query.IsEmpty ? null : collection.FindAlbums(query);
+            shown = chosen.Where(i => matches == null || matches.Contains(i.RecordPath))
+                .OrderBy(i => i.Album.Artist, StringComparer.CurrentCultureIgnoreCase).ThenBy(i => i.Album.Year).ThenBy(i => i.Album.Title, StringComparer.CurrentCultureIgnoreCase).ThenBy(i => i.Album.DiscNumber)
+                .Select(i => new Entry(i, null)).ToList();
+            var all = collection.Items.Count == 1 ? T("1 CD") : T($"{collection.Items.Count} CDs");
+            count = shown.Count == collection.Items.Count ? all : T($"{shown.Count} von {all}");
+        }
+        _list.ItemsSource = shown;
+        _list.SelectedItem = shown.FirstOrDefault(e => e.Item.RecordPath == selected?.Item.RecordPath && e.Track?.Number == selected.Track?.Number);
+        _summary.Text = collection.Items.Count == 0 ? T($"In der Sammlung ist noch keine CD: {_model.Settings.EffectiveCollectionFolder}") : count + (collection.Offline ? T(". Der Ordner der Sammlung ist nicht erreichbar, das ist der letzte bekannte Stand.") : "");
+        UpdateButtons();
+    }
+
+    private static int? Year(TextBox box) => box.Text is { Length: 4 } t && int.TryParse(t, out var year) ? year : null;
+
+    private static Control Row(Entry e) => e.Track is { } t ? TrackRow(e.Item, t) : AlbumRow(e.Item);
+
+    private static StackPanel TrackRow(CollectionItem i, TrackHit t)
+    {
+        var a = i.Album;
+        var panel = new StackPanel
+        {
+            Spacing = 2,
+            Children =
+            {
+                new TextBlock { Text = $"{t.Title} – {t.Artist}", FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis },
+                new TextBlock { Text = T($"{t.Seconds / 60}:{t.Seconds % 60:00}, Titel {t.Number} auf {a.Title}{(a.Year != "" ? $" ({a.Year})" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber}") : "")}"), Classes = { "hint" } },
+            },
+        };
+        ToolTip.SetTip(panel, i.Folder);
+        return panel;
+    }
+
+    private static StackPanel AlbumRow(CollectionItem i)
+    {
+        var a = i.Album;
+        var name = a.IsUnknown ? a.Title : $"{a.Artist} – {a.Title}{(a.Year != "" ? $" ({a.Year})" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber} von {a.DiscCount}") : "")}";
+        var formats = string.Join(T(" und "), i.Formats.Order().Select(f => f[1..].ToUpperInvariant()));
+        var facts = T($"{i.TrackCount} Titel{(formats != "" ? $", {formats}" : "")}, {(i.Record.ImportedFrom != "" ? T("übernommen") : T("gespeichert"))} am {i.Record.SavedAt:dd.MM.yyyy}")
+                    + (i.Record.Approximate ? "" : ", ")
+                    + (i.Record.Approximate ? "" : i is { Confirmed: 0, Record.ImportedFrom: not "" } ? T("Kopie noch nicht geprüft") : i.Confirmed == i.TrackCount ? T("alle Titel bestätigt") : T($"{i.Confirmed} von {i.TrackCount} Titeln bestätigt"));
+        var hints = new List<string>();
+        if (i.BadTracks.Count > 0) hints.Add(T($"Titel {string.Join(", ", i.BadTracks)} unsicher gelesen"));
+        if (i.Incomplete) hints.Add(T("Es fehlen Musikdateien"));
+        if (i.Duplicate) hints.Add(T("Mehrfach vorhanden"));
+        if (a.IsUnknown) hints.Add(T("Künstler und Titel fehlen"));
+        var panel = new StackPanel { Spacing = 2 };
+        panel.Children.Add(new TextBlock { Text = name, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
+        panel.Children.Add(new TextBlock { Text = facts, Classes = { "hint" } });
+        if (hints.Count > 0) panel.Children.Add(new TextBlock { Text = string.Join(". ", hints) + ".", TextWrapping = TextWrapping.Wrap });
+        ToolTip.SetTip(panel, i.Folder);
+        return panel;
+    }
+
+    private void OpenFolder()
+    {
+        if (_list.SelectedItem is Entry { Item: var item }) _model.ShowFolder(item.Folder);
+    }
+}

@@ -1,0 +1,877 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Text.Json;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
+using PhonoCrate.Core;
+
+namespace PhonoCrate.App;
+
+public abstract class Observable : INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void Changed([CallerMemberName] string? name = null) => PropertyChanged?.Invoke(this, new(name));
+    protected bool Set<T>(ref T field, T value, [CallerMemberName] string? name = null)
+    {
+        if (EqualityComparer<T>.Default.Equals(field, value)) return false;
+        field = value;
+        Changed(name);
+        return true;
+    }
+}
+
+public sealed class TrackRow(int number, string length) : Observable
+{
+    private bool _selected = true;
+    private string _title = "", _artist = "", _state = "";
+    private double _fraction;
+    public int Number => number;
+    public string Length => length;
+    public string? RecordingId { get; set; }
+    public bool Selected { get => _selected; set => Set(ref _selected, value); }
+    public string Title { get => _title; set => Set(ref _title, value); }
+    public string Artist { get => _artist; set => Set(ref _artist, value); }
+    public string State { get => _state; set => Set(ref _state, value); }
+    public double Fraction { get => _fraction; set => Set(ref _fraction, value); }
+}
+
+public sealed class MainModel : Observable
+{
+    private readonly HttpClient _http = OnlineData.CreateClient(Program.DemoMode ? new Demo.Handler() : null);
+    private readonly SimulatedDrive _demoDrive = new(Program.DemoUnknown ? Demo.UnknownToc : Demo.Toc);
+    private readonly DiscWatcher _watcher;
+    private readonly OnlineData _online;
+    private readonly DispatcherTimer _timer;
+    private IDiscDrive? _drive;
+    private Toc? _toc;
+    private bool _checking;
+    private CancellationTokenSource? _loading, _ripping;
+    private Cover? _cover;
+    private Task _coverTask = Task.CompletedTask;
+    /// <summary>Gesetzt, wenn statt einer CD ein gespeichertes Album zum Taggen geöffnet ist.</summary>
+    private string? _recordPath;
+    private bool _searching;
+    private Task<ChecksumDatabase?> _checksums = Task.FromResult<ChecksumDatabase?>(null);
+    private string _checksumProblem = "";
+    private bool _checksumsUnreachable;
+    private int _numbering;
+    /// <summary>Beim Nachholen einzelner Titel gilt die Nummerierung, mit der das Album gespeichert wurde.</summary>
+    private Numbering? _storedNumbering;
+    private int _batchCount;
+    public ReworkList Rework { get; }
+
+    /// <summary>Jede CD wird ohne Rückfrage gelesen und ausgeworfen.</summary>
+    public bool BatchMode
+    {
+        get => Settings.BatchMode;
+        set
+        {
+            if (Settings.BatchMode == value) return;
+            Settings.BatchMode = value;
+            _batchCount = 0;
+            Changed();
+            if (_toc == null) Status = IdleText();
+            try { Settings.Save(Program.SettingsPath); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Status = T($"Einstellung nicht gespeichert: {e.Message}"); }
+            if (value) _ = OpenTrayAsync();
+        }
+    }
+
+    /// <summary>Alle gespeicherten CDs, null solange noch gesucht wird.</summary>
+    public Collection? Collection { get; private set; }
+    /// <summary>Gerippte CDs, wenn sie in einem anderen Ordner liegen als die Sammlung, sonst null.</summary>
+    public Collection? Ripped { get; private set; }
+    /// <summary>Gerippte CDs, die noch nicht in der Sammlung sind.</summary>
+    public int Waiting => Collection != null && Ripped != null ? Collection.MissingFrom(Ripped).Count : 0;
+    public event Action? CollectionChanged;
+    private Task _scan = Task.CompletedTask;
+    private readonly CollectionDatabase _database = new(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "sammlung.db"));
+
+    /// <summary>Durchsucht die Sammlung und den Ordner der gerippten CDs im Hintergrund.</summary>
+    public void ScanCollection() => _scan = Scan();
+
+    private async Task Scan()
+    {
+        var (root, rips, separate) = (Settings.EffectiveCollectionFolder, Settings.EffectiveTargetFolder, Settings.HasOwnCollection);
+        var (found, ripped) = await Task.Run(() => (PhonoCrate.Core.Collection.Scan(root, _database), separate ? PhonoCrate.Core.Collection.Scan(rips, _database) : null));
+        if (root != Settings.EffectiveCollectionFolder || rips != Settings.EffectiveTargetFolder) return;
+        (Collection, Ripped) = (found, ripped);
+        CollectionChanged?.Invoke();
+    }
+
+    /// <summary>Nimmt neue und geänderte Alben auf.</summary>
+    private async Task UpdateCollectionAsync(params string[] recordPaths)
+    {
+        // Eine laufende Suche könnte sonst den alten Stand zurückbringen.
+        await _scan;
+        foreach (var group in recordPaths.GroupBy(p => Ripped == null || Settings.IsInCollection(p)))
+            (group.Key ? Collection : Ripped)?.Update(group);
+        CollectionChanged?.Invoke();
+    }
+
+    public async Task<Collection> GetCollectionAsync()
+    {
+        await _scan;
+        return Collection ?? PhonoCrate.Core.Collection.Scan("");
+    }
+
+    /// <summary>Nach einem Wechsel der Ordner von vorn durchsuchen.</summary>
+    private void RescanCollection()
+    {
+        (Collection, Ripped) = (null, null);
+        ScanCollection();
+        CollectionChanged?.Invoke();
+    }
+
+    /// <summary>Stellt den Ordner der Sammlung um. Leer heißt: im selben Ordner wie die gerippten CDs.</summary>
+    /// <returns>Das Problem oder ein leerer Text.</returns>
+    public string SetCollectionFolder(string folder)
+    {
+        folder = folder.Trim().Trim('"');
+        if (folder == Settings.CollectionFolder) return "";
+        var trial = Settings.Clone();
+        trial.CollectionFolder = folder;
+        if (trial.CheckFolders() is { Length: > 0 } problem) return problem;
+        problem = Change(s => s.CollectionFolder = folder);
+        RescanCollection();
+        return problem;
+    }
+
+    /// <summary>Ändert einzelne Einstellungen außerhalb des Einstellungsfensters.</summary>
+    public string Change(Action<Settings> change)
+    {
+        change(Settings);
+        try { Settings.Save(Program.SettingsPath); return ""; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return T($"Einstellung nicht gespeichert: {e.Message}"); }
+    }
+
+    public Importer CreateImporter() => new(_online, Settings.ForCollection());
+
+    /// <summary>Ein altes Album ist kopiert. Ohne Titeldaten kommt es auf die Liste zum Nacharbeiten.</summary>
+    public void OnImported(Importer.Copied c)
+    {
+        var problem = UpdateRework(() => Rework.AfterRip(c.Album.Toc, c.Album.Album, c.Result));
+        if (problem != "") Status = problem.Trim();
+        _ = UpdateCollectionAsync(c.Result.Folders.Select(f => AlbumRecord.PathFor(f, c.Album.Toc)).ToArray());
+    }
+
+    public void ShowFolder(string folder)
+    {
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(folder) { UseShellExecute = true }); }
+        catch (Exception e) { Status = T($"Ordner lässt sich nicht öffnen: {e.Message}"); }
+    }
+
+    /// <summary>Öffnet die Schublade für die erste CD des Stapels. Liegt schon eine CD im Laufwerk, bleibt sie zu.</summary>
+    private async Task OpenTrayAsync()
+    {
+        // Die regelmäßige Abfrage der Laufwerke erst zu Ende laufen lassen.
+        while (_checking) await Task.Delay(100);
+        if (_toc != null || Busy || !BatchMode) return;
+        try
+        {
+            await Task.Run(() =>
+            {
+                var drives = FindDrives().ToList();
+                if (drives.All(d => d.MediaState() == null)) drives.FirstOrDefault()?.Eject();
+            });
+        }
+        // Nicht jedes Laufwerk kann das, zum Beispiel ohne Schublade. Einlegen geht trotzdem.
+        catch (IOException) { }
+    }
+
+    /// <summary>Ergänzt fehlende Coverdateien in allen gespeicherten Alben.</summary>
+    public async Task<string> CompleteCoversAsync()
+    {
+        if (Collection == null) return "";
+        var (folders, settings) = (Collection.Items.Concat(Ripped?.Items ?? []).Select(i => i.Folder).ToList(), Settings.Clone());
+        var (added, failed) = await Task.Run(() => CoverFiles.Complete(folders, settings));
+        return (added == 0 ? T("Keine Cover zu ergänzen.") : added == 1 ? T("Cover in 1 Ordner ergänzt.") : T($"Cover in {added} Ordnern ergänzt."))
+               + (failed > 0 ? T($" In {failed} Ordnern ging es nicht.") : "");
+    }
+
+    public string ReworkText => T($"Nacharbeiten ({Rework.Entries.Count})");
+    public bool HasRework => Rework.Entries.Count > 0;
+    public void ReworkChanged() { Changed(nameof(ReworkText)); Changed(nameof(HasRework)); }
+
+    /// <summary>0 automatisch, 1 ohne CD-Nummer, 2 mit CD-Nummer. Gilt, bis du es änderst oder das Programm beendest.</summary>
+    public int NumberingIndex { get => _numbering; set { if (value >= 0) Set(ref _numbering, value); } }
+    public bool IsStored => _recordPath != null;
+
+    /// <summary>Das Programm braucht eine Entscheidung oder ist mit Problemen fertig.</summary>
+    public event Action? AttentionNeeded;
+    public event Action? Finished;
+    /// <summary>Nur ein Warnton, ohne das Fenster nach vorn zu holen.</summary>
+    public event Action? AttentionSound;
+    public string SaveText => _recordPath != null ? T("Tags schreiben") : T("Speichern");
+
+    private string _status = "", _discText = "", _artist = "", _title = "", _year = "", _genre = "", _discNumber = "1", _discCount = "1";
+    private AlbumInfo? _selected;
+    private Bitmap? _coverImage;
+    private bool _busy;
+
+    public Settings Settings { get; private set; }
+    public ObservableCollection<TrackRow> Tracks { get; } = [];
+    public ObservableCollection<AlbumInfo> Albums { get; } = [];
+    public string WindowTitle => $"PhonoCrate {OnlineData.Version}{(Program.DemoMode ? T(" (Demo)") : "")}";
+    public string Status
+    {
+        get => _status;
+        set
+        {
+            // Angehängtes gehört noch zur Meldung davor.
+            if (_status == "" || !value.StartsWith(_status)) _keepStatus = false;
+            Set(ref _status, value);
+        }
+    }
+    /// <summary>Das Ergebnis bleibt stehen, auch wenn die CD schon draußen ist.</summary>
+    private bool _keepStatus;
+    private void ShowResult(string text) => (Status, _keepStatus) = (text, true);
+    public string DiscText { get => _discText; set => Set(ref _discText, value); }
+    public string Artist { get => _artist; set => Set(ref _artist, value); }
+    public string Title { get => _title; set => Set(ref _title, value); }
+    public string Year { get => _year; set => Set(ref _year, value); }
+    public string DiscNumber { get => _discNumber; set => Set(ref _discNumber, value); }
+    public string DiscCount { get => _discCount; set => Set(ref _discCount, value); }
+    public string Genre { get => _genre; set => Set(ref _genre, value); }
+    public Bitmap? CoverImage { get => _coverImage; private set { Set(ref _coverImage, value); Changed(nameof(NoCover)); } }
+    public bool NoCover => _coverImage == null;
+    public bool Busy
+    {
+        get => _busy;
+        private set { Set(ref _busy, value); Changed(nameof(CanEdit)); Changed(nameof(HasDisc)); Changed(nameof(CanRead)); }
+    }
+    public bool CanEdit => !_busy;
+    /// <summary>Wird gerade eine DVD gelesen? Dann bleibt das Laufwerk in Ruhe.</summary>
+    public Func<bool> DriveInUse { get; set; } = () => false;
+    /// <summary>Wird aus dem Hintergrund abgefragt.</summary>
+    public bool NeedsDrive => _busy || Settings.BatchMode;
+    public bool CanRead => !_busy;
+    public bool HasDisc => !_busy && _toc != null;
+    public bool NoDisc => _toc == null;
+    public bool HasChoice => Albums.Count > 1;
+    public string LastFolder { get; private set; } = "";
+
+    public AlbumInfo? SelectedAlbum
+    {
+        get => _selected;
+        set { if (Set(ref _selected, value) && value != null) Show(value); }
+    }
+
+    public MainModel()
+    {
+        try { Settings = Settings.Load(Program.SettingsPath); }
+        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+        {
+            Settings = new Settings();
+            _settingsProblem = T($"Einstellungen nicht lesbar, es gelten die Standardwerte: {e.Message}");
+        }
+        Texts.Use(Settings.Language);
+        Rework = new ReworkList(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "nacharbeiten.json"));
+        _online = new OnlineData(_http, () => Settings);
+        _watcher = new DiscWatcher(FindDrives);
+        _watcher.Inserted += (d, t) => Dispatcher.UIThread.Post(() => OnInserted(d, t));
+        _watcher.Removed += d => Dispatcher.UIThread.Post(() => OnRemoved(d));
+        _watcher.Ignored += (d, m) => Dispatcher.UIThread.Post(() =>
+        {
+            if (_toc != null) return;
+            Status = T($"Laufwerk {d.Name}: {m}");
+            if (BatchMode) AttentionNeeded?.Invoke();
+        });
+        _timer = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => { if (Settings.WatchDrives || BatchMode) Check(); });
+        Status = _settingsProblem ?? IdleText();
+        if (Settings.Migrated)
+        {
+            Status = T("Deine Dateinamen sind auf das neue Muster umgestellt: Album (Jahr) in einem Ordner, bei mehreren CDs 101, 201. ") + Status;
+            try { Settings.Save(Program.SettingsPath); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        }
+        ScanCollection();
+        _timer.Start();
+        if (Program.RetagFolder is { } folder && Directory.Exists(folder) && AlbumRecord.FindIn(folder) is [var first, ..]) _ = OpenRecordAsync(first);
+        else if (Settings.WatchDrives || BatchMode) Check();
+    }
+
+    private readonly string? _settingsProblem;
+
+    // ---- Automatisches Sichern ----
+
+    private AutoBackup? _autoBackup;
+    private DispatcherTimer? _backupTimer;
+    private CancellationTokenSource? _backupStop;
+    private Task _backupRun = Task.CompletedTask;
+
+    /// <summary>Es darf immer nur eine Übertragung laufen, von Hand oder automatisch.</summary>
+    private bool _backupInUse;
+    /// <summary>Reserviert die Übertragung für ein Fenster. Das kurze Nachsehen, ob etwas fällig ist, wartet es ab.</summary>
+    public async Task<bool> ClaimBackupAsync()
+    {
+        for (var i = 0; i < 100 && _backupInUse && !BackupRunning; i++) await Task.Delay(100);
+        if (_backupInUse) return false;
+        return _backupInUse = true;
+    }
+    public void ReleaseBackup() => _backupInUse = false;
+    private string _backupText = "";
+    private bool _backupRunning, _backupNeedsLook;
+    /// <summary>Die Zeile über dem Fensterinhalt, leer ohne Meldung.</summary>
+    public string BackupText { get => _backupText; private set { Set(ref _backupText, value); Changed(nameof(HasBackupText)); } }
+    public bool HasBackupText => _backupText != "";
+    public bool BackupRunning { get => _backupRunning; private set { Set(ref _backupRunning, value); Changed(nameof(BackupIdle)); } }
+    public bool BackupIdle => !_backupRunning;
+    /// <summary>Im Sicherungsfenster gibt es etwas zu tun.</summary>
+    public bool BackupNeedsLook { get => _backupNeedsLook; private set => Set(ref _backupNeedsLook, value); }
+
+    public void StartAutoBackup()
+    {
+        _autoBackup = new AutoBackup(() => Settings);
+        _backupTimer = new DispatcherTimer(TimeSpan.FromSeconds(20), DispatcherPriority.Background, (_, _) => { if (_backupRun.IsCompleted) _backupRun = AutoBackupAsync(); });
+        _backupTimer.Start();
+    }
+
+    private async Task AutoBackupAsync()
+    {
+        // Beim Lesen einer CD entstehen gerade neue Dateien, die kommen danach dran.
+        if (_backupInUse || Busy) return;
+        _backupInUse = true;
+        using var stop = _backupStop = new CancellationTokenSource();
+        try
+        {
+            var progress = new Progress<(string Text, double Fraction)>(p =>
+            {
+                if (stop != _backupStop) return;
+                (BackupRunning, BackupNeedsLook, BackupText) = (true, false, p.Fraction > 0 ? T($"Die Sammlung wird gesichert, {p.Fraction * 100:0} %: {p.Text}") : p.Text);
+            });
+            var r = await Task.Run(() => _autoBackup!.Check(DateTime.Now, progress, stop.Token));
+            _backupStop = null;
+            if (r.Finished != null && r.Finished != Settings.LastBackup) Change(s => s.LastBackup = r.Finished);
+            BackupRunning = false;
+            if (r.State == AutoBackupState.Idle) return;
+            (BackupNeedsLook, BackupText) = (r.State is AutoBackupState.NeedsFirst or AutoBackupState.Question or AutoBackupState.Failed,
+                r.Text + (r.State == AutoBackupState.Done ? T($" ({DateTime.Now:HH:mm} Uhr)") : ""));
+        }
+        catch (OperationCanceledException) { (BackupRunning, BackupNeedsLook, BackupText) = (false, false, T("Sichern abgebrochen. Fertige Dateien bleiben erhalten.")); }
+        catch (Exception e) { (BackupRunning, BackupNeedsLook, BackupText) = (false, true, T($"Automatisches Sichern ging nicht: {e.Message}")); }
+        finally { _backupStop = null; _backupInUse = false; }
+    }
+
+    public void CancelBackup() => _backupStop?.Cancel();
+    public void HideBackupText() => BackupText = "";
+    /// <summary>Beendet das Sichern, bevor das Programm schließt.</summary>
+    public async Task StopAutoBackupAsync()
+    {
+        _backupTimer?.Stop();
+        CancelBackup();
+        await _backupRun;
+    }
+
+    /// <summary>Eine Sicherung von Hand ist fertig.</summary>
+    public void BackupFinished(string folder)
+    {
+        Change(s => s.LastBackup = Backup.LastFinished(folder));
+        _autoBackup?.Reset();
+        if (!BackupRunning) HideBackupText();
+    }
+
+    private string IdleText() => BatchMode ? T("Stapelbetrieb: Leg eine CD nach der anderen ein. Unklare CDs kommen auf die Liste „Nacharbeiten“.")
+        : Settings.WatchDrives ? T("Leg eine Audio-CD ein. Sie wird automatisch erkannt.") : T("Leg eine Audio-CD ein und klicke auf „CD einlesen“.");
+
+    private IEnumerable<IDiscDrive> FindDrives()
+    {
+        if (Program.DemoMode) return [_demoDrive];
+        var wanted = Settings.Drive.Trim().TrimEnd('\\');
+        return WindowsDrive.FindAll().Where(d => wanted == "" || d.Name.Equals(wanted, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>Fragt die Laufwerke im Hintergrund ab, denn das kann beim Anlaufen der CD mehrere Sekunden dauern.</summary>
+    private async void Check()
+    {
+        if (_checking || Busy || DriveInUse()) return;
+        _checking = true;
+        try { await Task.Run(_watcher.Check); }
+        catch (Exception e) { Status = T($"Laufwerke nicht abfragbar: {e.Message}"); }
+        finally { _checking = false; }
+    }
+
+    public void ReadAgain()
+    {
+        if (Busy || _checking) return;
+        if (Program.DemoMode && _demoDrive.MediaState() == null) _demoDrive.Insert(_demoDrive.Toc);
+        Clear();
+        Status = T("Suche nach einer Audio-CD …");
+        _watcher.Reset();
+        Check();
+    }
+
+    private void Clear()
+    {
+        _loading?.Cancel();
+        _drive = null;
+        _toc = null;
+        _recordPath = null;
+        _storedNumbering = null;
+        Changed(nameof(SaveText));
+        Changed(nameof(IsStored));
+        _cover = null;
+        CoverImage = null;
+        Albums.Clear();
+        Tracks.Clear();
+        _selected = null;
+        Changed(nameof(SelectedAlbum));
+        Artist = Title = Year = Genre = DiscText = "";
+        DiscNumber = DiscCount = "1";
+        DiscChanged();
+    }
+
+    private void DiscChanged()
+    {
+        Changed(nameof(HasDisc));
+        Changed(nameof(NoDisc));
+        Changed(nameof(HasChoice));
+    }
+
+    private void OnRemoved(IDiscDrive drive)
+    {
+        if (_drive?.Name != drive.Name || Busy) return;
+        Clear();
+        // Nach dem Auswerfen soll das Ergebnis stehen bleiben.
+        if (!_keepStatus) Status = IdleText();
+        // Liegt in einem zweiten Laufwerk noch eine CD, ist sie jetzt an der Reihe.
+        _watcher.Reset();
+    }
+
+    private async void OnInserted(IDiscDrive drive, Toc toc)
+    {
+        if (_toc != null || Busy) return;
+        var entry = Rework.Find(toc.MusicBrainzId);
+        AlbumRecord? record = null;
+        try { if (entry != null) record = AlbumRecord.Load(entry.RecordPath); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
+        if (record == null)
+        {
+            if (Collection == null) Status = T("CD erkannt. Die Sammlung wird durchsucht …");
+            await _scan;
+            if (_toc != null || Busy) return;
+            var owned = Settings.ExistingFiles == ExistingFiles.Skip ? Collection?.FindComplete(toc.MusicBrainzId, Settings) ?? Ripped?.FindComplete(toc.MusicBrainzId, Settings) : null;
+            if (owned == null) { await StartAsync(drive, toc, null); return; }
+            var known = T($"Diese CD hast du schon: {owned.Album.Artist} – {owned.Album.Title}, gespeichert am {owned.Record.SavedAt:dd.MM.yyyy} in {owned.Folder}.");
+            if (BatchMode || Settings is { AutoStart: true, EjectWhenDone: true })
+            {
+                ShowResult(T("Fertig. ") + known);
+                LastFolder = owned.Folder;
+                try { await Task.Run(drive.Eject); }
+                catch (IOException e) { Status += T($" Auswerfen ging nicht: {e.Message}"); }
+                AttentionSound?.Invoke();
+            }
+            else await StartAsync(drive, toc, null, known);
+        }
+        else if (entry!.BadTracks.Count > 0) await RedoAsync(drive, toc, entry, record);
+        else if (BatchMode)
+        {
+            ShowResult(T("Fertig. Diese CD ist schon gelesen und steht auf der Liste „Nacharbeiten“."));
+            try { await Task.Run(drive.Eject); }
+            catch (IOException e) { Status += T($" Auswerfen ging nicht: {e.Message}"); }
+            Finished?.Invoke();
+        }
+        else await OpenRecordAsync(entry.RecordPath);
+    }
+
+    /// <summary>Liest nur die unsicheren Titel einer schon gespeicherten CD noch einmal.</summary>
+    private async Task RedoAsync(IDiscDrive drive, Toc toc, ReworkEntry entry, AlbumRecord record)
+    {
+        ShowDisc(drive, toc, null);
+        var ct = _loading!.Token;
+        _storedNumbering = record.Album.Numbering;
+        record.Album.Match = Match.DiscId;
+        ShowResults([], [record.Album]);
+        Status = T($"Diese CD kennst du schon. Neu gelesen werden nur die unsicheren Titel: {string.Join(", ", entry.BadTracks)}.");
+        await _coverTask;
+        if (ct.IsCancellationRequested) return;
+        try
+        {
+            var file = CoverFiles.Find(Path.GetDirectoryName(entry.RecordPath)!, Settings);
+            if (file != null && OnlineData.ToCover(File.ReadAllBytes(file), T("Albumordner")) is { } cover) UseCover(cover);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        await ContinueAsync([record.Album], ct);
+    }
+
+    /// <summary>Öffnet die cd-info.json eines gespeicherten Albums, um es neu zu suchen und zu taggen.</summary>
+    public async Task OpenRecordAsync(string path)
+    {
+        if (Busy) return;
+        AlbumRecord record;
+        try { record = AlbumRecord.Load(path); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { Status = T($"Album nicht lesbar: {e.Message}"); return; }
+        Clear();
+        await StartAsync(null, record.Toc, (path, record));
+    }
+
+    /// <summary>Füllt das Fenster mit den Angaben, die auf der CD selbst stehen.</summary>
+    private void ShowDisc(IDiscDrive? drive, Toc toc, string? recordPath)
+    {
+        _recordPath = recordPath;
+        Changed(nameof(SaveText));
+        Changed(nameof(IsStored));
+        _drive = drive;
+        _toc = toc;
+        var audio = toc.AudioTracks.ToList();
+        var total = TimeSpan.FromSeconds(audio.Sum(t => toc.SectorsOf(t)) / 75.0);
+        DiscText = T($"{(drive != null ? T($"Laufwerk {drive.Name}") : T("Gespeichertes Album"))}, {audio.Count} Titel, {(int)total.TotalMinutes}:{total.Seconds:00} Minuten, Disc-ID {toc.MusicBrainzId}");
+        foreach (var t in audio)
+        {
+            var l = toc.LengthOf(t);
+            Tracks.Add(new TrackRow(t.Number, $"{(int)l.TotalMinutes}:{l.Seconds:00}"));
+        }
+        DiscChanged();
+        _loading = new CancellationTokenSource();
+        _checksums = Settings.CompareChecksums ? LoadChecksumsAsync(toc, _loading.Token) : Task.FromResult<ChecksumDatabase?>(null);
+    }
+
+    private async Task StartAsync(IDiscDrive? drive, Toc toc, (string Path, AlbumRecord Record)? stored, string? known = null)
+    {
+        ShowDisc(drive, toc, stored?.Path);
+        Status = T("CD erkannt. Titeldaten werden gesucht …");
+        var ct = _loading!.Token;
+        var problems = new List<string>();
+        List<AlbumInfo> found;
+        try { found = await _online.FindAlbumsAsync(toc, problems, ct); }
+        catch (OperationCanceledException) { return; }
+        if (ct.IsCancellationRequested) return;
+        if (stored is { } st)
+        {
+            // Leere Felder statt „Unbekannter Künstler“, damit du gleich lossuchen kannst.
+            if (st.Record.Album.IsUnknown) { ShowResults(problems, found); return; }
+            st.Record.Album.Description = T($"Bisherige Daten: {st.Record.Album.Artist} – {st.Record.Album.Title}");
+            ShowResults(problems, [.. found, st.Record.Album]);
+            if (found.Count == 0) Status = T("Nichts Neues gefunden. Ändere Künstler oder Album und klicke auf „Im Internet suchen“.");
+            return;
+        }
+        ShowResults(problems, found);
+        if (known != null) { Status = known; AttentionSound?.Invoke(); return; }
+        if (BatchMode && !OnlineData.IsCertain(found))
+        {
+            // Lieber ohne Namen speichern als mit einem geratenen. Beim Nacharbeiten wird neu gesucht.
+            Albums.Clear();
+            Albums.Add(AlbumInfo.Unknown(toc));
+            Changed(nameof(HasChoice));
+            SelectedAlbum = Albums[0];
+            await RipAsync();
+            return;
+        }
+        await ContinueAsync(found, ct);
+    }
+
+    /// <summary>Alles, was man für eine Rückfrage zu dieser CD braucht, als Text.</summary>
+    public string Details()
+    {
+        if (_toc == null) return Status;
+        var lines = new List<string>
+        {
+            $"PhonoCrate {OnlineData.Version}", DiscText, T($"FreeDB-ID {_toc.FreedbId}"), T($"Inhaltsverzeichnis {_toc.MusicBrainzToc}"), T($"Meldung: {Status}"), "",
+            $"{Artist} – {Title}{(Year != "" ? $" ({Year})" : "")}, CD {DiscNumber} von {DiscCount}{(_selected is { Source: not "" } a ? T($", Quelle {a.Source}") : "")}",
+        };
+        lines.AddRange(Tracks.Select(t => $"{t.Number:00}  {t.Title}  {t.Artist}  {t.Length}  {t.State}".TrimEnd()));
+        return string.Join(Environment.NewLine, lines);
+    }
+
+    private string GnuDbHint() => OnlineData.GnuDbReady(Settings) ? ""
+        : T(" Tipp: Der freedb-Nachfolger GnuDB wurde nicht gefragt. Er braucht eine E-Mail-Adresse, einzutragen unter Einstellungen, Titeldaten.");
+
+    private async Task<ChecksumDatabase?> LoadChecksumsAsync(Toc toc, CancellationToken ct)
+    {
+        var problems = new List<string>();
+        _checksumProblem = "";
+        try
+        {
+            var database = await _online.FindChecksumsAsync(toc, problems, ct);
+            _checksumsUnreachable = problems.Count > 0;
+            if (database == null) _checksumProblem = problems.FirstOrDefault() ?? T("Zu dieser CD gibt es keine Prüfsummen von anderen.");
+            return database;
+        }
+        catch (OperationCanceledException) { return null; }
+    }
+
+    /// <summary>Vergleicht ein gespeichertes Album mit den Kopien anderer Leute.</summary>
+    public async Task CheckStoredAsync()
+    {
+        if (_recordPath == null || Busy) return;
+        var path = _recordPath;
+        try
+        {
+            if (AlbumRecord.Load(path).Approximate) { Status = T("Dieses Album stammt aus alten Dateien, die keine genaue CD-Kopie sind. Ein Vergleich ist deshalb nicht möglich."); return; }
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { Status = T($"Album nicht lesbar: {e.Message}"); return; }
+        Busy = true;
+        Status = T("Das Album wird mit anderen Kopien verglichen …");
+        try
+        {
+            var database = await _checksums ?? (_checksumProblem == "" || _checksumsUnreachable ? await LoadChecksumsAsync(_toc!, default) : null);
+            if (database == null) { Status = _checksumProblem; return; }
+            var progress = new InlineProgress(p => Dispatcher.UIThread.Post(() => OnProgress(p)));
+            var results = await Task.Run(() => ChecksumCheck.CheckAlbum(path, database, progress));
+            var album = AlbumRecord.Load(path).Album;
+            var listProblem = UpdateRework(() => Rework.AfterCheck(path, _toc!, album, results));
+            var bad = results.Where(t => t.State == TrackState.Suspicious).Select(t => t.Track).ToList();
+            Status = ChecksumCheck.Summary(results) + (bad.Count > 0 ? T($" Titel {string.Join(", ", bad)} unsicher. Leg die CD wieder ein, dann werden nur diese Titel neu gelesen.") : "") + listProblem;
+            _ = UpdateCollectionAsync(path);
+        }
+        catch (Exception e) { Status = T($"Prüfen ging nicht: {e.Message}"); }
+        finally { Busy = false; }
+    }
+
+    private void ShowResults(List<string> problems, List<AlbumInfo> found)
+    {
+        Albums.Clear();
+        foreach (var a in found) Albums.Add(a);
+        Changed(nameof(HasChoice));
+        if (found.Count == 0) ShowEmpty();
+        else SelectedAlbum = found[0];
+        Status = problems.Count > 0 ? problems[0]
+            : found.Count == 0 ? T("Diese CD ist nicht bekannt. Trag Künstler und/oder Album ein und klicke auf „Im Internet suchen“.") + GnuDbHint()
+            : OnlineData.IsCertain(found) ? T("Titeldaten gefunden.")
+            : T($"{found.Count} mögliche Treffer, aber keiner ist sicher. Wähle oben die richtige Edition oder suche nach Künstler und Album.");
+    }
+
+    /// <summary>Leere Felder statt "Unbekanntes Album", damit nichts aus Versehen so gespeichert wird.</summary>
+    private void ShowEmpty()
+    {
+        _selected = null;
+        Changed(nameof(SelectedAlbum));
+        _cover = null;
+        CoverImage = null;
+        foreach (var row in Tracks) { row.Title = T($"Titel {row.Number:00}"); row.Artist = ""; row.RecordingId = null; }
+    }
+
+    /// <summary>Speichert von selbst, wenn die Daten sicher sind. Sonst macht das Programm auf sich aufmerksam.</summary>
+    private async Task ContinueAsync(List<AlbumInfo> found, CancellationToken ct)
+    {
+        if ((Settings.AutoStart || BatchMode) && _recordPath == null)
+        {
+            if (OnlineData.IsCertain(found))
+            {
+                await _coverTask;
+                if (!ct.IsCancellationRequested) await RipAsync();
+                return;
+            }
+            if (Settings.AutoSaveUnknown)
+            {
+                if (found.Count == 0) SelectedAlbum = AlbumInfo.Unknown(_toc!);
+                await _coverTask;
+                if (!ct.IsCancellationRequested) await RipAsync();
+                return;
+            }
+        }
+        if (!OnlineData.IsCertain(found)) AttentionNeeded?.Invoke();
+    }
+
+    public async Task SearchAsync()
+    {
+        if (_toc == null || Busy || _searching || _loading == null) return;
+        if (Artist.Trim() == "" && Title.Trim() == "") { Status = T("Trag zuerst Künstler und/oder Album ein."); return; }
+        _searching = true;
+        var ct = _loading.Token;
+        Status = T("Suche im Internet, das dauert ein paar Sekunden …");
+        try
+        {
+            var problems = new List<string>();
+            var found = await _online.SearchAsync(Artist, Title, _toc, problems, ct);
+            if (ct.IsCancellationRequested) return;
+            if (found.Count == 0)
+            {
+                Status = problems.Count > 0 ? problems[0]
+                    : T($"Kein Album mit {Tracks.Count} Titeln gefunden. Prüfe die Schreibweise, suche nur nach dem Künstler oder trag die Titel von Hand ein.");
+                AttentionNeeded?.Invoke();
+                return;
+            }
+            ShowResults(problems, found);
+            await ContinueAsync(found, ct);
+        }
+        catch (OperationCanceledException) { }
+        finally { _searching = false; }
+    }
+
+    private void Show(AlbumInfo a)
+    {
+        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre;
+        DiscNumber = a.DiscNumber.ToString(); DiscCount = a.DiscCount.ToString();
+        foreach (var row in Tracks)
+        {
+            var t = a.Tracks.FirstOrDefault(x => x.Number == row.Number);
+            row.Title = t?.Title ?? T($"Titel {row.Number:00}");
+            row.Artist = t?.Artist ?? a.Artist;
+            row.RecordingId = t?.RecordingId;
+        }
+        _coverTask = LoadCoverAsync(a);
+    }
+
+    private async Task LoadCoverAsync(AlbumInfo a)
+    {
+        _cover = null;
+        CoverImage = null;
+        if (!Settings.DownloadCover || (a.ReleaseId == null && a.ReleaseGroupId == null && a.Source != "GnuDB")) return;
+        var problems = new List<string>();
+        try
+        {
+            var cover = await _online.FindCoverAsync(a, problems, _loading?.Token ?? default);
+            if (_selected != a) return;
+            if (cover != null) UseCover(cover);
+            else if (problems.Count > 0) Status = problems[0];
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    public void UseCover(Cover cover)
+    {
+        try
+        {
+            CoverImage = new Bitmap(new MemoryStream(cover.Data));
+            _cover = cover;
+        }
+        catch (Exception e) { Status = T($"Das Cover ist kein lesbares Bild: {e.Message}"); }
+    }
+
+    public async Task RipAsync()
+    {
+        if (_toc == null || Busy) return;
+        var numbers = Tracks.Where(t => t.Selected).Select(t => t.Number).ToList();
+        if (numbers.Count == 0) { Status = T("Es ist kein Titel ausgewählt."); return; }
+        if (Artist.Trim() == "" || Title.Trim() == "") { Status = T("Künstler und Album dürfen nicht leer sein."); return; }
+        if (!int.TryParse(DiscNumber, out var number) || !int.TryParse(DiscCount, out var count) || number is < 1 or > 99 || count is < 1 or > 99)
+        {
+            Status = T("Die CD-Nummer muss eine Zahl von 1 bis 99 sein.");
+            return;
+        }
+        var album = new AlbumInfo
+        {
+            Artist = Artist.Trim(), Title = Title.Trim(), Year = Year.Trim(), Genre = Genre.Trim(),
+            DiscNumber = number, DiscCount = Math.Max(number, count),
+            ReleaseId = _selected?.ReleaseId, ReleaseGroupId = _selected?.ReleaseGroupId, Numbering = _storedNumbering ?? (Numbering)NumberingIndex, Source = _selected?.Source ?? T("von Hand eingetragen"),
+            Tracks = Tracks.Select(t => new TrackInfo { Number = t.Number, Title = t.Title.Trim(), Artist = t.Artist.Trim(), RecordingId = t.RecordingId }).ToList(),
+        };
+        if (_recordPath != null) { await RetagAsync(_recordPath, album); return; }
+        if (_drive == null) return;
+        Busy = true;
+        _ripping = new CancellationTokenSource();
+        foreach (var t in Tracks) { t.Fraction = 0; t.State = t.Selected ? Ripper.Describe(TrackState.Waiting) : ""; }
+        var last = (Track: 0, State: TrackState.Waiting, Percent: -1);
+        var progress = new InlineProgress(p =>
+        {
+            // Nur sichtbare Änderungen an die Oberfläche geben, sonst staut sie sich.
+            var now = (p.Track, p.State, (int)(p.Fraction * 100));
+            if (now == last) return;
+            last = now;
+            Dispatcher.UIThread.Post(() => OnProgress(p));
+        });
+        try
+        {
+            var settings = Settings.Clone();
+            // Steht die CD auf der Liste zum Nacharbeiten, werden nur ihre unsicheren Titel ersetzt.
+            var redo = Rework.BadTracksOf(_toc.MusicBrainzId);
+            if (redo.Count > 0) settings.ExistingFiles = ExistingFiles.Skip;
+            var result = await new Ripper(_drive, _toc, settings).RunAsync(album, numbers, _cover, progress, _ripping.Token, await _checksums, redo, redo.Count > 0 ? Rework.RecordsOf(_toc.MusicBrainzId) : []);
+            var listProblem = UpdateRework(() => Rework.AfterRip(_toc, album, result));
+            _ = UpdateCollectionAsync(result.Folders.Select(f => AlbumRecord.PathFor(f, _toc)).ToArray());
+            LastFolder = result.Folders.FirstOrDefault() ?? "";
+            Changed(nameof(LastFolder));
+            var bad = result.Tracks.Count(t => t.State is TrackState.Failed or TrackState.Suspicious);
+            var check = result.CheckSummary != "" ? result.CheckSummary : _checksumProblem;
+            ShowResult(result.Tracks.All(t => t.State == TrackState.Skipped) ? T($"Fertig. Diese CD war schon gespeichert in {LastFolder}") : bad == 0 ? T($"Fertig. Gespeichert in {LastFolder}. {check}")
+                : result.Tracks.Any(t => t.State == TrackState.Failed) ? T($"Fertig, aber {bad} Titel mit Problemen. Details stehen in der Titelliste.")
+                : T($"Fertig, aber {bad} Titel unsicher. Die CD steht auf der Liste „Nacharbeiten“. ") + (BatchMode ? "" : T("Reinige sie und leg sie wieder ein, dann werden nur diese Titel neu gelesen.")));
+            // Schlägt das Schreiben fehl, etwa bei voller Festplatte, hält der Stapel an.
+            var batch = BatchMode && !result.Tracks.Any(t => t.State == TrackState.Failed);
+            if (batch)
+            {
+                _batchCount++;
+                if (album.IsUnknown) ShowResult(T("Fertig. Die CD ist gespeichert, aber Künstler und Titel fehlen noch. Sie steht auf der Liste „Nacharbeiten“."));
+                Status += T($" Im Stapel {(_batchCount == 1 ? T("1 CD") : T($"{_batchCount} CDs"))}, leg die nächste ein.");
+            }
+            Status += listProblem;
+            if (batch || Settings.EjectWhenDone && result.Success)
+            {
+                var drive = _drive;
+                try { await Task.Run(drive.Eject); }
+                catch (IOException e) { Status += T($" Auswerfen ging nicht: {e.Message}"); }
+            }
+            if (result.Success || batch) Finished?.Invoke(); else AttentionNeeded?.Invoke();
+        }
+        catch (OperationCanceledException) { Status = T("Abgebrochen. Fertige Titel bleiben erhalten."); }
+        catch (Exception e) { Status = T($"Speichern ging nicht: {e.Message}"); AttentionNeeded?.Invoke(); }
+        finally { Busy = false; }
+    }
+
+    private string UpdateRework(Action change)
+    {
+        try { change(); return ""; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return T($" Die Liste zum Nacharbeiten ließ sich nicht speichern: {e.Message}"); }
+        finally { ReworkChanged(); }
+    }
+
+    private async Task RetagAsync(string recordPath, AlbumInfo album)
+    {
+        Busy = true;
+        try
+        {
+            var (cover, settings) = (_cover, Settings.IsInCollection(recordPath) ? Settings.ForCollection() : Settings.Clone());
+            LastFolder = await Task.Run(() => Retagger.Run(recordPath, album, cover, settings));
+            var toc = _toc!;
+            var newPath = AlbumRecord.PathFor(LastFolder, toc);
+            var listProblem = UpdateRework(() => Rework.AfterRetag(recordPath, newPath, toc, album));
+            _ = UpdateCollectionAsync(recordPath, newPath);
+            Clear();
+            ShowResult(T($"Fertig. Neu getaggt in {LastFolder}{listProblem}"));
+            _watcher.Reset();
+        }
+        catch (Exception e) { Status = T($"Taggen ging nicht: {e.Message}"); }
+        finally { Busy = false; }
+    }
+
+    private void OnProgress(Progress p)
+    {
+        var row = Tracks.FirstOrDefault(t => t.Number == p.Track);
+        if (row == null) return;
+        row.Fraction = p.State switch
+        {
+            TrackState.Reading => p.Fraction * (Settings.ReadMode == ReadMode.Secure ? 45 : 90),
+            TrackState.Verifying => 45 + p.Fraction * 45,
+            TrackState.Encoding => 90 + p.Fraction * 10,
+            _ => 100,
+        };
+        row.State = Ripper.Describe(p.State) + (p.State == TrackState.Done && p.Confirmed > 0 ? T($", bestätigt ({p.Confirmed} Kopien)") : p.State is TrackState.Failed or TrackState.Skipped or TrackState.Suspicious ? $": {p.Message}" : "");
+        if (p.State is TrackState.Reading or TrackState.Verifying or TrackState.Encoding)
+            Status = T($"Titel {p.Track} {Ripper.Describe(p.State)} …");
+    }
+
+    public void Cancel() => _ripping?.Cancel();
+
+    public async Task EjectAsync()
+    {
+        if (Busy) return;
+        var drive = _drive ?? FindDrives().FirstOrDefault();
+        if (drive == null) { Status = T("Kein CD-Laufwerk gefunden."); return; }
+        try { await Task.Run(drive.Eject); }
+        catch (IOException e) { Status = T($"Auswerfen ging nicht: {e.Message}"); }
+    }
+
+    public void Apply(Settings s)
+    {
+        try
+        {
+            // Während das Fenster offen war, kann eine Sicherung fertig geworden sein.
+            s.LastBackup = s.BackupFolder == Settings.BackupFolder ? Settings.LastBackup : null;
+            s.Save(Program.SettingsPath);
+            var moved = (s.EffectiveTargetFolder, s.EffectiveCollectionFolder) != (Settings.EffectiveTargetFolder, Settings.EffectiveCollectionFolder);
+            Settings = s;
+            _autoBackup?.Reset();
+            if (moved) RescanCollection();
+            Changed(nameof(BatchMode));
+            Status = T("Einstellungen gespeichert.");
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Status = T($"Einstellungen nicht gespeichert: {e.Message}"); }
+    }
+
+    private sealed class InlineProgress(Action<Progress> action) : IProgress<Progress>
+    {
+        public void Report(Progress value) => action(value);
+    }
+}

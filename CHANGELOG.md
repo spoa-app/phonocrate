@@ -1,0 +1,100 @@
+# Änderungen an PhonoCrate
+
+## 0.13.0 (25.12.2026)
+
+- Neu: Das Programm heißt jetzt PhonoCrate. Einstellungen, Sammlung, Sicherungen und Autostart werden weiter benutzt, auch in den bisherigen Ordnern.
+- Neu: PhonoCrate ist freie Software unter der EUPL 1.2. Der Quellcode liegt auf GitHub.
+- Geändert: Updates kommen aus dem öffentlichen Projekt und brauchen keinen Zugangsschlüssel mehr. Ein gespeicherter Schlüssel wird gelöscht.
+
+## 0.12.0 (25.12.2026)
+
+- Neu: Das Programm spricht Deutsch, Englisch, Französisch, Spanisch und Maltesisch. Es richtet sich nach Windows, umstellen lässt es sich unter Einstellungen, Ausgabe.
+- Geändert: Das Auswahlfeld für mehrere Treffer heißt jetzt „Edition“ statt „Ausgabe“.
+- Behoben: In den Einstellungen und bei „Alte Musik übernehmen“ waren einzelne Beschriftungen abgeschnitten.
+
+## 0.11.0 (25.12.2026)
+
+- Neu: Die Sammlung wird automatisch gesichert: täglich, wöchentlich, monatlich oder immer beim Anstecken der Platte. Einstellen lässt sich das unter Einstellungen, Sicherung. Die erste Sicherung startest du selbst.
+- Neu: War die Platte zum Termin nicht da, holt das Programm die Sicherung nach und erinnert dich nach einer Weile.
+- Neu: Die Sicherungsplatte wird auch gefunden, wenn Windows ihr einen anderen Laufwerksbuchstaben gibt.
+- Neu: Auf Wunsch startet das Programm minimiert mit Windows.
+- Behoben: Scheiterte das Auswahlfenster für Ordner oder Dateien, beendete sich das Programm. Jetzt erscheint ein Hinweis, und du kannst es noch einmal versuchen.
+- Neu: Unerwartete Fehler stehen in einem Fehlerprotokoll. Der Ort steht unter „Hilfe und Info“.
+
+## 0.10.0 (25.12.2026)
+
+- Neu: Das Programm findet neue Versionen auf GitHub und aktualisiert sich auf Klick, unter Einstellungen, Updates. Dafür braucht es einmal einen Zugangsschlüssel, solange das Projekt privat ist.
+
+## 0.9.0 (25.12.2026)
+
+- Neu: Die Sammlung kann in einem anderen Ordner liegen als die gerippten CDs, zum Beispiel auf dem NAS. „Gerippte CDs übernehmen“ kopiert Neues geprüft dorthin.
+- Neu: Bei „Alte Musik übernehmen“ lässt sich das Ziel direkt ändern.
+- Neu: Reiter „DVD“ sichert Film-DVDs als MP4 und Daten-DVDs als ISO. Kopiergeschützte DVDs werden erkannt, aber nicht gesichert.
+- Neu: Ein vorhandenes ffmpeg wird gefunden und mitbenutzt. Sonst lädt das Programm es auf Klick herunter, prüft es und zeigt unter Einstellungen, Updates, ob es eine neuere Fassung gibt.
+- Geändert: ffmpeg liegt nicht mehr im Paket.
+
+## 0.8.0 (25.12.2026)
+
+- Neu: „Auf Player übertragen“ bringt zum Beispiel den Bluesound Vault auf den Stand der Sammlung. Übertragen werden Musik und Cover, von jedem Titel die beste Fassung.
+- Neu: Lose Lieder ohne Album oder Titelnummer landen beim Übernehmen unter „Künstler/Einzeltitel“. Künstler und Titel liest das Programm notfalls aus dem Dateinamen. Steht das Album in den Tags, sucht es die Titelnummer im Internet.
+- Neu: Das Programm ffmpeg zum Umwandeln alter Formate ist im Paket enthalten.
+- Neu: Meldungen und Hinweise lassen sich markieren und kopieren, Zeilen in Listen mit Strg+C oder Rechtsklick. „Angaben kopieren“ im Hauptfenster kopiert Kennungen, Titelliste und Meldung der CD.
+
+## 0.7.0 (25.12.2026)
+
+- Neu: „Sammlung sichern“ hält eine geprüfte Kopie der ganzen Sammlung auf einer anderen Festplatte aktuell. Übertragen wird nur, was neu oder geändert ist. Ersetzte und entfallene Dateien kommen in den Ordner „Alte Fassungen“, gelöscht wird nichts.
+- Neu: „Sicherung prüfen“ liest die ganze Sicherung und meldet beschädigte Dateien.
+
+## 0.6.0 (25.12.2026)
+
+- Neu: Die Sammlung liegt in einer Datenbank (SQLite). Die Suche findet Teile von Titeln, Künstler, Album, Genre und Jahr, auf Wunsch mit Jahren von bis und als Liste einzelner Titel.
+- Neu: Die Sammlung bleibt durchsuchbar, wenn der Zielordner gerade nicht erreichbar ist.
+- Neu: „Alte Musik übernehmen“ liest auch M4A, AAC, ALAC, OGG, Opus, WMA, WAV, AIFF, APE, WavPack, Musepack und DSF. Verlustfreie Dateien werden zu FLAC. M4A, OGG und WMA bleiben unverändert oder werden auf Wunsch zu MP3.
+- Neu: Diese Liste der Änderungen, auch im Programm unter „Hilfe und Info“.
+- Behoben: Lag ein Album verteilt in zwei Ordnern, galt der zweite Teil fälschlich als doppelt.
+
+## 0.5.0 (25.12.2026)
+
+- Neu: „Alte Musik übernehmen“ zeigt alte FLAC- und MP3-Ordner in einer Vorschau und kopiert sie geprüft in die Sammlung.
+- Neu: Inventar aller CDs und Titel als Tabelle für Excel.
+
+## 0.4.2 (25.12.2026)
+
+- Neu: Ist ein Cover größer als 600 KB, wird die kleinere Fassung genommen.
+
+## 0.4.1 (25.12.2026)
+
+- Neu: Beim Einschalten des Stapelbetriebs öffnet sich die Schublade.
+- Neu: Das Cover wird als `cover` und `folder` gespeichert. „Cover ergänzen“ holt das bei älteren Alben nach.
+
+## 0.4.0 (25.12.2026)
+
+- Neu: Fenster „Sammlung“ mit Suche und Filtern.
+- Neu: Schon gespeicherte CDs werden beim Einlegen erkannt und nicht noch einmal gelesen.
+- Neu: Findet „Kopie prüfen“ einen abweichenden Titel, kommt das Album auf die Liste „Nacharbeiten“.
+
+## 0.3.0 (25.12.2026)
+
+- Neu: Stapelbetrieb. Jede CD wird ohne Rückfrage gelesen und ausgeworfen.
+- Neu: Liste „Nacharbeiten“ für CDs ohne Titeldaten und mit unsicheren Titeln. Beim Wiedereinlegen werden nur die unsicheren Titel neu gelesen.
+
+## 0.2.0 (25.12.2026)
+
+- Neu: Vergleich der Prüfsummen mit anderen Kopien über die CUETools-Datenbank, auch nachträglich mit „Kopie prüfen“.
+- Neu: Der freedb-Nachfolger GnuDB wird mit abgefragt, sobald eine E-Mail-Adresse eingetragen ist.
+- Neu: Umschalter für die Nummerierung auf der Hauptseite.
+- Neu: Reiter „Hilfe und Info“ und Version im Fenstertitel.
+- Geändert: Ordner heißen „Album (Jahr)“. Alte Standardmuster werden automatisch umgestellt.
+- Behoben: Eine komplett übersprungene CD überschreibt das Protokoll nicht mehr.
+
+## 0.1.2 (24.12.2026)
+
+- Behoben: Eine Bonus-DVD zählt nicht mehr als zweite CD.
+
+## 0.1.1 (24.12.2026)
+
+- Geändert: Alben mit mehreren CDs liegen in einem Ordner und sind mit 101, 102, 201 nummeriert.
+
+## 0.1.0 (24.12.2026)
+
+- Erste Version: CDs automatisch erkennen und als FLAC und MP3 mit Tags und Cover speichern, Suche nach Künstler und Album, Neu taggen ohne CD.

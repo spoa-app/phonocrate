@@ -1,0 +1,9 @@
+<Project>
+  <!-- libsndfile (LGPL 2.1) schreibt FLAC und MP3. -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' or ('$(RuntimeIdentifier)' == '' and $([MSBuild]::IsOSPlatform('Windows')))">
+    <None Include="$(MSBuildThisFileDirectory)sndfile.dll" Link="sndfile.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RuntimeIdentifier)' != 'win-x64' and $([MSBuild]::IsOSPlatform('Linux'))">
+    <None Include="$(MSBuildThisFileDirectory)libsndfile.so" Link="libsndfile.so" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

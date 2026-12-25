@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../PhonoCrate.Core/PhonoCrate.Core.csproj" /></ItemGroup>
+  <ItemGroup><Using Include="PhonoCrate.Core.Texts" Static="true" /></ItemGroup>
+</Project>

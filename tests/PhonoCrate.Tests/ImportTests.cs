@@ -1,0 +1,495 @@
+using System.Security.Cryptography;
+using PhonoCrate.Core;
+using Xunit;
+
+namespace PhonoCrate.Tests;
+
+public class ImportTests
+{
+    private readonly string _dir = Directory.CreateTempSubdirectory("phonocrate-import").FullName;
+    private string Old => Path.Combine(_dir, "alt");
+    private Settings New => new() { TargetFolder = Path.Combine(_dir, "neu") };
+    private static OnlineData Online(Settings s) => new(OnlineData.CreateClient(new Demo.Handler()), () => s);
+
+    /// <summary>Legt ein altes Album ohne cd-info.json an, wie es ein anderes Programm hinterlassen hätte.</summary>
+    private async Task<string> OldAlbum(string folder, Toc? toc = null, Action<Settings>? change = null, Action<TagLib.Tag, int>? tag = null)
+    {
+        toc ??= Demo.Toc;
+        var s = new Settings { TargetFolder = Old, FolderPattern = folder, FilePattern = "{nr} {titel}", WriteLog = false };
+        change?.Invoke(s);
+        var album = OnlineData.ParseMusicBrainz(Demo.MusicBrainzAnswer(), Demo.Toc, "DE")[0];
+        while (album.Tracks.Count > toc.Tracks.Count) album.Tracks.RemoveAt(album.Tracks.Count - 1);
+        await new Ripper(new SimulatedDrive(toc), toc, s).RunAsync(album, toc.Tracks.Select(t => t.Number).ToList(), null);
+        var path = Path.Combine(Old, folder);
+        foreach (var f in AlbumRecord.FindIn(path)) File.Delete(f);
+        if (tag != null)
+            foreach (var f in Directory.GetFiles(path))
+            {
+                using var t = TagLib.File.Create(f);
+                tag(t.Tag, (int)t.Tag.Track);
+                t.Save();
+            }
+        return path;
+    }
+
+    private Task<ImportPlan> Scan(Settings s, bool online = false, params string[] sources) =>
+        new Importer(Online(s), s).ScanAsync(sources.Length > 0 ? sources : [Old], Collection.Scan(s.TargetFolder), online);
+
+    private static Dictionary<string, string> Hashes(string dir) =>
+        Directory.GetFiles(dir, "*", SearchOption.AllDirectories).ToDictionary(f => f, f => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(f))));
+
+    [Fact]
+    public async Task AltesAlbumWirdErkanntUndGeprüftKopiert()
+    {
+        await OldAlbum("Mein Vault/x");
+        File.WriteAllBytes(Path.Combine(Old, "Mein Vault/x/Front.jpg"), Demo.CoverImage());
+        File.WriteAllText(Path.Combine(Old, "Mein Vault/y.m4p"), "");
+        File.WriteAllText(Path.Combine(Old, "Mein Vault/kaputt.flac"), "kaputt");
+        var before = Hashes(Old);
+        var s = New;
+        var plan = await Scan(s);
+        Assert.False(Directory.Exists(s.TargetFolder));
+        Assert.Equal(["FLAC", "MP3"], plan.Albums.Select(a => a.Formats));
+        Assert.All(plan.Albums, a => Assert.Equal((ImportState.Ready, true, false), (a.State, a.Selected, a.Approximate)));
+        Assert.Equal(Demo.Toc.MusicBrainzId, plan.Albums[0].Toc.MusicBrainzId);
+        Assert.Equal(1, plan.OtherFormats[".m4p"]);
+        Assert.EndsWith("kaputt.flac", Assert.Single(plan.Unreadable).Path);
+
+        await new Importer(Online(s), s).CopyAsync(plan, _ => { });
+        Assert.All(plan.Albums, a => Assert.Equal(ImportState.Copied, a.State));
+        Assert.Equal(before, Hashes(Old));
+        var folder = Path.Combine(s.TargetFolder, "Die Demoband", "Testsignale (2024)");
+        Assert.Equal(["01 - Guten Morgen.flac", "01 - Guten Morgen.mp3", "02 - Regen auf Blech.flac", "02 - Regen auf Blech.mp3", "03 - Was nun_.flac", "03 - Was nun_.mp3",
+            "04 - Nachtzug_ Teil 1_2.flac", "04 - Nachtzug_ Teil 1_2.mp3", "cd-info.json", "cover.jpg", "folder.jpg"], Directory.GetFiles(folder).Select(f => Path.GetFileName(f)).Order(StringComparer.Ordinal));
+        Assert.Empty(Directory.GetDirectories(s.TargetFolder, ".cdripper*"));
+        Assert.Contains("Regen auf Blech", File.ReadAllText(Directory.GetFiles(Path.Combine(s.TargetFolder, "PhonoCrate-Protokolle")).Single()));
+
+        // Die Sammlung kennt das Album jetzt wie eine selbst gelesene CD.
+        var c = Collection.Scan(s.TargetFolder);
+        Assert.NotNull(c.FindComplete(Demo.Toc.MusicBrainzId, s));
+        var results = ChecksumCheck.CheckAlbum(Assert.Single(c.Items).RecordPath, ChecksumDatabase.Parse(Demo.ChecksumAnswer(), Demo.Toc)!);
+        Assert.All(results, r => Assert.Equal(12, r.Confirmed));
+        var inventory = Path.Combine(_dir, "inventar.csv");
+        c.SaveInventory(inventory);
+        Assert.Equal(5, File.ReadAllLines(inventory).Length);
+        using var tags = TagLib.File.Create(Path.Combine(folder, "02 - Regen auf Blech.flac"));
+        Assert.Single(tags.Tag.Pictures);
+
+        // Ein zweiter Lauf hat nichts mehr zu tun.
+        Assert.All((await Scan(s)).Albums, a => Assert.Equal((ImportState.Duplicate, false), (a.State, a.Selected)));
+        // Auch dann nicht, wenn die neue Sammlung innerhalb des durchsuchten Ordners liegt.
+        Assert.All((await Scan(s, false, _dir)).Albums, a => Assert.StartsWith(Old, a.Folder));
+    }
+
+    [Fact]
+    public async Task SelbstGerippteCdsBehaltenPrüfsummenBeimUmzug()
+    {
+        var before = new Settings { TargetFolder = Old };
+        var album = OnlineData.ParseMusicBrainz(Demo.MusicBrainzAnswer(), Demo.Toc, "DE")[0];
+        await new Ripper(new SimulatedDrive(Demo.Toc), Demo.Toc, before).RunAsync(album, [1, 2, 3, 4], null, null, default, ChecksumDatabase.Parse(Demo.ChecksumAnswer(), Demo.Toc));
+        var s = New;
+        var plan = await Scan(s);
+        await new Importer(Online(s), s).CopyAsync(plan, _ => { });
+        var (old, moved) = (Assert.Single(Collection.Scan(Old).Items), Assert.Single(Collection.Scan(s.TargetFolder).Items));
+        Assert.Equal((4, "", old.Record.SavedAt), (moved.Confirmed, moved.Record.ImportedFrom, moved.Record.SavedAt));
+        Assert.Equal(old.Record.Tracks.Select(t => t.Checksum), moved.Record.Tracks.Select(t => t.Checksum));
+        Assert.Equal(2, moved.CompleteFormats.Count);
+        Assert.True(File.Exists(Path.Combine(moved.Folder, "protokoll.txt")));
+    }
+
+    [Fact]
+    public async Task BessereFassungGewinntOhneEtwasZuLöschen()
+    {
+        await OldAlbum("eins");
+        await OldAlbum("zwei", change: s => s.WriteFlac = false);
+        // Dieselben Töne unter anderem Namen.
+        await OldAlbum("drei", change: s => s.WriteMp3 = false, tag: (t, _) => t.Album = "Falscher Name");
+        var s = New;
+        s.WriteMp3 = false;
+        var plan = await Scan(s);
+        Assert.Single(plan.Albums, a => a.Selected);
+        Assert.True(plan.Albums.Single(a => a.Selected).Lossless);
+        Assert.Equal(3, plan.Albums.Count(a => a.State == ImportState.Duplicate));
+        Assert.Contains(plan.Albums, a => a.Note.StartsWith("Als FLAC vorhanden"));
+
+        // Eine Ausgabe mit mehr Titeln ist kein Doppel und bekommt einen eigenen Ordner.
+        await new Importer(Online(s), s).CopyAsync(await Scan(s, false, await OldAlbum("kurz", Demo.MakeToc(8, 6, 10), x => x.WriteMp3 = false)), _ => { });
+        var longer = (await Scan(s, false, Path.Combine(Old, "eins"))).Albums.Single(a => a.Lossless);
+        Assert.Equal(ImportState.Ready, longer.State);
+        Assert.EndsWith("Testsignale (2024) (2)", longer.TargetFolder);
+    }
+
+    [Fact]
+    public async Task OhneTagsHilftDasInternetSonstBleibtEsUnklar()
+    {
+        await OldAlbum("CD 1", change: x => x.WriteMp3 = false, tag: (t, _) => { t.Title = t.Album = null; t.Performers = t.AlbumArtists = t.Genres = []; t.Year = t.Track = t.Disc = 0; });
+        var s = New;
+        var offline = Assert.Single((await Scan(s)).Albums);
+        Assert.Equal((ImportState.Unclear, false), (offline.State, offline.Selected));
+        Assert.True(offline.Album.IsUnknown);
+
+        // Platzhalter anderer Programme sind keine echten Namen.
+        foreach (var f in Directory.GetFiles(Path.Combine(Old, "CD 1")))
+        {
+            using var t = TagLib.File.Create(f);
+            (t.Tag.Title, t.Tag.Album, t.Tag.Performers) = ("Track 01", "Unknown Album", ["Unknown Artist"]);
+            t.Save();
+        }
+        Assert.Equal(ImportState.Unclear, Assert.Single((await Scan(s)).Albums).State);
+
+        var filled = Assert.Single((await Scan(s, true)).Albums);
+        Assert.Equal((ImportState.Ready, "Die Demoband", "Testsignale"), (filled.State, filled.Album.Artist, filled.Album.Title));
+
+        // Bewusst trotzdem gewählt: Die Dateien kommen mit und stehen auf der Liste zum Nacharbeiten.
+        offline.Selected = true;
+        var plan = new ImportPlan { Albums = { offline } };
+        var list = new ReworkList(Path.Combine(_dir, "nacharbeiten.json"));
+        await new Importer(Online(s), s).CopyAsync(plan, c => list.AfterRip(c.Album.Toc, c.Album.Album, c.Result));
+        Assert.True(Assert.Single(list.Entries).MissingData);
+        var folder = Retagger.Run(list.Entries[0].RecordPath, filled.Album, null, s);
+        Assert.EndsWith("Testsignale (2024)", folder);
+        Assert.Equal(Path.Combine(Old, "CD 1"), Assert.Single(Collection.Scan(s.TargetFolder).Items).Record.ImportedFrom);
+    }
+
+    [Fact]
+    public async Task MehrereCdsSamplerUndMp3WerdenRichtigZugeordnet()
+    {
+        await OldAlbum("Box/CD 1", change: x => x.WriteMp3 = false, tag: (t, _) => (t.Album, t.Disc, t.DiscCount) = ("Box (Disc 1)", 0, 0));
+        await OldAlbum("Box/CD 2", Demo.MakeToc(5, 6, 7), x => x.WriteMp3 = false, (t, _) => (t.Album, t.Disc, t.DiscCount) = ("Box (Disc 2)", 0, 0));
+        await OldAlbum("Sampler", Demo.MakeToc(9, 6, 7), x => x.WriteFlac = false,
+            (t, n) => (t.Album, t.AlbumArtists, t.Performers, t.Track, t.Disc) = ("Hits", [], [$"Band {n}"], (uint)(200 + n), 0));
+        var s = New;
+        var plan = await Scan(s);
+        Assert.Equal([("Box", 1, 2, 4), ("Box", 2, 2, 3), ("Hits", 2, 2, 3)],
+            plan.Albums.OrderBy(a => a.Album.Title).ThenBy(a => a.Album.DiscNumber).Select(a => (a.Album.Title, a.Album.DiscNumber, a.Album.DiscCount, a.Tracks.Count)));
+        var hits = plan.Albums.Single(a => a.Album.Title == "Hits");
+        Assert.Equal(("Various Artists", true), (hits.Album.Artist, hits.Approximate));
+        Assert.Equal(Path.Combine("Various Artists", "Hits (2024)", "201 - Band 1 - Guten Morgen.mp3"), hits.Tracks[0].Target);
+        await new Importer(Online(s), s).CopyAsync(plan, _ => { });
+        Assert.Equal(3, Collection.Scan(s.TargetFolder).Items.Count);
+        Assert.Single(Directory.GetDirectories(Path.Combine(s.TargetFolder, "Die Demoband")));
+        Assert.True(Collection.Scan(s.TargetFolder).Items.Single(i => i.Album.Title == "Hits").Record.Approximate);
+    }
+
+    [Fact]
+    public async Task AbbruchUndFehlerHinterlassenNichts()
+    {
+        await OldAlbum("x", change: x => x.WriteMp3 = false);
+        var s = New;
+        var plan = await Scan(s);
+        using var stop = new CancellationTokenSource();
+        var importer = new Importer(Online(s), s);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => importer.CopyAsync(plan, _ => { }, new Stop(stop), stop.Token));
+        Assert.Empty(Collection.Scan(s.TargetFolder).Items);
+        Assert.Empty(Directory.GetFiles(s.TargetFolder, "*.flac", SearchOption.AllDirectories));
+
+        // Eine Zieldatei, die inzwischen aufgetaucht ist, wird nicht überschrieben.
+        var clash = Path.Combine(s.TargetFolder, plan.Albums[0].Tracks[2].Target);
+        Directory.CreateDirectory(Path.GetDirectoryName(clash)!);
+        File.WriteAllText(clash, "fremd");
+        await importer.CopyAsync(plan, _ => { });
+        Assert.Equal(ImportState.Failed, plan.Albums[0].State);
+        Assert.Equal("fremd", File.ReadAllText(clash));
+        Assert.Single(Directory.GetFiles(Path.GetDirectoryName(clash)!));
+    }
+
+    private sealed class Stop(CancellationTokenSource source) : IProgress<(string, double)>
+    {
+        public void Report((string, double) value) => source.Cancel();
+    }
+}
+
+public class FormatTests
+{
+    private readonly string _dir = Directory.CreateTempSubdirectory("phonocrate-formate").FullName;
+    private string Old => Path.Combine(_dir, "alt");
+    private Settings New => new() { TargetFolder = Path.Combine(_dir, "neu") };
+
+    private static void Ffmpeg(params string[] arguments)
+    {
+        using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("ffmpeg", ["-v", "error", "-y", .. arguments]) { RedirectStandardError = true })!;
+        Assert.Equal("", p.StandardError.ReadToEnd());
+        p.WaitForExit();
+    }
+
+    /// <summary>Drei Titel in einem alten Format, mit Tags soweit das Format sie trägt.</summary>
+    private string Make(string folder, string extension, params string[] codec)
+    {
+        var path = Directory.CreateDirectory(Path.Combine(Old, folder)).FullName;
+        for (var n = 1; n <= 3; n++)
+            Ffmpeg(["-f", "lavfi", "-i", $"sine=frequency={300 * n}:sample_rate=44100:duration={n + 2}", "-ac", "2", "-metadata", "artist=Älteste Band", "-metadata", $"album={folder}",
+                "-metadata", $"title=Stück {n}", "-metadata", $"track={n}", "-metadata", "date=1987", "-metadata", "Year=1987", "-metadata", "WM/Year=1987", .. codec, Path.Combine(path, $"{n:00} Stück {n}{extension}")]);
+        return path;
+    }
+
+    private async Task<(ImportPlan Plan, Settings Settings)> Import(Action<Settings>? change = null)
+    {
+        var s = New;
+        change?.Invoke(s);
+        var importer = new Importer(new OnlineData(OnlineData.CreateClient(new Demo.Handler()), () => s), s);
+        var plan = await importer.ScanAsync([Old], Collection.Scan(s.TargetFolder), false);
+        await importer.CopyAsync(plan, _ => { });
+        return (plan, s);
+    }
+
+    [Theory]
+    [InlineData(".wav", ".flac", "pcm_s16le")]
+    [InlineData(".aiff", ".flac", "pcm_s16be")]
+    [InlineData(".m4a", ".flac", "alac")]
+    [InlineData(".wv", ".flac", "wavpack")]
+    [InlineData(".m4a", ".m4a", "aac")]
+    [InlineData(".ogg", ".ogg", "libvorbis")]
+    [InlineData(".wma", ".wma", "wmav2")]
+    [InlineData(".aac", ".m4a", "aac")]
+    [InlineData(".opus", ".mp3", "libopus")]
+    public async Task AltesFormatKommtRichtigAn(string from, string to, string codec)
+    {
+        var old = Make("Probe", from, "-c:a", codec, "-write_id3v2", "1", "-ar", codec == "libopus" ? "48000" : "44100");
+        if (from is ".aac" or ".wav")
+            foreach (var f in Directory.GetFiles(old))
+                using (var t = TagLib.File.Create(f))
+                {
+                    var n = uint.Parse(Path.GetFileName(f)[..2]);
+                    (t.Tag.Title, t.Tag.Album, t.Tag.Performers, t.Tag.Track, t.Tag.Year) = ($"Stück {n}", "Probe", ["Älteste Band"], n, 1987);
+                    t.Save();
+                }
+        var before = Directory.GetFiles(old).ToDictionary(f => f, f => File.ReadAllBytes(f).Length);
+        var (plan, s) = await Import();
+        var album = Assert.Single(plan.Albums);
+        Assert.True(album.State == ImportState.Copied, $"{album.State} {album.Note} {string.Join(", ", plan.Unreadable)}");
+        var item = Assert.Single(Collection.Scan(s.TargetFolder).Items);
+        Assert.Equal([to], item.CompleteFormats);
+        Assert.Equal(("Älteste Band", "Probe", "1987"), (item.Album.Artist, item.Album.Title, item.Album.Year));
+        Assert.Equal(to != ".flac", item.Record.Approximate);
+        using var tags = TagLib.File.Create(Path.Combine(item.Folder, "02 - Stück 2" + to));
+        Assert.Equal(("Stück 2", 2u, "Älteste Band"), (tags.Tag.Title, tags.Tag.Track, tags.Tag.FirstAlbumArtist));
+        Assert.InRange(tags.Properties.Duration.TotalSeconds, 3.9, 4.2);
+        Assert.Equal(before, Directory.GetFiles(old).ToDictionary(f => f, f => File.ReadAllBytes(f).Length));
+
+        // Umbenennen klappt danach in jedem Format.
+        item.Album.Title = "Neu";
+        Retagger.Run(item.RecordPath, item.Album, null, s);
+        Assert.Equal([to], Assert.Single(Collection.Scan(s.TargetFolder).Items).CompleteFormats);
+    }
+
+    [Fact]
+    public async Task HoheAuflösungBleibtErhaltenUndBeschädigtesFälltAuf()
+    {
+        Make("Fein", ".wav", "-c:a", "pcm_s24le", "-ar", "96000");
+        var broken = Make("Kaputt", ".wv", "-c:a", "wavpack");
+        var file = Path.Combine(broken, "02 Stück 2.wv");
+        var data = File.ReadAllBytes(file);
+        for (var i = data.Length / 2; i < data.Length / 2 + 400; i++) data[i] ^= 0x55;
+        File.WriteAllBytes(file, data);
+        var (plan, s) = await Import();
+        Assert.Equal([ImportState.Failed], plan.Albums.Where(a => a.Folder == broken).Select(a => a.State));
+        var fine = plan.Albums.Single(a => a.Folder != broken);
+        fine.Selected = fine.State == ImportState.Unclear;
+        await new Importer(new OnlineData(OnlineData.CreateClient(new Demo.Handler()), () => s), s).CopyAsync(plan, _ => { });
+        var flac = Directory.GetFiles(s.TargetFolder, "*.flac", SearchOption.AllDirectories);
+        Assert.Equal(3, flac.Length);
+        Assert.Equal((96000, 24), (FlacInfo.Read(flac[0])!.SampleRate, FlacInfo.Read(flac[0])!.Bits));
+    }
+
+    [Fact]
+    public async Task AufWunschWirdAllesZuMp3UndOhneFfmpegWartetDasAlbum()
+    {
+        Make("Alt", ".m4a", "-c:a", "aac");
+        var (waiting, _) = await Import(s => (s.LossyImport, s.FfmpegPath) = (LossyImport.Mp3, "/gibt/es/nicht"));
+        Assert.Equal((ImportState.NeedsConverter, false), (waiting.Albums[0].State, waiting.Albums[0].Selected));
+        var (_, s) = await Import(s => s.LossyImport = LossyImport.Mp3);
+        Assert.Equal([".mp3"], Assert.Single(Collection.Scan(s.TargetFolder).Items).CompleteFormats);
+    }
+
+    [Fact]
+    public async Task GeteiltesUndGemischtesAlbumBleibtVollständig()
+    {
+        // Titel 1 und 2 in einem Ordner als MP3, Titel 3 in einem anderen als M4A.
+        var a = Make("Geteilt", ".mp3", "-c:a", "libmp3lame");
+        var b = Directory.CreateDirectory(Path.Combine(Old, "Rest")).FullName;
+        File.Delete(Path.Combine(a, "03 Stück 3.mp3"));
+        Make("Geteilt", ".m4a", "-c:a", "aac");
+        File.Move(Path.Combine(a, "03 Stück 3.m4a"), Path.Combine(b, "03 Stück 3.m4a"));
+        foreach (var f in Directory.GetFiles(a, "*.m4a")) File.Delete(f);
+        var (plan, s) = await Import();
+        Assert.All(plan.Albums, x => Assert.Equal(ImportState.Copied, x.State));
+        var folder = Assert.Single(Directory.GetDirectories(Path.Combine(s.TargetFolder, "Älteste Band")));
+        Assert.Equal(["01 - Stück 1.mp3", "02 - Stück 2.mp3", "03 - Stück 3.m4a"], Directory.GetFiles(folder).Select(f => Path.GetFileName(f)).Where(f => !f.EndsWith(".json")).Order());
+    }
+}
+
+public class DatabaseTests
+{
+    private readonly string _dir = Directory.CreateTempSubdirectory("phonocrate-db").FullName;
+
+    private void Album(string artist, string title, string year, params string[] titles)
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(_dir, "Musik", artist, title)).FullName;
+        var toc = Demo.MakeToc(titles.Select((_, i) => 100 + i + title.Length).ToArray());
+        var results = titles.Select((_, i) => new TrackResult(i + 1, TrackState.Done, [Path.Combine(folder, $"{i + 1}.flac")], "")).ToList();
+        foreach (var r in results) File.WriteAllText(r.Files[0], "");
+        AlbumRecord.Create(folder, toc, new AlbumInfo
+        {
+            Artist = artist, Title = title, Year = year, Genre = "Pop",
+            Tracks = titles.Select((t, i) => new TrackInfo { Number = i + 1, Title = t, Artist = artist }).ToList(),
+        }, results).Save(Path.Combine(folder, "cd-info.json"));
+    }
+
+    [Fact]
+    public void SucheFindetWortteileJahreUndAkzente()
+    {
+        Album("Björk", "Debut", "1993", "Human Behaviour", "Venus as a Boy");
+        Album("Falco", "Falco 3", "1985", "Rock Me Amadeus", "Vienna Calling", "100% Wien_");
+        Album("Straßenband", "Später", "", "Wien bei Nacht");
+        var root = Path.Combine(_dir, "Musik");
+        var c = Collection.Scan(root);
+        string[] Tracks(string text, int? from = null, int? to = null) => c.FindTracks(new(text, from, to)).Select(t => t.Title).ToArray();
+        Assert.Equal(["Rock Me Amadeus"], Tracks("madeu"));
+        Assert.Equal(["Rock Me Amadeus"], Tracks("FALCO me 1985"));
+        Assert.Equal(["Human Behaviour", "Venus as a Boy"], Tracks("bjork"));
+        Assert.Equal(["Wien bei Nacht"], Tracks("strassen"));
+        Assert.Equal(["100% Wien_"], Tracks("100%"));
+        Assert.Equal(["100% Wien_"], Tracks("n_"));
+        Assert.Equal(2, Tracks("", 1990, 1999).Length);
+        Assert.Equal(3, Tracks("", null, 1989).Length);
+        Assert.Empty(Tracks("'; DROP TABLE album; --"));
+        // Bei Alben dürfen die Wörter in verschiedenen Titeln stehen.
+        Assert.EndsWith(Path.Combine("Falco 3", "cd-info.json"), Assert.Single(c.FindAlbums(new("amadeus vienna"))));
+    }
+
+    [Fact]
+    public void DatenbankFolgtDenOrdnernUndÜberstehtAusfälle()
+    {
+        Album("A", "Eins", "2000", "x");
+        Album("B", "Zwei", "2001", "y");
+        var (root, file) = (Path.Combine(_dir, "Musik"), Path.Combine(_dir, "sammlung.db"));
+        using (var db = new CollectionDatabase(file)) Assert.Equal(2, Collection.Scan(root, db).Items.Count);
+
+        // Geändert, gelöscht und neu, während das Programm zu war.
+        Directory.Delete(Path.Combine(root, "A"), true);
+        File.Delete(Path.Combine(root, "B", "Zwei", "1.flac"));
+        Album("C", "Drei", "2002", "z");
+        using (var db = new CollectionDatabase(file))
+        {
+            var c = Collection.Scan(root, db);
+            Assert.Equal(["Drei", "Zwei"], c.Items.Select(i => i.Album.Title).Order());
+            Assert.True(c.Items.Single(i => i.Album.Title == "Zwei").Incomplete);
+            Assert.Empty(c.FindTracks(new("x")));
+            Assert.False(c.Offline);
+        }
+
+        // Das NAS ist aus: Der letzte Stand bleibt durchsuchbar und geht nicht verloren.
+        Directory.Move(root, root + "-weg");
+        using (var db = new CollectionDatabase(file))
+        {
+            var c = Collection.Scan(root, db);
+            Assert.True(c.Offline);
+            Assert.Single(c.FindTracks(new("drei")));
+            Assert.Null(c.FindComplete(c.Items[0].Record.MusicBrainzDiscId, new Settings()));
+        }
+        Directory.Move(root + "-weg", root);
+
+        File.WriteAllText(file, "keine Datenbank, aber lang genug, damit SQLite die Kopfzeile prüft und den Fehler auch wirklich meldet.");
+        using (var db = new CollectionDatabase(file)) Assert.Equal(2, Collection.Scan(root, db).Items.Count);
+        Assert.True(File.Exists(file + ".defekt"));
+    }
+}
+
+public class LooseTrackTests
+{
+    private readonly string _dir = Directory.CreateTempSubdirectory("phonocrate-lose").FullName;
+    private string Old => Path.Combine(_dir, "alt");
+    private Settings New => new() { TargetFolder = Path.Combine(_dir, "neu") };
+
+    private void Song(string file, int seconds, string artist = "", string title = "", string album = "")
+    {
+        var path = Path.Combine(Old, file);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        using var p = System.Diagnostics.Process.Start("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", $"sine=frequency={200 + seconds * 20}:duration={seconds}", "-map_metadata", "-1", path]);
+        p.WaitForExit();
+        if (artist + title + album == "") return;
+        using var t = TagLib.File.Create(path);
+        (t.Tag.Performers, t.Tag.Title, t.Tag.Album) = (artist != "" ? [artist] : [], title, album);
+        t.Save();
+    }
+
+    private sealed class Answers : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct) =>
+            Task.FromResult(request.RequestUri!.AbsolutePath != "/ws/2/recording" ? new(System.Net.HttpStatusCode.NotFound) : new HttpResponseMessage
+            {
+                Content = new StringContent("""
+                    {"recordings":[{"title":"All That She Wants","releases":[
+                      {"title":"Happy Nation","media":[{"position":1,"format":"12\" Vinyl","track-offset":7,"track":[{"number":"B1","length":5000}]}]},
+                      {"title":"Happy Nation","media":[{"position":1,"format":"CD","track-offset":2,"track":[{"number":"3","length":5200}]}]},
+                      {"title":"Greatest Hits","media":[{"position":1,"format":"CD","track-offset":0,"track":[{"number":"1","length":5000}]}]}]}]}
+                    """),
+            });
+    }
+
+    private async Task<ImportPlan> Import(Settings s, bool online = false, bool copy = true)
+    {
+        var importer = new Importer(new OnlineData(OnlineData.CreateClient(new Answers()), () => s), s);
+        var plan = await importer.ScanAsync([Old], Collection.Scan(s.TargetFolder), online);
+        if (copy) await importer.CopyAsync(plan, _ => { });
+        return plan;
+    }
+
+    private static string[] Music(Settings s) => Directory.GetFiles(s.TargetFolder, "*.mp3", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(s.TargetFolder, f)).Order(StringComparer.Ordinal).ToArray();
+
+    [Fact]
+    public async Task LoseLiederKommenZumKünstler()
+    {
+        // Wie in einem echten alten Ordner: teils ohne Tags, teils mit Album, aber ohne Titelnummer.
+        Song("Ace of Base/Ace of Base - All that she wants.mp3", 5, "Ace of Base", "All that she wants", "Happy Nation");
+        Song("Ace of Base/Ace of Base - Cool Summer.mp3", 6);
+        Song("Ace of Base/Ace of Base - Life Is A Flower (Original).mp3", 7, "Ace of Base", "Life Is A Flower (Original)", "Flowers");
+        Song("Ace of Base/Ace of Base - Travel to romantis.mp3", 8);
+        var s = New;
+        var plan = await Import(s, true);
+        Assert.All(plan.Albums, a => Assert.Equal(ImportState.Copied, a.State));
+        Assert.Equal(["Ace of Base/Einzeltitel/01 - Cool Summer.mp3", "Ace of Base/Einzeltitel/02 - Life Is A Flower (Original).mp3", "Ace of Base/Einzeltitel/03 - Travel to romantis.mp3",
+            "Ace of Base/Happy Nation/03 - All that she wants.mp3"], Music(s));
+        using (var t = TagLib.File.Create(Path.Combine(s.TargetFolder, "Ace of Base/Einzeltitel/01 - Cool Summer.mp3")))
+            Assert.Equal(("Cool Summer", "Ace of Base", "Einzeltitel"), (t.Tag.Title, t.Tag.FirstPerformer, t.Tag.Album));
+
+        // Noch einmal: alles schon da. Ein neues Lied hängt sich hinten an.
+        var again = await Import(s, true, false);
+        Assert.All(again.Albums, a => Assert.Equal(ImportState.Duplicate, a.State));
+        Song("Neu/Ace of Base - Beautiful Life.mp3", 9);
+        await Import(s);
+        Assert.Contains("Ace of Base/Einzeltitel/04 - Beautiful Life.mp3", Music(s));
+        Assert.Equal(5, Music(s).Length);
+        Assert.All(Collection.Scan(s.TargetFolder).Items, i => Assert.False(i.Duplicate));
+    }
+
+    [Fact]
+    public async Task GästeUndDoppelteWerdenErkanntUnbekanntesBleibtUnklar()
+    {
+        Song("Mix/Falco - Jeanny.mp3", 5);
+        Song("Mix/Kopie/Falco - Jeanny.mp3", 5);
+        Song("Mix/Falco - Jeanny (lang).mp3", 9);
+        Song("Mix/x.mp3", 4, "Falco feat. Gast", "Duett");
+        Song("Mix/50 Cent - In da Club.mp3", 6);
+        Song("Mix/irgendwas.mp3", 7);
+        var s = New;
+        var plan = await Import(s);
+        Assert.Equal(["50 Cent/Einzeltitel/01 - In da Club.mp3", "Falco/Einzeltitel/01 - Falco feat. Gast - Duett.mp3", "Falco/Einzeltitel/02 - Falco - Jeanny.mp3", "Falco/Einzeltitel/03 - Falco - Jeanny (lang).mp3"], Music(s));
+        Assert.Single(plan.Albums, a => a.State == ImportState.Duplicate);
+        Assert.EndsWith("irgendwas.mp3", Assert.Single(Assert.Single(plan.Albums, a => a.State == ImportState.Unclear).Tracks).Path);
+    }
+
+    [Theory]
+    [InlineData("Ace of Base - Cool Summer", 0, "Ace of Base", "Cool Summer")]
+    [InlineData("01 Titel", 1, "", "Titel")]
+    [InlineData("1 Titel", 1, "", "Titel")]
+    [InlineData("07 - Falco - Jeanny", 7, "Falco", "Jeanny")]
+    [InlineData("101 - Eid", 101, "", "Eid")]
+    [InlineData("50 Cent - In da Club", 0, "50 Cent", "In da Club")]
+    [InlineData("2 Unlimited - No Limit", 0, "2 Unlimited", "No Limit")]
+    [InlineData("99 Luftballons", 0, "", "99 Luftballons")]
+    [InlineData("99. Luftballons", 99, "", "Luftballons")]
+    [InlineData("03_Mein_Lied", 3, "", "Mein Lied")]
+    [InlineData("12", 12, "", "")]
+    public void DateinamenWerdenVerstanden(string name, int number, string artist, string title) => Assert.Equal((number, artist, title), Importer.FromFileName(name));
+}

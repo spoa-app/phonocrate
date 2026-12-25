@@ -1,0 +1,212 @@
+using Avalonia.Controls;
+using Avalonia.Input.Platform;
+using Avalonia.Interactivity;
+using Avalonia.Platform.Storage;
+using PhonoCrate.Core;
+using DvdSicherung.Oberflaeche;
+
+namespace PhonoCrate.App;
+
+public partial class MainWindow : Window
+{
+    private readonly MainModel _model = new();
+
+    public MainWindow()
+    {
+        DataContext = _model;
+        InitializeComponent();
+        Program.ErrorShown = t => _model.Status = t;
+        _model.AttentionNeeded += () =>
+        {
+            Activate();
+            ArtistBox.Focus();
+            Sound(0x30);
+        };
+        _model.AttentionSound += () => Sound(0x30);
+        _model.Finished += () => Sound(0x40);
+        _dvd = new DvdModell(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "dvd-einstellungen.json"), Program.DemoMode ? _ => [] : null)
+        {
+            // Beide Reiter teilen sich die Laufwerke. Beim Lesen einer CD und im Stapelbetrieb hat die CD Vorrang.
+            Pausiert = () => _model.NeedsDrive,
+        };
+        _model.DriveInUse = () => _dvd.Laeuft;
+        _dvd.DvdErkannt += () => Tabs.SelectedItem = DvdTab;
+        DvdView.DataContext = _dvd;
+        _dvd.Starten();
+        if (!Program.DemoMode || Program.ForceBackup) _model.StartAutoBackup();
+        if (Program.Minimized) WindowState = WindowState.Minimized;
+        Opened += async (_, _) => await LookForUpdateAsync();
+        Closing += async (_, e) =>
+        {
+            if (_closing) return;
+            e.Cancel = true;
+            if (_dvd.Laeuft) { CloseQuestion.IsVisible = true; return; }
+            await CloseAsync();
+        };
+    }
+
+    private readonly DvdModell _dvd;
+    private bool _closing;
+
+    private void KeepRunning(object? s, RoutedEventArgs e) => CloseQuestion.IsVisible = false;
+    private async void CloseAnyway(object? s, RoutedEventArgs e) => await CloseAsync();
+
+    private async Task CloseAsync()
+    {
+        IsEnabled = false;
+        _model.Cancel();
+        // Wartet, bis unfertige Dateien gelöscht sind.
+        await _dvd.Beenden();
+        await _model.StopAutoBackupAsync();
+        _closing = true;
+        Close();
+    }
+
+    private async void Rip(object? s, RoutedEventArgs e) => await _model.RipAsync();
+    private void Sound(uint type)
+    {
+        if (_model.Settings.PlaySound && OperatingSystem.IsWindows()) MessageBeep(type);
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool MessageBeep(uint type);
+
+    private async void Search(object? s, RoutedEventArgs e) => await _model.SearchAsync();
+
+    private async void SearchOnEnter(object? s, Avalonia.Input.KeyEventArgs e)
+    {
+        if (e.Key == Avalonia.Input.Key.Enter) await _model.SearchAsync();
+    }
+
+    private async void OpenRecord(object? s, RoutedEventArgs e)
+    {
+        // Meist geht es um das zuletzt gespeicherte Album.
+        var start = Directory.Exists(_model.LastFolder) ? _model.LastFolder : _model.Settings.EffectiveTargetFolder;
+        var choice = await StorageProvider.OrdnerAsync(new FolderPickerOpenOptions
+        {
+            Title = T("Albumordner wählen"),
+            SuggestedStartLocation = Directory.Exists(start) ? await StorageProvider.TryGetFolderFromPathAsync(start) : null,
+        });
+        if (choice.Problem != "") _model.Status = choice.Problem;
+        if (choice.Pfad is not { } folder) return;
+        var files = AlbumRecord.FindIn(folder);
+        if (files.Length == 0) { _model.Status = T("In diesem Ordner liegt keine cd-info.json."); return; }
+        var file = files.Length == 1 ? files[0] : await new ChooseDiscWindow(files).ShowDialog<string?>(this);
+        if (file != null) await _model.OpenRecordAsync(file);
+    }
+
+    private CollectionWindow? _collection;
+
+    private void OpenCollection(object? s, RoutedEventArgs e)
+    {
+        _model.ScanCollection();
+        if (_collection != null) { _collection.Activate(); return; }
+        _collection = new CollectionWindow(_model);
+        _collection.Closed += (_, _) => _collection = null;
+        _collection.Show(this);
+    }
+
+    private async void OpenRework(object? s, RoutedEventArgs e)
+    {
+        var file = await new ReworkWindow(_model.Rework).ShowDialog<string?>(this);
+        _model.ReworkChanged();
+        if (file != null) await _model.OpenRecordAsync(file);
+    }
+
+    private async void CopyDetails(object? s, RoutedEventArgs e)
+    {
+        if (Clipboard is { } clipboard) await clipboard.SetTextAsync(_model.Details());
+    }
+
+    private async void CheckStored(object? s, RoutedEventArgs e) => await _model.CheckStoredAsync();
+
+    private void Cancel(object? s, RoutedEventArgs e) => _model.Cancel();
+    private void ReadAgain(object? s, RoutedEventArgs e) => _model.ReadAgain();
+    private async void Eject(object? s, RoutedEventArgs e) => await _model.EjectAsync();
+
+    private void ToggleAll(object? s, RoutedEventArgs e)
+    {
+        foreach (var t in _model.Tracks) t.Selected = AllTracks.IsChecked == true;
+    }
+
+    private void ShowBackup(object? s, RoutedEventArgs e)
+    {
+        _model.HideBackupText();
+        BackupWindow.Open(_model, this, false);
+    }
+    private void CancelBackup(object? s, RoutedEventArgs e) => _model.CancelBackup();
+    private void HideBackup(object? s, RoutedEventArgs e) => _model.HideBackupText();
+
+    private async void OpenSettings(object? s, RoutedEventArgs e) => await OpenSettingsAsync(false);
+
+    private async Task OpenSettingsAsync(bool updates)
+    {
+        var window = new SettingsWindow(_model.Settings.Clone(), updates);
+        var changed = await window.ShowDialog<Settings?>(this);
+        if (changed != null) _model.Apply(changed);
+        var newLanguage = changed != null && Texts.Find(changed.Language) != Texts.Language;
+        if (!window.Restart && !newLanguage) return;
+        // Inzwischen kann eine Disc eingelegt worden sein.
+        if (_model.Busy || _dvd.Laeuft) { _model.Status = window.Restart ? T("Die neue Version startet, wenn du das Programm das nächste Mal öffnest.") : T("Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest."); return; }
+        Program.Restart();
+        await CloseAsync();
+    }
+
+    /// <summary>Räumt nach einem Update auf und sieht leise nach, ob es eine neue Version gibt.</summary>
+    private async Task LookForUpdateAsync()
+    {
+        if (Program.DemoMode || Environment.ProcessPath is not { } exe) return;
+        // Der Zugangsschlüssel aus der Zeit, als das Projekt privat war, wird nicht mehr gebraucht.
+        try { Autostart.TakeOver(); File.Delete(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "github-zugang.dat")); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
+        await AppUpdate.CleanUpAsync(exe);
+        if (!_model.Settings.CheckForUpdates) return;
+        try
+        {
+            using var http = OnlineData.CreateClient();
+            if (await new AppUpdate(http).FindNewerAsync(OnlineData.Version) is not { } release) return;
+            (UpdateText.Text, UpdateNote.IsVisible) = (T($"Version {release.Version} ist da."), true);
+        }
+        // Ohne Internet nicht stören. Unter Einstellungen, Updates, steht der Grund.
+        catch (IOException) { }
+    }
+
+    private async void ShowUpdate(object? s, RoutedEventArgs e)
+    {
+        UpdateNote.IsVisible = false;
+        await OpenSettingsAsync(true);
+    }
+
+    private void HideUpdate(object? s, RoutedEventArgs e) => UpdateNote.IsVisible = false;
+
+    private void OpenFolder(object? s, RoutedEventArgs e)
+    {
+        try
+        {
+            var folder = Directory.Exists(_model.LastFolder) ? _model.LastFolder : _model.Settings.EffectiveTargetFolder;
+            Directory.CreateDirectory(folder);
+            _model.ShowFolder(folder);
+        }
+        catch (Exception x) { _model.Status = T($"Ordner lässt sich nicht öffnen: {x.Message}"); }
+    }
+
+    private async void ChooseCover(object? s, RoutedEventArgs e)
+    {
+        var choice = await StorageProvider.DateiAsync(new FilePickerOpenOptions
+        {
+            Title = T("Cover wählen"),
+            FileTypeFilter = [new FilePickerFileType(T("Bilder")) { Patterns = ["*.jpg", "*.jpeg", "*.png", "*.gif"] }],
+        });
+        if (choice.Problem != "") _model.Status = choice.Problem;
+        if (choice.Pfad is not { } path) return;
+        try
+        {
+            await using var stream = File.OpenRead(path);
+            var memory = new MemoryStream();
+            await stream.CopyToAsync(memory);
+            if (OnlineData.ToCover(memory.ToArray(), T("eigene Datei")) is { } cover) _model.UseCover(cover);
+            else _model.Status = T("Bitte ein Bild im Format JPG, PNG oder GIF wählen.");
+        }
+        catch (IOException x) { _model.Status = T($"Bild nicht lesbar: {x.Message}"); }
+    }
+}

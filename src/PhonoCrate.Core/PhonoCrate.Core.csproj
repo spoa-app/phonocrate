@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.*" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <EmbeddedResource Include="demo-cover.jpg" LogicalName="demo-cover.jpg" />
+    <EmbeddedResource Include="Sprachen/*.json" LogicalName="Sprachen.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup><Using Include="PhonoCrate.Core.Texts" Static="true" /></ItemGroup>
+</Project>

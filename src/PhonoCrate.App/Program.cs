@@ -1,0 +1,72 @@
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+using PhonoCrate.Core;
+using DvdSicherung.Oberflaeche;
+
+namespace PhonoCrate.App;
+
+public static class Program
+{
+    public static bool DemoMode { get; private set; }
+    /// <summary>Automatisches Sichern auch in der Demo, zum Ausprobieren.</summary>
+    public static bool ForceBackup { get; private set; }
+    /// <summary>Vom Autostart geöffnet.</summary>
+    public static bool Minimized { get; private set; }
+    /// <summary>Demo mit einer CD, die erst über Künstler und Album gefunden wird.</summary>
+    public static bool DemoUnknown { get; private set; }
+    /// <summary>Albumordner, der gleich beim Start zum Taggen geöffnet wird.</summary>
+    public static string? RetagFolder { get; private set; }
+    public static string SettingsPath { get; private set; } = Settings.DefaultPath;
+
+    /// <summary>Zeigt einen unerwarteten Fehler im Hauptfenster.</summary>
+    public static Action<string>? ErrorShown { get; set; }
+    private static string[] _args = [];
+    /// <summary>Startet das Programm neu, zum Beispiel nach einem Update.</summary>
+    public static void Restart()
+    {
+        var start = new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!);
+        foreach (var a in _args) start.ArgumentList.Add(a);
+        System.Diagnostics.Process.Start(start);
+    }
+
+    [STAThread]
+    public static void Main(string[] args)
+    {
+        _args = args.Where(a => a != Autostart.Argument).ToArray();
+        Minimized = args.Contains(Autostart.Argument);
+        ForceBackup = args.Contains("--demo-sichern");
+        DemoUnknown = args.Contains("--demo-unbekannt");
+        DemoMode = DemoUnknown || args.Contains("--demo");
+        var i = Array.IndexOf(args, "--einstellungen");
+        if (i >= 0 && i + 1 < args.Length) SettingsPath = Path.GetFullPath(args[i + 1]);
+        i = Array.IndexOf(args, "--neu-taggen");
+        if (i >= 0 && i + 1 < args.Length) RetagFolder = Path.GetFullPath(args[i + 1]);
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => ErrorLog.Write(e.ExceptionObject);
+        TaskScheduler.UnobservedTaskException += (_, e) => { ErrorLog.Write(e.Exception); e.SetObserved(); };
+        Auswahl.Fehler = ErrorLog.Write;
+        var app = AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();
+        // Hilft, wenn das Fenster wegen des Grafiktreibers leer bleibt.
+        if (args.Contains("--ohne-grafikkarte"))
+            app = app.With(new Win32PlatformOptions { RenderingMode = [Win32RenderingMode.Software], CompositionMode = [Win32CompositionMode.RedirectionSurface] });
+        app.StartWithClassicDesktopLifetime(args);
+    }
+}
+
+public sealed class App : Application
+{
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        // Ein Fehler in einem einzelnen Klick soll nicht das ganze Programm beenden, während vielleicht gerade eine CD gelesen wird.
+        Avalonia.Threading.Dispatcher.UIThread.UnhandledException += (_, e) =>
+        {
+            ErrorLog.Write(e.Exception);
+            Program.ErrorShown?.Invoke(T($"Unerwarteter Fehler: {e.Exception.Message} Einzelheiten stehen in {ErrorLog.FilePath}"));
+            e.Handled = true;
+        };
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop) desktop.MainWindow = new MainWindow();
+        base.OnFrameworkInitializationCompleted();
+    }
+}

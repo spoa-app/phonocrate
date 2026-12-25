@@ -1,0 +1,175 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:PhonoCrate.Core" xmlns:d="using:DvdSicherung.Oberflaeche" x:Class="PhonoCrate.App.SettingsWindow" x:DataType="c:Settings"
+        Title="{d:T 'Einstellungen'}" Icon="/Assets/cd.ico" Width="820" Height="620" MinWidth="600" MinHeight="420" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="TabItem"><Setter Property="FontSize" Value="16" /></Style>
+    <Style Selector="StackPanel.page"><Setter Property="Spacing" Value="12" /><Setter Property="Margin" Value="4,12,20,12" /></Style>
+    <Style Selector="Grid.row > ComboBox, Grid.row > TextBox, Grid.row > NumericUpDown, Grid.row > DockPanel"><Setter Property="Grid.Column" Value="1" /></Style>
+    <Style Selector="Grid.row > ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch" /></Style>
+    <Style Selector="NumericUpDown"><Setter Property="FormatString" Value="0" /></Style>
+  </Window.Styles>
+  <DockPanel Margin="16">
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
+      <Button Content="{d:T 'Standardwerte'}" Click="Reset" />
+      <SelectableTextBlock x:Name="Problem" Grid.Column="1" Margin="12,0" VerticalAlignment="Center" TextWrapping="Wrap" />
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+        <Button Content="{d:T 'Abbrechen'}" Click="Cancel" IsCancel="True" />
+        <Button Content="{d:T 'Übernehmen'}" Classes="accent" Click="Accept" IsDefault="True" />
+      </StackPanel>
+    </Grid>
+    <TabControl>
+      <TabItem Header="{d:T 'Ausgabe'}">
+        <ScrollViewer><StackPanel Classes="page">
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Sprache (Language)'}" Classes="label" /><ComboBox x:Name="LanguageBox" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Gerippte CDs speichern in'}" Classes="label" />
+            <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseFolder" />
+              <TextBox x:Name="TargetBox" Text="{Binding TargetFolder}" /></DockPanel></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Sammlung liegt in'}" Classes="label" />
+            <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseCollection" />
+              <TextBox Text="{Binding CollectionFolder}" PlaceholderText="{d:T 'Derselbe Ordner'}" /></DockPanel></Grid>
+          <TextBlock Classes="hint" Text="{d:T 'Mit einem eigenen Ordner für die Sammlung, zum Beispiel auf dem NAS, bringst du gerippte CDs im Fenster „Sammlung“ mit einem Klick dorthin.'}" />
+          <CheckBox Content="{d:T 'FLAC schreiben (verlustfrei)'}" IsChecked="{Binding WriteFlac}" />
+          <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteFlac}"><TextBlock Text="{d:T 'FLAC-Kompression (0 bis 8)'}" Classes="label" /><NumericUpDown Value="{Binding FlacCompression}" Minimum="0" Maximum="8" /></Grid>
+          <CheckBox Content="{d:T 'MP3 schreiben'}" IsChecked="{Binding WriteMp3}" />
+          <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'MP3-Qualität'}" Classes="label" />
+            <ComboBox x:Name="Mp3"><ComboBoxItem Content="{d:T 'Variable Bitrate'}" /><ComboBoxItem Content="{d:T 'Feste Bitrate'}" /></ComboBox></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'Variabel: 0 (beste) bis 9'}" Classes="label" /><NumericUpDown Value="{Binding Mp3VbrQuality}" Minimum="0" Maximum="9" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'Fest: kBit pro Sekunde'}" Classes="label" /><ComboBox x:Name="Bitrate" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Datei schon vorhanden'}" Classes="label" />
+            <ComboBox x:Name="Existing"><ComboBoxItem Content="{d:T 'Überspringen'}" /><ComboBoxItem Content="{d:T 'Überschreiben'}" /><ComboBoxItem Content="{d:T 'Neue Datei mit Nummer'}" /></ComboBox></Grid>
+          <CheckBox Content="{d:T 'Playlist (M3U8) anlegen'}" IsChecked="{Binding WritePlaylist}" />
+          <CheckBox Content="{d:T 'Protokoll im Albumordner anlegen'}" IsChecked="{Binding WriteLog}" />
+        </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem Header="{d:T 'Dateinamen'}">
+        <ScrollViewer><StackPanel Classes="page">
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Ordner'}" Classes="label" /><TextBox x:Name="FolderPattern" Text="{Binding FolderPattern}" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateiname'}" Classes="label" /><TextBox x:Name="FilePattern" Text="{Binding FilePattern}" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateiname bei Samplern'}" Classes="label" /><TextBox x:Name="CompilationPattern" Text="{Binding CompilationFilePattern}" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Ersatz für verbotene Zeichen'}" Classes="label" /><TextBox x:Name="Replacement" Text="{Binding InvalidCharReplacement}" /></Grid>
+          <CheckBox x:Name="Spaces" Content="{d:T 'Leerzeichen durch Unterstriche ersetzen'}" IsChecked="{Binding ReplaceSpaces}" />
+          <TextBlock Text="{d:T 'Vorschau'}" FontWeight="SemiBold" />
+          <TextBlock Classes="hint" Text="{d:T 'Die fertige Nummer ist {cdnr}: 01, 02 und bei mehreren CDs 101, 201. {nr} muss nicht zusätzlich dahinter.'}" />
+          <TextBlock x:Name="PreviewText" TextWrapping="Wrap" />
+          <TextBlock Text="{d:T 'Platzhalter'}" FontWeight="SemiBold" />
+          <TextBlock x:Name="PlaceholderText" Classes="hint" LineHeight="20" />
+        </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem Header="{d:T 'Titeldaten'}">
+        <ScrollViewer><StackPanel Classes="page">
+          <CheckBox Content="{d:T 'MusicBrainz abfragen'}" IsChecked="{Binding UseMusicBrainz}" />
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'MusicBrainz-Server'}" Classes="label" /><TextBox Text="{Binding MusicBrainzServer}" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Bevorzugtes Land'}" Classes="label" /><TextBox Text="{Binding PreferredCountry}" MaxLength="2" /></Grid>
+          <CheckBox Content="{d:T 'freedb-Nachfolger GnuDB fragen, wenn MusicBrainz unsicher ist (braucht E-Mail-Adresse)'}" IsChecked="{Binding UseGnuDb}" />
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'GnuDB-Server'}" Classes="label" /><TextBox Text="{Binding GnuDbServer}" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'E-Mail-Adresse für die Dienste'}" Classes="label" /><TextBox Text="{Binding ContactEmail}" /></Grid>
+          <TextBlock Classes="hint" Text="{d:T 'Wenn du eine Adresse einträgst, geht sie bei jeder Abfrage an MusicBrainz, das Cover Art Archive und die anderen eingeschalteten Dienste. MusicBrainz bittet darum, GnuDB verlangt sie.'}" />
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'MP3-Tags'}" Classes="label" />
+            <ComboBox x:Name="Id3"><ComboBoxItem Content="{d:T 'ID3v2.3 (läuft überall)'}" /><ComboBoxItem Content="{d:T 'ID3v2.4'}" /></ComboBox></Grid>
+        </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem Header="{d:T 'Cover'}">
+        <ScrollViewer><StackPanel Classes="page">
+          <CheckBox Content="{d:T 'Cover automatisch herunterladen'}" IsChecked="{Binding DownloadCover}" />
+          <CheckBox Content="{d:T 'Als Datei im Albumordner speichern'}" IsChecked="{Binding SaveCoverFile}" />
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateinamen, mit Komma getrennt'}" Classes="label" /><TextBox Text="{Binding CoverFileName}" /></Grid>
+          <CheckBox Content="{d:T 'In die Musikdateien einbetten'}" IsChecked="{Binding EmbedCover}" />
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Größe'}" Classes="label" />
+            <ComboBox x:Name="Size"><ComboBoxItem Content="{d:T '250 Pixel'}" /><ComboBoxItem Content="{d:T '500 Pixel'}" /><ComboBoxItem Content="{d:T '1200 Pixel'}" /><ComboBoxItem Content="{d:T 'Original'}" /></ComboBox></Grid>
+          <CheckBox Content="{d:T 'Kleinere Fassung nehmen, wenn das Bild über 600 KB hat (für Bluesound)'}" IsChecked="{Binding LimitCoverFile}" />
+          <CheckBox Content="{d:T 'iTunes abfragen, wenn das Cover Art Archive nichts hat'}" IsChecked="{Binding UseItunesCover}" />
+          <TextBlock Classes="hint" Text="{d:T 'Apple stellt die Bilder nur unter eigenen Nutzungsbedingungen bereit. Deshalb ist das ausgeschaltet.'}" />
+        </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem Header="{d:T 'Laufwerk'}">
+        <ScrollViewer><StackPanel Classes="page">
+          <CheckBox Content="{d:T 'Eingelegte CDs automatisch erkennen'}" IsChecked="{Binding WatchDrives}" />
+          <CheckBox Content="{d:T 'Sofort speichern, wenn die Titeldaten sicher sind'}" IsChecked="{Binding AutoStart}" />
+          <CheckBox Content="{d:T 'Unsichere und unbekannte CDs ohne Nachfrage speichern (zum späteren Taggen)'}" IsChecked="{Binding AutoSaveUnknown}" IsEnabled="{Binding AutoStart}" />
+          <CheckBox Content="{d:T 'Prüfsummen mit den Kopien anderer vergleichen (CUETools-Datenbank)'}" IsChecked="{Binding CompareChecksums}" />
+          <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding CompareChecksums}"><TextBlock Text="{d:T 'Prüfsummen-Server'}" Classes="label" /><TextBox Text="{Binding ChecksumServer}" /></Grid>
+          <CheckBox Content="{d:T 'Danach auswerfen'}" IsChecked="{Binding EjectWhenDone}" />
+          <CheckBox Content="{d:T 'Ton bei Rückfragen und am Ende'}" IsChecked="{Binding PlaySound}" />
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Laufwerk, leer für alle'}" Classes="label" /><TextBox Text="{Binding Drive}" PlaceholderText="D:" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Lesemodus'}" Classes="label" />
+            <ComboBox x:Name="Mode"><ComboBoxItem Content="{d:T 'Schnell (einmal lesen)'}" /><ComboBoxItem Content="{d:T 'Sicher (zweimal lesen und vergleichen)'}" /></ComboBox></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Versuche bei Lesefehlern'}" Classes="label" /><NumericUpDown Value="{Binding ReadRetries}" Minimum="1" Maximum="100" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Geschwindigkeit, 0 für höchste'}" Classes="label" /><NumericUpDown Value="{Binding ReadSpeed}" Minimum="0" Maximum="72" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Lesekorrektur in Samples'}" Classes="label" /><NumericUpDown Value="{Binding ReadOffsetSamples}" Minimum="-5880" Maximum="5880" /></Grid>
+          <TextBlock Classes="hint" Text="{d:T 'Die Lesekorrektur gleicht aus, dass jedes Laufwerksmodell um einige Samples versetzt liest. Bei 0 ist der Versatz unhörbar klein.'}" />
+        </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem Header="{d:T 'Sicherung'}">
+        <ScrollViewer><StackPanel Classes="page">
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Sicherung liegt in'}" Classes="label" />
+            <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseBackup" />
+              <TextBox Text="{Binding BackupFolder}" PlaceholderText="{d:T 'E:\\Musik-Sicherung'}" /></DockPanel></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Automatisch sichern'}" Classes="label" />
+            <ComboBox x:Name="Rhythm"><ComboBoxItem Content="{d:T 'Aus'}" /><ComboBoxItem Content="{d:T 'Immer beim Anstecken der Platte'}" /><ComboBoxItem Content="{d:T 'Täglich'}" /><ComboBoxItem Content="{d:T 'Wöchentlich'}" /><ComboBoxItem Content="{d:T 'Monatlich'}" /></ComboBox></Grid>
+          <Grid x:Name="HourRow" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Frühestens ab (Uhr)'}" Classes="label" /><NumericUpDown Value="{Binding BackupFromHour}" Minimum="0" Maximum="23" /></Grid>
+          <TextBlock Classes="hint" Text="{d:T 'Ist die Platte zum Termin nicht da, wird gesichert, sobald du sie anschließt. Die erste Sicherung startest du selbst: Sammlung, „Sammlung sichern“.'}" />
+          <CheckBox x:Name="AutostartBox" Content="{d:T 'PhonoCrate minimiert mit Windows starten'}" />
+          <TextBlock Classes="hint" Text="{d:T 'Automatisch gesichert wird nur, solange das Programm läuft.'}" />
+          <SelectableTextBlock x:Name="LastBackupText" TextWrapping="Wrap" />
+        </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem x:Name="UpdatesTab" Header="{d:T 'Updates'}">
+        <ScrollViewer><StackPanel Classes="page">
+          <TextBlock Text="PhonoCrate" FontWeight="SemiBold" />
+          <SelectableTextBlock x:Name="AppState" TextWrapping="Wrap" />
+          <SelectableTextBlock x:Name="AppNotes" TextWrapping="Wrap" IsVisible="False" />
+          <ProgressBar x:Name="AppBar" Maximum="1" IsVisible="False" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <Button x:Name="AppInstall" Classes="accent" IsVisible="False" Click="InstallApp" />
+            <Button x:Name="AppRestart" Classes="accent" IsVisible="False" Content="{d:T 'Jetzt neu starten'}" Click="RestartApp" />
+            <Button x:Name="AppCheck" Content="{d:T 'Nach neuer Version suchen'}" Click="CheckApp" />
+          </WrapPanel>
+          <CheckBox Content="{d:T 'Beim Start nach neuen Versionen sehen'}" IsChecked="{Binding CheckForUpdates}" />
+          <TextBlock Text="ffmpeg" FontWeight="SemiBold" />
+          <TextBlock TextWrapping="Wrap" Text="{d:T 'Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.'}" />
+          <SelectableTextBlock x:Name="FfmpegState" TextWrapping="Wrap" />
+          <ProgressBar x:Name="FfmpegBar" Maximum="1" IsVisible="False" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <Button x:Name="FfmpegLoad" Content="{d:T 'Herunterladen (39 MB)'}" Click="LoadFfmpeg" />
+            <Button Content="{d:T 'Andere ffmpeg.exe wählen'}" Click="ChooseFfmpeg" />
+            <Button Content="{d:T 'Automatisch suchen'}" Click="SearchFfmpeg" />
+          </WrapPanel>
+          <TextBlock Classes="hint" Text="{d:T 'Geladen wird die Windows-Fassung von gyan.dev über den Paketdienst pypi.org. Die Prüfsumme wird kontrolliert. ffmpeg steht unter der GPL 3.'}" />
+        </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem Header="{d:T 'Hilfe und Info'}">
+        <ScrollViewer><StackPanel Classes="page">
+          <SelectableTextBlock x:Name="VersionText" FontSize="18" FontWeight="SemiBold" />
+          <SelectableTextBlock x:Name="PathText" TextWrapping="Wrap" FontSize="12" Opacity="0.7" />
+          <Expander Header="{d:T 'Was ist neu?'}" HorizontalAlignment="Stretch">
+            <SelectableTextBlock x:Name="ChangesText" TextWrapping="Wrap" />
+          </Expander>
+          <TextBlock Text="{d:T 'So geht es'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'CD einlegen. Ist sie sicher erkannt, speichert das Programm alles und wirft sie aus. Ist sie unbekannt, meldet es sich mit einem Ton. Trag dann Künstler und/oder Album ein und drücke Enter.'}" />
+          <TextBlock Text="{d:T 'Stapelbetrieb und Nacharbeiten'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Mit „Stapelbetrieb“ liest das Programm jede CD ohne Rückfrage und wirft sie aus. Fehlen Künstler und Titel, trägst du sie später über „Nacharbeiten“ nach, ohne die CD. Sind Titel unsicher, reinige die CD und leg sie wieder ein. Dann werden nur diese Titel neu gelesen.'}" />
+          <TextBlock Text="{d:T 'Sammlung'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Zeigt alle CDs im Ordner der Sammlung, mit Suche und Filtern für unsichere, unvollständige und doppelte CDs. Du kannst Teile von Titeln, Künstlern, Alben und Genres eingeben, auch mehrere Wörter, und die Jahre eingrenzen. Legst du eine CD ein, die du schon hast, meldet sich das Programm und liest sie nicht noch einmal.'}" />
+          <TextBlock Text="{d:T 'Alte Musik übernehmen'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Der Knopf im Fenster „Sammlung“ liest alte Musikordner ein und zeigt eine Vorschau mit altem und neuem Namen. Erst „Kopieren“ legt die gewählten Alben im Zielordner an. Die alten Ordner bleiben unverändert.'}" />
+          <TextBlock Text="{d:T 'Sammlung sichern'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Der Knopf im Fenster „Sammlung“ überträgt Neues und Geändertes auf eine andere Festplatte und prüft jede Kopie. Gelöscht wird nichts, alte Fassungen bleiben in einem eigenen Ordner.'}" />
+          <TextBlock Text="{d:T 'Auf Player übertragen'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Bringt zum Beispiel den Bluesound Vault auf den Stand der Sammlung, mit Musik und Covern und von jedem Titel in der besten Fassung. Fremde Dateien auf dem Player bleiben unberührt.'}" />
+          <TextBlock Text="{d:T 'DVDs'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Der Reiter „DVD“ im Hauptfenster macht aus Film-DVDs MP4-Dateien und aus Daten-DVDs ISO-Dateien. Kopiergeschützte DVDs werden erkannt, aber nicht gesichert. Im Stapelbetrieb für CDs bleiben DVDs liegen.'}" />
+          <TextBlock Text="{d:T 'Nummerierung'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Automatisch heißt: 01, 02 bei einer CD, 101, 201 bei mehreren. Der Umschalter oben im Hauptfenster gilt, bis du ihn änderst oder das Programm beendest.'}" />
+          <TextBlock Text="{d:T 'Neu taggen und Kopie prüfen'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T '„Neu taggen“ öffnet einen Albumordner ohne CD. „Tags schreiben“ aktualisiert Tags und Dateinamen, „Kopie prüfen“ vergleicht die FLAC-Dateien mit den Kopien anderer Leute.'}" />
+          <TextBlock Text="{d:T 'Woher die Daten kommen'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Titeldaten: MusicBrainz und GnuDB (Nachfolger von freedb). Cover: Cover Art Archive. Prüfsummen: CUETools-Datenbank. Übertragen werden nur das Inhaltsverzeichnis der CD, deine Suchbegriffe und die E-Mail-Adresse, falls du eine eingetragen hast.'}" />
+          <TextBlock Text="{d:T 'Lizenz und Quellcode'}" FontWeight="SemiBold" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.'}" />
+          <Button Content="{d:T 'Projekt auf GitHub öffnen'}" Click="OpenProject" />
+          <TextBlock Classes="hint" Text="{d:T 'Verwendet Avalonia, Microsoft.Data.Sqlite (beide MIT), SQLite (gemeinfrei), TagLibSharp und libsndfile (beide LGPL 2.1). Zum Umwandeln nutzt es das eigenständige Programm ffmpeg (GPL 3).'}" />
+        </StackPanel></ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

@@ -1,0 +1,61 @@
+name: Prüfen und Version bereitstellen
+
+# Testet jeden Stand auf main. Steht in PhonoCrate.App.csproj eine neue Versionsnummer, wird daraus eine fertige Version.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency: version-${{ github.ref }}
+
+jobs:
+  testen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: dotnet test tests/PhonoCrate.Tests
+      - run: dotnet test tests/DvdSicherung.Tests
+
+  bereitstellen:
+    needs: testen
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: |
+          v=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/PhonoCrate.App/PhonoCrate.App.csproj)
+          test -n "$v"
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" > /dev/null 2>&1; then echo "neu=nein" >> "$GITHUB_OUTPUT"; else echo "neu=ja" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-dotnet@v6
+        if: steps.version.outputs.neu == 'ja'
+        with:
+          dotnet-version: 10.0.x
+      - if: steps.version.outputs.neu == 'ja'
+        env:
+          V: ${{ steps.version.outputs.v }}
+        run: |
+          dotnet publish src/PhonoCrate.App -r win-x64 -c Release -o fertig
+          mkdir -p paket/PhonoCrate
+          cp fertig/PhonoCrate.exe paket/PhonoCrate/
+          cp LIESMICH.md paket/PhonoCrate/Anleitung.md
+          cp CHANGELOG.md paket/PhonoCrate/Changelog.md
+          cp LICENSE.txt paket/PhonoCrate/
+          cp -r Lizenzen paket/PhonoCrate/
+          (cd paket && zip -r "../PhonoCrate-$V-win-x64.zip" PhonoCrate)
+          awk -v v="## $V " 'index($0, "## ") == 1 { an = index($0, v) == 1; next } an' CHANGELOG.md > neu.md
+          gh release create "v$V" "PhonoCrate-$V-win-x64.zip" --title "PhonoCrate $V" --notes-file neu.md --target "$GITHUB_SHA"

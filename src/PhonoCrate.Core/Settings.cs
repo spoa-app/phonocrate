@@ -1,0 +1,228 @@
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace PhonoCrate.Core;
+
+public enum Mp3Mode { Vbr, Cbr }
+public enum ExistingFiles { Skip, Overwrite, Rename }
+public enum ReadMode { Fast, Secure }
+
+/// <summary>Alle Einstellungen. Wird als lesbare JSON-Datei gespeichert.</summary>
+public sealed class Settings
+{
+    /// <summary>Stand der Voreinstellungen, damit alte unveränderte Muster einmal umgestellt werden können.</summary>
+    public int Version { get; set; } = 3;
+    /// <summary>Beim Laden wurden alte Standardmuster ersetzt.</summary>
+    [JsonIgnore] public bool Migrated { get; private set; }
+
+    // Ausgabe
+    /// <summary>Hier landen frisch gerippte CDs.</summary>
+    public string TargetFolder { get; set; } = "";
+    /// <summary>Hier liegt die Sammlung, zum Beispiel auf dem NAS. Leer: im selben Ordner wie die gerippten CDs.</summary>
+    public string CollectionFolder { get; set; } = "";
+    public bool WriteFlac { get; set; } = true;
+    public bool WriteMp3 { get; set; } = true;
+    public int FlacCompression { get; set; } = 5;
+    public Mp3Mode Mp3Mode { get; set; } = Mp3Mode.Vbr;
+    public int Mp3VbrQuality { get; set; } = 0;
+    public int Mp3Bitrate { get; set; } = 320;
+    public ExistingFiles ExistingFiles { get; set; } = ExistingFiles.Skip;
+    public bool WritePlaylist { get; set; }
+    public bool WriteLog { get; set; } = true;
+
+    // Namen
+    public string FolderPattern { get; set; } = "{albumkuenstler}/{album} ({jahr})";
+    public string FilePattern { get; set; } = "{cdnr} - {titel}";
+    public string CompilationFilePattern { get; set; } = "{cdnr} - {kuenstler} - {titel}";
+    public string InvalidCharReplacement { get; set; } = "_";
+    public bool ReplaceSpaces { get; set; }
+
+    // Titeldaten
+    public bool UseMusicBrainz { get; set; } = true;
+    public string MusicBrainzServer { get; set; } = "https://musicbrainz.org";
+    public string PreferredCountry { get; set; } = "DE";
+    public bool UseGnuDb { get; set; } = true;
+    public string GnuDbServer { get; set; } = "https://gnudb.gnudb.org";
+    public string ContactEmail { get; set; } = "";
+    public int Id3Version { get; set; } = 3;
+
+    // Cover
+    public bool DownloadCover { get; set; } = true;
+    public bool SaveCoverFile { get; set; } = true;
+    /// <summary>Ein Name oder mehrere, durch Komma getrennt. Manche Player suchen „cover“, andere „folder“.</summary>
+    public string CoverFileName { get; set; } = "cover, folder";
+
+    [JsonIgnore]
+    public IReadOnlyList<string> CoverFileNames => CoverFileName.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+        .Select(n => NameTemplate.Clean(n, this)).Where(n => n != "").Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+    /// <summary>250, 500, 1200 oder 0 für die Originalgröße.</summary>
+    public int CoverSize { get; set; } = 1200;
+    /// <summary>Bluesound empfiehlt höchstens 600 KB, sonst fehlen dort manche Cover.</summary>
+    public bool LimitCoverFile { get; set; } = true;
+    public const int MaxCoverBytes = 600_000;
+    public bool EmbedCover { get; set; } = true;
+    public bool UseItunesCover { get; set; }
+
+    // Vergleich mit anderen Kopien
+    public bool CompareChecksums { get; set; } = true;
+    public string ChecksumServer { get; set; } = "https://db.cue.tools";
+
+    // Alte Musik übernehmen
+    public LossyImport LossyImport { get; set; } = LossyImport.Keep;
+    public string FfmpegPath { get; set; } = "ffmpeg";
+
+    // Sicherung der Sammlung auf einem anderen Datenträger
+    public string BackupFolder { get; set; } = "";
+    /// <summary>Beginnt erst nach der ersten Sicherung von Hand.</summary>
+    public BackupRhythm BackupRhythm { get; set; } = BackupRhythm.Weekly;
+    /// <summary>Am fälligen Tag frühestens ab dieser Stunde.</summary>
+    public int BackupFromHour { get; set; }
+    /// <summary>Letzte vollständige Sicherung, damit das Programm auch ohne Platte daran erinnern kann.</summary>
+    public DateTime? LastBackup { get; set; }
+    /// <summary>Musikordner eines Players, zum Beispiel des Bluesound Vault.</summary>
+    public string PlayerFolder { get; set; } = "";
+
+    /// <summary>Kürzel aus <see cref="Texts.Languages"/>. Leer: wie Windows.</summary>
+    public string Language { get; set; } = "";
+
+    // Updates
+    /// <summary>Beim Start nachsehen, ob es eine neue Version dieses Programms gibt.</summary>
+    public bool CheckForUpdates { get; set; } = true;
+
+    // Laufwerk
+    /// <summary>Leer: alle Laufwerke überwachen. Sonst zum Beispiel "D:".</summary>
+    public string Drive { get; set; } = "";
+    public bool WatchDrives { get; set; } = true;
+    /// <summary>Speichert ohne Klick, sobald die Titeldaten sicher sind. Sonst fragt das Programm nach.</summary>
+    public bool AutoStart { get; set; } = true;
+    /// <summary>Speichert auch CDs ohne Titeldaten sofort, zum späteren Taggen.</summary>
+    public bool AutoSaveUnknown { get; set; }
+    /// <summary>Jede CD ohne Rückfrage lesen und auswerfen. Unklares kommt auf die Liste zum Nacharbeiten.</summary>
+    public bool BatchMode { get; set; }
+    public bool PlaySound { get; set; } = true;
+    public bool EjectWhenDone { get; set; } = true;
+    public ReadMode ReadMode { get; set; } = ReadMode.Secure;
+    public int ReadRetries { get; set; } = 10;
+    public int ReadOffsetSamples { get; set; }
+    /// <summary>Lesegeschwindigkeit als Vielfaches, 0 für die höchste.</summary>
+    public int ReadSpeed { get; set; }
+
+    [JsonIgnore]
+    public string EffectiveTargetFolder => TargetFolder.Trim() != ""
+        ? Environment.ExpandEnvironmentVariables(TargetFolder.Trim())
+        : Folders.Pick(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic), "PhonoCrate", "CD-Ripper");
+
+    [JsonIgnore]
+    public string EffectiveCollectionFolder => (CollectionFolder ?? "").Trim() is { Length: > 0 } own ? Environment.ExpandEnvironmentVariables(own.Trim('"')) : EffectiveTargetFolder;
+
+    /// <summary>Die gerippten CDs liegen nicht schon in der Sammlung, sondern müssen übernommen werden.</summary>
+    [JsonIgnore]
+    public bool HasOwnCollection => !Normal(EffectiveCollectionFolder).Equals(Normal(EffectiveTargetFolder), StringComparison.OrdinalIgnoreCase);
+
+    private static string Normal(string folder) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder));
+    private static bool IsBelow(string path, string folder) =>
+        Normal(path).StartsWith(Normal(folder).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Prüft die beiden Ordner. Lägen sie ineinander, zählte jede CD doppelt.</summary>
+    /// <returns>Das Problem oder ein leerer Text.</returns>
+    public string CheckFolders()
+    {
+        try
+        {
+            return IsBelow(EffectiveCollectionFolder, EffectiveTargetFolder) || IsBelow(EffectiveTargetFolder, EffectiveCollectionFolder)
+                ? T("Der Ordner der Sammlung und der Ordner für gerippte CDs dürfen nicht ineinander liegen.") : "";
+        }
+        catch (Exception e) when (e is ArgumentException or NotSupportedException or IOException) { return T($"Der Ordner ist ungültig: {e.Message}"); }
+    }
+
+    public bool IsInCollection(string path) => IsBelow(path, EffectiveCollectionFolder);
+
+    /// <summary>Dieselben Einstellungen, aber mit der Sammlung als Zielordner.</summary>
+    public Settings ForCollection()
+    {
+        var s = Clone();
+        s.TargetFolder = EffectiveCollectionFolder;
+        return s;
+    }
+
+    private static readonly JsonSerializerOptions Json = new()
+    {
+        WriteIndented = true,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        ReadCommentHandling = JsonCommentHandling.Skip,
+        AllowTrailingCommas = true,
+        Converters = { new JsonStringEnumConverter() },
+    };
+
+    /// <summary>Neben der EXE, falls dort schon eine Datei liegt (portabel), sonst im Benutzerprofil.</summary>
+    public static string DefaultPath
+    {
+        get
+        {
+            var portable = Path.Combine(AppContext.BaseDirectory, "einstellungen.json");
+            return File.Exists(portable)
+                ? portable
+                : Path.Combine(Folders.Pick(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PhonoCrate", "CdRipper"), "einstellungen.json");
+        }
+    }
+
+    public static Settings Load(string path)
+    {
+        if (!File.Exists(path)) return new Settings();
+        var json = File.ReadAllText(path);
+        var s = JsonSerializer.Deserialize<Settings>(json, Json) ?? new Settings();
+        using (var doc = JsonDocument.Parse(json, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }))
+            if (!doc.RootElement.TryGetProperty("Version", out _)) { s.Migrate(); s.Version = 0; }
+        // Bis 0.4.0 gab es nur einen Covernamen.
+        if (s.Version < 3 && s.CoverFileName == "cover") s.CoverFileName = new Settings().CoverFileName;
+        s.Version = new Settings().Version;
+        s.Normalize();
+        return s;
+    }
+
+    /// <summary>Ersetzt nur Muster, die genau den früheren Voreinstellungen entsprechen. Eigene bleiben, wie sie sind.</summary>
+    private void Migrate()
+    {
+        var fresh = new Settings();
+        if (FolderPattern is "{albumkuenstler}/{jahr} - {album}/{cdordner}" or "{albumkuenstler}/{jahr} - {album}")
+            (FolderPattern, Migrated) = (fresh.FolderPattern, true);
+        // Mit eigenen CD-Unterordnern bleibt {nr} richtig.
+        if (!FolderPattern.Contains("{cdordner}"))
+        {
+            if (FilePattern == "{nr} - {titel}") (FilePattern, Migrated) = (fresh.FilePattern, true);
+            if (CompilationFilePattern == "{nr} - {kuenstler} - {titel}") (CompilationFilePattern, Migrated) = (fresh.CompilationFilePattern, true);
+        }
+        // GnuDB war ausgeschaltet voreingestellt und fragt ohne E-Mail-Adresse ohnehin nicht.
+        UseGnuDb = true;
+    }
+
+    public void Save(string path)
+    {
+        Normalize();
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+        var temp = path + ".neu";
+        File.WriteAllText(temp, JsonSerializer.Serialize(this, Json));
+        File.Move(temp, path, true);
+    }
+
+    public Settings Clone() => JsonSerializer.Deserialize<Settings>(JsonSerializer.Serialize(this, Json), Json)!;
+
+    /// <summary>Bringt von Hand eingetragene Werte in den erlaubten Bereich.</summary>
+    public void Normalize()
+    {
+        FlacCompression = Math.Clamp(FlacCompression, 0, 8);
+        Mp3VbrQuality = Math.Clamp(Mp3VbrQuality, 0, 9);
+        Mp3Bitrate = Encoder.Bitrates.MinBy(b => Math.Abs(b - Mp3Bitrate));
+        Id3Version = Id3Version == 4 ? 4 : 3;
+        CoverSize = CoverSize is 0 or 250 or 500 or 1200 ? CoverSize : 1200;
+        BackupFromHour = Math.Clamp(BackupFromHour, 0, 23);
+        ReadRetries = Math.Clamp(ReadRetries, 1, 100);
+        ReadOffsetSamples = Math.Clamp(ReadOffsetSamples, -5880, 5880);
+        ReadSpeed = Math.Clamp(ReadSpeed, 0, 72);
+        if (string.IsNullOrWhiteSpace(FilePattern)) FilePattern = new Settings().FilePattern;
+        if (string.IsNullOrWhiteSpace(CompilationFilePattern)) CompilationFilePattern = FilePattern;
+        if (string.IsNullOrWhiteSpace(FfmpegPath)) FfmpegPath = FfmpegTool.Automatic;
+        if (CoverFileNames.Count == 0) CoverFileName = new Settings().CoverFileName;
+    }
+}

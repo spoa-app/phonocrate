@@ -1,0 +1,51 @@
+namespace PhonoCrate.Core;
+
+public sealed class TrackInfo
+{
+    public int Number { get; set; }
+    public string Title { get; set; } = "";
+    public string Artist { get; set; } = "";
+    public string? RecordingId { get; set; }
+}
+
+/// <summary>Wie sicher eine gefundene Ausgabe zur eingelegten CD gehört.</summary>
+public enum Match { None, Weak, LengthsFit, DiscId }
+
+/// <summary>Titelnummern mit oder ohne CD-Nummer davor. Auto richtet sich nach der Zahl der CDs.</summary>
+public enum Numbering { Auto, Plain, WithDisc }
+
+public sealed class AlbumInfo
+{
+    public string Artist { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Year { get; set; } = "";
+    public string Genre { get; set; } = "";
+    public int DiscNumber { get; set; } = 1;
+    public int DiscCount { get; set; } = 1;
+    public string? ReleaseId { get; set; }
+    public string? ReleaseGroupId { get; set; }
+    public string Source { get; set; } = "";
+    /// <summary>Kurze Beschreibung für die Auswahl, wenn mehrere Ausgaben passen.</summary>
+    public string Description { get; set; } = "";
+    public Numbering Numbering { get; set; }
+    public Match Match { get; set; }
+    public List<TrackInfo> Tracks { get; set; } = [];
+
+    public bool IsCompilation => Tracks.Any(t => t.Artist != "" && !t.Artist.Equals(Artist, StringComparison.OrdinalIgnoreCase));
+
+    private const string UnknownArtist = "Unbekannter Künstler", UnknownTitle = "Unbekanntes Album";
+    public bool IsUnknown => Texts.Is(Artist, UnknownArtist) && Texts.StartsWith(Title, UnknownTitle);
+
+    public static AlbumInfo Unknown(Toc toc) => new()
+    {
+        Artist = T("Unbekannter Künstler"),
+        // Die Kennung verhindert, dass zwei unbekannte CDs im selben Ordner landen.
+        Title = $"{T("Unbekanntes Album")} {toc.FreedbId}",
+        Source = T("keine Treffer"),
+        Description = T("Ohne Titeldaten"),
+        Tracks = toc.AudioTracks.Select(t => new TrackInfo
+        {
+            Number = t.Number, Title = T($"Titel {t.Number:00}"), Artist = T("Unbekannter Künstler"),
+        }).ToList(),
+    };
+}

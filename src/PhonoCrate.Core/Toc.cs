@@ -1,0 +1,83 @@
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace PhonoCrate.Core;
+
+/// <param name="Offset">Absolute Startposition in Sektoren, einschließlich der 150 Sektoren Vorlauf.</param>
+public sealed record TocTrack(int Number, int Offset, bool IsAudio);
+
+/// <summary>Inhaltsverzeichnis einer CD samt der daraus berechneten Kennungen.</summary>
+public sealed class Toc
+{
+    public const int SectorsPerSecond = 75;
+    /// <summary>Abstand zwischen Audio- und Datenteil bei Enhanced CDs (Lead-out, Lead-in, Vorlauf).</summary>
+    private const int SessionGap = 11400;
+
+    public IReadOnlyList<TocTrack> Tracks { get; }
+    public int LeadOut { get; }
+
+    public Toc(IEnumerable<TocTrack> tracks, int leadOut)
+    {
+        Tracks = tracks.OrderBy(t => t.Number).ToArray();
+        LeadOut = leadOut;
+        if (Tracks.Count == 0) throw new ArgumentException(T("Inhaltsverzeichnis ohne Titel."));
+    }
+
+    public IEnumerable<TocTrack> AudioTracks => Tracks.Where(t => t.IsAudio);
+    public bool HasAudio => Tracks.Any(t => t.IsAudio);
+
+    /// <summary>Alle Titel ohne die Datentitel am Ende. So rechnet auch MusicBrainz.</summary>
+    private int MusicTrackCount
+    {
+        get
+        {
+            var n = Tracks.Count;
+            while (n > 1 && !Tracks[n - 1].IsAudio) n--;
+            return n;
+        }
+    }
+
+    private int MusicLeadOut =>
+        MusicTrackCount < Tracks.Count ? Tracks[MusicTrackCount].Offset - SessionGap : LeadOut;
+
+    public int EndOf(TocTrack track)
+    {
+        var i = Tracks.ToList().IndexOf(track);
+        return i + 1 >= MusicTrackCount ? MusicLeadOut : Tracks[i + 1].Offset;
+    }
+
+    public int SectorsOf(TocTrack track) => EndOf(track) - track.Offset;
+    public TimeSpan LengthOf(TocTrack track) => TimeSpan.FromSeconds(SectorsOf(track) / (double)SectorsPerSecond);
+
+    public string MusicBrainzId
+    {
+        get
+        {
+            var n = MusicTrackCount;
+            var s = new StringBuilder();
+            s.Append(Tracks[0].Number.ToString("X2")).Append(Tracks[n - 1].Number.ToString("X2"));
+            s.Append(MusicLeadOut.ToString("X8"));
+            for (var i = 1; i <= 99; i++)
+                s.Append((Tracks.Take(n).FirstOrDefault(t => t.Number == i)?.Offset ?? 0).ToString("X8"));
+            var hash = SHA1.HashData(Encoding.ASCII.GetBytes(s.ToString()));
+            return Convert.ToBase64String(hash).Replace('+', '.').Replace('/', '_').Replace('=', '-');
+        }
+    }
+
+    public string MusicBrainzToc =>
+        string.Join('+', new[] { Tracks[0].Number, Tracks[MusicTrackCount - 1].Number, MusicLeadOut }
+            .Concat(Tracks.Take(MusicTrackCount).Select(t => t.Offset)));
+
+    public int TotalSeconds => LeadOut / SectorsPerSecond;
+
+    public string FreedbId
+    {
+        get
+        {
+            var sum = Tracks.Sum(t => (t.Offset / SectorsPerSecond).ToString(CultureInfo.InvariantCulture).Sum(c => c - '0'));
+            var length = TotalSeconds - Tracks[0].Offset / SectorsPerSecond;
+            return ((uint)(sum % 255) << 24 | (uint)length << 8 | (uint)Tracks.Count).ToString("x8");
+        }
+    }
+}

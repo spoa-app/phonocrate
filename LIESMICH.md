@@ -1,0 +1,241 @@
+# PhonoCrate 0.13.0
+
+Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
+
+## Starten
+
+1. ZIP-Datei entpacken und `PhonoCrate.exe` doppelt anklicken. Eine Installation ist nicht nötig.
+2. Falls Windows vor einer unbekannten App warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Die Warnung kommt, weil das Programm nicht signiert ist.
+3. Unter **Einstellungen** Ordner und Formate festlegen. Ohne Änderung landen FLAC und MP3 im Musikordner unter `PhonoCrate`.
+4. Audio-CD einlegen.
+
+## Sprache
+
+Das Programm gibt es auf Deutsch, Englisch, Französisch, Spanisch und Maltesisch. Es richtet sich nach der Sprache von Windows, gibt es die hier nicht, ist es Englisch. Ändern kannst du das unter Einstellungen, Ausgabe, ganz oben. Danach startet das Programm neu.
+
+Diese Anleitung und „Was ist neu?“ gibt es nur auf Deutsch. Auch die Platzhalter wie `{titel}` und die Ordner „Alte Fassungen“ und „PhonoCrate-Protokolle“ heißen in jeder Sprache gleich, damit eine Sammlung beim Umstellen zusammenpasst.
+
+## Ausprobieren ohne CD
+
+In der Eingabeaufforderung im Programmordner:
+
+- `PhonoCrate.exe --demo` simuliert eine bekannte CD.
+- `PhonoCrate.exe --demo-unbekannt` simuliert eine unbekannte CD. Gib als Künstler zum Beispiel „Die Demoband“ ein.
+
+Die Demo speichert echte Dateien im Ordner für gerippte CDs und verwendet erfundene Titeldaten.
+
+## Was beim Einlegen passiert
+
+- **Eindeutiger Treffer:** Das Programm lädt Titeldaten und Cover, speichert alles und wirft die CD aus. Danach kannst du die nächste einlegen.
+- **Kein oder kein sicherer Treffer:** Es speichert nichts, sondern meldet sich mit einem Ton. Trag Künstler und/oder Album ein und drücke Enter. Passt ein gefundenes Album in Titelzahl und Titellängen, läuft der Rest automatisch. Sonst wählst du die richtige Ausgabe aus der Liste und klickst auf **Speichern**.
+- **Nirgends zu finden:** Titel von Hand eintragen und **Speichern** klicken.
+- **Lesefehler:** Die CD bleibt im Laufwerk, und der betroffene Titel ist in der Titelliste und im Protokoll markiert. Das Album steht dann auf der Liste **Nacharbeiten**.
+
+Unter Einstellungen, Laufwerk, kannst du das automatische Speichern abschalten. Dort lässt sich auch einstellen, dass unbekannte CDs ohne Nachfrage gespeichert werden, damit du sie später taggst.
+
+## Viele CDs am Stück: Stapelbetrieb
+
+Setz oben im Hauptfenster den Haken bei **Stapelbetrieb**. Das Programm liest dann jede CD ohne Rückfrage und wirft sie aus, auch wenn etwas unklar ist. Beim Einschalten öffnet sich die Schublade, falls keine CD im Laufwerk liegt. Der Haken bleibt bis zum Ausschalten gesetzt.
+
+Unklare CDs sammelt die Liste **Nacharbeiten**. Der Knopf erscheint, sobald etwas darauf steht:
+
+- **Künstler und Titel fehlen:** Die Musik ist schon gespeichert, vorläufig unter „Unbekannter Künstler“. Klick auf **Titeldaten ergänzen**, such das Album und klick auf **Tags schreiben**. Dateien und Ordner bekommen dann die richtigen Namen. Die CD brauchst du nicht.
+- **Titel unsicher:** Reinige die CD und leg sie wieder ein. Das Programm erkennt sie und liest nur diese Titel neu.
+
+Erledigte Alben verschwinden von selbst. Die Liste gilt auch ohne Stapelbetrieb und liegt als `nacharbeiten.json` neben den Einstellungen.
+
+Kann das Programm nicht schreiben, etwa weil die Festplatte voll ist, bleibt die CD im Laufwerk und der Stapel hält an.
+
+## Sammlung
+
+Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet auch Wortteile in Titel, Künstler, Album, Genre und Jahr. Mehrere Wörter grenzen weiter ein, Akzente spielen keine Rolle. Zusätzlich kannst du Jahre von bis angeben und zwischen **Alben** und **Einzelne Titel** umschalten. Filtern kannst du nach:
+
+- **Unsicher gelesen:** Mindestens ein Titel ließ sich nicht sicher lesen oder weicht von allen bekannten Kopien ab.
+- **Unvollständig:** Es fehlen Musikdateien.
+- **Doppelt:** Dieselbe CD oder dasselbe Album ist mehrfach gespeichert.
+- **Ohne Titeldaten:** Künstler und Titel fehlen noch.
+
+Das Fenster kann beim Rippen offen bleiben. Angezeigt werden nur CDs, die dieses Programm gespeichert oder übernommen hat, denn es erkennt sie an der `cd-info.json`.
+
+Alles steht in einer SQLite-Datenbank, `sammlung.db` neben den Einstellungen. Du kannst sie mit Programmen wie DB Browser for SQLite öffnen, aber ändere sie nicht: Maßgeblich sind die `cd-info.json` in den Albumordnern. Löschst du die Datenbank, baut das Programm sie beim nächsten Start neu auf.
+
+Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt die Sammlung den letzten bekannten Stand.
+
+**Inventar speichern** legt alle CDs, Titel und Künstler als Tabelle für Excel ab.
+
+**Cover ergänzen:** Das Cover liegt in jedem Albumordner als `cover.jpg` und `folder.jpg`, weil Player unterschiedliche Namen suchen. Der Knopf ergänzt fehlende Dateien bei älteren Alben und ändert keine vorhandenen. Die Namen stellst du unter Einstellungen, Cover, ein. Ist ein heruntergeladenes Bild größer als 600 KB, nimmt das Programm von selbst die kleinere Fassung.
+
+**Doppelte CDs:** Legst du eine CD ein, die schon vollständig gespeichert ist, kommt ein Warnton, und das Programm sagt dir, wo sie liegt. Sie wird nicht noch einmal gelesen. Willst du sie trotzdem neu einlesen, stell in den Einstellungen „Datei schon vorhanden“ auf „Überschreiben“.
+
+## Rippen nach A, sammeln in B
+
+Unter Einstellungen, Ausgabe, gibt es zwei Ordner: **Gerippte CDs speichern in** und **Sammlung liegt in**. Bleibt der zweite leer, ist beides derselbe Ordner. So kannst du schnell auf die lokale Festplatte rippen und die Sammlung auf dem NAS halten.
+
+Sind die Ordner verschieden, erscheint im Fenster **Sammlung** der Knopf **gerippte CDs übernehmen**, sobald etwas wartet. Er zeigt eine Vorschau und kopiert die CDs geprüft in die Sammlung, mit Prüfsummen und Protokoll. Die lokalen Dateien bleiben stehen, bis du sie selbst löschst. Bei schon vorhandenen CDs warnt das Programm in beiden Fällen. Die Ordner dürfen nicht ineinander liegen.
+
+„Sammlung sichern“ und „Auf Player übertragen“ gehen immer von der Sammlung aus.
+
+## DVDs sichern
+
+Im Reiter **DVD** werden aus Film-DVDs MP4-Dateien und aus Daten-DVDs ISO-Dateien. Beim Einlegen einer DVD wechselt das Programm dorthin und legt los, wenn „Neue DVDs werden sofort gesichert“ eingeschaltet ist. Zielordner, Formate und Qualität stehen dort unter **Einstellungen**.
+
+- Kopiergeschützte DVDs erkennt das Programm und meldet sie. Es sichert sie nicht.
+- Solange eine CD gelesen wird oder der Stapelbetrieb an ist, ruht die DVD-Erkennung. Umgekehrt ruhen die CDs, solange eine DVD gesichert wird.
+- Für MP4 wird ffmpeg gebraucht, siehe unten.
+
+## Updates
+
+Unter Einstellungen, **Updates**, siehst du, ob es eine neue Version gibt und was sich ändert. **Aktualisieren** lädt sie von GitHub, prüft die Prüfsumme und tauscht `PhonoCrate.exe` aus. Einstellungen und Sammlung bleiben. Beim Start weist das Programm auf eine neue Version hin, installiert aber nichts von selbst.
+
+Einen Zugangsschlüssel braucht es dafür nicht mehr. Startet eine neue Version nicht, liegt die vorige als `PhonoCrate.alt.exe` daneben.
+
+## Früher „CD-Ripper“
+
+Bis Version 0.12.0 hieß das Programm CD-Ripper. Beim Aktualisieren behält die Programmdatei ihren Namen `CD-Ripper.exe`, damit Verknüpfungen weiter stimmen. Du darfst sie umbenennen, solange das Programm nicht läuft.
+
+Was schon da ist, wird weiter benutzt und nicht verschoben: Einstellungen und Datenbank in `%APPDATA%\CdRipper`, der Musikordner `CD-Ripper`, die Protokolle in `CD-Ripper-Protokolle` und bei Sicherungen die Datei `cd-ripper-sicherung.json`. Die neuen Namen in dieser Anleitung gelten, wo es die alten nicht gibt.
+
+## ffmpeg
+
+Das kostenlose Programm ffmpeg wandelt alte Musikformate und DVD-Filme um. Das Rippen von CDs braucht es nicht. Es liegt nicht im Paket:
+
+- Ist ein passendes ffmpeg schon auf dem PC, findet und benutzt es das Programm. Gesucht wird neben `PhonoCrate.exe`, im Suchpfad von Windows, bei winget, Chocolatey und Scoop, unter `C:\ffmpeg` und in den Programmordnern. Abgespeckte Fassungen ohne die nötigen Formate bleiben außen vor.
+- Sonst lädt es ein Klick herunter (39 MB, entpackt gut 100 MB): dort, wo es fehlt, oder unter Einstellungen, **Updates**. Quelle ist das Paket [imageio-ffmpeg](https://pypi.org/project/imageio-ffmpeg/) mit der Windows-Fassung von [gyan.dev](https://www.gyan.dev/ffmpeg/builds/). Prüfsumme und Start werden kontrolliert, erst dann ersetzt es eine ältere Fassung. Es liegt danach in `%LOCALAPPDATA%\PhonoCrate\ffmpeg`.
+- Unter **Updates** siehst du Version und Ort und ob es für das heruntergeladene ffmpeg eine neuere Fassung gibt. Ein anderswo installiertes ffmpeg ändert das Programm nicht.
+
+Die `ffmpeg.exe` aus dem Paket 0.8.0 kannst du löschen oder weiterbenutzen.
+
+## Alte Musik übernehmen
+
+Bringt Musik aus älteren Ordnern, etwa vom Bluesound Vault oder von einer Sicherungsplatte, in deine Sammlung.
+
+1. **Sammlung** öffnen und auf **Alte Musik übernehmen** klicken.
+2. Bei **Ziel** den Ordner der neuen Sammlung eintragen, zum Beispiel `\\NAS\Musik\Sammlung`. Er darf nicht derselbe sein wie ein alter Ordner. Das Programm merkt ihn sich.
+3. Einen oder mehrere alte Ordner eintragen, auch Netzwerkpfade, und auf **Vorschau erstellen** klicken. Dabei wird nur gelesen.
+4. Vorschau durchsehen. Der Haken entscheidet, was mitkommt. Fährst du mit der Maus über ein Album, siehst du die alten und neuen Dateinamen.
+5. Auf **Kopieren** klicken.
+
+Was die Vorschau bedeutet:
+
+- **Bereit:** Alle Angaben sind da. Das Album wird kopiert, umbenannt und getaggt. Fehlt etwas, sucht das Programm es im Internet. Vorhandene Angaben bleiben.
+- **Doppelt:** Das Album gibt es schon in der Sammlung oder in besserer Fassung in einem der alten Ordner. FLAC geht vor MP3, vollständig vor unvollständig. Es wird nicht kopiert und nicht gelöscht. Ist MP3 in den Einstellungen eingeschaltet, kommen vorhandene MP3-Fassungen zusätzlich zu FLAC mit.
+- **Unklar:** Künstler, Album oder Titel fehlen und ließen sich nicht finden. Setzt du den Haken trotzdem, kommt das Album mit und steht auf der Liste **Nacharbeiten**.
+
+Der Knopf **Gerippte CDs** trägt den Ordner ein, in den das Programm rippt. Wechselst du den Ordner der Sammlung, trägst du den bisherigen hier als alten Ordner ein. Prüfsummen und Protokolle deiner gerippten CDs ziehen dann mit um.
+
+Die alten Ordner werden nie verändert. Jede Kopie wird zur Kontrolle noch einmal gelesen und mit dem Original verglichen. Welche Datei wohin kam, steht in der Sammlung unter `PhonoCrate-Protokolle`. Brichst du ab, bleiben fertige Alben erhalten, und ein neuer Lauf macht beim Rest weiter.
+
+**Lose Lieder:** Dateien wie `Ace of Base - Cool Summer.mp3`, die zu keinem vollständigen Album gehören, kommen nach `Ace of Base/Einzeltitel`. Fehlen Tags, nimmt das Programm Künstler und Titel aus dem Dateinamen. Steht ein Album in den Tags, sucht es die richtige Titelnummer bei MusicBrainz und legt das Lied in den Albumordner. Gibt es dasselbe Lied schon in der Sammlung, gilt es als doppelt. Unklar bleiben nur Lieder, bei denen sich Künstler oder Titel nicht feststellen lassen.
+
+**Formate:**
+
+| Alte Datei | In der Sammlung |
+|---|---|
+| FLAC, MP3 | unverändert |
+| WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, auf das Bit genau geprüft |
+| DSF (DSD) | FLAC mit 88,2 kHz und 24 Bit |
+| M4A, OGG, WMA | unverändert, oder auf Wunsch MP3 |
+| AAC | M4A ohne neues Kodieren, oder auf Wunsch MP3 |
+| Opus, Musepack | MP3 |
+
+M4A, OGG und WMA zu behalten klingt besser, denn jedes weitere Umwandeln kostet Qualität. Zum Umwandeln dient das kostenlose ffmpeg. Fehlt es, erscheint ein Knopf zum Herunterladen. Das K-Lite Codec Pack ersetzt ffmpeg nicht: Es ist für die Wiedergabe in Playern gedacht. Beides verträgt sich nebeneinander. Kopiergeschützte Dateien (M4P), Hörbücher (M4B) und seltene Formate wie DFF zählt die Vorschau nur.
+
+Bei vollständigen FLAC-Kopien erkennt das Programm die CD an den Titellängen. Legst du sie später ein, weiß es, dass du sie schon hast. Auch **Kopie prüfen** geht mit diesen Alben.
+
+## Sammlung sichern
+
+Hält eine Kopie der ganzen Sammlung auf einer anderen Festplatte aktuell. Du findest es im Fenster **Sammlung**.
+
+1. Wähle einen Ordner auf der anderen Festplatte. Liegt dort schon etwas anderes, schlägt das Programm den Unterordner `Musik-Sicherung` vor, damit sich nichts vermischt.
+2. Das Programm vergleicht und zeigt, was neu, geändert oder entfallen ist.
+3. **Jetzt sichern** überträgt nur diese Dateien und liest jede Kopie zur Kontrolle zurück.
+
+Gelöscht wird nichts: Ersetzte und entfallene Dateien kommen in der Sicherung in den Ordner `Alte Fassungen`, nach Datum sortiert. Den kannst du von Hand leeren, wenn der Platz knapp wird.
+
+Eine abgebrochene Sicherung macht beim nächsten Mal dort weiter. Ist die Sammlung nicht erreichbar oder leer, passiert nichts. Fehlen auffällig viele Dateien, warnt das Programm vor dem Sichern.
+
+**Automatisch sichern:** Hast du einmal von Hand gesichert, sichert das Programm danach von selbst, voreingestellt wöchentlich. Unter Einstellungen, **Sicherung**, wählst du täglich, wöchentlich, monatlich, immer beim Anstecken der Platte oder aus, dazu die früheste Uhrzeit.
+
+- Ist die Platte zum Termin nicht da, wird gesichert, sobald du sie anschließt. Bleibt sie lange weg, erinnert dich das Programm.
+- Das Programm muss dafür laufen. Auf Wunsch startet es minimiert mit Windows.
+- Fortschritt und Ergebnis stehen oben im Hauptfenster. Zieh die Platte erst ab, wenn dort nicht mehr gesichert wird.
+- Fehlen in der Sammlung auffällig viele Dateien, hält es an und fragt dich, statt sie auch in der Sicherung beiseitezulegen.
+- Während eine CD gelesen wird, beginnt keine Sicherung.
+
+**Sicherung prüfen** liest die ganze Sicherung und vergleicht sie mit den Prüfsummen in `phonocrate-sicherung.json`. So fallen Schäden an der Festplatte auf. Das lohnt sich nach der ersten Sicherung und danach ein- bis zweimal im Jahr.
+
+## Auf Player übertragen
+
+Bringt einen Player mit eigenem Speicher auf den Stand der Sammlung, zum Beispiel den Bluesound Vault. Du findest es im Fenster **Sammlung**.
+
+- Übertragen werden nur Musik und Cover. Liegt ein Titel als FLAC und MP3 vor, kommt nur FLAC mit, sonst stünde jedes Album doppelt in der Bibliothek.
+- Beim nächsten Mal wird nur Neues und Geändertes übertragen. Was du aus der Sammlung entfernst, verschwindet auch vom Player. Das gilt nur für Dateien, die das Programm selbst dort abgelegt hat. Andere Dateien fasst es nie an.
+- Alte Fassungen hebt das Programm auf dem Player nicht auf. Dafür ist die Sicherung da.
+
+**So kommt der Vault auf den neuen Stand:**
+
+1. Übernimm die Musik vom Vault mit **Alte Musik übernehmen** in die Sammlung.
+2. Erstelle die Vorschau für den Vault noch einmal. Steht jetzt bei jedem Album „doppelt“ und ist keine Datei als nicht lesbar oder nicht unterstützt gemeldet, ist alles übernommen.
+3. Sichere die Sammlung und lass **Sicherung prüfen** laufen.
+4. Übertrage zum Ausprobieren in einen leeren Unterordner auf dem Vault und hör hinein.
+5. Leere erst dann den Musikordner auf dem Vault im Windows-Explorer. Das Programm macht das absichtlich nicht selbst.
+6. **Auf Player übertragen**, danach in der BluOS-App „Reindex music collection“ starten.
+
+Den Vault findest du im Explorer unter „Netzwerk“ oder über seine IP-Adresse, zum Beispiel `\\192.168.1.50`. Fragt Windows nach einer Anmeldung, melde dich als Gast (Guest) an. Die Musik liegt laut Hersteller im Ordner `Shared` beziehungsweise `Music`.
+
+## Später neu taggen
+
+In jedem Albumordner liegt `cd-info.json` mit der MusicBrainz-Disc-ID, der FreeDB-ID, dem Inhaltsverzeichnis der CD und den Prüfsummen. Die Disc-ID steht außerdem in den Tags.
+
+Mit **Neu taggen** wählst du einen Albumordner. Das Programm sucht erneut, auch nach geändertem Künstler oder Album. **Tags schreiben** aktualisiert dann Tags, Dateinamen, Ordner und Cover. Die CD brauchst du dafür nicht. Auch Mp3tag kann die Dateien bearbeiten. Benennst du sie dort um, findet „Neu taggen“ sie nicht mehr.
+
+## Einstellungen
+
+Alle Einstellungen stehen im Fenster **Einstellungen**. Gespeichert werden sie in `%APPDATA%\PhonoCrate\einstellungen.json`. Liegt eine `einstellungen.json` neben der EXE, gilt stattdessen diese.
+
+Platzhalter für Ordner und Dateinamen: `{cdnr}` `{nr}` `{titel}` `{kuenstler}` `{albumkuenstler}` `{album}` `{jahr}` `{genre}` `{cd}` `{cds}` `{cdordner}` `{format}`. Ein Schrägstrich trennt Ordner. Für getrennte Ordner je Format zum Beispiel `{format}/{albumkuenstler}/{album} ({jahr})`.
+
+Bei Alben mit mehreren CDs liegt alles in einem Ordner, und `{cdnr}` stellt die CD-Nummer voran: 101, 102, 201, 202. Alben mit einer CD behalten 01, 02. `{nr}` ist in `{cdnr}` schon enthalten. Mit dem Umschalter **Nummerierung** oben im Hauptfenster legst du 01 oder 101 von Hand fest, auch vor dem Einlegen. Er gilt, bis du ihn änderst oder das Programm beendest. Wer lieber Unterordner „CD 1“ und „CD 2“ hat, hängt `/{cdordner}` an den Ordner an und nimmt `{nr}` im Dateinamen.
+
+Bonus-DVDs zählen nicht mit. Fehlt die CD-Nummer in den Titeldaten, trag sie im Hauptfenster bei „CD … von …“ ein.
+
+## Woher die Daten kommen
+
+- MusicBrainz für Titeldaten, Cover Art Archive für Cover: eingeschaltet, kostenlos, ohne Anmeldung.
+- GnuDB, der Nachfolger von freedb: wird gefragt, wenn MusicBrainz unsicher ist. Der Dienst verlangt eine E-Mail-Adresse. Trag sie unter Einstellungen, Titeldaten, ein, sonst wird er übersprungen.
+- CUETools-Datenbank für den Vergleich der Prüfsummen: eingeschaltet, ohne Anmeldung. Übertragen wird nur das Inhaltsverzeichnis der CD.
+- iTunes-Cover: ausgeschaltet, weil Apple eigene Nutzungsbedingungen hat.
+
+## Ist die Kopie fehlerfrei?
+
+Nach dem Lesen vergleicht das Programm jeden Titel mit den Prüfsummen anderer Leute:
+
+- **Bestätigt (n Kopien):** Andere haben exakt dieselben Daten gelesen. Die Kopie ist fehlerfrei.
+- **Gespeichert, aber unsicher:** Der Rest der CD stimmt mit anderen Kopien überein, dieser Titel nicht. Reinige die CD und leg sie wieder ein, dann wird nur dieser Titel neu gelesen. Außerhalb des Stapelbetriebs wird sie nicht von selbst ausgeworfen.
+- **Nicht bestätigt:** Die Datenbank kennt diese Pressung nicht. Das ist kein Hinweis auf einen Fehler.
+
+Die Prüfsummen deiner Kopie stehen in `cd-info.json` und im Protokoll. Schon gespeicherte Alben prüfst du ohne CD: **Neu taggen**, Albumordner wählen, **Kopie prüfen**. Das geht nur mit FLAC-Dateien. Weicht ein Titel ab, kommt das Album auf die Liste **Nacharbeiten**.
+
+AccurateRip ist nicht eingebaut, weil dafür eine Genehmigung der Betreiber nötig ist.
+
+## Wenn etwas klemmt
+
+Meldungen kannst du mit der Maus markieren und mit Strg+C kopieren, Zeilen in Listen auch per Rechtsklick. **Angaben kopieren** im Hauptfenster legt alles zur eingelegten CD in die Zwischenablage.
+
+- Das Fenster bleibt leer: mit `PhonoCrate.exe --ohne-grafikkarte` starten.
+- CD wird nicht erkannt: auf **CD einlesen** klicken und unter Einstellungen, Laufwerk, das Feld „Laufwerk“ prüfen.
+
+## Selbst bauen
+
+Der Quellcode liegt auf [GitHub](https://github.com/spoa-app/phonocrate). Mit dem .NET-10-SDK:
+
+    dotnet test tests/PhonoCrate.Tests
+    dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
+
+Die Tests brauchen ffmpeg.
+
+Verwendete Bibliotheken: Avalonia (MIT), Microsoft.Data.Sqlite (MIT), SQLite (gemeinfrei), TagLibSharp (LGPL 2.1), libsndfile (LGPL 2.1, enthält unter anderem LAME, mpg123 und FLAC).
+
+## Lizenz
+
+Copyright © 2026 SPoA.app. Lizenziert unter der EUPL, Version 1.2 (`LICENSE.txt`, [Fassungen in allen EU-Sprachen](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)). Die Lizenzen der verwendeten Bausteine liegen im Ordner `Lizenzen`.
