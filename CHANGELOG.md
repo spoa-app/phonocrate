@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.13.1 (25.12.2026)
+
+- Geändert: Auch die Programmdatei heißt jetzt `PhonoCrate.exe`. Eine vorhandene `CD-Ripper.exe` wird beim Start umbenannt, Autostart und Verknüpfungen auf Desktop, Startmenü und Taskleiste werden angepasst.
+
 ## 0.13.0 (25.12.2026)
 
 - Neu: Das Programm heißt jetzt PhonoCrate. Einstellungen, Sammlung, Sicherungen und Autostart werden weiter benutzt, auch in den bisherigen Ordnern.

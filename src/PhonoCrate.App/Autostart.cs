@@ -29,6 +29,16 @@ public static class Autostart
         key.DeleteValue(OldName, false);
     }
 
+    /// <summary>Zeigt nach dem Umbenennen der EXE auf den neuen Namen.</summary>
+    public static void Redirect(string from, string to)
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        using var key = Registry.CurrentUser.OpenSubKey(Key, true);
+        foreach (var name in new[] { Name, OldName })
+            if (key?.GetValue(name) is string command && command.Contains(from, StringComparison.OrdinalIgnoreCase))
+                key.SetValue(name, command.Replace(from, to, StringComparison.OrdinalIgnoreCase));
+    }
+
     public static void Set(bool enabled)
     {
         if (!OperatingSystem.IsWindows()) return;

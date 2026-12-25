@@ -160,6 +160,7 @@ public partial class MainWindow : Window
         try { Autostart.TakeOver(); File.Delete(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "github-zugang.dat")); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
         await AppUpdate.CleanUpAsync(exe);
+        await ExeName.CleanUpAsync(exe);
         if (!_model.Settings.CheckForUpdates) return;
         try
         {

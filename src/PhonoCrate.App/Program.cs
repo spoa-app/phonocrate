@@ -45,6 +45,7 @@ public static class Program
         AppDomain.CurrentDomain.UnhandledException += (_, e) => ErrorLog.Write(e.ExceptionObject);
         TaskScheduler.UnobservedTaskException += (_, e) => { ErrorLog.Write(e.Exception); e.SetObserved(); };
         Auswahl.Fehler = ErrorLog.Write;
+        if (!DemoMode && ExeName.Move(args)) return;
         var app = AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();
         // Hilft, wenn das Fenster wegen des Grafiktreibers leer bleibt.
         if (args.Contains("--ohne-grafikkarte"))

@@ -1,4 +1,4 @@
-# PhonoCrate 0.13.0
+# PhonoCrate 0.13.1
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -91,7 +91,7 @@ Einen Zugangsschlüssel braucht es dafür nicht mehr. Startet eine neue Version 
 
 ## Früher „CD-Ripper“
 
-Bis Version 0.12.0 hieß das Programm CD-Ripper. Beim Aktualisieren behält die Programmdatei ihren Namen `CD-Ripper.exe`, damit Verknüpfungen weiter stimmen. Du darfst sie umbenennen, solange das Programm nicht läuft.
+Bis Version 0.12.0 hieß das Programm CD-Ripper. Heißt die Programmdatei noch `CD-Ripper.exe`, wird daraus beim ersten Start von 0.13.1 `PhonoCrate.exe`. Autostart und Verknüpfungen auf dem Desktop, im Startmenü und in der Taskleiste werden angepasst. Verknüpfungen an anderen Orten legst du neu an.
 
 Was schon da ist, wird weiter benutzt und nicht verschoben: Einstellungen und Datenbank in `%APPDATA%\CdRipper`, der Musikordner `CD-Ripper`, die Protokolle in `CD-Ripper-Protokolle` und bei Sicherungen die Datei `cd-ripper-sicherung.json`. Die neuen Namen in dieser Anleitung gelten, wo es die alten nicht gibt.
 
