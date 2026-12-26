@@ -795,5 +795,7 @@
  "Nummer von Titel {0}": "Número de la pista {0}",
  "Die Titelnummer muss eine Zahl von 1 bis 99 sein.": "El número de pista debe estar entre 1 y 99.",
  "In „{0}“ gibt es eine Titelnummer doppelt.": "«{0}» tiene dos veces el mismo número de pista.",
- "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "No se puede escribir en la carpeta del programa: {0}. Usa el instalador de GitHub para actualizar."
+ "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "No se puede escribir en la carpeta del programa: {0}. Usa el instalador de GitHub para actualizar.",
+ "PhonoCrate konnte nicht starten: {0}\n\nEinzelheiten stehen in {1}": "PhonoCrate no pudo iniciarse: {0}\n\nLos detalles están en {1}",
+ "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate ya está abierto, pero no responde. Quizá el antivirus lo esté comprobando.\n\n¿Cerrarlo e iniciarlo de nuevo?"
 }

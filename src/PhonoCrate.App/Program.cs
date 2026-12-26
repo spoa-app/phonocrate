@@ -43,7 +43,7 @@ public static class Program
         if (i >= 0 && i + 1 < args.Length) SettingsPath = Path.GetFullPath(args[i + 1]);
         i = Array.IndexOf(args, "--neu-taggen");
         if (i >= 0 && i + 1 < args.Length) RetagFolder = Path.GetFullPath(args[i + 1]);
-        AppDomain.CurrentDomain.UnhandledException += (_, e) => ErrorLog.Write(e.ExceptionObject);
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => { ErrorLog.Write(e.ExceptionObject); Startup.Failed(e.ExceptionObject); };
         TaskScheduler.UnobservedTaskException += (_, e) => { ErrorLog.Write(e.Exception); e.SetObserved(); };
         Auswahl.Fehler = ErrorLog.Write;
         i = Array.IndexOf(args, Installation.TakeOverArgument);
@@ -56,15 +56,21 @@ public static class Program
         i = Array.IndexOf(args, Installation.RemoveArgument);
         if (i >= 0 && i + 1 < args.Length) { Installation.RemoveAsAdmin(args[i + 1], Environment.ProcessPath!); return; }
         if (!DemoMode && ExeName.Move(args)) { SingleInstance.End(); return; }
+        // So früh schon, damit auch eine Meldung vor dem ersten Fenster in der eingestellten Sprache erscheint.
+        try { Texts.Use(Settings.Load(SettingsPath).Language); }
+        catch (Exception e) when (e is System.Text.Json.JsonException or IOException or UnauthorizedAccessException) { Texts.Use(""); }
         // „Neu taggen“ von außen darf neben dem laufenden Programm öffnen.
         if (!DemoMode && RetagFolder == null && !SingleInstance.Acquire(SettingsPath, args.Contains(SingleInstance.RestartArgument), Minimized)) return;
         if (!DemoMode)
         {
+            Startup.Watch();
+            Startup.Step("Ordner umbenennen");
             var own = SettingsPath == Settings.DefaultPath;
             var problems = Folders.Rename();
             if (own) SettingsPath = Settings.DefaultPath;
             foreach (var p in problems) ErrorLog.Write(p);
         }
+        Startup.Step("Oberfläche laden");
         var app = AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();
         // Hilft, wenn das Fenster wegen des Grafiktreibers leer bleibt.
         if (args.Contains("--ohne-grafikkarte"))
@@ -86,7 +92,13 @@ public sealed class App : Application
             Program.ErrorShown?.Invoke(T($"Unerwarteter Fehler: {e.Exception.Message} Einzelheiten stehen in {ErrorLog.FilePath}"));
             e.Handled = true;
         };
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop) desktop.MainWindow = new MainWindow();
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop) 
+        {
+            Startup.Step("Hauptfenster anlegen");
+            desktop.MainWindow = new MainWindow();
+            Startup.Step("Hauptfenster anzeigen");
+            desktop.MainWindow.Opened += (_, _) => Startup.Done();
+        }
         base.OnFrameworkInitializationCompleted();
     }
 }

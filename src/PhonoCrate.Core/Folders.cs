@@ -6,7 +6,7 @@ public static class Folders
     private const string Name = "PhonoCrate";
     private static string Special(Environment.SpecialFolder f) => Environment.GetFolderPath(f);
 
-    /// <summary>Alter und neuer Ordner für Einstellungen, ffmpeg und gerippte CDs.</summary>
+    /// <summary>Alter und neuer Ordner für Einstellungen, ffmpeg und gerippte CDs. Den Musikordner hat nur 0.15.0 umbenannt.</summary>
     private static readonly (string Old, string New)[] Own =
         [.. new[] { (Special(Environment.SpecialFolder.ApplicationData), "CdRipper"), (Special(Environment.SpecialFolder.LocalApplicationData), "CdRipper"), (Special(Environment.SpecialFolder.MyMusic), "CD-Ripper") }
             .Where(p => p.Item1 != "").Select(p => (Path.Combine(p.Item1, p.Item2), Path.Combine(p.Item1, Name)))];
@@ -18,12 +18,12 @@ public static class Folders
         return !Directory.Exists(current) && Directory.Exists(old) ? old : current;
     }
 
-    /// <summary>Benennt die Ordner des Programms um. Muss laufen, bevor daraus etwas geöffnet ist.</summary>
+    /// <summary>Benennt die Ordner des Programms um. Der Musikordner behält seinen Namen: Andere Programme kennen ihn, und Virenscanner schützen ihn oft vor Änderungen. Muss laufen, bevor daraus etwas geöffnet ist.</summary>
     /// <returns>Was nicht ging. Der nächste Start versucht es wieder.</returns>
     public static List<Exception> Rename()
     {
         var problems = new List<Exception>();
-        foreach (var (old, current) in Own)
+        foreach (var (old, current) in Own.Where(f => !f.Old.StartsWith(Special(Environment.SpecialFolder.MyMusic) + Path.DirectorySeparatorChar)))
             try { Rename(old, current); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { problems.Add(e); }
         return problems;

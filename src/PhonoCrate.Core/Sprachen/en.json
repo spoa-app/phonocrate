@@ -795,5 +795,7 @@
  "Nummer von Titel {0}": "Number of track {0}",
  "Die Titelnummer muss eine Zahl von 1 bis 99 sein.": "The track number must be between 1 and 99.",
  "In „{0}“ gibt es eine Titelnummer doppelt.": "“{0}” has the same track number twice.",
- "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "The program folder cannot be written to: {0}. Use the Setup program from GitHub for the update."
+ "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "The program folder cannot be written to: {0}. Use the Setup program from GitHub for the update.",
+ "PhonoCrate konnte nicht starten: {0}\n\nEinzelheiten stehen in {1}": "PhonoCrate could not start: {0}\n\nDetails are in {1}",
+ "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate is already running but not responding. Perhaps the virus scanner is checking it.\n\nEnd it and start again?"
 }

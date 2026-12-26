@@ -795,5 +795,7 @@
  "Nummer von Titel {0}": "Numéro du titre {0}",
  "Die Titelnummer muss eine Zahl von 1 bis 99 sein.": "Le numéro de titre doit être compris entre 1 et 99.",
  "In „{0}“ gibt es eine Titelnummer doppelt.": "« {0} » contient deux fois le même numéro de titre.",
- "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "Impossible d'écrire dans le dossier du programme : {0}. Utilise le programme d'installation de GitHub pour la mise à jour."
+ "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "Impossible d'écrire dans le dossier du programme : {0}. Utilise le programme d'installation de GitHub pour la mise à jour.",
+ "PhonoCrate konnte nicht starten: {0}\n\nEinzelheiten stehen in {1}": "PhonoCrate n'a pas pu démarrer : {0}\n\nLes détails se trouvent dans {1}",
+ "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate est déjà ouvert, mais ne répond pas. L'antivirus est peut-être en train de le vérifier.\n\nLe fermer et redémarrer ?"
 }

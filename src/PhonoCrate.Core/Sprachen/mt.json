@@ -795,5 +795,7 @@
  "Nummer von Titel {0}": "Numru tat-traċċa {0}",
  "Die Titelnummer muss eine Zahl von 1 bis 99 sein.": "In-numru tat-traċċa jrid ikun bejn 1 u 99.",
  "In „{0}“ gibt es eine Titelnummer doppelt.": "“{0}” għandu l-istess numru ta' traċċa darbtejn.",
- "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "Ma jistax jinkiteb fil-fowlder tal-programm: {0}. Uża l-programm tas-Setup minn GitHub għall-aġġornament."
+ "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "Ma jistax jinkiteb fil-fowlder tal-programm: {0}. Uża l-programm tas-Setup minn GitHub għall-aġġornament.",
+ "PhonoCrate konnte nicht starten: {0}\n\nEinzelheiten stehen in {1}": "PhonoCrate ma setax jibda: {0}\n\nId-dettalji jinsabu f'{1}",
+ "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate diġà miftuħ imma mhux qed jirrispondi. Forsi l-antivirus qed jiċċekkjah.\n\nTagħlqu u terġa' tibda?"
 }

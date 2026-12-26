@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.0
+# PhonoCrate 0.15.1
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -115,7 +115,7 @@ Jekk verżjoni ġdida ma tibdiex, dik ta' qabel tinsab ħdejha bħala `PhonoCrat
 
 Sal-verżjoni 0.12.0 il-programm kien jismu CD-Ripper. Jekk il-fajl tal-programm għadu jismu `CD-Ripper.exe`, isir `PhonoCrate.exe` meta jinfetaħ li jmiss. Il-bidu awtomatiku u x-shortcuts fuq id-desktop, fil-menu Start u fit-taskbar jiġu adattati. Erġa' oħloq shortcuts li jinsabu xi mkien ieħor.
 
-Mill-verżjoni 0.15.0 il-fowlders ukoll jisimhom PhonoCrate. Meta jinfetaħ l-ewwel darba, `%APPDATA%\CdRipper`, `%LOCALAPPDATA%\CdRipper` u l-fowlder `CD-Ripper` fil-fowlder tal-mużika tiegħek jingħataw l-isem il-ġdid, u l-issettjar u l-kollezzjoni jimxu magħhom. Jekk wieħed minnhom ikun qed jintuża, jibqa' u l-bidu li jmiss jerġa' jipprova. Fil-kollezzjoni, `CD-Ripper-Protokolle` isir `PhonoCrate-Protokolle`. Il-backups iżommu l-fajl tagħhom `cd-ripper-sicherung.json`. Il-fowlders l-oħra kollha li għażilt int jibqgħu kif inhuma.
+Mill-verżjoni 0.15.0 il-fowlders ukoll jisimhom PhonoCrate. Meta jinfetaħ l-ewwel darba, `%APPDATA%\CdRipper` u `%LOCALAPPDATA%\CdRipper` jingħataw l-isem il-ġdid, u l-issettjar jimxi magħhom. Fowlder `CD-Ripper` fil-fowlder tal-mużika tiegħek jibqa' u jibqa' jintuża. Jekk wieħed minnhom ikun qed jintuża, jibqa' u l-bidu li jmiss jerġa' jipprova. Fil-kollezzjoni, `CD-Ripper-Protokolle` isir `PhonoCrate-Protokolle`. Il-backups iżommu l-fajl tagħhom `cd-ripper-sicherung.json`. Il-fowlders l-oħra kollha li għażilt int jibqgħu kif inhuma.
 
 ## ffmpeg
 

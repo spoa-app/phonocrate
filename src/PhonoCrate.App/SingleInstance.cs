@@ -37,7 +37,7 @@ public static class SingleInstance
         if (Wait(mutex, restart ? 60_000 : 0)) return true;
         if (!quiet) { AllowSetForegroundWindow(-1); wake.Set(); }
         // Vielleicht wurde es gerade geschlossen und ist gleich weg.
-        return Wait(mutex, 3000);
+        return Wait(mutex, 3000) || (!quiet && Startup.EndHanging() && Wait(mutex, 3000));
     }
 
     private static bool Wait(Mutex mutex, int milliseconds)

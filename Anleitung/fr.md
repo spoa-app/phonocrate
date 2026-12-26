@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.0
+# PhonoCrate 0.15.1
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -115,7 +115,7 @@ Si une nouvelle version ne démarre pas, la précédente se trouve à côté, so
 
 Jusqu'à la version 0.12.0, le programme s'appelait CD-Ripper. Si le fichier du programme s'appelle encore `CD-Ripper.exe`, il devient `PhonoCrate.exe` au prochain démarrage. Le démarrage automatique et les raccourcis du bureau, du menu Démarrer et de la barre des tâches sont adaptés. Recrée les raccourcis placés ailleurs.
 
-À partir de la version 0.15.0, les dossiers s'appellent aussi PhonoCrate. Au premier démarrage, `%APPDATA%\CdRipper`, `%LOCALAPPDATA%\CdRipper` et le dossier `CD-Ripper` de ton dossier de musique sont renommés, les réglages et la collection suivent. Si l'un d'eux est en cours d'utilisation, il reste et le prochain démarrage réessaie. Dans la collection, `CD-Ripper-Protokolle` devient `PhonoCrate-Protokolle`. Les sauvegardes gardent leur fichier `cd-ripper-sicherung.json`. Tous les autres dossiers que tu as choisis restent tels quels.
+À partir de la version 0.15.0, les dossiers s'appellent aussi PhonoCrate. Au premier démarrage, `%APPDATA%\CdRipper` et `%LOCALAPPDATA%\CdRipper` sont renommés, les réglages suivent. Un dossier `CD-Ripper` dans ton dossier de musique reste et continue de servir. Si l'un d'eux est en cours d'utilisation, il reste et le prochain démarrage réessaie. Dans la collection, `CD-Ripper-Protokolle` devient `PhonoCrate-Protokolle`. Les sauvegardes gardent leur fichier `cd-ripper-sicherung.json`. Tous les autres dossiers que tu as choisis restent tels quels.
 
 ## ffmpeg
 

@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.0
+# PhonoCrate 0.15.1
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -115,7 +115,7 @@ Si una versión nueva no arranca, la anterior está al lado como `PhonoCrate.alt
 
 Hasta la versión 0.12.0, el programa se llamaba CD-Ripper. Si el archivo del programa todavía se llama `CD-Ripper.exe`, pasa a ser `PhonoCrate.exe` en el siguiente inicio. El inicio automático y los accesos directos del escritorio, del menú Inicio y de la barra de tareas se adaptan. Vuelve a crear los accesos directos que estén en otros sitios.
 
-Desde la versión 0.15.0, las carpetas también se llaman PhonoCrate. En el primer inicio se cambia el nombre de `%APPDATA%\CdRipper`, `%LOCALAPPDATA%\CdRipper` y la carpeta `CD-Ripper` de tu carpeta de música, y los ajustes y la colección las siguen. Si alguna está en uso, se queda y el siguiente inicio lo intenta de nuevo. En la colección, `CD-Ripper-Protokolle` pasa a ser `PhonoCrate-Protokolle`. Las copias de seguridad conservan su archivo `cd-ripper-sicherung.json`. Todas las demás carpetas que elegiste se quedan como están.
+Desde la versión 0.15.0, las carpetas también se llaman PhonoCrate. En el primer inicio se cambia el nombre de `%APPDATA%\CdRipper` y `%LOCALAPPDATA%\CdRipper`, y los ajustes se conservan. Una carpeta `CD-Ripper` en tu carpeta de música se queda y se sigue usando. Si alguna está en uso, se queda y el siguiente inicio lo intenta de nuevo. En la colección, `CD-Ripper-Protokolle` pasa a ser `PhonoCrate-Protokolle`. Las copias de seguridad conservan su archivo `cd-ripper-sicherung.json`. Todas las demás carpetas que elegiste se quedan como están.
 
 ## ffmpeg
 

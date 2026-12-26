@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.15.1 (26.12.2026)
+
+- Behoben: Das Setup zeigte auf der letzten Seite „Keine Rückmeldung“, solange ein Virenscanner das neue Programm prüfte. Jetzt schließt sich sein Fenster sofort.
+- Behoben: Hing ein unsichtbares PhonoCrate im Hintergrund, startete kein weiteres, und das ohne jede Meldung. Jetzt bietet das Programm an, das hängende zu beenden.
+- Neu: Scheitert der Start, erscheint eine Meldung mit dem Grund. Dauert er zu lange, steht im Fehlerprotokoll, woran es liegt.
+- Geändert: Der Ordner „CD-Ripper“ im Musikordner wird nicht mehr umbenannt.
+
 ## 0.15.0 (26.12.2026)
 
 - Neu: Ein Setup-Programm installiert PhonoCrate mit Eintrag im Startmenü, aktualisiert eine vorhandene Installation von Hand und lässt sich über Windows wieder entfernen. Eine bisher aus dem ZIP entpackte Fassung löst es auf Wunsch ab.

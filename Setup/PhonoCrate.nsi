@@ -35,7 +35,8 @@ VIAddVersionKey "LegalCopyright" "© 2026 SPoA.app, EUPL 1.2"
 !define MUI_PAGE_CUSTOMFUNCTION_PRE NurNeu
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_RUN "$INSTDIR\PhonoCrate.exe"
+!define MUI_FINISHPAGE_RUN ""
+!define MUI_FINISHPAGE_RUN_FUNCTION Starten
 !define MUI_FINISHPAGE_RUN_TEXT "$(STARTEN)"
 !define MUI_FINISHPAGE_SHOWREADME ""
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "$(DESKTOP)"
@@ -108,6 +109,14 @@ Function NurNeu
   ${If} $Vorhanden != ""
     Abort
   ${EndIf}
+FunctionEnd
+
+; Ein Virenscanner prüft das Programm beim ersten Start und hält das Setup so lange an.
+; Deshalb verschwindet das Fenster vorher, sonst stünde dort „Keine Rückmeldung“.
+Function Starten
+  HideWindow
+  SetOutPath "$INSTDIR"
+  Exec '"$INSTDIR\PhonoCrate.exe"'
 FunctionEnd
 
 Function Desktop
