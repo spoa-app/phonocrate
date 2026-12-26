@@ -10,36 +10,46 @@ public static class SingleInstance
 {
     /// <summary>Kennzeichnet einen Neustart: Das vorige Programm beendet sich gerade noch.</summary>
     public const string RestartArgument = "--neustart";
-    private static Mutex? _mutex;
-    private static EventWaitHandle? _wake;
+    private static readonly List<Mutex> Held = [];
+    private static readonly List<EventWaitHandle> Wakes = [];
 
     /// <summary>Liefert false, wenn das Programm schon läuft. Dessen Fenster kommt dann nach vorn.</summary>
     public static bool Acquire(string settings, bool restart, bool quiet)
     {
         if (!OperatingSystem.IsWindows()) return true;
-        var id = @"Local\PhonoCrate-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(settings.ToUpperInvariant())))[..16];
-        try
-        {
-            _mutex = new Mutex(false, id);
-            _wake = new EventWaitHandle(false, EventResetMode.AutoReset, id + "-zeigen");
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or WaitHandleCannotBeOpenedException) { ErrorLog.Write(e); return true; }
-        if (Wait(restart ? 60_000 : 0)) return true;
-        if (!quiet) { AllowSetForegroundWindow(-1); _wake.Set(); }
-        // Vielleicht wurde es gerade geschlossen und ist gleich weg.
-        return Wait(3000);
+        // Beim ersten Start mit umbenanntem Ordner gilt der alte Pfad neben dem neuen, sonst liefen kurz zwei Programme.
+        return new[] { settings, PhonoCrate.Core.Folders.Renamed(settings) }.Distinct(StringComparer.OrdinalIgnoreCase).All(s => AcquireOne(s, restart, quiet));
     }
 
-    private static bool Wait(int milliseconds)
+    private static bool AcquireOne(string settings, bool restart, bool quiet)
     {
-        try { return _mutex!.WaitOne(milliseconds); }
+        var id = @"Local\PhonoCrate-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(settings.ToUpperInvariant())))[..16];
+        Mutex mutex;
+        EventWaitHandle wake;
+        try
+        {
+            mutex = new Mutex(false, id);
+            wake = new EventWaitHandle(false, EventResetMode.AutoReset, id + "-zeigen");
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or WaitHandleCannotBeOpenedException) { ErrorLog.Write(e); return true; }
+        Held.Add(mutex);
+        Wakes.Add(wake);
+        if (Wait(mutex, restart ? 60_000 : 0)) return true;
+        if (!quiet) { AllowSetForegroundWindow(-1); wake.Set(); }
+        // Vielleicht wurde es gerade geschlossen und ist gleich weg.
+        return Wait(mutex, 3000);
+    }
+
+    private static bool Wait(Mutex mutex, int milliseconds)
+    {
+        try { return mutex.WaitOne(milliseconds); }
         catch (AbandonedMutexException) { return true; }
     }
 
     /// <summary>Ruft die Aktion auf, wenn das Programm ein zweites Mal gestartet wurde.</summary>
     public static void OnSecondStart(Action action)
     {
-        if (_wake != null) ThreadPool.RegisterWaitForSingleObject(_wake, (_, _) => action(), null, Timeout.Infinite, false);
+        foreach (var wake in Wakes) ThreadPool.RegisterWaitForSingleObject(wake, (_, _) => action(), null, Timeout.Infinite, false);
     }
 
     /// <summary>Beendet den Prozess spätestens nach zehn Sekunden, auch wenn ihn etwas festhält. Sonst bliebe er unsichtbar liegen und sperrte die Programmdatei.</summary>

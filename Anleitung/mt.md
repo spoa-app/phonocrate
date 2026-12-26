@@ -1,13 +1,21 @@
-# PhonoCrate 0.14.0
+# PhonoCrate 0.15.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
 ## Biex tibda
 
-1. Oħroġ il-fajl ZIP u kklikkja darbtejn fuq `PhonoCrate.exe`. M'hemmx bżonn ta' installazzjoni.
-2. Jekk Windows iwissik dwar app mhux magħrufa, ikklikkja “More info” u mbagħad “Run anyway”. It-twissija tidher għax il-programm mhux iffirmat.
+1. Niżżel `PhonoCrate-…-Setup.exe` mill-[paġna tal-verżjonijiet](https://github.com/spoa-app/phonocrate/releases/latest) u ħaddmu. M'hemmx bżonn ta' drittijiet ta' amministratur. Jekk tippreferi ma tinstalla xejn, oħroġ il-fajl ZIP u kklikkja darbtejn fuq `PhonoCrate.exe`.
+2. Jekk Windows jgħid “Windows protected your PC”, ikklikkja **More info** u mbagħad **Run anyway**. Il-messaġġ jidher għax il-programm mhux iffirmat. Iċ-checksum (SHA-256) fuq il-paġna tal-verżjonijiet turi jekk it-tniżżil hux ġenwin.
 3. Agħżel il-fowlders u l-formati taħt **Issettjar**. Normalment FLAC u MP3 imorru f'`PhonoCrate` fil-fowlder tal-mużika tiegħek.
 4. Daħħal CD tal-awdjo.
+
+## Installazzjoni, aġġornament, tneħħija
+
+Is-Setup ipoġġi PhonoCrate f'`%LOCALAPPDATA%\Programs\PhonoCrate` għall-kont tiegħek ta' Windows, b'entrata fil-menu Start u, jekk trid, fuq id-desktop. Ħallih hemm: f'fowlders bħal `C:\Program Files`, l-aġġornament integrat ma jista' jibdel xejn.
+
+- **Aġġornament bl-idejn:** Ħaddem is-Setup tal-verżjoni l-ġdida. Jagħraf l-installazzjoni eżistenti u jibdel il-programm biss.
+- **Jekk s'issa użajt iż-ZIP:** Is-Setup isib dik il-kopja u joffri li jieħu postha. Ix-shortcuts, il-bidu awtomatiku u l-issettjar jgħaddu, il-fajls qodma tal-programm jitneħħew, il-fajls tiegħek fil-fowlder jibqgħu. Jekk tinsab taħt `C:\Program Files`, Windows jitlob darba d-drittijiet ta' amministratur.
+- **Tneħħija:** Fl-issettjar ta' Windows taħt Apps. L-issettjar, il-kollezzjoni u l-mużika jibqgħu.
 
 ## Lingwa
 
@@ -107,7 +115,7 @@ Jekk verżjoni ġdida ma tibdiex, dik ta' qabel tinsab ħdejha bħala `PhonoCrat
 
 Sal-verżjoni 0.12.0 il-programm kien jismu CD-Ripper. Jekk il-fajl tal-programm għadu jismu `CD-Ripper.exe`, isir `PhonoCrate.exe` meta jinfetaħ li jmiss. Il-bidu awtomatiku u x-shortcuts fuq id-desktop, fil-menu Start u fit-taskbar jiġu adattati. Erġa' oħloq shortcuts li jinsabu xi mkien ieħor.
 
-Dak li diġà jeżisti jibqa' jintuża u ma jiċċaqlaqx: l-issettjar u d-database f'`%APPDATA%\CdRipper`, il-fowlder tal-mużika `CD-Ripper`, ir-reġistri f'`CD-Ripper-Protokolle` u, għall-backups, il-fajl `cd-ripper-sicherung.json`. L-ismijiet il-ġodda f'dan il-manwal jgħoddu fejn il-qodma ma jeżistux.
+Mill-verżjoni 0.15.0 il-fowlders ukoll jisimhom PhonoCrate. Meta jinfetaħ l-ewwel darba, `%APPDATA%\CdRipper`, `%LOCALAPPDATA%\CdRipper` u l-fowlder `CD-Ripper` fil-fowlder tal-mużika tiegħek jingħataw l-isem il-ġdid, u l-issettjar u l-kollezzjoni jimxu magħhom. Jekk wieħed minnhom ikun qed jintuża, jibqa' u l-bidu li jmiss jerġa' jipprova. Fil-kollezzjoni, `CD-Ripper-Protokolle` isir `PhonoCrate-Protokolle`. Il-backups iżommu l-fajl tagħhom `cd-ripper-sicherung.json`. Il-fowlders l-oħra kollha li għażilt int jibqgħu kif inhuma.
 
 ## ffmpeg
 

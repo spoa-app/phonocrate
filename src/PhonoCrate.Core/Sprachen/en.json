@@ -290,7 +290,6 @@
  "GitHub ist nicht erreichbar oder antwortet nicht wie erwartet.": "GitHub cannot be reached or does not answer as expected.",
  "Der Download ist beschädigt. Versuch es noch einmal.": "The download is damaged. Please try again.",
  "Im Paket fehlt das Programm.": "The program is missing in the package.",
- "In den Programmordner lässt sich nicht schreiben: {0}": "The program folder cannot be written to: {0}",
  "Die neue Version ließ sich nicht laden.": "The new version could not be downloaded.",
  "ffmpeg meldet: {0}": "ffmpeg reports: {0}",
  "{0} ließ sich nicht verlustfrei umwandeln.": "{0} could not be converted losslessly.",
@@ -795,5 +794,6 @@
  "Markiere in der „Sammlung“ ein oder mehrere Alben oder Titel und klick auf „Bearbeiten“. „‹beibehalten›“ lässt unterschiedliche Werte, wie sie sind. Die Vorschau zeigt jede Änderung, erst „Speichern“ schreibt sie.": "In the “Collection”, select one or more albums or tracks and click “Edit”. “‹keep›” leaves differing values as they are. The preview shows every change, only “Save” writes them.",
  "Nummer von Titel {0}": "Number of track {0}",
  "Die Titelnummer muss eine Zahl von 1 bis 99 sein.": "The track number must be between 1 and 99.",
- "In „{0}“ gibt es eine Titelnummer doppelt.": "“{0}” has the same track number twice."
+ "In „{0}“ gibt es eine Titelnummer doppelt.": "“{0}” has the same track number twice.",
+ "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "The program folder cannot be written to: {0}. Use the Setup program from GitHub for the update."
 }

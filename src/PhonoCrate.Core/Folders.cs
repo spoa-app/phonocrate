@@ -1,12 +1,60 @@
 namespace PhonoCrate.Core;
 
-/// <summary>Bis 0.12.0 hieß das Programm CD-Ripper. Was es unter diesem Namen angelegt hat, bleibt liegen und wird weiter benutzt.</summary>
+/// <summary>Bis 0.12.0 hieß das Programm CD-Ripper. Seine Ordner bekommen beim Start den neuen Namen. Geht das gerade nicht, wird der alte weiter benutzt.</summary>
 public static class Folders
 {
+    private const string Name = "PhonoCrate";
+    private static string Special(Environment.SpecialFolder f) => Environment.GetFolderPath(f);
+
+    /// <summary>Alter und neuer Ordner für Einstellungen, ffmpeg und gerippte CDs.</summary>
+    private static readonly (string Old, string New)[] Own =
+        [.. new[] { (Special(Environment.SpecialFolder.ApplicationData), "CdRipper"), (Special(Environment.SpecialFolder.LocalApplicationData), "CdRipper"), (Special(Environment.SpecialFolder.MyMusic), "CD-Ripper") }
+            .Where(p => p.Item1 != "").Select(p => (Path.Combine(p.Item1, p.Item2), Path.Combine(p.Item1, Name)))];
+
     /// <summary>Der Ordner mit dem neuen Namen, außer es gibt nur den mit dem alten.</summary>
     public static string Pick(string parent, string name, string oldName)
     {
         var (current, old) = (Path.Combine(parent, name), Path.Combine(parent, oldName));
         return !Directory.Exists(current) && Directory.Exists(old) ? old : current;
     }
+
+    /// <summary>Benennt die Ordner des Programms um. Muss laufen, bevor daraus etwas geöffnet ist.</summary>
+    /// <returns>Was nicht ging. Der nächste Start versucht es wieder.</returns>
+    public static List<Exception> Rename()
+    {
+        var problems = new List<Exception>();
+        foreach (var (old, current) in Own)
+            try { Rename(old, current); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { problems.Add(e); }
+        return problems;
+    }
+
+    /// <summary>Gibt es unter dem neuen Namen schon etwas, bleibt beides, wie es ist.</summary>
+    public static bool Rename(string old, string current)
+    {
+        if (!Directory.Exists(old)) return false;
+        if (Directory.Exists(current))
+        {
+            if (Directory.EnumerateFileSystemEntries(current).Any()) return false;
+            Directory.Delete(current);
+        }
+        Directory.Move(old, current);
+        return true;
+    }
+
+    /// <summary>Ein gespeicherter Pfad, der noch in einen inzwischen umbenannten Ordner zeigt, mit dem neuen Namen.</summary>
+    public static string Current(string path) => Current(path, Own);
+
+    public static string Current(string path, IEnumerable<(string Old, string New)> folders)
+    {
+        foreach (var (old, current) in folders)
+            if (IsIn(path, old) && !Directory.Exists(old) && Directory.Exists(current)) return current + path[old.Length..];
+        return path;
+    }
+
+    /// <summary>Der Pfad, den eine Datei nach dem Umbenennen hat, ob es schon geschehen ist oder nicht.</summary>
+    public static string Renamed(string path) => Own.Where(f => IsIn(path, f.Old)).Select(f => f.New + path[f.Old.Length..]).FirstOrDefault(path);
+
+    private static bool IsIn(string path, string folder) =>
+        path.StartsWith(folder, StringComparison.OrdinalIgnoreCase) && (path.Length == folder.Length || path[folder.Length] is '\\' or '/');
 }

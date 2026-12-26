@@ -36,6 +36,7 @@ public sealed class ReworkList
         _path = path;
         try { if (File.Exists(path)) _entries = JsonSerializer.Deserialize<List<ReworkEntry>>(File.ReadAllText(path), Json) ?? []; }
         catch (JsonException) { File.Move(path, path + ".defekt", true); }
+        foreach (var e in _entries) e.RecordPath = Folders.Current(e.RecordPath);
     }
 
     public ReworkEntry? Find(string discId) => _entries.FirstOrDefault(e => e.DiscId == discId && e.Exists);

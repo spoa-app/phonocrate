@@ -290,7 +290,6 @@
  "GitHub ist nicht erreichbar oder antwortet nicht wie erwartet.": "GitHub est inaccessible ou ne répond pas comme prévu.",
  "Der Download ist beschädigt. Versuch es noch einmal.": "Le téléchargement est endommagé. Réessaie.",
  "Im Paket fehlt das Programm.": "Le programme manque dans le paquet.",
- "In den Programmordner lässt sich nicht schreiben: {0}": "Impossible d'écrire dans le dossier du programme : {0}",
  "Die neue Version ließ sich nicht laden.": "La nouvelle version n'a pas pu être téléchargée.",
  "ffmpeg meldet: {0}": "ffmpeg signale : {0}",
  "{0} ließ sich nicht verlustfrei umwandeln.": "{0} n'a pas pu être converti sans perte.",
@@ -795,5 +794,6 @@
  "Markiere in der „Sammlung“ ein oder mehrere Alben oder Titel und klick auf „Bearbeiten“. „‹beibehalten›“ lässt unterschiedliche Werte, wie sie sind. Die Vorschau zeigt jede Änderung, erst „Speichern“ schreibt sie.": "Dans la « Collection », sélectionne un ou plusieurs albums ou titres et clique sur « Modifier ». « ‹conserver› » laisse les valeurs différentes telles quelles. L'aperçu montre chaque modification, seul « Enregistrer » les écrit.",
  "Nummer von Titel {0}": "Numéro du titre {0}",
  "Die Titelnummer muss eine Zahl von 1 bis 99 sein.": "Le numéro de titre doit être compris entre 1 et 99.",
- "In „{0}“ gibt es eine Titelnummer doppelt.": "« {0} » contient deux fois le même numéro de titre."
+ "In „{0}“ gibt es eine Titelnummer doppelt.": "« {0} » contient deux fois le même numéro de titre.",
+ "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "Impossible d'écrire dans le dossier du programme : {0}. Utilise le programme d'installation de GitHub pour la mise à jour."
 }

@@ -163,7 +163,7 @@ public partial class MainWindow : Window
     {
         if (Program.DemoMode || Environment.ProcessPath is not { } exe) return;
         // Der Zugangsschlüssel aus der Zeit, als das Projekt privat war, wird nicht mehr gebraucht.
-        try { Autostart.TakeOver(); File.Delete(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "github-zugang.dat")); }
+        try { Autostart.TakeOver(); Autostart.Repair(); Installation.Remember(exe); File.Delete(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "github-zugang.dat")); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
         _ = AppUpdate.CleanUpAsync(exe);
         _ = ExeName.CleanUpAsync(exe);

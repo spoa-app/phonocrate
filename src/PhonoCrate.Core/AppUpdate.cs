@@ -107,7 +107,7 @@ public sealed class AppUpdate(HttpClient http)
                 }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         }
-        catch (UnauthorizedAccessException e) { throw new IOException(T($"In den Programmordner lässt sich nicht schreiben: {folder}"), e); }
+        catch (UnauthorizedAccessException e) { throw new IOException(T($"In den Programmordner lässt sich nicht schreiben: {folder}. Lade für das Update das Setup-Programm von GitHub."), e); }
         catch (Exception e) when (Unreachable(e, ct)) { throw new IOException(T("Die neue Version ließ sich nicht laden."), e); }
         finally
         {

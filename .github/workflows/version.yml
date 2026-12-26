@@ -49,14 +49,8 @@ jobs:
         env:
           V: ${{ steps.version.outputs.v }}
         run: |
+          sudo apt-get update -q && sudo apt-get install -yq nsis zip
           dotnet publish src/PhonoCrate.App -r win-x64 -c Release -o fertig
-          mkdir -p paket/PhonoCrate
-          cp fertig/PhonoCrate.exe paket/PhonoCrate/
-          cp LIESMICH.md paket/PhonoCrate/Anleitung.md
-          for l in en fr es mt; do cp "Anleitung/$l.md" "paket/PhonoCrate/Anleitung-$l.md"; done
-          cp CHANGELOG.md paket/PhonoCrate/Changelog.md
-          cp LICENSE.txt paket/PhonoCrate/
-          cp -r Lizenzen paket/PhonoCrate/
-          (cd paket && zip -r "../PhonoCrate-$V-win-x64.zip" PhonoCrate)
+          Setup/paket.sh "$V" fertig pakete
           awk -v v="## $V " 'index($0, "## ") == 1 { an = index($0, v) == 1; next } an' CHANGELOG.md > neu.md
-          gh release create "v$V" "PhonoCrate-$V-win-x64.zip" --title "PhonoCrate $V" --notes-file neu.md --target "$GITHUB_SHA"
+          gh release create "v$V" "pakete/PhonoCrate-$V-Setup.exe" "pakete/PhonoCrate-$V-win-x64.zip" --title "PhonoCrate $V" --notes-file neu.md --target "$GITHUB_SHA"

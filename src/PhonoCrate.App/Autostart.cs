@@ -29,6 +29,14 @@ public static class Autostart
         key.DeleteValue(OldName, false);
     }
 
+    /// <summary>Wer den Programmordner von Hand umbenennt, hätte sonst einen Autostart ins Leere.</summary>
+    public static void Repair()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        using var key = Registry.CurrentUser.OpenSubKey(Key, true);
+        if (key?.GetValue(Name) is string command && command.Split('"') is [_, var exe, ..] && !File.Exists(exe)) key.SetValue(Name, Command);
+    }
+
     /// <summary>Zeigt nach dem Umbenennen der EXE auf den neuen Namen.</summary>
     public static void Redirect(string from, string to)
     {

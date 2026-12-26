@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.15.0 (26.12.2026)
+
+- Neu: Ein Setup-Programm installiert PhonoCrate mit Eintrag im Startmenü, aktualisiert eine vorhandene Installation von Hand und lässt sich über Windows wieder entfernen. Eine bisher aus dem ZIP entpackte Fassung löst es auf Wunsch ab.
+- Geändert: Die Ordner für Einstellungen, ffmpeg und gerippte CDs, die noch „CD-Ripper“ heißen, werden beim Start in „PhonoCrate“ umbenannt. Einstellungen und Sammlung ziehen mit.
+- Behoben: Der Autostart zeigte ins Leere, wenn man den Programmordner von Hand umbenannt hatte.
+- Geändert: Liegt das Programm in einem geschützten Ordner, nennt das Update das Setup als Ausweg.
+
 ## 0.14.0 (25.12.2026)
 
 - Neu: Tags, Titelnummern und Cover direkt in der Sammlung bearbeiten, auch für mehrere Alben auf einmal. Eine Vorschau zeigt alte und neue Werte und Dateinamen, erst „Speichern“ schreibt sie. Was geändert wurde, steht im Protokollordner der Sammlung.

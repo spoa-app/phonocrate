@@ -177,6 +177,7 @@ public sealed class Settings
         // Bis 0.4.0 gab es nur einen Covernamen.
         if (s.Version < 3 && s.CoverFileName == "cover") s.CoverFileName = new Settings().CoverFileName;
         s.Version = new Settings().Version;
+        (s.TargetFolder, s.CollectionFolder, s.FfmpegPath) = (Folders.Current(s.TargetFolder ?? ""), Folders.Current(s.CollectionFolder ?? ""), Folders.Current(s.FfmpegPath ?? ""));
         s.Normalize();
         return s;
     }

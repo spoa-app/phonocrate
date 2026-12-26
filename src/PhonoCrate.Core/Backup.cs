@@ -303,6 +303,7 @@ public sealed class Backup(string source, string target, bool player = false)
         {
             var m = JsonSerializer.Deserialize<Manifest>(File.ReadAllText(ManifestPath), Json) ?? new();
             m.Files = new(m.Files, StringComparer.OrdinalIgnoreCase);
+            m.Source = Folders.Current(m.Source);
             return m;
         }
         // Unlesbar: Das nächste Sichern vergleicht dann alle Inhalte und legt das Verzeichnis neu an.

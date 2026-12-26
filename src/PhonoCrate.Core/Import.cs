@@ -128,7 +128,13 @@ public sealed partial class Importer(OnlineData online, Settings settings)
     private const string VariousArtists = "Various Artists";
 
     /// <summary>Hier liegen die Listen, welche alte Datei wohin kopiert wurde.</summary>
-    public static string LogFolder(string root) => Folders.Pick(root, "PhonoCrate-Protokolle", "CD-Ripper-Protokolle");
+    public static string LogFolder(string root)
+    {
+        // Auf einem Netzlaufwerk kann das Umbenennen scheitern, dann geht es im alten Ordner weiter.
+        try { Folders.Rename(Path.Combine(root, "CD-Ripper-Protokolle"), Path.Combine(root, "PhonoCrate-Protokolle")); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        return Folders.Pick(root, "PhonoCrate-Protokolle", "CD-Ripper-Protokolle");
+    }
 
     [GeneratedRegex(@"^\s*(\d{1,3})(?=\D|$)[\s._-]*")] private static partial Regex LeadingNumber();
     [GeneratedRegex(@"^(?:cd|disc|disk)[\s._-]*(\d{1,2})$", RegexOptions.IgnoreCase)] private static partial Regex DiscFolder();

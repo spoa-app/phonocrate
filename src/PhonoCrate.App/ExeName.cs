@@ -33,18 +33,26 @@ public static class ExeName
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception) { ErrorLog.Write(e); return false; }
         // Ab hier läuft das neue Programm. Was jetzt scheitert, ist nur eine Verknüpfung.
+        Redirect(exe, next);
+        return true;
+    }
+
+    /// <summary>Lässt Autostart und Verknüpfungen auf die neue Programmdatei zeigen.</summary>
+    /// <param name="everyone">Verknüpfungen für alle Windows-Konten, dafür braucht es Administratorrechte.</param>
+    public static void Redirect(string exe, string next, bool everyone = false)
+    {
+        if (!OperatingSystem.IsWindows()) return;
         try { Autostart.Redirect(exe, next); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
         // Windows kann an einer einzelnen Verknüpfung hängen bleiben. Das darf dieses Programm nicht am Beenden hindern.
         var links = new Thread(() =>
         {
-            try { if (OperatingSystem.IsWindows()) RedirectShortcuts(exe, next); }
+            try { if (OperatingSystem.IsWindows()) RedirectShortcuts(exe, next, everyone); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { ErrorLog.Write(e); }
         }) { IsBackground = true };
         links.SetApartmentState(ApartmentState.STA);
         links.Start();
         links.Join(10_000);
-        return true;
     }
 
     /// <summary>Entfernt nach dem Umbenennen die Dateien mit dem alten Namen, sobald sie beendet sind. Klappt es nicht, versucht es der nächste Start wieder.</summary>
@@ -67,7 +75,7 @@ public static class ExeName
     }
 
     /// <summary>Die Version einer Programmdatei von uns, sonst null.</summary>
-    private static Version? VersionOf(string file)
+    internal static Version? VersionOf(string file)
     {
         if (!File.Exists(file)) return null;
         try
@@ -79,10 +87,10 @@ public static class ExeName
     }
 
     [SupportedOSPlatform("windows")]
-    private static void RedirectShortcuts(string from, string to)
+    private static void RedirectShortcuts(string from, string to, bool everyone)
     {
         string Special(Environment.SpecialFolder f) => Environment.GetFolderPath(f);
-        var places = new[]
+        var places = everyone ? [(Special(Environment.SpecialFolder.CommonDesktopDirectory), false), (Special(Environment.SpecialFolder.CommonStartMenu), true)] : new[]
         {
             (Special(Environment.SpecialFolder.DesktopDirectory), false),
             (Special(Environment.SpecialFolder.StartMenu), true),

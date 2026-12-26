@@ -100,6 +100,27 @@ public sealed class AppUpdateTests : IDisposable
         Assert.Equal("PhonoCrate", Pick());
     }
 
+    [Fact]
+    public void AlteOrdnerBekommenDenNeuenNamen()
+    {
+        var (old, current) = (Path.Combine(_dir, "CD-Ripper"), Path.Combine(_dir, "PhonoCrate"));
+        var file = Path.Combine(old, "Album", "cd-info.json");
+        string Now(string path) => Folders.Current(path, [(old, current)]);
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        File.WriteAllText(file, "x");
+        Assert.Equal(file, Now(file));
+        // Ein leerer neuer Ordner ist kein Hindernis.
+        Directory.CreateDirectory(current);
+        Assert.True(Folders.Rename(old, current));
+        Assert.Equal("x", File.ReadAllText(Now(file)));
+        Assert.Equal(current, Now(old));
+        Assert.Equal(old + " alt", Now(old + " alt"));
+        // Liegt unter beiden Namen etwas, bleibt beides unberührt.
+        Directory.CreateDirectory(old);
+        Assert.False(Folders.Rename(old, current));
+        Assert.Equal(file, Now(file));
+    }
+
     /// <summary>GitHub baut die Version nach der Projektdatei. Das Programm muss dieselbe Nummer nennen, sonst bietet es sich selbst als Update an.</summary>
     [Fact]
     public void VersionsnummernStimmenÜberein()

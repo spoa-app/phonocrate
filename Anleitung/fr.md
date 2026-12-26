@@ -1,13 +1,21 @@
-# PhonoCrate 0.14.0
+# PhonoCrate 0.15.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
 ## Pour commencer
 
-1. Extrais le fichier ZIP et double-clique sur `PhonoCrate.exe`. Aucune installation n'est nécessaire.
-2. Si Windows signale une application inconnue, clique sur « Informations complémentaires », puis sur « Exécuter quand même ». Ce message apparaît parce que le programme n'est pas signé.
+1. Télécharge `PhonoCrate-…-Setup.exe` depuis la [page des versions](https://github.com/spoa-app/phonocrate/releases/latest) et lance-le. Les droits d'administrateur ne sont pas nécessaires. Si tu préfères ne rien installer, extrais plutôt le fichier ZIP et double-clique sur `PhonoCrate.exe`.
+2. Si Windows affiche « Windows a protégé votre ordinateur », clique sur **Informations complémentaires**, puis sur **Exécuter quand même**. Ce message apparaît parce que le programme n'est pas signé. La somme de contrôle (SHA-256) sur la page des versions montre si le téléchargement est authentique.
 3. Choisis les dossiers et les formats dans **Réglages**. Par défaut, FLAC et MP3 vont dans `PhonoCrate`, dans ton dossier de musique.
 4. Insère un CD audio.
+
+## Installer, mettre à jour, supprimer
+
+Le programme d'installation place PhonoCrate dans `%LOCALAPPDATA%\Programs\PhonoCrate` pour ton compte Windows, avec une entrée dans le menu Démarrer et, si tu le souhaites, sur le bureau. Laisse-le là : dans des dossiers comme `C:\Program Files`, la mise à jour intégrée ne peut rien remplacer.
+
+- **Mettre à jour à la main :** lance le programme d'installation de la nouvelle version. Il reconnaît l'installation existante et ne remplace que le programme.
+- **Tu utilisais le ZIP :** le programme d'installation trouve cette copie et propose de la remplacer. Les raccourcis, le démarrage automatique et les réglages suivent, les anciens fichiers du programme sont supprimés, tes propres fichiers dans le dossier restent. Si elle se trouve sous `C:\Program Files`, Windows demande une fois les droits d'administrateur.
+- **Supprimer :** dans les paramètres de Windows, sous Applications. Les réglages, la collection et la musique restent.
 
 ## Langue
 
@@ -107,7 +115,7 @@ Si une nouvelle version ne démarre pas, la précédente se trouve à côté, so
 
 Jusqu'à la version 0.12.0, le programme s'appelait CD-Ripper. Si le fichier du programme s'appelle encore `CD-Ripper.exe`, il devient `PhonoCrate.exe` au prochain démarrage. Le démarrage automatique et les raccourcis du bureau, du menu Démarrer et de la barre des tâches sont adaptés. Recrée les raccourcis placés ailleurs.
 
-Ce qui existe déjà continue de servir et n'est pas déplacé : les réglages et la base de données dans `%APPDATA%\CdRipper`, le dossier de musique `CD-Ripper`, les journaux dans `CD-Ripper-Protokolle` et, pour les sauvegardes, le fichier `cd-ripper-sicherung.json`. Les nouveaux noms de ce mode d'emploi valent là où les anciens n'existent pas.
+À partir de la version 0.15.0, les dossiers s'appellent aussi PhonoCrate. Au premier démarrage, `%APPDATA%\CdRipper`, `%LOCALAPPDATA%\CdRipper` et le dossier `CD-Ripper` de ton dossier de musique sont renommés, les réglages et la collection suivent. Si l'un d'eux est en cours d'utilisation, il reste et le prochain démarrage réessaie. Dans la collection, `CD-Ripper-Protokolle` devient `PhonoCrate-Protokolle`. Les sauvegardes gardent leur fichier `cd-ripper-sicherung.json`. Tous les autres dossiers que tu as choisis restent tels quels.
 
 ## ffmpeg
 

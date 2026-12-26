@@ -46,9 +46,25 @@ public static class Program
         AppDomain.CurrentDomain.UnhandledException += (_, e) => ErrorLog.Write(e.ExceptionObject);
         TaskScheduler.UnobservedTaskException += (_, e) => { ErrorLog.Write(e.Exception); e.SetObserved(); };
         Auswahl.Fehler = ErrorLog.Write;
+        i = Array.IndexOf(args, Installation.TakeOverArgument);
+        if (i >= 0 && i + 1 < args.Length)
+        {
+            try { Environment.ExitCode = Installation.TakeOver(args[i + 1], Environment.ProcessPath!); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { ErrorLog.Write(e); Environment.ExitCode = 1; }
+            return;
+        }
+        i = Array.IndexOf(args, Installation.RemoveArgument);
+        if (i >= 0 && i + 1 < args.Length) { Installation.RemoveAsAdmin(args[i + 1], Environment.ProcessPath!); return; }
         if (!DemoMode && ExeName.Move(args)) { SingleInstance.End(); return; }
         // „Neu taggen“ von außen darf neben dem laufenden Programm öffnen.
         if (!DemoMode && RetagFolder == null && !SingleInstance.Acquire(SettingsPath, args.Contains(SingleInstance.RestartArgument), Minimized)) return;
+        if (!DemoMode)
+        {
+            var own = SettingsPath == Settings.DefaultPath;
+            var problems = Folders.Rename();
+            if (own) SettingsPath = Settings.DefaultPath;
+            foreach (var p in problems) ErrorLog.Write(p);
+        }
         var app = AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();
         // Hilft, wenn das Fenster wegen des Grafiktreibers leer bleibt.
         if (args.Contains("--ohne-grafikkarte"))

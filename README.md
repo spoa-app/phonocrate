@@ -19,8 +19,8 @@ PhonoCrate ist ein Windows-Programm, das Audio-CDs als FLAC, MP3 oder beides spe
 
 ### Installieren
 
-1. Unter [Releases](../../releases/latest) die ZIP-Datei herunterladen und entpacken.
-2. `PhonoCrate.exe` starten. Eine Installation ist nicht nötig. Voraussetzung ist Windows 10 oder 11 mit 64 Bit.
+1. Unter [Releases](../../releases/latest) die Datei `PhonoCrate-…-Setup.exe` herunterladen.
+2. Setup starten. Administratorrechte sind nicht nötig. Ohne Installation geht es auch: ZIP entpacken und `PhonoCrate.exe` starten. Voraussetzung ist Windows 10 oder 11 mit 64 Bit.
 3. Warnt Windows vor einer unbekannten App: „Weitere Informationen“, dann „Trotzdem ausführen“. Das Programm ist nicht signiert.
 
 Die [Anleitung](LIESMICH.md) liegt auch in der ZIP-Datei. Die Prüfsumme (SHA-256) der Datei steht bei jedem Release.
@@ -42,8 +42,8 @@ PhonoCrate is a Windows program that saves audio CDs as FLAC, MP3 or both, with 
 
 ### Install
 
-1. Download the ZIP file from [Releases](../../releases/latest) and extract it.
-2. Start `PhonoCrate.exe`. No installation is needed. It requires 64-bit Windows 10 or 11.
+1. Download `PhonoCrate-…-Setup.exe` from [Releases](../../releases/latest).
+2. Start it. Administrator rights are not needed. To run without installing, extract the ZIP file and start `PhonoCrate.exe`. It requires 64-bit Windows 10 or 11.
 3. If Windows warns about an unknown app, click “More info”, then “Run anyway”. The program is not signed.
 
 The [manual](Anleitung/en.md) is also in the ZIP file, as well as in [French](Anleitung/fr.md), [Spanish](Anleitung/es.md) and [Maltese](Anleitung/mt.md). The SHA-256 checksum is listed with every release.
@@ -55,6 +55,7 @@ Voraussetzung ist das .NET-10-SDK, für die Tests auch ffmpeg.
     dotnet test tests/PhonoCrate.Tests
     dotnet test tests/DvdSicherung.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
+    Setup/paket.sh 0.15.0 ausgabe fertig    # ZIP und Setup, unter Linux mit nsis und zip
 
 Anleitung: [Deutsch](LIESMICH.md) · [English](Anleitung/en.md) · [Français](Anleitung/fr.md) · [Español](Anleitung/es.md) · [Malti](Anleitung/mt.md) · [Änderungen](CHANGELOG.md)
 
