@@ -1,82 +1,66 @@
-# PhonoCrate
+![PhonoCrate: your CDs as FLAC and MP3, checked track by track](Bilder/titel.png)
 
-**[Deutsch](#deutsch) · [English](#english)**
+**English** · [Deutsch](README.de.md)
 
-## Deutsch
+[![Latest version](https://img.shields.io/github/v/release/spoa-app/phonocrate?label=version)](../../releases/latest) [![Tests](https://github.com/spoa-app/phonocrate/actions/workflows/version.yml/badge.svg?branch=main)](../../actions/workflows/version.yml) [![Licence: EUPL 1.2](https://img.shields.io/badge/licence-EUPL%201.2-blue)](LICENSE.txt)
 
-PhonoCrate ist ein Windows-Programm, das Audio-CDs als FLAC, MP3 oder beides speichert, mit Tags, Cover und wählbaren Dateinamen. Dazu verwaltet es die Sammlung und sichert ungeschützte DVDs.
+PhonoCrate is a free Windows program for turning a shelf of audio CDs into a tidy music collection. It recognises the CD, fetches titles and cover, reads every track twice, compares the result with other people's copies and saves FLAC, MP3 or both.
 
-![Hauptfenster](Bilder/cd-de.png)
+**[Download for Windows 10 and 11 (64-bit)](../../releases/latest)** · [Manual](Anleitung/en.md)
 
-- Erkennt CDs über MusicBrainz und GnuDB, Cover vom Cover Art Archive
-- Liest jeden Titel zweimal und vergleicht die Prüfsumme mit der CUETools-Datenbank
-- Stapelbetrieb für viele CDs hintereinander
-- Tags und Cover bearbeiten, auch für mehrere Alben auf einmal, mit Vorschau
-- Durchsuchbare Sammlung, Übernahme alter Musikordner, geprüfte Sicherung auf eine andere Festplatte
-- Oberfläche auf Deutsch, Englisch, Französisch, Spanisch und Maltesisch
+## From CD to file
 
-![Sammlung](Bilder/sammlung-de.png)
+![Main window with four finished tracks, confirmed by at least 12 other copies](Bilder/cd-en.png)
 
-### Installieren
+1. **Recognise:** MusicBrainz and, if you wish, GnuDB supply the track data, the Cover Art Archive the cover. If the match is uncertain, PhonoCrate asks instead of guessing.
+2. **Read:** Every track is read twice. If the passes differ, that part is read again.
+3. **Compare:** The checksum is compared with the CUETools database, and you see how many other copies contain the same data.
+4. **Save:** Tags, cover and file names follow your pattern. Then the CD is ejected.
 
-1. Unter [Releases](../../releases/latest) die Datei `PhonoCrate-…-Setup.exe` herunterladen.
-2. Setup starten. Administratorrechte sind nicht nötig. Ohne Installation geht es auch: ZIP entpacken und `PhonoCrate.exe` starten. Voraussetzung ist Windows 10 oder 11 mit 64 Bit.
-3. Warnt Windows vor einer unbekannten App: „Weitere Informationen“, dann „Trotzdem ausführen“. Das Programm ist nicht signiert.
+For moving boxes full of CDs there is **batch mode**: insert one after the other without being asked anything. Unclear CDs go to a list that you complete later, mostly without needing the CD again.
 
-Die [Anleitung](LIESMICH.md) liegt auch in der ZIP-Datei. Die Prüfsumme (SHA-256) der Datei steht bei jedem Release.
+## Your collection
 
-### Datenschutz und Signatur
+![Collection window with search, filters and seven sample albums](Bilder/sammlung-en.png)
 
-PhonoCrate sammelt keine Nutzungsdaten. Welche Daten für Titel, Cover und Updates wohin gehen, steht im [Datenschutzhinweis](Datenschutz/de.md). Regeln für signierte Versionen: [Code signing policy](CODE_SIGNING_POLICY.md) (englisch).
+- **Search and tidy up:** find parts of words in title, artist, album, genre and year, and see at a glance where a cover, year or genre is missing
+- **Edit tags and covers** for one or many albums, with a preview of every change
+- **Import old music folders:** files are copied, renamed and checked for duplicates, the originals stay untouched
+- **Back up to another drive,** by hand or on a schedule, and every copy is read back
+- **Transfer to a player** with its own storage, such as the Bluesound Vault
 
-## English
+The interface and the manual are available in English, German, French, Spanish and Maltese. The screenshots show the demo mode with invented albums.
 
-PhonoCrate is a Windows program that saves audio CDs as FLAC, MP3 or both, with tags, covers and file names of your choice. It also manages your collection and backs up unprotected DVDs.
+## Install
 
-![Main window](Bilder/cd-en.png)
+1. Download `PhonoCrate-…-Setup.exe` from [Releases](../../releases/latest) and start it. Administrator rights are not needed. To run without installing, extract the ZIP file and start `PhonoCrate.exe`.
+2. If Windows warns about an unknown app, click “More info”, then “Run anyway”. The program is not signed yet. The SHA-256 checksum is listed with every release.
 
-- Recognises CDs through MusicBrainz and GnuDB, covers from the Cover Art Archive
-- Reads every track twice and compares its checksum with the CUETools database
-- Batch mode for many CDs in a row
-- Edits tags and covers, also for several albums at once, with preview
-- Searchable collection, import of old music folders, verified backup to another drive
-- Interface in English, German, French, Spanish and Maltese
+No CD at hand? `PhonoCrate.exe --demo` simulates one.
 
-![Collection](Bilder/sammlung-en.png)
+## Good to know
 
-### Install
+- **DVDs:** Unprotected DVDs can be backed up as MP4 or ISO. Copy protection is detected and reported, not bypassed. This part is new and has had little testing so far.
+- **AccurateRip** is not built in, because it requires permission from its operators.
+- **Privacy:** There is no telemetry. The [privacy policy](Datenschutz/en.md) lists which data is sent where. See also the [code signing policy](CODE_SIGNING_POLICY.md).
 
-1. Download `PhonoCrate-…-Setup.exe` from [Releases](../../releases/latest).
-2. Start it. Administrator rights are not needed. To run without installing, extract the ZIP file and start `PhonoCrate.exe`. It requires 64-bit Windows 10 or 11.
-3. If Windows warns about an unknown app, click “More info”, then “Run anyway”. The program is not signed.
+Something not working, or an idea? [Open an issue](../../issues), in English or German.
 
-The [manual](Anleitung/en.md) is also in the ZIP file, as well as in [French](Anleitung/fr.md), [Spanish](Anleitung/es.md) and [Maltese](Anleitung/mt.md). The SHA-256 checksum is listed with every release.
+## Development
 
-### Privacy and code signing policy
-
-PhonoCrate has no telemetry. The [privacy policy](Datenschutz/en.md) lists which data is sent where for track data, covers and updates. Rules for signed releases: [Code signing policy](CODE_SIGNING_POLICY.md).
-
-## Entwicklung
-
-Voraussetzung ist das .NET-10-SDK, für die Tests auch ffmpeg.
+You need the .NET 10 SDK, and ffmpeg for the tests.
 
     dotnet test tests/PhonoCrate.Tests
     dotnet test tests/DvdSicherung.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
-    Setup/paket.sh 0.17.0 ausgabe fertig    # ZIP und Setup, unter Linux mit nsis und zip
+    Setup/paket.sh 0.17.0 ausgabe fertig    # ZIP and setup, on Linux with nsis and zip
 
-Anleitung: [Deutsch](LIESMICH.md) · [English](Anleitung/en.md) · [Français](Anleitung/fr.md) · [Español](Anleitung/es.md) · [Malti](Anleitung/mt.md) · [Änderungen](CHANGELOG.md)
+A new version number in `src/PhonoCrate.App/PhonoCrate.App.csproj` and `src/PhonoCrate.Core/Online.cs` on `main` is enough: GitHub tests, builds and publishes the release. The [changelog](CHANGELOG.md) is in German.
 
-Eine neue Versionsnummer in `src/PhonoCrate.App/PhonoCrate.App.csproj` und `src/PhonoCrate.Core/Online.cs` auf `main` genügt: GitHub testet, baut und stellt die Version bereit.
+**Texts and languages:** In the source code every text is written in German as `T("…")`, in XAML as `{d:T '…'}`. The translations are in `src/PhonoCrate.Core/Sprachen/*.json`, keyed by the German text. If one is missing, the test `JedeSpracheIstVollständig` names it. Another language needs a new file there and an entry in `Texts.Languages`.
 
-### Texte und Sprachen
-
-Im Quellcode steht jeder Text auf Deutsch in `T("…")`, im XAML in `{d:T '…'}`. Die Übersetzungen liegen in `src/PhonoCrate.Core/Sprachen/*.json`, Schlüssel ist der deutsche Text. Fehlt eine Übersetzung, nennt der Test `JedeSpracheIstVollständig` sie. Eine weitere Sprache braucht eine neue Datei dort und einen Eintrag in `Texts.Languages`.
-
-## Lizenz / Licence
+## Licence
 
 Copyright © 2026 SPoA.app
 
-Licensed under the EUPL, version 1.2 ([LICENSE.txt](LICENSE.txt), [alle EU-Sprachen / all EU languages](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)).
-
-Der Ordner [`Lizenzen`](Lizenzen) nennt alle mitgelieferten Bausteine. / The folder [`Lizenzen`](Lizenzen) lists all bundled components.
+Licensed under the EUPL, version 1.2 ([LICENSE.txt](LICENSE.txt), [all EU languages](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)). The folder [`Lizenzen`](Lizenzen) lists all bundled components.
