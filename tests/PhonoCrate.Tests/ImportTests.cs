@@ -500,6 +500,50 @@ public class LooseTrackTests
     [InlineData("12", 12, "", "")]
     public void DateinamenWerdenVerstanden(string name, int number, string artist, string title) => Assert.Equal((number, artist, title), Importer.FromFileName(name));
 
+    [Fact]
+    public void DatenbankZiehtUm()
+    {
+        var dir = Directory.CreateTempSubdirectory().FullName;
+        var (home, other) = (Path.Combine(dir, "heim"), Path.Combine(dir, "neu", "tief"));
+        string At(string folder) => Path.Combine(folder, DatabasePlace.FileName);
+        var first = DatabasePlace.Open(home, home, home);
+        first.Database.Dispose();
+        Assert.Equal((home, "", null), (first.Folder, first.Problem, first.Leftover));
+        using (var mark = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={At(home)};Pooling=False"))
+        {
+            mark.Open();
+            using var c = mark.CreateCommand();
+            c.CommandText = "CREATE TABLE marke (x)";
+            c.ExecuteNonQuery();
+        }
+
+        var moved = DatabasePlace.Open(home, other, home);
+        moved.Database.Dispose();
+        Assert.Equal((other, "", At(home)), (moved.Folder, moved.Problem, moved.Leftover));
+        using (var check = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={At(other)};Pooling=False"))
+        {
+            check.Open();
+            using var c = check.CreateCommand();
+            c.CommandText = "SELECT count(*) FROM marke";
+            Assert.Equal(0L, c.ExecuteScalar());
+        }
+        Assert.Equal([At(other)], Directory.GetFiles(other));
+
+        // Geht der neue Ort nicht, gilt der alte weiter.
+        var file = Path.Combine(dir, "datei");
+        File.WriteAllText(file, "");
+        var stays = DatabasePlace.Open(home, Path.Combine(file, "x"), other);
+        stays.Database.Dispose();
+        Assert.Equal((other, null), (stays.Folder, stays.Leftover));
+        Assert.NotEqual("", stays.Problem);
+
+        // Geht auch der bisherige nicht, bleibt der Arbeitsspeicher.
+        var none = DatabasePlace.Open(home, Path.Combine(file, "x"), Path.Combine(file, "x"));
+        Assert.NotEqual("", none.Problem);
+        Assert.Empty(Collection.Scan(dir, none.Database).Items);
+        none.Database.Dispose();
+    }
+
     /// <summary>Eine gesperrte Datenbank ist nicht beschädigt. Sie bleibt liegen, und das Programm kommt trotzdem weiter.</summary>
     [Fact]
     public void GesperrteDatenbankHältNichtAuf()

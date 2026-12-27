@@ -804,5 +804,15 @@
  "Der Ordner der Sammlung antwortet nicht: {0}. Ist das Laufwerk verbunden?": "Il-folder tal-kollezzjoni mhux qed jirrispondi: {0}. Id-drive imqabbad?",
  "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "Il-folder tal-kollezzjoni ma jistax jintlaħaq: {0}. Jintuża l-aħħar stat magħruf.",
  "Es wird noch eine CD gelesen oder ein Album bearbeitet.": "Għadu qed jinqara CD jew qed jiġi editjat album.",
- "Die Sammlung wird noch gesichert.": "Għadha qed issir kopja tal-kollezzjoni."
+ "Die Sammlung wird noch gesichert.": "Għadha qed issir kopja tal-kollezzjoni.",
+ "Das Laufwerk ist nicht erreichbar.": "Id-drajv ma jistax jintlaħaq.",
+ "Datenbank der Sammlung in": "Database tal-kollezzjoni fi",
+ "Eine vorhandene Datenbank zieht mit um, dafür startet das Programm neu. Am besten liegt sie auf einer Festplatte in diesem PC.": "Database eżistenti tiċċaqlaq ukoll, u għalhekk il-programm jerġa' jibda. L-aħjar li tkun fuq diska f'dan il-PC.",
+ "Das ist ein Netzlaufwerk. Bricht die Verbindung ab, kann die Datenbank Schaden nehmen oder das Programm stocken. Wenn du das trotzdem möchtest, klick noch einmal auf „Übernehmen“.": "Dan huwa drajv tan-netwerk. Jekk taqa' l-konnessjoni, id-database tista' ssirilha ħsara jew il-programm jista' jeħel. Jekk tridu xorta waħda, erġa' kklikkja “Applika”.",
+ "Ordner für die Datenbank wählen": "Agħżel il-fowlder għad-database",
+ "Die Datenbank zieht um, wenn du das Programm das nächste Mal öffnest.": "Id-database tiċċaqlaq meta terġa' tiftaħ il-programm.",
+ "Gib für die Datenbank einen vollständigen Ordner an, zum Beispiel „D:\\PhonoCrate“.": "Daħħal fowlder sħiħ għad-database, pereżempju “D:\\PhonoCrate”.",
+ "Die Datenbank der Sammlung konnte nicht nach {0} umziehen und bleibt vorerst in {1}: {2}": "Id-database tal-kollezzjoni ma setgħetx tiċċaqlaq lejn {0} u għalissa tibqa' f'{1}: {2}",
+ "Die Datenbank der Sammlung in {0} ist gerade nicht benutzbar: {1} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "Id-database tal-kollezzjoni f'{0} bħalissa ma tistax tintuża: {1} PhonoCrate jaħdem mingħajrha sakemm jerġa' jinfetaħ.",
+ "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "Id-database tal-kollezzjoni waqfet taħdem: {0} PhonoCrate jaħdem mingħajrha sakemm jerġa' jinfetaħ."
 }

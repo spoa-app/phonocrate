@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.4
+# PhonoCrate 0.16.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -13,7 +13,7 @@ Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, c
 
 Setup places PhonoCrate in `%LOCALAPPDATA%\Programs\PhonoCrate` for your Windows account, with an entry in the Start menu and, if you wish, on the desktop. Leave it there: in folders such as `C:\Program Files`, the built-in update cannot replace anything.
 
-- **Updating by hand:** Start the Setup of the new version. It recognises the existing installation and replaces only the program.
+- **Updating by hand:** Start the Setup of the new version. It recognises the existing installation and replaces only the program. If PhonoCrate is still running, it offers to close it.
 - **Used the ZIP file so far:** Setup finds that copy and offers to replace it. Shortcuts, autostart and settings move over, the old program files are removed, your own files in the folder stay. If it is under `C:\Program Files`, Windows asks once for administrator rights.
 - **Removing:** In the Windows settings under Apps. Settings, collection and music stay.
 
@@ -65,7 +65,7 @@ The **Collection** button shows all CDs in the collection folder. The search als
 
 The window can stay open while ripping. It only shows CDs that this program has saved or imported, because it recognises them by their `cd-info.json`.
 
-Everything is kept in an SQLite database, `sammlung.db` next to the settings. You can open it with programs such as DB Browser for SQLite, but do not change it: what counts are the `cd-info.json` files in the album folders. If you delete the database, the program rebuilds it at the next start.
+Everything is kept in an SQLite database, `sammlung.db` next to the settings. You choose another folder in the Setup or under Settings, Output; an existing database then moves along. Use a disk in this PC, not a network drive: if the connection drops, the database can be damaged. You can open it with programs such as DB Browser for SQLite, but do not change it: what counts are the `cd-info.json` files in the album folders. If you delete the database, the program rebuilds it at the next start.
 
 If the collection folder cannot be reached, for example because the NAS is off, the collection shows the last known state.
 

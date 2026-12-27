@@ -804,5 +804,15 @@
  "Der Ordner der Sammlung antwortet nicht: {0}. Ist das Laufwerk verbunden?": "Le dossier de la collection ne répond pas : {0}. Le lecteur est-il connecté ?",
  "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "Le dossier de la collection est inaccessible : {0}. Le dernier état connu est utilisé.",
  "Es wird noch eine CD gelesen oder ein Album bearbeitet.": "Un CD est encore en cours de lecture ou un album en cours de modification.",
- "Die Sammlung wird noch gesichert.": "La collection est encore en cours de sauvegarde."
+ "Die Sammlung wird noch gesichert.": "La collection est encore en cours de sauvegarde.",
+ "Das Laufwerk ist nicht erreichbar.": "Le lecteur est inaccessible.",
+ "Datenbank der Sammlung in": "Base de données de la collection dans",
+ "Eine vorhandene Datenbank zieht mit um, dafür startet das Programm neu. Am besten liegt sie auf einer Festplatte in diesem PC.": "Une base existante est déplacée aussi, le programme redémarre pour cela. Le mieux est de la garder sur un disque de ce PC.",
+ "Das ist ein Netzlaufwerk. Bricht die Verbindung ab, kann die Datenbank Schaden nehmen oder das Programm stocken. Wenn du das trotzdem möchtest, klick noch einmal auf „Übernehmen“.": "C'est un lecteur réseau. Si la connexion est interrompue, la base peut être endommagée ou le programme se bloquer. Si tu le veux quand même, clique encore une fois sur « Appliquer ».",
+ "Ordner für die Datenbank wählen": "Choisir le dossier de la base de données",
+ "Die Datenbank zieht um, wenn du das Programm das nächste Mal öffnest.": "La base de données sera déplacée à la prochaine ouverture du programme.",
+ "Gib für die Datenbank einen vollständigen Ordner an, zum Beispiel „D:\\PhonoCrate“.": "Indique un dossier complet pour la base de données, par exemple « D:\\PhonoCrate ».",
+ "Die Datenbank der Sammlung konnte nicht nach {0} umziehen und bleibt vorerst in {1}: {2}": "La base de données de la collection n'a pas pu être déplacée vers {0} et reste pour l'instant dans {1} : {2}",
+ "Die Datenbank der Sammlung in {0} ist gerade nicht benutzbar: {1} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "La base de données de la collection dans {0} est inutilisable pour le moment : {1} PhonoCrate s'en passe jusqu'au prochain démarrage.",
+ "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "La base de données de la collection est tombée en panne : {0} PhonoCrate s'en passe jusqu'au prochain démarrage."
 }

@@ -55,6 +55,16 @@ public static class Folders
     /// <summary>Der Pfad, den eine Datei nach dem Umbenennen hat, ob es schon geschehen ist oder nicht.</summary>
     public static string Renamed(string path) => Own.Where(f => IsIn(path, f.Old)).Select(f => f.New + path[f.Old.Length..]).FirstOrDefault(path);
 
+    /// <summary>Antwortet der Ordner binnen zehn Sekunden? Windows selbst wartet bei einem abgebrochenen Netzlaufwerk viel länger.</summary>
+    public static bool Reachable(string folder) => Task.Run(() => Directory.Exists(folder)) is var t && t.Wait(10_000) && t.Result;
+
+    /// <summary>Fragt nur Windows nach der Art des Laufwerks, nicht das Laufwerk selbst.</summary>
+    public static bool IsNetwork(string folder) => folder.StartsWith(@"\\")
+        || OperatingSystem.IsWindows() && folder is [>= 'A' and <= 'Z' or >= 'a' and <= 'z', ':', ..] && new DriveInfo(folder[..1]).DriveType == DriveType.Network;
+
+    public static bool Same(string a, string b) =>
+        Path.TrimEndingDirectorySeparator(Path.GetFullPath(a)).Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(b)), StringComparison.OrdinalIgnoreCase);
+
     private static bool IsIn(string path, string folder) =>
         path.StartsWith(folder, StringComparison.OrdinalIgnoreCase) && (path.Length == folder.Length || path[folder.Length] is '\\' or '/');
 }

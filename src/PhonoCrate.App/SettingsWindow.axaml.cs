@@ -20,6 +20,8 @@ public partial class SettingsWindow : Window
         DataContext = settings;
         InitializeComponent();
         TargetBox.PlaceholderText = new Settings().EffectiveTargetFolder;
+        DatabaseBox.PlaceholderText = Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath));
+        _databaseFolder = settings.DatabaseFolder;
         VersionText.Text = $"PhonoCrate {OnlineData.Version}";
         PathText.Text = T($"Einstellungen: {Program.SettingsPath}\nFehlerprotokoll: {ErrorLog.FilePath}");
         using (var changes = new StreamReader(typeof(SettingsWindow).Assembly.GetManifestResourceStream("CHANGELOG.md")!))
@@ -169,6 +171,9 @@ public partial class SettingsWindow : Window
         ShowPreview();
     }
 
+    /// <summary>Dieser Ordner für die Datenbank ist schon in Ordnung oder trotz Warnung gewollt.</summary>
+    private string _databaseFolder;
+
     private void Reset(object? s, RoutedEventArgs e)
     {
         DataContext = _settings = new Settings();
@@ -183,6 +188,14 @@ public partial class SettingsWindow : Window
         if (unknown.Length > 0) { Problem.Text = T($"Unbekannter Platzhalter: {{{unknown[0]}}}"); return; }
         if (!_settings.WriteFlac && !_settings.WriteMp3) { Problem.Text = T("Wähle mindestens FLAC oder MP3."); return; }
         if (_settings.CheckFolders() is { Length: > 0 } problem) { Problem.Text = problem; return; }
+        _settings.DatabaseFolder = (_settings.DatabaseFolder ?? "").Trim().Trim('"');
+        if (_settings.CheckDatabaseFolder() is { Length: > 0 } invalid) { Problem.Text = invalid; return; }
+        if (_settings.DatabaseFolder != _databaseFolder && Folders.IsNetwork(_settings.EffectiveDatabaseFolder("")))
+        {
+            _databaseFolder = _settings.DatabaseFolder;
+            Problem.Text = T("Das ist ein Netzlaufwerk. Bricht die Verbindung ab, kann die Datenbank Schaden nehmen oder das Programm stocken. Wenn du das trotzdem möchtest, klick noch einmal auf „Übernehmen“.");
+            return;
+        }
         _settings.BackupRhythm = (BackupRhythm)Rhythm.SelectedIndex;
         _settings.Language = LanguageBox.SelectedIndex > 0 ? Texts.Languages[LanguageBox.SelectedIndex - 1].Code : "";
         try { if (AutostartBox.IsChecked == true != Autostart.Enabled) Autostart.Set(AutostartBox.IsChecked == true); }
@@ -220,6 +233,8 @@ public partial class SettingsWindow : Window
 
     private async void ChooseFolder(object? s, RoutedEventArgs e) => await ChooseAsync(T("Ordner für gerippte CDs wählen"), p => _settings.TargetFolder = p);
     private async void ChooseCollection(object? s, RoutedEventArgs e) => await ChooseAsync(T("Ordner der Sammlung wählen"), p => _settings.CollectionFolder = p);
+
+    private async void ChooseDatabase(object? s, RoutedEventArgs e) => await ChooseAsync(T("Ordner für die Datenbank wählen"), p => _settings.DatabaseFolder = p);
 
     private async void ChooseBackup(object? s, RoutedEventArgs e) => await ChooseAsync(T("Ordner für die Sicherung wählen"), p => _settings.BackupFolder = Backup.SuggestTarget(p));
 

@@ -13,14 +13,36 @@ public static class Installation
     public const string RemoveArgument = "--alte-entfernen";
     /// <summary>Rückgabe an das Setup: Die alte Fassung läuft noch.</summary>
     private const int StillRunning = 3;
-    private const string Key = @"Software\PhonoCrate", UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PhonoCrate";
+    private const string Key = @"Software\PhonoCrate", UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PhonoCrate", ChosenDatabase = "DatenbankordnerNeu";
     private static readonly string[] DataFiles = ["sammlung.db", "nacharbeiten.json", "dvd-einstellungen.json", "fehler.log", "einstellungen.json"];
 
-    /// <summary>Merkt sich für das Setup, wo das Programm liegt, und hält nach einem Update die Version in der Windows-Liste der Apps aktuell.</summary>
-    public static void Remember(string exe)
+    /// <summary>Der Ordner für die Datenbank, der im Setup neu gewählt wurde, sonst null.</summary>
+    public static string? ChosenDatabaseFolder
+    {
+        get
+        {
+            if (!OperatingSystem.IsWindows()) return null;
+            using var key = Registry.CurrentUser.OpenSubKey(Key);
+            return key?.GetValue(ChosenDatabase) as string;
+        }
+    }
+
+    public static void ForgetChosenDatabaseFolder()
     {
         if (!OperatingSystem.IsWindows()) return;
-        using (var key = Registry.CurrentUser.CreateSubKey(Key)) key.SetValue("Programm", exe);
+        using var key = Registry.CurrentUser.OpenSubKey(Key, true);
+        key?.DeleteValue(ChosenDatabase, false);
+    }
+
+    /// <summary>Merkt sich für das Setup, wo Programm und Datenbank liegen, und hält nach einem Update die Version in der Windows-Liste der Apps aktuell.</summary>
+    public static void Remember(string exe, string databaseFolder)
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        using (var key = Registry.CurrentUser.CreateSubKey(Key))
+        {
+            key.SetValue("Programm", exe);
+            key.SetValue("Datenbankordner", databaseFolder);
+        }
         using var app = Registry.CurrentUser.OpenSubKey(UninstallKey, true);
         if (app?.GetValue("InstallLocation") is string folder && Same(folder, Path.GetDirectoryName(exe)!)) app.SetValue("DisplayVersion", OnlineData.Version);
     }

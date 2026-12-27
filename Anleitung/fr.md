@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.4
+# PhonoCrate 0.16.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -13,7 +13,7 @@ Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans 
 
 Le programme d'installation place PhonoCrate dans `%LOCALAPPDATA%\Programs\PhonoCrate` pour ton compte Windows, avec une entrée dans le menu Démarrer et, si tu le souhaites, sur le bureau. Laisse-le là : dans des dossiers comme `C:\Program Files`, la mise à jour intégrée ne peut rien remplacer.
 
-- **Mettre à jour à la main :** lance le programme d'installation de la nouvelle version. Il reconnaît l'installation existante et ne remplace que le programme.
+- **Mettre à jour à la main :** lance le programme d'installation de la nouvelle version. Il reconnaît l'installation existante et ne remplace que le programme. Si PhonoCrate est encore ouvert, il propose de le fermer.
 - **Tu utilisais le ZIP :** le programme d'installation trouve cette copie et propose de la remplacer. Les raccourcis, le démarrage automatique et les réglages suivent, les anciens fichiers du programme sont supprimés, tes propres fichiers dans le dossier restent. Si elle se trouve sous `C:\Program Files`, Windows demande une fois les droits d'administrateur.
 - **Supprimer :** dans les paramètres de Windows, sous Applications. Les réglages, la collection et la musique restent.
 
@@ -65,7 +65,7 @@ Le bouton **Collection** montre tous les CD du dossier de la collection. La rech
 
 La fenêtre peut rester ouverte pendant l'extraction. Elle ne montre que les CD que ce programme a enregistrés ou importés, car il les reconnaît à leur `cd-info.json`.
 
-Tout se trouve dans une base de données SQLite, `sammlung.db`, à côté des réglages. Tu peux l'ouvrir avec un programme comme DB Browser for SQLite, mais ne la modifie pas : ce sont les fichiers `cd-info.json` des dossiers d'albums qui font foi. Si tu supprimes la base, le programme la reconstruit au prochain démarrage.
+Tout se trouve dans une base de données SQLite, `sammlung.db`, à côté des réglages. Tu choisis un autre dossier dans le programme d'installation ou dans Réglages, Sortie ; une base existante est alors déplacée aussi. Prends un disque de ce PC, pas un lecteur réseau : si la connexion est interrompue, la base peut être endommagée. Tu peux l'ouvrir avec un programme comme DB Browser for SQLite, mais ne la modifie pas : ce sont les fichiers `cd-info.json` des dossiers d'albums qui font foi. Si tu supprimes la base, le programme la reconstruit au prochain démarrage.
 
 Si le dossier de la collection est inaccessible, par exemple parce que le NAS est éteint, la collection montre le dernier état connu.
 

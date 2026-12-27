@@ -1,5 +1,11 @@
 # Änderungen an PhonoCrate
 
+## 0.16.0 (27.12.2026)
+
+- Neu: Den Ort der Sammlungsdatenbank `sammlung.db` wählst du im Setup oder unter Einstellungen, Ausgabe. Voreingestellt ist der bisherige, eine vorhandene Datenbank zieht mit um. Vor einem Netzlaufwerk warnen beide.
+- Neu: Ist dieser Ort nicht erreichbar oder fällt die Datenbank mittendrin aus, startet und arbeitet PhonoCrate trotzdem und sagt es.
+- Geändert: Als beschädigt gilt die Datenbank nur noch, wenn sie es wirklich ist, nicht schon bei einem gestörten Laufwerk.
+
 ## 0.15.4 (27.12.2026)
 
 - Behoben: Das Fenster konnte beim Start leer stehen bleiben („Keine Rückmeldung“), wenn die Grafikausgabe nicht antwortet. PhonoCrate zeichnet jetzt ohne Grafikkarte. `--mit-grafikkarte` schaltet sie wieder ein.

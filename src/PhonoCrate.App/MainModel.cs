@@ -88,13 +88,34 @@ public sealed class MainModel : Observable
     public event Action? CollectionChanged;
     private Task _scan = Task.CompletedTask;
     /// <summary>Öffnet sich erst beim Durchsuchen im Hintergrund, damit sie den Start nie aufhält.</summary>
-    private readonly Lazy<CollectionDatabase> _database = new(() =>
+    private Lazy<CollectionDatabase> _database;
+    private string _databaseProblem = "";
+    private static string SettingsFolder => Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!;
+    /// <summary>Hier soll die Datenbank der Sammlung liegen.</summary>
+    public string DatabaseFolder => Settings.EffectiveDatabaseFolder(SettingsFolder);
+
+    private CollectionDatabase OpenDatabase(string wanted, string current)
     {
         Startup.Step("Datenbank öffnen");
-        var database = new CollectionDatabase(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "sammlung.db"));
-        Startup.Step(database.Problem == "" ? "Datenbank offen" : $"Datenbank nicht benutzbar, es gilt eine im Arbeitsspeicher: {database.Problem}");
-        return database;
-    });
+        var opened = DatabasePlace.Open(SettingsFolder, wanted, current);
+        Startup.Step(opened.Problem == "" ? "Datenbank offen" : $"Datenbank: {opened.Problem}");
+        _databaseProblem = opened.Problem;
+        if (opened.Leftover is { } leftover)
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (Change(s => s.DatabaseCurrent = Folders.Same(opened.Folder, SettingsFolder) ? "" : opened.Folder) is { Length: > 0 } problem) { ErrorLog.Write(problem); return; }
+                try { File.Delete(leftover); }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { ErrorLog.Write(e); }
+            });
+        return opened.Database;
+    }
+
+    /// <summary>Übernimmt den Ordner für die Datenbank, der im Setup gewählt wurde.</summary>
+    private void TakeChosenDatabaseFolder()
+    {
+        if (Program.DemoMode || Program.SettingsPath != Settings.DefaultPath || _settingsProblem != null || Installation.ChosenDatabaseFolder is not { } chosen) return;
+        if (Change(s => s.DatabaseFolder = Folders.Same(chosen, SettingsFolder) ? "" : chosen) == "") Installation.ForgetChosenDatabaseFolder();
+    }
 
     /// <summary>Durchsucht die Sammlung und den Ordner der gerippten CDs im Hintergrund.</summary>
     public void ScanCollection() => _scan = Scan();
@@ -102,18 +123,31 @@ public sealed class MainModel : Observable
     private async Task Scan()
     {
         var (root, rips, separate) = (Settings.EffectiveCollectionFolder, Settings.EffectiveTargetFolder, Settings.HasOwnCollection);
-        var search = Task.Run(() => (PhonoCrate.Core.Collection.Scan(root, _database.Value), separate ? PhonoCrate.Core.Collection.Scan(rips, _database.Value) : null));
-        if (await Task.WhenAny(search, Task.Delay(20_000)) != search && !await Task.Run(() => Reachable(root)))
+        (Collection, Collection?) Search(CollectionDatabase database) =>
+            (PhonoCrate.Core.Collection.Scan(root, database), separate ? PhonoCrate.Core.Collection.Scan(rips, database) : null);
+        var search = Task.Run(() =>
+        {
+            var database = _database;
+            try { return Search(database.Value); }
+            // Zum Beispiel ein Laufwerk, das mittendrin verschwindet: ohne die Datei weiterarbeiten.
+            catch (Microsoft.Data.Sqlite.SqliteException e)
+            {
+                ErrorLog.Write(e);
+                _databaseProblem = T($"Die Datenbank der Sammlung ist ausgefallen: {e.Message} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.");
+                var spare = new CollectionDatabase();
+                _database = new(() => spare);
+                return Search(spare);
+            }
+        });
+        if (await Task.WhenAny(search, Task.Delay(20_000)) != search && !await Task.Run(() => Folders.Reachable(root)))
             Hint(T($"Der Ordner der Sammlung antwortet nicht: {root}. Ist das Laufwerk verbunden?"));
         var (found, ripped) = await search;
         if (root != Settings.EffectiveCollectionFolder || rips != Settings.EffectiveTargetFolder) return;
         (Collection, Ripped) = (found, ripped);
         if (found.Offline) Hint(T($"Der Ordner der Sammlung ist nicht erreichbar: {root}. Es gilt der letzte bekannte Stand."));
+        else if (_databaseProblem != "") Hint(_databaseProblem);
         CollectionChanged?.Invoke();
     }
-
-    /// <summary>Antwortet der Ordner binnen fünf Sekunden? Ein langsames Durchsuchen allein ist kein Problem.</summary>
-    private static bool Reachable(string folder) => Task.Run(() => Directory.Exists(folder)) is var t && t.Wait(5_000) && t.Result;
 
     /// <summary>Ein Hinweis, der nichts Wichtigeres verdrängt.</summary>
     private void Hint(string text)
@@ -309,6 +343,9 @@ public sealed class MainModel : Observable
             try { Settings.Save(Program.SettingsPath); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         }
+        TakeChosenDatabaseFolder();
+        var (wanted, current) = (DatabaseFolder, Settings.DatabaseCurrent is { Length: > 0 } place ? place : SettingsFolder);
+        _database = new(() => OpenDatabase(wanted, current));
         ScanCollection();
         _timer.Start();
         if (Program.RetagFolder is { } folder && Directory.Exists(folder) && AlbumRecord.FindIn(folder) is [var first, ..]) _ = OpenRecordAsync(first);
@@ -928,6 +965,7 @@ public sealed class MainModel : Observable
         {
             // Während das Fenster offen war, kann eine Sicherung fertig geworden sein.
             s.LastBackup = s.BackupFolder == Settings.BackupFolder ? Settings.LastBackup : null;
+            s.DatabaseCurrent = Settings.DatabaseCurrent;
             s.Save(Program.SettingsPath);
             var moved = (s.EffectiveTargetFolder, s.EffectiveCollectionFolder) != (Settings.EffectiveTargetFolder, Settings.EffectiveCollectionFolder);
             Settings = s;

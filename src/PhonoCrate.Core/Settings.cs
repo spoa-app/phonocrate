@@ -21,6 +21,10 @@ public sealed class Settings
     public string TargetFolder { get; set; } = "";
     /// <summary>Hier liegt die Sammlung, zum Beispiel auf dem NAS. Leer: im selben Ordner wie die gerippten CDs.</summary>
     public string CollectionFolder { get; set; } = "";
+    /// <summary>Hier soll die Datenbank der Sammlung liegen. Leer: neben den Einstellungen.</summary>
+    public string DatabaseFolder { get; set; } = "";
+    /// <summary>Hier liegt sie wirklich. Weicht das ab, zieht sie beim nächsten Start um.</summary>
+    public string DatabaseCurrent { get; set; } = "";
     public bool WriteFlac { get; set; } = true;
     public bool WriteMp3 { get; set; } = true;
     public int FlacCompression { get; set; } = 5;
@@ -136,6 +140,13 @@ public sealed class Settings
         catch (Exception e) when (e is ArgumentException or NotSupportedException or IOException) { return T($"Der Ordner ist ungültig: {e.Message}"); }
     }
 
+    /// <summary>Der Ordner der Datenbank. Ohne eigene Angabe ist es der Ordner der Einstellungen.</summary>
+    public string EffectiveDatabaseFolder(string home) => DatabaseFolder.Trim().Trim('"') is { Length: > 0 } own ? Environment.ExpandEnvironmentVariables(own) : home;
+
+    /// <returns>Das Problem oder ein leerer Text.</returns>
+    public string CheckDatabaseFolder() => Path.IsPathFullyQualified(EffectiveDatabaseFolder(Path.GetTempPath())) ? ""
+        : T("Gib für die Datenbank einen vollständigen Ordner an, zum Beispiel „D:\\PhonoCrate“.");
+
     public bool IsInCollection(string path) => IsBelow(path, EffectiveCollectionFolder);
 
     /// <summary>Dieselben Einstellungen, aber mit der Sammlung als Zielordner.</summary>
@@ -178,6 +189,7 @@ public sealed class Settings
         if (s.Version < 3 && s.CoverFileName == "cover") s.CoverFileName = new Settings().CoverFileName;
         s.Version = new Settings().Version;
         (s.TargetFolder, s.CollectionFolder, s.FfmpegPath) = (Folders.Current(s.TargetFolder ?? ""), Folders.Current(s.CollectionFolder ?? ""), Folders.Current(s.FfmpegPath ?? ""));
+        (s.DatabaseFolder, s.DatabaseCurrent) = (Folders.Current(s.DatabaseFolder ?? ""), Folders.Current(s.DatabaseCurrent ?? ""));
         s.Normalize();
         return s;
     }

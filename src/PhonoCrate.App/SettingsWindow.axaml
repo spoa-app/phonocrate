@@ -28,6 +28,10 @@
             <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseCollection" />
               <TextBox Text="{Binding CollectionFolder}" PlaceholderText="{d:T 'Derselbe Ordner'}" /></DockPanel></Grid>
           <TextBlock Classes="hint" Text="{d:T 'Mit einem eigenen Ordner für die Sammlung, zum Beispiel auf dem NAS, bringst du gerippte CDs im Fenster „Sammlung“ mit einem Klick dorthin.'}" />
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Datenbank der Sammlung in'}" Classes="label" />
+            <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseDatabase" />
+              <TextBox x:Name="DatabaseBox" Text="{Binding DatabaseFolder}" /></DockPanel></Grid>
+          <TextBlock Classes="hint" Text="{d:T 'Eine vorhandene Datenbank zieht mit um, dafür startet das Programm neu. Am besten liegt sie auf einer Festplatte in diesem PC.'}" />
           <CheckBox Content="{d:T 'FLAC schreiben (verlustfrei)'}" IsChecked="{Binding WriteFlac}" />
           <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteFlac}"><TextBlock Text="{d:T 'FLAC-Kompression (0 bis 8)'}" Classes="label" /><NumericUpDown Value="{Binding FlacCompression}" Minimum="0" Maximum="8" /></Grid>
           <CheckBox Content="{d:T 'MP3 schreiben'}" IsChecked="{Binding WriteMp3}" />

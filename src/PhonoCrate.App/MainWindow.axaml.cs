@@ -153,11 +153,18 @@ public partial class MainWindow : Window
     {
         var window = new SettingsWindow(_model.Settings.Clone(), updates);
         var changed = await window.ShowDialog<Settings?>(this);
+        var databaseFolder = _model.DatabaseFolder;
         if (changed != null) _model.Apply(changed);
+        var moving = !Folders.Same(databaseFolder, _model.DatabaseFolder);
         var newLanguage = changed != null && Texts.Find(changed.Language) != Texts.Language;
-        if (!window.Restart && !newLanguage) return;
+        if (!window.Restart && !newLanguage && !moving) return;
         // Inzwischen kann eine Disc eingelegt worden sein.
-        if (_model.Busy || _dvd.Laeuft) { _model.Status = window.Restart ? T("Die neue Version startet, wenn du das Programm das nächste Mal öffnest.") : T("Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest."); return; }
+        if (_model.Busy || _model.BackupRunning || _dvd.Laeuft)
+        {
+            _model.Status = window.Restart ? T("Die neue Version startet, wenn du das Programm das nächste Mal öffnest.")
+                : moving ? T("Die Datenbank zieht um, wenn du das Programm das nächste Mal öffnest.") : T("Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.");
+            return;
+        }
         Program.Restart();
         await CloseAsync();
     }
@@ -167,9 +174,10 @@ public partial class MainWindow : Window
     {
         if (Program.DemoMode || Environment.ProcessPath is not { } exe) return;
         // Im Hintergrund, denn auch Registrierung und Dateien können auf sich warten lassen.
+        var databaseFolder = _model.DatabaseFolder;
         _ = Task.Run(async () =>
         {
-            try { Autostart.TakeOver(); Autostart.Repair(); Installation.Remember(exe); RemoveLeftovers(); }
+            try { Autostart.TakeOver(); Autostart.Repair(); Installation.Remember(exe, databaseFolder); RemoveLeftovers(); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
             await Task.WhenAll(AppUpdate.CleanUpAsync(exe), ExeName.CleanUpAsync(exe));
         });

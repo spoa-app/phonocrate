@@ -804,5 +804,15 @@
  "Der Ordner der Sammlung antwortet nicht: {0}. Ist das Laufwerk verbunden?": "The collection folder is not responding: {0}. Is the drive connected?",
  "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "The collection folder cannot be reached: {0}. The last known state is used.",
  "Es wird noch eine CD gelesen oder ein Album bearbeitet.": "A CD is still being read or an album is being edited.",
- "Die Sammlung wird noch gesichert.": "The collection is still being backed up."
+ "Die Sammlung wird noch gesichert.": "The collection is still being backed up.",
+ "Das Laufwerk ist nicht erreichbar.": "The drive cannot be reached.",
+ "Datenbank der Sammlung in": "Collection database in",
+ "Eine vorhandene Datenbank zieht mit um, dafür startet das Programm neu. Am besten liegt sie auf einer Festplatte in diesem PC.": "An existing database moves along, and the program restarts for that. It is best kept on a disk in this PC.",
+ "Das ist ein Netzlaufwerk. Bricht die Verbindung ab, kann die Datenbank Schaden nehmen oder das Programm stocken. Wenn du das trotzdem möchtest, klick noch einmal auf „Übernehmen“.": "This is a network drive. If the connection drops, the database can be damaged or the program can stall. If you want this anyway, click “Apply” again.",
+ "Ordner für die Datenbank wählen": "Choose the folder for the database",
+ "Die Datenbank zieht um, wenn du das Programm das nächste Mal öffnest.": "The database moves the next time you open the program.",
+ "Gib für die Datenbank einen vollständigen Ordner an, zum Beispiel „D:\\PhonoCrate“.": "Enter a complete folder for the database, for example “D:\\PhonoCrate”.",
+ "Die Datenbank der Sammlung konnte nicht nach {0} umziehen und bleibt vorerst in {1}: {2}": "The collection database could not be moved to {0} and stays in {1} for now: {2}",
+ "Die Datenbank der Sammlung in {0} ist gerade nicht benutzbar: {1} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "The collection database in {0} cannot be used right now: {1} PhonoCrate works without it until the next start.",
+ "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "The collection database has failed: {0} PhonoCrate works without it until the next start."
 }

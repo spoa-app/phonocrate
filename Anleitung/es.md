@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.4
+# PhonoCrate 0.16.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -13,7 +13,7 @@ Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las 
 
 El instalador coloca PhonoCrate en `%LOCALAPPDATA%\Programs\PhonoCrate` para tu cuenta de Windows, con una entrada en el menú Inicio y, si quieres, en el escritorio. Déjalo ahí: en carpetas como `C:\Program Files`, la actualización integrada no puede sustituir nada.
 
-- **Actualizar a mano:** ejecuta el instalador de la versión nueva. Reconoce la instalación existente y sustituye solo el programa.
+- **Actualizar a mano:** ejecuta el instalador de la versión nueva. Reconoce la instalación existente y sustituye solo el programa. Si PhonoCrate sigue abierto, ofrece cerrarlo.
 - **Si usabas el ZIP:** el instalador encuentra esa copia y ofrece sustituirla. Los accesos directos, el inicio automático y los ajustes se trasladan, los archivos antiguos del programa se eliminan y tus propios archivos de la carpeta se conservan. Si está en `C:\Program Files`, Windows pide una vez derechos de administrador.
 - **Eliminar:** en la configuración de Windows, en Aplicaciones. Los ajustes, la colección y la música se conservan.
 
@@ -65,7 +65,7 @@ El botón **Colección** muestra todos los CD de la carpeta de la colección. La
 
 La ventana puede quedar abierta durante la extracción. Solo muestra los CD que este programa ha guardado o importado, porque los reconoce por su `cd-info.json`.
 
-Todo está en una base de datos SQLite, `sammlung.db`, junto a los ajustes. Puedes abrirla con programas como DB Browser for SQLite, pero no la modifiques: lo que cuenta son los archivos `cd-info.json` de las carpetas de los álbumes. Si borras la base de datos, el programa la reconstruye en el siguiente inicio.
+Todo está en una base de datos SQLite, `sammlung.db`, junto a los ajustes. Puedes elegir otra carpeta en el instalador o en Ajustes, Salida; una base de datos existente se traslada también. Usa un disco de este PC, no una unidad de red: si se corta la conexión, la base de datos puede dañarse. Puedes abrirla con programas como DB Browser for SQLite, pero no la modifiques: lo que cuenta son los archivos `cd-info.json` de las carpetas de los álbumes. Si borras la base de datos, el programa la reconstruye en el siguiente inicio.
 
 Si no se puede acceder a la carpeta de la colección, por ejemplo porque el NAS está apagado, la colección muestra el último estado conocido.
 

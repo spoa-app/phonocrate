@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.4
+# PhonoCrate 0.16.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -13,7 +13,7 @@ Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tne
 
 Is-Setup ipoġġi PhonoCrate f'`%LOCALAPPDATA%\Programs\PhonoCrate` għall-kont tiegħek ta' Windows, b'entrata fil-menu Start u, jekk trid, fuq id-desktop. Ħallih hemm: f'fowlders bħal `C:\Program Files`, l-aġġornament integrat ma jista' jibdel xejn.
 
-- **Aġġornament bl-idejn:** Ħaddem is-Setup tal-verżjoni l-ġdida. Jagħraf l-installazzjoni eżistenti u jibdel il-programm biss.
+- **Aġġornament bl-idejn:** Ħaddem is-Setup tal-verżjoni l-ġdida. Jagħraf l-installazzjoni eżistenti u jibdel il-programm biss. Jekk PhonoCrate ikun għadu miftuħ, joffri li jagħlqu.
 - **Jekk s'issa użajt iż-ZIP:** Is-Setup isib dik il-kopja u joffri li jieħu postha. Ix-shortcuts, il-bidu awtomatiku u l-issettjar jgħaddu, il-fajls qodma tal-programm jitneħħew, il-fajls tiegħek fil-fowlder jibqgħu. Jekk tinsab taħt `C:\Program Files`, Windows jitlob darba d-drittijiet ta' amministratur.
 - **Tneħħija:** Fl-issettjar ta' Windows taħt Apps. L-issettjar, il-kollezzjoni u l-mużika jibqgħu.
 
@@ -65,7 +65,7 @@ Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfi
 
 It-tieqa tista' tibqa' miftuħa waqt l-estrazzjoni. Turi biss CDs li dan il-programm issejvja jew importa, għax jagħrafhom mill-`cd-info.json`.
 
-Kollox jinsab f'database SQLite, `sammlung.db`, ħdejn l-issettjar. Tista' tiftaħha bi programmi bħal DB Browser for SQLite, imma tibdilhiex: dak li jgħodd huma l-fajls `cd-info.json` fil-fowlders tal-albums. Jekk tħassar id-database, il-programm jerġa' jibniha meta jinfetaħ li jmiss.
+Kollox jinsab f'database SQLite, `sammlung.db`, ħdejn l-issettjar. Fowlder ieħor tagħżlu fis-Setup jew taħt Issettjar, Output; database eżistenti tiċċaqlaq ukoll. Uża diska f'dan il-PC, mhux drajv tan-netwerk: jekk taqa' l-konnessjoni, id-database tista' ssirilha ħsara. Tista' tiftaħha bi programmi bħal DB Browser for SQLite, imma tibdilhiex: dak li jgħodd huma l-fajls `cd-info.json` fil-fowlders tal-albums. Jekk tħassar id-database, il-programm jerġa' jibniha meta jinfetaħ li jmiss.
 
 Jekk il-fowlder tal-kollezzjoni ma jistax jintlaħaq, pereżempju għax in-NAS mitfi, il-kollezzjoni turi l-aħħar stat magħruf.
 

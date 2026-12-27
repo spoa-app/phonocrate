@@ -804,5 +804,15 @@
  "Der Ordner der Sammlung antwortet nicht: {0}. Ist das Laufwerk verbunden?": "La carpeta de la colección no responde: {0}. ¿Está conectada la unidad?",
  "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "No se puede acceder a la carpeta de la colección: {0}. Se usa el último estado conocido.",
  "Es wird noch eine CD gelesen oder ein Album bearbeitet.": "Todavía se está leyendo un CD o editando un álbum.",
- "Die Sammlung wird noch gesichert.": "Todavía se está haciendo la copia de la colección."
+ "Die Sammlung wird noch gesichert.": "Todavía se está haciendo la copia de la colección.",
+ "Das Laufwerk ist nicht erreichbar.": "No se puede acceder a la unidad.",
+ "Datenbank der Sammlung in": "Base de datos de la colección en",
+ "Eine vorhandene Datenbank zieht mit um, dafür startet das Programm neu. Am besten liegt sie auf einer Festplatte in diesem PC.": "Una base de datos existente se traslada también; para ello el programa se reinicia. Lo mejor es tenerla en un disco de este PC.",
+ "Das ist ein Netzlaufwerk. Bricht die Verbindung ab, kann die Datenbank Schaden nehmen oder das Programm stocken. Wenn du das trotzdem möchtest, klick noch einmal auf „Übernehmen“.": "Es una unidad de red. Si se corta la conexión, la base de datos puede dañarse o el programa puede atascarse. Si lo quieres de todos modos, haz clic otra vez en «Aplicar».",
+ "Ordner für die Datenbank wählen": "Elegir la carpeta de la base de datos",
+ "Die Datenbank zieht um, wenn du das Programm das nächste Mal öffnest.": "La base de datos se trasladará la próxima vez que abras el programa.",
+ "Gib für die Datenbank einen vollständigen Ordner an, zum Beispiel „D:\\PhonoCrate“.": "Indica una carpeta completa para la base de datos, por ejemplo «D:\\PhonoCrate».",
+ "Die Datenbank der Sammlung konnte nicht nach {0} umziehen und bleibt vorerst in {1}: {2}": "La base de datos de la colección no se ha podido trasladar a {0} y de momento sigue en {1}: {2}",
+ "Die Datenbank der Sammlung in {0} ist gerade nicht benutzbar: {1} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "La base de datos de la colección en {0} no se puede usar ahora: {1} PhonoCrate trabaja sin ella hasta el próximo inicio.",
+ "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "La base de datos de la colección ha fallado: {0} PhonoCrate trabaja sin ella hasta el próximo inicio."
 }

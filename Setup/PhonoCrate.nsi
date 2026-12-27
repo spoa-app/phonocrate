@@ -11,6 +11,7 @@ ManifestDPIAware true
 !include WinVer.nsh
 !include WordFunc.nsh
 !include FileFunc.nsh
+!include nsDialogs.nsh
 
 !define DEINSTALLATION "Software\Microsoft\Windows\CurrentVersion\Uninstall\PhonoCrate"
 !define AUTOSTART "Software\Microsoft\Windows\CurrentVersion\Run"
@@ -41,6 +42,7 @@ VIAddVersionKey "LegalCopyright" "© 2026 SPoA.app, EUPL 1.2"
 !insertmacro MUI_PAGE_LICENSE "$(DATENSCHUTZ_TEXT)"
 !define MUI_PAGE_CUSTOMFUNCTION_PRE NurNeu
 !insertmacro MUI_PAGE_DIRECTORY
+Page custom DatenbankSeite DatenbankPruefen
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN ""
 !define MUI_FINISHPAGE_RUN_FUNCTION Starten
@@ -75,6 +77,30 @@ LangString DATENSCHUTZ_ORT ${LANG_ENGLISH} "You can read this text again later i
 LangString DATENSCHUTZ_ORT ${LANG_GERMAN} "Du findest diesen Text später im Ordner „Datenschutz“ des Programms."
 LangString DATENSCHUTZ_ORT ${LANG_FRENCH} "Tu retrouveras ce texte dans le dossier « Datenschutz » du programme."
 LangString DATENSCHUTZ_ORT ${LANG_SPANISHINTERNATIONAL} "Encontrarás este texto más tarde en la carpeta «Datenschutz» del programa."
+LangString DB_TITEL ${LANG_ENGLISH} "Collection database"
+LangString DB_TITEL ${LANG_GERMAN} "Datenbank der Sammlung"
+LangString DB_TITEL ${LANG_FRENCH} "Base de données de la collection"
+LangString DB_TITEL ${LANG_SPANISHINTERNATIONAL} "Base de datos de la colección"
+LangString DB_KURZ ${LANG_ENGLISH} "Where should PhonoCrate keep it?"
+LangString DB_KURZ ${LANG_GERMAN} "Wo soll PhonoCrate sie ablegen?"
+LangString DB_KURZ ${LANG_FRENCH} "Où PhonoCrate doit-il la conserver ?"
+LangString DB_KURZ ${LANG_SPANISHINTERNATIONAL} "¿Dónde debe guardarla PhonoCrate?"
+LangString DB_TEXT ${LANG_ENGLISH} "The database is the index of your collection. It contains no music. If in doubt, leave the folder as it is."
+LangString DB_TEXT ${LANG_GERMAN} "Die Datenbank ist das Verzeichnis deiner Sammlung, Musik enthält sie nicht. Im Zweifel lass den Ordner einfach so stehen."
+LangString DB_TEXT ${LANG_FRENCH} "La base de données est l'index de ta collection, elle ne contient pas de musique. Dans le doute, laisse le dossier tel quel."
+LangString DB_TEXT ${LANG_SPANISHINTERNATIONAL} "La base de datos es el índice de tu colección y no contiene música. En caso de duda, deja la carpeta como está."
+LangString DB_HINWEIS ${LANG_ENGLISH} "An existing database moves at the next start of PhonoCrate. It is best kept on a disk in this PC, not on a network drive. You can change this later under Settings, Output."
+LangString DB_HINWEIS ${LANG_GERMAN} "Eine vorhandene Datenbank zieht beim nächsten Start von PhonoCrate um. Am besten liegt sie auf einer Festplatte in diesem PC, nicht auf einem Netzlaufwerk. Ändern kannst du das später unter Einstellungen, Ausgabe."
+LangString DB_HINWEIS ${LANG_FRENCH} "Une base existante est déplacée au prochain démarrage de PhonoCrate. Le mieux est de la garder sur un disque de ce PC, pas sur un lecteur réseau. Tu peux changer cela plus tard dans les réglages."
+LangString DB_HINWEIS ${LANG_SPANISHINTERNATIONAL} "Una base de datos existente se traslada en el próximo inicio de PhonoCrate. Lo mejor es tenerla en un disco de este PC, no en una unidad de red. Puedes cambiarlo más tarde en los ajustes."
+LangString DB_UNGUELTIG ${LANG_ENGLISH} "Enter a complete folder, for example D:\PhonoCrate."
+LangString DB_UNGUELTIG ${LANG_GERMAN} "Gib einen vollständigen Ordner an, zum Beispiel D:\PhonoCrate."
+LangString DB_UNGUELTIG ${LANG_FRENCH} "Indique un dossier complet, par exemple D:\PhonoCrate."
+LangString DB_UNGUELTIG ${LANG_SPANISHINTERNATIONAL} "Indica una carpeta completa, por ejemplo D:\PhonoCrate."
+LangString DB_NETZ ${LANG_ENGLISH} "This is a network drive. If the connection drops, the database can be damaged or PhonoCrate can stall.$\r$\n$\r$\nUse this folder anyway?"
+LangString DB_NETZ ${LANG_GERMAN} "Das ist ein Netzlaufwerk. Bricht die Verbindung ab, kann die Datenbank Schaden nehmen oder PhonoCrate stocken.$\r$\n$\r$\nTrotzdem diesen Ordner nehmen?"
+LangString DB_NETZ ${LANG_FRENCH} "C'est un lecteur réseau. Si la connexion est interrompue, la base peut être endommagée ou PhonoCrate se bloquer.$\r$\n$\r$\nUtiliser quand même ce dossier ?"
+LangString DB_NETZ ${LANG_SPANISHINTERNATIONAL} "Es una unidad de red. Si se corta la conexión, la base de datos puede dañarse o PhonoCrate puede atascarse.$\r$\n$\r$\n¿Usar esta carpeta de todos modos?"
 LangString KEIN64 ${LANG_ENGLISH} "PhonoCrate needs 64-bit Windows 10 or 11."
 LangString KEIN64 ${LANG_GERMAN} "PhonoCrate braucht Windows 10 oder 11 mit 64 Bit."
 LangString KEIN64 ${LANG_FRENCH} "PhonoCrate nécessite Windows 10 ou 11 (64 bits)."
@@ -117,12 +143,24 @@ LangString WEG ${LANG_FRENCH} "PhonoCrate va être supprimé. Tes réglages, ta 
 LangString WEG ${LANG_SPANISHINTERNATIONAL} "Se eliminará PhonoCrate. Tus ajustes, tu colección y tu música se conservan."
 
 Var Vorhanden ; Version einer früheren Installation
+Var DbBisher ; Ordner, in dem die Datenbank der Sammlung bisher liegt
+Var DbOrdner ; der gewählte Ordner
+Var DbFeld
 
 Function .onInit
   ${IfNot} ${RunningX64}
   ${OrIfNot} ${AtLeastWin10}
     MessageBox MB_OK|MB_ICONSTOP "$(KEIN64)" /SD IDOK
     Abort
+  ${EndIf}
+  ; Das Programm trägt beim Start ein, wo die Datenbank liegt.
+  ReadRegStr $DbBisher HKCU "Software\PhonoCrate" "Datenbankordner"
+  ${If} $DbBisher == ""
+    StrCpy $DbBisher "$APPDATA\PhonoCrate"
+  ${EndIf}
+  ReadRegStr $DbOrdner HKCU "Software\PhonoCrate" "DatenbankordnerNeu"
+  ${If} $DbOrdner == ""
+    StrCpy $DbOrdner $DbBisher
   ${EndIf}
   ReadRegStr $Vorhanden HKCU "${DEINSTALLATION}" "DisplayVersion"
   ${If} $Vorhanden != ""
@@ -138,6 +176,62 @@ FunctionEnd
 ; Ein Update bleibt in seinem Ordner.
 Function NurNeu
   ${If} $Vorhanden != ""
+    Abort
+  ${EndIf}
+FunctionEnd
+
+; Eine eigene Seite, weil die übliche Ordnerseite den freien Platz abfragt und an einem abgebrochenen Netzlaufwerk hängen bliebe.
+Function DatenbankSeite
+  !insertmacro MUI_HEADER_TEXT "$(DB_TITEL)" "$(DB_KURZ)"
+  nsDialogs::Create 1018
+  Pop $0
+  ${NSD_CreateLabel} 0 0 100% 24u "$(DB_TEXT)"
+  Pop $0
+  ${NSD_CreateDirRequest} 0 34u 78% 13u "$DbOrdner"
+  Pop $DbFeld
+  ${NSD_CreateBrowseButton} 80% 33u 20% 15u "$(^BrowseBtn)"
+  Pop $0
+  ${NSD_OnClick} $0 DatenbankWaehlen
+  ${NSD_CreateLabel} 0 60u 100% 40u "$(DB_HINWEIS)"
+  Pop $0
+  GetDlgItem $0 $HWNDPARENT 1
+  SendMessage $0 ${WM_SETTEXT} 0 "STR:$(^InstallBtn)"
+  nsDialogs::Show
+FunctionEnd
+
+Function DatenbankWaehlen
+  Pop $0
+  ${NSD_GetText} $DbFeld $0
+  nsDialogs::SelectFolderDialog "$(DB_KURZ)" "$0"
+  Pop $0
+  ${If} $0 != "error"
+    ${NSD_SetText} $DbFeld "$0"
+  ${EndIf}
+FunctionEnd
+
+Function DatenbankPruefen
+  ${NSD_GetText} $DbFeld $DbOrdner
+  ${If} $DbOrdner == ""
+    StrCpy $DbOrdner "$APPDATA\PhonoCrate"
+  ${EndIf}
+  StrCpy $0 $DbOrdner 2
+  StrCpy $1 $DbOrdner 2 1
+  ${If} $0 != "\\"
+  ${AndIf} $1 != ":\"
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(DB_UNGUELTIG)"
+    Abort
+  ${EndIf}
+  ${If} $DbOrdner == $DbBisher
+    Return
+  ${EndIf}
+  ; 4 ist ein Netzlaufwerk. Das weiß Windows, ohne das Laufwerk zu fragen.
+  StrCpy $2 4
+  ${If} $0 != "\\"
+    StrCpy $3 $DbOrdner 3
+    System::Call 'kernel32::GetDriveTypeW(w r3) i .r2'
+  ${EndIf}
+  ${If} $2 = 4
+    MessageBox MB_YESNO|MB_ICONEXCLAMATION|MB_DEFBUTTON2 "$(DB_NETZ)" IDYES +2
     Abort
   ${EndIf}
 FunctionEnd
@@ -294,6 +388,12 @@ Section
     ${EndIf}
   ${EndIf}
   WriteRegStr HKCU "Software\PhonoCrate" "Programm" "$INSTDIR\PhonoCrate.exe"
+  ; Den Umzug macht das Programm bei seinem nächsten Start.
+  ${If} $DbOrdner != $DbBisher
+    WriteRegStr HKCU "Software\PhonoCrate" "DatenbankordnerNeu" "$DbOrdner"
+  ${Else}
+    DeleteRegValue HKCU "Software\PhonoCrate" "DatenbankordnerNeu"
+  ${EndIf}
 SectionEnd
 
 Section Uninstall

@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.4
+# PhonoCrate 0.16.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -13,7 +13,7 @@ Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, 
 
 Das Setup legt PhonoCrate für dein Windows-Konto unter `%LOCALAPPDATA%\Programs\PhonoCrate` ab, mit Eintrag im Startmenü und auf Wunsch auf dem Desktop. Lass es dort: In Ordnern wie `C:\Program Files` darf das eingebaute Update nichts austauschen.
 
-- **Von Hand aktualisieren:** Starte das Setup der neuen Version. Es erkennt die vorhandene Installation und ersetzt nur das Programm.
+- **Von Hand aktualisieren:** Starte das Setup der neuen Version. Es erkennt die vorhandene Installation und ersetzt nur das Programm. Läuft PhonoCrate noch, bietet es an, es zu beenden.
 - **Bisher das ZIP benutzt:** Das Setup findet diese Fassung und bietet an, sie abzulösen. Verknüpfungen, Autostart und Einstellungen ziehen um, die alten Programmdateien werden entfernt, eigene Dateien im Ordner bleiben. Liegt sie unter `C:\Program Files`, fragt Windows dafür einmal nach Administratorrechten.
 - **Entfernen:** In den Windows-Einstellungen unter Apps. Einstellungen, Sammlung und Musik bleiben.
 
@@ -65,7 +65,7 @@ Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet a
 
 Das Fenster kann beim Rippen offen bleiben. Angezeigt werden nur CDs, die dieses Programm gespeichert oder übernommen hat, denn es erkennt sie an der `cd-info.json`.
 
-Alles steht in einer SQLite-Datenbank, `sammlung.db` neben den Einstellungen. Du kannst sie mit Programmen wie DB Browser for SQLite öffnen, aber ändere sie nicht: Maßgeblich sind die `cd-info.json` in den Albumordnern. Löschst du die Datenbank, baut das Programm sie beim nächsten Start neu auf.
+Alles steht in einer SQLite-Datenbank, `sammlung.db` neben den Einstellungen. Einen anderen Ordner wählst du im Setup oder unter Einstellungen, Ausgabe; eine vorhandene Datenbank zieht dann mit um. Nimm dafür eine Festplatte in diesem PC, kein Netzlaufwerk: Bricht die Verbindung ab, kann die Datenbank Schaden nehmen. Du kannst sie mit Programmen wie DB Browser for SQLite öffnen, aber ändere sie nicht: Maßgeblich sind die `cd-info.json` in den Albumordnern. Löschst du die Datenbank, baut das Programm sie beim nächsten Start neu auf.
 
 Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt die Sammlung den letzten bekannten Stand.
 

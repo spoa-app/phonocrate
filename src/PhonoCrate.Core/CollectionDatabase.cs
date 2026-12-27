@@ -30,8 +30,8 @@ public sealed class CollectionDatabase : IDisposable
     {
         if (path != null)
             try { _db = Open(path); return; }
-            // Von einem anderen Programm gesperrt: nicht beschädigt, also liegen lassen und diesmal im Arbeitsspeicher arbeiten.
-            catch (SqliteException e) when (e.SqliteErrorCode is 5 or 6) { Problem = e.Message; }
+            // Nur eine wirklich beschädigte Datei wird ersetzt. Ist sie gesperrt oder das Laufwerk gestört, bleibt sie liegen, und es geht diesmal im Arbeitsspeicher weiter.
+            catch (SqliteException e) when (e.SqliteErrorCode is not (1 or 11 or 26)) { Problem = e.Message; }
             catch (SqliteException first)
             {
                 // Beschädigt: weglegen und neu aufbauen. Es gehen keine Daten verloren.
