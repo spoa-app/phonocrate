@@ -1,0 +1,41 @@
+name: Webseite veröffentlichen
+
+# Baut phonocrate.spoa.app nach jeder neuen Version und nach Änderungen an der Webseite.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["Webseite/**"]
+  workflow_run:
+    workflows: ["Prüfen und Version bereitstellen"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: seite
+
+jobs:
+  seite:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.hoch.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: python3 Webseite/bauen.py ausgabe "$(gh release view --json tagName --jq '.tagName | ltrimstr("v")')"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ausgabe
+      - id: hoch
+        uses: actions/deploy-pages@v5
