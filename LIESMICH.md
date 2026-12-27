@@ -1,4 +1,4 @@
-# PhonoCrate 0.16.0
+# PhonoCrate 0.17.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -56,12 +56,14 @@ Kann das Programm nicht schreiben, etwa weil die Festplatte voll ist, bleibt die
 
 ## Sammlung
 
-Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet auch Wortteile in Titel, Künstler, Album, Genre und Jahr. Mehrere Wörter grenzen weiter ein, Akzente spielen keine Rolle. Zusätzlich kannst du Jahre von bis angeben und zwischen **Alben** und **Einzelne Titel** umschalten. Filtern kannst du nach:
+Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet auch Wortteile in Titel, Künstler, Album, Genre und Jahr. Mehrere Wörter grenzen weiter ein, Akzente spielen keine Rolle. Zusätzlich kannst du Jahre von bis angeben und zwischen **Alben** und **Einzelne Titel** umschalten. Die Knöpfe über der Liste zeigen, wo etwas fehlt und bei wie vielen CDs. Ein Klick zeigt nur diese, **Alle markieren** und **Bearbeiten** ändert sie auf einmal:
 
-- **Unsicher gelesen:** Mindestens ein Titel ließ sich nicht sicher lesen oder weicht von allen bekannten Kopien ab.
+- **Ohne Cover:** Weder im Ordner noch in der Musik steckt ein Bild.
 - **Unvollständig:** Es fehlen Musikdateien.
-- **Doppelt:** Dieselbe CD oder dasselbe Album ist mehrfach gespeichert.
+- **Doppelt:** Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Das Programm löscht keine davon.
+- **Ohne Jahr**, **Ohne Genre:** Die Angabe fehlt beim Album.
 - **Ohne Titeldaten:** Künstler und Titel fehlen noch.
+- **Unsicher gelesen:** Mindestens ein Titel ließ sich nicht sicher lesen oder weicht von allen bekannten Kopien ab.
 
 Das Fenster kann beim Rippen offen bleiben. Angezeigt werden nur CDs, die dieses Programm gespeichert oder übernommen hat, denn es erkennt sie an der `cd-info.json`.
 

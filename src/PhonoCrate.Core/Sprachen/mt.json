@@ -814,5 +814,16 @@
  "Gib für die Datenbank einen vollständigen Ordner an, zum Beispiel „D:\\PhonoCrate“.": "Daħħal fowlder sħiħ għad-database, pereżempju “D:\\PhonoCrate”.",
  "Die Datenbank der Sammlung konnte nicht nach {0} umziehen und bleibt vorerst in {1}: {2}": "Id-database tal-kollezzjoni ma setgħetx tiċċaqlaq lejn {0} u għalissa tibqa' f'{1}: {2}",
  "Die Datenbank der Sammlung in {0} ist gerade nicht benutzbar: {1} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "Id-database tal-kollezzjoni f'{0} bħalissa ma tistax tintuża: {1} PhonoCrate jaħdem mingħajrha sakemm jerġa' jinfetaħ.",
- "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "Id-database tal-kollezzjoni waqfet taħdem: {0} PhonoCrate jaħdem mingħajrha sakemm jerġa' jinfetaħ."
+ "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "Id-database tal-kollezzjoni waqfet taħdem: {0} PhonoCrate jaħdem mingħajrha sakemm jerġa' jinfetaħ.",
+ "Ohne Cover": "Bla qoxra",
+ "Ohne Jahr": "Bla sena",
+ "Ohne Genre": "Bla ġeneru",
+ "Alle markieren": "Agħżel kollox",
+ "Weder im Ordner noch in der Musik steckt ein Bild. Markier ein Album und klick auf „Bearbeiten“, dort sucht das Programm auch im Internet.": "M'hemmx stampa la fil-fowlder u lanqas fil-mużika. Agħżel album u kklikkja “Editja”, hemm il-programm jista' jfittex ukoll fuq l-Internet.",
+ "Es fehlen Musikdateien. Leg die CD noch einmal ein, dann liest das Programm die fehlenden Titel.": "Hemm fajls tal-mużika neqsin. Erġa' daħħal is-CD u l-programm jaqra t-traċċi neqsin.",
+ "Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Welcher Ordner weg kann, entscheidest du: Das Programm löscht nichts.": "L-istess CD jew album jinsab aktar minn darba. Int tiddeċiedi liema fowlder tneħħi: il-programm ma jħassar xejn.",
+ "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Daħħal is-sena taħt “Editja”, anke għal diversi albums f'daqqa.",
+ "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Daħħal il-ġeneru taħt “Editja”, anke għal diversi albums f'daqqa.",
+ "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "L-artist u t-titli għadhom neqsin. Agħżel is-CD u kklikkja “Erġa' ttaggja”.",
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli. Naddaf is-CD u erġa' daħħlu."
 }

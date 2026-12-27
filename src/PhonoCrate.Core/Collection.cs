@@ -12,6 +12,8 @@ public sealed class CollectionItem
     /// <summary>Formate, in denen jeder Musiktitel der CD vorliegt.</summary>
     public required IReadOnlySet<string> CompleteFormats { get; init; }
     public bool Duplicate { get; internal set; }
+    /// <summary>Liegt ein Bild im Ordner oder steckt eines in der Musik? Null, wenn das noch nicht bekannt ist.</summary>
+    public bool? HasCover { get; init; }
 
     public AlbumInfo Album => Record.Album;
     public string Folder => Path.GetDirectoryName(RecordPath)!;
@@ -19,6 +21,11 @@ public sealed class CollectionItem
     public int Confirmed => Record.Tracks.Count(t => t.IsAudio && t.Confirmed > 0);
     public List<int> BadTracks => Record.Tracks.Where(t => t.Unsure).Select(t => t.Number).ToList();
     public bool Incomplete => CompleteFormats.Count == 0;
+    /// <summary>Bei Alben ohne Titeldaten fehlt ohnehin alles, und lose Lieder haben nichts Gemeinsames.</summary>
+    private bool ExpectsDetails => !Album.IsUnknown && !Importer.IsLoose(Album.Title);
+    public bool LacksCover => ExpectsDetails && HasCover == false;
+    public bool LacksYear => ExpectsDetails && string.IsNullOrWhiteSpace(Album.Year);
+    public bool LacksGenre => ExpectsDetails && string.IsNullOrWhiteSpace(Album.Genre);
 
     /// <summary>Null, wenn die Datei fehlt oder nicht lesbar ist.</summary>
     public static CollectionItem? Read(string recordPath)
@@ -34,9 +41,23 @@ public sealed class CollectionItem
             {
                 RecordPath = recordPath, Record = record, Formats = formats,
                 CompleteFormats = formats.Where(f => perTrack.All(t => t.Contains(f))).ToHashSet(),
+                HasCover = present.Any(f => Path.GetExtension(f).ToLowerInvariant() is ".jpg" or ".jpeg" or ".png" or ".gif")
+                    ? true : HasEmbeddedCover(record.Tracks.SelectMany(t => t.Files).Where(present.Contains).Select(f => Path.Combine(Path.GetDirectoryName(recordPath)!, f)).FirstOrDefault()),
             };
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
+    }
+
+    private static bool? HasEmbeddedCover(string? file)
+    {
+        if (file == null) return false;
+        try
+        {
+            using var tags = TagLib.File.Create(file, "taglib/" + Path.GetExtension(file).TrimStart('.').ToLowerInvariant(), TagLib.ReadStyle.None);
+            return tags.Tag.Pictures.Length > 0;
+        }
+        catch (Exception e) when (e is TagLib.CorruptFileException or TagLib.UnsupportedFormatException) { return false; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
     }
 }
 

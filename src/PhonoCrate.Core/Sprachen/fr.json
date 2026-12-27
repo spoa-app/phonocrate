@@ -814,5 +814,16 @@
  "Gib für die Datenbank einen vollständigen Ordner an, zum Beispiel „D:\\PhonoCrate“.": "Indique un dossier complet pour la base de données, par exemple « D:\\PhonoCrate ».",
  "Die Datenbank der Sammlung konnte nicht nach {0} umziehen und bleibt vorerst in {1}: {2}": "La base de données de la collection n'a pas pu être déplacée vers {0} et reste pour l'instant dans {1} : {2}",
  "Die Datenbank der Sammlung in {0} ist gerade nicht benutzbar: {1} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "La base de données de la collection dans {0} est inutilisable pour le moment : {1} PhonoCrate s'en passe jusqu'au prochain démarrage.",
- "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "La base de données de la collection est tombée en panne : {0} PhonoCrate s'en passe jusqu'au prochain démarrage."
+ "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "La base de données de la collection est tombée en panne : {0} PhonoCrate s'en passe jusqu'au prochain démarrage.",
+ "Ohne Cover": "Sans pochette",
+ "Ohne Jahr": "Sans année",
+ "Ohne Genre": "Sans genre",
+ "Alle markieren": "Tout sélectionner",
+ "Weder im Ordner noch in der Musik steckt ein Bild. Markier ein Album und klick auf „Bearbeiten“, dort sucht das Programm auch im Internet.": "Il n'y a d'image ni dans le dossier ni dans la musique. Sélectionne un album et clique sur « Modifier », le programme peut y chercher sur Internet.",
+ "Es fehlen Musikdateien. Leg die CD noch einmal ein, dann liest das Programm die fehlenden Titel.": "Des fichiers musicaux manquent. Insère de nouveau le CD et le programme lira les titres manquants.",
+ "Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Welcher Ordner weg kann, entscheidest du: Das Programm löscht nichts.": "Le même CD ou le même album est présent plusieurs fois. C'est toi qui décides quel dossier peut partir : le programme ne supprime rien.",
+ "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indique l'année avec « Modifier », aussi pour plusieurs albums à la fois.",
+ "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indique le genre avec « Modifier », aussi pour plusieurs albums à la fois.",
+ "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "L'artiste et les titres manquent encore. Sélectionne le CD et clique sur « Retaguer ».",
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Au moins un titre n'a pas pu être lu de façon fiable. Nettoie le CD et insère-le de nouveau."
 }

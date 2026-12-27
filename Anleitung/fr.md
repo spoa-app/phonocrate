@@ -1,4 +1,4 @@
-# PhonoCrate 0.16.0
+# PhonoCrate 0.17.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -56,12 +56,14 @@ Si le programme ne peut pas écrire, par exemple parce que le disque est plein, 
 
 ## Collection
 
-Le bouton **Collection** montre tous les CD du dossier de la collection. La recherche trouve aussi des parties de mots dans le titre, l'artiste, l'album, le genre et l'année. Plusieurs mots affinent la recherche, les accents ne comptent pas. Tu peux aussi limiter les années et passer de **Albums** à **Titres seuls**. Tu peux filtrer par :
+Le bouton **Collection** montre tous les CD du dossier de la collection. La recherche trouve aussi des parties de mots dans le titre, l'artiste, l'album, le genre et l'année. Plusieurs mots affinent la recherche, les accents ne comptent pas. Tu peux aussi limiter les années et passer de **Albums** à **Titres seuls**. Les boutons au-dessus de la liste montrent ce qui manque et pour combien de CD. Un clic n'affiche que ceux-là, **Tout sélectionner** puis **Modifier** les change en une fois :
 
-- **Lecture incertaine :** au moins un titre n'a pas pu être lu de façon fiable ou diffère de toutes les copies connues.
+- **Sans pochette :** il n'y a d'image ni dans le dossier ni dans la musique.
 - **Incomplets :** des fichiers musicaux manquent.
-- **En double :** le même CD ou le même album est présent plusieurs fois.
+- **En double :** le même CD ou le même album est présent plusieurs fois. Le programme n'en supprime aucun.
+- **Sans année**, **Sans genre :** l'indication manque à l'album.
 - **Sans données :** l'artiste et les titres manquent encore.
+- **Lecture incertaine :** au moins un titre n'a pas pu être lu de façon fiable ou diffère de toutes les copies connues.
 
 La fenêtre peut rester ouverte pendant l'extraction. Elle ne montre que les CD que ce programme a enregistrés ou importés, car il les reconnaît à leur `cd-info.json`.
 

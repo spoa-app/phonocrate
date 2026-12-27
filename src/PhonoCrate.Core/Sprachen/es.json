@@ -814,5 +814,16 @@
  "Gib für die Datenbank einen vollständigen Ordner an, zum Beispiel „D:\\PhonoCrate“.": "Indica una carpeta completa para la base de datos, por ejemplo «D:\\PhonoCrate».",
  "Die Datenbank der Sammlung konnte nicht nach {0} umziehen und bleibt vorerst in {1}: {2}": "La base de datos de la colección no se ha podido trasladar a {0} y de momento sigue en {1}: {2}",
  "Die Datenbank der Sammlung in {0} ist gerade nicht benutzbar: {1} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "La base de datos de la colección en {0} no se puede usar ahora: {1} PhonoCrate trabaja sin ella hasta el próximo inicio.",
- "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "La base de datos de la colección ha fallado: {0} PhonoCrate trabaja sin ella hasta el próximo inicio."
+ "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "La base de datos de la colección ha fallado: {0} PhonoCrate trabaja sin ella hasta el próximo inicio.",
+ "Ohne Cover": "Sin carátula",
+ "Ohne Jahr": "Sin año",
+ "Ohne Genre": "Sin género",
+ "Alle markieren": "Seleccionar todo",
+ "Weder im Ordner noch in der Musik steckt ein Bild. Markier ein Album und klick auf „Bearbeiten“, dort sucht das Programm auch im Internet.": "No hay ninguna imagen ni en la carpeta ni en la música. Selecciona un álbum y haz clic en «Editar», allí el programa también busca en Internet.",
+ "Es fehlen Musikdateien. Leg die CD noch einmal ein, dann liest das Programm die fehlenden Titel.": "Faltan archivos de música. Inserta otra vez el CD y el programa leerá las pistas que faltan.",
+ "Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Welcher Ordner weg kann, entscheidest du: Das Programm löscht nichts.": "El mismo CD o álbum está más de una vez. Tú decides qué carpeta sobra: el programa no borra nada.",
+ "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indica el año en «Editar», también para varios álbumes a la vez.",
+ "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indica el género en «Editar», también para varios álbumes a la vez.",
+ "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "Todavía faltan el artista y los títulos. Selecciona el CD y haz clic en «Reetiquetar».",
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Al menos una pista no se pudo leer de forma fiable. Limpia el CD e insértalo otra vez."
 }

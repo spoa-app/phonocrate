@@ -1,4 +1,4 @@
-# PhonoCrate 0.16.0
+# PhonoCrate 0.17.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -56,12 +56,14 @@ Si el programa no puede escribir, por ejemplo porque el disco está lleno, el CD
 
 ## Colección
 
-El botón **Colección** muestra todos los CD de la carpeta de la colección. La búsqueda también encuentra partes de palabras en título, artista, álbum, género y año. Varias palabras la acotan más, los acentos no importan. También puedes limitar los años y cambiar entre **Álbumes** y **Pistas sueltas**. Puedes filtrar por:
+El botón **Colección** muestra todos los CD de la carpeta de la colección. La búsqueda también encuentra partes de palabras en título, artista, álbum, género y año. Varias palabras la acotan más, los acentos no importan. También puedes limitar los años y cambiar entre **Álbumes** y **Pistas sueltas**. Los botones sobre la lista muestran qué falta y en cuántos CD. Un clic muestra solo esos; con **Seleccionar todo** y **Editar** los cambias de una vez:
 
-- **Lectura dudosa:** al menos una pista no se pudo leer de forma fiable o difiere de todas las copias conocidas.
+- **Sin carátula:** no hay ninguna imagen ni en la carpeta ni en la música.
 - **Incompletos:** faltan archivos de música.
-- **Duplicados:** el mismo CD o el mismo álbum está más de una vez.
+- **Duplicados:** el mismo CD o el mismo álbum está más de una vez. El programa no borra ninguno.
+- **Sin año**, **Sin género:** al álbum le falta ese dato.
 - **Sin datos:** todavía faltan el artista y los títulos.
+- **Lectura dudosa:** al menos una pista no se pudo leer de forma fiable o difiere de todas las copias conocidas.
 
 La ventana puede quedar abierta durante la extracción. Solo muestra los CD que este programa ha guardado o importado, porque los reconoce por su `cd-info.json`.
 

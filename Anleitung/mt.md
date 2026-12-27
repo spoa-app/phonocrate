@@ -1,4 +1,4 @@
-# PhonoCrate 0.16.0
+# PhonoCrate 0.17.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -56,12 +56,14 @@ Jekk il-programm ma jistax jikteb, pereżempju għax id-diska mimlija, is-CD jib
 
 ## Kollezzjoni
 
-Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfittxija ssib ukoll partijiet minn kliem fit-titlu, l-artist, l-album, il-ġeneru u s-sena. Aktar kliem idejqu t-tfittxija, l-aċċenti ma jgħoddux. Tista' wkoll tillimita s-snin u taqleb bejn **Albums** u **Traċċi waħidhom**. Tista' tiffiltra skont:
+Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfittxija ssib ukoll partijiet minn kliem fit-titlu, l-artist, l-album, il-ġeneru u s-sena. Aktar kliem idejqu t-tfittxija, l-aċċenti ma jgħoddux. Tista' wkoll tillimita s-snin u taqleb bejn **Albums** u **Traċċi waħidhom**. Il-buttuni fuq il-lista juru x'hemm nieqes u f'kemm CDs. Klikk turi dawk biss, u b'**Agħżel kollox** u **Editja** tibdilhom f'daqqa:
 
-- **Qari mhux żgur:** Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli jew hija differenti mill-kopji magħrufa kollha.
+- **Bla qoxra:** M'hemmx stampa la fil-fowlder u lanqas fil-mużika.
 - **Mhux kompluti:** Hemm fajls tal-mużika neqsin.
-- **Doppji:** L-istess CD jew l-istess album jinsab aktar minn darba.
+- **Doppji:** L-istess CD jew l-istess album jinsab aktar minn darba. Il-programm ma jħassar l-ebda wieħed.
+- **Bla sena**, **Bla ġeneru:** Din l-informazzjoni hija nieqsa mill-album.
 - **Bla dejta:** L-artist u t-titli għadhom neqsin.
+- **Qari mhux żgur:** Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli jew hija differenti mill-kopji magħrufa kollha.
 
 It-tieqa tista' tibqa' miftuħa waqt l-estrazzjoni. Turi biss CDs li dan il-programm issejvja jew importa, għax jagħrafhom mill-`cd-info.json`.
 

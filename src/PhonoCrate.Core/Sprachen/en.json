@@ -814,5 +814,16 @@
  "Gib für die Datenbank einen vollständigen Ordner an, zum Beispiel „D:\\PhonoCrate“.": "Enter a complete folder for the database, for example “D:\\PhonoCrate”.",
  "Die Datenbank der Sammlung konnte nicht nach {0} umziehen und bleibt vorerst in {1}: {2}": "The collection database could not be moved to {0} and stays in {1} for now: {2}",
  "Die Datenbank der Sammlung in {0} ist gerade nicht benutzbar: {1} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "The collection database in {0} cannot be used right now: {1} PhonoCrate works without it until the next start.",
- "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "The collection database has failed: {0} PhonoCrate works without it until the next start."
+ "Die Datenbank der Sammlung ist ausgefallen: {0} Bis zum nächsten Start arbeitet PhonoCrate ohne sie.": "The collection database has failed: {0} PhonoCrate works without it until the next start.",
+ "Ohne Cover": "No cover",
+ "Ohne Jahr": "No year",
+ "Ohne Genre": "No genre",
+ "Alle markieren": "Select all",
+ "Weder im Ordner noch in der Musik steckt ein Bild. Markier ein Album und klick auf „Bearbeiten“, dort sucht das Programm auch im Internet.": "There is no picture in the folder or in the music. Select an album and click “Edit”, the program can search the Internet there.",
+ "Es fehlen Musikdateien. Leg die CD noch einmal ein, dann liest das Programm die fehlenden Titel.": "Music files are missing. Insert the CD again and the program reads the missing tracks.",
+ "Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Welcher Ordner weg kann, entscheidest du: Das Programm löscht nichts.": "The same CD or album is stored more than once. You decide which folder can go: the program deletes nothing.",
+ "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Enter the year under “Edit”, also for several albums at once.",
+ "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Enter the genre under “Edit”, also for several albums at once.",
+ "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "Artist and title are still missing. Select the CD and click “Retag”.",
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "At least one track could not be read reliably. Clean the CD and insert it again."
 }

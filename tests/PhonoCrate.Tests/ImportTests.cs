@@ -358,6 +358,38 @@ public class DatabaseTests
     }
 
     [Fact]
+    public void ÜbersichtFindetLücken()
+    {
+        Album("A", "Mit allem", "2000", "x");
+        Album("B", "Ohne alles", "", "y");
+        Album("Unbekannter Künstler", "Unbekanntes Album 1", "", "z");
+        var (root, file) = (Path.Combine(_dir, "Musik"), Path.Combine(_dir, "sammlung.db"));
+        File.WriteAllBytes(Path.Combine(root, "A", "Mit allem", "cover.jpg"), [1]);
+        string[] Titles(Func<CollectionItem, bool> which) { using var db = new CollectionDatabase(file); return Collection.Scan(root, db).Items.Where(which).Select(i => i.Album.Title).ToArray(); }
+
+        // Beim zweiten Mal kommt alles aus der Datenbank.
+        for (var i = 0; i < 2; i++)
+        {
+            Assert.Equal(["Ohne alles"], Titles(i => i.LacksCover));
+            Assert.Equal(["Ohne alles"], Titles(i => i.LacksYear));
+        }
+
+        // Eine Datenbank aus 0.16.0 kennt die Cover noch nicht und behält ihre Alben.
+        using (var old = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={file};Pooling=False"))
+        {
+            old.Open();
+            using var c = old.CreateCommand();
+            c.CommandText = "ALTER TABLE album DROP COLUMN cover; PRAGMA user_version = 1";
+            c.ExecuteNonQuery();
+        }
+        Directory.Move(root, root + "-weg");
+        Assert.Equal(3, Titles(_ => true).Length);
+        Assert.Empty(Titles(i => i.LacksCover));
+        Directory.Move(root + "-weg", root);
+        Assert.Equal(["Ohne alles"], Titles(i => i.LacksCover));
+    }
+
+    [Fact]
     public void DatenbankFolgtDenOrdnernUndÜberstehtAusfälle()
     {
         Album("A", "Eins", "2000", "x");

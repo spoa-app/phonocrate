@@ -1,4 +1,4 @@
-# PhonoCrate 0.16.0
+# PhonoCrate 0.17.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -56,12 +56,14 @@ If the program cannot write, for example because the disk is full, the CD stays 
 
 ## Collection
 
-The **Collection** button shows all CDs in the collection folder. The search also finds parts of words in title, artist, album, genre and year. Several words narrow it down further, accents do not matter. You can also set a range of years and switch between **Albums** and **Single tracks**. You can filter by:
+The **Collection** button shows all CDs in the collection folder. The search also finds parts of words in title, artist, album, genre and year. Several words narrow it down further, accents do not matter. You can also set a range of years and switch between **Albums** and **Single tracks**. The buttons above the list show what is missing and on how many CDs. A click shows only those, **Select all** and **Edit** changes them in one go:
 
-- **Uncertain reads:** At least one track could not be read reliably or differs from all known copies.
+- **No cover:** There is no picture in the folder or in the music.
 - **Incomplete:** Music files are missing.
-- **Duplicates:** The same CD or the same album is stored more than once.
+- **Duplicates:** The same CD or the same album is stored more than once. The program deletes none of them.
+- **No year**, **No genre:** The album lacks this information.
 - **No track data:** Artist and title are still missing.
+- **Uncertain reads:** At least one track could not be read reliably or differs from all known copies.
 
 The window can stay open while ripping. It only shows CDs that this program has saved or imported, because it recognises them by their `cd-info.json`.
 

@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -16,7 +17,21 @@ public sealed class CollectionWindow : Window
     private readonly ComboBox _view = new() { ItemsSource = new[] { T("Alben"), T("Einzelne Titel") }, SelectedIndex = 0, Width = 140 };
     private readonly TextBox _from = new() { MaxLength = 4, Width = 64 };
     private readonly TextBox _to = new() { MaxLength = 4, Width = 64 };
-    private readonly ComboBox _filter = new() { ItemsSource = new[] { T("Alle CDs"), T("Unsicher gelesen"), T("Unvollständig"), T("Doppelt"), T("Ohne Titeldaten") }, SelectedIndex = 0, Width = 165 };
+    /// <summary>Was sich an der Sammlung prüfen lässt, mit einem Rat, wie es sich beheben lässt.</summary>
+    private static readonly (string Name, string Advice, Func<CollectionItem, bool> Applies)[] Checks =
+    [
+        (T("Alle CDs"), "", _ => true),
+        (T("Ohne Cover"), T("Weder im Ordner noch in der Musik steckt ein Bild. Markier ein Album und klick auf „Bearbeiten“, dort sucht das Programm auch im Internet."), i => i.LacksCover),
+        (T("Unvollständig"), T("Es fehlen Musikdateien. Leg die CD noch einmal ein, dann liest das Programm die fehlenden Titel."), i => i.Incomplete),
+        (T("Doppelt"), T("Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Welcher Ordner weg kann, entscheidest du: Das Programm löscht nichts."), i => i.Duplicate),
+        (T("Ohne Jahr"), T("Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal."), i => i.LacksYear),
+        (T("Ohne Genre"), T("Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal."), i => i.LacksGenre),
+        (T("Ohne Titeldaten"), T("Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“."), i => i.Album.IsUnknown),
+        (T("Unsicher gelesen"), T("Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein."), i => i.BadTracks.Count > 0),
+    ];
+    private readonly ToggleButton[] _checks = Checks.Select(_ => new ToggleButton { Margin = new Thickness(0, 0, 8, 0), Padding = new Thickness(10, 4) }).ToArray();
+    private int _check;
+    private readonly Button _all = new() { Content = T("Alle markieren") };
     private readonly SelectableTextBlock _summary = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
     private readonly ListBox _list = new() { SelectionMode = SelectionMode.Multiple };
     private readonly Button _edit = new() { Content = T("Bearbeiten") };
@@ -46,7 +61,13 @@ public sealed class CollectionWindow : Window
         _from.TextChanged += (_, _) => Fill();
         _to.TextChanged += (_, _) => Fill();
         _view.SelectionChanged += (_, _) => Fill();
-        _filter.SelectionChanged += (_, _) => Fill();
+        for (var n = 0; n < Checks.Length; n++)
+        {
+            var index = n;
+            _checks[n].Click += (_, _) => { _check = index; Fill(); };
+            if (Checks[n].Advice != "") ToolTip.SetTip(_checks[n], Checks[n].Advice);
+        }
+        _all.Click += (_, _) => { _list.SelectAll(); _list.Focus(); };
         _list.SelectionChanged += (_, _) => UpdateButtons();
         _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : Row(item));
         CopyText.Enable(_list, o => o is Entry { Item: var i, Track: var t }
@@ -85,11 +106,16 @@ public sealed class CollectionWindow : Window
         var copies = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _player, _backup } };
         Grid.SetColumn(copies, 1);
         static TextBlock Label(string text) => new() { Text = text, VerticalAlignment = VerticalAlignment.Center };
-        var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _view, _filter, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
+        var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _view, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
+        var checks = new WrapPanel { LineSpacing = 8 };
+        checks.Children.AddRange(_checks);
+        Grid.SetColumn(_all, 1);
+        _all.VerticalAlignment = VerticalAlignment.Top;
         var top = new StackPanel
         {
             Spacing = 8, Margin = new Thickness(0, 0, 0, 12),
-            Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _search, sources } }, new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { limits, copies } } },
+            Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _search, sources } }, new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { limits, copies } },
+                new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { checks, _all } } },
         };
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _inventory, _covers, _folder, _retag, _edit } };
         Grid.SetColumn(buttons, 1);
@@ -163,10 +189,15 @@ public sealed class CollectionWindow : Window
         (_ripped.IsVisible, _ripped.Content) = (waiting > 0, waiting == 1 ? T("1 gerippte CD übernehmen") : T($"{waiting} gerippte CDs übernehmen"));
         var selected = Selection().Select(e => (e.Item.RecordPath, e.Track?.Number)).ToHashSet();
         var query = new SearchQuery(_search.Text ?? "", Year(_from), Year(_to));
-        var chosen = collection.Items.Where(i => _filter.SelectedIndex switch
+        var chosen = collection.Items.Where(Checks[_check].Applies);
+        for (var n = 0; n < Checks.Length; n++)
         {
-            1 => i.BadTracks.Count > 0, 2 => i.Incomplete, 3 => i.Duplicate, 4 => i.Album.IsUnknown, _ => true,
-        });
+            var hits = collection.Items.Count(Checks[n].Applies);
+            _checks[n].Content = $"{Checks[n].Name}: {hits}";
+            _checks[n].IsChecked = n == _check;
+            // Was in Ordnung ist, tritt zurück. Die gewählte Prüfung bleibt bedienbar, auch wenn gerade der letzte Fund behoben ist.
+            _checks[n].IsEnabled = hits > 0 || n == 0 || n == _check;
+        }
         List<Entry> shown;
         string count;
         if (_view.SelectedIndex == 1)
@@ -174,7 +205,7 @@ public sealed class CollectionWindow : Window
             const int limit = 1000;
             var byPath = chosen.ToDictionary(i => i.RecordPath, StringComparer.OrdinalIgnoreCase);
             // Der Filter greift erst nach der Datenbank, deshalb dann alle Treffer holen.
-            var hits = collection.FindTracks(query, _filter.SelectedIndex > 0 ? int.MaxValue : limit + 1).Where(h => byPath.ContainsKey(h.RecordPath)).ToList();
+            var hits = collection.FindTracks(query, _check > 0 ? int.MaxValue : limit + 1).Where(h => byPath.ContainsKey(h.RecordPath)).ToList();
             shown = hits.Take(limit).Select(h => new Entry(byPath[h.RecordPath], h)).ToList();
             count = hits.Count > limit ? T($"Die ersten {limit} Titel, grenze die Suche weiter ein") : hits.Count == 1 ? T("1 Titel") : T($"{hits.Count} Titel");
         }
@@ -190,6 +221,7 @@ public sealed class CollectionWindow : Window
         _list.ItemsSource = shown;
         foreach (var e in shown.Where(e => selected.Contains((e.Item.RecordPath, e.Track?.Number)))) _list.SelectedItems!.Add(e);
         _summary.Text = collection.Items.Count == 0 ? T($"In der Sammlung ist noch keine CD: {_model.Settings.EffectiveCollectionFolder}") : count + (collection.Offline ? T(". Der Ordner der Sammlung ist nicht erreichbar, das ist der letzte bekannte Stand.") : "");
+        _all.IsEnabled = shown.Count > 0;
         UpdateButtons();
     }
 

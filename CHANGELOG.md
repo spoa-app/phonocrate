@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.17.0 (27.12.2026)
+
+- Neu: Das Fenster „Sammlung“ zeigt auf einen Blick, bei wie vielen CDs etwas fehlt: Cover, Musikdateien, Jahr, Genre oder Titeldaten, dazu doppelte und unsicher gelesene. Ein Klick zeigt nur diese CDs.
+- Neu: „Alle markieren“ wählt alles in der Liste aus, um es auf einmal zu bearbeiten.
+
 ## 0.16.0 (27.12.2026)
 
 - Neu: Den Ort der Sammlungsdatenbank `sammlung.db` wählst du im Setup oder unter Einstellungen, Ausgabe. Voreingestellt ist der bisherige, eine vorhandene Datenbank zieht mit um. Vor einem Netzlaufwerk warnen beide.
