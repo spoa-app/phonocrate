@@ -9,7 +9,7 @@
         <Button Content="{d:T 'Weiterlaufen lassen'}" Click="KeepRunning" />
         <Button Content="{d:T 'Abbrechen und beenden'}" Click="CloseAnyway" />
       </StackPanel>
-      <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{d:T 'Es wird noch eine DVD gesichert.'}" />
+      <TextBlock x:Name="CloseText" VerticalAlignment="Center" TextWrapping="Wrap" />
     </DockPanel>
   </Border>
   <Border x:Name="UpdateNote" DockPanel.Dock="Top" IsVisible="False" Padding="16,12" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">

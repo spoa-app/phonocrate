@@ -47,7 +47,9 @@ public partial class MainWindow : Window
         {
             if (_closing) return;
             e.Cancel = true;
-            if (_dvd.Laeuft) { CloseQuestion.IsVisible = true; return; }
+            var running = _dvd.Laeuft ? T("Es wird noch eine DVD gesichert.") : _model.Busy ? T("Es wird noch eine CD gelesen oder ein Album bearbeitet.")
+                : _model.BackupRunning ? T("Die Sammlung wird noch gesichert.") : "";
+            if (running != "") { (CloseText.Text, CloseQuestion.IsVisible) = (running, true); return; }
             await CloseAsync();
         };
     }

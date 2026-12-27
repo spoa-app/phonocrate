@@ -79,10 +79,18 @@ LangString KEIN64 ${LANG_ENGLISH} "PhonoCrate needs 64-bit Windows 10 or 11."
 LangString KEIN64 ${LANG_GERMAN} "PhonoCrate braucht Windows 10 oder 11 mit 64 Bit."
 LangString KEIN64 ${LANG_FRENCH} "PhonoCrate nécessite Windows 10 ou 11 (64 bits)."
 LangString KEIN64 ${LANG_SPANISHINTERNATIONAL} "PhonoCrate necesita Windows 10 u 11 de 64 bits."
-LangString LAEUFT ${LANG_ENGLISH} "PhonoCrate is still running. Close it, then click “Retry”.$\r$\n$\r$\n$R1"
-LangString LAEUFT ${LANG_GERMAN} "PhonoCrate läuft noch. Beende es und klick dann auf „Wiederholen“.$\r$\n$\r$\n$R1"
-LangString LAEUFT ${LANG_FRENCH} "PhonoCrate est encore ouvert. Ferme-le, puis clique sur « Réessayer ».$\r$\n$\r$\n$R1"
-LangString LAEUFT ${LANG_SPANISHINTERNATIONAL} "PhonoCrate sigue abierto. Ciérralo y haz clic en «Reintentar».$\r$\n$\r$\n$R1"
+LangString BEENDEN ${LANG_ENGLISH} "PhonoCrate is still running. Should Setup close it?$\r$\n$\r$\nIf it is reading a CD or backing up right now, that will be cancelled. In that case click “Cancel” and start Setup again later."
+LangString BEENDEN ${LANG_GERMAN} "PhonoCrate läuft noch. Soll das Setup es beenden?$\r$\n$\r$\nLiest es gerade eine CD oder sichert es, wird das abgebrochen. Klick dann auf „Abbrechen“ und starte das Setup später noch einmal."
+LangString BEENDEN ${LANG_FRENCH} "PhonoCrate est encore ouvert. Le programme d'installation doit-il le fermer ?$\r$\n$\r$\nS'il lit un CD ou fait une sauvegarde, l'opération sera annulée. Dans ce cas, clique sur « Annuler » et relance l'installation plus tard."
+LangString BEENDEN ${LANG_SPANISHINTERNATIONAL} "PhonoCrate sigue abierto. ¿Debe cerrarlo el instalador?$\r$\n$\r$\nSi está leyendo un CD o haciendo una copia, se cancelará. En ese caso, haz clic en «Cancelar» e inicia el instalador más tarde."
+LangString ZWINGEN ${LANG_ENGLISH} "PhonoCrate has not closed. Either it is waiting for an answer in its window, or it is hanging.$\r$\n$\r$\nForce it to close? Unfinished files will then be left incomplete.$\r$\n$\r$\n“No” waits a little longer."
+LangString ZWINGEN ${LANG_GERMAN} "PhonoCrate hat sich nicht beendet. Entweder wartet es in seinem Fenster auf eine Antwort, oder es hängt.$\r$\n$\r$\nJetzt zwangsweise beenden? Angefangene Dateien bleiben dann unfertig liegen.$\r$\n$\r$\n„Nein“ wartet noch etwas."
+LangString ZWINGEN ${LANG_FRENCH} "PhonoCrate ne s'est pas fermé. Soit il attend une réponse dans sa fenêtre, soit il est bloqué.$\r$\n$\r$\nForcer la fermeture ? Les fichiers commencés resteront incomplets.$\r$\n$\r$\n« Non » attend encore un peu."
+LangString ZWINGEN ${LANG_SPANISHINTERNATIONAL} "PhonoCrate no se ha cerrado. O bien espera una respuesta en su ventana, o bien está bloqueado.$\r$\n$\r$\n¿Forzar el cierre? Los archivos empezados quedarán incompletos.$\r$\n$\r$\n«No» espera un poco más."
+LangString BLEIBT ${LANG_ENGLISH} "PhonoCrate cannot be closed. Restart Windows and then start Setup again.$\r$\n$\r$\n$R1"
+LangString BLEIBT ${LANG_GERMAN} "PhonoCrate lässt sich nicht beenden. Starte Windows neu und danach das Setup noch einmal.$\r$\n$\r$\n$R1"
+LangString BLEIBT ${LANG_FRENCH} "Impossible de fermer PhonoCrate. Redémarre Windows, puis relance l'installation.$\r$\n$\r$\n$R1"
+LangString BLEIBT ${LANG_SPANISHINTERNATIONAL} "No se puede cerrar PhonoCrate. Reinicia Windows y vuelve a iniciar el instalador.$\r$\n$\r$\n$R1"
 LangString NEUER ${LANG_ENGLISH} "A newer version ($R2) is already installed. Replace it with ${VERSION} anyway?"
 LangString NEUER ${LANG_GERMAN} "Es ist schon eine neuere Version installiert ($R2). Trotzdem durch ${VERSION} ersetzen?"
 LangString NEUER ${LANG_FRENCH} "Une version plus récente ($R2) est déjà installée. La remplacer quand même par la ${VERSION} ?"
@@ -154,14 +162,50 @@ Function DesktopHaken
   ${EndIf}
 FunctionEnd
 
-; Wartet, bis die Programmdatei in $R1 nicht mehr läuft.
+; Fragt, ob das laufende Programm beendet werden soll, und beendet es. $R4 zählt die Versuche:
+; erst schließt es sich selbst und räumt dabei auf, erst danach geht es auf Nachfrage mit Zwang.
+; Danach steht in $R5, wie viele halbe Sekunden sich das Warten lohnt, 0 heißt: abgebrochen.
 !macro WARTEN un
+Function ${un}Beenden
+  ${If} $R4 = 0
+    StrCpy $R4 1
+    MessageBox MB_OKCANCEL|MB_ICONQUESTION "$(BEENDEN)" /SD IDCANCEL IDOK +3
+    StrCpy $R5 0
+    Return
+    nsExec::Exec '"$SYSDIR\taskkill.exe" /IM PhonoCrate.exe'
+    Pop $R5
+    ; Ohne Fenster kann es die Bitte nicht hören, dann lohnt kein langes Warten.
+    ${If} $R5 = 0
+      StrCpy $R5 40
+    ${Else}
+      StrCpy $R5 4
+    ${EndIf}
+  ${ElseIf} $R4 = 1
+    StrCpy $R5 20
+    MessageBox MB_YESNOCANCEL|MB_ICONEXCLAMATION|MB_DEFBUTTON2 "$(ZWINGEN)" /SD IDCANCEL IDNO fertig IDYES zwingen
+    StrCpy $R5 0
+    Return
+    zwingen:
+    StrCpy $R4 2
+    nsExec::Exec '"$SYSDIR\taskkill.exe" /F /IM PhonoCrate.exe'
+    Pop $R5
+    StrCpy $R5 20
+    fertig:
+  ${Else}
+    MessageBox MB_OK|MB_ICONSTOP "$(BLEIBT)" /SD IDOK
+    StrCpy $R5 0
+  ${EndIf}
+FunctionEnd
+
+; Wartet, bis die Programmdatei in $R1 nicht mehr läuft.
 Function ${un}Warten
   ${If} $R1 == ""
   ${OrIfNot} ${FileExists} "$R1"
     Return
   ${EndIf}
-  StrCpy $1 0
+  StrCpy $R4 0
+  ; Ein gerade geschlossenes Programm braucht noch einen Moment.
+  StrCpy $R5 6
   nochmal:
   ClearErrors
   FileOpen $0 "$R1" a
@@ -169,11 +213,11 @@ Function ${un}Warten
     FileClose $0
     Return
   ${EndIf}
-  ; Ein gerade geschlossenes Programm braucht noch einen Moment.
-  IntOp $1 $1 + 1
   Sleep 500
-  IntCmp $1 6 0 nochmal 0
-  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(LAEUFT)" /SD IDCANCEL IDRETRY nochmal
+  IntOp $R5 $R5 - 1
+  IntCmp $R5 0 0 0 nochmal
+  Call ${un}Beenden
+  IntCmp $R5 0 0 0 nochmal
   SetErrorLevel 2
   Abort
 FunctionEnd
@@ -235,11 +279,18 @@ Section
   WriteRegDWORD HKCU "${DEINSTALLATION}" "EstimatedSize" $0
 
   ${If} $R3 != ""
+    StrCpy $R4 0
     abloesen:
     ExecWait '"$INSTDIR\PhonoCrate.exe" --uebernehmen "$R3"' $0
     ${If} $0 = 3
       StrCpy $R1 $R3
-      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(LAEUFT)" /SD IDCANCEL IDRETRY abloesen
+      Call Beenden
+      ${If} $R5 > 0
+        ; Das Programm beendet sich spätestens nach zehn Sekunden.
+        IntOp $R5 $R5 * 300
+        Sleep $R5
+        Goto abloesen
+      ${EndIf}
     ${EndIf}
   ${EndIf}
   WriteRegStr HKCU "Software\PhonoCrate" "Programm" "$INSTDIR\PhonoCrate.exe"

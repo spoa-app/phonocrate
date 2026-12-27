@@ -63,7 +63,7 @@ Voraussetzung ist das .NET-10-SDK, für die Tests auch ffmpeg.
     dotnet test tests/PhonoCrate.Tests
     dotnet test tests/DvdSicherung.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
-    Setup/paket.sh 0.15.3 ausgabe fertig    # ZIP und Setup, unter Linux mit nsis und zip
+    Setup/paket.sh 0.15.4 ausgabe fertig    # ZIP und Setup, unter Linux mit nsis und zip
 
 Anleitung: [Deutsch](LIESMICH.md) · [English](Anleitung/en.md) · [Français](Anleitung/fr.md) · [Español](Anleitung/es.md) · [Malti](Anleitung/mt.md) · [Änderungen](CHANGELOG.md)
 

@@ -802,5 +802,7 @@
  "PhonoCrate startet noch. Beim ersten Mal nach einem Update kann das dauern, zum Beispiel weil der Virenscanner das Programm prüft.\n\nBitte nicht noch einmal starten. Diese Meldung verschwindet, sobald das Fenster offen ist.": "PhonoCrate aún se está iniciando. La primera vez después de una actualización puede tardar, por ejemplo porque el antivirus comprueba el programa.\n\nNo lo inicies otra vez. Este mensaje desaparece en cuanto se abre la ventana.",
  "Das hängende PhonoCrate lässt sich nicht beenden. Starte Windows neu und versuch es dann noch einmal.": "No se puede cerrar el PhonoCrate bloqueado. Reinicia Windows e inténtalo de nuevo.",
  "Der Ordner der Sammlung antwortet nicht: {0}. Ist das Laufwerk verbunden?": "La carpeta de la colección no responde: {0}. ¿Está conectada la unidad?",
- "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "No se puede acceder a la carpeta de la colección: {0}. Se usa el último estado conocido."
+ "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "No se puede acceder a la carpeta de la colección: {0}. Se usa el último estado conocido.",
+ "Es wird noch eine CD gelesen oder ein Album bearbeitet.": "Todavía se está leyendo un CD o editando un álbum.",
+ "Die Sammlung wird noch gesichert.": "Todavía se está haciendo la copia de la colección."
 }

@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.15.4 (27.12.2026)
+
+- Neu: Läuft PhonoCrate noch, bietet das Setup an, es zu beenden. Zuerst schließt es sich normal, mit Zwang nur nach einer zweiten Frage.
+- Neu: Wer PhonoCrate schließt, während eine CD gelesen oder die Sammlung gesichert wird, wird vorher gefragt.
+
 ## 0.15.3 (27.12.2026)
 
 - Behoben: Der Start blieb hängen, wenn sich die Datenbank der Sammlung nicht öffnen ließ, zum Beispiel weil ein anderes Programm sie sperrt. Sie öffnet sich jetzt erst, wenn das Fenster schon da ist, und lässt sich notfalls ersetzen.

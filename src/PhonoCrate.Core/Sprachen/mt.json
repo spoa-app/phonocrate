@@ -802,5 +802,7 @@
  "PhonoCrate startet noch. Beim ersten Mal nach einem Update kann das dauern, zum Beispiel weil der Virenscanner das Programm prüft.\n\nBitte nicht noch einmal starten. Diese Meldung verschwindet, sobald das Fenster offen ist.": "PhonoCrate għadu qed jibda. L-ewwel darba wara aġġornament dan jista' jieħu ħin, pereżempju għax l-antivirus qed jiċċekkja l-programm.\n\nJekk jogħġbok terġax tibdieh. Dan il-messaġġ jisparixxi hekk kif tinfetaħ it-tieqa.",
  "Das hängende PhonoCrate lässt sich nicht beenden. Starte Windows neu und versuch es dann noch einmal.": "Il-PhonoCrate imblukkat ma jistax jingħalaq. Erġa' ibda l-Windows u pprova mill-ġdid.",
  "Der Ordner der Sammlung antwortet nicht: {0}. Ist das Laufwerk verbunden?": "Il-folder tal-kollezzjoni mhux qed jirrispondi: {0}. Id-drive imqabbad?",
- "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "Il-folder tal-kollezzjoni ma jistax jintlaħaq: {0}. Jintuża l-aħħar stat magħruf."
+ "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "Il-folder tal-kollezzjoni ma jistax jintlaħaq: {0}. Jintuża l-aħħar stat magħruf.",
+ "Es wird noch eine CD gelesen oder ein Album bearbeitet.": "Għadu qed jinqara CD jew qed jiġi editjat album.",
+ "Die Sammlung wird noch gesichert.": "Għadha qed issir kopja tal-kollezzjoni."
 }
