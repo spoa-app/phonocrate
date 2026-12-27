@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.1
+# PhonoCrate 0.15.2
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -238,6 +238,8 @@ DVDs bonus ma jingħaddux. Jekk in-numru tas-CD ikun nieqes mid-dejta, iktbu fit
 - GnuDB, is-suċċessur ta' freedb: jiġi mfittex meta MusicBrainz ma jkunx ċert. Is-servizz jitlob indirizz tal-imejl. Iktbu taħt Issettjar, Dejta, inkella jinqabeż.
 - Id-database ta' CUETools biex jitqabblu ċ-checksums: mixgħula, mingħajr kont. Jintbagħat biss l-indiċi tas-CD.
 - Qxur minn iTunes: mitfijin, għax Apple għandha l-kundizzjonijiet tagħha.
+
+Il-folder `Datenschutz` jispjega liema data tintbagħat (`mt.md`).
 
 ## Il-kopja hija mingħajr żbalji?
 

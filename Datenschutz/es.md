@@ -1,0 +1,17 @@
+# Protección de datos
+
+PhonoCrate no recopila datos de uso ni muestra publicidad. SPoA.app no tiene ningún servidor que reciba tus datos. Los ajustes, la colección y los registros se quedan en tus unidades.
+
+Para las siguientes funciones, PhonoCrate consulta servicios de terceros. Como en cualquier conexión a Internet, estos ven tu dirección IP.
+
+- MusicBrainz: identificador e índice del CD, o términos de búsqueda como artista y título, para encontrar los datos del álbum.
+- GnuDB: identificador e índice del CD y tu dirección de correo, para encontrar los datos del álbum. Si no introduces una dirección, no se consulta GnuDB.
+- Cover Art Archive (Internet Archive): identificador del álbum, para descargar la carátula.
+- Apple iTunes: artista y álbum, para descargar la carátula. Desactivado al principio.
+- Base de datos CUETools: índice del CD, para comparar las sumas de verificación.
+- GitHub: para buscar nuevas versiones al iniciar y descargarlas si quieres.
+- PyPI: para descargar ffmpeg si quieres y buscar versiones más recientes.
+
+Si introduces una dirección de correo, se envía como contacto en cada consulta a los servicios de música activados. Es voluntaria, solo GnuDB la exige.
+
+Cada consulta automática se puede desactivar en los ajustes. Todo lo demás ocurre solo cuando haces clic. Los servicios explican en sus propias políticas de privacidad qué hacen con los datos.

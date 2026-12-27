@@ -53,4 +53,5 @@ jobs:
           dotnet publish src/PhonoCrate.App -r win-x64 -c Release -o fertig
           Setup/paket.sh "$V" fertig pakete
           awk -v v="## $V " 'index($0, "## ") == 1 { an = index($0, v) == 1; next } an' CHANGELOG.md > neu.md
+          printf '\nCode signing policy: https://github.com/spoa-app/phonocrate/blob/main/CODE_SIGNING_POLICY.md\n' >> neu.md
           gh release create "v$V" "pakete/PhonoCrate-$V-Setup.exe" "pakete/PhonoCrate-$V-win-x64.zip" --title "PhonoCrate $V" --notes-file neu.md --target "$GITHUB_SHA"

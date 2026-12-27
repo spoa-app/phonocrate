@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.1
+# PhonoCrate 0.15.2
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -238,6 +238,8 @@ Bonus DVDs are not counted. If the CD number is missing in the track data, enter
 - GnuDB, the successor to freedb: asked when MusicBrainz is not certain. The service requires an e-mail address. Enter it under Settings, Track data, otherwise it is skipped.
 - CUETools database for comparing checksums: turned on, no account needed. Only the table of contents of the CD is sent.
 - iTunes covers: turned off, because Apple has its own terms of use.
+
+The `Datenschutz` folder explains which data is sent (privacy policy, `en.md`).
 
 ## Is the copy free of errors?
 

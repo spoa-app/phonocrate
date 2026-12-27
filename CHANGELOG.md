@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.15.2 (27.12.2026)
+
+- Neu: Ein Datenschutzhinweis nennt alle Dienste, die PhonoCrate abfragt, und was sie bekommen. Das Setup zeigt ihn an, danach liegt er im Ordner „Datenschutz“.
+- Geändert: Ist „Beim Start nach neuen Versionen sehen“ ausgeschaltet, sucht PhonoCrate auch beim Öffnen der Einstellungen nicht mehr von selbst nach Updates, weder für sich noch für ffmpeg.
+
 ## 0.15.1 (26.12.2026)
 
 - Behoben: Das Setup zeigte auf der letzten Seite „Keine Rückmeldung“, solange ein Virenscanner das neue Programm prüfte. Jetzt schließt sich sein Fenster sofort.

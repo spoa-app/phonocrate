@@ -36,7 +36,8 @@ public partial class SettingsWindow : Window
         Closed += (_, _) => _closed.Cancel();
         _ = ShowFfmpegAsync();
         if (updates) UpdatesTab.IsSelected = true;
-        _ = CheckAppAsync();
+        if (_settings.CheckForUpdates) _ = CheckAppAsync();
+        else AppState.Text = T($"Du hast Version {OnlineData.Version}. {""}").TrimEnd();
     }
 
     /// <summary>Nach dem Schließen soll das Programm neu starten.</summary>
@@ -109,6 +110,7 @@ public partial class SettingsWindow : Window
         FfmpegState.Text = path == null ? setting == FfmpegTool.Automatic ? T("Auf diesem PC wurde kein passendes ffmpeg gefunden.") : T($"Das eingestellte ffmpeg startet nicht: {setting}")
             : T($"Version {version}, gefunden in {Path.GetDirectoryName(path)}.") + (own ? "" : T(" Updates bekommt es dort, wo es installiert wurde."));
         if (!own) return;
+        if (!_settings.CheckForUpdates) { (FfmpegLoad.Content, FfmpegLoad.IsVisible) = (T("Aktualisieren (39 MB)"), true); return; }
         try
         {
             using var http = OnlineData.CreateClient();

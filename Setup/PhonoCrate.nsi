@@ -1,4 +1,4 @@
-﻿; Setup-Programm. Aufruf: makensis -DVERSION=0.15.0 -DPAKET=<Ordner mit PhonoCrate.exe> -DAUSGABE=<Datei> Setup/PhonoCrate.nsi
+﻿; Setup-Programm. Aufruf: makensis -DVERSION=0.15.0 -DPAKET=<Ordner mit PhonoCrate.exe> -DDATENSCHUTZORDNER=<Ordner mit Textfassungen> -DAUSGABE=<Datei> Setup/PhonoCrate.nsi
 ; Installiert je Windows-Konto, damit das eingebaute Update die Programmdatei ohne Administratorrechte austauschen kann.
 Unicode true
 SetCompressor /SOLID lzma
@@ -32,6 +32,13 @@ VIAddVersionKey "LegalCopyright" "© 2026 SPoA.app, EUPL 1.2"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TEXT "$(WILLKOMMEN)"
 !insertmacro MUI_PAGE_WELCOME
+; Zeigt nur an, was wohin übertragen wird. Eine Zustimmung ist das nicht, deshalb heißt der Knopf „Weiter“.
+!define MUI_PAGE_HEADER_TEXT "$(DATENSCHUTZ)"
+!define MUI_PAGE_HEADER_SUBTEXT "$(DATENSCHUTZ_KURZ)"
+!define MUI_LICENSEPAGE_TEXT_TOP " "
+!define MUI_LICENSEPAGE_TEXT_BOTTOM "$(DATENSCHUTZ_ORT)"
+!define MUI_LICENSEPAGE_BUTTON "$(^NextBtn)"
+!insertmacro MUI_PAGE_LICENSE "$(DATENSCHUTZ_TEXT)"
 !define MUI_PAGE_CUSTOMFUNCTION_PRE NurNeu
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -52,6 +59,22 @@ VIAddVersionKey "LegalCopyright" "© 2026 SPoA.app, EUPL 1.2"
 !insertmacro MUI_LANGUAGE "French"
 !insertmacro MUI_LANGUAGE "SpanishInternational"
 
+LicenseLangString DATENSCHUTZ_TEXT ${LANG_ENGLISH} "${DATENSCHUTZORDNER}/en.txt"
+LicenseLangString DATENSCHUTZ_TEXT ${LANG_GERMAN} "${DATENSCHUTZORDNER}/de.txt"
+LicenseLangString DATENSCHUTZ_TEXT ${LANG_FRENCH} "${DATENSCHUTZORDNER}/fr.txt"
+LicenseLangString DATENSCHUTZ_TEXT ${LANG_SPANISHINTERNATIONAL} "${DATENSCHUTZORDNER}/es.txt"
+LangString DATENSCHUTZ ${LANG_ENGLISH} "Privacy"
+LangString DATENSCHUTZ ${LANG_GERMAN} "Datenschutz"
+LangString DATENSCHUTZ ${LANG_FRENCH} "Protection des données"
+LangString DATENSCHUTZ ${LANG_SPANISHINTERNATIONAL} "Protección de datos"
+LangString DATENSCHUTZ_KURZ ${LANG_ENGLISH} "Which data PhonoCrate sends, and to whom."
+LangString DATENSCHUTZ_KURZ ${LANG_GERMAN} "Welche Daten PhonoCrate wohin überträgt."
+LangString DATENSCHUTZ_KURZ ${LANG_FRENCH} "Quelles données PhonoCrate transmet et à qui."
+LangString DATENSCHUTZ_KURZ ${LANG_SPANISHINTERNATIONAL} "Qué datos envía PhonoCrate y a quién."
+LangString DATENSCHUTZ_ORT ${LANG_ENGLISH} "You can read this text again later in the “Datenschutz” folder of the program."
+LangString DATENSCHUTZ_ORT ${LANG_GERMAN} "Du findest diesen Text später im Ordner „Datenschutz“ des Programms."
+LangString DATENSCHUTZ_ORT ${LANG_FRENCH} "Tu retrouveras ce texte dans le dossier « Datenschutz » du programme."
+LangString DATENSCHUTZ_ORT ${LANG_SPANISHINTERNATIONAL} "Encontrarás este texto más tarde en la carpeta «Datenschutz» del programa."
 LangString KEIN64 ${LANG_ENGLISH} "PhonoCrate needs 64-bit Windows 10 or 11."
 LangString KEIN64 ${LANG_GERMAN} "PhonoCrate braucht Windows 10 oder 11 mit 64 Bit."
 LangString KEIN64 ${LANG_FRENCH} "PhonoCrate nécessite Windows 10 ou 11 (64 bits)."
@@ -191,6 +214,8 @@ Section
   File "${PAKET}\*.txt"
   SetOutPath "$INSTDIR\Lizenzen"
   File "${PAKET}\Lizenzen\*.*"
+  SetOutPath "$INSTDIR\Datenschutz"
+  File "${PAKET}\Datenschutz\*.*"
   SetOutPath "$INSTDIR"
   Delete "$INSTDIR\PhonoCrate.alt.exe"
   WriteUninstaller "$INSTDIR\Deinstallieren.exe"
@@ -232,6 +257,7 @@ Section Uninstall
   Delete "$INSTDIR\Changelog.md"
   Delete "$INSTDIR\LICENSE.txt"
   RMDir /r "$INSTDIR\Lizenzen"
+  RMDir /r "$INSTDIR\Datenschutz"
   Delete "$INSTDIR\Deinstallieren.exe"
   RMDir "$INSTDIR"
   Delete "$SMPROGRAMS\PhonoCrate.lnk"

@@ -1,0 +1,17 @@
+# Protezzjoni tad-data
+
+PhonoCrate ma jiġborx data dwar l-użu u ma jurix reklami. SPoA.app ma topera l-ebda server li jirċievi d-data tiegħek. Is-settings, il-kollezzjoni u r-reġistri jibqgħu fuq id-drives tiegħek.
+
+Għal dawn il-funzjonijiet, PhonoCrate jikkuntattja servizzi ta' terzi. Bħal f'kull konnessjoni tal-internet, dawn jaraw l-indirizz IP tiegħek.
+
+- MusicBrainz: l-identifikatur u l-werrej tas-CD, jew kliem tat-tiftix bħall-artist u t-titlu, biex jinstab it-tagħrif tal-album.
+- GnuDB: l-identifikatur u l-werrej tas-CD u l-indirizz elettroniku tiegħek, biex jinstab it-tagħrif tal-album. Mingħajr indirizz, GnuDB ma jiġix ikkuntattjat.
+- Cover Art Archive (Internet Archive): l-identifikatur tal-album, biex titniżżel il-qoxra.
+- Apple iTunes: l-artist u l-album, biex titniżżel il-qoxra. Mitfi fil-bidu.
+- Id-database CUETools: il-werrej tas-CD, biex jitqabblu ċ-checksums.
+- GitHub: biex ifittex verżjonijiet ġodda fil-bidu u jniżżilhom jekk trid.
+- PyPI: biex iniżżel ffmpeg jekk trid u jfittex verżjonijiet aktar ġodda tiegħu.
+
+Jekk iddaħħal indirizz elettroniku, dan jintbagħat bħala kuntatt ma' kull talba lis-servizzi tal-mużika mixgħula. Mhux obbligatorju, GnuDB biss jeħtieġu.
+
+Kull talba awtomatika tista' tintefa fis-settings. Il-bqija jsir biss meta tikklikkja. Is-servizzi jispjegaw fil-politiki tal-privatezza tagħhom x'jagħmlu bid-data.

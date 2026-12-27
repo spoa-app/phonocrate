@@ -1,4 +1,4 @@
-# PhonoCrate 0.15.1
+# PhonoCrate 0.15.2
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -238,6 +238,8 @@ Les DVD bonus ne sont pas comptés. Si le numéro du CD manque dans les données
 - GnuDB, le successeur de freedb : interrogé quand MusicBrainz n'est pas sûr. Le service exige une adresse e-mail. Saisis-la dans Réglages, Données, sinon il est ignoré.
 - Base de données CUETools pour comparer les sommes de contrôle : activée, sans compte. Seule la table des matières du CD est transmise.
 - Pochettes iTunes : désactivées, car Apple a ses propres conditions d'utilisation.
+
+Le dossier `Datenschutz` explique quelles données sont transmises (`fr.md`).
 
 ## La copie est-elle sans erreur ?
 

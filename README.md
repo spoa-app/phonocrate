@@ -25,6 +25,10 @@ PhonoCrate ist ein Windows-Programm, das Audio-CDs als FLAC, MP3 oder beides spe
 
 Die [Anleitung](LIESMICH.md) liegt auch in der ZIP-Datei. Die Prüfsumme (SHA-256) der Datei steht bei jedem Release.
 
+### Datenschutz und Signatur
+
+PhonoCrate sammelt keine Nutzungsdaten. Welche Daten für Titel, Cover und Updates wohin gehen, steht im [Datenschutzhinweis](Datenschutz/de.md). Regeln für signierte Versionen: [Code signing policy](CODE_SIGNING_POLICY.md) (englisch).
+
 ## English
 
 PhonoCrate is a Windows program that saves audio CDs as FLAC, MP3 or both, with tags, covers and file names of your choice. It also manages your collection and backs up unprotected DVDs.
@@ -48,6 +52,10 @@ PhonoCrate is a Windows program that saves audio CDs as FLAC, MP3 or both, with 
 
 The [manual](Anleitung/en.md) is also in the ZIP file, as well as in [French](Anleitung/fr.md), [Spanish](Anleitung/es.md) and [Maltese](Anleitung/mt.md). The SHA-256 checksum is listed with every release.
 
+### Privacy and code signing policy
+
+PhonoCrate has no telemetry. The [privacy policy](Datenschutz/en.md) lists which data is sent where for track data, covers and updates. Rules for signed releases: [Code signing policy](CODE_SIGNING_POLICY.md).
+
 ## Entwicklung
 
 Voraussetzung ist das .NET-10-SDK, für die Tests auch ffmpeg.
@@ -55,7 +63,7 @@ Voraussetzung ist das .NET-10-SDK, für die Tests auch ffmpeg.
     dotnet test tests/PhonoCrate.Tests
     dotnet test tests/DvdSicherung.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
-    Setup/paket.sh 0.15.1 ausgabe fertig    # ZIP und Setup, unter Linux mit nsis und zip
+    Setup/paket.sh 0.15.2 ausgabe fertig    # ZIP und Setup, unter Linux mit nsis und zip
 
 Anleitung: [Deutsch](LIESMICH.md) · [English](Anleitung/en.md) · [Français](Anleitung/fr.md) · [Español](Anleitung/es.md) · [Malti](Anleitung/mt.md) · [Änderungen](CHANGELOG.md)
 

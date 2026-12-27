@@ -11,7 +11,11 @@ cp LIESMICH.md "$p/Anleitung.md"
 for l in en fr es mt; do cp "Anleitung/$l.md" "$p/Anleitung-$l.md"; done
 cp CHANGELOG.md "$p/Changelog.md"
 cp LICENSE.txt "$p/"
-cp -r Lizenzen "$p/"
+cp -r Lizenzen Datenschutz "$p/"
+# Das Setup zeigt den Datenschutzhinweis als reinen Text und erkennt UTF-8 nur mit Kennung am Dateianfang.
+t="$ziel/paket/datenschutz"
+mkdir -p "$t"
+for f in Datenschutz/*.md; do { printf '\357\273\277'; sed '1,2d;s/^- /• /;s/$/\r/' "$f"; } > "$t/$(basename "$f" .md).txt"; done
 rm -f "$ziel/PhonoCrate-$1-win-x64.zip"
 (cd "$ziel/paket" && zip -qr "$ziel/PhonoCrate-$1-win-x64.zip" PhonoCrate)
-makensis -V2 -WX "-DVERSION=$1" "-DPAKET=$p" "-DAUSGABE=$ziel/PhonoCrate-$1-Setup.exe" Setup/PhonoCrate.nsi
+makensis -V2 -WX "-DVERSION=$1" "-DPAKET=$p" "-DDATENSCHUTZORDNER=$t" "-DAUSGABE=$ziel/PhonoCrate-$1-Setup.exe" Setup/PhonoCrate.nsi
