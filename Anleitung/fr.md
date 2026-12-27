@@ -257,7 +257,7 @@ AccurateRip n'est pas intégré, car il exige une autorisation de ses exploitant
 
 Tu peux sélectionner les messages à la souris et les copier avec Ctrl+C, et les lignes des listes aussi par un clic droit. **Copier les infos** dans la fenêtre principale met tout ce qui concerne le CD inséré dans le presse-papiers.
 
-- La fenêtre reste vide : démarre avec `PhonoCrate.exe --ohne-grafikkarte`.
+- La fenêtre reste vide ou le programme ne démarre pas : envoie `start.log`, `fehler.log` et, s'il existe, `haenger.dmp` depuis `%APPDATA%\PhonoCrate`. Ces fichiers restent sur ton PC tant que tu ne les envoies pas.
 - Un CD n'est pas reconnu : clique sur **Lire le CD** et vérifie le champ « Lecteur » dans Réglages, Lecteur.
 
 ## Compiler soi-même

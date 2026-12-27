@@ -166,11 +166,13 @@ public partial class MainWindow : Window
     private async Task LookForUpdateAsync()
     {
         if (Program.DemoMode || Environment.ProcessPath is not { } exe) return;
-        // Der Zugangsschlüssel aus der Zeit, als das Projekt privat war, wird nicht mehr gebraucht.
-        try { Autostart.TakeOver(); Autostart.Repair(); Installation.Remember(exe); if (Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "github-zugang.dat") is var key && File.Exists(key)) File.Delete(key); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
-        _ = AppUpdate.CleanUpAsync(exe);
-        _ = ExeName.CleanUpAsync(exe);
+        // Im Hintergrund, denn auch Registrierung und Dateien können auf sich warten lassen.
+        _ = Task.Run(async () =>
+        {
+            try { Autostart.TakeOver(); Autostart.Repair(); Installation.Remember(exe); RemoveLeftovers(); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
+            await Task.WhenAll(AppUpdate.CleanUpAsync(exe), ExeName.CleanUpAsync(exe));
+        });
         if (!_model.Settings.CheckForUpdates) return;
         try
         {
@@ -180,6 +182,13 @@ public partial class MainWindow : Window
         }
         // Ohne Internet nicht stören. Unter Einstellungen, Updates, steht der Grund.
         catch (IOException) { }
+    }
+
+    /// <summary>Der Zugangsschlüssel stammt aus der Zeit, als das Projekt privat war, die Grafikdatei aus 0.15.3.</summary>
+    private static void RemoveLeftovers()
+    {
+        foreach (var name in new[] { "github-zugang.dat", "einfache-grafik.txt" })
+            if (Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, name) is var file && File.Exists(file)) File.Delete(file);
     }
 
     private async void ShowUpdate(object? s, RoutedEventArgs e)

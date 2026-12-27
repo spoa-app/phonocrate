@@ -2,6 +2,8 @@
 
 ## 0.15.4 (27.12.2026)
 
+- Behoben: Das Fenster konnte beim Start leer stehen bleiben („Keine Rückmeldung“), wenn die Grafikausgabe nicht antwortet. PhonoCrate zeichnet jetzt ohne Grafikkarte. `--mit-grafikkarte` schaltet sie wieder ein.
+- Neu: Hängt das Programm trotzdem, legt es neben die Einstellungen eine Momentaufnahme `haenger.dmp`, die die hängende Stelle zeigt. Sie bleibt auf dem PC.
 - Neu: Läuft PhonoCrate noch, bietet das Setup an, es zu beenden. Zuerst schließt es sich normal, mit Zwang nur nach einer zweiten Frage.
 - Neu: Wer PhonoCrate schließt, während eine CD gelesen oder die Sammlung gesichert wird, wird vorher gefragt.
 

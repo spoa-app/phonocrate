@@ -257,7 +257,7 @@ AccurateRip no está incluido, porque exige un permiso de sus responsables.
 
 Puedes seleccionar los mensajes con el ratón y copiarlos con Ctrl+C, y las líneas de las listas también con el botón derecho. **Copiar datos** en la ventana principal pone en el portapapeles todo lo relativo al CD insertado.
 
-- La ventana se queda vacía: inicia con `PhonoCrate.exe --ohne-grafikkarte`.
+- La ventana se queda vacía o el programa no se inicia: envía `start.log`, `fehler.log` y, si existe, `haenger.dmp` desde `%APPDATA%\PhonoCrate`. Los archivos permanecen en tu PC hasta que los envíes.
 - No se reconoce un CD: haz clic en **Leer CD** y comprueba el campo «Unidad» en Ajustes, Unidad.
 
 ## Compilarlo por tu cuenta

@@ -257,7 +257,7 @@ AccurateRip mhuwiex inkluż, għax jeħtieġ permess mill-operaturi tiegħu.
 
 Tista' tagħżel il-messaġġi bil-maws u tikkopjahom b'Ctrl+C, u r-ringieli fil-listi anke bi klikk tal-lemin. **Ikkopja d-dettalji** fit-tieqa prinċipali jpoġġi fil-clipboard dak kollu dwar is-CD li hemm fid-drajv.
 
-- It-tieqa tibqa' vojta: ibda b'`PhonoCrate.exe --ohne-grafikkarte`.
+- It-tieqa tibqa' vojta jew il-programm ma jinfetaħx: ibgħat `start.log`, `fehler.log` u, jekk jeżisti, `haenger.dmp` minn `%APPDATA%\PhonoCrate`. Il-fajls jibqgħu fuq il-PC tiegħek sakemm tibgħathom int.
 - CD ma jintgħarafx: ikklikkja **Aqra s-CD** u ara l-qasam “Drajv” taħt Issettjar, Drajv.
 
 ## Biex tibnih int

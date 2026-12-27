@@ -257,7 +257,7 @@ AccurateRip is not built in, because it requires permission from its operators.
 
 You can select messages with the mouse and copy them with Ctrl+C, and lines in lists with a right-click too. **Copy details** in the main window puts everything about the inserted CD on the clipboard.
 
-- The window stays empty: start with `PhonoCrate.exe --ohne-grafikkarte`.
+- The window stays empty or the program does not start: send `start.log`, `fehler.log` and, if it exists, `haenger.dmp` from `%APPDATA%\PhonoCrate`. The files stay on your PC until you send them.
 - A CD is not recognised: click **Read CD** and check the “Drive” field under Settings, Drive.
 
 ## Building it yourself

@@ -257,7 +257,7 @@ AccurateRip ist nicht eingebaut, weil dafür eine Genehmigung der Betreiber nöt
 
 Meldungen kannst du mit der Maus markieren und mit Strg+C kopieren, Zeilen in Listen auch per Rechtsklick. **Angaben kopieren** im Hauptfenster legt alles zur eingelegten CD in die Zwischenablage.
 
-- Das Fenster bleibt leer: mit `PhonoCrate.exe --ohne-grafikkarte` starten.
+- Das Fenster bleibt leer oder das Programm startet nicht: Schick `start.log`, `fehler.log` und, falls vorhanden, `haenger.dmp` aus `%APPDATA%\PhonoCrate`. Die Dateien bleiben auf deinem PC, bis du sie verschickst.
 - CD wird nicht erkannt: auf **CD einlesen** klicken und unter Einstellungen, Laufwerk, das Feld „Laufwerk“ prüfen.
 
 ## Selbst bauen

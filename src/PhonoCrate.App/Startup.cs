@@ -10,31 +10,20 @@ public static class Startup
 {
     private static readonly Stopwatch Clock = Stopwatch.StartNew();
     private static volatile string _step = "Anfang";
-    private static volatile bool _done, _graphics;
+    private static volatile bool _done;
     private static uint _mainThread;
 
     private static string Folder => Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!;
     /// <summary>Jeder Schritt der letzten Starts. Wird sofort geschrieben und bleibt deshalb auch nach einem gewaltsamen Ende erhalten.</summary>
     private static string LogPath => Path.Combine(Folder, "start.log");
-    private static string GraphicsMarker => Path.Combine(Folder, "einfache-grafik.txt");
+    /// <summary>Momentaufnahme eines hängenden Programms. Sie zeigt, in welchem Baustein jeder Faden wartet, und verlässt den PC nicht.</summary>
+    private static string DumpPath => Path.Combine(Folder, "haenger.dmp");
     private static string NoticeTitle => T("PhonoCrate startet noch");
 
-    /// <summary>Blieb ein Start dieser Version beim Aufbau des Fensters hängen? Dann zeichnet das Programm ohne Grafikkarte.</summary>
-    public static bool UseSimpleGraphics
-    {
-        get
-        {
-            try { return File.Exists(GraphicsMarker) && File.ReadAllText(GraphicsMarker).Trim() == OnlineData.Version; }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
-        }
-    }
-
     /// <summary>Wobei das Programm gerade ist.</summary>
-    /// <param name="graphics">Ab hier ist die Grafikausgabe beteiligt.</param>
-    public static void Step(string name, bool graphics = false)
+    public static void Step(string name)
     {
         if (_mainThread == 0 || !OperatingSystem.IsWindows() || GetCurrentThreadId() == _mainThread) _step = name;
-        _graphics |= graphics;
         if (Program.DemoMode) return;
         try
         {
@@ -90,9 +79,6 @@ public static class Startup
             if (_done) { CloseNotice(); return; }
             Thread.Sleep(16_000);
             if (_done) { CloseNotice(); return; }
-            if (_graphics)
-                try { File.WriteAllText(GraphicsMarker, OnlineData.Version); }
-                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
             Report($"Der Start dauert ungewöhnlich lange. Letzter Schritt: {_step}");
         });
     }
@@ -150,6 +136,14 @@ public static class Startup
         // Getrennt davon, falls auch diese Abfragen hängen bleiben.
         using var me = Process.GetCurrentProcess();
         ErrorLog.Write($"{Describe(me)}{Environment.NewLine}Fremde Bausteine im Programm: {Foreign(me)}");
+        try
+        {
+            using var file = File.Create(DumpPath);
+            // 0x1000: mit Startzeit und Rechenzeit je Faden, aber ohne den übrigen Arbeitsspeicher.
+            var written = MiniDumpWriteDump(me.Handle, (uint)me.Id, file.SafeFileHandle, 0x1000, 0, 0, 0);
+            ErrorLog.Write(written ? $"Momentaufnahme: {DumpPath}" : $"Keine Momentaufnahme: {Marshal.GetLastPInvokeErrorMessage()}");
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { ErrorLog.Write(e); }
     }
 
     /// <summary>Worauf der Prozess wartet. Rechnet er, wächst die Rechenzeit; wartet er, steht der Grund am Hauptfaden.</summary>
@@ -204,4 +198,6 @@ public static class Startup
     private static extern bool PostMessage(nint window, uint message, nint w, nint l);
     [DllImport("kernel32.dll")]
     private static extern uint GetCurrentThreadId();
+    [DllImport("dbghelp.dll", SetLastError = true)]
+    private static extern bool MiniDumpWriteDump(nint process, uint id, Microsoft.Win32.SafeHandles.SafeFileHandle file, uint type, nint exception, nint user, nint callback);
 }

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Rendering.Composition;
 using PhonoCrate.Core;
 using DvdSicherung.Oberflaeche;
 
@@ -70,10 +71,11 @@ public static class Program
             if (own) SettingsPath = Settings.DefaultPath;
             foreach (var p in problems) ErrorLog.Write(p);
         }
-        Startup.Step("Oberfläche laden", true);
+        Startup.Step("Oberfläche laden");
         var app = AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();
-        // Hilft, wenn das Fenster wegen des Grafiktreibers leer bleibt.
-        if (args.Contains("--ohne-grafikkarte") || !DemoMode && Startup.UseSimpleGraphics)
+        // Beim Zeichnen wartet das Fenster auf die Grafikausgabe. Antwortet der Treiber nicht, bliebe es für immer leer stehen.
+        // Für diese Oberfläche reicht der Prozessor, deshalb kommt die Grafikkarte nur auf Wunsch zum Einsatz.
+        if (!args.Contains("--mit-grafikkarte"))
             app = app.With(new Win32PlatformOptions { RenderingMode = [Win32RenderingMode.Software], CompositionMode = [Win32CompositionMode.RedirectionSurface] });
         app.StartWithClassicDesktopLifetime(args);
     }
@@ -97,7 +99,13 @@ public sealed class App : Application
             Startup.Step("Hauptfenster anlegen");
             desktop.MainWindow = new MainWindow();
             Startup.Step("Hauptfenster anzeigen");
-            desktop.MainWindow.Opened += (_, _) => Startup.Done();
+            desktop.MainWindow.Opened += async (_, _) =>
+            {
+                Startup.Step("Fenster zeichnen");
+                // Offen ist es erst, wenn das erste Bild fertig ist.
+                await ElementComposition.GetElementVisual(desktop.MainWindow)!.Compositor.RequestCompositionBatchCommitAsync().Rendered;
+                Startup.Done();
+            };
         }
         base.OnFrameworkInitializationCompleted();
     }
