@@ -797,5 +797,10 @@
  "In „{0}“ gibt es eine Titelnummer doppelt.": "“{0}” għandu l-istess numru ta' traċċa darbtejn.",
  "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "Ma jistax jinkiteb fil-fowlder tal-programm: {0}. Uża l-programm tas-Setup minn GitHub għall-aġġornament.",
  "PhonoCrate konnte nicht starten: {0}\n\nEinzelheiten stehen in {1}": "PhonoCrate ma setax jibda: {0}\n\nId-dettalji jinsabu f'{1}",
- "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate diġà miftuħ imma mhux qed jirrispondi. Forsi l-antivirus qed jiċċekkjah.\n\nTagħlqu u terġa' tibda?"
+ "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate diġà miftuħ imma mhux qed jirrispondi. Forsi l-antivirus qed jiċċekkjah.\n\nTagħlqu u terġa' tibda?",
+ "PhonoCrate startet noch": "PhonoCrate għadu qed jibda",
+ "PhonoCrate startet noch. Beim ersten Mal nach einem Update kann das dauern, zum Beispiel weil der Virenscanner das Programm prüft.\n\nBitte nicht noch einmal starten. Diese Meldung verschwindet, sobald das Fenster offen ist.": "PhonoCrate għadu qed jibda. L-ewwel darba wara aġġornament dan jista' jieħu ħin, pereżempju għax l-antivirus qed jiċċekkja l-programm.\n\nJekk jogħġbok terġax tibdieh. Dan il-messaġġ jisparixxi hekk kif tinfetaħ it-tieqa.",
+ "Das hängende PhonoCrate lässt sich nicht beenden. Starte Windows neu und versuch es dann noch einmal.": "Il-PhonoCrate imblukkat ma jistax jingħalaq. Erġa' ibda l-Windows u pprova mill-ġdid.",
+ "Der Ordner der Sammlung antwortet nicht: {0}. Ist das Laufwerk verbunden?": "Il-folder tal-kollezzjoni mhux qed jirrispondi: {0}. Id-drive imqabbad?",
+ "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "Il-folder tal-kollezzjoni ma jistax jintlaħaq: {0}. Jintuża l-aħħar stat magħruf."
 }

@@ -82,7 +82,10 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
             }
             finally
             {
-                foreach (var job in jobs.Where(j => !j.Exists && File.Exists(j.TempPath))) File.Delete(job.TempPath);
+                foreach (var job in jobs.Where(j => !j.Exists && File.Exists(j.TempPath)))
+                    try { File.Delete(job.TempPath); }
+                    // Bei einem abgebrochenen Netzlaufwerk bleibt der Rest als „.teil“ liegen und wird beim nächsten Lesen ersetzt.
+                    catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
             }
 
             void Finish(TrackState state, string message)

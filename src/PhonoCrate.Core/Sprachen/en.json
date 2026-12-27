@@ -797,5 +797,10 @@
  "In „{0}“ gibt es eine Titelnummer doppelt.": "“{0}” has the same track number twice.",
  "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "The program folder cannot be written to: {0}. Use the Setup program from GitHub for the update.",
  "PhonoCrate konnte nicht starten: {0}\n\nEinzelheiten stehen in {1}": "PhonoCrate could not start: {0}\n\nDetails are in {1}",
- "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate is already running but not responding. Perhaps the virus scanner is checking it.\n\nEnd it and start again?"
+ "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate is already running but not responding. Perhaps the virus scanner is checking it.\n\nEnd it and start again?",
+ "PhonoCrate startet noch": "PhonoCrate is still starting",
+ "PhonoCrate startet noch. Beim ersten Mal nach einem Update kann das dauern, zum Beispiel weil der Virenscanner das Programm prüft.\n\nBitte nicht noch einmal starten. Diese Meldung verschwindet, sobald das Fenster offen ist.": "PhonoCrate is still starting. The first time after an update this can take a while, for example because the virus scanner is checking the program.\n\nPlease do not start it again. This message disappears as soon as the window is open.",
+ "Das hängende PhonoCrate lässt sich nicht beenden. Starte Windows neu und versuch es dann noch einmal.": "The hanging PhonoCrate cannot be ended. Restart Windows and then try again.",
+ "Der Ordner der Sammlung antwortet nicht: {0}. Ist das Laufwerk verbunden?": "The collection folder is not responding: {0}. Is the drive connected?",
+ "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "The collection folder cannot be reached: {0}. The last known state is used."
 }

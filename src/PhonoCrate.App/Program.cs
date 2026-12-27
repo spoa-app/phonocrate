@@ -70,10 +70,10 @@ public static class Program
             if (own) SettingsPath = Settings.DefaultPath;
             foreach (var p in problems) ErrorLog.Write(p);
         }
-        Startup.Step("Oberfläche laden");
+        Startup.Step("Oberfläche laden", true);
         var app = AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();
         // Hilft, wenn das Fenster wegen des Grafiktreibers leer bleibt.
-        if (args.Contains("--ohne-grafikkarte"))
+        if (args.Contains("--ohne-grafikkarte") || !DemoMode && Startup.UseSimpleGraphics)
             app = app.With(new Win32PlatformOptions { RenderingMode = [Win32RenderingMode.Software], CompositionMode = [Win32CompositionMode.RedirectionSurface] });
         app.StartWithClassicDesktopLifetime(args);
     }

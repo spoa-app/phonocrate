@@ -797,5 +797,10 @@
  "In „{0}“ gibt es eine Titelnummer doppelt.": "«{0}» tiene dos veces el mismo número de pista.",
  "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "No se puede escribir en la carpeta del programa: {0}. Usa el instalador de GitHub para actualizar.",
  "PhonoCrate konnte nicht starten: {0}\n\nEinzelheiten stehen in {1}": "PhonoCrate no pudo iniciarse: {0}\n\nLos detalles están en {1}",
- "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate ya está abierto, pero no responde. Quizá el antivirus lo esté comprobando.\n\n¿Cerrarlo e iniciarlo de nuevo?"
+ "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate ya está abierto, pero no responde. Quizá el antivirus lo esté comprobando.\n\n¿Cerrarlo e iniciarlo de nuevo?",
+ "PhonoCrate startet noch": "PhonoCrate aún se está iniciando",
+ "PhonoCrate startet noch. Beim ersten Mal nach einem Update kann das dauern, zum Beispiel weil der Virenscanner das Programm prüft.\n\nBitte nicht noch einmal starten. Diese Meldung verschwindet, sobald das Fenster offen ist.": "PhonoCrate aún se está iniciando. La primera vez después de una actualización puede tardar, por ejemplo porque el antivirus comprueba el programa.\n\nNo lo inicies otra vez. Este mensaje desaparece en cuanto se abre la ventana.",
+ "Das hängende PhonoCrate lässt sich nicht beenden. Starte Windows neu und versuch es dann noch einmal.": "No se puede cerrar el PhonoCrate bloqueado. Reinicia Windows e inténtalo de nuevo.",
+ "Der Ordner der Sammlung antwortet nicht: {0}. Ist das Laufwerk verbunden?": "La carpeta de la colección no responde: {0}. ¿Está conectada la unidad?",
+ "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "No se puede acceder a la carpeta de la colección: {0}. Se usa el último estado conocido."
 }

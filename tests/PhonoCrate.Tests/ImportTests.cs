@@ -389,6 +389,13 @@ public class DatabaseTests
         }
         Directory.Move(root + "-weg", root);
 
+        // Eine Datei ist gerade nicht lesbar, etwa bei einem Aussetzer im Netz: Das Album bleibt.
+        var info = Path.Combine(root, "C", "Drei", "cd-info.json");
+        var text = File.ReadAllText(info);
+        File.WriteAllText(info, "{");
+        using (var db = new CollectionDatabase(file)) Assert.Equal(["Drei", "Zwei"], Collection.Scan(root, db).Items.Select(i => i.Album.Title).Order());
+        File.WriteAllText(info, text);
+
         File.WriteAllText(file, "keine Datenbank, aber lang genug, damit SQLite die Kopfzeile prüft und den Fehler auch wirklich meldet.");
         using (var db = new CollectionDatabase(file)) Assert.Equal(2, Collection.Scan(root, db).Items.Count);
         Assert.True(File.Exists(file + ".defekt"));
@@ -492,4 +499,20 @@ public class LooseTrackTests
     [InlineData("03_Mein_Lied", 3, "", "Mein Lied")]
     [InlineData("12", 12, "", "")]
     public void DateinamenWerdenVerstanden(string name, int number, string artist, string title) => Assert.Equal((number, artist, title), Importer.FromFileName(name));
+
+    /// <summary>Eine gesperrte Datenbank ist nicht beschädigt. Sie bleibt liegen, und das Programm kommt trotzdem weiter.</summary>
+    [Fact]
+    public void GesperrteDatenbankHältNichtAuf()
+    {
+        var file = Path.Combine(Directory.CreateTempSubdirectory().FullName, "sammlung.db");
+        new CollectionDatabase(file).Dispose();
+        using var other = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={file};Pooling=False");
+        other.Open();
+        using var c = other.CreateCommand();
+        c.CommandText = "BEGIN EXCLUSIVE";
+        c.ExecuteNonQuery();
+        using var db = new CollectionDatabase(file);
+        Assert.NotEqual("", db.Problem);
+        Assert.Empty(Directory.GetFiles(Path.GetDirectoryName(file)!, "*.defekt"));
+    }
 }

@@ -797,5 +797,10 @@
  "In „{0}“ gibt es eine Titelnummer doppelt.": "« {0} » contient deux fois le même numéro de titre.",
  "In den Programmordner lässt sich nicht schreiben: {0}. Lade für das Update das Setup-Programm von GitHub.": "Impossible d'écrire dans le dossier du programme : {0}. Utilise le programme d'installation de GitHub pour la mise à jour.",
  "PhonoCrate konnte nicht starten: {0}\n\nEinzelheiten stehen in {1}": "PhonoCrate n'a pas pu démarrer : {0}\n\nLes détails se trouvent dans {1}",
- "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate est déjà ouvert, mais ne répond pas. L'antivirus est peut-être en train de le vérifier.\n\nLe fermer et redémarrer ?"
+ "PhonoCrate läuft schon, reagiert aber nicht. Vielleicht prüft es gerade der Virenscanner.\n\nBeenden und neu starten?": "PhonoCrate est déjà ouvert, mais ne répond pas. L'antivirus est peut-être en train de le vérifier.\n\nLe fermer et redémarrer ?",
+ "PhonoCrate startet noch": "PhonoCrate démarre encore",
+ "PhonoCrate startet noch. Beim ersten Mal nach einem Update kann das dauern, zum Beispiel weil der Virenscanner das Programm prüft.\n\nBitte nicht noch einmal starten. Diese Meldung verschwindet, sobald das Fenster offen ist.": "PhonoCrate démarre encore. La première fois après une mise à jour, cela peut durer, par exemple parce que l'antivirus vérifie le programme.\n\nMerci de ne pas le relancer. Ce message disparaît dès que la fenêtre est ouverte.",
+ "Das hängende PhonoCrate lässt sich nicht beenden. Starte Windows neu und versuch es dann noch einmal.": "Impossible de fermer le PhonoCrate bloqué. Redémarre Windows, puis réessaie.",
+ "Der Ordner der Sammlung antwortet nicht: {0}. Ist das Laufwerk verbunden?": "Le dossier de la collection ne répond pas : {0}. Le lecteur est-il connecté ?",
+ "Der Ordner der Sammlung ist nicht erreichbar: {0}. Es gilt der letzte bekannte Stand.": "Le dossier de la collection est inaccessible : {0}. Le dernier état connu est utilisé."
 }

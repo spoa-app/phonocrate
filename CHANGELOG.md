@@ -1,5 +1,14 @@
 # Änderungen an PhonoCrate
 
+## 0.15.3 (27.12.2026)
+
+- Behoben: Der Start blieb hängen, wenn sich die Datenbank der Sammlung nicht öffnen ließ, zum Beispiel weil ein anderes Programm sie sperrt. Sie öffnet sich jetzt erst, wenn das Fenster schon da ist, und lässt sich notfalls ersetzen.
+- Neu: Dauert der Start länger, sagt PhonoCrate das. Ein zweiter Start wartet jetzt eine halbe Minute, bevor er das erste Programm für hängend hält.
+- Neu: Bleibt das Fenster beim Aufbau hängen, startet diese Version beim nächsten Mal mit einfacher Grafikausgabe.
+- Neu: `start.log` neben den Einstellungen hält jeden Startschritt fest, `fehler.log` auch ein Fenster, das nicht mehr antwortet.
+- Behoben: Bricht ein Netzlaufwerk beim Durchsuchen ab, verschwinden keine Alben mehr aus der Liste, und `cd-info.json` bleibt nicht halb geschrieben zurück. Ist der Ordner der Sammlung nicht erreichbar, sagt das Programm es.
+- Geändert: Ein Laufwerk, das nicht antwortet, verhindert das Beenden nicht mehr.
+
 ## 0.15.2 (27.12.2026)
 
 - Neu: Ein Datenschutzhinweis nennt alle Dienste, die PhonoCrate abfragt, und was sie bekommen. Das Setup zeigt ihn an, danach liegt er im Ordner „Datenschutz“.

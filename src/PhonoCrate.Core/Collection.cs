@@ -101,8 +101,12 @@ public sealed class Collection
                 return known.TryGetValue(path, out var k) && k.Stamp == stamp ? (Stamp: stamp, k.Item, New: false) : (Stamp: stamp, Item: CollectionItem.Read(path), New: true);
             }).Where(f => f.Item != null).ToList();
             var paths = found.Select(f => f.Item!.RecordPath).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            database.Save(root, found.Where(f => f.New).Select(f => (f.Stamp, f.Item!)), known.Keys.Where(p => !paths.Contains(p)));
-            return new(found.Select(f => f.Item!).ToList(), root, database, false);
+            // Ein wackeliges Netzlaufwerk liefert manchmal nur einen Teil. Ein Album gilt erst als gelöscht, wenn seine Datei fehlt, der Ordner der Sammlung aber da ist.
+            var missing = known.Keys.Where(p => !paths.Contains(p)).ToList();
+            var gone = missing.Where(p => !File.Exists(p)).ToList();
+            if (gone.Count > 0 && !Directory.Exists(root)) return Last();
+            database.Save(root, found.Where(f => f.New).Select(f => (f.Stamp, f.Item!)), gone);
+            return new([.. found.Select(f => f.Item!), .. missing.Except(gone).Select(p => known[p].Item)], root, database, false);
         }
         // Zum Beispiel ein Netzlaufwerk, das mitten im Durchsuchen verschwindet.
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or AggregateException) { return Last(); }
@@ -118,7 +122,7 @@ public sealed class Collection
     /// <summary>Findet die CD, wenn sie vollständig in allen gewünschten Formaten vorliegt. Sieht dafür noch einmal auf der Festplatte nach.</summary>
     public CollectionItem? FindComplete(string discId, Settings settings)
     {
-        var found = _items.Where(i => i.Record.MusicBrainzDiscId == discId).Select(i => CollectionItem.Read(i.RecordPath)).OfType<CollectionItem>().ToList();
+        var found = _items.ToList().Where(i => i.Record.MusicBrainzDiscId == discId).Select(i => CollectionItem.Read(i.RecordPath)).OfType<CollectionItem>().ToList();
         // FLAC und MP3 können in getrennten Ordnern liegen.
         var formats = found.SelectMany(i => i.CompleteFormats).ToHashSet();
         return (!settings.WriteFlac || formats.Contains(".flac")) && (!settings.WriteMp3 || formats.Contains(".mp3")) ? found.FirstOrDefault() : null;
@@ -135,8 +139,22 @@ public sealed class Collection
     public void Update(params IEnumerable<string> recordPaths)
     {
         var paths = recordPaths.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        Apply(paths, ReadAll(paths));
+    }
+
+    /// <summary>Wie Update, liest aber im Hintergrund, damit ein langsames Netzlaufwerk das Fenster nicht anhält.</summary>
+    public async Task UpdateAsync(IEnumerable<string> recordPaths)
+    {
+        var paths = recordPaths.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        Apply(paths, await Task.Run(() => ReadAll(paths)));
+    }
+
+    private static List<(string Stamp, CollectionItem Item)> ReadAll(List<string> paths) =>
+        paths.Select(p => (Item: CollectionItem.Read(p), Path: p)).Where(f => f.Item != null).Select(f => (Stamp(f.Path), f.Item!)).ToList();
+
+    private void Apply(List<string> paths, List<(string Stamp, CollectionItem Item)> fresh)
+    {
         _items.RemoveAll(i => paths.Contains(i.RecordPath, StringComparer.OrdinalIgnoreCase));
-        var fresh = paths.Select(p => (Stamp: Stamp(p), Item: CollectionItem.Read(p))).Where(f => f.Item != null).Select(f => (f.Stamp, Item: f.Item!)).ToList();
         _items.AddRange(fresh.Select(f => f.Item));
         _database.Save(_root, fresh, paths);
         MarkDuplicates();

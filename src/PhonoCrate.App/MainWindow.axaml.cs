@@ -14,7 +14,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         DataContext = _model;
+        Startup.Step("Fensterinhalt laden");
         InitializeComponent();
+        Startup.Step("DVD-Teil vorbereiten");
         Program.ErrorShown = t => _model.Status = t;
         _model.AttentionNeeded += () =>
         {
@@ -60,9 +62,9 @@ public partial class MainWindow : Window
     {
         IsEnabled = false;
         _model.Cancel();
-        // Wartet, bis unfertige Dateien gelöscht sind.
-        await _dvd.Beenden();
-        await _model.StopAutoBackupAsync();
+        // Wartet, bis unfertige Dateien gelöscht sind. Antwortet ein Laufwerk gar nicht mehr, geht es trotzdem zu.
+        var patience = _dvd.Laeuft || _model.BackupRunning ? 30_000 : 5_000;
+        await Task.WhenAny(Task.WhenAll(_dvd.Beenden(), _model.StopAutoBackupAsync()), Task.Delay(patience));
         _closing = true;
         SingleInstance.EndSoon();
         Close();

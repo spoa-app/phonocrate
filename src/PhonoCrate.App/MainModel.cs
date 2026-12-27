@@ -87,7 +87,14 @@ public sealed class MainModel : Observable
     public int Waiting => Collection != null && Ripped != null ? Collection.MissingFrom(Ripped).Count : 0;
     public event Action? CollectionChanged;
     private Task _scan = Task.CompletedTask;
-    private readonly CollectionDatabase _database = new(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "sammlung.db"));
+    /// <summary>Öffnet sich erst beim Durchsuchen im Hintergrund, damit sie den Start nie aufhält.</summary>
+    private readonly Lazy<CollectionDatabase> _database = new(() =>
+    {
+        Startup.Step("Datenbank öffnen");
+        var database = new CollectionDatabase(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "sammlung.db"));
+        Startup.Step(database.Problem == "" ? "Datenbank offen" : $"Datenbank nicht benutzbar, es gilt eine im Arbeitsspeicher: {database.Problem}");
+        return database;
+    });
 
     /// <summary>Durchsucht die Sammlung und den Ordner der gerippten CDs im Hintergrund.</summary>
     public void ScanCollection() => _scan = Scan();
@@ -95,10 +102,23 @@ public sealed class MainModel : Observable
     private async Task Scan()
     {
         var (root, rips, separate) = (Settings.EffectiveCollectionFolder, Settings.EffectiveTargetFolder, Settings.HasOwnCollection);
-        var (found, ripped) = await Task.Run(() => (PhonoCrate.Core.Collection.Scan(root, _database), separate ? PhonoCrate.Core.Collection.Scan(rips, _database) : null));
+        var search = Task.Run(() => (PhonoCrate.Core.Collection.Scan(root, _database.Value), separate ? PhonoCrate.Core.Collection.Scan(rips, _database.Value) : null));
+        if (await Task.WhenAny(search, Task.Delay(20_000)) != search && !await Task.Run(() => Reachable(root)))
+            Hint(T($"Der Ordner der Sammlung antwortet nicht: {root}. Ist das Laufwerk verbunden?"));
+        var (found, ripped) = await search;
         if (root != Settings.EffectiveCollectionFolder || rips != Settings.EffectiveTargetFolder) return;
         (Collection, Ripped) = (found, ripped);
+        if (found.Offline) Hint(T($"Der Ordner der Sammlung ist nicht erreichbar: {root}. Es gilt der letzte bekannte Stand."));
         CollectionChanged?.Invoke();
+    }
+
+    /// <summary>Antwortet der Ordner binnen fünf Sekunden? Ein langsames Durchsuchen allein ist kein Problem.</summary>
+    private static bool Reachable(string folder) => Task.Run(() => Directory.Exists(folder)) is var t && t.Wait(5_000) && t.Result;
+
+    /// <summary>Ein Hinweis, der nichts Wichtigeres verdrängt.</summary>
+    private void Hint(string text)
+    {
+        if (_toc == null && !Busy) Status = text;
     }
 
     /// <summary>Nimmt neue und geänderte Alben auf.</summary>
@@ -107,7 +127,7 @@ public sealed class MainModel : Observable
         // Eine laufende Suche könnte sonst den alten Stand zurückbringen.
         await _scan;
         foreach (var group in recordPaths.GroupBy(p => Ripped == null || Settings.IsInCollection(p)))
-            (group.Key ? Collection : Ripped)?.Update(group);
+            if ((group.Key ? Collection : Ripped) is { } c) await c.UpdateAsync(group);
         CollectionChanged?.Invoke();
     }
 
@@ -261,6 +281,7 @@ public sealed class MainModel : Observable
 
     public MainModel()
     {
+        Startup.Step("Einstellungen lesen");
         try { Settings = Settings.Load(Program.SettingsPath); }
         catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
         {
@@ -269,6 +290,7 @@ public sealed class MainModel : Observable
         }
         Texts.Use(Settings.Language);
         Rework = new ReworkList(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "nacharbeiten.json"));
+        Startup.Step("Laufwerke vorbereiten");
         _online = new OnlineData(_http, () => Settings);
         _watcher = new DiscWatcher(FindDrives);
         _watcher.Inserted += (d, t) => Dispatcher.UIThread.Post(() => OnInserted(d, t));
@@ -450,9 +472,11 @@ public sealed class MainModel : Observable
         if (record == null)
         {
             if (Collection == null) Status = T("CD erkannt. Die Sammlung wird durchsucht …");
-            await _scan;
+            // Hängt die Datenbank oder die Festplatte der Sammlung, wird die CD trotzdem gelesen.
+            await Task.WhenAny(_scan, Task.Delay(60_000));
             if (_toc != null || Busy) return;
-            var owned = Settings.ExistingFiles == ExistingFiles.Skip ? Collection?.FindComplete(toc.MusicBrainzId, Settings) ?? Ripped?.FindComplete(toc.MusicBrainzId, Settings) : null;
+            var owned = Settings.ExistingFiles == ExistingFiles.Skip ? await Task.Run(() => Collection?.FindComplete(toc.MusicBrainzId, Settings) ?? Ripped?.FindComplete(toc.MusicBrainzId, Settings)) : null;
+            if (_toc != null || Busy) return;
             if (owned == null) { await StartAsync(drive, toc, null); return; }
             var known = T($"Diese CD hast du schon: {owned.Album.Artist} – {owned.Album.Title}, gespeichert am {owned.Record.SavedAt:dd.MM.yyyy} in {owned.Folder}.");
             if (BatchMode || Settings is { AutoStart: true, EjectWhenDone: true })

@@ -22,25 +22,29 @@ public sealed class CollectionDatabase : IDisposable
     private const int Schema = 1;
     private readonly SqliteConnection _db;
     private readonly Lock _lock = new();
+    /// <summary>Warum die Datei nicht benutzt wird, sonst leer.</summary>
+    public string Problem { get; } = "";
 
     /// <summary>Ohne Pfad liegt die Datenbank nur im Arbeitsspeicher.</summary>
     public CollectionDatabase(string? path = null)
     {
         if (path != null)
             try { _db = Open(path); return; }
-            catch (SqliteException)
+            // Von einem anderen Programm gesperrt: nicht beschädigt, also liegen lassen und diesmal im Arbeitsspeicher arbeiten.
+            catch (SqliteException e) when (e.SqliteErrorCode is 5 or 6) { Problem = e.Message; }
+            catch (SqliteException first)
             {
                 // Beschädigt: weglegen und neu aufbauen. Es gehen keine Daten verloren.
                 SqliteConnection.ClearAllPools();
                 try { File.Move(path, path + ".defekt", true); _db = Open(path); return; }
-                catch (Exception e) when (e is SqliteException or IOException or UnauthorizedAccessException) { }
+                catch (Exception e) when (e is SqliteException or IOException or UnauthorizedAccessException) { Problem = $"{first.Message} {e.Message}"; }
             }
         _db = Open(":memory:");
     }
 
     private static SqliteConnection Open(string path)
     {
-        var db = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Pooling = false }.ToString());
+        var db = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Pooling = false, DefaultTimeout = 10 }.ToString());
         try
         {
             db.Open();

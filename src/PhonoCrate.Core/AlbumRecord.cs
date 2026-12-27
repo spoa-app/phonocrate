@@ -84,7 +84,13 @@ public sealed class AlbumRecord
         };
     }
 
-    public void Save(string path) => File.WriteAllText(path, ToJson());
+    /// <summary>Erst daneben schreiben: Bricht das Netzlaufwerk dabei ab, bleibt die bisherige Datei ganz.</summary>
+    public void Save(string path)
+    {
+        var temp = path + ".teil";
+        File.WriteAllText(temp, ToJson());
+        File.Move(temp, path, true);
+    }
     public string ToJson() => JsonSerializer.Serialize(this, Json);
 
     public static AlbumRecord Load(string path) => Parse(File.ReadAllText(path));
