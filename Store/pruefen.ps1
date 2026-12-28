@@ -6,8 +6,6 @@ Add-AppxPackage -Path $Paket -AllowUnsigned
 $app = Get-AppxPackage PhonoCrate.Test
 "Installiert: $($app.PackageFullName)"
 
-$laufwerk = (Mount-DiskImage $Iso -PassThru | Get-Volume).DriveLetter
-Start-Sleep 3
 Start-Process "shell:AppsFolder\$($app.PackageFamilyName)!PhonoCrate"
 Start-Sleep 15
 $prozess = Get-Process PhonoCrate
@@ -19,6 +17,11 @@ $umgeleitet = "$env:LOCALAPPDATA\Packages\$($app.PackageFamilyName)\LocalCache\R
 if (Test-Path $umgeleitet) { throw 'Einstellungen landen im privaten Bereich des Pakets.' }
 
 # Liest das Inhaltsverzeichnis der Scheibe mit denselben Aufrufen wie Drives.cs, im Umfeld des Pakets.
+Stop-Process -Id $prozess.Id -Force
+Mount-DiskImage $Iso | Out-Null
+Start-Sleep 5
+Get-Volume | Where-Object DriveType -eq CD-ROM | Format-Table DriveLetter, FileSystemLabel, Size | Out-String
+$laufwerk = (Get-Volume -FileSystemLabel PROBE).DriveLetter
 $probe = "$env:RUNNER_TEMP\laufwerk.ps1"; $ergebnis = "$env:PUBLIC\laufwerk.txt"
 @"
 Add-Type -Namespace P -Name K -MemberDefinition @'
@@ -39,12 +42,10 @@ foreach (`$c in 0x2D0800, 0x24000, 0x24058, 0x7405C) {
 "@ | Set-Content $probe -Encoding UTF8
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $probe "$ergebnis.aussen"
 Invoke-CommandInDesktopPackage -PackageFamilyName $app.PackageFamilyName -AppId PhonoCrate -Command powershell.exe -Args "-NoProfile -ExecutionPolicy Bypass -File $probe $ergebnis"
-Start-Sleep 15
+Start-Sleep 8
 $aussen, $innen = (Get-Content "$ergebnis.aussen"), (Get-Content $ergebnis)
 "Laufwerk ${laufwerk} ohne Paket: $aussen"; "Laufwerk ${laufwerk} im Paket:   $innen"
 
-Stop-Process -Id $prozess.Id -Force
-Start-Sleep 2
 $vorher = (Get-ChildItem $daten).Name
 Remove-AppxPackage $app.PackageFullName
 Start-Sleep 3
@@ -52,4 +53,4 @@ $nachher = (Get-ChildItem $daten).Name
 "Nach dem Deinstallieren noch da: $($nachher -join ', ')"
 if (Compare-Object $vorher $nachher) { throw 'Beim Deinstallieren sind Daten verschwunden.' }
 # Eine eingebundene ISO-Datei beantwortet nicht jeden Aufruf. Entscheidend ist, dass das Paket nichts einschränkt.
-if ($innen -notlike 'True|Offen=True*' -or $innen.Split('|')[1] -ne $aussen.Split('|')[1]) { throw 'Das Paket schränkt den Zugriff auf das Laufwerk ein.' }
+if ($innen -notlike 'True|Offen=True; 2D0800: True*' -or $innen.Split('|')[1] -ne $aussen.Split('|')[1]) { throw 'Das Paket schränkt den Zugriff auf das Laufwerk ein.' }
