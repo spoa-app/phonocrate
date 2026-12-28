@@ -15,6 +15,12 @@ public static class Zugang
     {
         // Den Fokus bekommt das innere Textfeld, das von seinem Namen sonst nichts weiß.
         TemplatedControl.TemplateAppliedEvent.AddClassHandler<NumericUpDown>((c, e) => Weitergeben(c, e.NameScope.Find<TextBox>("PART_TextBox")));
+        TemplatedControl.TemplateAppliedEvent.AddClassHandler<ButtonSpinner>((c, e) =>
+        {
+            var feld = c.TemplatedParent is Control f ? AutomationProperties.GetName(f) : "";
+            if (e.NameScope.Find<Control>("PART_IncreaseButton") is { } mehr) Benenne(mehr, T($"Erhöhen: {feld}"));
+            if (e.NameScope.Find<Control>("PART_DecreaseButton") is { } weniger) Benenne(weniger, T($"Verringern: {feld}"));
+        });
         TemplatedControl.TemplateAppliedEvent.AddClassHandler<ComboBox>((c, e) => Weitergeben(c, e.NameScope.Find<TextBox>("PART_EditableTextBox")));
         // Leere Meldungen sind kein Halt für die Tabulatortaste.
         TextBlock.TextProperty.Changed.AddClassHandler<SelectableTextBlock, string?>((t, _) => Halt(t));
