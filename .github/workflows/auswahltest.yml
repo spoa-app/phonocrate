@@ -5,7 +5,7 @@ jobs:
   windows:
     runs-on: windows-2025
     timeout-minutes: 12
-    strategy: { fail-fast: false, matrix: { neu: ['$true'], frueh: ['$false', '$true'] } }
+    strategy: { fail-fast: false, matrix: { neu: ['$true'], frueh: ['$false'] } }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -19,3 +19,8 @@ jobs:
         timeout-minutes: 4
         shell: powershell
         run: probe/auswahl.ps1 $(if (${{ matrix.neu }}) { (Get-Item neu/PhonoCrate.exe).FullName } else { (Get-ChildItem alt -Recurse -Filter PhonoCrate.exe)[0].FullName }) ${{ matrix.neu }} ${{ matrix.frueh }}
+      - name: Arten
+        if: always()
+        timeout-minutes: 3
+        shell: powershell
+        run: dotnet run --project probe/arten

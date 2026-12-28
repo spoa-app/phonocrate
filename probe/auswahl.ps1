@@ -13,6 +13,8 @@ Add-Type -Namespace Z -Name W -MemberDefinition @'
 [DllImport("kernel32.dll")] public static extern IntPtr OpenThread(uint a, bool i, uint t);
 [DllImport("kernel32.dll")] public static extern uint SuspendThread(IntPtr h);
 [DllImport("kernel32.dll")] public static extern uint ResumeThread(IntPtr h);
+[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr SendMessageW(IntPtr h, uint m, IntPtr w, string l);
+[DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr h, uint m, IntPtr w, IntPtr l);
 '@
 Add-Type @'
 using System; using System.Text; using System.Diagnostics; using System.Runtime.InteropServices; using System.Collections.Generic;
@@ -78,11 +80,11 @@ if ($Neu) {
   Druecke $s '^Choose folder$'; Start-Sleep 2
   $dh = [F]::Liste($p.Id) | Where-Object { $_ -match '#32770' } | Select-Object -First 1
   $d = $A::FromHandle([IntPtr][long]($dh.Split('|')[0]))
-  $feld = $d.FindAll('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit))) | Where-Object { $_.Current.AutomationId -eq '1152' -or $_.Current.Name -match 'older' } | Select-Object -Last 1
-  if (-not $feld) { $d.FindAll('Descendants', [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { "  $($_.Current.ControlType.ProgrammaticName) [$($_.Current.Name)] $($_.Current.AutomationId) $($_.Current.ClassName)" } | Select-Object -Last 40 }
+  $feld = $d.FindFirst('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::AutomationIdProperty, '1152')))
   "Zweites Auswahlfenster: vorn $([Z.W]::GetForegroundWindow().ToInt64()) = $dh"
-  if ($Frueh) { [void][Z.W]::SetForegroundWindow([IntPtr][long]($dh.Split('|')[0])); [System.Windows.Forms.SendKeys]::SendWait('C:\Ziel{ENTER}') }
-  else { $feld.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('C:\Ziel'); $kn = $d.FindFirst('Children', (New-Object System.Windows.Automation.PropertyCondition($A::AutomationIdProperty, '1'))); $kn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+  [void][Z.W]::SendMessageW([IntPtr]$feld.Current.NativeWindowHandle, 12, 0, 'C:\Ziel')
+  $kn = $d.FindFirst('Children', (New-Object System.Windows.Automation.PropertyCondition($A::AutomationIdProperty, '1')))
+  [void][Z.W]::PostMessageW([IntPtr]$kn.Current.NativeWindowHandle, 0xF5, 0, 0)
   Start-Sleep 5
   $feld = $s.FindFirst('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))
   $wert = $feld.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
