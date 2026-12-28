@@ -45,9 +45,9 @@ jobs:
           $ErrorActionPreference = 'Stop'
           Copy-Item fertig/*-Store.msix probe/signiert.msix
           $z = New-SelfSignedCertificate -Type Custom -KeyUsage DigitalSignature -Subject 'CN=28FBE391-5B6F-4BBA-9E20-6BD108DFD6C7' -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
-          Export-Certificate $z -FilePath probe/z.cer | Out-Null
-          Import-Certificate probe/z.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
-          Import-Certificate probe/z.cer -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
+          Export-Certificate -Cert $z -FilePath probe/z.cer | Out-Null
+          Import-Certificate -FilePath probe/z.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          Import-Certificate -FilePath probe/z.cer -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
           $signtool = (Get-Item 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\signtool.exe' | Sort-Object FullName)[-1].FullName
           & $signtool sign /fd SHA256 /sha1 $z.Thumbprint probe/signiert.msix
           if ($LASTEXITCODE) { throw 'Signieren ging nicht.' }
