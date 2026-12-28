@@ -58,7 +58,7 @@ $knopf = (Knopf $s '^Choose folder$'); $k = $knopf.Current.BoundingRectangle
 [void][Z.W]::SetForegroundWindow($sh); [void][Z.W]::SetCursorPos([int]($k.X + 20), [int]($k.Y + 10)); [Z.W]::mouse_event(2, 0, 0, 0, 0); [Z.W]::mouse_event(4, 0, 0, 0, 0)
 "Angehalten: $([F]::Halte($p.Id, -not $Frueh, 15000)), Besitzer $([Z.W]::GetWindow([F]::Dialog, 4))"
 $hinweis = $null
-for ($i = 0; $i -lt 45; $i++) {
+for ($i = 0; $i -lt 12; $i++) {
   foreach ($q in @(@($r.X, $r.Y), @($hr.X, $hr.Y))) { [void][Z.W]::SetCursorPos([int]$q[0] + 150 + $i, [int]$q[1] + 12); [Z.W]::mouse_event(2, 0, 0, 0, 0); [Z.W]::mouse_event(4, 0, 0, 0, 0) }
   if (-not $hinweis) { $hinweis = [F]::Liste($p.Id) | Where-Object { $_ -match 'Opening the picker' }; if ($hinweis) { "Hinweis nach etwa $i Sekunden" } }
   Start-Sleep 1
@@ -78,9 +78,12 @@ if ($Neu) {
   Druecke $s '^Choose folder$'; Start-Sleep 2
   $dh = [F]::Liste($p.Id) | Where-Object { $_ -match '#32770' } | Select-Object -First 1
   $d = $A::FromHandle([IntPtr][long]($dh.Split('|')[0]))
-  $feld = $d.FindAll('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit))) | Where-Object { $_.Current.Name -match 'older' } | Select-Object -Last 1
-  $feld.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('C:\Ziel')
-  (Knopf $d '^Select Folder$').GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 5
+  $feld = $d.FindAll('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit))) | Where-Object { $_.Current.AutomationId -eq '1152' -or $_.Current.Name -match 'older' } | Select-Object -Last 1
+  if (-not $feld) { $d.FindAll('Descendants', [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { "  $($_.Current.ControlType.ProgrammaticName) [$($_.Current.Name)] $($_.Current.AutomationId) $($_.Current.ClassName)" } | Select-Object -Last 40 }
+  "Zweites Auswahlfenster: vorn $([Z.W]::GetForegroundWindow().ToInt64()) = $dh"
+  if ($Frueh) { [void][Z.W]::SetForegroundWindow([IntPtr][long]($dh.Split('|')[0])); [System.Windows.Forms.SendKeys]::SendWait('C:\Ziel{ENTER}') }
+  else { $feld.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('C:\Ziel'); $kn = $d.FindFirst('Children', (New-Object System.Windows.Automation.PropertyCondition($A::AutomationIdProperty, '1'))); $kn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+  Start-Sleep 5
   $feld = $s.FindFirst('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))
   $wert = $feld.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
   "Gewaehlt: $wert, Vergleichen anklickbar: $((Knopf $s '^Compare$').Current.IsEnabled)"

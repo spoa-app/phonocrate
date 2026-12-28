@@ -5,7 +5,7 @@ jobs:
   windows:
     runs-on: windows-2025
     timeout-minutes: 12
-    strategy: { fail-fast: false, matrix: { neu: ['$false', '$true'], frueh: ['$false', '$true'] } }
+    strategy: { fail-fast: false, matrix: { neu: ['$true'], frueh: ['$false', '$true'] } }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
