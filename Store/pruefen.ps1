@@ -9,10 +9,10 @@ $app = Get-AppxPackage PhonoCrate.Test
 $laufwerk = (Mount-DiskImage $Iso -PassThru | Get-Volume).DriveLetter
 Start-Sleep 3
 Start-Process "shell:AppsFolder\$($app.PackageFamilyName)!PhonoCrate"
-Start-Sleep 40
+Start-Sleep 15
 $prozess = Get-Process PhonoCrate
 "Läuft aus: $($prozess.Path)"
-"--- start.log"; Get-Content "$daten\start.log"
+"--- start.log"; Get-Content "$daten\start.log" -Encoding UTF8
 if (Test-Path "$daten\fehler.log") { "--- fehler.log"; Get-Content "$daten\fehler.log" }
 $umgeleitet = "$env:LOCALAPPDATA\Packages\$($app.PackageFamilyName)\LocalCache\Roaming\PhonoCrate"
 "Umgeleitet: $(Test-Path $umgeleitet)"
@@ -27,14 +27,21 @@ Add-Type -Namespace P -Name K -MemberDefinition @'
 [DllImport("kernel32.dll")] public static extern int GetCurrentPackageFullName(ref uint l, IntPtr n);
 '@
 `$l = 0; `$im = [P.K]::GetCurrentPackageFullName([ref]`$l, 0) -ne 15700
-`$h = [P.K]::CreateFileW('\\.\${laufwerk}:', 2147483648, 3, 0, 3, 0, 0); `$fehler = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
-`$b = New-Object byte[] 804; `$r = 0
-`$ok = [P.K]::DeviceIoControl(`$h, 0x24000, `$null, 0, `$b, 804, [ref]`$r, 0)
-"ImPaket=`$im Offen=`$(`$h -ne -1) Inhaltsverzeichnis=`$ok Byte=`$r Fehler=`$fehler" | Set-Content '$ergebnis'
+`$h = [P.K]::CreateFileW('\\.\${laufwerk}:', 2147483648, 3, 0, 3, 0, 0)
+`$zeilen = @("Offen=`$(`$h -ne -1)")
+# Prüfen, Inhaltsverzeichnis, Fähigkeiten, Größe: die Aufrufe des CD- und des DVD-Teils
+foreach (`$c in 0x2D0800, 0x24000, 0x24058, 0x7405C) {
+  `$b = New-Object byte[] 804; `$r = 0; `$ein = New-Object byte[] 16; [BitConverter]::GetBytes(16).CopyTo(`$ein, 0)
+  `$ok = [P.K]::DeviceIoControl(`$h, `$c, `$ein, 16, `$b, 804, [ref]`$r, 0); `$f = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
+  `$zeilen += "{0:X}: {1}, {2} Byte, Fehler {3}" -f `$c, `$ok, `$r, `$(if (`$ok) { 0 } else { `$f })
+}
+"`$im|`$(`$zeilen -join '; ')" | Set-Content `$args[0]
 "@ | Set-Content $probe -Encoding UTF8
-Invoke-CommandInDesktopPackage -PackageFamilyName $app.PackageFamilyName -AppId PhonoCrate -Command powershell.exe -Args "-NoProfile -ExecutionPolicy Bypass -File $probe"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $probe "$ergebnis.aussen"
+Invoke-CommandInDesktopPackage -PackageFamilyName $app.PackageFamilyName -AppId PhonoCrate -Command powershell.exe -Args "-NoProfile -ExecutionPolicy Bypass -File $probe $ergebnis"
 Start-Sleep 15
-"Laufwerk ${laufwerk}: $(Get-Content $ergebnis)"
+$aussen, $innen = (Get-Content "$ergebnis.aussen"), (Get-Content $ergebnis)
+"Laufwerk ${laufwerk} ohne Paket: $aussen"; "Laufwerk ${laufwerk} im Paket:   $innen"
 
 Stop-Process -Id $prozess.Id -Force
 Start-Sleep 2
@@ -44,4 +51,5 @@ Start-Sleep 3
 $nachher = (Get-ChildItem $daten).Name
 "Nach dem Deinstallieren noch da: $($nachher -join ', ')"
 if (Compare-Object $vorher $nachher) { throw 'Beim Deinstallieren sind Daten verschwunden.' }
-if ((Get-Content $ergebnis) -notmatch 'ImPaket=True Offen=True Inhaltsverzeichnis=True') { throw 'Kein Zugriff auf das Laufwerk.' }
+# Eine eingebundene ISO-Datei beantwortet nicht jeden Aufruf. Entscheidend ist, dass das Paket nichts einschränkt.
+if ($innen -notlike 'True|Offen=True*' -or $innen.Split('|')[1] -ne $aussen.Split('|')[1]) { throw 'Das Paket schränkt den Zugriff auf das Laufwerk ein.' }
