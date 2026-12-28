@@ -36,7 +36,8 @@ case ${WEB_PROTOKOLL:-} in
     regeln="set sftp:auto-confirm no; set sftp:connect-program \"ssh -a -x -o StrictHostKeyChecking=yes -o GlobalKnownHostsFile=/dev/null -o UserKnownHostsFile=$tmp/bekannt\"" ;;
   ftps)
     adresse=ftp://$WEB_SERVER:${WEB_PORT:-21}
-    regeln="set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set ftp:ssl-protect-list yes; set ssl:verify-certificate yes; set ssl:check-hostname yes" ;;
+    # Leere Ordner sind kein Fehler: Sonst fragt lftp mit NLST nach, und darauf meldet ALL-INKL dann 450.
+    regeln="set ftp:list-empty-ok yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set ftp:ssl-protect-list yes; set ssl:verify-certificate yes; set ssl:check-hostname yes" ;;
   *) echo "WEB_PROTOKOLL muss sftp oder ftps sein." >&2; exit 1 ;;
 esac
 
