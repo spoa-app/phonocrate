@@ -50,7 +50,7 @@ public sealed class BackupWindow : Window
         MinHeight = 400;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
-        _target.Text = player ? model.Settings.PlayerFolder : Backup.Locate(model.Settings.BackupFolder, model.Settings.EffectiveCollectionFolder) ?? model.Settings.BackupFolder;
+        _target.Text = player ? model.Settings.PlayerFolder : model.Settings.BackupFolder;
         _target.TextChanged += (_, _) => { _plan = null; Show(null); };
         _browse.Click += async (_, _) => await BrowseAsync();
         _scan.Click += async (_, _) => await ScanAsync();
@@ -58,7 +58,7 @@ public sealed class BackupWindow : Window
         _verify.Click += async (_, _) => await VerifyAsync();
         _cancel.Click += (_, _) => _work?.Cancel();
         Closing += (_, _) => _work?.Cancel();
-        Opened += async (_, _) => { if (_target.Text is { Length: > 0 }) await ScanAsync(); };
+        Opened += async (_, _) => await OpenedAsync();
         ToolTip.SetTip(_verify, T("Liest alle Kopien und vergleicht sie mit den gespeicherten Prüfsummen. Das dauert bei großen Sammlungen Stunden."));
         CopyText.Enable(_list, o => o is BackupStep s ? s.Error != "" ? $"{s.Path}: {s.Error}" : s.Path : "");
         _list.ItemTemplate = new FuncDataTemplate<BackupStep>((s, _) => s == null ? null : View(s));
@@ -82,6 +82,15 @@ public sealed class BackupWindow : Window
         _status.Text = player ? T("Übertragen werden Musik und Cover. Liegt ein Titel als FLAC und MP3 vor, kommt nur FLAC mit.")
             : T("Wähle einen Ordner auf der anderen Festplatte. Gelöscht wird dort nie etwas.");
         SetBusy(false);
+    }
+
+    private async Task OpenedAsync()
+    {
+        if (_target.Text is not { Length: > 0 } saved) return;
+        // Im Hintergrund, denn ein Laufwerk, das nicht antwortet, darf das Fenster nicht aufhalten.
+        var source = _model.Settings.EffectiveCollectionFolder;
+        if (!_player && await Task.Run(() => Backup.Locate(saved, source)) is { } found && _target.Text == saved) _target.Text = found;
+        await ScanAsync();
     }
 
     private Backup Create() => new(_model.Settings.EffectiveCollectionFolder, _target.Text!.Trim().Trim('"'), _player);
@@ -137,10 +146,10 @@ public sealed class BackupWindow : Window
 
     private async Task BrowseAsync()
     {
-        var choice = await StorageProvider.OrdnerAsync(new FolderPickerOpenOptions { Title = _player ? T("Musikordner des Players wählen") : T("Ordner für die Sicherung wählen") });
+        var choice = await this.OrdnerAsync(new FolderPickerOpenOptions { Title = _player ? T("Musikordner des Players wählen") : T("Ordner für die Sicherung wählen") }, _target.Text);
         if (choice.Problem != "") _status.Text = choice.Problem;
         if (choice.Pfad is not { } path) return;
-        try { _target.Text = _player ? path : Backup.SuggestTarget(path); }
+        try { _target.Text = _player ? path : await Task.Run(() => Backup.SuggestTarget(path)); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _status.Text = e.Message; return; }
         await ScanAsync();
     }

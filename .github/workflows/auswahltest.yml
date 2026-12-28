@@ -1,0 +1,25 @@
+name: Auswahlfenster prüfen
+on: { push: { branches: [auswahltest] } }
+permissions: { contents: read }
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with: { dotnet-version: 10.0.x }
+      - shell: powershell
+        run: |
+          Invoke-WebRequest https://github.com/spoa-app/phonocrate/releases/download/v0.18.0/PhonoCrate-0.18.0-win-x64.zip -OutFile alt.zip
+          Expand-Archive alt.zip alt
+          dotnet publish src/PhonoCrate.App -r win-x64 -c Release -o neu | Select-Object -Last 2
+      - name: Vorher
+        continue-on-error: true
+        timeout-minutes: 3
+        shell: powershell
+        run: probe/auswahl.ps1 (Get-ChildItem alt -Recurse -Filter PhonoCrate.exe)[0].FullName $false
+      - name: Nachher
+        timeout-minutes: 4
+        shell: powershell
+        run: probe/auswahl.ps1 (Get-Item neu/PhonoCrate.exe).FullName $true

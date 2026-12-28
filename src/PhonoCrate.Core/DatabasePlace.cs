@@ -12,6 +12,17 @@ public static class DatabasePlace
     /// <param name="Leftover">Die alte Datei nach einem Umzug. Sie darf weg, sobald der neue Ort gespeichert ist.</param>
     public sealed record Opened(CollectionDatabase Database, string Folder, string Problem = "", string? Leftover = null);
 
+    /// <summary>Wie Open, wartet aber nicht ewig: Ein getrenntes Netzlaufwerk kann einen Zugriff ohne Fehlermeldung festhalten.</summary>
+    /// <param name="open">Nur für Tests.</param>
+    public static Opened OpenInTime(string home, string wanted, string current, TimeSpan limit, Func<Opened>? open = null)
+    {
+        var opening = Task.Factory.StartNew(open ?? (() => Open(home, wanted, current)), TaskCreationOptions.LongRunning);
+        if (Task.WhenAny(opening, Task.Delay(limit)).GetAwaiter().GetResult() == opening) return opening.GetAwaiter().GetResult();
+        // Kommt sie später doch noch, bleibt sie bis zum nächsten Start unbenutzt.
+        opening.ContinueWith(t => { if (t.IsCompletedSuccessfully) t.Result.Database.Dispose(); else _ = t.Exception; });
+        return new(new CollectionDatabase(), current, Unusable(current, T("Das Laufwerk antwortet nicht.")));
+    }
+
     /// <summary>Kommt immer mit einer benutzbaren Datenbank zurück, notfalls mit einer im Arbeitsspeicher.</summary>
     /// <param name="home">Der Ordner der Einstellungen, dort liegt sie ohne eigene Angabe.</param>
     /// <param name="wanted">Der eingestellte Ordner.</param>

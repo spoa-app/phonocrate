@@ -102,7 +102,7 @@ public sealed class MainModel : Observable
     private CollectionDatabase OpenDatabase(string wanted, string current)
     {
         Startup.Step("Datenbank öffnen");
-        var opened = DatabasePlace.Open(SettingsFolder, wanted, current);
+        var opened = DatabasePlace.OpenInTime(SettingsFolder, wanted, current, TimeSpan.FromSeconds(45));
         Startup.Step(opened.Problem == "" ? "Datenbank offen" : $"Datenbank: {opened.Problem}");
         _databaseProblem = opened.Problem;
         if (opened.Leftover is { } leftover)

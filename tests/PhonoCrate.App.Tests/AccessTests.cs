@@ -164,6 +164,7 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
             settings.Close();
 
             await Open("Sammlung", new CollectionWindow(model));
+            await Open("Auswahl wird geöffnet", DvdSicherung.Oberflaeche.Auswahl.Hinweis(new()));
             await Open("Alte Musik", Create(typeof(ImportWindow), model));
             await Open("Sicherung", Create(typeof(BackupWindow), model, false));
             await Open("Bearbeiten", new EditWindow(model, model.Collection!.Items.ToList()));
