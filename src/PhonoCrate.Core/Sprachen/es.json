@@ -834,6 +834,11 @@
  "Neue DVDs sofort sichern": "Guardar los DVD nuevos de inmediato",
  "Erhöhen: {0}": "Aumentar: {0}",
  "Verringern: {0}": "Reducir: {0}",
+ "Windows konnte die Auswahl nicht öffnen. Vielleicht antwortet ein Laufwerk nicht. Tipp den Pfad ein.": "Windows no pudo abrir la selección. Puede que una unidad no responda. Escribe la ruta.",
+ "Windows öffnet die Auswahl noch. Das dauert, wenn ein Laufwerk nicht antwortet, zum Beispiel ein getrenntes Netzlaufwerk.\n\nDu kannst weiter warten oder den Pfad eintippen.": "Windows sigue abriendo la selección. Tarda cuando una unidad no responde, por ejemplo una unidad de red desconectada.\n\nPuedes seguir esperando o escribir la ruta.",
+ "Nicht länger warten": "No esperar más",
+ "Auswahl wird geöffnet": "Abriendo la selección",
+ "Das Laufwerk antwortet nicht.": "La unidad no responde.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tienes la versión {0}. Las versiones nuevas llegan por Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Buscar un ffmpeg más reciente al abrir los ajustes",
  "Autostart in den Windows-Einstellungen ändern": "Cambiar el inicio automático en la configuración de Windows"

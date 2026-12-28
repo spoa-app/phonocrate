@@ -148,7 +148,7 @@ public sealed class CollectionWindow : Window
     private async Task SaveInventoryAsync()
     {
         if (_model.Collection is not { } collection) return;
-        var choice = await StorageProvider.SpeichernAsync(new Avalonia.Platform.Storage.FilePickerSaveOptions { Title = T("Inventar speichern"), SuggestedFileName = T($"Inventar {DateTime.Now:yyyy-MM-dd}.csv"), DefaultExtension = "csv" });
+        var choice = await this.SpeichernAsync(new Avalonia.Platform.Storage.FilePickerSaveOptions { Title = T("Inventar speichern"), SuggestedFileName = T($"Inventar {DateTime.Now:yyyy-MM-dd}.csv"), DefaultExtension = "csv" });
         if (choice.Problem != "") _summary.Text = choice.Problem;
         if (choice.Pfad is not { } path) return;
         try { collection.SaveInventory(path); _summary.Text = T("Inventar gespeichert."); }

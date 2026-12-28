@@ -154,7 +154,7 @@ public partial class SettingsWindow : Window
 
     private async void ChooseFfmpeg(object? s, RoutedEventArgs e)
     {
-        var choice = await StorageProvider.DateiAsync(new FilePickerOpenOptions { Title = T("ffmpeg.exe wählen") });
+        var choice = await this.DateiAsync(new FilePickerOpenOptions { Title = T("ffmpeg.exe wählen") });
         Problem.Text = choice.Problem;
         if (choice.Pfad is not { } path) return;
         _settings.FfmpegPath = path;
@@ -246,14 +246,14 @@ public partial class SettingsWindow : Window
 
     private async void ChooseDatabase(object? s, RoutedEventArgs e) => await ChooseAsync(T("Ordner für die Datenbank wählen"), p => _settings.DatabaseFolder = p);
 
-    private async void ChooseBackup(object? s, RoutedEventArgs e) => await ChooseAsync(T("Ordner für die Sicherung wählen"), p => _settings.BackupFolder = Backup.SuggestTarget(p));
+    private async void ChooseBackup(object? s, RoutedEventArgs e) => await ChooseAsync(T("Ordner für die Sicherung wählen"), p => _settings.BackupFolder = p, Backup.SuggestTarget);
 
-    private async Task ChooseAsync(string title, Action<string> set)
+    private async Task ChooseAsync(string title, Action<string> set, Func<string, string>? adjust = null)
     {
-        var choice = await StorageProvider.OrdnerAsync(new FolderPickerOpenOptions { Title = title });
+        var choice = await this.OrdnerAsync(new FolderPickerOpenOptions { Title = title });
         Problem.Text = choice.Problem;
         if (choice.Pfad is not { } path) return;
-        try { set(path); }
+        try { set(adjust == null ? path : await Task.Run(() => adjust(path))); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Problem.Text = e.Message; return; }
         DataContext = null;
         DataContext = _settings;

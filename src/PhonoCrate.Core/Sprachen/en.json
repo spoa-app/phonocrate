@@ -834,6 +834,11 @@
  "Neue DVDs sofort sichern": "Back up new DVDs immediately",
  "Erhöhen: {0}": "Increase: {0}",
  "Verringern: {0}": "Decrease: {0}",
+ "Windows konnte die Auswahl nicht öffnen. Vielleicht antwortet ein Laufwerk nicht. Tipp den Pfad ein.": "Windows could not open the picker. A drive may not be responding. Type the path instead.",
+ "Windows öffnet die Auswahl noch. Das dauert, wenn ein Laufwerk nicht antwortet, zum Beispiel ein getrenntes Netzlaufwerk.\n\nDu kannst weiter warten oder den Pfad eintippen.": "Windows is still opening the picker. This takes a while when a drive is not responding, for example a disconnected network drive.\n\nYou can keep waiting or type the path instead.",
+ "Nicht länger warten": "Stop waiting",
+ "Auswahl wird geöffnet": "Opening the picker",
+ "Das Laufwerk antwortet nicht.": "The drive is not responding.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "You have version {0}. New versions come through the Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Look for a newer ffmpeg when opening the settings",
  "Autostart in den Windows-Einstellungen ändern": "Change autostart in Windows Settings"

@@ -6,7 +6,7 @@
 Der Anbieter steht als JSON in der Umgebungsvariable WEB_ANBIETER, bei GitHub ein Secret, damit er nicht im Quellcode landet: {"name": "…", "anschrift": ["…", "…"], "mail": "…"}.
 Fehlt sie, bricht der Bau ab, damit die Seite nie ohne Impressum online geht. --entwurf baut sie trotzdem.
 """
-import base64, html, json, os, pathlib, re, secrets, shutil, sys
+import base64, hashlib, html, json, os, pathlib, re, secrets, shutil, sys
 
 HIER = pathlib.Path(__file__).parent
 # Die einzige Stelle mit der Hauptadresse. Andere Domains, die auf denselben Ordner zeigen, leiten dorthin weiter.
@@ -58,6 +58,9 @@ def bauen(aus, version, entwurf):
     betreiber = anbieter()
     if not betreiber and not entwurf: sys.exit("WEB_ANBIETER fehlt: Ohne Impressum wird nicht gebaut.")
     shutil.copytree(HIER / "statisch", aus, dirs_exist_ok=True)
+    shutil.copy(HIER.parent / "Bilder/icon/icon.svg", aus / "icon.svg")
+    # Browser merken sich lange, dass ein Icon fehlte oder wie es aussah. Eine neue Adresse je Fassung umgeht das.
+    marke = hashlib.sha256((aus / "favicon.ico").read_bytes() + (aus / "icon.svg").read_bytes()).hexdigest()[:8]
     # Die Vorschau hat keinen Server, der Ordnern ihre index.html zuordnet.
     index = "index.html" if entwurf else ""
     pfad = lambda l, s: ("" if l == "en" else l + "/") + SEITEN[s]
@@ -99,7 +102,7 @@ def bauen(aus, version, entwurf):
 <meta name="description" content="{e(t["beschreibung"])}">{suche}
 <link rel="canonical" href="{ADRESSE}{pfad(l, s)}">{andere}
 <meta property="og:title" content="{e(titel)}"><meta property="og:description" content="{e(t["beschreibung"])}"><meta property="og:type" content="website"><meta property="og:url" content="{ADRESSE}{pfad(l, s)}"><meta property="og:image" content="{ADRESSE}vorschau.png">
-<link rel="icon" href="{hoch}favicon.ico"><link rel="stylesheet" href="{hoch}seite.css">
+<link rel="icon" href="{hoch}favicon.ico?{marke}" sizes="32x32"><link rel="icon" href="{hoch}icon.svg?{marke}" type="image/svg+xml"><link rel="apple-touch-icon" href="{hoch}icon.png?{marke}"><link rel="stylesheet" href="{hoch}seite.css">
 </head>
 <body>
 <a class="sprung" href="#inhalt">{e(t["sprung"])}</a>
