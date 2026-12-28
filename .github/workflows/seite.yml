@@ -1,8 +1,13 @@
 name: Webseite veröffentlichen
 
-# Baut phonocrate.spoa.app nach jeder neuen Version und nach Änderungen an der Webseite.
+# Baut phonocrate.spoa.app nach jeder neuen Version und nach Änderungen an der Webseite und lädt sie auf den Webserver.
 on:
   workflow_dispatch:
+    inputs:
+      nur_pruefen:
+        description: Nur die Verbindung zum Webserver prüfen
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["Webseite/**"]
@@ -13,29 +18,29 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency: seite
 
 jobs:
   seite:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.hoch.outputs.page_url }}
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - run: python3 Webseite/bauen.py ausgabe "$(gh release view --json tagName --jq '.tagName | ltrimstr("v")')"
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: ausgabe
-      - id: hoch
-        uses: actions/deploy-pages@v5
+      - if: ${{ !inputs.nur_pruefen }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Webseite/bauen.py ausgabe "$(gh release view --json tagName --jq '.tagName | ltrimstr("v")')"
+      - run: sudo apt-get update -q && sudo apt-get install -yq lftp
+      - env:
+          WEB_SERVER: ${{ secrets.WEB_SERVER }}
+          WEB_BENUTZER: ${{ secrets.WEB_BENUTZER }}
+          WEB_PASSWORT: ${{ secrets.WEB_PASSWORT }}
+          WEB_ORDNER: ${{ secrets.WEB_ORDNER }}
+          WEB_SERVERSCHLUESSEL: ${{ secrets.WEB_SERVERSCHLUESSEL }}
+          WEB_PROTOKOLL: sftp
+          WEB_PORT: ""
+        run: Webseite/hochladen.sh ${{ !inputs.nur_pruefen && 'ausgabe' || '' }}

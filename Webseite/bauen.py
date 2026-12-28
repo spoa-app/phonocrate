@@ -3,7 +3,8 @@
 
     python3 Webseite/bauen.py AUSGABE VERSION [--entwurf]
 
-Der Anbieter steht in Webseite/betreiber.json: {"name": "…", "anschrift": ["…", "…"], "kontakt": ["…"]}.
+Der Anbieter steht in Webseite/betreiber.json: {"name": "…", "anschrift": ["…", "…"], "kontakt": ["…"],
+"hoster": "Firma, Ort", "protokolltage": 7}. Die letzten beiden braucht die Datenschutzseite.
 Fehlt die Datei, bricht der Bau ab, damit die Seite nie ohne Impressum online geht. --entwurf baut sie trotzdem.
 """
 import html, json, pathlib, re, shutil, sys
@@ -27,6 +28,7 @@ def bauen(aus, version, entwurf):
     datei = HIER / "betreiber.json"
     betreiber = json.loads(datei.read_text("utf-8")) if datei.exists() else None
     if not betreiber and not entwurf: sys.exit("betreiber.json fehlt: Ohne Impressum wird nicht gebaut.")
+    if betreiber and (fehlt := [k for k in ("name", "anschrift", "kontakt", "hoster", "protokolltage") if not betreiber.get(k)]): sys.exit(f"betreiber.json: Es fehlt {', '.join(fehlt)}.")
     shutil.copytree(HIER / "statisch", aus, dirs_exist_ok=True)
     # Die Vorschau hat keinen Server, der Ordnern ihre index.html zuordnet.
     index = "index.html" if entwurf else ""
@@ -44,7 +46,8 @@ def bauen(aus, version, entwurf):
             elif s == "datenschutz":
                 titel = t["ds"][0]
                 ersatz = {"github": link("https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", e(t["github"])),
-                          "impressum": link(zu(l, "impressum"), e(t["impressum"])), "programm": link(programm, e(t["programmdatenschutz"]))}
+                          "impressum": link(zu(l, "impressum"), e(t["impressum"])), "programm": link(programm, e(t["programmdatenschutz"])),
+                          "hoster": e(betreiber["hoster"]) if betreiber else "…", "tage": betreiber["protokolltage"] if betreiber else "…"}
                 inhalt = "".join((f"<h2>{e(h)}</h2>" if h else "") + f"<p>{e(p).format(**ersatz)}</p>" for h, p in t["ds"][1])
             else:
                 titel = t["imp"][0]
