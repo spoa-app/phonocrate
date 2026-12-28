@@ -33,6 +33,7 @@ jobs:
       - if: ${{ !inputs.nur_pruefen }}
         env:
           GH_TOKEN: ${{ github.token }}
+          WEB_ANBIETER: ${{ secrets.WEB_ANBIETER }}
         run: python3 Webseite/bauen.py ausgabe "$(gh release view --json tagName --jq '.tagName | ltrimstr("v")')"
       - run: sudo apt-get update -q && sudo apt-get install -yq lftp
       - env:

@@ -3,11 +3,11 @@
 
     python3 Webseite/bauen.py AUSGABE VERSION [--entwurf]
 
-Der Anbieter steht in Webseite/betreiber.json: {"name": "…", "anschrift": ["…", "…"], "kontakt": ["…"],
+Der Anbieter steht als JSON in der Umgebungsvariable WEB_ANBIETER, bei GitHub ein Secret, damit er nicht im Quellcode landet: {"name": "…", "anschrift": ["…", "…"], "kontakt": ["…"],
 "hoster": "Firma, Ort", "protokolltage": 7}. Die letzten beiden braucht die Datenschutzseite.
-Fehlt die Datei, bricht der Bau ab, damit die Seite nie ohne Impressum online geht. --entwurf baut sie trotzdem.
+Fehlt sie, bricht der Bau ab, damit die Seite nie ohne Impressum online geht. --entwurf baut sie trotzdem.
 """
-import html, json, pathlib, re, shutil, sys
+import html, json, os, pathlib, re, shutil, sys
 
 HIER = pathlib.Path(__file__).parent
 ADRESSE = "https://phonocrate.spoa.app/"
@@ -25,10 +25,9 @@ def bauen(aus, version, entwurf):
     T = {l: json.loads((HIER / "texte" / f"{l}.json").read_text("utf-8")) for l in SPRACHEN}
     for l in SPRACHEN:
         if T[l].keys() != T["de"].keys(): sys.exit(f"{l}.json: andere Schlüssel als de.json: {T[l].keys() ^ T['de'].keys()}")
-    datei = HIER / "betreiber.json"
-    betreiber = json.loads(datei.read_text("utf-8")) if datei.exists() else None
-    if not betreiber and not entwurf: sys.exit("betreiber.json fehlt: Ohne Impressum wird nicht gebaut.")
-    if betreiber and (fehlt := [k for k in ("name", "anschrift", "kontakt", "hoster", "protokolltage") if not betreiber.get(k)]): sys.exit(f"betreiber.json: Es fehlt {', '.join(fehlt)}.")
+    betreiber = json.loads(os.environ.get("WEB_ANBIETER") or "null")
+    if not betreiber and not entwurf: sys.exit("WEB_ANBIETER fehlt: Ohne Impressum wird nicht gebaut.")
+    if betreiber and (fehlt := [k for k in ("name", "anschrift", "kontakt", "hoster", "protokolltage") if not betreiber.get(k)]): sys.exit(f"WEB_ANBIETER: Es fehlt {', '.join(fehlt)}.")
     shutil.copytree(HIER / "statisch", aus, dirs_exist_ok=True)
     # Die Vorschau hat keinen Server, der Ordnern ihre index.html zuordnet.
     index = "index.html" if entwurf else ""
