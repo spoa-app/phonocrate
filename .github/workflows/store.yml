@@ -36,7 +36,34 @@ jobs:
           makeappx=$(ls -d "/c/Program Files (x86)/Windows Kits/10/bin/"10.*/x64/makeappx.exe | sort -V | tail -1)
           MSYS_NO_PATHCONV=1 MAKEAPPX="'$makeappx'" sh Store/paket.sh "$version" fertig
       - uses: actions/upload-artifact@v4
-        with: { name: PhonoCrate-Store-Test, path: fertig/*.msix }
+        with: { name: PhonoCrate-Store-Test, path: fertig/*-Test.msix }
+      - uses: actions/upload-artifact@v4
+        with: { name: PhonoCrate-Store, path: fertig/*-Store.msix }
+      - name: Kopie für die Prüfung signieren
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Copy-Item fertig/*-Store.msix probe/signiert.msix
+          $z = New-SelfSignedCertificate -Type Custom -KeyUsage DigitalSignature -Subject 'CN=28FBE391-5B6F-4BBA-9E20-6BD108DFD6C7' -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+          Export-Certificate $z -FilePath probe/z.cer | Out-Null
+          Import-Certificate probe/z.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          Import-Certificate probe/z.cer -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
+          $signtool = (Get-Item 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\signtool.exe' | Sort-Object FullName)[-1].FullName
+          & $signtool sign /fd SHA256 /sha1 $z.Thumbprint probe/signiert.msix
+          if ($LASTEXITCODE) { throw 'Signieren ging nicht.' }
       - name: Installieren und ausprobieren
         shell: powershell
-        run: Store/pruefen.ps1 (Get-Item fertig/*.msix) (Get-Item probe/probe.iso)
+        run: Store/pruefen.ps1 (Get-Item probe/signiert.msix) ABeGe.PhonoCrate (Get-Item probe/probe.iso)
+      - name: Prüfprogramm von Microsoft
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          $kit = 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe'
+          & $kit reset | Out-Null
+          & $kit test -appxpackagepath (Get-Item probe/signiert.msix).FullName -reportoutputpath "$PWD\probe\bericht.xml" | Select-Object -Last 5
+          [xml]$b = Get-Content probe/bericht.xml
+          "Gesamt: $($b.REPORT.OVERALL_RESULT)"
+          foreach ($t in $b.SelectNodes('//TEST')) {
+            $r = $t.RESULT.InnerText.Trim(); "$r  $($t.NAME)"
+            if ($r -ne 'PASS') { $t.SelectNodes('MESSAGES/MESSAGE') | Select-Object -First 8 | ForEach-Object { "      $($_.TEXT)" } }
+          }

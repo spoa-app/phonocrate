@@ -35,6 +35,7 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        OnlineData.ItunesAllowed = !StorePackage.Active;
         _args = args.Where(a => a is not (Autostart.Argument or SingleInstance.RestartArgument)).ToArray();
         Minimized = args.Contains(Autostart.Argument);
         ForceBackup = args.Contains("--demo-sichern");

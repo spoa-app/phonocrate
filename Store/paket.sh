@@ -1,15 +1,23 @@
 #!/bin/sh
-# Baut das Windows-Paket (MSIX) zum Ausprobieren, noch ohne Store-Konto und ohne Signatur.
+# Baut zwei Windows-Pakete (MSIX): eins zum Ausprobieren ohne Store und eins für die Einreichung im Partner Center.
 # Aufruf aus dem Projektordner: Store/paket.sh <Version> <Zielordner>
-# MAKEAPPX nennt den Aufruf von makeappx.exe aus dem Windows SDK, unter Linux zum Beispiel "wine /pfad/makeappx.exe".
+# MAKEAPPX nennt den Aufruf von makeappx.exe aus dem Windows SDK.
 set -e
 # Git Bash unter Windows nennt mit -W den Pfad so, wie ihn auch dotnet versteht.
 ziel=$(mkdir -p "$2" && cd "$2" && { pwd -W 2>/dev/null || pwd; })
 p="$ziel/inhalt"
 rm -rf "$p"
-dotnet publish src/PhonoCrate.App -r win-x64 -c Release -p:PublishSingleFile=false -p:EnableCompressionInSingleFile=false -o "$p"
+dotnet publish src/PhonoCrate.App -r win-x64 -c Release -p:PublishSingleFile=false -p:EnableCompressionInSingleFile=false -p:DebugType=none -o "$p"
 cp -r Store/Bilder LICENSE.txt Lizenzen Datenschutz "$p/"
-# Ohne diese Kennung im Herausgeber nimmt Windows kein unsigniertes Paket an. Im Store gelten die Werte aus dem Partner Center.
-sed -e "s/@VERSION@/$1/;s/@NAME@/PhonoCrate.Test/;s/@ANZEIGE@/PhonoCrate Test/;s/@ANZEIGEHERAUSGEBER@/PhonoCrate/" \
-  -e "s/@HERAUSGEBER@/CN=PhonoCrate, OID.2.25.311729368913984317654407730594956997722=1/" Store/AppxManifest.xml > "$p/AppxManifest.xml"
-(cd "$ziel" && eval "${MAKEAPPX:-makeappx.exe}" pack /o /d inhalt /p "PhonoCrate-$1-Test.msix")
+# Der Store nimmt keine Versionen an, die mit 0 beginnen. Deshalb ist die erste Stelle dort um eins höher: 0.17.0 wird 1.17.0.0.
+paketversion="$((${1%%.*} + 1)).${1#*.}.0"
+
+# packen <Dateiname> <Paketname> <Anzeigename> <Herausgeber> <Anzeigename des Herausgebers>
+packen() {
+  sed -e "s/@VERSION@/$paketversion/;s/@NAME@/$2/;s/@ANZEIGE@/$3/;s/@HERAUSGEBER@/$4/;s/@ANZEIGEHERAUSGEBER@/$5/" Store/AppxManifest.xml > "$p/AppxManifest.xml"
+  (cd "$ziel" && eval "${MAKEAPPX:-makeappx.exe}" pack /o /d inhalt /p "$1")
+}
+# Ohne diese Kennung im Herausgeber nimmt Windows kein unsigniertes Paket an.
+packen "PhonoCrate-$1-Test.msix" PhonoCrate.Test "PhonoCrate Test" "CN=PhonoCrate, OID.2.25.311729368913984317654407730594956997722=1" PhonoCrate
+# Angaben aus dem Partner Center, Seite „Produktidentität“. Signiert wird erst durch den Store.
+packen "PhonoCrate-$1-Store.msix" ABeGe.PhonoCrate PhonoCrate "CN=28FBE391-5B6F-4BBA-9E20-6BD108DFD6C7" ABeGe

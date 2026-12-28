@@ -81,7 +81,7 @@
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Größe'}" Classes="label" />
             <ComboBox x:Name="Size"><ComboBoxItem Content="{d:T '250 Pixel'}" /><ComboBoxItem Content="{d:T '500 Pixel'}" /><ComboBoxItem Content="{d:T '1200 Pixel'}" /><ComboBoxItem Content="{d:T 'Original'}" /></ComboBox></Grid>
           <CheckBox Content="{d:T 'Kleinere Fassung nehmen, wenn das Bild über 600 KB hat (für Bluesound)'}" IsChecked="{Binding LimitCoverFile}" />
-          <CheckBox Content="{d:T 'iTunes abfragen, wenn das Cover Art Archive nichts hat'}" IsChecked="{Binding UseItunesCover}" />
+          <CheckBox x:Name="ItunesBox" Content="{d:T 'iTunes abfragen, wenn das Cover Art Archive nichts hat'}" IsChecked="{Binding UseItunesCover}" />
           <TextBlock Classes="hint" Text="{d:T 'Apple stellt die Bilder nur unter eigenen Nutzungsbedingungen bereit. Deshalb ist das ausgeschaltet.'}" />
         </StackPanel></ScrollViewer>
       </TabItem>

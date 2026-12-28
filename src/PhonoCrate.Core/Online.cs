@@ -150,7 +150,7 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         }
         if (album.ReleaseId != null) await FromArchive("release", album.ReleaseId);
         if (album.ReleaseGroupId != null) await FromArchive("release-group", album.ReleaseGroupId);
-        if (cover == null && s.UseItunesCover)
+        if (cover == null && s.UseItunesCover && ItunesAllowed)
             await Try("iTunes", async () =>
             {
                 var term = Uri.EscapeDataString($"{album.Artist} {album.Title}");
@@ -423,4 +423,6 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadAsByteArrayAsync(ct);
     }
-}
+}    /// <summary>Die Fassung aus dem Microsoft Store fragt iTunes nicht ab, weil Apple die Cover nur zur Werbung freigibt.</summary>
+    public static bool ItunesAllowed { get; set; } = true;
+

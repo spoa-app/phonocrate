@@ -1,9 +1,9 @@
-﻿# Installiert das Testpaket, startet es und prüft Laufwerkszugriff und Deinstallation. Nur für einen Wegwerf-PC gedacht (GitHub Actions).
-param([string]$Paket, [string]$Iso)
+﻿# Installiert ein signiertes Paket, startet es und prüft Laufwerkszugriff und Deinstallation. Nur für einen Wegwerf-PC gedacht (GitHub Actions).
+param([string]$Paket, [string]$Name, [string]$Iso)
 $ErrorActionPreference = 'Stop'
 $daten = "$env:APPDATA\PhonoCrate"
-Add-AppxPackage -Path $Paket -AllowUnsigned
-$app = Get-AppxPackage PhonoCrate.Test
+Add-AppxPackage -Path $Paket
+$app = Get-AppxPackage $Name
 "Installiert: $($app.PackageFullName)"
 
 Start-Process "shell:AppsFolder\$($app.PackageFamilyName)!PhonoCrate"
