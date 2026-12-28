@@ -87,6 +87,7 @@ public sealed class EditWindow : Window
             Grid.SetRow(text, row);
             Grid.SetRow(control, row);
             Grid.SetColumn(control, 1);
+            if (control is ComboBox) Zugang.Benenne(control, label);
             fields.Children.Add(text);
             fields.Children.Add(control);
         }
@@ -95,11 +96,13 @@ public sealed class EditWindow : Window
         Line(2, T("Jahr"), _year);
         Line(3, T("Genre"), _genre);
         Line(4, "CD", new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _disc, new TextBlock { Text = T("von"), VerticalAlignment = VerticalAlignment.Center }, _discs } });
+        Zugang.Benenne(_disc, T("Nummer dieser CD im Album"));
+        Zugang.Benenne(_discs, T("Anzahl der CDs im Album"));
         Line(5, "", _number);
         var picture = new StackPanel
         {
             Spacing = 8, Width = 180,
-            Children = { new Border { Height = 132, Background = Brushes.Gray, BackgroundSizing = BackgroundSizing.InnerBorderEdge, Child = new Panel { Children = { _picture, _pictureText } } }, choose, _search },
+            Children = { new Border { Height = 132, Background = new SolidColorBrush(Color.Parse("#207F7F7F")), BackgroundSizing = BackgroundSizing.InnerBorderEdge, Child = new Panel { Children = { _picture, _pictureText } } }, choose, _search },
         };
         Grid.SetColumn(picture, 1);
         var album = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 16, Children = { fields, picture }, IsVisible = _wholeAlbums };
@@ -123,9 +126,15 @@ public sealed class EditWindow : Window
             header.Children.Add(label);
         }
         var top = new StackPanel { Children = { album, hint, performer, header } };
+        var rows = new ScrollViewer { Content = list };
+        Zugang.Benenne(_performer, _performer.PlaceholderText);
+        Zugang.Benenne(_picture, "Cover");
+        Zugang.Benenne(_bar, T("Fortschritt"));
+        Zugang.Meldung(_status);
         DockPanel.SetDock(top, Dock.Top);
         DockPanel.SetDock(_rename, Dock.Bottom);
-        _editor = new DockPanel { Children = { top, _rename, new ScrollViewer { Content = list } } };
+        _editor = new DockPanel { Children = { top, _rename, rows } };
+        Zugang.Reihenfolge(top, rows, _rename);
         _previewPage = new ScrollViewer { Content = _preview, IsVisible = false };
 
         _back.Click += (_, _) => ShowPreview(null);
@@ -134,7 +143,9 @@ public sealed class EditWindow : Window
         Grid.SetColumn(buttons, 1);
         var bottom = new StackPanel { Margin = new Thickness(0, 12, 0, 0), Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 12, Children = { _status, buttons } }, _bar } };
         DockPanel.SetDock(bottom, Dock.Bottom);
-        Content = new DockPanel { Margin = new Thickness(16), Children = { bottom, new Panel { Children = { _editor, _previewPage } } } };
+        var pages = new Panel { Children = { _editor, _previewPage } };
+        Content = new DockPanel { Margin = new Thickness(16), Children = { bottom, pages } };
+        Zugang.Reihenfolge(pages, bottom);
         // Mitten im Schreiben bliebe unklar, was schon geändert ist.
         Closing += (_, e) => e.Cancel = _busy;
     }
@@ -159,6 +170,9 @@ public sealed class EditWindow : Window
         var number = new TextBox { MinWidth = 0, [!TextBox.TextProperty] = new Binding(nameof(Row.Number)) { Mode = BindingMode.TwoWay } };
         var title = new TextBox { [!TextBox.TextProperty] = new Binding(nameof(Row.Title)) { Mode = BindingMode.TwoWay } };
         var artist = new TextBox { [!TextBox.TextProperty] = new Binding(nameof(Row.Artist)) { Mode = BindingMode.TwoWay } };
+        Zugang.Benenne(number, T($"Nummer von Titel {row.Number}"));
+        Zugang.Benenne(title, T($"Titel {row.Number}"));
+        Zugang.Benenne(artist, T($"Künstler von Titel {row.Number}"));
         Grid.SetColumn(title, 1);
         Grid.SetColumn(artist, 2);
         grid.Children.AddRange([number, title, artist]);

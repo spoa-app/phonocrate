@@ -1,9 +1,10 @@
 <Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="PhonoCrate.App.App" Name="PhonoCrate" RequestedThemeVariant="Default">
+  <Application.Resources><x:Double x:Key="HintOpacity">0.75</x:Double></Application.Resources>
   <Application.Styles>
     <FluentTheme />
     <Style Selector=":is(TextBlock).hint">
-      <Setter Property="Opacity" Value="0.7" />
+      <Setter Property="Opacity" Value="{DynamicResource HintOpacity}" />
       <Setter Property="FontSize" Value="12" />
       <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
@@ -11,5 +12,11 @@
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="Margin" Value="0,0,12,0" />
     </Style>
+    <!-- Avalonia zeichnet Beispieltexte halb durchsichtig, das ist zu blass. Ihre Farbe steht in Look.cs. -->
+    <Style Selector="TextBox:empty /template/ TextBlock#PART_Placeholder"><Setter Property="Opacity" Value="1" /></Style>
+    <!-- Überschriften, zwischen denen ein Bildschirmleseprogramm springen kann. -->
+    <Style Selector="TextBlock[FontWeight=SemiBold]"><Setter Property="AutomationProperties.HeadingLevel" Value="2" /></Style>
+    <Style Selector="ListBoxItem TextBlock[FontWeight=SemiBold]"><Setter Property="AutomationProperties.HeadingLevel" Value="0" /></Style>
+    <Style Selector="ToolTip"><Setter Property="FontSize" Value="{DynamicResource TipFontSize}" /></Style>
   </Application.Styles>
 </Application>

@@ -1,4 +1,4 @@
-# PhonoCrate 0.17.2
+# PhonoCrate 0.18.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -254,6 +254,14 @@ Iċ-checksums tal-kopja tiegħek jinsabu f'`cd-info.json` u fir-reġistru. Biex 
 
 AccurateRip mhuwiex inkluż, għax jeħtieġ permess mill-operaturi tiegħu.
 
+## Tastiera, screen readers u kitba kbira
+
+- Kollox jaħdem mingħajr maws. It-tast Tab jimxi minn qasam għal ieħor, il-vleġeġ jgħinu fil-listi u fit-tabs, l-ispace bar tagħfas il-buttuni u tagħmel il-marki.
+- L-oqsma, il-listi u l-progress bars għandhom isem għal screen readers bħal Windows Narrator jew NVDA. Il-messaġġi jinqraw hekk kif jidhru.
+- PhonoCrate isegwi t-temi ta' kuntrast tal-Windows u d-daqs tat-test mis-settings tal-Windows taħt “Accessibility”. Daqs ġdid jgħodd wara li terġa' tiftaħ il-programm.
+
+Għadu ħadd ma pprova dan bi screen reader. Jekk tuża wieħed, nieħdu pjaċir nisimgħu mingħandek fuq GitHub.
+
 ## Jekk xi ħaġa ma taħdimx
 
 Tista' tagħżel il-messaġġi bil-maws u tikkopjahom b'Ctrl+C, u r-ringieli fil-listi anke bi klikk tal-lemin. **Ikkopja d-dettalji** fit-tieqa prinċipali jpoġġi fil-clipboard dak kollu dwar is-CD li hemm fid-drajv.
@@ -266,6 +274,7 @@ Tista' tagħżel il-messaġġi bil-maws u tikkopjahom b'Ctrl+C, u r-ringieli fil
 Il-kodiċi sors jinsab fuq [GitHub](https://github.com/spoa-app/phonocrate). Bl-SDK ta' .NET 10:
 
     dotnet test tests/PhonoCrate.Tests
+    dotnet test tests/PhonoCrate.App.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
 
 It-testijiet jeħtieġu ffmpeg.

@@ -7,7 +7,11 @@ namespace DvdSicherung.Oberflaeche;
 /// <summary>Die ganze DVD-Oberfläche als ein Baustein. Als DataContext wird ein DvdModell erwartet.</summary>
 public partial class DvdAnsicht : UserControl
 {
-    public DvdAnsicht() => InitializeComponent();
+    public DvdAnsicht()
+    {
+        InitializeComponent();
+        Zugang.Beschrifte(this);
+    }
 
     private DvdModell Modell => (DvdModell)DataContext!;
     private IStorageProvider Speicher => TopLevel.GetTopLevel(this)!.StorageProvider;

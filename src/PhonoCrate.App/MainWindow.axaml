@@ -9,7 +9,7 @@
         <Button Content="{d:T 'Weiterlaufen lassen'}" Click="KeepRunning" />
         <Button Content="{d:T 'Abbrechen und beenden'}" Click="CloseAnyway" />
       </StackPanel>
-      <TextBlock x:Name="CloseText" VerticalAlignment="Center" TextWrapping="Wrap" />
+      <TextBlock x:Name="CloseText" AutomationProperties.LiveSetting="Assertive" VerticalAlignment="Center" TextWrapping="Wrap" />
     </DockPanel>
   </Border>
   <Border x:Name="UpdateNote" DockPanel.Dock="Top" IsVisible="False" Padding="16,12" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
@@ -18,7 +18,7 @@
         <Button Content="{d:T 'Ansehen'}" Click="ShowUpdate" IsEnabled="{Binding CanEdit}" />
         <Button Content="{d:T 'Später'}" Click="HideUpdate" />
       </StackPanel>
-      <TextBlock x:Name="UpdateText" VerticalAlignment="Center" TextWrapping="Wrap" />
+      <TextBlock x:Name="UpdateText" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />
     </DockPanel>
   </Border>
   <Border DockPanel.Dock="Top" IsVisible="{Binding HasBackupText}" Padding="16,12" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
@@ -28,14 +28,15 @@
         <Button Content="{d:T 'Abbrechen'}" Click="CancelBackup" IsVisible="{Binding BackupRunning}" />
         <Button Content="{d:T 'Ausblenden'}" Click="HideBackup" IsVisible="{Binding BackupIdle}" />
       </StackPanel>
-      <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding BackupText}" ToolTip.Tip="{Binding BackupText}" />
+      <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite" Text="{Binding BackupText}" ToolTip.Tip="{Binding BackupText}" />
     </DockPanel>
   </Border>
   <TabControl x:Name="Tabs" Padding="0">
   <TabItem Header="CD" FontSize="18">
-  <DockPanel Margin="16,8,16,16">
-    <StackPanel DockPanel.Dock="Bottom" Spacing="12" Margin="0,12,0,0">
-      <SelectableTextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+  <DockPanel Margin="16,8,16,16" KeyboardNavigation.TabNavigation="Local">
+    <!-- Steht unten und kommt deshalb auch mit der Tabulatortaste zuletzt. -->
+    <StackPanel DockPanel.Dock="Bottom" Spacing="12" Margin="0,12,0,0" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="2">
+      <SelectableTextBlock Text="{Binding Status}" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
         <Button Content="{d:T 'Sammlung'}" Click="OpenCollection" ToolTip.Tip="{d:T 'Alle gespeicherten CDs ansehen und durchsuchen'}" />
         <Button Content="{d:T 'Ordner öffnen'}" Click="OpenFolder" />
@@ -48,25 +49,25 @@
       </StackPanel>
     </StackPanel>
 
-    <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="0,0,0,12">
-      <StackPanel Spacing="8" Margin="0,0,16,0">
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="0,0,0,12" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
+      <StackPanel Spacing="8" Margin="0,0,16,0" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
         <Border Width="180" Height="180" CornerRadius="4" ClipToBounds="True" Background="#207F7F7F">
           <Panel>
             <TextBlock Text="{d:T 'Kein Cover'}" Classes="hint" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding NoCover}" />
-            <Image Source="{Binding CoverImage}" Stretch="Uniform" />
+            <Image AutomationProperties.Name="Cover" Source="{Binding CoverImage}" Stretch="Uniform" />
           </Panel>
         </Border>
         <Button Content="{d:T 'Eigenes Cover wählen'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="ChooseCover" IsEnabled="{Binding HasDisc}" />
         <Button Content="{d:T 'Kopie prüfen'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="CheckStored" IsVisible="{Binding IsStored}" IsEnabled="{Binding HasDisc}"
                 ToolTip.Tip="{d:T 'Vergleicht die FLAC-Dateien mit den Kopien anderer Leute'}" />
       </StackPanel>
-      <DockPanel Grid.Column="1">
+      <DockPanel Grid.Column="1" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
       <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,0,0,8">
         <CheckBox Content="{d:T 'Stapelbetrieb'}" IsChecked="{Binding BatchMode}" ToolTip.Tip="{d:T 'Jede CD ohne Rückfrage lesen und auswerfen'}" />
         <Button Grid.Column="1" Content="{Binding ReworkText}" Click="OpenRework" IsVisible="{Binding HasRework}" IsEnabled="{Binding CanEdit}" Margin="12,0,0,0"
                 ToolTip.Tip="{d:T 'CDs, bei denen Titeldaten fehlen oder Titel unsicher sind'}" />
         <TextBlock Grid.Column="2" Text="{d:T 'Nummerierung'}" Classes="label" Margin="12,0,8,0" />
-        <ComboBox Grid.Column="3" Width="190" SelectedIndex="{Binding NumberingIndex}" IsEnabled="{Binding CanEdit}"
+        <ComboBox Grid.Column="3" AutomationProperties.Name="{d:T 'Nummerierung'}" Width="190" SelectedIndex="{Binding NumberingIndex}" IsEnabled="{Binding CanEdit}"
                   ToolTip.Tip="{d:T 'Automatisch: 101, 201 nur bei Alben mit mehreren CDs'}">
           <ComboBoxItem Content="{d:T 'Automatisch'}" /><ComboBoxItem Content="{d:T 'Immer 01, 02, 03'}" /><ComboBoxItem Content="{d:T 'Immer 101, 102, 201'}" />
         </ComboBox>
@@ -78,36 +79,36 @@
       </Grid>
       <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8" IsEnabled="{Binding HasDisc}">
         <TextBlock Grid.Row="1" Text="{d:T 'Edition'}" Classes="label" IsVisible="{Binding HasChoice}" />
-        <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" HorizontalAlignment="Stretch" ItemsSource="{Binding Albums}"
+        <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" AutomationProperties.Name="{d:T 'Edition'}" HorizontalAlignment="Stretch" ItemsSource="{Binding Albums}"
                   SelectedItem="{Binding SelectedAlbum}" IsVisible="{Binding HasChoice}">
           <ComboBox.ItemTemplate>
             <DataTemplate x:DataType="c:AlbumInfo"><TextBlock Text="{Binding Description}" TextTrimming="CharacterEllipsis" /></DataTemplate>
           </ComboBox.ItemTemplate>
         </ComboBox>
         <TextBlock Grid.Row="2" Text="{d:T 'Künstler'}" Classes="label" />
-        <TextBox x:Name="ArtistBox" Grid.Row="2" Grid.Column="1" Text="{Binding Artist}" KeyDown="SearchOnEnter" />
+        <TextBox x:Name="ArtistBox" Grid.Row="2" Grid.Column="1" AutomationProperties.Name="{d:T 'Künstler'}" Text="{Binding Artist}" KeyDown="SearchOnEnter" />
         <Button Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Grid.RowSpan="2" Margin="16,0,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{d:T 'Im Internet suchen'}" Click="Search" />
         <TextBlock Grid.Row="3" Text="{d:T 'Album'}" Classes="label" />
-        <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Title}" KeyDown="SearchOnEnter" />
+        <TextBox Grid.Row="3" Grid.Column="1" AutomationProperties.Name="{d:T 'Album'}" Text="{Binding Title}" KeyDown="SearchOnEnter" />
         <TextBlock Grid.Row="4" Text="{d:T 'Genre'}" Classes="label" />
-        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Genre}" />
+        <TextBox Grid.Row="4" Grid.Column="1" AutomationProperties.Name="{d:T 'Genre'}" Text="{Binding Genre}" />
         <StackPanel Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" Margin="16,0,0,0">
           <TextBlock Text="{d:T 'Jahr'}" VerticalAlignment="Center" />
-          <TextBox Text="{Binding Year}" MaxLength="4" Width="64" />
+          <TextBox AutomationProperties.Name="{d:T 'Jahr'}" Text="{Binding Year}" MaxLength="4" Width="64" />
           <TextBlock Text="CD" VerticalAlignment="Center" Margin="8,0,0,0" />
-          <TextBox Text="{Binding DiscNumber}" MaxLength="2" Width="44" MinWidth="0" ToolTip.Tip="{d:T 'Nummer dieser CD im Album'}" />
+          <TextBox AutomationProperties.Name="{d:T 'Nummer dieser CD im Album'}" Text="{Binding DiscNumber}" MaxLength="2" Width="44" MinWidth="0" ToolTip.Tip="{d:T 'Nummer dieser CD im Album'}" />
           <TextBlock Text="{d:T 'von'}" VerticalAlignment="Center" />
-          <TextBox Text="{Binding DiscCount}" MaxLength="2" Width="44" MinWidth="0" ToolTip.Tip="{d:T 'Anzahl der CDs im Album'}" />
+          <TextBox AutomationProperties.Name="{d:T 'Anzahl der CDs im Album'}" Text="{Binding DiscCount}" MaxLength="2" Width="44" MinWidth="0" ToolTip.Tip="{d:T 'Anzahl der CDs im Album'}" />
         </StackPanel>
       </Grid>
       </DockPanel>
     </Grid>
 
-    <Panel>
-      <TextBlock Text="{d:T 'Keine CD eingelegt'}" FontSize="18" Opacity="0.6" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding NoDisc}" />
+    <Panel KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
+      <TextBlock Text="{d:T 'Keine CD eingelegt'}" FontSize="18" Opacity="{DynamicResource HintOpacity}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding NoDisc}" />
       <DockPanel IsVisible="{Binding !NoDisc}">
         <Grid DockPanel.Dock="Top" ColumnDefinitions="36,36,3*,2*,72,2*" ColumnSpacing="8" Margin="0,0,16,6">
-          <CheckBox x:Name="AllTracks" IsChecked="True" Click="ToggleAll" IsEnabled="{Binding CanEdit}" ToolTip.Tip="{d:T 'Alle Titel an- oder abwählen'}" />
+          <CheckBox x:Name="AllTracks" AutomationProperties.Name="{d:T 'Alle Titel an- oder abwählen'}" IsChecked="True" Click="ToggleAll" IsEnabled="{Binding CanEdit}" ToolTip.Tip="{d:T 'Alle Titel an- oder abwählen'}" />
           <TextBlock Grid.Column="1" Text="{d:T 'Nr.'}" Classes="label" />
           <TextBlock Grid.Column="2" Text="{d:T 'Titel'}" Classes="label" />
           <TextBlock Grid.Column="3" Text="{d:T 'Künstler'}" Classes="label" />
@@ -119,14 +120,14 @@
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="l:TrackRow">
                 <Grid ColumnDefinitions="36,36,3*,2*,72,2*" ColumnSpacing="8" Margin="0,2">
-                  <CheckBox IsChecked="{Binding Selected}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
+                  <CheckBox AutomationProperties.Name="{Binding SelectName}" IsChecked="{Binding Selected}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
                   <TextBlock Grid.Column="1" Text="{Binding Number}" VerticalAlignment="Center" />
-                  <TextBox Grid.Column="2" Text="{Binding Title}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
-                  <TextBox Grid.Column="3" Text="{Binding Artist}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
+                  <TextBox Grid.Column="2" AutomationProperties.Name="{Binding TitleName}" Text="{Binding Title}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
+                  <TextBox Grid.Column="3" AutomationProperties.Name="{Binding ArtistName}" Text="{Binding Artist}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
                   <TextBlock Grid.Column="4" Text="{Binding Length}" VerticalAlignment="Center" />
                   <StackPanel Grid.Column="5" VerticalAlignment="Center" Spacing="3">
-                    <SelectableTextBlock Text="{Binding State}" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding State}" />
-                    <ProgressBar Value="{Binding Fraction}" Maximum="100" Height="3" MinWidth="40" />
+                    <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Text="{Binding State}" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding State}" />
+                    <ProgressBar AutomationProperties.Name="{Binding ProgressName}" Value="{Binding Fraction}" Maximum="100" Height="3" MinWidth="40" />
                   </StackPanel>
                 </Grid>
               </DataTemplate>

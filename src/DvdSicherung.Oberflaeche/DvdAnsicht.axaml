@@ -2,8 +2,9 @@
              xmlns:l="using:DvdSicherung.Oberflaeche"
              x:Class="DvdSicherung.Oberflaeche.DvdAnsicht" x:DataType="l:DvdModell">
   <UserControl.Styles>
-    <Style Selector=":is(TextBlock).leise"><Setter Property="Opacity" Value="0.7" /></Style>
+    <Style Selector=":is(TextBlock).leise"><Setter Property="Opacity" Value="{DynamicResource HintOpacity}" /></Style>
     <Style Selector="TextBlock.gruppe">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="2" />
       <Setter Property="FontSize" Value="17" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,20,0,4" />
     </Style>
     <Style Selector="Border.karte">
@@ -22,7 +23,7 @@
           <Border Classes="karte" IsVisible="{Binding HatStoerung}">
             <DockPanel>
               <Button DockPanel.Dock="Right" Content="{l:T 'Schließen'}" Click="BeiStoerungSchliessen" VerticalAlignment="Top" />
-              <SelectableTextBlock Text="{Binding Stoerung}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
+              <SelectableTextBlock AutomationProperties.LiveSetting="Polite" Text="{Binding Stoerung}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
             </DockPanel>
           </Border>
           <Border Classes="karte" IsVisible="{Binding FfmpegFehlt}">
@@ -38,7 +39,7 @@
           <Border Classes="karte">
             <StackPanel Spacing="14">
               <StackPanel Spacing="4">
-                <TextBlock Text="{Binding Ueberschrift}" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock AutomationProperties.LiveSetting="Polite" Text="{Binding Ueberschrift}" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap" />
                 <SelectableTextBlock Classes="leise" Text="{Binding Untertitel}" TextWrapping="Wrap" />
               </StackPanel>
               <ItemsControl ItemsSource="{Binding Titel}" IsVisible="{Binding HatTitel}">
@@ -59,7 +60,7 @@
                   <TextBlock DockPanel.Dock="Right" Classes="leise" Text="{Binding Restzeit}" />
                   <TextBlock><Run Text="{Binding Schritt}" /><Run Text="{Binding Prozent, StringFormat='  {0:0} %'}" /></TextBlock>
                 </DockPanel>
-                <ProgressBar Value="{Binding Prozent}" Height="8" />
+                <ProgressBar AutomationProperties.Name="{l:T 'Fortschritt'}" Value="{Binding Prozent}" Height="8" />
               </StackPanel>
               <WrapPanel ItemSpacing="8" LineSpacing="8">
                 <Button Classes="accent" Content="{l:T 'Jetzt sichern'}" Click="BeiSichern" IsVisible="{Binding Bereit}" IsEnabled="{Binding KannSichern}" />
@@ -67,7 +68,7 @@
                 <Button Content="{l:T 'ISO-Datei sichern …'}" Click="BeiIso" IsEnabled="{Binding Bereit}" />
                 <Button Content="{l:T 'Zielordner öffnen'}" Click="BeiZielordner" />
               </WrapPanel>
-              <ToggleSwitch IsChecked="{Binding Automatik}" OnContent="{l:T 'Neue DVDs werden sofort gesichert'}" OffContent="{l:T 'Neue DVDs warten auf „Jetzt sichern“'}" />
+              <ToggleSwitch AutomationProperties.Name="{l:T 'Neue DVDs sofort sichern'}" IsChecked="{Binding Automatik}" OnContent="{l:T 'Neue DVDs werden sofort gesichert'}" OffContent="{l:T 'Neue DVDs warten auf „Jetzt sichern“'}" />
             </StackPanel>
           </Border>
 
@@ -95,10 +96,10 @@
     </TabItem>
 
     <TabItem Header="{l:T 'Einstellungen'}">
-      <DockPanel DataContext="{Binding Formular}" x:DataType="l:EinstellungenModell">
-        <Border DockPanel.Dock="Bottom" Padding="12" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+      <DockPanel DataContext="{Binding Formular}" x:DataType="l:EinstellungenModell" KeyboardNavigation.TabNavigation="Local">
+        <Border DockPanel.Dock="Bottom" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1" Padding="12" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
           <StackPanel Spacing="8">
-            <SelectableTextBlock Text="{Binding Meldung}" TextWrapping="Wrap" IsVisible="{Binding Meldung, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <SelectableTextBlock AutomationProperties.LiveSetting="Polite" Text="{Binding Meldung}" TextWrapping="Wrap" IsVisible="{Binding Meldung, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
             <WrapPanel ItemSpacing="8" LineSpacing="8">
               <Button Classes="accent" Content="{l:T 'Übernehmen'}" Click="BeiSpeichern" />
               <Button Content="{l:T 'Verwerfen'}" Click="BeiVerwerfen" />
@@ -106,7 +107,7 @@
             </WrapPanel>
           </StackPanel>
         </Border>
-        <ScrollViewer Padding="12,0,12,24">
+        <ScrollViewer Padding="12,0,12,24" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
           <StackPanel Spacing="12" MaxWidth="680">
             <TextBlock Classes="gruppe" Text="{l:T 'Ziel und Namen'}" />
             <StackPanel Classes="feld">

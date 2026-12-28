@@ -823,5 +823,13 @@
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indica el género en «Editar», también para varios álbumes a la vez.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "Todavía faltan el artista y los títulos. Selecciona el CD y haz clic en «Reetiquetar».",
  "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Al menos una pista no se pudo leer de forma fiable. Limpia el CD e insértalo otra vez.",
- "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Elige una imagen en formato JPG, PNG, GIF o WebP."
+ "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Elige una imagen en formato JPG, PNG, GIF o WebP.",
+ "Titel {0} speichern": "Guardar la pista {0}",
+ "Fortschritt von Titel {0}": "Progreso de la pista {0}",
+ "Fortschritt": "Progreso",
+ "Ansicht": "Vista",
+ "Jahr bis": "Año hasta",
+ "Formate mit Verlust": "Formatos con pérdida",
+ "Anzeigen": "Mostrar",
+ "Neue DVDs sofort sichern": "Guardar los DVD nuevos de inmediato"
 }

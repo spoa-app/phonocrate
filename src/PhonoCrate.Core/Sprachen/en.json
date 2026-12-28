@@ -823,5 +823,13 @@
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Enter the genre under “Edit”, also for several albums at once.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "Artist and title are still missing. Select the CD and click “Retag”.",
  "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "At least one track could not be read reliably. Clean the CD and insert it again.",
- "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Please choose an image in JPG, PNG, GIF or WebP format."
+ "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Please choose an image in JPG, PNG, GIF or WebP format.",
+ "Titel {0} speichern": "Save track {0}",
+ "Fortschritt von Titel {0}": "Progress of track {0}",
+ "Fortschritt": "Progress",
+ "Ansicht": "View",
+ "Jahr bis": "Year to",
+ "Formate mit Verlust": "Lossy formats",
+ "Anzeigen": "Show",
+ "Neue DVDs sofort sichern": "Back up new DVDs immediately"
 }

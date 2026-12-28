@@ -823,5 +823,13 @@
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Daħħal il-ġeneru taħt “Editja”, anke għal diversi albums f'daqqa.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "L-artist u t-titli għadhom neqsin. Agħżel is-CD u kklikkja “Erġa' ttaggja”.",
  "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli. Naddaf is-CD u erġa' daħħlu.",
- "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Agħżel stampa fil-format JPG, PNG, GIF jew WebP."
+ "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Agħżel stampa fil-format JPG, PNG, GIF jew WebP.",
+ "Titel {0} speichern": "Issejvja t-traċċa {0}",
+ "Fortschritt von Titel {0}": "Progress tat-traċċa {0}",
+ "Fortschritt": "Progress",
+ "Ansicht": "Dehra",
+ "Jahr bis": "Sena sa",
+ "Formate mit Verlust": "Formati b’telf",
+ "Anzeigen": "Uri",
+ "Neue DVDs sofort sichern": "Issejvja DVDs ġodda minnufih"
 }
