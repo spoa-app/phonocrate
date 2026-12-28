@@ -1,0 +1,26 @@
+name: Webseite prüfen
+
+# Vorübergehend: prüft das Icon der öffentlichen Seite, lädt nichts hoch.
+on:
+  push:
+    branches: [webseite]
+    paths: [".github/workflows/verbindung.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prüfen
+        env:
+          WEB_PROTOKOLL: ftps
+        run: |
+          B='Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/143.0'
+          for l in "" de/ en/ fr/ es/ mt/ de/legal/ de/privacy/; do echo "$l $(curl -s -A "$B" https://phonocrate.com/$l | grep -oE '<link rel="[a-z -]*icon"[^>]*>' | tr '\n' ' ')"; done
+          for f in favicon.ico icon.png icon.svg; do curl -s -A "$B" -o /tmp/f -w "$f %{http_code} %{content_type} %{size_download}\n" https://phonocrate.com/$f; done
+          curl -s -o /tmp/f https://phonocrate.com/favicon.ico; cmp /tmp/f Webseite/statisch/favicon.ico && echo "favicon.ico gleich"; file /tmp/f
+          curl -sI -A "$B" https://phonocrate.com/favicon.ico
