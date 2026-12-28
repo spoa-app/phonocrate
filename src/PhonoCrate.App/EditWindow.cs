@@ -192,14 +192,14 @@ public sealed class EditWindow : Window
         var choice = await StorageProvider.DateiAsync(new FilePickerOpenOptions
         {
             Title = T("Cover wählen"),
-            FileTypeFilter = [new FilePickerFileType(T("Bilder")) { Patterns = ["*.jpg", "*.jpeg", "*.png", "*.gif"] }],
+            FileTypeFilter = [CoverFile.Types],
         });
         if (choice.Problem != "") _status.Text = choice.Problem;
         if (choice.Pfad is not { } path) return;
         try
         {
-            if (OnlineData.ToCover(await File.ReadAllBytesAsync(path), T("eigene Datei")) is { } cover) { _cover = cover; ShowCover(); }
-            else _status.Text = T("Bitte ein Bild im Format JPG, PNG oder GIF wählen.");
+            if (CoverFile.Read(await File.ReadAllBytesAsync(path)) is { } cover) { _cover = cover; ShowCover(); }
+            else _status.Text = T("Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.");
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _status.Text = T($"Bild lässt sich nicht öffnen: {e.Message}"); }
     }

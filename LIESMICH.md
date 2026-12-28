@@ -1,4 +1,4 @@
-# PhonoCrate 0.17.0
+# PhonoCrate 0.17.1
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -239,7 +239,6 @@ Bonus-DVDs zählen nicht mit. Fehlt die CD-Nummer in den Titeldaten, trag sie im
 - MusicBrainz für Titeldaten, Cover Art Archive für Cover: eingeschaltet, kostenlos, ohne Anmeldung.
 - GnuDB, der Nachfolger von freedb: wird gefragt, wenn MusicBrainz unsicher ist. Der Dienst verlangt eine E-Mail-Adresse. Trag sie unter Einstellungen, Titeldaten, ein, sonst wird er übersprungen.
 - CUETools-Datenbank für den Vergleich der Prüfsummen: eingeschaltet, ohne Anmeldung. Übertragen wird nur das Inhaltsverzeichnis der CD.
-- iTunes-Cover: ausgeschaltet, weil Apple eigene Nutzungsbedingungen hat.
 
 Welche Daten dabei übertragen werden, steht im Ordner `Datenschutz`.
 

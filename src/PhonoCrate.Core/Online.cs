@@ -11,9 +11,7 @@ public sealed record Cover(byte[] Data, string MimeType, string Extension, strin
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.17.0";
-    /// <summary>Die Fassung aus dem Microsoft Store fragt iTunes nicht ab, weil Apple die Cover nur zur Werbung freigibt.</summary>
-    public static bool ItunesAllowed { get; set; } = true;
+    public static readonly string Version = "0.17.1";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
 
@@ -152,22 +150,6 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         }
         if (album.ReleaseId != null) await FromArchive("release", album.ReleaseId);
         if (album.ReleaseGroupId != null) await FromArchive("release-group", album.ReleaseGroupId);
-        if (cover == null && s.UseItunesCover && ItunesAllowed)
-            await Try("iTunes", async () =>
-            {
-                var term = Uri.EscapeDataString($"{album.Artist} {album.Title}");
-                var country = s.PreferredCountry.Length == 2 ? s.PreferredCountry : "DE";
-                var json = await GetAsync(s, $"https://itunes.apple.com/search?media=music&entity=album&limit=10&country={country}&term={term}", ct);
-                if (json == null) return;
-                using var doc = JsonDocument.Parse(json);
-                foreach (var r in doc.RootElement.GetProperty("results").EnumerateArray())
-                {
-                    if (!Same(Str(r, "artistName"), album.Artist) || !Same(Str(r, "collectionName"), album.Title)) continue;
-                    var size = s.CoverSize == 0 ? 3000 : s.CoverSize;
-                    cover = await ImageAsync(s, Str(r, "artworkUrl100").Replace("100x100bb", $"{size}x{size}bb"), "iTunes", ct);
-                    if (cover != null) return;
-                }
-            }, problems, ct);
         return cover;
     }
 

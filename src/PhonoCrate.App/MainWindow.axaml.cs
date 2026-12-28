@@ -223,7 +223,7 @@ public partial class MainWindow : Window
         var choice = await StorageProvider.DateiAsync(new FilePickerOpenOptions
         {
             Title = T("Cover wählen"),
-            FileTypeFilter = [new FilePickerFileType(T("Bilder")) { Patterns = ["*.jpg", "*.jpeg", "*.png", "*.gif"] }],
+            FileTypeFilter = [CoverFile.Types],
         });
         if (choice.Problem != "") _model.Status = choice.Problem;
         if (choice.Pfad is not { } path) return;
@@ -232,8 +232,8 @@ public partial class MainWindow : Window
             await using var stream = File.OpenRead(path);
             var memory = new MemoryStream();
             await stream.CopyToAsync(memory);
-            if (OnlineData.ToCover(memory.ToArray(), T("eigene Datei")) is { } cover) _model.UseCover(cover);
-            else _model.Status = T("Bitte ein Bild im Format JPG, PNG oder GIF wählen.");
+            if (CoverFile.Read(memory.ToArray()) is { } cover) _model.UseCover(cover);
+            else _model.Status = T("Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.");
         }
         catch (IOException x) { _model.Status = T($"Bild nicht lesbar: {x.Message}"); }
     }

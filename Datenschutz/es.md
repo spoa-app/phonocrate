@@ -7,7 +7,6 @@ Para las siguientes funciones, PhonoCrate consulta servicios de terceros. Como e
 - MusicBrainz: identificador e índice del CD, o términos de búsqueda como artista y título, para encontrar los datos del álbum.
 - GnuDB: identificador e índice del CD y tu dirección de correo, para encontrar los datos del álbum. Si no introduces una dirección, no se consulta GnuDB.
 - Cover Art Archive (Internet Archive): identificador del álbum, para descargar la carátula.
-- Apple iTunes: artista y álbum, para descargar la carátula. Desactivado al principio.
 - Base de datos CUETools: índice del CD, para comparar las sumas de verificación.
 - GitHub: para buscar nuevas versiones al iniciar y descargarlas si quieres.
 - PyPI: para descargar ffmpeg si quieres y buscar versiones más recientes.

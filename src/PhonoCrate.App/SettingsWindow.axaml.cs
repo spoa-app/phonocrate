@@ -39,7 +39,6 @@ public partial class SettingsWindow : Window
         Closed += (_, _) => _closed.Cancel();
         _ = ShowFfmpegAsync();
         if (updates) UpdatesTab.IsSelected = true;
-        ItunesBox.IsVisible = OnlineData.ItunesAllowed;
         if (StorePackage.Active)
         {
             AppState.Text = T($"Du hast Version {OnlineData.Version}. Neue Versionen kommen über den Microsoft Store.");
