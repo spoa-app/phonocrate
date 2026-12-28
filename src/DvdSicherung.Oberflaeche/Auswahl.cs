@@ -22,13 +22,16 @@ public static class Auswahl
     public static Task<Wahlergebnis> SpeichernAsync(this TopLevel t, FilePickerSaveOptions o, string? start = null) =>
         Versuche(t, Wahlart.Speichern, o, start, async s => await s.SaveFilePickerAsync(o) is { } f ? [f] : []);
 
-    private static async Task<Wahlergebnis> Versuche(TopLevel t, Wahlart art, PickerOptions o, string? start, Func<IStorageProvider, Task<IEnumerable<IStorageItem>>> sonst)
+    private static Task<Wahlergebnis> Versuche(TopLevel t, Wahlart art, PickerOptions o, string? start, Func<IStorageProvider, Task<IEnumerable<IStorageItem>>> sonst) => FangeAsync(async () =>
     {
-        try
-        {
-            if (OperatingSystem.IsWindows() && t is Window fenster) return await ZeigeAsync(fenster, new Fensterwahl(art, o, start));
-            return new((await sonst(t.StorageProvider)).Select(i => i.TryGetLocalPath()).OfType<string>().ToList(), "");
-        }
+        if (OperatingSystem.IsWindows() && t is Window fenster) return await ZeigeAsync(fenster, new Fensterwahl(art, o, start));
+        return new((await sonst(t.StorageProvider)).Select(i => i.TryGetLocalPath()).OfType<string>().ToList(), "");
+    });
+
+    /// <summary>Macht aus einem Fehler in der Auswahl eine Meldung.</summary>
+    public static async Task<Wahlergebnis> FangeAsync(Func<Task<Wahlergebnis>> auswahl)
+    {
+        try { return await auswahl(); }
         catch (Exception e)
         {
             Fehler?.Invoke(e);
