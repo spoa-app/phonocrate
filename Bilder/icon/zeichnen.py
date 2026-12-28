@@ -4,17 +4,21 @@
     python3 Bilder/icon/zeichnen.py AUSGABE        (braucht Pillow)
 
 Schreibt icon.svg, icon-klein.svg, icon-1024.png und phonocrate.ico nach AUSGABE.
-Bis 24 Pixel gilt die kleine Fassung: ohne Lichtstreifen, mit größerem Loch und Griff.
+Bis 24 Pixel gilt die kleine Fassung: weniger Lichtstreifen, größeres Loch und größerer Griff.
 Entworfen am 2026-12-28 für PhonoCrate mit Unterstützung einer KI (Claude von Anthropic), ohne fremde Vorlage.
 """
 import io, math, pathlib, struct, sys
 from PIL import Image, ImageDraw
 
-PETROL, ORANGE, HELL, BLAU = "#12405a", "#f4a259", "#eef4f6", "#8fd0f0"
+# Farbverläufe von oben nach unten.
+GRUND, KISTE, CD = ("#1a66cc", "#082f80"), ("#ffa51f", "#ff6400"), ("#ffffff", "#d5e9fb")
+RAND, LOCH, GRIFF = "#ffd04d", "#1250a8", "#702300"
+# Lichtstreifen auf der CD: von, bis (Grad), Farbe.
+STREIFEN = [(205, 222, "#ffe14a"), (222, 239, "#ff5ea8"), (239, 258, "#22c8ff"), (322, 346, "#95e6ff")]
 GROESSEN = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 # Alle Maße auf einer Fläche von 256 x 256.
-GROSS = dict(ecke=56, cd=(128, 100, 76), loch=19, streifen=(225, 255), kiste=(32, 126, 224, 222, 12, 12), griff=(92, 150, 164, 172))
-KLEIN = dict(ecke=48, cd=(128, 100, 82), loch=26, streifen=None, kiste=(24, 128, 232, 232, 12, 12), griff=(88, 160, 168, 192))
+GROSS = dict(ecke=56, cd=(128, 100, 76), ring=28, loch=19, streifen=STREIFEN, kiste=(32, 126, 224, 222, 12, 12), rand=15, griff=(92, 156, 164, 178))
+KLEIN = dict(ecke=48, cd=(128, 100, 82), ring=0, loch=26, streifen=[(205, 239, "#ff5ea8"), (239, 270, "#22c8ff")], kiste=(24, 128, 232, 232, 12, 12), rand=16, griff=(88, 164, 168, 192))
 
 
 def kiste(k):
@@ -24,43 +28,67 @@ def kiste(k):
     return (l, o), (r, o), ((r - schraeg + f, u - rund), (r - schraeg, u), (r - schraeg - rund, u)), ((l + schraeg + rund, u), (l + schraeg, u), (l + schraeg - f, u - rund))
 
 
+def rand(m):
+    """Heller Streifen am oberen Rand der Kiste."""
+    l, o, r, u, schraeg, _ = m["kiste"]
+    f = m["rand"] * schraeg / (u - o)
+    return [(l, o), (r, o), (r - f, o + m["rand"]), (l + f, o + m["rand"])]
+
+
 def svg(m):
     x, y, r = m["cd"]
     punkt = lambda w: f"{x + r * math.cos(math.radians(w)):.2f} {y + r * math.sin(math.radians(w)):.2f}"
-    streifen = f'<path d="M{x} {y}L{punkt(m["streifen"][0])}A{r} {r} 0 0 1 {punkt(m["streifen"][1])}Z" fill="{BLAU}"/>\n' if m["streifen"] else ""
+    verlauf = lambda n, f: f'<linearGradient id="{n}" x2="0" y2="1"><stop stop-color="{f[0]}"/><stop offset="1" stop-color="{f[1]}"/></linearGradient>'
+    streifen = "".join(f'<path d="M{x} {y}L{punkt(v)}A{r} {r} 0 0 1 {punkt(b)}Z" fill="{f}"/>\n' for v, b, f in m["streifen"])
+    ring = f'<circle cx="{x}" cy="{y}" r="{m["ring"]}" fill="#fff"/>\n' if m["ring"] else ""
     a, b, c, d = kiste(m["kiste"])
     bogen = lambda e: "L{:g} {:g}Q{:g} {:g} {:g} {:g}".format(*e[0], *e[1], *e[2])
     gl, go, gr, gu = m["griff"]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-<rect width="256" height="256" rx="{m["ecke"]}" fill="{PETROL}"/>
-<circle cx="{x}" cy="{y}" r="{r}" fill="{HELL}"/>
-{streifen}<circle cx="{x}" cy="{y}" r="{m["loch"]}" fill="{PETROL}"/>
-<path d="M{a[0]} {a[1]}H{b[0]}{bogen(c)}{bogen(d)}Z" fill="{ORANGE}"/>
-<rect x="{gl}" y="{go}" width="{gr - gl}" height="{gu - go}" rx="{(gu - go) / 2:g}" fill="{PETROL}"/>
+<defs>{verlauf("g", GRUND)}{verlauf("k", KISTE)}{verlauf("c", CD)}</defs>
+<rect width="256" height="256" rx="{m["ecke"]}" fill="url(#g)"/>
+<circle cx="{x}" cy="{y}" r="{r}" fill="url(#c)"/>
+{streifen}{ring}<circle cx="{x}" cy="{y}" r="{m["loch"]}" fill="{LOCH}"/>
+<path d="M{a[0]} {a[1]}H{b[0]}{bogen(c)}{bogen(d)}Z" fill="url(#k)"/>
+<path d="M{"L".join(f"{px:g} {py:g}" for px, py in rand(m))}Z" fill="{RAND}"/>
+<rect x="{gl}" y="{go}" width="{gr - gl}" height="{gu - go}" rx="{(gu - go) / 2:g}" fill="{GRIFF}"/>
 </svg>
 '''
 
 
 def bild(m, n):
-    """Zeichnet achtfach größer und verkleinert dann, das glättet die Kanten."""
-    s = max(8 * n, 2048) if n <= 256 else 4 * n
-    s = s // n * n
+    """Zeichnet mehrfach größer und verkleinert dann, das glättet die Kanten."""
+    s = (max(8 * n, 2048) if n <= 256 else 4 * n) // n * n
     f = s / 256
     k = lambda *w: [v * f for v in w]
-    i = Image.new("RGB", (s, s), PETROL)
-    z = ImageDraw.Draw(i)
+    def verlauf(farben, oben, unten):
+        """Streifen über die volle Breite, von `oben` bis `unten`."""
+        h = round((unten - oben) * f)
+        mische = Image.linear_gradient("L").resize((1, h), Image.Resampling.BICUBIC).resize((s, h))
+        return Image.composite(Image.new("RGB", (s, h), farben[1]), Image.new("RGB", (s, h), farben[0]), mische)
+    def fuelle(form, farben, oben, unten):
+        maske = Image.new("L", (s, s))
+        form(ImageDraw.Draw(maske))
+        y0 = round(oben * f)
+        streifen = verlauf(farben, oben, unten)
+        i.paste(streifen, (0, y0), maske.crop((0, y0, s, y0 + streifen.height)))
+    i = verlauf(GRUND, 0, 256)
     x, y, r = m["cd"]
     kreis = lambda r: k(x - r, y - r, x + r, y + r)
-    z.ellipse(kreis(r), fill=HELL)
-    if m["streifen"]: z.pieslice(kreis(r), *m["streifen"], fill=BLAU)
-    z.ellipse(kreis(m["loch"]), fill=PETROL)
+    fuelle(lambda z: z.ellipse(kreis(r), fill=255), CD, y - r, y + r)
+    z = ImageDraw.Draw(i)
+    for v, b, farbe in m["streifen"]: z.pieslice(kreis(r), v, b, fill=farbe)
+    if m["ring"]: z.ellipse(kreis(m["ring"]), fill="#ffffff")
+    z.ellipse(kreis(m["loch"]), fill=LOCH)
     a, b, *ecken = kiste(m["kiste"])
     punkte = [a, b]
     for p, q, e in ecken:
         punkte += [tuple((1 - t) ** 2 * p[j] + 2 * t * (1 - t) * q[j] + t * t * e[j] for j in (0, 1)) for t in (h / 24 for h in range(25))]
-    z.polygon([(px * f, py * f) for px, py in punkte], fill=ORANGE)
+    gross = lambda liste: [(px * f, py * f) for px, py in liste]
+    fuelle(lambda z: z.polygon(gross(punkte), fill=255), KISTE, m["kiste"][1], m["kiste"][3])
+    z.polygon(gross(rand(m)), fill=RAND)
     gl, go, gr, gu = m["griff"]
-    z.rounded_rectangle(k(gl, go, gr, gu), (gu - go) / 2 * f, fill=PETROL)
+    z.rounded_rectangle(k(gl, go, gr, gu), (gu - go) / 2 * f, fill=GRIFF)
     maske = Image.new("L", (s, s))
     ImageDraw.Draw(maske).rounded_rectangle((0, 0, s - 1, s - 1), m["ecke"] * f, fill=255)
     i = i.resize((n, n), Image.Resampling.BOX)
