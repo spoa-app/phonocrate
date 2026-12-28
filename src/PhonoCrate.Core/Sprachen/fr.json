@@ -833,5 +833,10 @@
  "Anzeigen": "Afficher",
  "Neue DVDs sofort sichern": "Sauvegarder aussitôt les nouveaux DVD",
  "Erhöhen: {0}": "Augmenter : {0}",
- "Verringern: {0}": "Diminuer : {0}"
+ "Verringern: {0}": "Diminuer : {0}",
+ "Windows konnte die Auswahl nicht öffnen. Vielleicht antwortet ein Laufwerk nicht. Tipp den Pfad ein.": "Windows n'a pas pu ouvrir la sélection. Un lecteur ne répond peut-être pas. Saisis le chemin.",
+ "Windows öffnet die Auswahl noch. Das dauert, wenn ein Laufwerk nicht antwortet, zum Beispiel ein getrenntes Netzlaufwerk.\n\nDu kannst weiter warten oder den Pfad eintippen.": "Windows ouvre encore la sélection. C'est long quand un lecteur ne répond pas, par exemple un lecteur réseau déconnecté.\n\nTu peux continuer d'attendre ou saisir le chemin.",
+ "Nicht länger warten": "Ne plus attendre",
+ "Auswahl wird geöffnet": "Ouverture de la sélection",
+ "Das Laufwerk antwortet nicht.": "Le lecteur ne répond pas."
 }

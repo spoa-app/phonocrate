@@ -14,7 +14,7 @@ public partial class DvdAnsicht : UserControl
     }
 
     private DvdModell Modell => (DvdModell)DataContext!;
-    private IStorageProvider Speicher => TopLevel.GetTopLevel(this)!.StorageProvider;
+    private TopLevel Fenster => TopLevel.GetTopLevel(this)!;
 
     private void BeiSichern(object? s, RoutedEventArgs e) => Modell.JetztSichern();
     private void BeiAbbrechen(object? s, RoutedEventArgs e) => Modell.Abbrechen();
@@ -36,14 +36,14 @@ public partial class DvdAnsicht : UserControl
 
     private async Task<string?> WaehleDatei(string titel, string art, string muster)
     {
-        var wahl = await Speicher.DateiAsync(new() { Title = titel, FileTypeFilter = [new(art) { Patterns = [muster] }] });
+        var wahl = await Fenster.DateiAsync(new() { Title = titel, FileTypeFilter = [new(art) { Patterns = [muster] }] });
         Modell.MeldeProblem(wahl.Problem);
         return wahl.Pfad;
     }
 
     private async void BeiZielWaehlen(object? s, RoutedEventArgs e)
     {
-        var wahl = await Speicher.OrdnerAsync(new() { Title = T("Zielordner wählen") });
+        var wahl = await Fenster.OrdnerAsync(new() { Title = T("Zielordner wählen") });
         Modell.MeldeProblem(wahl.Problem);
         if (wahl.Pfad is { } pfad) Modell.Formular.Zielordner = pfad;
     }

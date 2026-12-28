@@ -833,5 +833,10 @@
  "Anzeigen": "Uri",
  "Neue DVDs sofort sichern": "Issejvja DVDs ġodda minnufih",
  "Erhöhen: {0}": "Żid: {0}",
- "Verringern: {0}": "Naqqas: {0}"
+ "Verringern: {0}": "Naqqas: {0}",
+ "Windows konnte die Auswahl nicht öffnen. Vielleicht antwortet ein Laufwerk nicht. Tipp den Pfad ein.": "Windows ma setax jiftaħ l-għażla. Jista' jkun li drive mhux qed jirrispondi. Ittajpja l-path.",
+ "Windows öffnet die Auswahl noch. Das dauert, wenn ein Laufwerk nicht antwortet, zum Beispiel ein getrenntes Netzlaufwerk.\n\nDu kannst weiter warten oder den Pfad eintippen.": "Windows għadu qed jiftaħ l-għażla. Dan jieħu ż-żmien meta drive ma jirrispondix, pereżempju drive tan-network skonnettjat.\n\nTista' tkompli tistenna jew tittajpja l-path.",
+ "Nicht länger warten": "Tistenniex aktar",
+ "Auswahl wird geöffnet": "L-għażla qed tinfetaħ",
+ "Das Laufwerk antwortet nicht.": "Id-drive mhux qed jirrispondi."
 }

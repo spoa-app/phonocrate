@@ -203,7 +203,7 @@ public sealed class EditWindow : Window
 
     private async Task ChooseCoverAsync()
     {
-        var choice = await StorageProvider.DateiAsync(new FilePickerOpenOptions
+        var choice = await this.DateiAsync(new FilePickerOpenOptions
         {
             Title = T("Cover wählen"),
             FileTypeFilter = [CoverFile.Types],

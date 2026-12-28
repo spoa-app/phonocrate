@@ -91,12 +91,10 @@ public partial class MainWindow : Window
     private async void OpenRecord(object? s, RoutedEventArgs e)
     {
         // Meist geht es um das zuletzt gespeicherte Album.
-        var start = Directory.Exists(_model.LastFolder) ? _model.LastFolder : _model.Settings.EffectiveTargetFolder;
-        var choice = await StorageProvider.OrdnerAsync(new FolderPickerOpenOptions
+        var choice = await this.OrdnerAsync(new FolderPickerOpenOptions
         {
             Title = T("Albumordner wählen"),
-            SuggestedStartLocation = Directory.Exists(start) ? await StorageProvider.TryGetFolderFromPathAsync(start) : null,
-        });
+        }, string.IsNullOrEmpty(_model.LastFolder) ? _model.Settings.EffectiveTargetFolder : _model.LastFolder);
         if (choice.Problem != "") _model.Status = choice.Problem;
         if (choice.Pfad is not { } folder) return;
         var files = AlbumRecord.FindIn(folder);
@@ -207,12 +205,13 @@ public partial class MainWindow : Window
 
     private void HideUpdate(object? s, RoutedEventArgs e) => UpdateNote.IsVisible = false;
 
-    private void OpenFolder(object? s, RoutedEventArgs e)
+    private async void OpenFolder(object? s, RoutedEventArgs e)
     {
         try
         {
-            var folder = Directory.Exists(_model.LastFolder) ? _model.LastFolder : _model.Settings.EffectiveTargetFolder;
-            Directory.CreateDirectory(folder);
+            var (last, target) = (_model.LastFolder, _model.Settings.EffectiveTargetFolder);
+            // Im Hintergrund, denn auf ein getrenntes Netzlaufwerk wartet Windows lange.
+            var folder = await Task.Run(() => Directory.Exists(last) ? last : Directory.CreateDirectory(target).FullName);
             _model.ShowFolder(folder);
         }
         catch (Exception x) { _model.Status = T($"Ordner lässt sich nicht öffnen: {x.Message}"); }
@@ -220,7 +219,7 @@ public partial class MainWindow : Window
 
     private async void ChooseCover(object? s, RoutedEventArgs e)
     {
-        var choice = await StorageProvider.DateiAsync(new FilePickerOpenOptions
+        var choice = await this.DateiAsync(new FilePickerOpenOptions
         {
             Title = T("Cover wählen"),
             FileTypeFilter = [CoverFile.Types],
