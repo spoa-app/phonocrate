@@ -41,7 +41,8 @@ case ${WEB_PROTOKOLL:-} in
 esac
 
 if [ -z "$ausgabe" ]; then
-  aufgabe='cls -1 > /dev/null; echo "Verbindung und Zielordner in Ordnung."'
+  # ls statt cls: Bei einem leeren Ordner melden manche Server auf cls einen Fehler.
+  aufgabe='ls > /dev/null; echo "Verbindung und Zielordner in Ordnung."'
 else
   [ -f "$ausgabe/index.html" ] || { echo "In $ausgabe liegt keine gebaute Webseite." >&2; exit 1; }
   # Die Seiten zuletzt, damit sie nie auf Bilder zeigen, die noch fehlen.

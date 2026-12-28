@@ -41,7 +41,5 @@ jobs:
           WEB_BENUTZER: ${{ secrets.WEB_BENUTZER }}
           WEB_PASSWORT: ${{ secrets.WEB_PASSWORT }}
           WEB_ORDNER: ${{ secrets.WEB_ORDNER }}
-          WEB_SERVERSCHLUESSEL: ${{ secrets.WEB_SERVERSCHLUESSEL }}
-          WEB_PROTOKOLL: sftp
-          WEB_PORT: ""
+          WEB_PROTOKOLL: ftps
         run: Webseite/hochladen.sh ${{ !inputs.nur_pruefen && 'ausgabe' || '' }}
