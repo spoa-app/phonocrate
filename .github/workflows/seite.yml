@@ -1,0 +1,45 @@
+name: Webseite veröffentlichen
+
+# Baut phonocrate.com nach jeder neuen Version und nach Änderungen an der Webseite und lädt sie auf den Webserver.
+on:
+  workflow_dispatch:
+    inputs:
+      nur_pruefen:
+        description: Nur die Verbindung zum Webserver prüfen
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["Webseite/**"]
+  workflow_run:
+    workflows: ["Prüfen und Version bereitstellen"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency: seite
+
+jobs:
+  seite:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - if: ${{ !inputs.nur_pruefen }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEB_ANBIETER: ${{ secrets.WEB_ANBIETER }}
+        run: python3 Webseite/bauen.py ausgabe "$(gh release view --json tagName --jq '.tagName | ltrimstr("v")')"
+      - run: sudo apt-get update -q && sudo apt-get install -yq lftp
+      - env:
+          WEB_SERVER: ${{ secrets.WEB_SERVER }}
+          WEB_BENUTZER: ${{ secrets.WEB_BENUTZER }}
+          WEB_PASSWORT: ${{ secrets.WEB_PASSWORT }}
+          WEB_ORDNER: ${{ secrets.WEB_ORDNER }}
+          WEB_PROTOKOLL: ftps
+        run: Webseite/hochladen.sh ${{ !inputs.nur_pruefen && 'ausgabe' || '' }}

@@ -1,0 +1,201 @@
+using System.Reflection;
+using System.Text.Json;
+using Avalonia;
+using Avalonia.Automation.Peers;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Styling;
+using Avalonia.VisualTree;
+using PhonoCrate.App;
+using PhonoCrate.Core;
+
+namespace PhonoCrate.App.Tests;
+
+/// <summary>Öffnet jedes Fenster ohne Bildschirm und prüft, ob es sich mit Tastatur, Bildschirmleseprogramm, Kontrastdesign und großer Schrift bedienen lässt.</summary>
+public sealed class AccessTests : IClassFixture<AccessTests.Stage>
+{
+    /// <summary>Startet die Oberfläche in der Demo mit einer gespeicherten CD.</summary>
+    public sealed class Stage : IDisposable
+    {
+        public HeadlessUnitTestSession Session { get; } = HeadlessUnitTestSession.StartNew(typeof(Stage));
+        public string Folder { get; } = Directory.CreateTempSubdirectory("phonocrate-").FullName;
+        public MainWindow? Main { get; set; }
+
+        public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+
+        public void Dispose()
+        {
+            Session.Dispose();
+            try { Directory.Delete(Folder, true); } catch (IOException) { }
+        }
+    }
+
+    private static readonly Look.Contrast Night = new(Colors.Black, Colors.White, Color.Parse("#1AEBFF"), Colors.Black, Colors.Black, Colors.Yellow, Color.Parse("#3FF23F"));
+    private static readonly Look.Contrast Day = new(Colors.White, Colors.Black, Color.Parse("#37006E"), Colors.White, Colors.White, Colors.Black, Color.Parse("#600000"));
+    private static readonly Color Blue = Color.Parse("#0078D7");
+    private readonly Stage _stage;
+
+    public AccessTests(Stage stage) => _stage = stage;
+
+    [Fact]
+    public Task JedesBedienelementHatEinenNamen() => InEveryWindow((name, window) =>
+        Interactive(window).Where(c => Name(c) is var n && (string.IsNullOrWhiteSpace(n) || n.Contains("PhonoCrate.") || n.Contains("Avalonia.") || n.Contains(" { "))).Select(c => $"{name}: {c.GetType().Name} „{Name(c)}“ bei {c.TranslatePoint(default, window)}"));
+
+    [Fact]
+    public Task DieTabulatortasteErreichtAllesUndLäuftImKreis() => InEveryWindow((name, window) =>
+    {
+        var problems = new List<string>();
+        var order = new List<Control>();
+        for (var i = 0; i < 200; i++)
+        {
+            window.KeyPress(Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, null);
+            if (window.FocusManager?.GetFocusedElement() is not Control now) break;
+            if (order.Contains(now)) { if (now != order[0]) problems.Add($"{name}: Nach „{Name(order[^1])}“ geht es zurück zu „{Name(now)}“ statt zum Anfang „{Name(order[0])}“"); break; }
+            order.Add(now);
+        }
+        // Von einer Gruppe aus Reitern oder Zeilen ist immer nur eine ein Halt, dazwischen führen die Pfeiltasten.
+        problems.AddRange(Interactive(window).Where(c => c is not (TabItem or ListBoxItem or ListBox) && c.IsEffectivelyEnabled && !order.Any(o => o == c || c.IsVisualAncestorOf(o))).Select(c => $"{name}: „{Name(c)}“ ist nicht erreichbar"));
+        // Die Knöpfe am unteren Rand kommen nach dem Inhalt.
+        if (order.FindIndex(c => c is TabItem) is >= 0 and var tab) order = [.. order.Skip(tab), .. order.Take(tab)];
+        if (order.FindIndex(c => c is Button b && b.Classes.Contains("accent")) is >= 0 and var end && order.Skip(end).Any(c => c is TextBox)) problems.Add($"{name}: „{Name(order[end])}“ kommt vor den Eingabefeldern");
+        return problems;
+    });
+
+    [Theory]
+    [InlineData("hell", 4.5), InlineData("dunkel", 4.5), InlineData("Kontrast dunkel", 7), InlineData("Kontrast hell", 7)]
+    public Task TextIstGutZuLesen(string look, double least) => InEveryWindow((name, window) => TooWeak(window, least).Select(p => $"{look}, {name}: {p}"), () =>
+    {
+        Look.Apply(Application.Current!, Blue, look == "Kontrast dunkel" ? Night : look == "Kontrast hell" ? Day : null);
+        if (!look.StartsWith("Kontrast")) Application.Current!.RequestedThemeVariant = look == "hell" ? ThemeVariant.Light : ThemeVariant.Dark;
+    });
+
+    [Theory]
+    [InlineData(1.5), InlineData(2.25)]
+    public Task GroßeSchriftBleibtErreichbar(double scale) => InEveryWindow((name, window) =>
+    {
+        var scroll = window.Content as ScrollViewer;
+        if (scroll == null) return [$"{name}: nicht vergrößert"];
+        return Interactive(window).Where(c => !c.GetVisualAncestors().TakeWhile(a => a != scroll).Any(a => a is ScrollViewer) && c.TranslatePoint(new Point(c.Bounds.Width, c.Bounds.Height), window) is { } p
+            && (p.X + scroll.Offset.X > scroll.Extent.Width + 1 || p.Y + scroll.Offset.Y > scroll.Extent.Height + 1)).Select(c => $"{name}: „{Name(c)}“ liegt außerhalb");
+    }, () => Look.TextScale = scale);
+
+    private static string? Name(Control c) => ControlAutomationPeer.CreatePeerForElement(c).GetName();
+
+    private static IEnumerable<Control> Interactive(Window window) => window.GetVisualDescendants().OfType<Control>()
+        .Where(c => c is not (ScrollViewer or SelectableTextBlock) && c is { Focusable: true, IsEffectivelyVisible: true } && (c.TemplatedParent == null || c is ListBoxItem or TextBox));
+
+    private static unsafe IEnumerable<string> TooWeak(Window window, double least)
+    {
+        var problems = new List<string>();
+        using var frame = window.CaptureRenderedFrame()!.Lock();
+        foreach (var text in window.GetVisualDescendants().OfType<TextBlock>().Where(t => t is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true, Foreground: ISolidColorBrush } && !string.IsNullOrWhiteSpace(t.Text)))
+        {
+            var area = new Rect(text.TranslatePoint(default, window)!.Value, text.Bounds.Size);
+            foreach (var a in text.GetVisualAncestors().OfType<Control>().Where(a => a.ClipToBounds)) area = area.Intersect(new Rect(a.TranslatePoint(default, window)!.Value, a.Bounds.Size));
+            area = area.Intersect(new Rect(0, 0, frame.Size.Width, frame.Size.Height));
+            if (area.Width < 3 || area.Height < 6) continue;
+            // Der Hintergrund ist die häufigste Farbe hinter dem Text.
+            var pixels = new Dictionary<uint, int>();
+            for (var y = (int)area.Y; y < (int)area.Bottom; y++)
+                for (var x = (int)area.X; x < (int)area.Right; x++)
+                    if (((uint*)(frame.Address + y * frame.RowBytes))[x] is var p) pixels[p] = pixels.GetValueOrDefault(p) + 1;
+            var most = pixels.MaxBy(p => p.Value).Key;
+            var (first, green, third) = ((byte)most, (byte)(most >> 8), (byte)(most >> 16));
+            var back = frame.Format == Avalonia.Platform.PixelFormat.Bgra8888 ? Color.FromRgb(third, green, first) : Color.FromRgb(first, green, third);
+            var brush = (ISolidColorBrush)text.Foreground!;
+            var opacity = brush.Opacity * brush.Color.A / 255 * text.GetSelfAndVisualAncestors().OfType<Visual>().Aggregate(1.0, (o, v) => o * v.Opacity);
+            byte Over(byte a, byte b) => (byte)(b + (a - b) * opacity);
+            if (opacity == 0) continue;
+            var ratio = Look.Ratio(Color.FromRgb(Over(brush.Color.R, back.R), Over(brush.Color.G, back.G), Over(brush.Color.B, back.B)), back);
+            if (ratio < least) problems.Add($"Kontrast {ratio:0.0} statt {least}: „{text.Text}“");
+        }
+        return problems;
+    }
+
+    private Task InEveryWindow(Func<string, Window, IEnumerable<string>> check, Action? before = null) => _stage.Session.Dispatch(async () =>
+    {
+        var problems = new List<string>();
+        async Task Check(string name, Window window)
+        {
+            await Task.Delay(150);
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            problems.AddRange(check(name, window));
+        }
+        async Task Open(string name, Window window)
+        {
+            window.Show();
+            window.Activate();
+            await Check(name, window);
+            window.Close();
+        }
+        static Window Create(Type type, params object?[] arguments) => (Window)type.GetConstructors(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).First(c => c.GetParameters().Length == arguments.Length).Invoke(arguments);
+
+        try
+        {
+            var model = (MainModel)(await StartAsync()).DataContext!;
+            before?.Invoke();
+            var main = new MainWindow();
+            main.Show();
+            main.Activate();
+            await Check("Hauptfenster", main);
+            var tabs = main.GetVisualDescendants().OfType<TabControl>().ToList();
+            tabs[0].SelectedIndex = 1;
+            await Check("DVD", main);
+            main.GetVisualDescendants().OfType<TabControl>().Last().SelectedIndex = 1;
+            await Task.Delay(50);
+            foreach (var e in main.GetVisualDescendants().OfType<Expander>()) e.IsExpanded = true;
+            await Check("DVD-Einstellungen", main);
+            main.Hide();
+
+            var settings = new SettingsWindow(model.Settings.Clone());
+            settings.Show();
+            settings.Activate();
+            await Task.Delay(50);
+            var pages = settings.GetVisualDescendants().OfType<TabControl>().First();
+            for (var i = 0; i < pages.ItemCount; i++)
+            {
+                pages.SelectedIndex = i;
+                ((TabItem)pages.Items[i]!).Focus();
+                await Check($"Einstellungen, {((TabItem)pages.Items[i]!).Header}", settings);
+            }
+            settings.Close();
+
+            await Open("Sammlung", new CollectionWindow(model));
+            await Open("Alte Musik", Create(typeof(ImportWindow), model));
+            await Open("Sicherung", Create(typeof(BackupWindow), model, false));
+            await Open("Bearbeiten", new EditWindow(model, model.Collection!.Items.ToList()));
+            var list = Path.Combine(_stage.Folder, "nacharbeiten-test.json");
+            await File.WriteAllTextAsync(list, JsonSerializer.Serialize(new[] { new ReworkEntry { DiscId = "1", RecordPath = model.Collection.Items[0].RecordPath, MissingData = true }, new ReworkEntry { DiscId = "2", RecordPath = model.Collection.Items[0].RecordPath, Artist = "Anna Muster", Title = "Kleine Lieder", BadTracks = [2] } }));
+            await Open("Nacharbeiten", new ReworkWindow(new ReworkList(list)));
+        }
+        finally
+        {
+            Look.TextScale = 1;
+            Look.Apply(Application.Current!, Blue, null);
+        }
+        Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems.Distinct()));
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Liest die Demo-CD einmal ein, damit die Sammlung nicht leer ist.</summary>
+    private async Task<MainWindow> StartAsync()
+    {
+        if (_stage.Main is { } ready) return ready;
+        var path = Path.Combine(_stage.Folder, "einstellungen.json");
+        await File.WriteAllTextAsync(path, JsonSerializer.Serialize(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "Musik"), PlaySound = false }));
+        Set(nameof(Program.SettingsPath), path);
+        Set(nameof(Program.DemoMode), true);
+        Texts.Use("de");
+        var window = new MainWindow();
+        window.Show();
+        var model = (MainModel)window.DataContext!;
+        for (var i = 0; i < 300 && (model.Busy || model.Collection is not { Items.Count: > 0 }); i++) await Task.Delay(100);
+        Assert.True(model.Collection is { Items.Count: > 0 }, $"Die Demo-CD kam nicht in die Sammlung: {model.Status}");
+        return _stage.Main = window;
+    }
+
+    private static void Set(string property, object value) => typeof(Program).GetProperty(property)!.SetValue(null, value);
+}

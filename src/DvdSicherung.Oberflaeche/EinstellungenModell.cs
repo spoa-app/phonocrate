@@ -1,6 +1,10 @@
 namespace DvdSicherung.Oberflaeche;
 
-public sealed record Wahl(string Text, object Wert);
+public sealed record Wahl(string Text, object Wert)
+{
+    /// <summary>So lesen Bildschirmleseprogramme die Auswahl vor.</summary>
+    public override string ToString() => Text;
+}
 
 /// <summary>Entwurf der Einstellungen im Formular. Erst Speichern macht ihn wirksam.</summary>
 public sealed class EinstellungenModell : Beobachtbar

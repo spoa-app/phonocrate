@@ -28,6 +28,11 @@ public sealed class TrackRow(int number, string length) : Observable
     private double _fraction;
     public int Number => number;
     public string Length => length;
+    // Für Bildschirmleseprogramme, denn die Überschriften der Spalten gehören nicht zum Feld.
+    public string SelectName => T($"Titel {number} speichern");
+    public string TitleName => T($"Titel {number}");
+    public string ArtistName => T($"Künstler von Titel {number}");
+    public string ProgressName => T($"Fortschritt von Titel {number}");
     public string? RecordingId { get; set; }
     public int? OwnNumber { get; set; }
     public bool Selected { get => _selected; set => Set(ref _selected, value); }

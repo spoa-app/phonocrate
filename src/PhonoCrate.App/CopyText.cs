@@ -2,6 +2,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 
+using DvdSicherung.Oberflaeche;
+
 namespace PhonoCrate.App;
 
 public static class CopyText
@@ -15,6 +17,8 @@ public static class CopyText
         }
         var copy = new MenuItem { Header = T("Zeile kopieren") };
         copy.Click += async (_, _) => await CopyAsync();
+        // Derselbe Text beschreibt die Zeile auch für Bildschirmleseprogramme.
+        list.ContainerPrepared += (_, e) => { if (list.ItemsView.ElementAtOrDefault(e.Index) is { } item) Zugang.Benenne(e.Container, text(item)); };
         list.ContextMenu = new ContextMenu { Items = { copy } };
         list.KeyDown += async (_, e) =>
         {

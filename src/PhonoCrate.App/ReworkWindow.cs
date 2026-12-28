@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using PhonoCrate.Core;
+using DvdSicherung.Oberflaeche;
 
 namespace PhonoCrate.App;
 
@@ -21,6 +22,7 @@ public sealed class ReworkWindow : Window
         MinWidth = 480;
         MinHeight = 240;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Escape) Close(); };
         Content = new ScrollViewer { Margin = new Thickness(16), Content = _rows };
         Fill();
     }
@@ -42,12 +44,13 @@ public sealed class ReworkWindow : Window
             if (entry.BadTracks.Count > 0)
                 todo.Add(T($"Titel {string.Join(", ", entry.BadTracks)} unsicher. Reinige die CD und leg sie wieder ein, nur diese Titel werden neu gelesen."));
         }
+        var album = entry.MissingData ? T($"Unbekannte CD, eingelesen am {entry.AddedAt:dd.MM.yyyy} um {entry.AddedAt:HH:mm} Uhr") : $"{entry.Artist} – {entry.Title}";
         var text = new StackPanel
         {
             Spacing = 2, VerticalAlignment = VerticalAlignment.Center,
             Children =
             {
-                new SelectableTextBlock { Text = entry.MissingData ? T($"Unbekannte CD, eingelesen am {entry.AddedAt:dd.MM.yyyy} um {entry.AddedAt:HH:mm} Uhr") : $"{entry.Artist} – {entry.Title}", FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
+                new SelectableTextBlock { Text = album, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
                 new SelectableTextBlock { Text = string.Join(" ", todo), TextWrapping = TextWrapping.Wrap },
                 new SelectableTextBlock { Text = Path.GetDirectoryName(entry.RecordPath), Classes = { "hint" } },
             },
@@ -62,6 +65,9 @@ public sealed class ReworkWindow : Window
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
             Fill();
         };
+        // Mehrere gleiche Knöpfe untereinander lassen sich sonst nicht unterscheiden.
+        Zugang.Benenne(open, $"{open.Content}: {album}");
+        Zugang.Benenne(remove, $"{remove.Content}: {album}");
         var buttons = new StackPanel { Spacing = 6, VerticalAlignment = VerticalAlignment.Center, Children = { open, remove } };
         Grid.SetColumn(buttons, 1);
         return new Grid { ColumnDefinitions = new ColumnDefinitions("*,190"), ColumnSpacing = 16, Children = { text, buttons } };

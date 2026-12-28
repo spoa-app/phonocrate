@@ -70,6 +70,12 @@ public sealed class BackupWindow : Window
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _cancel, _verify, _run } };
         Grid.SetColumn(buttons, 1);
         var bottom = new StackPanel { Margin = new Thickness(0, 12, 0, 0), Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 12, Children = { _status, buttons } }, _bar } };
+        Zugang.Benenne(_target, player ? T("Musikordner des Players") : T("Sicherung in diesem Ordner"));
+        Zugang.Benenne(_list, T("Vorschau"));
+        Zugang.Benenne(_bar, T("Fortschritt"));
+        Zugang.Meldung(_status);
+        Zugang.Meldung(_warning);
+        Zugang.Reihenfolge(header, _list, bottom);
         DockPanel.SetDock(header, Dock.Top);
         DockPanel.SetDock(bottom, Dock.Bottom);
         Content = new DockPanel { Margin = new Thickness(16), Children = { header, bottom, _list } };

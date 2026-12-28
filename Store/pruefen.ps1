@@ -18,6 +18,8 @@ if (Test-Path $umgeleitet) { throw 'Einstellungen landen im privaten Bereich des
 
 # Liest das Inhaltsverzeichnis der Scheibe mit denselben Aufrufen wie Drives.cs, im Umfeld des Pakets.
 Stop-Process -Id $prozess.Id -Force
+Start-Sleep 2
+& "$PSScriptRoot\zugang.ps1" "shell:AppsFolder\$($app.PackageFamilyName)!PhonoCrate"
 Mount-DiskImage $Iso | Out-Null
 Start-Sleep 5
 Get-Volume | Where-Object DriveType -eq CD-ROM | Format-Table DriveLetter, FileSystemLabel, Size | Out-String

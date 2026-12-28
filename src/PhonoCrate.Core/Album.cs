@@ -32,6 +32,8 @@ public sealed class AlbumInfo
     public string Source { get; set; } = "";
     /// <summary>Kurze Beschreibung für die Auswahl, wenn mehrere Ausgaben passen.</summary>
     public string Description { get; set; } = "";
+    /// <summary>So lesen Bildschirmleseprogramme die Auswahl der Editionen vor.</summary>
+    public override string ToString() => Description;
     public Numbering Numbering { get; set; }
     public Match Match { get; set; }
     public List<TrackInfo> Tracks { get; set; } = [];

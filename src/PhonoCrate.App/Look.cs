@@ -1,0 +1,173 @@
+using System.Runtime.InteropServices;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Platform;
+using Avalonia.Styling;
+using Avalonia.Themes.Fluent;
+using Microsoft.Win32;
+
+namespace PhonoCrate.App;
+
+/// <summary>Lesbare Farben, auch mit den Kontrastdesigns von Windows, und die Textgröße aus den Windows-Einstellungen.</summary>
+public static class Look
+{
+    /// <summary>Die Farben eines Kontrastdesigns.</summary>
+    public sealed record Contrast(Color Window, Color Text, Color Highlight, Color HighlightText, Color Button, Color ButtonText, Color Disabled);
+
+    private static ResourceDictionary? _own;
+    private static Styles? _borders;
+
+    /// <summary>Textgröße in Windows, 1 bis 2,25.</summary>
+    public static double TextScale { get; set; } = 1;
+
+    public static void Start(Application app)
+    {
+        if (OperatingSystem.IsWindows() && Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Accessibility", "TextScaleFactor", null) is int percent) TextScale = Math.Clamp(percent / 100.0, 1, 2.25);
+        if (app.PlatformSettings is { } platform)
+        {
+            Apply(app, platform.GetColorValues());
+            platform.ColorValuesChanged += (_, values) => Apply(app, values);
+        }
+        Window.WindowOpenedEvent.AddClassHandler<Window>((w, _) => Enlarge(w));
+    }
+
+    private static void Apply(Application app, PlatformColorValues values) =>
+        Apply(app, values.AccentColor1, values.ContrastPreference == ColorContrastPreference.High && OperatingSystem.IsWindows() ? FromWindows() : null);
+
+    /// <param name="contrast">Null für die normalen Farben.</param>
+    public static void Apply(Application app, Color accent, Contrast? contrast)
+    {
+        if (_own != null) app.Resources.MergedDictionaries.Remove(_own);
+        if (_borders != null) app.Styles.Remove(_borders);
+        (_own, _borders) = (new ResourceDictionary(), null);
+        _own["TipFontSize"] = 12 * TextScale;
+        var palettes = app.Styles.OfType<FluentTheme>().First().Palettes;
+        palettes.Clear();
+        if (contrast == null)
+        {
+            app.RequestedThemeVariant = ThemeVariant.Default;
+            _own["HintOpacity"] = 0.75;
+            foreach (var (variant, text) in new[] { (ThemeVariant.Light, Color.FromRgb(90, 90, 90)), (ThemeVariant.Dark, Color.FromRgb(175, 175, 175)) })
+                _own.ThemeDictionaries[variant] = Fill(new ResourceDictionary(), ["TextControlPlaceholderForeground", "ComboBoxPlaceHolderForeground"], text);
+            // Weiße Schrift auf der Akzentfarbe von Windows ist oft zu schwach, deshalb die Farbe abdunkeln, bis es reicht.
+            while (Ratio(accent, Colors.White) < 5) accent = Mix(accent, Colors.Black, 0.05);
+            Pair(["AccentButton", "ToggleButton*Checked"], accent, Colors.White, accent);
+            foreach (var state in new[] { "PointerOver", "Pressed" })
+            {
+                var darker = Mix(accent, Colors.Black, state == "Pressed" ? 0.3 : 0.15);
+                Pair([$"AccentButton*{state}", $"ToggleButton*Checked{state}"], darker, Colors.White, darker);
+            }
+        }
+        else UseContrast(app, palettes, contrast);
+        app.Resources.MergedDictionaries.Add(_own);
+        if (_borders != null) app.Styles.Add(_borders);
+    }
+
+    private static void UseContrast(Application app, IDictionary<ThemeVariant, ColorPaletteResources> palettes, Contrast c)
+    {
+        var variant = Light(c.Window) > 0.5 ? ThemeVariant.Light : ThemeVariant.Dark;
+        app.RequestedThemeVariant = variant;
+        palettes[variant] = new ColorPaletteResources
+        {
+            Accent = c.Highlight, RegionColor = c.Window, ErrorText = c.Text,
+            BaseHigh = c.Text, BaseMediumHigh = c.Text, BaseMedium = c.Text, BaseMediumLow = c.Disabled, BaseLow = c.Window,
+            AltHigh = c.Window, AltMediumHigh = c.Window, AltMedium = c.Window, AltMediumLow = c.Window, AltLow = c.Window,
+            ListLow = c.Window, ListMedium = c.Window,
+            ChromeHigh = c.Text, ChromeMedium = c.Window, ChromeMediumLow = c.Window, ChromeLow = c.Window, ChromeAltLow = c.Text,
+            ChromeDisabledHigh = c.Disabled, ChromeDisabledLow = c.Disabled, ChromeGray = c.Disabled, ChromeWhite = c.HighlightText,
+            ChromeBlackHigh = c.Window, ChromeBlackMedium = c.Window, ChromeBlackMediumLow = c.Window, ChromeBlackLow = c.Window,
+        };
+        _own!["HintOpacity"] = 1.0;
+        Fill(_own, ["TextControlPlaceholderForeground", "ComboBoxPlaceHolderForeground"], c.Text);
+        _own["ButtonBorderThemeThickness"] = _own["ToggleButtonBorderThemeThickness"] = new Thickness(1);
+        Pair(["Button", "AccentButton", "ToggleButton"], c.Button, c.ButtonText, c.ButtonText);
+        Pair(["Button*Disabled", "AccentButton*Disabled", "ToggleButton*Disabled", "ToggleButton*CheckedDisabled", "ComboBox*Disabled", "TextControl*Disabled"], c.Window, c.Disabled, c.Disabled);
+        Pair(["ComboBox", "ComboBoxItem", "TextControl", "TextControl*PointerOver", "TextControl*Focused"], c.Window, c.Text, c.Text);
+        // Was gewählt ist oder unter der Maus liegt, bekommt immer das Farbpaar für Hervorgehobenes.
+        Pair(["Button*PointerOver", "Button*Pressed", "AccentButton*PointerOver", "AccentButton*Pressed", "ToggleButton*PointerOver", "ToggleButton*Pressed",
+            "ToggleButton*Checked", "ToggleButton*CheckedPointerOver", "ToggleButton*CheckedPressed", "ComboBox*PointerOver", "ComboBox*Pressed",
+            "ComboBoxItem*PointerOver", "ComboBoxItem*Pressed", "ComboBoxItem*Selected", "ComboBoxItem*SelectedPointerOver", "ComboBoxItem*SelectedPressed",
+            "MenuFlyoutItem*PointerOver", "MenuFlyoutItem*Pressed"], c.Highlight, c.HighlightText, c.HighlightText);
+        Fill(_own, ["SliderTrackFill", "SliderThumbBackground"], c.Text);
+        foreach (var state in new[] { "Unselected", "UnselectedPointerOver", "UnselectedPressed" }) _own[$"TabItemHeaderForeground{state}"] = new SolidColorBrush(c.Text);
+
+        _borders = [];
+        Style List(Func<Selector?, Selector> state) => new(x => state(x.OfType<ListBoxItem>()).Template().OfType<Avalonia.Controls.Presenters.ContentPresenter>())
+        {
+            Setters = { new Setter(Avalonia.Controls.Presenters.ContentPresenter.BackgroundProperty, new SolidColorBrush(c.Highlight)), new Setter(Avalonia.Controls.Presenters.ContentPresenter.ForegroundProperty, new SolidColorBrush(c.HighlightText)) },
+        };
+        _borders.Add(List(x => x!.Class(":selected")));
+        _borders.Add(List(x => x!.Class(":pointerover")));
+        _borders.Add(new Style(x => x.OfType<ProgressBar>()) { Setters = { new Setter(ProgressBar.BorderBrushProperty, new SolidColorBrush(c.Text)), new Setter(ProgressBar.BorderThicknessProperty, new Thickness(1)), new Setter(ProgressBar.MinHeightProperty, 8.0) } });
+    }
+
+    /// <summary>„Button*Pressed“ steht für ButtonBackgroundPressed, ButtonForegroundPressed und ButtonBorderBrushPressed.</summary>
+    private static void Pair(string[] names, Color background, Color text, Color border)
+    {
+        foreach (var name in names)
+        {
+            var (control, state) = name.Split('*') is [var a, var b] ? (a, b) : (name, "");
+            _own![$"{control}Background{state}"] = new SolidColorBrush(background);
+            _own[$"{control}Foreground{state}"] = new SolidColorBrush(text);
+            _own[$"{control}BorderBrush{state}"] = new SolidColorBrush(border);
+        }
+    }
+
+    private static ResourceDictionary Fill(ResourceDictionary target, string[] names, Color color)
+    {
+        foreach (var name in names)
+            foreach (var state in new[] { "", "PointerOver", "Pressed", "Focused", "FocusedPressed" }) target[name + state] = new SolidColorBrush(color);
+        return target;
+    }
+
+    private static Color Mix(Color a, Color b, double part) => Color.FromRgb((byte)(a.R + (b.R - a.R) * part), (byte)(a.G + (b.G - a.G) * part), (byte)(a.B + (b.B - a.B) * part));
+
+    /// <summary>Helligkeit nach WCAG.</summary>
+    private static double Light(Color c)
+    {
+        static double Part(byte v) => v / 255.0 is var x && x <= 0.04045 ? x / 12.92 : Math.Pow((x + 0.055) / 1.055, 2.4);
+        return 0.2126 * Part(c.R) + 0.7152 * Part(c.G) + 0.0722 * Part(c.B);
+    }
+
+    /// <summary>Kontrast nach WCAG, 1 bis 21. Für Text sind mindestens 4,5 gefordert.</summary>
+    public static double Ratio(Color a, Color b) => (Math.Max(Light(a), Light(b)) + 0.05) / (Math.Min(Light(a), Light(b)) + 0.05);
+
+    [DllImport("user32.dll")]
+    private static extern uint GetSysColor(int index);
+
+    private static Contrast FromWindows()
+    {
+        static Color Get(int index) => GetSysColor(index) is var c ? Color.FromRgb((byte)c, (byte)(c >> 8), (byte)(c >> 16)) : default;
+        return new(Get(5), Get(8), Get(13), Get(14), Get(15), Get(18), Get(17));
+    }
+
+    /// <summary>Vergrößert den Inhalt wie in Windows eingestellt. Passt er nicht mehr auf den Bildschirm, lässt er sich rollen.</summary>
+    private static void Enlarge(Window window)
+    {
+        if (TextScale <= 1 || window.Content is not Control content) return;
+        var scale = TextScale;
+        var least = new Size(window.MinWidth, window.MinHeight);
+        var screen = window.Screens.ScreenFromWindow(window) is { } s ? s.WorkingArea.Size.ToSize(s.Scaling) : new Size(1920, 1040);
+        window.Content = null;
+        var scroll = new ScrollViewer
+        {
+            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+            Content = new LayoutTransformControl { LayoutTransform = new ScaleTransform(scale, scale), Child = content },
+        };
+        window.Content = scroll;
+        if (window.SizeToContent != SizeToContent.Manual) return;
+        void Fit()
+        {
+            var margin = content.Margin;
+            content.Width = Math.Max(least.Width, (window.ClientSize.Width - 2) / scale) - margin.Left - margin.Right;
+            content.Height = Math.Max(least.Height, (window.ClientSize.Height - 2) / scale) - margin.Top - margin.Bottom;
+        }
+        window.MinWidth = Math.Min(least.Width * scale, screen.Width * 0.6);
+        window.MinHeight = Math.Min(least.Height * scale, screen.Height * 0.6);
+        window.Width = Math.Min(window.Width * scale, screen.Width * 0.95);
+        window.Height = Math.Min(window.Height * scale, screen.Height * 0.9);
+        window.PropertyChanged += (_, e) => { if (e.Property == TopLevel.ClientSizeProperty) Fit(); };
+        Fit();
+    }
+}

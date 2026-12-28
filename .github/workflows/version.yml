@@ -22,6 +22,7 @@ jobs:
           dotnet-version: 10.0.x
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
       - run: dotnet test tests/PhonoCrate.Tests
+      - run: dotnet test tests/PhonoCrate.App.Tests
       - run: dotnet test tests/DvdSicherung.Tests
 
   bereitstellen:

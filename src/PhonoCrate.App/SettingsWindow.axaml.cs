@@ -19,6 +19,7 @@ public partial class SettingsWindow : Window
         _settings = settings;
         DataContext = settings;
         InitializeComponent();
+        Zugang.Beschrifte(this);
         TargetBox.PlaceholderText = new Settings().EffectiveTargetFolder;
         DatabaseBox.PlaceholderText = Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath));
         _databaseFolder = settings.DatabaseFolder;
