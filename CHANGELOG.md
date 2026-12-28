@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.17.2 (28.12.2026)
+
+- Neu: PhonoCrate hat ein eigenes Symbol, eine CD in der Kiste.
+
 ## 0.17.1 (28.12.2026)
 
 - Neu: Ein eigenes Cover darf auch im Format WebP sein, wie es Browser oft speichern. Es wird als JPG abgelegt.
