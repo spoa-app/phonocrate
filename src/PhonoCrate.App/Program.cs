@@ -83,7 +83,12 @@ public static class Program
 
 public sealed class App : Application
 {
-    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+        Zugang.Einrichten();
+        Look.Start(this);
+    }
 
     public override void OnFrameworkInitializationCompleted()
     {

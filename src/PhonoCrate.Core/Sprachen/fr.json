@@ -823,5 +823,13 @@
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indique le genre avec « Modifier », aussi pour plusieurs albums à la fois.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "L'artiste et les titres manquent encore. Sélectionne le CD et clique sur « Retaguer ».",
  "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Au moins un titre n'a pas pu être lu de façon fiable. Nettoie le CD et insère-le de nouveau.",
- "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Choisis une image au format JPG, PNG, GIF ou WebP."
+ "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Choisis une image au format JPG, PNG, GIF ou WebP.",
+ "Titel {0} speichern": "Enregistrer le titre {0}",
+ "Fortschritt von Titel {0}": "Progression du titre {0}",
+ "Fortschritt": "Progression",
+ "Ansicht": "Affichage",
+ "Jahr bis": "Année jusqu’à",
+ "Formate mit Verlust": "Formats avec perte",
+ "Anzeigen": "Afficher",
+ "Neue DVDs sofort sichern": "Sauvegarder aussitôt les nouveaux DVD"
 }

@@ -120,6 +120,13 @@ public sealed class CollectionWindow : Window
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _inventory, _covers, _folder, _retag, _edit } };
         Grid.SetColumn(buttons, 1);
         var bottom = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(0, 12, 0, 0), Children = { _summary, buttons } };
+        Zugang.Benenne(_search, _search.PlaceholderText);
+        Zugang.Benenne(_view, T("Ansicht"));
+        Zugang.Benenne(_from, T("Jahr von"));
+        Zugang.Benenne(_to, T("Jahr bis"));
+        Zugang.Benenne(_list, T("Sammlung"));
+        Zugang.Meldung(_summary);
+        Zugang.Reihenfolge(top, _list, bottom);
         DockPanel.SetDock(top, Dock.Top);
         DockPanel.SetDock(bottom, Dock.Bottom);
         Content = new DockPanel { Margin = new Thickness(16), Children = { top, bottom, _list } };

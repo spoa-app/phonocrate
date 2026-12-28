@@ -1,4 +1,4 @@
-# PhonoCrate 0.17.2
+# PhonoCrate 0.18.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -254,6 +254,14 @@ Die Prüfsummen deiner Kopie stehen in `cd-info.json` und im Protokoll. Schon ge
 
 AccurateRip ist nicht eingebaut, weil dafür eine Genehmigung der Betreiber nötig ist.
 
+## Tastatur, Sprachausgabe und große Schrift
+
+- Alles lässt sich ohne Maus bedienen. Die Tabulatortaste geht von Feld zu Feld, in Listen und Reitern helfen die Pfeiltasten, die Leertaste drückt Knöpfe und setzt Häkchen.
+- Felder, Listen und Fortschrittsbalken haben Namen für Bildschirmleseprogramme wie die Windows-Sprachausgabe oder NVDA. Meldungen werden vorgelesen, sobald sie erscheinen.
+- PhonoCrate übernimmt die Kontrastdesigns von Windows und die Textgröße aus den Windows-Einstellungen unter „Barrierefreiheit“. Eine neue Textgröße gilt nach einem Neustart des Programms.
+
+Mit einem Bildschirmleseprogramm ausprobiert hat das noch niemand. Wenn du eins benutzt, freuen wir uns über eine Rückmeldung auf GitHub.
+
 ## Wenn etwas klemmt
 
 Meldungen kannst du mit der Maus markieren und mit Strg+C kopieren, Zeilen in Listen auch per Rechtsklick. **Angaben kopieren** im Hauptfenster legt alles zur eingelegten CD in die Zwischenablage.
@@ -266,6 +274,7 @@ Meldungen kannst du mit der Maus markieren und mit Strg+C kopieren, Zeilen in Li
 Der Quellcode liegt auf [GitHub](https://github.com/spoa-app/phonocrate). Mit dem .NET-10-SDK:
 
     dotnet test tests/PhonoCrate.Tests
+    dotnet test tests/PhonoCrate.App.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
 
 Die Tests brauchen ffmpeg.

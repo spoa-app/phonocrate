@@ -8,15 +8,16 @@
     <Style Selector="Grid.row > ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch" /></Style>
     <Style Selector="NumericUpDown"><Setter Property="FormatString" Value="0" /></Style>
   </Window.Styles>
-  <DockPanel Margin="16">
-    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
+  <DockPanel Margin="16" KeyboardNavigation.TabNavigation="Local">
+    <Grid DockPanel.Dock="Bottom" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
       <Button Content="{d:T 'Standardwerte'}" Click="Reset" />
-      <SelectableTextBlock x:Name="Problem" Grid.Column="1" Margin="12,0" VerticalAlignment="Center" TextWrapping="Wrap" />
+      <SelectableTextBlock x:Name="Problem" AutomationProperties.LiveSetting="Assertive" Grid.Column="1" Margin="12,0" VerticalAlignment="Center" TextWrapping="Wrap" />
       <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
         <Button Content="{d:T 'Abbrechen'}" Click="Cancel" IsCancel="True" />
         <Button Content="{d:T 'Übernehmen'}" Classes="accent" Click="Accept" IsDefault="True" />
       </StackPanel>
     </Grid>
+    <Panel KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
     <TabControl>
       <TabItem Header="{d:T 'Ausgabe'}">
         <ScrollViewer><StackPanel Classes="page">
@@ -118,9 +119,9 @@
       <TabItem x:Name="UpdatesTab" Header="{d:T 'Updates'}">
         <ScrollViewer><StackPanel Classes="page">
           <TextBlock Text="PhonoCrate" FontWeight="SemiBold" />
-          <SelectableTextBlock x:Name="AppState" TextWrapping="Wrap" />
+          <SelectableTextBlock x:Name="AppState" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
           <SelectableTextBlock x:Name="AppNotes" TextWrapping="Wrap" IsVisible="False" />
-          <ProgressBar x:Name="AppBar" Maximum="1" IsVisible="False" />
+          <ProgressBar x:Name="AppBar" AutomationProperties.Name="{d:T 'Fortschritt'}" Maximum="1" IsVisible="False" />
           <WrapPanel ItemSpacing="8" LineSpacing="8">
             <Button x:Name="AppInstall" Classes="accent" IsVisible="False" Click="InstallApp" />
             <Button x:Name="AppRestart" Classes="accent" IsVisible="False" Content="{d:T 'Jetzt neu starten'}" Click="RestartApp" />
@@ -129,8 +130,8 @@
           <CheckBox Content="{d:T 'Beim Start nach neuen Versionen sehen'}" IsChecked="{Binding CheckForUpdates}" />
           <TextBlock Text="ffmpeg" FontWeight="SemiBold" />
           <TextBlock TextWrapping="Wrap" Text="{d:T 'Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.'}" />
-          <SelectableTextBlock x:Name="FfmpegState" TextWrapping="Wrap" />
-          <ProgressBar x:Name="FfmpegBar" Maximum="1" IsVisible="False" />
+          <SelectableTextBlock x:Name="FfmpegState" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
+          <ProgressBar x:Name="FfmpegBar" AutomationProperties.Name="{d:T 'Fortschritt'}" Maximum="1" IsVisible="False" />
           <WrapPanel ItemSpacing="8" LineSpacing="8">
             <Button x:Name="FfmpegLoad" Content="{d:T 'Herunterladen (39 MB)'}" Click="LoadFfmpeg" />
             <Button Content="{d:T 'Andere ffmpeg.exe wählen'}" Click="ChooseFfmpeg" />
@@ -142,7 +143,7 @@
       <TabItem Header="{d:T 'Hilfe und Info'}">
         <ScrollViewer><StackPanel Classes="page">
           <SelectableTextBlock x:Name="VersionText" FontSize="18" FontWeight="SemiBold" />
-          <SelectableTextBlock x:Name="PathText" TextWrapping="Wrap" FontSize="12" Opacity="0.7" />
+          <SelectableTextBlock x:Name="PathText" Classes="hint" />
           <Button Content="{d:T 'Anleitung öffnen'}" Click="OpenManual" />
           <Expander Header="{d:T 'Was ist neu?'}" HorizontalAlignment="Stretch">
             <SelectableTextBlock x:Name="ChangesText" TextWrapping="Wrap" />
@@ -176,5 +177,6 @@
         </StackPanel></ScrollViewer>
       </TabItem>
     </TabControl>
+    </Panel>
   </DockPanel>
 </Window>

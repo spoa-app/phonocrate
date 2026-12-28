@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.18.0 (28.12.2026)
+
+- Neu: Felder, Listen, Knöpfe und Fortschrittsbalken haben Namen für Bildschirmleseprogramme, und Meldungen werden vorgelesen.
+- Neu: PhonoCrate übernimmt die Kontrastdesigns und die Textgröße von Windows.
+- Verbessert: Die Tabulatortaste geht jedes Fenster von oben nach unten durch, die Knöpfe am unteren Rand kommen zuletzt.
+- Verbessert: Beispieltexte in leeren Feldern und die Schrift auf farbigen Knöpfen sind besser zu lesen.
+
 ## 0.17.2 (28.12.2026)
 
 - Neu: PhonoCrate hat ein eigenes Symbol, eine CD in der Kiste.

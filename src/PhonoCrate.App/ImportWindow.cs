@@ -43,6 +43,7 @@ public sealed class ImportWindow : Window
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         public ImportAlbum Album => album;
+        public bool CanSelect => album.State is ImportState.Ready or ImportState.Unclear or ImportState.Failed;
         public bool Selected { get => album.Selected; set { album.Selected = value; PropertyChanged?.Invoke(this, new(nameof(Selected))); changed(); } }
     }
 
@@ -122,6 +123,22 @@ public sealed class ImportWindow : Window
         var target = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(0, 8, 0, 0), Children = { targetLabel, _target, _browseTarget } };
         var header = new StackPanel { Children = { new TextBlock { Text = T("Alte Musikordner"), Margin = new Thickness(0, 0, 0, 4) }, top, target, options, _missing } };
         _list.Margin = new Thickness(0, 8, 0, 0);
+        Zugang.Benenne(_sources, T("Alte Musikordner"));
+        Zugang.Benenne(_target, T("Ziel (Sammlung)"));
+        Zugang.Benenne(_browseTarget, $"{_browseTarget.Content}: {T("Ziel (Sammlung)")}");
+        Zugang.Benenne(_lossy, T("Formate mit Verlust"));
+        Zugang.Benenne(_filter, T("Anzeigen"));
+        Zugang.Benenne(_list, T("Vorschau"));
+        Zugang.Benenne(_bar, T("Fortschritt"));
+        Zugang.Meldung(_status);
+        Zugang.Reihenfolge(header, _list, bottom);
+        // Die Leertaste schaltet das Häkchen der gewählten Zeile um, ohne dass der Fokus in die Zeile muss.
+        _list.KeyDown += (_, e) =>
+        {
+            if (e.Key != Avalonia.Input.Key.Space || e.Source is CheckBox || _list.SelectedItem is not Row { CanSelect: true } row) return;
+            row.Selected = !row.Selected;
+            e.Handled = true;
+        };
         DockPanel.SetDock(header, Dock.Top);
         DockPanel.SetDock(bottom, Dock.Bottom);
         Content = new DockPanel { Margin = new Thickness(16), Children = { header, bottom, _list } };
@@ -311,10 +328,11 @@ public sealed class ImportWindow : Window
     private static Grid View(Row row)
     {
         var a = row.Album;
-        var check = new CheckBox { VerticalAlignment = VerticalAlignment.Top, IsEnabled = a.State is ImportState.Ready or ImportState.Unclear or ImportState.Failed, DataContext = row };
+        var check = new CheckBox { VerticalAlignment = VerticalAlignment.Top, IsEnabled = row.CanSelect, DataContext = row };
         check.Bind(CheckBox.IsCheckedProperty, new ReflectionBinding(nameof(Row.Selected)) { Mode = BindingMode.TwoWay });
         var name = a.Album.IsUnknown ? T("Unbekanntes Album")
             : $"{a.Album.Artist} – {a.Album.Title}{(a.Album.Year != "" ? $" ({a.Album.Year})" : "")}{(a.Album.DiscCount > 1 ? T($", CD {a.Album.DiscNumber} von {a.Album.DiscCount}") : "")}";
+        Zugang.Benenne(check, name);
         var text = new StackPanel { Spacing = 2 };
         text.Children.Add(new TextBlock { Text = name, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
         text.Children.Add(new TextBlock { Text = T($"{a.Tracks.Count} Titel, {a.Formats}, {Importer.Describe(a.State)}{(a.Note != "" ? $". {a.Note}" : "")}"), TextWrapping = TextWrapping.Wrap });
