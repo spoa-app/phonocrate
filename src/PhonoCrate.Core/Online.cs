@@ -12,6 +12,8 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
     public static readonly string Version = "0.17.0";
+    /// <summary>Die Fassung aus dem Microsoft Store fragt iTunes nicht ab, weil Apple die Cover nur zur Werbung freigibt.</summary>
+    public static bool ItunesAllowed { get; set; } = true;
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
 
@@ -423,6 +425,4 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadAsByteArrayAsync(ct);
     }
-}    /// <summary>Die Fassung aus dem Microsoft Store fragt iTunes nicht ab, weil Apple die Cover nur zur Werbung freigibt.</summary>
-    public static bool ItunesAllowed { get; set; } = true;
-
+}
