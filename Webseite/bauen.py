@@ -3,8 +3,7 @@
 
     python3 Webseite/bauen.py AUSGABE VERSION [--entwurf]
 
-Der Anbieter steht als JSON in der Umgebungsvariable WEB_ANBIETER, bei GitHub ein Secret, damit er nicht im Quellcode landet: {"name": "…", "anschrift": ["…", "…"], "kontakt": ["…"],
-"hoster": "Firma, Ort", "protokolltage": 7}. Die letzten beiden braucht die Datenschutzseite.
+Der Anbieter steht als JSON in der Umgebungsvariable WEB_ANBIETER, bei GitHub ein Secret, damit er nicht im Quellcode landet: {"name": "…", "anschrift": ["…", "…"], "mail": "…"}.
 Fehlt sie, bricht der Bau ab, damit die Seite nie ohne Impressum online geht. --entwurf baut sie trotzdem.
 """
 import html, json, os, pathlib, re, shutil, sys
@@ -27,7 +26,7 @@ def bauen(aus, version, entwurf):
         if T[l].keys() != T["de"].keys(): sys.exit(f"{l}.json: andere Schlüssel als de.json: {T[l].keys() ^ T['de'].keys()}")
     betreiber = json.loads(os.environ.get("WEB_ANBIETER") or "null")
     if not betreiber and not entwurf: sys.exit("WEB_ANBIETER fehlt: Ohne Impressum wird nicht gebaut.")
-    if betreiber and (fehlt := [k for k in ("name", "anschrift", "kontakt", "hoster", "protokolltage") if not betreiber.get(k)]): sys.exit(f"WEB_ANBIETER: Es fehlt {', '.join(fehlt)}.")
+    if betreiber and (fehlt := [k for k in ("name", "anschrift", "mail") if not betreiber.get(k)]): sys.exit(f"WEB_ANBIETER: Es fehlt {', '.join(fehlt)}.")
     shutil.copytree(HIER / "statisch", aus, dirs_exist_ok=True)
     # Die Vorschau hat keinen Server, der Ordnern ihre index.html zuordnet.
     index = "index.html" if entwurf else ""
@@ -46,13 +45,14 @@ def bauen(aus, version, entwurf):
                 titel = t["ds"][0]
                 ersatz = {"github": link("https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", e(t["github"])),
                           "impressum": link(zu(l, "impressum"), e(t["impressum"])), "programm": link(programm, e(t["programmdatenschutz"])),
-                          "hoster": e(betreiber["hoster"]) if betreiber else "…", "tage": betreiber["protokolltage"] if betreiber else "…"}
+                          "hoster": link("https://all-inkl.com/datenschutzinformationen/", "ALL-INKL.COM – Neue Medien Münnich") + ", Hauptstraße 68, 02742 Friedersdorf"}
                 inhalt = "".join((f"<h2>{e(h)}</h2>" if h else "") + f"<p>{e(p).format(**ersatz)}</p>" for h, p in t["ds"][1])
             else:
                 titel = t["imp"][0]
-                b = betreiber or {"name": "", "anschrift": [], "kontakt": []}
-                inhalt = (f'<h2>{e(t["imp"][1])}</h2><p>{"<br>".join(map(e, [b["name"], *b["anschrift"]]))}</p><h2>{e(t["imp"][2])}</h2><p>{"<br>".join(map(e, b["kontakt"]))}</p>'
-                          if betreiber else f'<p class="hinweis">{e(t["fehlt"])}</p>')
+                _, gesetz, kontakt, melden, mehr = t["imp"]
+                wer = (f'<p>{"<br>".join(map(e, [betreiber["name"], *betreiber["anschrift"]]))}</p>', f'<p>{link("mailto:" + betreiber["mail"], e(betreiber["mail"]))}</p>') if betreiber else (f'<p class="hinweis">{e(t["fehlt"])}</p>', "")
+                inhalt = (f"<h2>{e(gesetz)}</h2>{wer[0]}<h2>{e(kontakt)}</h2>{wer[1]}<p>{e(melden).format(github=link(GIT + '/issues', 'GitHub'))}</p>"
+                          + "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in mehr))
             if s != "start": inhalt = f'<header class="band kopf">{oben}<h1>{e(titel)}</h1></header><main class="band text">{inhalt}</main>'
             fuss = [(zu(l, x), t[x]) for x in SEITEN if x != s] + [(ANLEITUNG[l], t["anleitung"]), (f"{GIT}/blob/main/CHANGELOG.md", t["aenderungen"]), (f"{GIT}/issues", t["fehler"]), (GIT, "GitHub")]
             inhalt += f'<footer class="band fuss"><ul>{"".join(f"<li>{link(z, e(x))}</li>" for z, x in fuss)}</ul><p>{e(t["lizenz"])}</p></footer>'
