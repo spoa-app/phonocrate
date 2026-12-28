@@ -57,7 +57,7 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
             order.Add(now);
         }
         // Von einer Gruppe aus Reitern oder Zeilen ist immer nur eine ein Halt, dazwischen führen die Pfeiltasten.
-        problems.AddRange(Interactive(window).Where(c => c is not (TabItem or ListBoxItem or ListBox) && c.IsEffectivelyEnabled && !order.Any(o => o == c || c.IsVisualAncestorOf(o))).Select(c => $"{name}: „{Name(c)}“ ist nicht erreichbar"));
+        problems.AddRange(Interactive(window).Where(c => c is not (TabItem or ListBoxItem or ListBox) && c.TemplatedParent is not ButtonSpinner && c.IsEffectivelyEnabled && !order.Any(o => o == c || c.IsVisualAncestorOf(o))).Select(c => $"{name}: „{Name(c)}“ ist nicht erreichbar"));
         // Die Knöpfe am unteren Rand kommen nach dem Inhalt.
         if (order.FindIndex(c => c is TabItem) is >= 0 and var tab) order = [.. order.Skip(tab), .. order.Take(tab)];
         if (order.FindIndex(c => c is Button b && b.Classes.Contains("accent")) is >= 0 and var end && order.Skip(end).Any(c => c is TextBox)) problems.Add($"{name}: „{Name(order[end])}“ kommt vor den Eingabefeldern");
@@ -85,7 +85,7 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
     private static string? Name(Control c) => ControlAutomationPeer.CreatePeerForElement(c).GetName();
 
     private static IEnumerable<Control> Interactive(Window window) => window.GetVisualDescendants().OfType<Control>()
-        .Where(c => c is not (ScrollViewer or SelectableTextBlock) && c is { Focusable: true, IsEffectivelyVisible: true } && (c.TemplatedParent == null || c is ListBoxItem or TextBox));
+        .Where(c => c is not (ScrollViewer or SelectableTextBlock) && c is { Focusable: true, IsEffectivelyVisible: true } && (c.TemplatedParent == null || c is ListBoxItem or TextBox || c.TemplatedParent is ButtonSpinner));
 
     private static unsafe IEnumerable<string> TooWeak(Window window, double least)
     {

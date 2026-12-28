@@ -8,6 +8,7 @@ Add-Type -Namespace Z -Name W -MemberDefinition @'
 [DllImport("user32.dll")] public static extern uint GetSysColor(int i);
 [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
 '@
+$maengel = @()
 $A = [System.Windows.Automation.AutomationElement]
 function Fenster {
   Start-Process $Start; Start-Sleep 12
@@ -19,9 +20,9 @@ function Fenster {
 function Elemente($f) { $f.FindAll('Descendants', [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.IsKeyboardFocusable } }
 function Pruefe($f, $wo) {
   $alle = @(Elemente $f); "${wo}: $($alle.Count) bedienbare Elemente"
-  $alle | ForEach-Object { "   $($_.Current.ControlType.ProgrammaticName -replace 'ControlType.') [$($_.Current.Name)]" } | Select-Object -First 40
+  $alle | ForEach-Object { "   $($_.Current.ControlType.ProgrammaticName -replace 'ControlType.') [$($_.Current.Name)]" } | Select-Object -First 45
   $ohne = @($alle | Where-Object { -not $_.Current.Name -and $_.Current.ControlType.ProgrammaticName -notmatch 'Window|Pane|Custom|Tab$|Text$|ScrollBar' })
-  if ($ohne.Count) { throw "${wo}: $($ohne.Count) Elemente ohne Namen" }
+  if ($ohne.Count) { $script:maengel += "${wo}: $($ohne.Count) Elemente ohne Namen" }
 }
 function Knopf($f, $muster) { Elemente $f | Where-Object { $_.Current.Name -match $muster -and $_.Current.ControlType.ProgrammaticName -match 'Button' } | Select-Object -First 1 }
 
@@ -49,3 +50,4 @@ Stop-Process -Id $f.Current.ProcessId -Force
 $hc.flags = 0; [void][Z.W]::Set(0x43, $hc.cb, [ref]$hc, 3)
 Remove-ItemProperty 'HKCU:\Software\Microsoft\Accessibility' TextScaleFactor
 Start-Sleep 2
+if ($maengel.Count) { throw ($maengel -join "; ") }

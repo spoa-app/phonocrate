@@ -6,7 +6,7 @@
 
 PhonoCrate is a free Windows program for turning a shelf of audio CDs into a tidy music collection. It recognises the CD, fetches titles and cover, reads every track twice, compares the result with other people's copies and saves FLAC, MP3 or both.
 
-**[Download for Windows 10 and 11 (64-bit)](../../releases/latest)** · [Manual](Anleitung/en.md)
+**[Download for Windows 10 and 11 (64-bit)](../../releases/latest)** · [Website](https://phonocrate.com/) · [Manual](Anleitung/en.md)
 
 ## From CD to file
 

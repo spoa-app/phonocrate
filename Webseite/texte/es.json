@@ -1,6 +1,6 @@
 {
 "name":"Español","titel":"PhonoCrate: guardar CD en FLAC y MP3","beschreibung":"Programa gratuito para Windows que reconoce CD de audio, los lee dos veces, los compara con otras copias y los guarda en FLAC o MP3. Con etiquetas, carátulas y colección.",
-"sprachwahl":"Idioma","h1":"Tus CD en FLAC y MP3, comprobados pista por pista","unter":"PhonoCrate reconoce el CD que insertas, busca títulos y carátula, lo lee todo dos veces y lo guarda bien nombrado en tu colección.",
+"sprung":"Saltar al contenido","sprachwahl":"Idioma","h1":"Tus CD en FLAC y MP3, comprobados pista por pista","unter":"PhonoCrate reconoce el CD que insertas, busca títulos y carátula, lo lee todo dos veces y lo guarda bien nombrado en tu colección.",
 "laden":"Descargar para Windows","quelle":"Código fuente en GitHub","version":"Versión {v} para Windows 10 y 11 (64 bits). Gratis, sin publicidad, código abierto.",
 "ablauf_h":"Inserta un CD y el programa hace el resto",
 "ablauf":[["Reconocer","MusicBrainz y, si quieres, GnuDB aportan artista, títulos y año, y Cover Art Archive la carátula. Si el resultado no es seguro, PhonoCrate pregunta en vez de adivinar."],["Leer","Cada pista se lee dos veces. Si las dos lecturas no coinciden, el programa vuelve a leer esa parte."],["Comparar","La suma de verificación se compara con la base de datos CUETools. Ves cuántas otras copias contienen los mismos datos."],["Guardar","FLAC, MP3 o ambos, con etiquetas, carátula y nombres de archivo según tu patrón. Después se expulsa el CD."]],

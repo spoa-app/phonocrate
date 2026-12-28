@@ -83,7 +83,7 @@ def bauen(aus, version, entwurf):
                 wer = (geschuetzt([betreiber["name"], *betreiber["anschrift"]]), geschuetzt([betreiber["mail"]], mail=True)) if betreiber else (f'<p class="hinweis">{e(t["fehlt"])}</p>', "")
                 inhalt = (f"<h2>{e(gesetz)}</h2>{wer[0]}<h2>{e(kontakt)}</h2>{wer[1]}<p>{e(melden).format(github=link(GIT + '/issues', 'GitHub'))}</p>"
                           + "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in mehr) + (ZEIGEN if betreiber else ""))
-            if s != "start": inhalt = f'<header class="band kopf">{oben}<h1>{e(titel)}</h1></header><main class="band text">{inhalt}</main>'
+            if s != "start": inhalt = f'<header class="band kopf">{oben}<h1 id="inhalt" tabindex="-1">{e(titel)}</h1></header><main class="band text">{inhalt}</main>'
             fuss = [(zu(l, x), t[x]) for x in SEITEN if x != s] + [(ANLEITUNG[l], t["anleitung"]), (f"{GIT}/blob/main/CHANGELOG.md", t["aenderungen"]), (f"{GIT}/issues", t["fehler"]), (GIT, "GitHub")]
             inhalt += f'<footer class="band fuss"><ul>{"".join(f"<li>{link(z, e(x))}</li>" for z, x in fuss)}</ul><p>{e(t["lizenz"])}</p></footer>'
             andere = "".join(f'<link rel="alternate" hreflang="{x}" href="{ADRESSE}{pfad(x, s)}">' for x in SPRACHEN) + f'<link rel="alternate" hreflang="x-default" href="{ADRESSE}{pfad("en", s)}">'
@@ -102,6 +102,7 @@ def bauen(aus, version, entwurf):
 <link rel="icon" href="{hoch}favicon.ico"><link rel="stylesheet" href="{hoch}seite.css">
 </head>
 <body>
+<a class="sprung" href="#inhalt">{e(t["sprung"])}</a>
 {inhalt}
 </body>
 </html>
@@ -130,7 +131,7 @@ def start(t, l, version, hoch, oben, kiste, programm):
     punkte = lambda a, aussen: "".join(f"<{aussen}><h3>{e(x)}</h3><p>{e(y)}</p></{aussen}>" for x, y in a)
     bild = lambda n, w, h, extra="": f'<figure class="bild"><img src="{hoch}{n}-{l}.webp" width="{w}" height="{h}" alt="{e(t["bild_" + n])}"{extra}><figcaption>{e(t["demo"])}</figcaption></figure>'
     return f'''<header class="band kopf">{oben}
-<div class="held"><div><h1>{e(t["h1"])}</h1><p>{e(t["unter"])}</p>
+<div class="held"><div><h1 id="inhalt" tabindex="-1">{e(t["h1"])}</h1><p>{e(t["unter"])}</p>
 <div class="knoepfe"><a class="knopf" href="{f}Setup.exe">{e(t["laden"])}</a><a class="knopf leer" href="{GIT}">{e(t["quelle"])}</a></div>
 <p class="klein">{v(t["version"])}</p></div>{kiste}</div></header>
 <main>
