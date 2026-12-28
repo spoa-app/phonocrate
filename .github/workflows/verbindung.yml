@@ -24,10 +24,11 @@ jobs:
           WEB_BENUTZER: ${{ secrets.WEB_BENUTZER }}
           WEB_PASSWORT: ${{ secrets.WEB_PASSWORT }}
           WEB_ORDNER: ${{ secrets.WEB_ORDNER }}
+          WEB_ANBIETER: ${{ secrets.WEB_ANBIETER }}
           WEB_PROTOKOLL: ftps
         run: |
           for p in "" seite.css icon.png archivo-LICENSE.txt cd-de.webp vorschau.png de/; do
             echo "$p $(curl -sS -m 10 -A 'Mozilla/5.0 Firefox/146.0' -o /dev/null -w '%{http_code} %{size_download} %{redirect_url}' "https://phonocrate.com/$p" 2>&1)"; done
-          cd Webseite/statisch
-          LFTP_PASSWORD=$WEB_PASSWORT timeout 60 lftp --norc -c "set cmd:fail-exit yes; set net:max-retries 2; set net:timeout 15; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set ftp:ssl-protect-list yes; set ssl:verify-certificate yes; set ssl:check-hostname yes; open --env-password -u \"$WEB_BENUTZER\" ftp://$WEB_SERVER:21; cd \"$WEB_ORDNER\"; debug 5; put archivo-LICENSE.txt; echo Ablage gelungen" > /tmp/aus 2>&1 || echo "Ende mit Fehler"
-          grep -E '^(<---|\*\*\*\*|--->|put|Ablage)|rror' /tmp/aus | grep -vE 'PASS|USER' | sed -E 's/"[^"]*"/"…"/g; s#(/[^ ]+)+#…#g; s/[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+/…/' | cut -c1-160 | head -60
+          python3 Webseite/bauen.py ausgabe 0.17.1; cd ausgabe
+          LFTP_PASSWORD=$WEB_PASSWORT timeout 60 lftp --norc -c "set cmd:fail-exit yes; set net:max-retries 2; set net:timeout 15; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set ftp:ssl-protect-list yes; set ssl:verify-certificate yes; set ssl:check-hostname yes; open --env-password -u \"$WEB_BENUTZER\" ftp://$WEB_SERVER:21; cd \"$WEB_ORDNER\"; debug 5; mirror -R --transfer-all --no-perms --exclude-glob *.html . .; echo Ablage gelungen" > /tmp/aus 2>&1 || echo "Ende mit Fehler"
+          grep -E '^(<---|\*\*\*\*|--->|put|Ablage)|rror' /tmp/aus | grep -vE 'PASS|USER' | sed -E 's/"[^"]*"/"…"/g; s#(/[^ ]+)+#…#g; s/[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+/…/' | cut -c1-160 | head -90
