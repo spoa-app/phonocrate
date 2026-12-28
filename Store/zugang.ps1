@@ -19,7 +19,7 @@ function Fenster {
 function Elemente($f) { $f.FindAll('Descendants', [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.IsKeyboardFocusable } }
 function Pruefe($f, $wo) {
   $alle = @(Elemente $f); "${wo}: $($alle.Count) bedienbare Elemente"
-  $alle | ForEach-Object { "   $($_.Current.ControlType.ProgrammaticName -replace 'ControlType.') „$($_.Current.Name)“" } | Select-Object -First 40
+  $alle | ForEach-Object { "   $($_.Current.ControlType.ProgrammaticName -replace 'ControlType.') [$($_.Current.Name)]" } | Select-Object -First 40
   $ohne = @($alle | Where-Object { -not $_.Current.Name -and $_.Current.ControlType.ProgrammaticName -notmatch 'Window|Pane|Custom|Tab$|Text$|ScrollBar' })
   if ($ohne.Count) { throw "${wo}: $($ohne.Count) Elemente ohne Namen" }
 }
@@ -38,7 +38,7 @@ Set-ItemProperty 'HKCU:\Software\Microsoft\Accessibility' TextScaleFactor 150 -T
 $hc = New-Object Z.W+HC; $hc.cb = [Runtime.InteropServices.Marshal]::SizeOf($hc); $hc.flags = 1; $hc.scheme = 'High Contrast Black'
 "Kontrastdesign eingeschaltet: $([Z.W]::Set(0x43, $hc.cb, [ref]$hc, 3))"; Start-Sleep 4
 $f = Fenster
-"Knopf „Einstellungen“: $breite Pixel, mit 150 % Text $((Knopf $f '^(Settings|Einstellungen)$').Current.BoundingRectangle.Width) Pixel"
+"Knopf Einstellungen: $breite Pixel, mit 150 % Text $((Knopf $f '^(Settings|Einstellungen)$').Current.BoundingRectangle.Width) Pixel"
 $r = $f.Current.BoundingRectangle
 $bild = New-Object System.Drawing.Bitmap([int]$r.Width, [int]$r.Height)
 [System.Drawing.Graphics]::FromImage($bild).CopyFromScreen([int]$r.X, [int]$r.Y, 0, 0, $bild.Size)
