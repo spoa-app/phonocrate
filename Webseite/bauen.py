@@ -9,7 +9,8 @@ Fehlt sie, bricht der Bau ab, damit die Seite nie ohne Impressum online geht. --
 import html, json, os, pathlib, re, shutil, sys
 
 HIER = pathlib.Path(__file__).parent
-ADRESSE = "https://phonocrate.spoa.app/"
+# Die einzige Stelle mit der Hauptadresse. Andere Domains, die auf denselben Ordner zeigen, leiten dorthin weiter.
+ADRESSE = "https://phonocrate.com/"
 GIT = "https://github.com/spoa-app/phonocrate"
 SPRACHEN = ["en", "de", "fr", "es", "mt"]
 ANLEITUNG = {l: f"{GIT}/blob/main/" + ("LIESMICH.md" if l == "de" else f"Anleitung/{l}.md") for l in SPRACHEN}
@@ -80,6 +81,14 @@ def bauen(aus, version, entwurf):
             ordner.mkdir(parents=True, exist_ok=True)
             (ordner / "index.html").write_text(seite, "utf-8")
     if not entwurf:
+        name = ADRESSE.split("/")[2]
+        # Ausgenommen ist der Ordner, über den Let's Encrypt die Zertifikate der anderen Domains erneuert.
+        (aus / ".htaccess").write_text(f"""RewriteEngine On
+RewriteCond %{{REQUEST_URI}} !^/\\.well-known/
+RewriteCond %{{HTTP_HOST}} !^{re.escape(name)}$ [NC,OR]
+RewriteCond %{{HTTPS}} !=on
+RewriteRule ^(.*)$ {ADRESSE}$1 [R=301,L,NE]
+""", "utf-8")
         (aus / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             + "".join(f"<url><loc>{ADRESSE}{pfad(l, s)}</loc></url>" for l in SPRACHEN for s in ("start", "datenschutz")) + "</urlset>\n", "utf-8")
 

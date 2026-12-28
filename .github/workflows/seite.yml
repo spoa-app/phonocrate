@@ -1,6 +1,6 @@
 name: Webseite veröffentlichen
 
-# Baut phonocrate.spoa.app nach jeder neuen Version und nach Änderungen an der Webseite und lädt sie auf den Webserver.
+# Baut phonocrate.com nach jeder neuen Version und nach Änderungen an der Webseite und lädt sie auf den Webserver.
 on:
   workflow_dispatch:
     inputs:
