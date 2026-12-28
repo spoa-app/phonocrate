@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.17.1 (28.12.2026)
+
+- Neu: Ein eigenes Cover darf auch im Format WebP sein, wie es Browser oft speichern. Es wird als JPG abgelegt.
+- Entfernt: Die Abfrage bei iTunes, weil Apple die Bilder nur zur Werbung für den eigenen Store freigibt. Sie war anfangs ausgeschaltet.
+
 ## 0.17.0 (27.12.2026)
 
 - Neu: Das Fenster „Sammlung“ zeigt auf einen Blick, bei wie vielen CDs etwas fehlt: Cover, Musikdateien, Jahr, Genre oder Titeldaten, dazu doppelte und unsicher gelesene. Ein Klick zeigt nur diese CDs.
