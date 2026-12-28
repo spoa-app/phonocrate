@@ -1,0 +1,21 @@
+name: Adressen der Webseite prüfen
+
+# Vorübergehend: ruft nur die öffentlichen Adressen auf.
+on:
+  push:
+    branches: [webseite]
+    paths: [".github/workflows/verbindung.yml"]
+
+permissions: {}
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Aufrufen
+        run: |
+          echo "WEB_PROTOKOLL: ftps"
+          for h in phonocrate.com www.phonocrate.com phonocrate.spoa.app; do for p in http https; do
+            echo "$p://$h $(curl -sS -m 15 -o seite.txt -w '%{http_code} weiter=%{redirect_url} zertifikat=%{ssl_verify_result}' "$p://$h/" 2>&1 | tr '\n' ' ') $(grep -oim1 '<title>[^<]*' seite.txt || true)"; rm -f seite.txt
+          done; done
