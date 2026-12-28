@@ -17,19 +17,30 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -yq lftp >/dev/null
       - name: Prüfen
         env:
-          WEB_SERVER: ${{ secrets.WEB_SERVER }}
-          WEB_BENUTZER: ${{ secrets.WEB_BENUTZER }}
-          WEB_PASSWORT: ${{ secrets.WEB_PASSWORT }}
-          WEB_ORDNER: ${{ secrets.WEB_ORDNER }}
-          WEB_ANBIETER: ${{ secrets.WEB_ANBIETER }}
           WEB_PROTOKOLL: ftps
         run: |
-          for p in "" seite.css icon.png archivo-LICENSE.txt cd-de.webp vorschau.png de/; do
-            echo "$p $(curl -sS -m 10 -A 'Mozilla/5.0 Firefox/146.0' -o /dev/null -w '%{http_code} %{size_download} %{redirect_url}' "https://phonocrate.com/$p" 2>&1)"; done
-          python3 Webseite/bauen.py ausgabe 0.17.1
-          Webseite/hochladen.sh ausgabe
-          for p in "" seite.css cd-de.webp de/ de/legal/ mt/privacy/ sitemap.xml .htaccess; do
-            echo "$p $(curl -sS -m 10 -A 'Mozilla/5.0 Firefox/146.0' -o /dev/null -w '%{http_code} %{size_download} %{redirect_url}' "https://phonocrate.com/$p" 2>&1)"; done
+          zeige() { echo "$1 $(curl -sS -m 10 -A "$2" -o /tmp/s -w '%{http_code} %{size_download} weiter=%{redirect_url}' "$1" 2>&1)"; }
+          B='Mozilla/5.0 (Windows NT 10.0) Firefox/146.0'
+          for u in http://phonocrate.com/ http://www.phonocrate.com/de/ https://www.phonocrate.com/de/legal/ http://phonocrate.spoa.app/ https://phonocrate.spoa.app/fr/ https://phonocrate.com/ ; do zeige $u "$B"; done
+          for b in GPTBot/1.2 Googlebot/2.1 python-requests/2 ''; do zeige https://phonocrate.com/de/legal/ "$b"; done
+          zeige https://phonocrate.com/de/ Googlebot/2.1
+          zeige https://phonocrate.com/de/legal/ "$B"
+          echo "Mail im Klartext: $(grep -cE '[a-z]@[a-z]' /tmp/s || true)"
+          python3 - <<'P'
+          import re, urllib.request, urllib.parse
+          B={'User-Agent':'Mozilla/5.0 (Windows NT 10.0) Firefox/146.0'}
+          gesehen, offen, schlecht = set(), ['https://phonocrate.com/'], []
+          while offen:
+              u=offen.pop()
+              if u in gesehen: continue
+              gesehen.add(u)
+              try: a=urllib.request.urlopen(urllib.request.Request(u,headers=B),timeout=10); t=a.read()
+              except Exception as x: schlecht.append((u,str(x))); continue
+              if u.startswith('https://phonocrate.com/') and 'html' in a.headers.get('Content-Type',''):
+                  for z in re.findall(r'(?:href|src)="([^"#]+)"',t.decode()):
+                      if z.startswith('mailto'): continue
+                      offen.append(urllib.parse.urljoin(u,z))
+          print(len(gesehen),'Adressen geprüft, fehlerhaft:',schlecht)
+          P
