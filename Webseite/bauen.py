@@ -6,7 +6,7 @@
 Der Anbieter steht als JSON in der Umgebungsvariable WEB_ANBIETER, bei GitHub ein Secret, damit er nicht im Quellcode landet: {"name": "…", "anschrift": ["…", "…"], "mail": "…"}.
 Fehlt sie, bricht der Bau ab, damit die Seite nie ohne Impressum online geht. --entwurf baut sie trotzdem.
 """
-import html, json, os, pathlib, re, shutil, sys
+import base64, html, json, os, pathlib, re, secrets, shutil, sys
 
 HIER = pathlib.Path(__file__).parent
 # Die einzige Stelle mit der Hauptadresse. Andere Domains, die auf denselben Ordner zeigen, leiten dorthin weiter.
@@ -33,6 +33,22 @@ def anbieter():
     if not isinstance(a.get("anschrift"), list) or len(a["anschrift"]) < 2 or not all(map(text, a["anschrift"])): sys.exit("WEB_ANBIETER: anschrift muss eine Liste aus Straße und Ort sein.")
     if not text(a.get("mail")) or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", a["mail"]): sys.exit("WEB_ANBIETER: mail ist keine E-Mail-Adresse.")
     return a
+
+
+def geschuetzt(zeilen, mail=False):
+    """Absatz, den Menschen normal lesen, einfache Sammelprogramme aber nicht: Im Quelltext steht er nur verschlüsselt, das Skript auf der Seite setzt ihn ein.
+    Ohne JavaScript erscheint er aus einzelnen Zeichen, zwischen denen unsichtbare falsche stehen."""
+    schluessel = secrets.token_bytes(16)
+    daten = base64.b64encode(schluessel + bytes(b ^ schluessel[i % 16] for i, b in enumerate("\n".join(zeilen).encode()))).decode()
+    falsch = lambda: "".join(secrets.choice("abcdefghiklmnoprstu0123456789@.") for _ in range(1 + secrets.randbelow(3)))
+    zeichen = lambda z: "".join(f'&#{ord(c)};<i class="z" aria-hidden="true">{falsch()}</i>' for c in z)
+    return f'<p data-a="{daten}"{" data-m" if mail else ""}></p><noscript><p>{"<br>".join(map(zeichen, zeilen))}</p></noscript>'
+
+
+ZEIGEN = """<script>for(const p of document.querySelectorAll('[data-a]')){const b=Uint8Array.from(atob(p.dataset.a),c=>c.charCodeAt(0)),t=new TextDecoder().decode(b.slice(16).map((x,i)=>x^b[i%16]));let z=p;if('m'in p.dataset){z=document.createElement('a');z.href='mail'+'to:'+t;p.append(z)}t.split('\\n').forEach((x,i)=>{if(i)z.append(document.createElement('br'));z.append(x)})}</script>"""
+
+# Wer sich so meldet, bekommt das Impressum nicht. Cubot ist ein Hersteller von Handys.
+BOTS = r"^-?$|(?<!cu)bot|crawl|spider|slurp|scrap|archive|headless|curl|wget|python|httpx|aiohttp|okhttp|go-http|libwww|perl|php|ruby|java/|axios|node-fetch|undici|gpt|openai|claude|anthropic|perplexity|bytedance|facebookexternal|meta-external"
 
 
 def bauen(aus, version, entwurf):
@@ -64,14 +80,14 @@ def bauen(aus, version, entwurf):
             else:
                 titel = t["imp"][0]
                 _, gesetz, kontakt, melden, mehr = t["imp"]
-                wer = (f'<p>{"<br>".join(map(e, [betreiber["name"], *betreiber["anschrift"]]))}</p>', f'<p>{link("mailto:" + betreiber["mail"], e(betreiber["mail"]))}</p>') if betreiber else (f'<p class="hinweis">{e(t["fehlt"])}</p>', "")
+                wer = (geschuetzt([betreiber["name"], *betreiber["anschrift"]]), geschuetzt([betreiber["mail"]], mail=True)) if betreiber else (f'<p class="hinweis">{e(t["fehlt"])}</p>', "")
                 inhalt = (f"<h2>{e(gesetz)}</h2>{wer[0]}<h2>{e(kontakt)}</h2>{wer[1]}<p>{e(melden).format(github=link(GIT + '/issues', 'GitHub'))}</p>"
-                          + "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in mehr))
+                          + "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in mehr) + (ZEIGEN if betreiber else ""))
             if s != "start": inhalt = f'<header class="band kopf">{oben}<h1>{e(titel)}</h1></header><main class="band text">{inhalt}</main>'
             fuss = [(zu(l, x), t[x]) for x in SEITEN if x != s] + [(ANLEITUNG[l], t["anleitung"]), (f"{GIT}/blob/main/CHANGELOG.md", t["aenderungen"]), (f"{GIT}/issues", t["fehler"]), (GIT, "GitHub")]
             inhalt += f'<footer class="band fuss"><ul>{"".join(f"<li>{link(z, e(x))}</li>" for z, x in fuss)}</ul><p>{e(t["lizenz"])}</p></footer>'
             andere = "".join(f'<link rel="alternate" hreflang="{x}" href="{ADRESSE}{pfad(x, s)}">' for x in SPRACHEN) + f'<link rel="alternate" hreflang="x-default" href="{ADRESSE}{pfad("en", s)}">'
-            suche = '<meta name="robots" content="noindex">' if s == "impressum" or entwurf else ""
+            suche = '<meta name="robots" content="noindex,noarchive,nosnippet">' if s == "impressum" or entwurf else ""
             # Nur auf der englischen Startseite und nur, wenn jemand von außen kommt: sonst ließe sich Englisch nicht wählen.
             weiter = "<script>{const l=(navigator.language||'').slice(0,2);if(!document.referrer.startsWith(location.origin+'/')&&['de','fr','es','mt'].includes(l))location.replace(l+'/')}</script>" if s == "start" and l == "en" and not entwurf else ""
             seite = f'''<!DOCTYPE html>
@@ -101,6 +117,8 @@ RewriteCond %{{REQUEST_URI}} !^/\\.well-known/
 RewriteCond %{{HTTP_HOST}} !^{re.escape(name)}$ [NC,OR]
 RewriteCond %{{HTTPS}} !=on
 RewriteRule ^(.*)$ {ADRESSE}$1 [R=301,L,NE]
+RewriteCond %{{HTTP_USER_AGENT}} "{BOTS}" [NC]
+RewriteRule ^([a-z][a-z]/)?legal(/|$) - [F]
 """, "utf-8")
         (aus / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             + "".join(f"<url><loc>{ADRESSE}{pfad(l, s)}</loc></url>" for l in SPRACHEN for s in ("start", "datenschutz")) + "</urlset>\n", "utf-8")
