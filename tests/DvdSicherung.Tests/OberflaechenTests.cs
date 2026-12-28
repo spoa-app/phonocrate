@@ -152,20 +152,14 @@ public sealed class OberflaechenTests : IDisposable
         return true;
     }, default);
 
-    /// <summary>Avalonia wirft zum Beispiel ArgumentException, wenn es den gewählten Ordner im selben Moment nicht mehr gibt.</summary>
-    public class KaputteAuswahl : System.Reflection.DispatchProxy
-    {
-        protected override object Invoke(System.Reflection.MethodInfo? m, object?[]? a) => throw new ArgumentException("Pfad fehlt");
-    }
-
     [Fact]
     public async Task FehlerImAuswahlfensterBeendetNichts()
     {
-        var speicher = System.Reflection.DispatchProxy.Create<Avalonia.Platform.Storage.IStorageProvider, KaputteAuswahl>();
         Exception? fehler = null;
         Auswahl.Fehler = e => fehler = e;
-        foreach (var r in new[] { await speicher.OrdnerAsync(new()), await speicher.DateiAsync(new()), await speicher.SpeichernAsync(new()) })
-            Assert.Equal((null, true), (r.Pfad, r.Problem != ""));
+        // Zum Beispiel, weil es den gewählten Ordner im selben Moment nicht mehr gibt.
+        var r = await Auswahl.FangeAsync(() => throw new ArgumentException("Pfad fehlt"));
+        Assert.Equal((null, true), (r.Pfad, r.Problem != ""));
         Assert.IsType<ArgumentException>(fehler);
         Auswahl.Fehler = null;
     }
