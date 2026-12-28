@@ -824,11 +824,6 @@
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "L'artiste et les titres manquent encore. Sélectionne le CD et clique sur « Retaguer ».",
  "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Au moins un titre n'a pas pu être lu de façon fiable. Nettoie le CD et insère-le de nouveau.",
  "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Choisis une image au format JPG, PNG, GIF ou WebP.",
-<<<<<<< HEAD
- "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tu as la version {0}. Les nouvelles versions arrivent par le Microsoft Store.",
- "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chercher un ffmpeg plus récent à l’ouverture des paramètres",
- "Autostart in den Windows-Einstellungen ändern": "Modifier le démarrage automatique dans les paramètres Windows"
-=======
  "Titel {0} speichern": "Enregistrer le titre {0}",
  "Fortschritt von Titel {0}": "Progression du titre {0}",
  "Fortschritt": "Progression",
@@ -836,6 +831,8 @@
  "Jahr bis": "Année jusqu’à",
  "Formate mit Verlust": "Formats avec perte",
  "Anzeigen": "Afficher",
- "Neue DVDs sofort sichern": "Sauvegarder aussitôt les nouveaux DVD"
->>>>>>> main
+ "Neue DVDs sofort sichern": "Sauvegarder aussitôt les nouveaux DVD",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tu as la version {0}. Les nouvelles versions arrivent par le Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chercher un ffmpeg plus récent à l’ouverture des paramètres",
+ "Autostart in den Windows-Einstellungen ändern": "Modifier le démarrage automatique dans les paramètres Windows"
 }
