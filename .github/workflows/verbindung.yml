@@ -1,0 +1,30 @@
+name: Verbindung zum Webserver prüfen
+
+# Vorübergehend: meldet sich nur an und lädt nichts hoch.
+on:
+  push:
+    branches: [webseite]
+    paths: [".github/workflows/verbindung.yml", "Webseite/hochladen.sh"]
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        protokoll: [sftp, ftps]
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -q && sudo apt-get install -yq lftp
+      - env:
+          WEB_SERVER: ${{ secrets.WEB_SERVER }}
+          WEB_BENUTZER: ${{ secrets.WEB_BENUTZER }}
+          WEB_PASSWORT: ${{ secrets.WEB_PASSWORT }}
+          WEB_ORDNER: ${{ secrets.WEB_ORDNER }}
+          WEB_SERVERSCHLUESSEL: ${{ secrets.WEB_SERVERSCHLUESSEL }}
+          WEB_PROTOKOLL: ${{ matrix.protokoll }}
+        run: Webseite/hochladen.sh
