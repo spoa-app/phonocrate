@@ -233,7 +233,6 @@
  "Cover wählen": "Choose a cover",
  "Bilder": "Images",
  "eigene Datei": "own file",
- "Bitte ein Bild im Format JPG, PNG oder GIF wählen.": "Please choose an image in JPG, PNG or GIF format.",
  "Bild nicht lesbar: {0}": "Image not readable: {0}",
  "Unerwarteter Fehler: {0} Einzelheiten stehen in {1}": "Unexpected error: {0} Details are in {1}",
  "Nacharbeiten": "To complete",
@@ -632,8 +631,6 @@
  "1200 Pixel": "1200 pixels",
  "Original": "Original",
  "Kleinere Fassung nehmen, wenn das Bild über 600 KB hat (für Bluesound)": "Use a smaller version if the image is over 600 KB (for Bluesound)",
- "iTunes abfragen, wenn das Cover Art Archive nichts hat": "Ask iTunes if the Cover Art Archive has nothing",
- "Apple stellt die Bilder nur unter eigenen Nutzungsbedingungen bereit. Deshalb ist das ausgeschaltet.": "Apple provides the images only under its own terms of use. That is why this is switched off.",
  "Laufwerk": "Drive",
  "Eingelegte CDs automatisch erkennen": "Detect inserted CDs automatically",
  "Sofort speichern, wenn die Titeldaten sicher sind": "Save immediately if the track data is certain",
@@ -825,5 +822,6 @@
  "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Enter the year under “Edit”, also for several albums at once.",
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Enter the genre under “Edit”, also for several albums at once.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "Artist and title are still missing. Select the CD and click “Retag”.",
- "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "At least one track could not be read reliably. Clean the CD and insert it again."
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "At least one track could not be read reliably. Clean the CD and insert it again.",
+ "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Please choose an image in JPG, PNG, GIF or WebP format."
 }

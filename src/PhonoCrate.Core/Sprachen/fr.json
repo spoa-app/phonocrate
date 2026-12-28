@@ -233,7 +233,6 @@
  "Cover wählen": "Choisir une pochette",
  "Bilder": "Images",
  "eigene Datei": "fichier personnel",
- "Bitte ein Bild im Format JPG, PNG oder GIF wählen.": "Choisis une image au format JPG, PNG ou GIF.",
  "Bild nicht lesbar: {0}": "Image illisible : {0}",
  "Unerwarteter Fehler: {0} Einzelheiten stehen in {1}": "Erreur inattendue : {0} Les détails sont dans {1}",
  "Nacharbeiten": "À compléter",
@@ -632,8 +631,6 @@
  "1200 Pixel": "1200 pixels",
  "Original": "Original",
  "Kleinere Fassung nehmen, wenn das Bild über 600 KB hat (für Bluesound)": "Prendre une version plus petite si l'image dépasse 600 Ko (pour Bluesound)",
- "iTunes abfragen, wenn das Cover Art Archive nichts hat": "Interroger iTunes si le Cover Art Archive n'a rien",
- "Apple stellt die Bilder nur unter eigenen Nutzungsbedingungen bereit. Deshalb ist das ausgeschaltet.": "Apple ne fournit les images que selon ses propres conditions d'utilisation. C'est pourquoi cette option est désactivée.",
  "Laufwerk": "Lecteur",
  "Eingelegte CDs automatisch erkennen": "Détecter automatiquement les CD insérés",
  "Sofort speichern, wenn die Titeldaten sicher sind": "Enregistrer aussitôt si les données sont certaines",
@@ -825,5 +822,6 @@
  "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indique l'année avec « Modifier », aussi pour plusieurs albums à la fois.",
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indique le genre avec « Modifier », aussi pour plusieurs albums à la fois.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "L'artiste et les titres manquent encore. Sélectionne le CD et clique sur « Retaguer ».",
- "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Au moins un titre n'a pas pu être lu de façon fiable. Nettoie le CD et insère-le de nouveau."
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Au moins un titre n'a pas pu être lu de façon fiable. Nettoie le CD et insère-le de nouveau.",
+ "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Choisis une image au format JPG, PNG, GIF ou WebP."
 }

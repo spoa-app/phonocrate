@@ -233,7 +233,6 @@
  "Cover wählen": "Agħżel qoxra",
  "Bilder": "Stampi",
  "eigene Datei": "fajl tiegħek",
- "Bitte ein Bild im Format JPG, PNG oder GIF wählen.": "Agħżel stampa fil-format JPG, PNG jew GIF.",
  "Bild nicht lesbar: {0}": "L-istampa ma tistax tinqara: {0}",
  "Unerwarteter Fehler: {0} Einzelheiten stehen in {1}": "Żball mhux mistenni: {0} Id-dettalji jinsabu f'{1}",
  "Nacharbeiten": "X'jitlesta",
@@ -632,8 +631,6 @@
  "1200 Pixel": "1200 Pixel",
  "Original": "Oriġinal",
  "Kleinere Fassung nehmen, wenn das Bild über 600 KB hat (für Bluesound)": "Uża verżjoni iżgħar jekk l-istampa taqbeż is-600 KB (għal Bluesound)",
- "iTunes abfragen, wenn das Cover Art Archive nichts hat": "Staqsi lil iTunes jekk il-Cover Art Archive m'għandu xejn",
- "Apple stellt die Bilder nur unter eigenen Nutzungsbedingungen bereit. Deshalb ist das ausgeschaltet.": "Apple tipprovdi l-istampi biss skont il-kundizzjonijiet tagħha. Għalhekk din l-għażla hija mitfija.",
  "Laufwerk": "Drajv",
  "Eingelegte CDs automatisch erkennen": "Agħraf awtomatikament is-CDs imdaħħla",
  "Sofort speichern, wenn die Titeldaten sicher sind": "Issejvja minnufih jekk id-dejta hija żgura",
@@ -825,5 +822,6 @@
  "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Daħħal is-sena taħt “Editja”, anke għal diversi albums f'daqqa.",
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Daħħal il-ġeneru taħt “Editja”, anke għal diversi albums f'daqqa.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "L-artist u t-titli għadhom neqsin. Agħżel is-CD u kklikkja “Erġa' ttaggja”.",
- "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli. Naddaf is-CD u erġa' daħħlu."
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli. Naddaf is-CD u erġa' daħħlu.",
+ "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Agħżel stampa fil-format JPG, PNG, GIF jew WebP."
 }

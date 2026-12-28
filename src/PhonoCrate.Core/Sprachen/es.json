@@ -233,7 +233,6 @@
  "Cover wählen": "Elegir carátula",
  "Bilder": "Imágenes",
  "eigene Datei": "archivo propio",
- "Bitte ein Bild im Format JPG, PNG oder GIF wählen.": "Elige una imagen en formato JPG, PNG o GIF.",
  "Bild nicht lesbar: {0}": "Imagen ilegible: {0}",
  "Unerwarteter Fehler: {0} Einzelheiten stehen in {1}": "Error inesperado: {0} Los detalles están en {1}",
  "Nacharbeiten": "Por completar",
@@ -632,8 +631,6 @@
  "1200 Pixel": "1200 píxeles",
  "Original": "Original",
  "Kleinere Fassung nehmen, wenn das Bild über 600 KB hat (für Bluesound)": "Usar una versión más pequeña si la imagen pasa de 600 KB (para Bluesound)",
- "iTunes abfragen, wenn das Cover Art Archive nichts hat": "Preguntar a iTunes si el Cover Art Archive no tiene nada",
- "Apple stellt die Bilder nur unter eigenen Nutzungsbedingungen bereit. Deshalb ist das ausgeschaltet.": "Apple ofrece las imágenes solo bajo sus propias condiciones de uso. Por eso está desactivado.",
  "Laufwerk": "Unidad",
  "Eingelegte CDs automatisch erkennen": "Detectar automáticamente los CD introducidos",
  "Sofort speichern, wenn die Titeldaten sicher sind": "Guardar enseguida si los datos son seguros",
@@ -825,5 +822,6 @@
  "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indica el año en «Editar», también para varios álbumes a la vez.",
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indica el género en «Editar», también para varios álbumes a la vez.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "Todavía faltan el artista y los títulos. Selecciona el CD y haz clic en «Reetiquetar».",
- "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Al menos una pista no se pudo leer de forma fiable. Limpia el CD e insértalo otra vez."
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Al menos una pista no se pudo leer de forma fiable. Limpia el CD e insértalo otra vez.",
+ "Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.": "Elige una imagen en formato JPG, PNG, GIF o WebP."
 }

@@ -1,4 +1,4 @@
-# PhonoCrate 0.17.0
+# PhonoCrate 0.17.1
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -239,7 +239,6 @@ Los DVD adicionales no se cuentan. Si falta el número de CD en los datos, escr�
 - MusicBrainz para los datos de las pistas, Cover Art Archive para las carátulas: activados, gratuitos, sin cuenta.
 - GnuDB, el sucesor de freedb: se consulta cuando MusicBrainz no está seguro. El servicio exige una dirección de correo. Escríbela en Ajustes, Datos, si no se omite.
 - Base de datos de CUETools para comparar sumas de verificación: activada, sin cuenta. Solo se transmite el índice del CD.
-- Carátulas de iTunes: desactivadas, porque Apple tiene sus propias condiciones de uso.
 
 La carpeta `Datenschutz` explica qué datos se envían (`es.md`).
 

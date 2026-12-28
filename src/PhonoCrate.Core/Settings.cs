@@ -66,7 +66,6 @@ public sealed class Settings
     public bool LimitCoverFile { get; set; } = true;
     public const int MaxCoverBytes = 600_000;
     public bool EmbedCover { get; set; } = true;
-    public bool UseItunesCover { get; set; }
 
     // Vergleich mit anderen Kopien
     public bool CompareChecksums { get; set; } = true;
