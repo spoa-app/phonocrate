@@ -21,13 +21,26 @@ e = html.escape
 def link(ziel, text): return f'<a href="{e(ziel)}">{text}</a>'
 
 
+def anbieter():
+    """Liest WEB_ANBIETER. Die Meldungen nennen nie den Inhalt, denn die Protokolle bei GitHub sind öffentlich."""
+    roh = os.environ.get("WEB_ANBIETER", "").strip()
+    if not roh: return None
+    try: a = json.loads(roh)
+    except ValueError: sys.exit('WEB_ANBIETER ist kein gültiges JSON. Erwartet wird {"name": "…", "anschrift": ["…", "…"], "mail": "…"}.')
+    text = lambda x: isinstance(x, str) and x.strip() and "…" not in x
+    if not isinstance(a, dict): sys.exit("WEB_ANBIETER muss mit { beginnen und mit } enden.")
+    if not text(a.get("name")): sys.exit("WEB_ANBIETER: name fehlt.")
+    if not isinstance(a.get("anschrift"), list) or len(a["anschrift"]) < 2 or not all(map(text, a["anschrift"])): sys.exit("WEB_ANBIETER: anschrift muss eine Liste aus Straße und Ort sein.")
+    if not text(a.get("mail")) or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", a["mail"]): sys.exit("WEB_ANBIETER: mail ist keine E-Mail-Adresse.")
+    return a
+
+
 def bauen(aus, version, entwurf):
     T = {l: json.loads((HIER / "texte" / f"{l}.json").read_text("utf-8")) for l in SPRACHEN}
     for l in SPRACHEN:
         if T[l].keys() != T["de"].keys(): sys.exit(f"{l}.json: andere Schlüssel als de.json: {T[l].keys() ^ T['de'].keys()}")
-    betreiber = json.loads(os.environ.get("WEB_ANBIETER") or "null")
+    betreiber = anbieter()
     if not betreiber and not entwurf: sys.exit("WEB_ANBIETER fehlt: Ohne Impressum wird nicht gebaut.")
-    if betreiber and (fehlt := [k for k in ("name", "anschrift", "mail") if not betreiber.get(k)]): sys.exit(f"WEB_ANBIETER: Es fehlt {', '.join(fehlt)}.")
     shutil.copytree(HIER / "statisch", aus, dirs_exist_ok=True)
     # Die Vorschau hat keinen Server, der Ordnern ihre index.html zuordnet.
     index = "index.html" if entwurf else ""
