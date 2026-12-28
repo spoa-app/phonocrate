@@ -172,7 +172,7 @@ public partial class MainWindow : Window
     /// <summary>Räumt nach einem Update auf und sieht leise nach, ob es eine neue Version gibt.</summary>
     private async Task LookForUpdateAsync()
     {
-        if (Program.DemoMode || Environment.ProcessPath is not { } exe) return;
+        if (Program.DemoMode || StorePackage.Active || Environment.ProcessPath is not { } exe) return;
         // Im Hintergrund, denn auch Registrierung und Dateien können auf sich warten lassen.
         var databaseFolder = _model.DatabaseFolder;
         _ = Task.Run(async () =>

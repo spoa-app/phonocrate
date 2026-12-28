@@ -825,5 +825,8 @@
  "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Daħħal is-sena taħt “Editja”, anke għal diversi albums f'daqqa.",
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Daħħal il-ġeneru taħt “Editja”, anke għal diversi albums f'daqqa.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "L-artist u t-titli għadhom neqsin. Agħżel is-CD u kklikkja “Erġa' ttaggja”.",
- "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli. Naddaf is-CD u erġa' daħħlu."
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli. Naddaf is-CD u erġa' daħħlu.",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Għandek il-verżjoni {0}. Verżjonijiet ġodda jaslu permezz tal-Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Fittex ffmpeg aktar ġdid meta tiftaħ is-settings",
+ "Autostart in den Windows-Einstellungen ändern": "Ibdel il-bidu awtomatiku fis-settings tal-Windows"
 }

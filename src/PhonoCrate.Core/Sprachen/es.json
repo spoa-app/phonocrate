@@ -825,5 +825,8 @@
  "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indica el año en «Editar», también para varios álbumes a la vez.",
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Indica el género en «Editar», también para varios álbumes a la vez.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "Todavía faltan el artista y los títulos. Selecciona el CD y haz clic en «Reetiquetar».",
- "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Al menos una pista no se pudo leer de forma fiable. Limpia el CD e insértalo otra vez."
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "Al menos una pista no se pudo leer de forma fiable. Limpia el CD e insértalo otra vez.",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tienes la versión {0}. Las versiones nuevas llegan por Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Buscar un ffmpeg más reciente al abrir los ajustes",
+ "Autostart in den Windows-Einstellungen ändern": "Cambiar el inicio automático en la configuración de Windows"
 }

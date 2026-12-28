@@ -56,7 +56,7 @@ public static class Program
         }
         i = Array.IndexOf(args, Installation.RemoveArgument);
         if (i >= 0 && i + 1 < args.Length) { Installation.RemoveAsAdmin(args[i + 1], Environment.ProcessPath!); return; }
-        if (!DemoMode && ExeName.Move(args)) { SingleInstance.End(); return; }
+        if (!DemoMode && !StorePackage.Active && ExeName.Move(args)) { SingleInstance.End(); return; }
         // So früh schon, damit auch eine Meldung vor dem ersten Fenster in der eingestellten Sprache erscheint.
         try { Texts.Use(Settings.Load(SettingsPath).Language); }
         catch (Exception e) when (e is System.Text.Json.JsonException or IOException or UnauthorizedAccessException) { Texts.Use(""); }

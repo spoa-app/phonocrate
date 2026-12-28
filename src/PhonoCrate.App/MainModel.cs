@@ -113,7 +113,7 @@ public sealed class MainModel : Observable
     /// <summary>Übernimmt den Ordner für die Datenbank, der im Setup gewählt wurde.</summary>
     private void TakeChosenDatabaseFolder()
     {
-        if (Program.DemoMode || Program.SettingsPath != Settings.DefaultPath || _settingsProblem != null || Installation.ChosenDatabaseFolder is not { } chosen) return;
+        if (Program.DemoMode || StorePackage.Active || Program.SettingsPath != Settings.DefaultPath || _settingsProblem != null || Installation.ChosenDatabaseFolder is not { } chosen) return;
         if (Change(s => s.DatabaseFolder = Folders.Same(chosen, SettingsFolder) ? "" : chosen) == "") Installation.ForgetChosenDatabaseFolder();
     }
 

@@ -113,6 +113,7 @@
           <Grid x:Name="HourRow" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Frühestens ab (Uhr)'}" Classes="label" /><NumericUpDown Value="{Binding BackupFromHour}" Minimum="0" Maximum="23" /></Grid>
           <TextBlock Classes="hint" Text="{d:T 'Ist die Platte zum Termin nicht da, wird gesichert, sobald du sie anschließt. Die erste Sicherung startest du selbst: Sammlung, „Sammlung sichern“.'}" />
           <CheckBox x:Name="AutostartBox" Content="{d:T 'PhonoCrate minimiert mit Windows starten'}" />
+          <Button x:Name="AutostartButton" Content="{d:T 'Autostart in den Windows-Einstellungen ändern'}" Click="OpenAutostart" />
           <TextBlock Classes="hint" Text="{d:T 'Automatisch gesichert wird nur, solange das Programm läuft.'}" />
           <SelectableTextBlock x:Name="LastBackupText" TextWrapping="Wrap" />
         </StackPanel></ScrollViewer>
@@ -128,7 +129,7 @@
             <Button x:Name="AppRestart" Classes="accent" IsVisible="False" Content="{d:T 'Jetzt neu starten'}" Click="RestartApp" />
             <Button x:Name="AppCheck" Content="{d:T 'Nach neuer Version suchen'}" Click="CheckApp" />
           </WrapPanel>
-          <CheckBox Content="{d:T 'Beim Start nach neuen Versionen sehen'}" IsChecked="{Binding CheckForUpdates}" />
+          <CheckBox x:Name="UpdatesBox" Content="{d:T 'Beim Start nach neuen Versionen sehen'}" IsChecked="{Binding CheckForUpdates}" />
           <TextBlock Text="ffmpeg" FontWeight="SemiBold" />
           <TextBlock TextWrapping="Wrap" Text="{d:T 'Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.'}" />
           <SelectableTextBlock x:Name="FfmpegState" TextWrapping="Wrap" />

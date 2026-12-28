@@ -1,0 +1,42 @@
+name: Store-Paket prüfen
+
+# Baut die Fassung für den Microsoft Store, installiert sie unter Windows und probiert sie aus.
+on:
+  push:
+    branches: [store]
+
+permissions:
+  contents: read
+
+jobs:
+  scheibe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          sudo apt-get install -y genisoimage
+          mkdir inhalt && head -c 300000 /dev/zero > inhalt/probe.txt
+          genisoimage -quiet -J -r -V PROBE -o probe.iso inhalt
+      - uses: actions/upload-artifact@v4
+        with: { name: probe, path: probe.iso }
+  paket:
+    needs: scheibe
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with: { dotnet-version: 10.0.x }
+      - uses: actions/download-artifact@v4
+        with: { name: probe, path: probe }
+      - name: Paket bauen
+        shell: bash
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/PhonoCrate.App/PhonoCrate.App.csproj)
+          makeappx=$(ls -d "/c/Program Files (x86)/Windows Kits/10/bin/"10.*/x64/makeappx.exe | sort -V | tail -1)
+          MSYS_NO_PATHCONV=1 MAKEAPPX="'$makeappx'" sh Store/paket.sh "$version" fertig
+      - uses: actions/upload-artifact@v4
+        with: { name: PhonoCrate-Store-Test, path: fertig/*.msix }
+      - name: Installieren und ausprobieren
+        shell: powershell
+        run: Store/pruefen.ps1 (Get-Item fertig/*.msix) (Get-Item probe/probe.iso)

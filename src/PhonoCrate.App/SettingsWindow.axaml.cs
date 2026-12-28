@@ -34,11 +34,18 @@ public partial class SettingsWindow : Window
         Spaces.IsCheckedChanged += (_, _) => ShowPreview();
         Rhythm.SelectionChanged += (_, _) => HourRow.IsVisible = Rhythm.SelectedIndex > (int)BackupRhythm.OnConnect;
         ShowChoices();
+        (AutostartBox.IsVisible, AutostartButton.IsVisible) = (!StorePackage.Active, StorePackage.Active);
         AutostartBox.IsChecked = Autostart.Enabled;
         Closed += (_, _) => _closed.Cancel();
         _ = ShowFfmpegAsync();
         if (updates) UpdatesTab.IsSelected = true;
-        if (_settings.CheckForUpdates) _ = CheckAppAsync();
+        if (StorePackage.Active)
+        {
+            AppState.Text = T($"Du hast Version {OnlineData.Version}. Neue Versionen kommen über den Microsoft Store.");
+            AppCheck.IsVisible = false;
+            UpdatesBox.Content = T("Beim Öffnen der Einstellungen nach neuem ffmpeg sehen");
+        }
+        else if (_settings.CheckForUpdates) _ = CheckAppAsync();
         else AppState.Text = T($"Du hast Version {OnlineData.Version}. {""}").TrimEnd();
     }
 
@@ -95,6 +102,8 @@ public partial class SettingsWindow : Window
         if (IsVisible) Restart = false;
     }
 
+    /// <summary>Bei der Fassung aus dem Store verwaltet Windows den Autostart.</summary>
+    private async void OpenAutostart(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri("ms-settings:startupapps"));
     private async void OpenManual(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ManualUrl));
     private async void OpenProject(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ProjectUrl));
 
@@ -198,7 +207,7 @@ public partial class SettingsWindow : Window
         }
         _settings.BackupRhythm = (BackupRhythm)Rhythm.SelectedIndex;
         _settings.Language = LanguageBox.SelectedIndex > 0 ? Texts.Languages[LanguageBox.SelectedIndex - 1].Code : "";
-        try { if (AutostartBox.IsChecked == true != Autostart.Enabled) Autostart.Set(AutostartBox.IsChecked == true); }
+        try { if (!StorePackage.Active && AutostartBox.IsChecked == true != Autostart.Enabled) Autostart.Set(AutostartBox.IsChecked == true); }
         catch (Exception x) when (x is IOException or UnauthorizedAccessException or System.Security.SecurityException) { Problem.Text = T($"Autostart nicht geändert: {x.Message}"); return; }
         _settings.Mp3Mode = (Mp3Mode)Mp3.SelectedIndex;
         _settings.Mp3Bitrate = (int)Bitrate.SelectedItem!;

@@ -825,5 +825,8 @@
  "Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Enter the year under “Edit”, also for several albums at once.",
  "Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Enter the genre under “Edit”, also for several albums at once.",
  "Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“.": "Artist and title are still missing. Select the CD and click “Retag”.",
- "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "At least one track could not be read reliably. Clean the CD and insert it again."
+ "Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein.": "At least one track could not be read reliably. Clean the CD and insert it again.",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "You have version {0}. New versions come through the Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Look for a newer ffmpeg when opening the settings",
+ "Autostart in den Windows-Einstellungen ändern": "Change autostart in Windows Settings"
 }
