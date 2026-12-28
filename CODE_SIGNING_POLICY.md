@@ -1,13 +1,13 @@
 # Code signing policy
 
-Releases of PhonoCrate are not signed yet. We have applied for free code signing by SignPath.io with a certificate by SignPath Foundation. This page describes the rules we follow.
+Releases of PhonoCrate are currently not signed, so Windows may warn about an unknown app. This page describes the rules we follow and how you can check a download.
 
 ## Team roles
 
 - Committers and reviewers: [SPoA.app](https://github.com/spoa-app)
 - Approvers: [SPoA.app](https://github.com/spoa-app)
 
-Changes proposed by others are reviewed by a team member before they are merged. Once signing is active, every signing request is approved manually. Team members use multi-factor authentication.
+Changes proposed by others are reviewed by a team member before they are merged. Should releases be signed in the future, every signing request will be approved manually. Team members use multi-factor authentication.
 
 ## Build
 
