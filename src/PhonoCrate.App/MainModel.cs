@@ -123,7 +123,16 @@ public sealed class MainModel : Observable
     }
 
     /// <summary>Durchsucht die Sammlung und den Ordner der gerippten CDs im Hintergrund.</summary>
-    public void ScanCollection() => _scan = Scan();
+    public void ScanCollection()
+    {
+        // Antwortet ein Laufwerk nicht, sollen sich dort keine weiteren Zugriffe anstauen.
+        var folders = (Settings.EffectiveCollectionFolder, Settings.EffectiveTargetFolder);
+        if (!_scan.IsCompleted && folders == _scanning) return;
+        _scanning = folders;
+        _scan = Scan();
+    }
+
+    private (string, string) _scanning;
 
     private async Task Scan()
     {

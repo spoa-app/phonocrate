@@ -1,4 +1,4 @@
-﻿param([string]$Exe, [bool]$Neu)
+﻿param([string]$Exe, [bool]$Neu, [bool]$Frueh)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms
 Add-Type -Namespace Z -Name W -MemberDefinition @'
@@ -13,6 +13,22 @@ Add-Type -Namespace Z -Name W -MemberDefinition @'
 [DllImport("kernel32.dll")] public static extern IntPtr OpenThread(uint a, bool i, uint t);
 [DllImport("kernel32.dll")] public static extern uint SuspendThread(IntPtr h);
 [DllImport("kernel32.dll")] public static extern uint ResumeThread(IntPtr h);
+'@
+Add-Type @'
+using System; using System.Text; using System.Diagnostics; using System.Runtime.InteropServices; using System.Collections.Generic;
+public static class F {
+  delegate bool E(IntPtr h, IntPtr l);
+  [DllImport("user32.dll")] static extern bool EnumWindows(E e, IntPtr l);
+  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassNameW(IntPtr h, StringBuilder s, int n);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowTextW(IntPtr h, StringBuilder s, int n);
+  [DllImport("kernel32.dll")] static extern IntPtr OpenThread(uint a, bool i, uint t);
+  [DllImport("kernel32.dll")] static extern uint SuspendThread(IntPtr h);
+  public static IntPtr Faden, Dialog;
+  public static List<string> Liste(uint pid) { var r = new List<string>(); EnumWindows((h, l) => { uint p; GetWindowThreadProcessId(h, out p); if (p == pid) { var c = new StringBuilder(200); GetClassNameW(h, c, 200); var t = new StringBuilder(200); GetWindowTextW(h, t, 200); if (IsWindowVisible(h)) r.Add(h.ToInt64() + "|" + c + "|" + t); } return true; }, IntPtr.Zero); return r; }
+  public static bool Halte(uint pid, bool sichtbar, int ms) { var w = Stopwatch.StartNew(); while (Dialog == IntPtr.Zero && w.ElapsedMilliseconds < ms) EnumWindows((h, l) => { uint p; var t = GetWindowThreadProcessId(h, out p); if (p != pid) return true; var c = new StringBuilder(200); GetClassNameW(h, c, 200); if (c.ToString() != "#32770" || sichtbar && !IsWindowVisible(h)) return true; Dialog = h; Faden = OpenThread(2, false, t); SuspendThread(Faden); return false; }, IntPtr.Zero); return Dialog != IntPtr.Zero; }
+}
 '@
 $A = [System.Windows.Automation.AutomationElement]
 New-Item C:\Musik, C:\Ziel -ItemType Directory -Force | Out-Null
@@ -36,34 +52,32 @@ $haupt = Fenster '^PhonoCrate'
 Druecke $haupt '^Collection$'
 Druecke (Fenster '^Collection$') '^Back up collection$'
 $s = Fenster '^Back up collection$'; $sh = [IntPtr]$s.Current.NativeWindowHandle
-Druecke $s '^Choose folder$'
-$d = Fenster 'backup'
-if ($d.Current.NativeWindowHandle -eq $s.Current.NativeWindowHandle -or -not $d) { $d = Fenster 'Choose|Select|folder' }
-$dh = [IntPtr]$d.Current.NativeWindowHandle; $x = 0
-$t = [Z.W]::GetWindowThreadProcessId($dh, [ref]$x)
-"Auswahlfenster: [$($d.Current.Name)] Klasse $($d.Current.ClassName), Faden $t, Besitzer $([Z.W]::GetWindow($dh, 4)), vorn: $([Z.W]::GetForegroundWindow() -eq $dh), Lage $($d.Current.BoundingRectangle)"
-"Hinweis zu frueh: $([bool](Fenster 'Opening the picker' 6>$null))"
-$faden = [Z.W]::OpenThread(2, $false, $t); [void][Z.W]::SuspendThread($faden)
-Klick $sh $s; Start-Sleep 9; Klick $sh $s; Start-Sleep 1
-"Auswahl blockiert. Sicherungsfenster antwortet: $(Antwortet $sh), Hauptfenster: $(Antwortet ([IntPtr]$haupt.Current.NativeWindowHandle)), haengt laut Windows: $([Z.W]::IsHungAppWindow($sh))"
-$offen = $false
-if ($Neu) {
-  $h = Fenster 'Opening the picker'
-  "Hinweis da: $([bool]$h)"
-  Druecke $h '^Stop waiting$'
+$r = $s.Current.BoundingRectangle; $hr = $haupt.Current.BoundingRectangle; $hh = [IntPtr]$haupt.Current.NativeWindowHandle
+$knopf = (Knopf $s '^Choose folder$'); $k = $knopf.Current.BoundingRectangle
+# Mit der Maus wie ein Mensch.
+[void][Z.W]::SetForegroundWindow($sh); [void][Z.W]::SetCursorPos([int]($k.X + 20), [int]($k.Y + 10)); [Z.W]::mouse_event(2, 0, 0, 0, 0); [Z.W]::mouse_event(4, 0, 0, 0, 0)
+"Angehalten: $([F]::Halte($p.Id, -not $Frueh, 15000)), Besitzer $([Z.W]::GetWindow([F]::Dialog, 4))"
+$hinweis = $null
+for ($i = 0; $i -lt 45; $i++) {
+  foreach ($q in @(@($r.X, $r.Y), @($hr.X, $hr.Y))) { [void][Z.W]::SetCursorPos([int]$q[0] + 150 + $i, [int]$q[1] + 12); [Z.W]::mouse_event(2, 0, 0, 0, 0); [Z.W]::mouse_event(4, 0, 0, 0, 0) }
+  if (-not $hinweis) { $hinweis = [F]::Liste($p.Id) | Where-Object { $_ -match 'Opening the picker' }; if ($hinweis) { "Hinweis nach etwa $i Sekunden" } }
+  Start-Sleep 1
+}
+"Fenster: $([F]::Liste($p.Id) -join '  ')"
+"Sicherungsfenster antwortet: $(Antwortet $sh), Hauptfenster: $(Antwortet $hh), haengt laut Windows: $([Z.W]::IsHungAppWindow($sh)) $([Z.W]::IsHungAppWindow($hh))"
+$haenger = (Test-Path "$ein\fehler.log") -and ((Get-Content "$ein\fehler.log" -Raw) -match 'antwortet seit')
+"Eigene Ueberwachung meldet Haenger: $haenger"
+if ($Neu -and $hinweis) {
+  $h = $A::FromHandle([IntPtr][long]($hinweis.Split('|')[0])); Druecke $h '^Stop waiting$'
   $texte = $s.FindAll('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Text))) | ForEach-Object { $_.Current.Name }
   "Meldung: $(@($texte -match 'could not open') -join ' ')"
-  $offen = [bool]($texte -match 'could not open')
 }
-[void][Z.W]::ResumeThread($faden); Start-Sleep 3
-"Danach haengt laut Windows: $([Z.W]::IsHungAppWindow($sh))"
+[void][Z.W]::ResumeThread([F]::Faden); Start-Sleep 4
+"Nach dem Loslassen: $([F]::Liste($p.Id) -join '  ')"
 if ($Neu) {
-  $rest = $A::RootElement.FindFirst('Children', (New-Object System.Windows.Automation.PropertyCondition($A::NativeWindowHandleProperty, [int]$dh)))
-  "Altes Auswahlfenster noch da: $([bool]$rest)"
-  # Und jetzt ganz normal auswählen.
   Druecke $s '^Choose folder$'; Start-Sleep 2
-  $d = $A::RootElement.FindAll('Children', (New-Object System.Windows.Automation.PropertyCondition($A::ProcessIdProperty, $p.Id))) | Where-Object { $_.Current.ClassName -eq '#32770' } | Select-Object -First 1
-  [void][Z.W]::SetForegroundWindow([IntPtr]$d.Current.NativeWindowHandle)
+  $dh = [F]::Liste($p.Id) | Where-Object { $_ -match '#32770' } | Select-Object -First 1
+  $d = $A::FromHandle([IntPtr][long]($dh.Split('|')[0]))
   $feld = $d.FindAll('Descendants', (New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit))) | Where-Object { $_.Current.Name -match 'older' } | Select-Object -Last 1
   $feld.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('C:\Ziel')
   (Knopf $d '^Select Folder$').GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 5
@@ -73,4 +87,4 @@ if ($Neu) {
 }
 if (Test-Path "$ein\fehler.log") { '--- fehler.log'; Get-Content "$ein\fehler.log" | Select-Object -First 25 }
 Stop-Process -Id $p.Id -Force
-if ($Neu -and (-not $offen -or $wert -ne 'C:\Ziel')) { throw 'Die Auswahl ist nicht in Ordnung.' }
+if ($Neu -and ($haenger -or -not $hinweis -or $wert -ne 'C:\Ziel')) { throw 'Die Auswahl ist nicht in Ordnung.' }
