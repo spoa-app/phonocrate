@@ -3,7 +3,8 @@
 # Aufruf aus dem Projektordner: Store/paket.sh <Version> <Zielordner>
 # MAKEAPPX nennt den Aufruf von makeappx.exe aus dem Windows SDK, unter Linux zum Beispiel "wine /pfad/makeappx.exe".
 set -e
-ziel=$(mkdir -p "$2" && cd "$2" && pwd)
+# Git Bash unter Windows nennt mit -W den Pfad so, wie ihn auch dotnet versteht.
+ziel=$(mkdir -p "$2" && cd "$2" && { pwd -W 2>/dev/null || pwd; })
 p="$ziel/inhalt"
 rm -rf "$p"
 dotnet publish src/PhonoCrate.App -r win-x64 -c Release -p:PublishSingleFile=false -p:EnableCompressionInSingleFile=false -o "$p"
