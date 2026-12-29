@@ -1,4 +1,4 @@
-# PhonoCrate 0.25.0
+# PhonoCrate 0.26.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -112,6 +112,17 @@ Selecciona un álbum en la **Colección**, o varios con Ctrl y Mayús, y haz cli
 
 El álbum, el año, el género, el compositor, el área y la carátula valen siempre para un álbum entero, no para pistas sueltas. El programa no toca otras etiquetas, como el comentario. Para eso está Mp3tag.
 
+## Escuchar música
+
+En la **Colección**, marca álbumes o pistas y haz clic en **Reproducir**. También vale un doble clic. La barra de abajo muestra lo que suena, con pausa, siguiente, aleatorio, repetir y volumen.
+
+- **Cola de reproducción:** la abre el botón con las líneas de la barra. Arrastra a ella álbumes o pistas con el ratón y cambia allí el orden, o usa los botones y la tecla Alt con las flechas.
+- **Fundido:** ajusta hasta 12 segundos en la cola. Desactivado, las pistas se siguen sin pausa, lo adecuado para discos en directo y música clásica.
+- **Mismo volumen para todas las pistas:** el programa mide cada pista la primera vez que la escuchas y guarda el resultado junto a los ajustes. No cambia los archivos de música. Un álbum reproducido en orden conserva sus pasajes suaves y fuertes.
+- **Formatos:** el programa reproduce por sí mismo FLAC, MP3, OGG, Opus, WAV y AIFF. Para M4A, M4B, WMA y otros necesita ffmpeg.
+
+Si la unidad de red se corta un momento, la pista actual casi siempre sigue sonando, porque ya está en la memoria.
+
 ## Listas de reproducción
 
 En la ventana **Colección**, **Listas de reproducción** abre tus listas. Hay dos tipos:
@@ -119,7 +130,7 @@ En la ventana **Colección**, **Listas de reproducción** abre tus listas. Hay d
 - **A mano:** marca álbumes o pistas y haz clic en **Añadir a una lista**. Cambia el orden con **Subir** y **Bajar**.
 - **Llenar según reglas:** indica género, años o palabras, por ejemplo rock de 1980 a 1989. La lista contiene entonces todas las pistas que coinciden e incluye las nuevas por sí sola.
 
-Cada lista es un archivo M3U8 en la carpeta `Playlists` de la colección. VLC y otros reproductores lo abren, y **Reproducir** la inicia en el programa predeterminado de Windows. Si cambias el nombre de las pistas o las sustituyes por una versión mejor, el programa actualiza las listas.
+Cada lista es un archivo M3U8 en la carpeta `Playlists` de la colección. VLC y otros reproductores lo abren. **Reproducir** la reproduce en PhonoCrate y **Abrir en otro reproductor** la abre en el programa predeterminado de Windows. Si cambias el nombre de las pistas o las sustituyes por una versión mejor, el programa actualiza las listas.
 
 **Transferir al reproductor** lleva las listas y las guarda en el reproductor como `.m3u`, porque Bluesound solo menciona esa extensión. Haz después que el reproductor vuelva a indexar. Aún no se ha probado en un Bluesound Vault.
 

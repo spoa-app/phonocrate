@@ -49,6 +49,8 @@ public sealed class CollectionWindow : Window
     private readonly Button _import = new() { Content = T("Alte Musik übernehmen") };
     private readonly Button _backup = new() { Content = T("Sammlung sichern"), Classes = { "accent" } };
     private readonly Button _player = new() { Content = T("Auf Player übertragen") };
+    private readonly Button _play = new() { Content = T("Abspielen") };
+    private readonly Button _queue = new() { Content = T("Zur Warteschlange") };
     private readonly Button _folder = new() { Content = T("Ordner öffnen") };
 
     /// <summary>Eine Zeile: ein Album oder ein einzelner Titel daraus.</summary>
@@ -80,7 +82,13 @@ public sealed class CollectionWindow : Window
         _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : Row(item));
         CopyText.Enable(_list, o => o is Entry { Item: var i, Track: var t }
             ? $"{(t != null ? T($"{t.Title} – {t.Artist}, Titel {Shown(i, t)} auf ") : $"{i.Album.Artist} – ")}{i.Album.Title}{(i.Album.Year != "" ? $" ({i.Album.Year})" : "")}{Environment.NewLine}{i.Folder}" : "");
-        _list.DoubleTapped += (_, _) => OpenFolder();
+        _list.DoubleTapped += (_, _) => Play();
+        _list.KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Enter && _play.IsEnabled) { e.Handled = true; Play(); } };
+        Dragging.Enable(_list, () => new(Chosen(), false));
+        _play.Click += (_, _) => Play();
+        _queue.Click += (_, _) => _model.Enqueue(Chosen());
+        ToolTip.SetTip(_play, T("Spielt die markierten Alben oder Titel, auch mit Doppelklick. Ein einzelner Titel spielt danach mit der Liste weiter."));
+        ToolTip.SetTip(_queue, T("Hängt die markierten Alben oder Titel an die Warteschlange an. Du kannst sie auch mit der Maus nach unten auf die Leiste ziehen."));
         _folder.Click += (_, _) => OpenFolder();
         _retag.Click += async (_, _) =>
         {
@@ -132,7 +140,7 @@ public sealed class CollectionWindow : Window
                 new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { checks, marks } } },
         };
         // Mit langen Beschriftungen stehen die Knöpfe in zwei Zeilen.
-        var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _export, _twice, _covers, _folder, _retag, _enlist, _edit } };
+        var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _play, _queue, _enlist, _export, _twice, _covers, _folder, _retag, _edit } };
         var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 12, 0, 0), Children = { _summary, buttons } };
         Zugang.Benenne(_search, _search.PlaceholderText);
         Zugang.Benenne(_kind, T("Bereich"));
@@ -144,7 +152,11 @@ public sealed class CollectionWindow : Window
         Zugang.Reihenfolge(top, _list, bottom);
         DockPanel.SetDock(top, Dock.Top);
         DockPanel.SetDock(bottom, Dock.Bottom);
-        Content = new DockPanel { Margin = new Thickness(16), Children = { top, bottom, _list } };
+        var main = new DockPanel { Margin = new Thickness(16), Children = { top, bottom, _list } };
+        var bar = new PlayerBar(_model, true);
+        DockPanel.SetDock(bar, Dock.Bottom);
+        Content = new DockPanel { Children = { bar, main } };
+        Zugang.Reihenfolge(main, bar);
 
         _model.CollectionChanged += Fill;
         _model.PropertyChanged += OnModelChanged;
@@ -221,7 +233,7 @@ public sealed class CollectionWindow : Window
         var count = _list.SelectedItems?.Count ?? 0;
         _folder.IsEnabled = count == 1;
         _retag.IsEnabled = count == 1 && _model.CanEdit;
-        _enlist.IsEnabled = count > 0 && _model.Collection is { Offline: false };
+        _enlist.IsEnabled = _play.IsEnabled = _queue.IsEnabled = count > 0 && _model.Collection is { Offline: false };
         _edit.IsEnabled = count > 0 && _model.CanEdit && _model.Collection is { Offline: false };
     }
 
@@ -230,6 +242,22 @@ public sealed class CollectionWindow : Window
     {
         var chosen = _list.SelectedItems?.OfType<Entry>().ToHashSet() ?? [];
         return (_list.ItemsSource as IEnumerable<Entry> ?? []).Where(chosen.Contains).ToList();
+    }
+
+    private List<PlayItem> Chosen() => [.. Selection().SelectMany(e => _model.PlayItems(e.Item, e.Track?.Number))];
+
+    private void Play()
+    {
+        if (!_play.IsEnabled) return;
+        var chosen = Chosen();
+        if (chosen.Count == 0) { _summary.Text = T("Datei fehlt"); return; }
+        // Ein einzelner Titel nimmt die übrige Liste mit, damit es danach weitergeht.
+        if (Selection() is [{ Track: not null }])
+        {
+            var all = (_list.ItemsSource as IEnumerable<Entry> ?? []).SelectMany(e => _model.PlayItems(e.Item, e.Track?.Number)).ToList();
+            _model.Player.Play(all, all.FirstOrDefault(i => i.Path == chosen[0].Path));
+        }
+        else _model.Player.Play(chosen);
     }
 
     private async Task EditAsync()

@@ -1,4 +1,4 @@
-# PhonoCrate 0.25.0
+# PhonoCrate 0.26.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -112,6 +112,17 @@ Agħżel album fil-**Kollezzjoni**, jew diversi b'Ctrl u Shift, u kklikkja **Edi
 
 L-album, is-sena, il-ġeneru, il-kompożitur, il-qasam u l-qoxra dejjem jgħoddu għal album sħiħ, mhux għal traċċi waħidhom. Il-programm iħalli tags oħra kif inhuma, bħall-kumment. Għal dawk hemm Mp3tag.
 
+## Tisma' l-mużika
+
+Fil-**Kollezzjoni** agħżel albums jew traċċi u kklikkja fuq **Daqq**. Taħdem ukoll klikk doppja. L-istrixxa t'isfel turi x'qed jindaqq, b'pawża, li jmiss, każwali, irrepeti u volum.
+
+- **Kju:** tiftaħha l-buttuna bil-linji fl-istrixxa. Iġbed fiha albums jew traċċi bil-maws u ibdel l-ordni hemm, jew uża l-buttuni u t-tasta Alt mal-vleġeġ.
+- **Taħlit bejn it-traċċi:** issettja sa 12-il sekonda fil-kju. Meta jkun mitfi, it-traċċi jindaqqu wara xulxin bla waqfa, kif jixraq għal albums live u mużika klassika.
+- **L-istess volum għat-traċċi kollha:** il-programm ikejjel kull traċċa l-ewwel darba li tismagħha u jżomm ir-riżultat ħdejn is-settings. Ma jibdilx il-fajls tal-mużika. Album li jindaqq bl-ordni jżomm il-partijiet baxxi u għoljin tiegħu.
+- **Formati:** il-programm idoqq waħdu FLAC, MP3, OGG, Opus, WAV u AIFF. Għal M4A, M4B, WMA u oħrajn jeħtieġ ffmpeg.
+
+Jekk id-drive tan-network jaqta' għal ftit, it-traċċa li tkun għaddejja normalment tkompli, għax tkun diġà fil-memorja.
+
 ## Playlists
 
 Fit-tieqa **Kollezzjoni**, **Playlists** jiftaħ il-listi tiegħek. Hemm żewġ tipi:
@@ -119,7 +130,7 @@ Fit-tieqa **Kollezzjoni**, **Playlists** jiftaħ il-listi tiegħek. Hemm żewġ 
 - **Bl-idejn:** agħżel albums jew traċċi u kklikkja fuq **Żid ma' playlist**. Ibdel l-ordni b'**Mexxi 'l fuq** u **Mexxi 'l isfel**.
 - **Imla skont ir-regoli:** indika ġeneru, snin jew kliem, pereżempju rock mill-1980 sal-1989. Il-lista mbagħad ikun fiha t-traċċi kollha li jaqblu u żżid il-ġodda waħedha.
 
-Kull lista hija fajl M3U8 fil-fowlder `Playlists` tal-kollezzjoni. VLC u plejers oħra jiftħuh, u **Daqq** jibdiha fil-programm predefinit ta' Windows. Jekk tibdel l-isem tat-traċċi jew tibdilhom b'verżjoni aħjar, il-programm jaġġorna l-listi.
+Kull lista hija fajl M3U8 fil-fowlder `Playlists` tal-kollezzjoni. VLC u plejers oħra jiftħuh. **Daqq** idoqqha f'PhonoCrate u **Iftaħ f’player ieħor** jiftaħha fil-programm predefinit ta' Windows. Jekk tibdel l-isem tat-traċċi jew tibdilhom b'verżjoni aħjar, il-programm jaġġorna l-listi.
 
 **Ittrasferixxi għall-plejer** jieħu l-listi miegħu u jpoġġihom fuq il-plejer bħala `.m3u`, għax Bluesound isemmi dan it-tip biss. Imbagħad ħalli l-plejer jerġa' jindiċja. Dan għadu ma ġiex ippruvat fuq Bluesound Vault.
 

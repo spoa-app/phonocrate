@@ -1,4 +1,4 @@
-# PhonoCrate 0.25.0
+# PhonoCrate 0.26.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -112,6 +112,17 @@ Select an album in the **Collection**, or several with Ctrl and Shift, and click
 
 Album, year, genre, composer, area and cover always apply to a whole album, not to single tracks. The program leaves other tags, such as the comment, unchanged. Mp3tag is the tool for those.
 
+## Listening to music
+
+In the **Collection**, select albums or tracks and click **Play**. A double click works too. The bar at the bottom shows what is playing, with pause, next, shuffle, repeat and volume.
+
+- **Queue:** The button with the lines in the bar opens it. Drag albums or tracks into it with the mouse and rearrange them there, or use the buttons and the Alt key with the arrow keys.
+- **Crossfade:** Set up to 12 seconds in the queue. When it is off, tracks follow without a gap, which is right for live albums and classical music.
+- **Same loudness for all tracks:** The program measures each track the first time you listen and stores the result next to the settings. It does not change the music files. An album played in order keeps its quiet and loud passages.
+- **Formats:** The program plays FLAC, MP3, OGG, Opus, WAV and AIFF by itself. For M4A, M4B, WMA and others it needs ffmpeg.
+
+If the network drive drops out briefly, the current track usually keeps playing because it is already in memory.
+
 ## Playlists
 
 In the **Collection** window, **Playlists** opens your lists. There are two kinds:
@@ -119,7 +130,7 @@ In the **Collection** window, **Playlists** opens your lists. There are two kind
 - **By hand:** Select albums or tracks and click **Add to playlist**. Change the order with **Move up** and **Move down**.
 - **Fill by rules:** Enter genre, years or search words, for example rock from 1980 to 1989. The list then holds all matching tracks and picks up new ones by itself.
 
-Each list is an M3U8 file in the `Playlists` folder of the collection. VLC and other players open it, and **Play** starts it in the default program of Windows. If you rename tracks or replace them with a better version, the program updates the lists.
+Each list is an M3U8 file in the `Playlists` folder of the collection. VLC and other players open it. **Play** plays it in PhonoCrate and **Open in another player** opens it in the default program of Windows. If you rename tracks or replace them with a better version, the program updates the lists.
 
 **Transfer to player** takes the lists along and stores them on the player as `.m3u`, because that is the only ending Bluesound mentions. Have the player re-index afterwards. This has not been tried on a Bluesound Vault yet.
 

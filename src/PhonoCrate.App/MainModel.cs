@@ -260,6 +260,65 @@ public sealed class MainModel : Observable
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return T($"Einstellung nicht gespeichert: {e.Message}"); }
     }
 
+    // ---- Wiedergabe ----
+
+    private Player? _player;
+    private DispatcherTimer? _playerSave;
+    /// <summary>Warteschlange, laufendes Stück oder Zustand haben sich geändert.</summary>
+    public event Action? PlayerChanged;
+
+    public Player Player
+    {
+        get
+        {
+            if (_player != null) return _player;
+            // Beim Öffnen gelten immer die neuesten Einstellungen.
+            _player = new(Settings.Player, (i, ct) => Sound.Open(i.Path, () => FfmpegTool.Find(Settings.FfmpegPath), ct), OperatingSystem.IsWindows() ? new WaveOutput() : new SilentOutput(), new LoudnessStore(Path.Combine(SettingsFolder, "lautheit.json")));
+            _player.Changed += () => Dispatcher.UIThread.Post(() => PlayerChanged?.Invoke());
+            return _player;
+        }
+    }
+
+    /// <summary>Hängt an die Warteschlange an. Steht die Wiedergabe noch ganz am Anfang, beginnt sie nicht von selbst.</summary>
+    public void Enqueue(IReadOnlyList<PlayItem> items, int? at = null) => Player.Add(items, at);
+
+    /// <summary>Alle Titel eines Albums oder nur einer, soweit ihre Dateien bekannt sind.</summary>
+    public IEnumerable<PlayItem> PlayItems(CollectionItem item, int? number = null)
+    {
+        var root = Settings.EffectiveCollectionFolder;
+        var lists = new Playlists(root);
+        var numbers = number is { } one ? [one] : item.Album.Tracks.OrderBy(t => t.ShownNumber).Select(t => t.Number);
+        return numbers.Select(n => lists.Entry(item, n)).OfType<PlaylistEntry>().DistinctBy(e => e.Path).Select(e => PlayItem(e, item.Album.Title));
+    }
+
+    public PlayItem PlayItem(PlaylistEntry e, string album = "") =>
+        new(Path.GetFullPath(Path.Combine(Settings.EffectiveCollectionFolder, e.Path.Replace('/', Path.DirectorySeparatorChar))), e.Artist, e.Title, album, e.Seconds);
+
+    /// <summary>Speichert Lautstärke, Überblenden und Schalter, sobald eine Sekunde lang nichts mehr daran gedreht wurde.</summary>
+    public void SavePlayer()
+    {
+        if (_playerSave == null)
+        {
+            _playerSave = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            _playerSave.Tick += (_, _) => StorePlayer();
+        }
+        _playerSave.Stop();
+        _playerSave.Start();
+    }
+
+    private void StorePlayer()
+    {
+        _playerSave?.Stop();
+        var p = Player;
+        if (Change(s => s.Player = new() { Volume = p.Volume, FadeSeconds = p.FadeSeconds, SameLoudness = p.SameLoudness, Shuffle = p.Shuffle, Repeat = p.Repeat }) is { Length: > 0 } problem) Status = problem;
+    }
+
+    public void ClosePlayer()
+    {
+        if (_playerSave is { IsEnabled: true }) StorePlayer();
+        _player?.Dispose();
+    }
+
     public Importer CreateImporter(Area? area) => new(_online, Settings.ForCollection()) { AllArea = area };
 
     /// <summary>Ein altes Album ist kopiert. Ohne Titeldaten kommt es auf die Liste zum Nacharbeiten.</summary>
@@ -1078,6 +1137,7 @@ public sealed class MainModel : Observable
             // Während das Fenster offen war, kann eine Sicherung fertig geworden sein.
             s.LastBackup = s.BackupFolder == Settings.BackupFolder ? Settings.LastBackup : null;
             s.DatabaseCurrent = Settings.DatabaseCurrent;
+            s.Player = Settings.Player;
             s.Save(Program.SettingsPath);
             var moved = (s.EffectiveTargetFolder, s.EffectiveCollectionFolder) != (Settings.EffectiveTargetFolder, Settings.EffectiveCollectionFolder);
             Settings = s;

@@ -1,4 +1,4 @@
-# PhonoCrate 0.25.0
+# PhonoCrate 0.26.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -112,6 +112,17 @@ Seleziona un album nella **Raccolta**, o più di uno con Ctrl e Maiusc, e fai cl
 
 Album, anno, genere, compositore, settore e copertina valgono sempre per un album intero, non per singole tracce. Gli altri tag, come il commento, restano invariati. Per quelli c'è Mp3tag.
 
+## Ascoltare musica
+
+Nella **Raccolta** seleziona album o tracce e fai clic su **Riproduci**. Va bene anche un doppio clic. La barra in basso mostra ciò che è in riproduzione, con pausa, avanti, casuale, ripeti e volume.
+
+- **Coda:** la apre il pulsante con le linee nella barra. Trascinaci album o tracce con il mouse e cambiane l'ordine, oppure usa i pulsanti e il tasto Alt con le frecce.
+- **Dissolvenza:** imposta fino a 12 secondi nella coda. Se è disattivata, le tracce si susseguono senza pausa, come serve per gli album dal vivo e la musica classica.
+- **Stesso volume per tutte le tracce:** il programma misura ogni traccia al primo ascolto e salva il risultato accanto alle impostazioni. Non modifica i file musicali. Un album riprodotto in ordine conserva i passaggi piano e forte.
+- **Formati:** il programma riproduce da solo FLAC, MP3, OGG, Opus, WAV e AIFF. Per M4A, M4B, WMA e altri serve ffmpeg.
+
+Se l'unità di rete si interrompe per un attimo, di solito la traccia in corso continua, perché è già in memoria.
+
 ## Playlist
 
 Nella finestra **Raccolta**, **Playlist** apre le tue playlist. Ce ne sono due tipi:
@@ -119,7 +130,7 @@ Nella finestra **Raccolta**, **Playlist** apre le tue playlist. Ce ne sono due t
 - **A mano:** seleziona album o tracce e fai clic su **Aggiungi alla playlist**. Cambia l'ordine con **Sposta su** e **Sposta giù**.
 - **Riempi secondo regole:** indica genere, anni o parole, per esempio rock dal 1980 al 1989. La playlist contiene allora tutte le tracce corrispondenti e aggiunge da sola quelle nuove.
 
-Ogni playlist è un file M3U8 nella cartella `Playlists` della raccolta. VLC e altri lettori lo aprono, e **Riproduci** la avvia nel programma predefinito di Windows. Se rinomini le tracce o le sostituisci con una versione migliore, il programma aggiorna le playlist.
+Ogni playlist è un file M3U8 nella cartella `Playlists` della raccolta. VLC e altri lettori lo aprono. **Riproduci** la riproduce in PhonoCrate e **Apri in un altro lettore** la apre nel programma predefinito di Windows. Se rinomini le tracce o le sostituisci con una versione migliore, il programma aggiorna le playlist.
 
 **Trasferisci sul lettore** porta con sé le playlist e le salva sul lettore come `.m3u`, perché Bluesound cita solo questa estensione. Poi fai reindicizzare il lettore. Non è ancora stato provato su un Bluesound Vault.
 

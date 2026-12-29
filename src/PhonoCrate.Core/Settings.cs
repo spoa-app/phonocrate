@@ -82,6 +82,8 @@ public sealed class Settings
     /// <summary>Programm, das Ordner öffnet. Leer: der Explorer von Windows.</summary>
     public string FileManager { get; set; } = "";
 
+    public PlayerSettings Player { get; set; } = new();
+
     // Sicherung der Sammlung auf einem anderen Datenträger
     public string BackupFolder { get; set; } = "";
     /// <summary>Beginnt erst nach der ersten Sicherung von Hand.</summary>
@@ -247,6 +249,7 @@ public sealed class Settings
         ReadSpeed = Math.Clamp(ReadSpeed, 0, 72);
         if (string.IsNullOrWhiteSpace(FilePattern)) FilePattern = new Settings().FilePattern;
         AreaPlaces ??= [];
+        (Player ??= new()).Normalize();
         if (string.IsNullOrWhiteSpace(CompilationFilePattern)) CompilationFilePattern = FilePattern;
         if (string.IsNullOrWhiteSpace(FfmpegPath)) FfmpegPath = FfmpegTool.Automatic;
         if (CoverFileNames.Count == 0) CoverFileName = new Settings().CoverFileName;

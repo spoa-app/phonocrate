@@ -202,6 +202,24 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             }
             settings.Close();
 
+            // Mit einem angehaltenen Stück zeigt auch das Hauptfenster die Leiste.
+            var songs = model.Collection!.Items.SelectMany(i => model.PlayItems(i)).ToList();
+            model.Player.Add(songs);
+            ((MainModel)main.DataContext!).Player.Add(songs);
+            tabs[0].SelectedIndex = 0;
+            main.Show();
+            main.Activate();
+            await Check("Hauptfenster mit Leiste", main);
+            main.Hide();
+            var queue = Create(typeof(QueueWindow), model);
+            queue.Show();
+            queue.Activate();
+            queue.GetVisualDescendants().OfType<ListBox>().First().SelectAll();
+            queue.GetVisualDescendants().OfType<Slider>().First().Value = 5;
+            await Check("Warteschlange", queue);
+            queue.Close();
+            model.Player.Clear();
+            await Open("Warteschlange, leer", Create(typeof(QueueWindow), model));
             await Open("Sammlung", new CollectionWindow(model));
             await Open("Auswahl wird geöffnet", DvdSicherung.Oberflaeche.Auswahl.Hinweis(new()));
             await Open("Alte Musik", Create(typeof(ImportWindow), model));
@@ -256,6 +274,61 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             Look.Apply(Application.Current!, Blue, null);
         }
         Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems.Distinct()));
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Spielt aus der Sammlung, zieht einen Titel in die Warteschlange und ordnet dort um.</summary>
+    [Fact]
+    public Task AbspielenUndZiehen() => _stage.Session.Dispatch(async () =>
+    {
+        var model = (MainModel)(await StartAsync()).DataContext!;
+        var player = model.Player;
+        static T Field<T>(object o, string name) => (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(o)!;
+        static void Click(Button b) => b.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        var collection = new CollectionWindow(model);
+        collection.Show();
+        collection.Activate();
+        Field<ComboBox>(collection, "_view").SelectedIndex = 1;
+        var titles = Field<ListBox>(collection, "_list");
+        titles.SelectedIndex = 1;
+        Click(Field<Button>(collection, "_play"));
+        for (var i = 0; i < 100 && player.State.Position < 0.3; i++) await Task.Delay(50);
+        Assert.True(player.State.Position >= 0.3, player.State.Problem);
+        Assert.Equal((4, player.Items[1]), (player.Items.Length, player.State.Current));
+        player.PlayPause();
+        player.Clear();
+
+        // Von der Sammlung auf die Leiste
+        Point Middle(Control c, Window w) => c.TranslatePoint(new Point(c.Bounds.Width / 2, c.Bounds.Height / 2), w)!.Value;
+        async Task Drag(Window w, Control from, Point to)
+        {
+            w.MouseDown(Middle(from, w), MouseButton.Left);
+            w.MouseMove(Middle(from, w) + new Point(0, 10), RawInputModifiers.LeftMouseButton);
+            w.MouseMove(to, RawInputModifiers.LeftMouseButton);
+            w.MouseUp(to, MouseButton.Left);
+            await Task.Delay(100);
+        }
+        await Task.Delay(100);
+        titles.SelectAll();
+        await Drag(collection, titles.ContainerFromIndex(0)!, Middle(collection.GetVisualDescendants().OfType<PlayerBar>().Single(), collection));
+        Assert.Equal(4, player.Items.Length);
+        Assert.False(player.State.Playing);
+
+        // In der Warteschlange das erste Stück hinter das dritte
+        var queue = (Window)Activator.CreateInstance(typeof(QueueWindow), BindingFlags.Instance | BindingFlags.NonPublic, null, [model], null)!;
+        queue.Show();
+        queue.Activate();
+        await Task.Delay(100);
+        var before = player.Items;
+        var rows = Field<ListBox>(queue, "_list");
+        var third = rows.ContainerFromIndex(2)!;
+        await Drag(queue, rows.ContainerFromIndex(0)!, Middle(third, queue) + new Point(0, 12));
+        Assert.Equal([before[1], before[2], before[0], before[3]], player.Items);
+        Click(Field<Button>(queue, "_up"));
+        Assert.Equal([before[1], before[0], before[2], before[3]], player.Items);
+        queue.Close();
+        collection.Close();
+        player.Clear();
         return true;
     }, CancellationToken.None);
 
