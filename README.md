@@ -25,11 +25,14 @@ For moving boxes full of CDs there is **batch mode**: insert one after the other
 
 - **Search and tidy up:** find parts of words in title, artist, album, genre and year, and see at a glance where a cover, year or genre is missing
 - **Edit tags and covers** for one or many albums, with a preview of every change
-- **Import old music folders:** files are copied, renamed and checked for duplicates, the originals stay untouched
+- **Import old music folders:** files are copied, renamed and checked for duplicates. The originals stay, unless you have them deleted after a verified copy
+- **Sort out duplicates:** see versions side by side with their quality and decide what stays; one version is always kept
+- **Classical, film music and audiobooks** are recognised and can have folders of their own
+- **Lists and playlists:** export the collection as PDF or Excel table, build playlists by hand or by rules
 - **Back up to another drive,** by hand or on a schedule, and every copy is read back
 - **Transfer to a player** with its own storage, such as the Bluesound Vault
 
-The interface is available in 31 languages, including all 24 official languages of the EU, the manual in English, German, French, Spanish, Italian, Portuguese and Maltese. The screenshots show the demo mode with invented albums.
+The interface is available in more than 30 languages, including all 24 official languages of the EU, the manual in English, German, French, Spanish, Italian, Portuguese and Maltese. The screenshots show the demo mode with invented albums.
 
 ## Install
 

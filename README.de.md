@@ -23,11 +23,14 @@ Für ganze Umzugskartons gibt es den **Stapelbetrieb**: CD um CD einlegen, ohne 
 
 - **Suchen und aufräumen:** Wortteile in Titel, Künstler, Album, Genre und Jahr finden und auf einen Blick sehen, wo Cover, Jahr oder Genre fehlen
 - **Tags und Cover bearbeiten,** für ein Album oder viele, mit Vorschau jeder Änderung
-- **Alte Musikordner übernehmen:** Dateien werden kopiert, benannt und auf Doppelte geprüft, die Originale bleiben unverändert
+- **Alte Musikordner übernehmen:** Dateien werden kopiert, benannt und auf Doppelte geprüft. Die Originale bleiben, außer du lässt sie nach geprüftem Kopieren löschen
+- **Doppelte aufräumen:** Fassungen mit ihrer Qualität nebeneinander sehen und entscheiden, was bleibt; eine bleibt immer
+- **Klassik, Filmmusik und Hörbücher** werden erkannt und bekommen auf Wunsch eigene Ordner
+- **Listen und Wiedergabelisten:** Sammlung als PDF oder Excel-Tabelle speichern, Wiedergabelisten von Hand oder nach Regeln zusammenstellen
 - **Auf eine andere Festplatte sichern,** von Hand oder nach Plan, und jede Kopie wird nachgelesen
 - **Auf einen Player übertragen,** der eigenen Speicher hat, etwa den Bluesound Vault
 
-Die Oberfläche gibt es in 31 Sprachen, darunter alle 24 Amtssprachen der EU, die Anleitung auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch und Maltesisch. Die Bilder zeigen den Demomodus mit erfundenen Alben.
+Die Oberfläche gibt es in über 30 Sprachen, darunter alle 24 Amtssprachen der EU, die Anleitung auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch und Maltesisch. Die Bilder zeigen den Demomodus mit erfundenen Alben.
 
 ## Installieren
 
