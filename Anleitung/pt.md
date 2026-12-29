@@ -1,4 +1,4 @@
-# PhonoCrate 0.24.0
+# PhonoCrate 0.25.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -19,7 +19,7 @@ O instalador coloca o PhonoCrate em `%LOCALAPPDATA%\Programs\PhonoCrate` para a 
 
 ## Idioma
 
-O programa está disponível em 32 línguas: as 24 línguas oficiais da UE e ainda romanche, alemão suíço, norueguês, ucraniano, turco, árabe, japonês e africâner. Em árabe, as janelas vão da direita para a esquerda. O instalador propõe a língua do Windows e aí podes escolher outra. Sem o instalador, o programa segue o Windows; se a língua não estiver disponível, usa o inglês. Podes mudá-la em Definições, Saída, no topo. Depois o programa reinicia.
+O programa está disponível em 42 línguas: as 24 línguas oficiais da UE e ainda romanche, alemão suíço, norueguês, ucraniano, turco, árabe, japonês, africâner, islandês, luxemburguês, catalão, galês, albanês, sérvio, macedónio, chinês simplificado, coreano e hindi. Em árabe, as janelas vão da direita para a esquerda. O instalador propõe a língua do Windows e aí podes escolher outra. Sem o instalador, o programa segue o Windows; se a língua não estiver disponível, usa o inglês. Podes mudá-la em Definições, Saída, no topo. Depois o programa reinicia.
 
 Se uma tradução soar mal, podes melhorá-la: **Abrir ficheiros de idioma**, junto à escolha do idioma, mostra a pasta própria, com um modelo de todos os textos e uma breve explicação. Aí também podes acrescentar uma nova língua. Este manual existe em português, alemão, inglês, francês, espanhol, italiano e maltês; em todas as outras línguas abre-se o inglês. Encontra-lo no ficheiro ZIP e em Definições, Ajuda e informações, **Abrir manual**; o botão mostra-o no navegador. «Novidades» só existe em alemão. Os marcadores como `{titel}` e as pastas «Alte Fassungen» (versões antigas) e «PhonoCrate-Protokolle» (registos) têm o mesmo nome em todas as línguas, para que uma coleção continue a bater certo depois da mudança.
 

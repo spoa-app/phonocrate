@@ -113,7 +113,7 @@ public partial class TextsTests
     [Fact]
     public void KenntAlleSprachen()
     {
-        Assert.Equal(32, Texts.Languages.Count);
+        Assert.Equal(42, Texts.Languages.Count);
         Assert.DoesNotContain(Texts.Languages, l => l.Code != "de" && Texts.Of(l.Code).Count == 0);
         // Das Setup hat seine eigenen Texte, für jede Sprache eine Datei.
         var setup = File.ReadAllText(Path.Combine(Root, "Setup", "PhonoCrate.nsi"));
@@ -144,17 +144,17 @@ public partial class TextsTests
     {
         File.WriteAllText(Path.Combine(supplied, "mt.json"), $$"""{"@Version": "{{OnlineData.Version}}", "Album": "A"}""");
         File.WriteAllText(Path.Combine(own, "mt.json"), """{"Album": "B", "Jahr": " ",}""");
-        File.WriteAllText(Path.Combine(own, "is.json"), """{"@Name": "Íslenska", "Album": "Plata"}""");
+        File.WriteAllText(Path.Combine(own, "fo.json"), """{"@Name": "Føroyskt", "Album": "Fløga"}""");
         File.WriteAllText(Path.Combine(own, "no.json"), """{"Album": "ohne Namen"}""");
         File.WriteAllText(Path.Combine(own, "sv.json"), "{kaputt");
         File.WriteAllText(Path.Combine(own, "Vorlage.json"), """{"@Name": "Deutsch", "Album": "C"}""");
         Texts.Load(supplied, own);
         Assert.Equal("B", Texts.Of("mt")["Album"]);
         Assert.NotEqual(" ", Texts.Of("mt")["Jahr"]);
-        Assert.Equal(("is", "Íslenska"), Texts.Languages.Last());
-        Assert.Equal(33, Texts.Languages.Count);
-        Assert.Equal("is", Texts.Find("is"));
-        Assert.True(Texts.Is("Plata", "Album"));
+        Assert.Equal(("fo", "Føroyskt"), Texts.Languages.Last());
+        Assert.Equal(43, Texts.Languages.Count);
+        Assert.Equal("fo", Texts.Find("fo"));
+        Assert.True(Texts.Is("Fløga", "Album"));
         Assert.True(Texts.Of("sv").Count > 700);
         Assert.Contains(Texts.Problems, p => p.Contains("sv.json"));
     });
@@ -162,7 +162,7 @@ public partial class TextsTests
     [Fact]
     public void VorlageEnthältAlleTexte() => WithFiles((_, own) =>
     {
-        var file = Path.Combine(own, "is.json");
+        var file = Path.Combine(own, "fo.json");
         Texts.WriteTemplate(file);
         Texts.Load(null, own);
         Assert.Empty(Used.Value.Except(Texts.Of("de").Keys.Concat(System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(file))!.Keys)));
