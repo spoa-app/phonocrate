@@ -233,9 +233,9 @@ public sealed class MainModel : Observable
     /// <summary>Ein altes Album ist kopiert. Ohne Titeldaten kommt es auf die Liste zum Nacharbeiten.</summary>
     public void OnImported(Importer.Copied c)
     {
-        var problem = UpdateRework(() => Rework.AfterRip(c.Album.Toc, c.Album.Album, c.Result));
+        var problem = c.Album is { Loose: true, Replaces: not null } ? "" : UpdateRework(() => Rework.AfterRip(c.Album.Toc, c.Album.Album, c.Result));
         if (problem != "") Status = problem.Trim();
-        _ = UpdateCollectionAsync(c.Result.Folders.Select(f => AlbumRecord.PathFor(f, c.Album.Toc)).ToArray());
+        _ = UpdateCollectionAsync(c.Album.Replaces != null ? [c.RecordPath] : c.Result.Folders.Select(f => AlbumRecord.PathFor(f, c.Album.Toc)).ToArray());
     }
 
     public void ShowFolder(string folder)

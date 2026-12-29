@@ -250,7 +250,7 @@ public sealed class Backup(string source, string target, bool player = false)
             return string.Join('/', Path.ChangeExtension(path, null).Split('/').Where(p => !p.Equals(format, StringComparison.OrdinalIgnoreCase)));
         }
         var lossless = files.Keys.Where(f => Extension(f) == ".flac").Select(Song).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return files.Where(f => Extension(f.Key) is var e && (e is ".flac" or ".jpg" or ".jpeg" or ".png" || AudioFormats.Stored.Contains(e) && !lossless.Contains(Song(f.Key))))
+        return files.Where(f => !f.Key.StartsWith(Importer.ReplacedFolder + "/", StringComparison.OrdinalIgnoreCase) && Extension(f.Key) is var e && (e is ".flac" or ".jpg" or ".jpeg" or ".png" || AudioFormats.Stored.Contains(e) && !lossless.Contains(Song(f.Key))))
             .ToDictionary(StringComparer.OrdinalIgnoreCase);
     }
 

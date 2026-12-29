@@ -221,7 +221,7 @@ public static class Retagger
         }
     }
 
-    private static void UpdatePlaylists(string folder, Dictionary<string, string> renamed)
+    internal static void UpdatePlaylists(string folder, Dictionary<string, string> renamed)
     {
         foreach (var file in Directory.GetFiles(folder, "*.m3u8"))
         {

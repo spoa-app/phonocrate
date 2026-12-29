@@ -26,7 +26,7 @@ public sealed class ImportWindow : Window
     private readonly Button _install = new() { Content = T("ffmpeg herunterladen (39 MB)") };
     private readonly Button _choose = new() { Content = T("ffmpeg.exe wählen") };
     private readonly StackPanel _missing;
-    private readonly ComboBox _filter = new() { ItemsSource = new[] { T("Alle Alben"), T("Bereit"), T("Unklar"), T("Doppelt"), T("Unvollständig"), T("Kopiert"), T("Fehlgeschlagen"), T("Wartet auf ffmpeg") }, SelectedIndex = 0, MinWidth = 170 };
+    private readonly ComboBox _filter = new() { ItemsSource = new[] { T("Alle Alben"), T("Bereit"), T("Unklar"), T("Doppelt"), T("Bessere Fassung"), T("Unvollständig"), T("Kopiert"), T("Fehlgeschlagen"), T("Wartet auf ffmpeg") }, SelectedIndex = 0, MinWidth = 170 };
     private readonly ListBox _list = new();
     private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Text = T("Die alten Ordner werden nur gelesen, dort ändert sich nichts.") };
     private readonly ProgressBar _bar = new() { Maximum = 1, IsVisible = false, Margin = new Thickness(0, 8, 0, 0) };
@@ -43,7 +43,7 @@ public sealed class ImportWindow : Window
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         public ImportAlbum Album => album;
-        public bool CanSelect => album.State is ImportState.Ready or ImportState.Unclear or ImportState.Failed;
+        public bool CanSelect => album.State is ImportState.Ready or ImportState.Better or ImportState.Unclear or ImportState.Failed;
         public bool Selected { get => album.Selected; set { album.Selected = value; PropertyChanged?.Invoke(this, new(nameof(Selected))); changed(); } }
     }
 
@@ -278,6 +278,7 @@ public sealed class ImportWindow : Window
     {
         int Count(ImportState s) => p.Albums.Count(a => a.State == s);
         var text = T($"Bereit: {Count(ImportState.Ready)}, doppelt: {Count(ImportState.Duplicate)}, unklar: {Count(ImportState.Unclear)}.");
+        if (Count(ImportState.Better) is > 0 and var better) text += T($" Besser als in der Sammlung: {better}.");
         if (Count(ImportState.NeedsConverter) is > 0 and var waiting) text += T($" Ohne ffmpeg nicht möglich: {waiting}.");
         if (p.Unreadable.Count > 0) text += T($" {p.Unreadable.Count} Dateien nicht lesbar, siehe Liste.");
         if (p.OtherFormats.Count > 0) text += T($" Nicht unterstützt: {string.Join(", ", p.OtherFormats.Select(f => $"{f.Value} {f.Key[1..].ToUpperInvariant()}"))}.");
@@ -320,7 +321,7 @@ public sealed class ImportWindow : Window
         _list.ItemsSource = _plan?.Albums.Where(a => _filter.SelectedIndex switch
         {
             1 => a.State == ImportState.Ready, 2 => a.State == ImportState.Unclear, 3 => a.State == ImportState.Duplicate,
-            4 => a.State != ImportState.Duplicate && a.Missing.Count > 0, 5 => a.State == ImportState.Copied, 6 => a.State == ImportState.Failed, 7 => a.State == ImportState.NeedsConverter, _ => true,
+            4 => a.Replaces != null, 5 => a.State != ImportState.Duplicate && a.Missing.Count > 0, 6 => a.State == ImportState.Copied, 7 => a.State == ImportState.Failed, 8 => a.State == ImportState.NeedsConverter, _ => true,
         }).Select(a => new Row(a, UpdateButtons)).ToList();
         UpdateButtons();
     }
@@ -336,6 +337,8 @@ public sealed class ImportWindow : Window
         var text = new StackPanel { Spacing = 2 };
         text.Children.Add(new TextBlock { Text = name, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
         text.Children.Add(new TextBlock { Text = T($"{a.Tracks.Count} Titel, {a.Formats}, {Importer.Describe(a.State)}{(a.Note != "" ? $". {a.Note}" : "")}"), TextWrapping = TextWrapping.Wrap });
+        if (a.Quality is { } here) text.Children.Add(new TextBlock { Text = a.Existing is { } there ? T($"Hier: {here.Description}. In der Sammlung: {there.Description}.") : T($"Qualität: {here.Description}"), TextWrapping = TextWrapping.Wrap });
+        if (a.Advice != "") text.Children.Add(new TextBlock { Text = a.Advice, TextWrapping = TextWrapping.Wrap });
         text.Children.Add(new TextBlock { Text = T($"Alt: {a.Folder}"), Classes = { "hint" } });
         if (a is { State: ImportState.Unclear, RecordPath: null })
             text.Children.Add(new TextBlock { Text = T($"Dateien: {string.Join(", ", a.Tracks.Take(4).Select(t => Path.GetFileName(t.Path)))}{(a.Tracks.Count > 4 ? " …" : "")}"), Classes = { "hint" } });
