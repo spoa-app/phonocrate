@@ -19,7 +19,7 @@ public sealed record TrackHit(string RecordPath, int Number, string Title, strin
 /// </summary>
 public sealed class CollectionDatabase : IDisposable
 {
-    private const int Schema = 2;
+    private const int Schema = 3;
     private readonly SqliteConnection _db;
     private readonly Lock _lock = new();
     /// <summary>Warum die Datei nicht benutzt wird, sonst leer.</summary>
@@ -51,11 +51,11 @@ public sealed class CollectionDatabase : IDisposable
             using var c = db.CreateCommand();
             c.CommandText = "PRAGMA user_version";
             var version = Convert.ToInt32(c.ExecuteScalar());
-            c.CommandText = (version == Schema ? "" : version == 1 ? "ALTER TABLE album ADD COLUMN cover INTEGER;" : "DROP TABLE IF EXISTS titel; DROP TABLE IF EXISTS album;") + $"""
+            c.CommandText = (version == Schema ? "" : version is 1 or 2 ? (version == 1 ? "ALTER TABLE album ADD COLUMN cover INTEGER;" : "") + "ALTER TABLE album ADD COLUMN qualitaet TEXT;" : "DROP TABLE IF EXISTS titel; DROP TABLE IF EXISTS album;") + $"""
                 CREATE TABLE IF NOT EXISTS album (
                     pfad TEXT PRIMARY KEY, zielordner TEXT NOT NULL, stand TEXT NOT NULL, ordner TEXT NOT NULL,
                     kuenstler TEXT NOT NULL, album TEXT NOT NULL, jahr INTEGER, genre TEXT NOT NULL, cd INTEGER NOT NULL, cds INTEGER NOT NULL,
-                    disc_id TEXT NOT NULL, gespeichert_am TEXT NOT NULL, formate TEXT NOT NULL, vollstaendig TEXT NOT NULL, daten TEXT NOT NULL, cover INTEGER);
+                    disc_id TEXT NOT NULL, gespeichert_am TEXT NOT NULL, formate TEXT NOT NULL, vollstaendig TEXT NOT NULL, daten TEXT NOT NULL, cover INTEGER, qualitaet TEXT);
                 CREATE TABLE IF NOT EXISTS titel (
                     pfad TEXT NOT NULL REFERENCES album(pfad) ON DELETE CASCADE, nr INTEGER NOT NULL, titel TEXT NOT NULL, kuenstler TEXT NOT NULL,
                     sekunden INTEGER NOT NULL, suchtext TEXT NOT NULL, PRIMARY KEY (pfad, nr));
@@ -94,16 +94,17 @@ public sealed class CollectionDatabase : IDisposable
         lock (_lock)
         {
             var result = new Dictionary<string, (string, CollectionItem)>(StringComparer.OrdinalIgnoreCase);
-            using var c = Command("SELECT pfad, stand, formate, vollstaendig, daten, cover FROM album WHERE zielordner = $r", ("$r", root));
+            using var c = Command("SELECT pfad, stand, formate, vollstaendig, daten, cover, qualitaet FROM album WHERE zielordner = $r", ("$r", root));
             using var r = c.ExecuteReader();
             while (r.Read())
             {
                 static HashSet<string> List(string s) => s.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToHashSet();
                 try
                 {
-                    var item = new CollectionItem { RecordPath = r.GetString(0), Record = AlbumRecord.Parse(r.GetString(4)), Formats = List(r.GetString(2)), CompleteFormats = List(r.GetString(3)), HasCover = r.IsDBNull(5) ? null : r.GetBoolean(5) };
-                    // Ohne Angabe zum Cover, etwa aus einer älteren Version, wird das Album noch einmal gelesen.
-                    result[item.RecordPath] = (item.HasCover == null ? "" : r.GetString(1), item);
+                    var item = new CollectionItem { RecordPath = r.GetString(0), Record = AlbumRecord.Parse(r.GetString(4)), Formats = List(r.GetString(2)), CompleteFormats = List(r.GetString(3)), HasCover = r.IsDBNull(5) ? null : r.GetBoolean(5),
+                        Qualities = r.IsDBNull(6) ? null : JsonSerializer.Deserialize<Dictionary<int, Quality>>(r.GetString(6)) };
+                    // Ohne Angabe zu Cover oder Qualität, etwa aus einer älteren Version, wird das Album noch einmal gelesen.
+                    result[item.RecordPath] = (item.HasCover == null || item.Qualities == null ? "" : r.GetString(1), item);
                 }
                 catch (JsonException) { }
             }
@@ -126,10 +127,10 @@ public sealed class CollectionDatabase : IDisposable
                 using (var delete = Command("DELETE FROM album WHERE pfad = $p", ("$p", i.RecordPath))) delete.ExecuteNonQuery();
                 var a = i.Album;
                 int? year = a.Year.Length >= 4 && int.TryParse(a.Year[..4], out var y) ? y : null;
-                using (var c = Command("INSERT INTO album VALUES ($p, $r, $s, $o, $k, $a, $j, $g, $cd, $cds, $d, $am, $f, $v, $daten, $c)",
+                using (var c = Command("INSERT INTO album VALUES ($p, $r, $s, $o, $k, $a, $j, $g, $cd, $cds, $d, $am, $f, $v, $daten, $c, $q)",
                     ("$p", i.RecordPath), ("$r", root), ("$s", stamp), ("$o", i.Folder), ("$k", a.Artist), ("$a", a.Title), ("$j", year), ("$g", a.Genre), ("$cd", a.DiscNumber), ("$cds", a.DiscCount),
                     ("$d", i.Record.Approximate ? "" : i.Record.MusicBrainzDiscId), ("$am", i.Record.SavedAt.ToString("s")), ("$f", string.Join(' ', i.Formats.Order())),
-                    ("$v", string.Join(' ', i.CompleteFormats.Order())), ("$daten", i.Record.ToJson()), ("$c", i.HasCover))) c.ExecuteNonQuery();
+                    ("$v", string.Join(' ', i.CompleteFormats.Order())), ("$daten", i.Record.ToJson()), ("$c", i.HasCover), ("$q", i.Qualities == null ? null : JsonSerializer.Serialize(i.Qualities)))) c.ExecuteNonQuery();
                 var toc = i.Record.Toc;
                 foreach (var t in toc.AudioTracks.DistinctBy(t => t.Number))
                 {

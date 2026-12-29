@@ -17,12 +17,14 @@ public static partial class Texts
     /// <summary>In einer eigenen Datei der Name einer neuen Sprache, in der neben dem Programm die Version, zu der sie gehört.</summary>
     public const string NameKey = "@Name", VersionKey = "@Version";
 
-    /// <summary>Die Amtssprachen der EU in der dort üblichen Reihenfolge.</summary>
+    /// <summary>Die Amtssprachen der EU in der dort üblichen Reihenfolge, danach weitere.</summary>
     private static readonly (string Code, string Name)[] BuiltIn =
     [
         ("bg", "Български"), ("es", "Español"), ("cs", "Čeština"), ("da", "Dansk"), ("de", "Deutsch"), ("et", "Eesti"), ("el", "Ελληνικά"), ("en", "English"),
         ("fr", "Français"), ("ga", "Gaeilge"), ("hr", "Hrvatski"), ("it", "Italiano"), ("lv", "Latviešu"), ("lt", "Lietuvių"), ("hu", "Magyar"), ("mt", "Malti"),
         ("nl", "Nederlands"), ("pl", "Polski"), ("pt", "Português"), ("ro", "Română"), ("sk", "Slovenčina"), ("sl", "Slovenščina"), ("fi", "Suomi"), ("sv", "Svenska"),
+        ("af", "Afrikaans"), ("nb", "Norsk bokmål"), ("tr", "Türkçe"), ("uk", "Українська"), ("ja", "日本語"),
+        ("rm", "Rumantsch"), ("gsw", "Schwiizerdütsch"),
     ];
 
     private static readonly IReadOnlyDictionary<string, string> None = new Dictionary<string, string>();
@@ -104,6 +106,8 @@ public static partial class Texts
     public static string Find(string language)
     {
         if (language == "") language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        // Norwegisch gibt es hier nur als Bokmål.
+        if (language is "nn" or "no") language = "nb";
         return _all.ContainsKey(language) ? language : "en";
     }
 

@@ -34,6 +34,13 @@ public sealed class AlbumInfo
     public string Description { get; set; } = "";
     /// <summary>So lesen Bildschirmleseprogramme die Auswahl der Editionen vor.</summary>
     public override string ToString() => Description;
+    /// <summary>Von Hand, durch MusicBrainz oder die Art der Dateien festgelegt. Null heißt: Das Genre entscheidet.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Area? OwnArea { get; set; }
+    [System.Text.Json.Serialization.JsonIgnore] public Area Area => OwnArea ?? Areas.OfGenre(Genre);
+    [System.Text.Json.Serialization.JsonIgnore] public bool IsAudiobook => Area == Area.Audiobook;
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public string? Composer { get; set; }
     public Numbering Numbering { get; set; }
     public Match Match { get; set; }
     public List<TrackInfo> Tracks { get; set; } = [];

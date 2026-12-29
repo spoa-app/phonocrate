@@ -1,3 +1,4 @@
+using Avalonia.LogicalTree;
 using System.Reflection;
 using System.Text.Json;
 using Avalonia;
@@ -16,7 +17,7 @@ using PhonoCrate.Core;
 namespace PhonoCrate.App.Tests;
 
 /// <summary>Öffnet jedes Fenster ohne Bildschirm und prüft, ob es sich mit Tastatur, Bildschirmleseprogramm, Kontrastdesign und großer Schrift bedienen lässt.</summary>
-public sealed class AccessTests : IClassFixture<AccessTests.Stage>
+public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
 {
     /// <summary>Startet die Oberfläche in der Demo mit einer gespeicherten CD.</summary>
     public sealed class Stage : IDisposable
@@ -104,6 +105,8 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
     private static bool IsCut(Control c, Window window)
     {
         if (c is TextBlock { TextWrapping: TextWrapping.NoWrap } t && t.TextLayout.WidthIncludingTrailingWhitespace > t.Bounds.Width + 1) return true;
+        // Bricht eine Zeile mitten im Wort um, ist der Platz zu schmal. Im Japanischen ist das üblich.
+        if (c is TextBlock { TextWrapping: TextWrapping.Wrap, Text: { } words } w && w.TextLayout.TextLines.Skip(1).Any(l => l.FirstTextSourceIndex is var i && i > 0 && i < words.Length && char.IsLetter(words[i - 1]) && char.IsLetter(words[i]) && words[i] < 0x2E80)) return true;
         foreach (var a in c.GetVisualAncestors().OfType<Control>())
         {
             // Was in einem Rollbereich steht, lässt sich erreichen, solange er in diese Richtung rollt.
@@ -173,6 +176,9 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
             main.Show();
             main.Activate();
             await Check("Hauptfenster", main);
+            // Der Kopf der Titelliste erscheint sonst nur mit einer CD im Laufwerk.
+            main.FindControl<CheckBox>("AllTracks")!.GetLogicalAncestors().OfType<DockPanel>().First().IsVisible = true;
+            await Check("Titelliste", main);
             var tabs = main.GetVisualDescendants().OfType<TabControl>().ToList();
             tabs[0].SelectedIndex = 1;
             await Check("DVD", main);
@@ -198,6 +204,44 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
             await Open("Sammlung", new CollectionWindow(model));
             await Open("Auswahl wird geöffnet", DvdSicherung.Oberflaeche.Auswahl.Hinweis(new()));
             await Open("Alte Musik", Create(typeof(ImportWindow), model));
+            var items = model.Collection!.Items.ToList();
+            await Open("Export", new ExportWindow(items, items));
+            // Eine zweite Fassung der Demo-CD, damit es etwas zu vergleichen gibt.
+            var twin = Path.Combine(_stage.Folder, "Musik", "Doppelt");
+            Directory.CreateDirectory(twin);
+            foreach (var f in Directory.GetFiles(items[0].Folder)) File.Copy(f, Path.Combine(twin, Path.GetFileName(f)), true);
+            await model.Collection.UpdateAsync([Path.Combine(twin, "cd-info.json")]);
+            var twice = Create(typeof(DuplicateWindow), model);
+            twice.Show();
+            twice.Activate();
+            await (Task)typeof(DuplicateWindow).GetMethod("LoadAsync", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(twice, [""])!;
+            var choice = twice.GetVisualDescendants().OfType<ComboBox>().Last();
+            await Check("Doppelte", twice);
+            choice.SelectedIndex = 1;
+            await Check("Doppelte, ausgewählt", twice);
+            twice.Close();
+            Directory.Delete(twin, true);
+            await model.Collection.UpdateAsync([Path.Combine(twin, "cd-info.json")]);
+            await Open("Rückfrage", new AskWindow(Texts.T("Quelle löschen?"), Texts.T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg."), Texts.T("Löschen"), Texts.T("Behalten")));
+            await model.WithPlaylistsAsync(s =>
+            {
+                foreach (var p in s.Load()) s.Delete(p);
+                s.Save(new() { Name = "Von Hand", Entries = [.. items[0].Album.Tracks.Select(t => s.Entry(items[0], t.Number)!), new("Fehlt/Lied.mp3", "Wer", "Was", 60)] });
+                s.Save(new() { Name = "Zuerst", Rule = new("", "Rock", 1980, 1989) });
+                return true;
+            });
+            var playlists = (PlaylistWindow)Create(typeof(PlaylistWindow), model);
+            playlists.Show();
+            playlists.Activate();
+            await (Task)typeof(PlaylistWindow).GetMethod("LoadAsync", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(playlists, [""])!;
+            var lists = playlists.GetVisualDescendants().OfType<ListBox>().First();
+            foreach (var p in lists.Items.OfType<Playlist>().ToList())
+            {
+                lists.SelectedItem = p;
+                playlists.GetVisualDescendants().OfType<ListBox>().Last().SelectAll();
+                await Check($"Wiedergabeliste {p.Name}", playlists);
+            }
+            playlists.Close();
             await Open("Sicherung", Create(typeof(BackupWindow), model, false));
             await Open("Bearbeiten", new EditWindow(model, model.Collection!.Items.ToList()));
             var list = Path.Combine(_stage.Folder, "nacharbeiten-test.json");

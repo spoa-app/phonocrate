@@ -10,7 +10,7 @@ public static partial class NameTemplate
     [
         ("cdnr", T("Fertige Titelnummer: 01, 02, bei mehreren CDs 101, 201. {nr} ist darin schon enthalten")),
         ("nr", T("Titelnummer ohne CD-Nummer: 01, 02")), ("titel", T("Titel")), ("kuenstler", T("Künstler des Titels")),
-        ("albumkuenstler", T("Künstler des Albums")), ("album", T("Album")), ("jahr", T("Jahr")), ("genre", T("Genre")),
+        ("albumkuenstler", T("Künstler des Albums")), ("komponist", T("Komponist, sonst Künstler des Albums")), ("album", T("Album")), ("jahr", T("Jahr")), ("genre", T("Genre")),
         ("cd", T("Nummer der CD")), ("cds", T("Anzahl der CDs")),
         ("cdordner", T("\"CD 1\" bei mehreren CDs, sonst leer")), ("format", T("FLAC oder MP3")),
     ];
@@ -27,13 +27,14 @@ public static partial class NameTemplate
     public static string BuildPath(Settings s, AlbumInfo album, TrackInfo track, string format)
     {
         var folder = BuildFolder(s, album, track, format);
-        var file = Render(album.IsCompilation ? s.CompilationFilePattern : s.FilePattern, s, album, track, format);
+        // Wechselnde Stimmen oder Orchester machen in einem eigenen Bereich noch keinen Sampler.
+        var file = Render(s.PlaceOf(album.Area) is { } own ? own.File : album.IsCompilation ? s.CompilationFilePattern : s.FilePattern, s, album, track, format);
         if (file == "") file = track.ShownNumber.ToString("00");
         return Path.Combine(folder, file);
     }
 
     private static string BuildFolder(Settings s, AlbumInfo album, TrackInfo track, string format) =>
-        Render(s.FolderPattern, s, album, track, format);
+        Render(s.PlaceOf(album.Area)?.Folder ?? s.FolderPattern, s, album, track, format);
 
     private static string Render(string pattern, Settings s, AlbumInfo a, TrackInfo t, string format)
     {
@@ -57,6 +58,7 @@ public static partial class NameTemplate
                     "titel" => t.Title,
                     "kuenstler" => t.Artist != "" ? t.Artist : a.Artist,
                     "albumkuenstler" => a.Artist,
+                    "komponist" => a.Composer is { Length: > 0 } composer ? composer : a.Artist,
                     "album" => a.Title,
                     "jahr" => a.Year,
                     "genre" => a.Genre,

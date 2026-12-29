@@ -9,20 +9,21 @@ public enum LossyImport { Keep, Mp3 }
 public static class AudioFormats
 {
     /// <summary>Diese Formate dürfen in der Sammlung liegen.</summary>
-    public static readonly string[] Stored = [".flac", ".mp3", ".m4a", ".ogg", ".wma"];
+    public static readonly string[] Stored = [".flac", ".mp3", ".m4a", ".m4b", ".ogg", ".wma"];
     /// <summary>Diese Formate kann das Programm einlesen und umwandeln.</summary>
     public static readonly string[] Readable = [.. Stored, ".aac", ".opus", ".mpc", ".wav", ".aif", ".aiff", ".aifc", ".ape", ".wv", ".dsf"];
-    /// <summary>Musik, die auch mit ffmpeg nicht übernommen wird: kopiergeschützt, Hörbücher oder ohne lesbare Tags.</summary>
-    public static readonly string[] Unsupported = [".m4p", ".m4b", ".dff", ".tta", ".tak", ".ra", ".mid"];
+    /// <summary>Musik, die auch mit ffmpeg nicht übernommen wird: kopiergeschützt oder ohne lesbare Tags.</summary>
+    public static readonly string[] Unsupported = [".m4p", ".dff", ".tta", ".tak", ".ra", ".mid"];
 
-    /// <summary>Verlustfrei nach Endung. Bei M4A und WMA entscheidet der Codec.</summary>
+    /// <summary>Verlustfrei nach Endung. Bei M4A, M4B und WMA entscheidet der Codec.</summary>
     public static bool IsLossless(string extension, string codec) =>
         extension is ".flac" or ".wav" or ".aif" or ".aiff" or ".aifc" or ".ape" or ".wv" or ".dsf"
-        || extension is ".m4a" or ".wma" && (codec.Contains("lossless", StringComparison.OrdinalIgnoreCase) || codec.Contains("alac", StringComparison.OrdinalIgnoreCase));
+        || extension is ".m4a" or ".m4b" or ".wma" && (codec.Contains("lossless", StringComparison.OrdinalIgnoreCase) || codec.Contains("alac", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Verlustfreies wird zu FLAC. Ein zweites verlustbehaftetes Kodieren kostet Klang und geschieht nur, wenn nötig oder gewünscht.</summary>
     public static string TargetFor(string extension, bool lossless, LossyImport lossy) =>
-        lossless ? ".flac" : lossy == LossyImport.Mp3 ? ".mp3" : extension switch { ".m4a" or ".ogg" or ".wma" => extension, ".aac" => ".m4a", _ => ".mp3" };
+        // In einem Hörbuch stecken Kapitelmarken, die beim Umwandeln verloren gingen.
+        extension == ".m4b" ? ".m4b" : lossless ? ".flac" : lossy == LossyImport.Mp3 ? ".mp3" : extension switch { ".m4a" or ".ogg" or ".wma" => extension, ".aac" => ".m4a", _ => ".mp3" };
 }
 
 /// <summary>Wandelt alte Dateien mit dem kostenlosen Programm ffmpeg um.</summary>

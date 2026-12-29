@@ -200,7 +200,7 @@ public sealed class Backup(string source, string target, bool player = false)
 
     private void Copy(string path, string old, Manifest known, Action<long> report, CancellationToken ct)
     {
-        var (from, to) = (new FileInfo(At(_source, path)), At(_target, path));
+        var (from, to) = (new FileInfo(SourceOf(path)), At(_target, path));
         var (size, modified) = (from.Length, from.LastWriteTimeUtc);
         Directory.CreateDirectory(Path.GetDirectoryName(to)!);
         var part = to + PartSuffix;
@@ -240,7 +240,7 @@ public sealed class Backup(string source, string target, bool player = false)
         for (var d = Path.GetDirectoryName(At(_target, path)); d != null && d != _target && Directory.Exists(d) && !Directory.EnumerateFileSystemEntries(d).Any(); d = Path.GetDirectoryName(d)) Directory.Delete(d);
     }
 
-    /// <summary>Musik und Cover. Liegt ein Titel als FLAC und MP3 vor, gleich im selben Ordner oder in Ordnern je Format, kommt nur FLAC mit.</summary>
+    /// <summary>Musik, Cover und Wiedergabelisten. Liegt ein Titel als FLAC und MP3 vor, gleich im selben Ordner oder in Ordnern je Format, kommt nur FLAC mit.</summary>
     private static Dictionary<string, (long Size, DateTime Modified)> ForPlayer(Dictionary<string, (long Size, DateTime Modified)> files)
     {
         static string Extension(string path) => Path.GetExtension(path).ToLowerInvariant();
@@ -250,9 +250,14 @@ public sealed class Backup(string source, string target, bool player = false)
             return string.Join('/', Path.ChangeExtension(path, null).Split('/').Where(p => !p.Equals(format, StringComparison.OrdinalIgnoreCase)));
         }
         var lossless = files.Keys.Where(f => Extension(f) == ".flac").Select(Song).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return files.Where(f => Extension(f.Key) is var e && (e is ".flac" or ".jpg" or ".jpeg" or ".png" || AudioFormats.Stored.Contains(e) && !lossless.Contains(Song(f.Key))))
-            .ToDictionary(StringComparer.OrdinalIgnoreCase);
+        return files.Where(f => !f.Key.StartsWith(Importer.ReplacedFolder + "/", StringComparison.OrdinalIgnoreCase) && Extension(f.Key) is var e && (e is ".flac" or ".jpg" or ".jpeg" or ".png" || IsList(f.Key, Playlists.Extension) || AudioFormats.Stored.Contains(e) && !lossless.Contains(Song(f.Key))))
+            .ToDictionary(f => IsList(f.Key, Playlists.Extension) ? Path.ChangeExtension(f.Key, PlayerList) : f.Key, f => f.Value, StringComparer.OrdinalIgnoreCase);
     }
+
+    /// <summary>Bluesound nennt für Wiedergabelisten nur die Endung M3U. Der Inhalt ist derselbe.</summary>
+    private const string PlayerList = ".m3u";
+    private static bool IsList(string path, string extension) => path.StartsWith(Playlists.FolderName + "/", StringComparison.OrdinalIgnoreCase) && path.EndsWith(extension, StringComparison.OrdinalIgnoreCase);
+    private string SourceOf(string path) => At(_source, player && IsList(path, PlayerList) ? Path.ChangeExtension(path, Playlists.Extension) : path);
 
     private void MoveAside(string path, string old)
     {

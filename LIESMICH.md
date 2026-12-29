@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.22.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -19,7 +19,7 @@ Das Setup legt PhonoCrate für dein Windows-Konto unter `%LOCALAPPDATA%\Programs
 
 ## Sprache
 
-Das Programm gibt es in allen 24 Amtssprachen der EU. Das Setup schlägt die Sprache von Windows vor, dort kannst du auch eine andere wählen. Ohne Setup richtet sich das Programm nach Windows, gibt es die Sprache hier nicht, ist es Englisch. Ändern kannst du sie unter Einstellungen, Ausgabe, ganz oben. Danach startet das Programm neu.
+Das Programm gibt es in 31 Sprachen: in allen 24 Amtssprachen der EU sowie auf Rätoromanisch, Schweizerdeutsch, Norwegisch, Ukrainisch, Türkisch, Japanisch und Afrikaans. Das Setup schlägt die Sprache von Windows vor, dort kannst du auch eine andere wählen. Ohne Setup richtet sich das Programm nach Windows, gibt es die Sprache hier nicht, ist es Englisch. Ändern kannst du sie unter Einstellungen, Ausgabe, ganz oben. Danach startet das Programm neu.
 
 Klingt eine Übersetzung falsch, kannst du sie selbst verbessern: **Sprachdateien öffnen** neben der Sprachwahl zeigt den Ordner dafür, mit einer Vorlage aller Texte und einer kurzen Erklärung. Auch eine neue Sprache lässt sich dort ergänzen. Diese Anleitung gibt es auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch und Maltesisch, in allen anderen Sprachen öffnet sich die englische. Du findest sie im ZIP und über Einstellungen, Hilfe und Info, **Anleitung öffnen**; der Knopf zeigt sie im Browser. „Was ist neu?“ gibt es nur auf Deutsch. Auch die Platzhalter wie `{titel}` und die Ordner „Alte Fassungen“ und „PhonoCrate-Protokolle“ heißen in jeder Sprache gleich, damit eine Sammlung beim Umstellen zusammenpasst.
 
@@ -60,10 +60,14 @@ Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet a
 
 - **Ohne Cover:** Weder im Ordner noch in der Musik steckt ein Bild.
 - **Unvollständig:** Es fehlen Musikdateien.
-- **Doppelt:** Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Das Programm löscht keine davon.
+- **Doppelt:** Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Was mit ihnen geschieht, entscheidest du, siehe unten.
 - **Ohne Jahr**, **Ohne Genre:** Die Angabe fehlt beim Album.
 - **Ohne Titeldaten:** Künstler und Titel fehlen noch.
 - **Unsicher gelesen:** Mindestens ein Titel ließ sich nicht sicher lesen oder weicht von allen bekannten Kopien ab.
+- **Mit Verlust:** Diese Alben gibt es nur als MP3 oder in einem ähnlichen Format.
+- **Schwache Qualität:** Mindestens ein Titel ist hörbar stark komprimiert.
+
+Bei jedem Album und jedem Titel steht die Qualität, von **bestätigtes Original** (andere haben von derselben CD dieselben Daten gelesen) über **verlustfrei**, **sehr gut** und **gut** bis **schwach**, dazu Format und Bitrate. Fährst du mit der Maus über ein Album, siehst du sie für jeden Titel. Das Programm liest dafür die technischen Angaben der Datei: Ob eine FLAC-Datei früher einmal ein MP3 war, erkennt es nicht. Sicher ist die Herkunft nur beim bestätigten Original.
 
 Das Fenster kann beim Rippen offen bleiben. Angezeigt werden nur CDs, die dieses Programm gespeichert oder übernommen hat, denn es erkennt sie an der `cd-info.json`.
 
@@ -71,11 +75,28 @@ Alles steht in einer SQLite-Datenbank, `sammlung.db` neben den Einstellungen. Ei
 
 Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt die Sammlung den letzten bekannten Stand.
 
-**Inventar speichern** legt alle CDs, Titel und Künstler als Tabelle für Excel ab.
+**Liste exportieren** speichert die ganze Sammlung oder das aktuelle Suchergebnis als PDF zum Ausdrucken und Verschicken oder als Tabelle (CSV) für Excel. Du wählst, ob nur die Alben oder auch alle Titel darin stehen und ob die Qualität dabei ist. Die Ordner kommen nur mit, wenn du den Haken setzt: Sie verraten, wo deine Musik liegt, also lass sie weg, wenn du die Liste weitergibst.
 
 **Cover ergänzen:** Das Cover liegt in jedem Albumordner als `cover.jpg` und `folder.jpg`, weil Player unterschiedliche Namen suchen. Der Knopf ergänzt fehlende Dateien bei älteren Alben und ändert keine vorhandenen. Die Namen stellst du unter Einstellungen, Cover, ein. Ist ein heruntergeladenes Bild größer als 600 KB, nimmt das Programm von selbst die kleinere Fassung.
 
 **Doppelte CDs:** Legst du eine CD ein, die schon vollständig gespeichert ist, kommt ein Warnton, und das Programm sagt dir, wo sie liegt. Sie wird nicht noch einmal gelesen. Willst du sie trotzdem neu einlesen, stell in den Einstellungen „Datei schon vorhanden“ auf „Überschreiben“.
+
+## Doppelte vergleichen
+
+**Doppelte vergleichen** im Fenster **Sammlung** zeigt mehrfach gespeicherte CDs, Alben und Lieder nebeneinander, mit Ordner, Größe, Format und Qualität. Wo es einen klaren Unterschied gibt, steht eine Empfehlung dabei. Ausgewählt ist nichts: Du legst für jede Fassung fest, ob sie bleibt, umzieht oder gelöscht wird. Eine Fassung bleibt immer in der Sammlung, und das Programm sieht vorher nach, ob sie wirklich da ist.
+
+- **Verschieben:** Die Fassung kommt in einen Ordner deiner Wahl außerhalb der Sammlung.
+- **Löschen:** Die Dateien kommen in den Papierkorb. Auf USB-Sticks sind sie endgültig weg. Auf Netzlaufwerken geht nur Verschieben.
+
+Ein Lied, das auf einem Album und auf einem Best-of liegt, gilt nicht als doppelt. Willst du auch solche Lieder sehen, setz den Haken bei **Auch Lieder zeigen, die auf mehreren Alben liegen, etwa auf einem Best-of**. Löschst du dort eines, ist das Album danach nicht mehr vollständig; das Programm weist darauf hin. Was geschehen ist, steht unter `PhonoCrate-Protokolle`.
+
+## Klassik, Filmmusik und Hörbücher
+
+Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik** und **Hörbücher** ein. Es richtet sich nach dem Genre, bei CDs auch nach MusicBrainz, und zählt M4B-Dateien zu den Hörbüchern. Alles bleibt in einer Sammlung, dort zeigst du einen Bereich allein an. Liegt das Programm falsch, änderst du den **Bereich** im Hauptfenster oder unter **Bearbeiten**, auch für mehrere Alben auf einmal. Das Genre bleibt dabei, wie es ist.
+
+**Eigene Ordner:** Ab Werk liegen alle Bereiche in denselben Ordnern. Unter Einstellungen, **Bereiche**, gibst du jedem Bereich einen eigenen, zum Beispiel `Klassik/{komponist}/{album}`. Er liegt innerhalb der Sammlung. Das gilt für neue Alben. Vorhandene ziehen um, wenn du sie markierst und unter **Bearbeiten** speicherst, vorher siehst du eine Vorschau.
+
+**Hörbücher** übernimmst du wie alte Musik. M4B-Dateien bleiben unverändert und behalten ihre Kapitel. Fehlen Titelnummern, gilt die Reihenfolge der Dateinamen. In Wiedergabelisten nach Regeln kommen Hörbücher nur, wenn du ihr Genre angibst.
 
 ## Tags und Cover bearbeiten
 
@@ -89,7 +110,18 @@ Markiere in der **Sammlung** ein Album oder mit Strg und Umschalt mehrere und kl
 
 **Vorschau** zeigt jede Änderung mit altem und neuem Wert und alten und neuen Dateinamen. Erst **Speichern** schreibt sie. Was geändert wurde, steht danach als Tabelle in der Sammlung unter `PhonoCrate-Protokolle`.
 
-Album, Jahr, Genre und Cover gelten immer für ein ganzes Album, nicht für einzelne Titel. Andere Tags, etwa Komponist oder Kommentar, lässt das Programm unverändert. Dafür gibt es Mp3tag.
+Album, Jahr, Genre, Komponist, Bereich und Cover gelten immer für ein ganzes Album, nicht für einzelne Titel. Andere Tags, etwa den Kommentar, lässt das Programm unverändert. Dafür gibt es Mp3tag.
+
+## Wiedergabelisten
+
+Im Fenster **Sammlung** öffnet **Wiedergabelisten** deine Listen. Es gibt zwei Arten:
+
+- **Von Hand:** Markiere Alben oder Titel und klick auf **Zur Wiedergabeliste**. Die Reihenfolge änderst du mit **Nach oben** und **Nach unten**.
+- **Nach Regeln füllen:** Gib Genre, Jahre oder Suchwörter an, zum Beispiel Rock von 1980 bis 1989. Die Liste enthält dann alle passenden Titel und nimmt neue von selbst auf.
+
+Jede Liste ist eine M3U8-Datei im Ordner `Playlists` der Sammlung. VLC und andere Player öffnen sie, **Abspielen** startet sie im Standardprogramm von Windows. Benennst du Titel um oder ersetzt sie durch eine bessere Fassung, zieht das Programm die Listen nach.
+
+**Auf Player übertragen** nimmt die Listen mit und legt sie auf dem Player als `.m3u` ab, weil Bluesound nur diese Endung nennt. Lass den Player danach neu einlesen. Am Bluesound Vault ist das noch nicht erprobt.
 
 ## Rippen nach A, sammeln in B
 
@@ -141,11 +173,14 @@ Was die Vorschau bedeutet:
 
 - **Bereit:** Alle Angaben sind da. Das Album wird kopiert, umbenannt und getaggt. Fehlt etwas, sucht das Programm es im Internet. Vorhandene Angaben bleiben.
 - **Doppelt:** Das Album gibt es schon in der Sammlung oder in besserer Fassung in einem der alten Ordner. FLAC geht vor MP3, vollständig vor unvollständig. Es wird nicht kopiert und nicht gelöscht. Ist MP3 in den Einstellungen eingeschaltet, kommen vorhandene MP3-Fassungen zusätzlich zu FLAC mit.
+- **Bessere Fassung:** Das Album gibt es schon, aber hier klingt es besser. Die Vorschau zeigt die Qualität beider Fassungen und eine Empfehlung, der Haken ist gesetzt. Beim Kopieren werden nur die besseren Titel ersetzt, Tags, Dateinamen und Cover der Sammlung bleiben. Die bisherigen Dateien kommen in den Ordner `PhonoCrate-Ersetzt` in der Sammlung, nach Datum sortiert. Den kannst du von Hand leeren.
 - **Unklar:** Künstler, Album oder Titel fehlen und ließen sich nicht finden. Setzt du den Haken trotzdem, kommt das Album mit und steht auf der Liste **Nacharbeiten**.
 
 Der Knopf **Gerippte CDs** trägt den Ordner ein, in den das Programm rippt. Wechselst du den Ordner der Sammlung, trägst du den bisherigen hier als alten Ordner ein. Prüfsummen und Protokolle deiner gerippten CDs ziehen dann mit um.
 
-Die alten Ordner werden nie verändert. Jede Kopie wird zur Kontrolle noch einmal gelesen und mit dem Original verglichen. Welche Datei wohin kam, steht in der Sammlung unter `PhonoCrate-Protokolle`. Brichst du ab, bleiben fertige Alben erhalten, und ein neuer Lauf macht beim Rest weiter.
+Die alten Ordner bleiben, wie sie sind, solange du **Quelle nach dem Kopieren löschen** nicht einschaltest. Jede Kopie wird zur Kontrolle noch einmal gelesen und mit dem Original verglichen. Welche Datei wohin kam, steht in der Sammlung unter `PhonoCrate-Protokolle`. Brichst du ab, bleiben fertige Alben erhalten, und ein neuer Lauf macht beim Rest weiter.
+
+**Quelle nach dem Kopieren löschen** räumt die alten Ordner nach dem Kopieren auf. Der Haken ist jedes Mal zuerst aus. Das Programm vergleicht dafür die Musik jeder Datei noch einmal per Prüfsumme mit der Kopie, nennt Anzahl, Größe und Ordner und fragt nach. Umgewandelte Dateien und alles, was sich nicht sicher vergleichen lässt, bleiben. Auf Netzlaufwerken löscht es nie. Auf Festplatten kommen die Dateien in den Papierkorb, auf USB-Sticks sind sie endgültig weg.
 
 **Lose Lieder:** Dateien wie `Ace of Base - Cool Summer.mp3`, die zu keinem vollständigen Album gehören, kommen nach `Ace of Base/Einzeltitel`. Fehlen Tags, nimmt das Programm Künstler und Titel aus dem Dateinamen. Steht ein Album in den Tags, sucht es die richtige Titelnummer bei MusicBrainz und legt das Lied in den Albumordner. Gibt es dasselbe Lied schon in der Sammlung, gilt es als doppelt. Unklar bleiben nur Lieder, bei denen sich Künstler oder Titel nicht feststellen lassen.
 
@@ -157,10 +192,11 @@ Die alten Ordner werden nie verändert. Jede Kopie wird zur Kontrolle noch einma
 | WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, auf das Bit genau geprüft |
 | DSF (DSD) | FLAC mit 88,2 kHz und 24 Bit |
 | M4A, OGG, WMA | unverändert, oder auf Wunsch MP3 |
+| M4B (Hörbuch) | unverändert, mit Kapiteln |
 | AAC | M4A ohne neues Kodieren, oder auf Wunsch MP3 |
 | Opus, Musepack | MP3 |
 
-M4A, OGG und WMA zu behalten klingt besser, denn jedes weitere Umwandeln kostet Qualität. Zum Umwandeln dient das kostenlose ffmpeg. Fehlt es, erscheint ein Knopf zum Herunterladen. Das K-Lite Codec Pack ersetzt ffmpeg nicht: Es ist für die Wiedergabe in Playern gedacht. Beides verträgt sich nebeneinander. Kopiergeschützte Dateien (M4P), Hörbücher (M4B) und seltene Formate wie DFF zählt die Vorschau nur.
+M4A, OGG und WMA zu behalten klingt besser, denn jedes weitere Umwandeln kostet Qualität. Zum Umwandeln dient das kostenlose ffmpeg. Fehlt es, erscheint ein Knopf zum Herunterladen. Das K-Lite Codec Pack ersetzt ffmpeg nicht: Es ist für die Wiedergabe in Playern gedacht. Beides verträgt sich nebeneinander. Kopiergeschützte Dateien (M4P) und seltene Formate wie DFF zählt die Vorschau nur.
 
 Bei vollständigen FLAC-Kopien erkennt das Programm die CD an den Titellängen. Legst du sie später ein, weiß es, dass du sie schon hast. Auch **Kopie prüfen** geht mit diesen Alben.
 
@@ -224,6 +260,7 @@ Platzhalter für Ordner und Dateinamen:
 | `{titel}`, `{kuenstler}` | Titel und Künstler des Stücks |
 | `{albumkuenstler}`, `{album}` | Künstler und Name des Albums |
 | `{jahr}`, `{genre}` | Jahr, Genre |
+| `{komponist}` | Komponist, sonst Künstler des Albums |
 | `{cd}`, `{cds}` | Nummer der CD, Anzahl der CDs |
 | `{cdordner}` | „CD 1“ bei mehreren CDs, sonst leer |
 | `{format}` | FLAC oder MP3 |

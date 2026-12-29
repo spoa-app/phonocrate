@@ -158,6 +158,7 @@ public sealed class BackupWindow : Window
     {
         _plan = null;
         Show(null);
+        await _model.RefreshPlaylistsAsync();
         var backup = Create();
         _plan = await Task.Run(() => backup.Scan(ct), ct);
         Show(_plan);

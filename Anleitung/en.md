@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.22.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -19,7 +19,7 @@ Setup places PhonoCrate in `%LOCALAPPDATA%\Programs\PhonoCrate` for your Windows
 
 ## Language
 
-The program is available in all 24 official languages of the EU. The setup suggests the language of Windows, and you can choose another one there. Without the setup, the program follows Windows; if that language is not available, it uses English. You can change it under Settings, Output, at the very top. The program then restarts.
+The program is available in 31 languages: all 24 official languages of the EU plus Romansh, Swiss German, Norwegian, Ukrainian, Turkish, Japanese and Afrikaans. The setup suggests the language of Windows, and you can choose another one there. Without the setup, the program follows Windows; if that language is not available, it uses English. You can change it under Settings, Output, at the very top. The program then restarts.
 
 If a translation sounds wrong, you can improve it yourself: **Open language files** next to the language setting shows the folder for this, with a template of all texts and a short explanation. You can also add a new language there. This manual is available in English, German, French, Spanish, Italian, Portuguese and Maltese; in all other languages the English one opens. You will find it in the ZIP file and through Settings, Help and info, **Open manual**; the button shows it in the browser. “What is new?” is in German only. Placeholders such as `{titel}` and the folders “Alte Fassungen” (old versions) and “PhonoCrate-Protokolle” (logs) have the same names in every language, so that a collection still fits together after switching.
 
@@ -60,10 +60,14 @@ The **Collection** button shows all CDs in the collection folder. The search als
 
 - **No cover:** There is no picture in the folder or in the music.
 - **Incomplete:** Music files are missing.
-- **Duplicates:** The same CD or the same album is stored more than once. The program deletes none of them.
+- **Duplicates:** The same CD or the same album is stored more than once. You decide what happens to them, see below.
 - **No year**, **No genre:** The album lacks this information.
 - **No track data:** Artist and title are still missing.
 - **Uncertain reads:** At least one track could not be read reliably or differs from all known copies.
+- **Lossy:** These albums exist only as MP3 or in a similar format.
+- **Low quality:** At least one track is compressed so much that you can hear it.
+
+Every album and every track shows its quality, from **confirmed original** (others have read the same data from the same CD) through **lossless**, **very good** and **good** to **low**, along with format and bit rate. Hover over an album to see it for each track. The program reads the technical details of the file for this: it cannot tell whether a FLAC file was once an MP3. Only a confirmed original has a certain origin.
 
 The window can stay open while ripping. It only shows CDs that this program has saved or imported, because it recognises them by their `cd-info.json`.
 
@@ -71,11 +75,28 @@ Everything is kept in an SQLite database, `sammlung.db` next to the settings. Yo
 
 If the collection folder cannot be reached, for example because the NAS is off, the collection shows the last known state.
 
-**Save inventory** stores all CDs, tracks and artists as a table for Excel.
+**Export list** saves the whole collection or the current search result as a PDF for printing and sending, or as a table (CSV) for Excel. You choose whether it holds only the albums or all tracks too, and whether the quality is included. The folders are included only if you tick the box: they reveal where your music is stored, so leave them out when you pass the list on.
 
 **Add missing covers:** The cover is stored in every album folder as `cover.jpg` and `folder.jpg`, because players look for different names. The button adds missing files to older albums and does not change existing ones. You can set the names under Settings, Cover. If a downloaded image is larger than 600 KB, the program takes the smaller version by itself.
 
 **Duplicate CDs:** If you insert a CD that is already completely saved, you hear a warning sound and the program tells you where it is. It is not read again. If you want to read it again anyway, set “File already exists” to “Overwrite” in the settings.
+
+## Comparing duplicates
+
+**Compare duplicates** in the **Collection** window shows CDs, albums and songs that are stored more than once side by side, with folder, size, format and quality. Where there is a clear difference, there is a recommendation. Nothing is selected: you decide for each version whether it stays, moves or is deleted. One version always stays in the collection, and the program first checks that it is really there.
+
+- **Move:** The version goes to a folder of your choice outside the collection.
+- **Delete:** The files go to the recycle bin. On USB sticks they are gone for good. On network drives you can only move.
+
+A song that is on an album and on a best-of does not count as a duplicate. To see such songs too, tick **Also show songs that are on several albums, for example on a best-of**. If you delete one there, that album is no longer complete; the program points this out. What was done is recorded under `PhonoCrate-Protokolle`.
+
+## Classical music, film music and audiobooks
+
+The program sorts albums into the areas **Music**, **Classical**, **Film music** and **Audiobooks**. It goes by the genre, for CDs also by MusicBrainz, and counts M4B files as audiobooks. Everything stays in one collection, where you can show a single area. If the program gets it wrong, change the **Area** in the main window or under **Edit**, also for several albums at once. The genre stays as it is.
+
+**Own folders:** By default all areas share the same folders. Under Settings, **Areas**, you give each area its own, for example `Classical/{komponist}/{album}`. It is inside the collection. This applies to new albums. Existing ones move when you select them and save them under **Edit**; you see a preview first.
+
+**Audiobooks** are imported like old music. M4B files stay unchanged and keep their chapters. If track numbers are missing, the order of the file names applies. Playlists filled by rules contain audiobooks only if you enter their genre.
 
 ## Editing tags and covers
 
@@ -89,7 +110,18 @@ Select an album in the **Collection**, or several with Ctrl and Shift, and click
 
 **Preview** shows every change with old and new values and old and new file names. Only **Save** writes them. Afterwards, a table of the changes is stored in the collection under `PhonoCrate-Protokolle`.
 
-Album, year, genre and cover always apply to a whole album, not to single tracks. The program leaves other tags, such as composer or comment, unchanged. Mp3tag is the tool for those.
+Album, year, genre, composer, area and cover always apply to a whole album, not to single tracks. The program leaves other tags, such as the comment, unchanged. Mp3tag is the tool for those.
+
+## Playlists
+
+In the **Collection** window, **Playlists** opens your lists. There are two kinds:
+
+- **By hand:** Select albums or tracks and click **Add to playlist**. Change the order with **Move up** and **Move down**.
+- **Fill by rules:** Enter genre, years or search words, for example rock from 1980 to 1989. The list then holds all matching tracks and picks up new ones by itself.
+
+Each list is an M3U8 file in the `Playlists` folder of the collection. VLC and other players open it, and **Play** starts it in the default program of Windows. If you rename tracks or replace them with a better version, the program updates the lists.
+
+**Transfer to player** takes the lists along and stores them on the player as `.m3u`, because that is the only ending Bluesound mentions. Have the player re-index afterwards. This has not been tried on a Bluesound Vault yet.
 
 ## Rip to A, collect in B
 
@@ -141,11 +173,14 @@ What the preview means:
 
 - **Ready:** All details are there. The album is copied, renamed and tagged. If something is missing, the program looks it up on the Internet. Existing details stay.
 - **Duplicate:** The album is already in the collection, or in a better version in one of the old folders. FLAC comes before MP3, complete before incomplete. It is neither copied nor deleted. If MP3 is turned on in the settings, existing MP3 versions are included in addition to FLAC.
+- **Better version:** The album is already there, but this one sounds better. The preview shows the quality of both versions and a recommendation, and the tick is set. Copying replaces only the better tracks; tags, file names and cover of the collection stay. The previous files go to the folder `PhonoCrate-Ersetzt` in the collection, sorted by date. You can empty it by hand.
 - **Unclear:** Artist, album or titles are missing and could not be found. If you tick it anyway, the album is included and appears in the **To complete** list.
 
 The **Ripped CDs** button enters the folder the program rips to. If you change the collection folder, enter the previous one here as an old folder. Checksums and logs of your ripped CDs then move along.
 
-The old folders are never changed. Every copy is read again and compared with the original. Which file went where is recorded in the collection under `PhonoCrate-Protokolle`. If you cancel, finished albums are kept, and a new run continues with the rest.
+The old folders stay as they are unless you switch on **Delete source after copying**. Every copy is read again and compared with the original. Which file went where is recorded in the collection under `PhonoCrate-Protokolle`. If you cancel, finished albums are kept, and a new run continues with the rest.
+
+**Delete source after copying** tidies up the old folders after copying. The box is always unticked at first. The program compares the music of every file with the copy once more by checksum, names the number, size and folders, and asks you. Converted files and anything that cannot be compared reliably stay. It never deletes on network drives. On hard disks the files go to the recycle bin; on USB sticks they are gone for good.
 
 **Loose songs:** Files such as `Ace of Base - Cool Summer.mp3` that do not belong to a complete album go to `Ace of Base/Single Tracks`. If tags are missing, the program takes artist and title from the file name. If the tags name an album, it looks up the right track number at MusicBrainz and puts the song into the album folder. If the same song is already in the collection, it counts as a duplicate. Only songs whose artist or title cannot be determined remain unclear.
 
@@ -157,10 +192,11 @@ The old folders are never changed. Every copy is read again and compared with th
 | WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, verified bit by bit |
 | DSF (DSD) | FLAC at 88.2 kHz and 24 bit |
 | M4A, OGG, WMA | unchanged, or MP3 if you wish |
+| M4B (audiobook) | unchanged, with chapters |
 | AAC | M4A without re-encoding, or MP3 if you wish |
 | Opus, Musepack | MP3 |
 
-Keeping M4A, OGG and WMA sounds better, because every further conversion costs quality. The free ffmpeg does the converting. If it is missing, a download button appears. The K-Lite Codec Pack does not replace ffmpeg: it is meant for playback. Both work side by side. Copy-protected files (M4P), audiobooks (M4B) and rare formats such as DFF are only counted in the preview.
+Keeping M4A, OGG and WMA sounds better, because every further conversion costs quality. The free ffmpeg does the converting. If it is missing, a download button appears. The K-Lite Codec Pack does not replace ffmpeg: it is meant for playback. Both work side by side. Copy-protected files (M4P) and rare formats such as DFF are only counted in the preview.
 
 For complete FLAC copies, the program recognises the CD by its track lengths. If you insert it later, it knows that you already have it. **Verify copy** also works with these albums.
 
@@ -224,6 +260,7 @@ Placeholders for folders and file names:
 | `{titel}`, `{kuenstler}` | Title and artist of the track |
 | `{albumkuenstler}`, `{album}` | Artist and name of the album |
 | `{jahr}`, `{genre}` | Year, genre |
+| `{komponist}` | Composer, otherwise album artist |
 | `{cd}`, `{cds}` | Number of the CD, number of CDs |
 | `{cdordner}` | “CD 1” with several CDs, otherwise empty |
 | `{format}` | FLAC or MP3 |

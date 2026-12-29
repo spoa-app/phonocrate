@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.22.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -19,7 +19,7 @@ El instalador coloca PhonoCrate en `%LOCALAPPDATA%\Programs\PhonoCrate` para tu 
 
 ## Idioma
 
-El programa está disponible en los 24 idiomas oficiales de la UE. El instalador propone el idioma de Windows y allí puedes elegir otro. Sin el instalador, el programa sigue a Windows; si el idioma no está disponible, usa el inglés. Puedes cambiarlo en Ajustes, Salida, arriba del todo. Después el programa se reinicia.
+El programa está disponible en 31 idiomas: los 24 idiomas oficiales de la UE y además romanche, alemán suizo, noruego, ucraniano, turco, japonés y afrikáans. El instalador propone el idioma de Windows y allí puedes elegir otro. Sin el instalador, el programa sigue a Windows; si el idioma no está disponible, usa el inglés. Puedes cambiarlo en Ajustes, Salida, arriba del todo. Después el programa se reinicia.
 
 Si una traducción suena mal, puedes mejorarla: **Abrir archivos de idioma**, junto a la elección del idioma, muestra la carpeta para ello, con una plantilla de todos los textos y una breve explicación. Allí también puedes añadir un idioma nuevo. Este manual existe en español, alemán, inglés, francés, italiano, portugués y maltés; en los demás idiomas se abre el inglés. Lo encuentras en el archivo ZIP y en Ajustes, Ayuda, **Abrir el manual**; el botón lo muestra en el navegador. «Novedades» solo existe en alemán. Los marcadores como `{titel}` y las carpetas «Alte Fassungen» (versiones antiguas) y «PhonoCrate-Protokolle» (registros) se llaman igual en todos los idiomas, para que una colección siga encajando después de cambiar.
 
@@ -60,10 +60,14 @@ El botón **Colección** muestra todos los CD de la carpeta de la colección. La
 
 - **Sin carátula:** no hay ninguna imagen ni en la carpeta ni en la música.
 - **Incompletos:** faltan archivos de música.
-- **Duplicados:** el mismo CD o el mismo álbum está más de una vez. El programa no borra ninguno.
+- **Duplicados:** el mismo CD o el mismo álbum está más de una vez. Tú decides qué pasa con ellos, mira más abajo.
 - **Sin año**, **Sin género:** al álbum le falta ese dato.
 - **Sin datos:** todavía faltan el artista y los títulos.
 - **Lectura dudosa:** al menos una pista no se pudo leer de forma fiable o difiere de todas las copias conocidas.
+- **Con pérdida:** Estos álbumes solo existen en MP3 o en un formato parecido.
+- **Calidad baja:** Al menos una pista está tan comprimida que se nota al oírla.
+
+Cada álbum y cada pista muestran su calidad, desde **original confirmado** (otras personas han leído los mismos datos del mismo CD), pasando por **sin pérdida**, **muy buena** y **buena**, hasta **baja**, junto con el formato y la tasa de bits. Pasa el ratón por un álbum para verla en cada pista. El programa lee para ello los datos técnicos del archivo: no puede saber si un archivo FLAC fue antes un MP3. Solo el original confirmado tiene un origen seguro.
 
 La ventana puede quedar abierta durante la extracción. Solo muestra los CD que este programa ha guardado o importado, porque los reconoce por su `cd-info.json`.
 
@@ -71,11 +75,28 @@ Todo está en una base de datos SQLite, `sammlung.db`, junto a los ajustes. Pued
 
 Si no se puede acceder a la carpeta de la colección, por ejemplo porque el NAS está apagado, la colección muestra el último estado conocido.
 
-**Guardar inventario** guarda todos los CD, pistas y artistas como tabla para Excel.
+**Exportar lista** guarda toda la colección o el resultado de la búsqueda como PDF para imprimir y enviar, o como tabla (CSV) para Excel. Eliges si contiene solo los álbumes o también todas las pistas, y si se indica la calidad. Las carpetas solo aparecen si marcas la casilla: revelan dónde está tu música, así que déjalas fuera si vas a pasar la lista a otros.
 
 **Completar carátulas:** la carátula se guarda en cada carpeta de álbum como `cover.jpg` y `folder.jpg`, porque los reproductores buscan nombres distintos. El botón añade los archivos que faltan a los álbumes antiguos y no cambia los que ya existen. Los nombres se eligen en Ajustes, Carátula. Si una imagen descargada supera los 600 KB, el programa toma por sí mismo la versión más pequeña.
 
 **CD duplicados:** si insertas un CD que ya está guardado por completo, oyes un sonido de aviso y el programa indica dónde está. No se vuelve a leer. Si aun así quieres leerlo de nuevo, pon «Si el archivo ya existe» en «Sobrescribir» en los ajustes.
+
+## Comparar duplicados
+
+**Comparar duplicados** en la ventana **Colección** muestra lado a lado los CD, álbumes y canciones que están varias veces, con carpeta, tamaño, formato y calidad. Si hay una diferencia clara, aparece una recomendación. No hay nada seleccionado: tú decides para cada versión si se queda, se mueve o se elimina. Siempre queda una versión en la colección, y el programa comprueba antes que de verdad está ahí.
+
+- **Mover:** la versión va a una carpeta que elijas fuera de la colección.
+- **Eliminar:** los archivos van a la papelera. En memorias USB se pierden para siempre. En unidades de red solo se puede mover.
+
+Una canción que está en un álbum y en un recopilatorio no cuenta como duplicada. Si quieres ver también esas canciones, marca **Mostrar también canciones que están en varios álbumes, por ejemplo en un recopilatorio**. Si eliminas una, ese álbum deja de estar completo; el programa lo avisa. Lo que se ha hecho queda anotado en `PhonoCrate-Protokolle`.
+
+## Música clásica, bandas sonoras y audiolibros
+
+El programa reparte los álbumes en las áreas **Música**, **Clásica**, **Bandas sonoras** y **Audiolibros**. Se guía por el género, en los CD también por MusicBrainz, y cuenta los archivos M4B como audiolibros. Todo sigue en una sola colección, donde puedes mostrar un área sola. Si el programa se equivoca, cambia el **Área** en la ventana principal o en **Editar**, también para varios álbumes a la vez. El género no cambia.
+
+**Carpetas propias:** de fábrica todas las áreas comparten las mismas carpetas. En Ajustes, **Áreas**, das a cada área la suya, por ejemplo `Clásica/{komponist}/{album}`. Está dentro de la colección. Vale para los álbumes nuevos. Los existentes se mueven cuando los seleccionas y los guardas en **Editar**; antes ves una vista previa.
+
+**Los audiolibros** se importan como la música antigua. Los archivos M4B quedan sin cambios y conservan sus capítulos. Si faltan números de pista, vale el orden de los nombres de archivo. Las listas de reproducción por reglas solo incluyen audiolibros si indicas su género.
 
 ## Editar etiquetas y carátulas
 
@@ -89,7 +110,18 @@ Selecciona un álbum en la **Colección**, o varios con Ctrl y Mayús, y haz cli
 
 **Vista previa** muestra cada cambio con el valor antiguo y el nuevo, y los nombres de archivo antiguos y nuevos. Solo **Guardar** los escribe. Después hay una tabla con los cambios en la colección, en `PhonoCrate-Protokolle`.
 
-El álbum, el año, el género y la carátula valen siempre para un álbum entero, no para pistas sueltas. El programa no toca otras etiquetas, como compositor o comentario. Para eso está Mp3tag.
+El álbum, el año, el género, el compositor, el área y la carátula valen siempre para un álbum entero, no para pistas sueltas. El programa no toca otras etiquetas, como el comentario. Para eso está Mp3tag.
+
+## Listas de reproducción
+
+En la ventana **Colección**, **Listas de reproducción** abre tus listas. Hay dos tipos:
+
+- **A mano:** marca álbumes o pistas y haz clic en **Añadir a una lista**. Cambia el orden con **Subir** y **Bajar**.
+- **Llenar según reglas:** indica género, años o palabras, por ejemplo rock de 1980 a 1989. La lista contiene entonces todas las pistas que coinciden e incluye las nuevas por sí sola.
+
+Cada lista es un archivo M3U8 en la carpeta `Playlists` de la colección. VLC y otros reproductores lo abren, y **Reproducir** la inicia en el programa predeterminado de Windows. Si cambias el nombre de las pistas o las sustituyes por una versión mejor, el programa actualiza las listas.
+
+**Transferir al reproductor** lleva las listas y las guarda en el reproductor como `.m3u`, porque Bluesound solo menciona esa extensión. Haz después que el reproductor vuelva a indexar. Aún no se ha probado en un Bluesound Vault.
 
 ## Extraer en A, coleccionar en B
 
@@ -141,11 +173,14 @@ Qué significa la vista previa:
 
 - **Listo:** están todos los datos. El álbum se copia, se renombra y se etiqueta. Si falta algo, el programa lo busca en Internet. Los datos existentes se conservan.
 - **Duplicado:** el álbum ya está en la colección, o en mejor versión en una de las carpetas antiguas. FLAC va antes que MP3, completo antes que incompleto. No se copia ni se borra. Si MP3 está activado en los ajustes, las versiones MP3 existentes se incluyen además de FLAC.
+- **Versión mejor:** El álbum ya existe, pero aquí suena mejor. La vista previa muestra la calidad de ambas versiones y una recomendación, y la casilla está marcada. Al copiar solo se sustituyen las pistas mejores; las etiquetas, los nombres de archivo y la carátula de la colección se conservan. Los archivos anteriores van a la carpeta `PhonoCrate-Ersetzt` de la colección, ordenados por fecha. Puedes vaciarla a mano.
 - **Por aclarar:** faltan el artista, el álbum o los títulos y no se encontraron. Si lo marcas de todos modos, el álbum se incluye y aparece en la lista **Por completar**.
 
 El botón **CD extraídos** añade la carpeta en la que extrae el programa. Si cambias la carpeta de la colección, indica aquí la anterior. Las sumas de verificación y los registros de tus CD extraídos se trasladan también.
 
-Las carpetas antiguas no se modifican nunca. Cada copia se vuelve a leer y se compara con el original. Qué ha ido a dónde queda anotado en la colección, en `PhonoCrate-Protokolle`. Si cancelas, los álbumes terminados se conservan, y una nueva pasada sigue con el resto.
+Las carpetas antiguas se quedan como están mientras no actives **Eliminar el origen después de copiar**. Cada copia se vuelve a leer y se compara con el original. Qué ha ido a dónde queda anotado en la colección, en `PhonoCrate-Protokolle`. Si cancelas, los álbumes terminados se conservan, y una nueva pasada sigue con el resto.
+
+**Eliminar el origen después de copiar** limpia las carpetas antiguas después de copiar. La casilla siempre está desmarcada al principio. El programa compara otra vez la música de cada archivo con la copia mediante la suma de verificación, indica el número, el tamaño y las carpetas, y pregunta. Los archivos convertidos y todo lo que no se puede comparar con seguridad se quedan. Nunca elimina nada en unidades de red. En los discos duros los archivos van a la papelera; en las memorias USB se pierden para siempre.
 
 **Canciones sueltas:** los archivos como `Ace of Base - Cool Summer.mp3` que no pertenecen a un álbum completo van a `Ace of Base/Pistas sueltas`. Si faltan las etiquetas, el programa toma el artista y el título del nombre del archivo. Si las etiquetas indican un álbum, busca el número de pista correcto en MusicBrainz y coloca la canción en la carpeta del álbum. Si la misma canción ya está en la colección, cuenta como duplicada. Solo quedan por aclarar las canciones cuyo artista o título no se puede determinar.
 
@@ -157,10 +192,11 @@ Las carpetas antiguas no se modifican nunca. Cada copia se vuelve a leer y se co
 | WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, comprobado bit a bit |
 | DSF (DSD) | FLAC con 88,2 kHz y 24 bits |
 | M4A, OGG, WMA | sin cambios, o MP3 si quieres |
+| M4B (audiolibro) | sin cambios, con capítulos |
 | AAC | M4A sin recodificar, o MP3 si quieres |
 | Opus, Musepack | MP3 |
 
-Conservar M4A, OGG y WMA suena mejor, porque cada conversión adicional resta calidad. La conversión la hace el programa gratuito ffmpeg. Si falta, aparece un botón de descarga. El K-Lite Codec Pack no sustituye a ffmpeg: está pensado para reproducir. Ambos funcionan a la vez. Los archivos protegidos (M4P), los audiolibros (M4B) y formatos raros como DFF solo se cuentan en la vista previa.
+Conservar M4A, OGG y WMA suena mejor, porque cada conversión adicional resta calidad. La conversión la hace el programa gratuito ffmpeg. Si falta, aparece un botón de descarga. El K-Lite Codec Pack no sustituye a ffmpeg: está pensado para reproducir. Ambos funcionan a la vez. Los archivos protegidos (M4P) y formatos raros como DFF solo se cuentan en la vista previa.
 
 En las copias FLAC completas, el programa reconoce el CD por la duración de las pistas. Si lo insertas más tarde, sabe que ya lo tienes. **Verificar copia** también funciona con estos álbumes.
 
@@ -224,6 +260,7 @@ Marcadores para carpetas y nombres de archivo:
 | `{titel}`, `{kuenstler}` | Título y artista de la pista |
 | `{albumkuenstler}`, `{album}` | Artista y nombre del álbum |
 | `{jahr}`, `{genre}` | Año, género |
+| `{komponist}` | Compositor o, si falta, artista del álbum |
 | `{cd}`, `{cds}` | Número del CD, cantidad de CD |
 | `{cdordner}` | «CD 1» si hay varios CD, si no vacío |
 | `{format}` | FLAC o MP3 |

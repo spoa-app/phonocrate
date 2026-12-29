@@ -11,9 +11,22 @@ public sealed class CollectionItem
     public required IReadOnlySet<string> Formats { get; init; }
     /// <summary>Formate, in denen jeder Musiktitel der CD vorliegt.</summary>
     public required IReadOnlySet<string> CompleteFormats { get; init; }
-    public bool Duplicate { get; internal set; }
+    /// <summary>Das ganze Album liegt mehrfach vor.</summary>
+    public bool DuplicateAlbum { get; internal set; }
+    /// <summary>Titel, die es auch auf einem anderen Album gibt. Leer, solange das nicht als doppelt gelten soll.</summary>
+    public IReadOnlySet<int> DuplicateTracks { get; internal set; } = Empty;
+    internal static readonly IReadOnlySet<int> Empty = new HashSet<int>();
+    public bool Duplicate => DuplicateAlbum || DuplicateTracks.Count > 0;
     /// <summary>Liegt ein Bild im Ordner oder steckt eines in der Musik? Null, wenn das noch nicht bekannt ist.</summary>
     public bool? HasCover { get; init; }
+    /// <summary>Je Titel die beste vorhandene Datei. Null, wenn das noch nicht bekannt ist.</summary>
+    public IReadOnlyDictionary<int, Quality>? Qualities { get; init; }
+    /// <summary>Null, wenn keine Datei da oder lesbar ist.</summary>
+    public Quality? Quality => _quality ??= Quality.OfAlbum(Qualities?.Values ?? []);
+    private Quality? _quality;
+    /// <summary>Für Sprache genügt eine niedrige Bitrate.</summary>
+    public bool IsWeak => !Album.IsAudiobook && Quality is { Grade: QualityGrade.Weak };
+    public bool IsLossy => Quality is { Lossless: false };
 
     public AlbumInfo Album => Record.Album;
     public string Folder => Path.GetDirectoryName(RecordPath)!;
@@ -33,7 +46,8 @@ public sealed class CollectionItem
         try
         {
             var record = AlbumRecord.Load(recordPath);
-            var present = Directory.EnumerateFiles(Path.GetDirectoryName(recordPath)!).Select(f => Path.GetFileName(f)!).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var folder = Path.GetDirectoryName(recordPath)!;
+            var present = Directory.EnumerateFiles(folder).Select(f => Path.GetFileName(f)!).ToHashSet(StringComparer.OrdinalIgnoreCase);
             var perTrack = record.Tracks.Where(t => t.IsAudio)
                 .Select(t => t.Files.Where(present.Contains).Select(f => Path.GetExtension(f).ToLowerInvariant()).ToHashSet()).ToList();
             var formats = perTrack.SelectMany(f => f).ToHashSet();
@@ -41,11 +55,21 @@ public sealed class CollectionItem
             {
                 RecordPath = recordPath, Record = record, Formats = formats,
                 CompleteFormats = formats.Where(f => perTrack.All(t => t.Contains(f))).ToHashSet(),
+                Qualities = record.Tracks.Where(t => t.IsAudio).Select(t => (t.Number, Best: Best(folder, t, present))).Where(t => t.Best != null).DistinctBy(t => t.Number).ToDictionary(t => t.Number, t => t.Best!),
                 HasCover = present.Any(f => Path.GetExtension(f).ToLowerInvariant() is ".jpg" or ".jpeg" or ".png" or ".gif")
                     ? true : HasEmbeddedCover(record.Tracks.SelectMany(t => t.Files).Where(present.Contains).Select(f => Path.Combine(Path.GetDirectoryName(recordPath)!, f)).FirstOrDefault()),
             };
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
+    }
+
+    /// <summary>Gibt es den Titel verlustfrei, kommt es auf die Fassung daneben nicht an.</summary>
+    private static Quality? Best(string folder, RecordedTrack t, HashSet<string> present)
+    {
+        var files = t.Files.Where(present.Contains).Select(f => Path.Combine(folder, f)).ToList();
+        var flac = files.Where(f => Path.GetExtension(f).Equals(".flac", StringComparison.OrdinalIgnoreCase)).ToList();
+        return (flac.Count > 0 ? flac : files).Select(f => Quality.Read(f, t is { Confirmed: > 0, Unsure: false })).OfType<Quality>()
+            .Aggregate((Quality?)null, (best, q) => best == null || q.IsClearlyBetterThan(best) ? q : best);
     }
 
     private static bool? HasEmbeddedCover(string? file)
@@ -102,6 +126,9 @@ public sealed class Collection
         (_items, _root, _database, Offline) = (items, root, database, offline);
         MarkDuplicates();
     }
+
+    /// <summary>Der jetzige Stand für eine Arbeit im Hintergrund.</summary>
+    public Collection Snapshot() => new([.. _items], _root, _database, Offline) { CountSongs = _songs };
 
     public List<TrackHit> FindTracks(SearchQuery q, int limit = 1000) => _database.FindTracks(_root, q, limit);
     public HashSet<string> FindAlbums(SearchQuery q) => _database.FindAlbums(_root, q);
@@ -181,38 +208,20 @@ public sealed class Collection
         MarkDuplicates();
     }
 
-    /// <summary>Alle CDs, Titel und Künstler als Tabelle für Excel.</summary>
-    public void SaveInventory(string path) => Csv.Write(path,
-        [[T("Künstler"), T("Album"), T("Jahr"), T("Genre"), "CD", "CDs", T("Nr."), T("Titel"), T("Titelkünstler"), T("Länge"), T("Formate"), T("Ordner"), "Disc-ID"],
-            .. _items.OrderBy(i => i.Album.Artist, StringComparer.CurrentCultureIgnoreCase).ThenBy(i => i.Album.Year).ThenBy(i => i.Album.Title).ThenBy(i => i.Album.DiscNumber)
-                .SelectMany(i =>
-                {
-                    var toc = i.Record.Toc;
-                    var formats = string.Join(", ", i.Formats.Order().Select(f => f[1..].ToUpperInvariant()));
-                    return toc.AudioTracks.Select(t =>
-                    {
-                        var info = i.Album.Tracks.FirstOrDefault(x => x.Number == t.Number);
-                        var length = toc.LengthOf(t);
-                        return new[]
-                        {
-                            i.Album.Artist, i.Album.Title, i.Album.Year, i.Album.Genre, i.Album.DiscNumber.ToString(), i.Album.DiscCount.ToString(), (info?.ShownNumber ?? t.Number).ToString(),
-                            info?.Title ?? "", info?.Artist ?? "", $"{(int)length.TotalMinutes}:{length.Seconds:00}", formats, i.Folder, i.Record.Approximate ? "" : i.Record.MusicBrainzDiscId,
-                        };
-                    });
-                })]);
+    private bool _songs;
+    /// <summary>Gilt ein Lied als doppelt, das zum Beispiel auf einem Album und auf einem Best-of liegt?</summary>
+    public bool CountSongs
+    {
+        get => _songs;
+        set { if (_songs != value) { _songs = value; MarkDuplicates(); } }
+    }
 
     private void MarkDuplicates()
     {
-        foreach (var i in _items) i.Duplicate = false;
-        Mark(_items.GroupBy(i => i.Record.MusicBrainzDiscId));
-        Mark(_items.Where(i => !i.Album.IsUnknown && !Importer.IsLoose(i.Album.Title)).GroupBy(i => $"{i.Album.Artist.Trim()}\n{i.Album.Title.Trim()}\n{i.Album.DiscNumber}".ToUpperInvariant()));
-
-        static void Mark(IEnumerable<IEnumerable<CollectionItem>> groups)
-        {
-            // FLAC in einem und MP3 im anderen Ordner ist kein doppeltes Album.
-            foreach (var group in groups.Select(g => g.ToList()))
-                foreach (var i in group)
-                    if (group.Any(o => o != i && o.Formats.Overlaps(i.Formats))) i.Duplicate = true;
-        }
+        foreach (var i in _items) (i.DuplicateAlbum, i.DuplicateTracks) = (false, CollectionItem.Empty);
+        var albums = Duplicates.Albums(_items);
+        foreach (var i in albums.SelectMany(g => g)) i.DuplicateAlbum = true;
+        if (!_songs) return;
+        foreach (var i in Duplicates.Songs(_items, albums).SelectMany(g => g).GroupBy(t => t.Item)) i.Key.DuplicateTracks = i.Select(t => t.Number).ToHashSet();
     }
 }

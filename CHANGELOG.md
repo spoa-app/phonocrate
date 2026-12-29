@@ -1,5 +1,27 @@
 # Änderungen an PhonoCrate
 
+## 0.22.0 (29.12.2026)
+
+- Neu: „Doppelte vergleichen“ zeigt mehrfach gespeicherte CDs, Alben und Lieder nebeneinander. Du entscheidest für jede Fassung, ob sie bleibt, umzieht oder gelöscht wird. Eine bleibt immer, auf Netzlaufwerken geht nur Verschieben.
+- Neu: Bereiche für Klassik, Filmmusik und Hörbücher. Das Programm erkennt sie, du kannst sie einzeln anzeigen, von Hand ändern und auf Wunsch in eigene Ordner legen, Klassik zum Beispiel nach Komponist.
+- Neu: Hörbücher lassen sich übernehmen, auch als M4B mit Kapiteln.
+- Neu: Komponist als eigenes Feld und als Platzhalter {komponist} in den Namensmustern.
+
+## 0.21.0 (29.12.2026)
+
+- Neu: „Liste exportieren“ speichert die Sammlung oder das Suchergebnis als PDF oder als Tabelle für Excel, mit oder ohne Titel, Qualität und Ordner. Das ersetzt „Inventar speichern“.
+- Neu: Wiedergabelisten, von Hand oder nach Regeln wie „Rock, 1980 bis 1989“. Sie gehen beim Übertragen mit auf den Player.
+- Neu: Beim Übernehmen alter Musik lässt sich die Quelle nach dem Kopieren löschen, nach einem Vergleich der Musik und einer Rückfrage. Auf Netzlaufwerken löscht das Programm nie.
+- Neu: PhonoCrate gibt es auch auf Schweizerdeutsch und Rätoromanisch.
+- Verbessert: „Sammlung“ im Hauptfenster ist farbig, „Einstellungen“ ist jetzt ein Zahnrad.
+
+## 0.20.0 (29.12.2026)
+
+- Neu: PhonoCrate gibt es auch auf Norwegisch, Ukrainisch, Türkisch, Japanisch und Afrikaans.
+- Neu: Die Sammlung zeigt zu jedem Album und Titel die Qualität, von „bestätigtes Original“ bis „schwach“. Zwei neue Knöpfe finden Alben mit Verlust und mit schwacher Qualität. Dafür liest das Programm die Sammlung beim ersten Start einmal neu ein.
+- Neu: Beim Übernehmen vergleicht das Programm die Qualität mit der Sammlung und gibt eine Empfehlung. Bessere Titel ersetzen die vorhandenen, die bisherigen Dateien kommen in den Ordner „PhonoCrate-Ersetzt“ in der Sammlung.
+- Behoben: Die Spalte mit der Titelnummer war für manche Sprachen zu schmal.
+
 ## 0.19.0 (29.12.2026)
 
 - Neu: PhonoCrate gibt es in allen 24 Amtssprachen der EU.

@@ -85,11 +85,19 @@ Page custom DatenbankSeite DatenbankPruefen
   !insertmacro ${MACRO} sl Slovenian
   !insertmacro ${MACRO} fi Finnish
   !insertmacro ${MACRO} sv Swedish
+  !insertmacro ${MACRO} nb Norwegian
+  !insertmacro ${MACRO} uk Ukrainian
+  !insertmacro ${MACRO} tr Turkish
+  !insertmacro ${MACRO} ja Japanese
+  !insertmacro ${MACRO} af Afrikaans
+  !insertmacro ${MACRO} gsw SwissGerman
+  !insertmacro ${MACRO} rm Romansh
 !macroend
 
 !macro SPRACHE_LADEN KUERZEL NAME
-  !if "${NAME}" == "Maltese"
-    !insertmacro MUI_LANGUAGEEX "Sprachen" "Maltese"
+  ; Was NSIS nicht mitbringt, liegt neben den eigenen Texten.
+  !if /FileExists "Sprachen/${NAME}.nlf"
+    !insertmacro MUI_LANGUAGEEX "Sprachen" "${NAME}"
   !else
     !insertmacro MUI_LANGUAGE "${NAME}"
   !endif

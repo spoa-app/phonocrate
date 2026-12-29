@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.22.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -19,7 +19,7 @@ Il programma di installazione mette PhonoCrate in `%LOCALAPPDATA%\Programs\Phono
 
 ## Lingua
 
-Il programma è disponibile in tutte le 24 lingue ufficiali dell'UE. Il programma di installazione propone la lingua di Windows e lì puoi sceglierne un'altra. Senza installazione il programma segue Windows; se la lingua non è disponibile, usa l'inglese. Puoi cambiarla in Impostazioni, Uscita, in cima. Poi il programma si riavvia.
+Il programma è disponibile in 31 lingue: tutte le 24 lingue ufficiali dell'UE, oltre a romancio, svizzero tedesco, norvegese, ucraino, turco, giapponese e afrikaans. Il programma di installazione propone la lingua di Windows e lì puoi sceglierne un'altra. Senza installazione il programma segue Windows; se la lingua non è disponibile, usa l'inglese. Puoi cambiarla in Impostazioni, Uscita, in cima. Poi il programma si riavvia.
 
 Se una traduzione suona male, puoi migliorarla tu: **Apri i file di lingua**, accanto alla scelta della lingua, mostra la cartella apposita, con un modello di tutti i testi e una breve spiegazione. Lì puoi anche aggiungere una nuova lingua. Questo manuale esiste in italiano, tedesco, inglese, francese, spagnolo, portoghese e maltese; in tutte le altre lingue si apre quello inglese. Lo trovi nel file ZIP e in Impostazioni, Aiuto e info, **Apri il manuale**; il pulsante lo mostra nel browser. «Novità» esiste solo in tedesco. I segnaposto come `{titel}` e le cartelle «Alte Fassungen» (vecchie versioni) e «PhonoCrate-Protokolle» (registri) si chiamano allo stesso modo in ogni lingua, così una raccolta resta coerente anche dopo il cambio.
 
@@ -60,10 +60,14 @@ Il pulsante **Raccolta** mostra tutti i CD nella cartella della raccolta. La ric
 
 - **Senza copertina:** non c'è un'immagine né nella cartella né nella musica.
 - **Incompleti:** mancano file musicali.
-- **Doppioni:** lo stesso CD o lo stesso album è salvato più volte. Il programma non ne elimina nessuno.
+- **Doppioni:** lo stesso CD o lo stesso album è salvato più volte. Decidi tu cosa farne, vedi sotto.
 - **Senza anno**, **Senza genere:** all'album manca questo dato.
 - **Senza dati:** mancano ancora artista e titoli.
 - **Letti con incertezza:** almeno una traccia non si è potuta leggere in modo sicuro o è diversa da tutte le copie conosciute.
+- **Con perdita:** Questi album esistono solo in MP3 o in un formato simile.
+- **Qualità bassa:** Almeno un brano è così compresso che si sente.
+
+Ogni album e ogni brano mostrano la qualità, da **originale confermato** (altre persone hanno letto gli stessi dati dallo stesso CD) a **bassa**, passando per **senza perdita**, **ottima** e **buona**, insieme al formato e al bitrate. Passa il mouse su un album per vederla brano per brano. Il programma legge i dati tecnici del file: non può sapere se un file FLAC era prima un MP3. Solo l'originale confermato ha un'origine certa.
 
 La finestra può restare aperta durante l'estrazione. Mostra solo i CD che questo programma ha salvato o importato, perché li riconosce dal loro `cd-info.json`.
 
@@ -71,11 +75,28 @@ Tutto si trova in un database SQLite, `sammlung.db`, accanto alle impostazioni. 
 
 Se la cartella della raccolta non è raggiungibile, per esempio perché il NAS è spento, la raccolta mostra l'ultimo stato conosciuto.
 
-**Salva inventario** salva tutti i CD, le tracce e gli artisti come tabella per Excel.
+**Esporta elenco** salva tutta la raccolta o il risultato della ricerca come PDF da stampare e inviare, oppure come tabella (CSV) per Excel. Scegli se contiene solo gli album o anche tutte le tracce, e se è indicata la qualità. Le cartelle ci sono solo se metti la spunta: rivelano dove si trova la tua musica, quindi lasciale fuori se passi l'elenco ad altri.
 
 **Aggiungi copertine mancanti:** la copertina si trova in ogni cartella di album come `cover.jpg` e `folder.jpg`, perché i lettori cercano nomi diversi. Il pulsante aggiunge i file mancanti agli album più vecchi e non cambia quelli esistenti. I nomi si scelgono in Impostazioni, Copertina. Se un'immagine scaricata supera i 600 KB, il programma prende da solo la versione più piccola.
 
 **CD doppi:** se inserisci un CD già salvato per intero, senti un suono di avviso e il programma ti dice dove si trova. Non viene letto di nuovo. Se vuoi rileggerlo comunque, imposta «Il file esiste già» su «Sovrascrivi».
+
+## Confrontare i doppioni
+
+**Confronta i doppioni** nella finestra **Raccolta** mostra uno accanto all'altro CD, album e brani salvati più volte, con cartella, dimensione, formato e qualità. Dove c'è una differenza chiara compare un consiglio. Non è selezionato nulla: decidi tu per ogni versione se resta, si sposta o viene eliminata. Una versione resta sempre nella raccolta, e il programma controlla prima che ci sia davvero.
+
+- **Sposta:** la versione va in una cartella a tua scelta fuori dalla raccolta.
+- **Eliminare:** i file vanno nel cestino. Sulle chiavette USB sono persi per sempre. Sulle unità di rete si può solo spostare.
+
+Un brano presente in un album e in un best of non conta come doppione. Per vedere anche questi brani, spunta **Mostra anche i brani presenti in più album, per esempio in un best of**. Se ne elimini uno, quell'album non è più completo; il programma lo segnala. Ciò che è stato fatto è annotato in `PhonoCrate-Protokolle`.
+
+## Musica classica, colonne sonore e audiolibri
+
+Il programma divide gli album nei settori **Musica**, **Classica**, **Colonne sonore** e **Audiolibri**. Si basa sul genere, per i CD anche su MusicBrainz, e considera audiolibri i file M4B. Tutto resta in una sola raccolta, dove puoi mostrare un singolo settore. Se il programma sbaglia, cambia il **Settore** nella finestra principale o in **Modifica**, anche per più album insieme. Il genere resta com'è.
+
+**Cartelle proprie:** all'inizio tutti i settori usano le stesse cartelle. In Impostazioni, **Settori**, assegni a ogni settore la sua, per esempio `Classica/{komponist}/{album}`. Si trova dentro la raccolta. Vale per i nuovi album. Quelli esistenti si spostano quando li selezioni e li salvi con **Modifica**; prima vedi un'anteprima.
+
+**Gli audiolibri** si importano come la vecchia musica. I file M4B restano invariati e conservano i capitoli. Se mancano i numeri di traccia, vale l'ordine dei nomi dei file. Le playlist riempite con regole contengono audiolibri solo se indichi il loro genere.
 
 ## Modificare tag e copertine
 
@@ -89,7 +110,18 @@ Seleziona un album nella **Raccolta**, o più di uno con Ctrl e Maiusc, e fai cl
 
 **Anteprima** mostra ogni modifica con il valore vecchio e quello nuovo e i nomi dei file vecchi e nuovi. Solo **Salva** le scrive. Che cosa è cambiato si legge poi in una tabella nella raccolta, in `PhonoCrate-Protokolle`.
 
-Album, anno, genere e copertina valgono sempre per un album intero, non per singole tracce. Gli altri tag, come compositore o commento, restano invariati. Per quelli c'è Mp3tag.
+Album, anno, genere, compositore, settore e copertina valgono sempre per un album intero, non per singole tracce. Gli altri tag, come il commento, restano invariati. Per quelli c'è Mp3tag.
+
+## Playlist
+
+Nella finestra **Raccolta**, **Playlist** apre le tue playlist. Ce ne sono due tipi:
+
+- **A mano:** seleziona album o tracce e fai clic su **Aggiungi alla playlist**. Cambia l'ordine con **Sposta su** e **Sposta giù**.
+- **Riempi secondo regole:** indica genere, anni o parole, per esempio rock dal 1980 al 1989. La playlist contiene allora tutte le tracce corrispondenti e aggiunge da sola quelle nuove.
+
+Ogni playlist è un file M3U8 nella cartella `Playlists` della raccolta. VLC e altri lettori lo aprono, e **Riproduci** la avvia nel programma predefinito di Windows. Se rinomini le tracce o le sostituisci con una versione migliore, il programma aggiorna le playlist.
+
+**Trasferisci sul lettore** porta con sé le playlist e le salva sul lettore come `.m3u`, perché Bluesound cita solo questa estensione. Poi fai reindicizzare il lettore. Non è ancora stato provato su un Bluesound Vault.
 
 ## Estrarre in A, raccogliere in B
 
@@ -141,11 +173,14 @@ Che cosa significa l'anteprima:
 
 - **Pronti:** ci sono tutti i dati. L'album viene copiato, rinominato e provvisto di tag. Se manca qualcosa, il programma lo cerca in Internet. I dati esistenti restano.
 - **Doppioni:** l'album è già nella raccolta, o in una versione migliore in una delle vecchie cartelle. FLAC viene prima di MP3, completo prima di incompleto. Non viene copiato né eliminato. Se nelle impostazioni è attivo MP3, le versioni MP3 esistenti vengono incluse oltre a FLAC.
+- **Versione migliore:** L'album esiste già, ma qui suona meglio. L'anteprima mostra la qualità di entrambe le versioni e un consiglio, e la casella è spuntata. La copia sostituisce solo i brani migliori; tag, nomi dei file e copertina della raccolta restano. I file precedenti vanno nella cartella `PhonoCrate-Ersetzt` della raccolta, ordinati per data. Puoi svuotarla a mano.
 - **Dubbi:** artista, album o titoli mancano e non si sono trovati. Se metti comunque la spunta, l'album viene incluso e compare nell'elenco **Da completare**.
 
 Il pulsante **CD estratti** aggiunge la cartella in cui il programma estrae i CD. Se cambi la cartella della raccolta, indica qui quella precedente. Checksum e registri dei tuoi CD estratti vengono trasferiti insieme.
 
-Le vecchie cartelle non vengono mai modificate. Ogni copia viene riletta e confrontata con l'originale. Quale file è andato dove si legge nella raccolta, in `PhonoCrate-Protokolle`. Se annulli, gli album finiti restano e una nuova esecuzione continua con il resto.
+Le vecchie cartelle restano come sono finché non attivi **Elimina l'origine dopo la copia**. Ogni copia viene riletta e confrontata con l'originale. Quale file è andato dove si legge nella raccolta, in `PhonoCrate-Protokolle`. Se annulli, gli album finiti restano e una nuova esecuzione continua con il resto.
+
+**Elimina l'origine dopo la copia** ripulisce le vecchie cartelle dopo la copia. La spunta all'inizio è sempre tolta. Il programma confronta ancora una volta la musica di ogni file con la copia tramite checksum, indica numero, dimensione e cartelle e chiede conferma. I file convertiti e tutto ciò che non si può confrontare con sicurezza restano. Sulle unità di rete non elimina mai nulla. Sui dischi rigidi i file vanno nel cestino; sulle chiavette USB sono persi per sempre.
 
 **Brani sciolti:** i file come `Ace of Base - Cool Summer.mp3`, che non appartengono a un album completo, vanno in `Ace of Base/Brani singoli`. Se mancano i tag, il programma prende artista e titolo dal nome del file. Se nei tag c'è un album, cerca il numero di traccia giusto in MusicBrainz e mette il brano nella cartella dell'album. Se lo stesso brano è già nella raccolta, conta come doppione. Restano dubbi solo i brani di cui non si riesce a stabilire artista o titolo.
 
@@ -157,10 +192,11 @@ Le vecchie cartelle non vengono mai modificate. Ogni copia viene riletta e confr
 | WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, verificato bit per bit |
 | DSF (DSD) | FLAC a 88,2 kHz e 24 bit |
 | M4A, OGG, WMA | invariato, o MP3 se vuoi |
+| M4B (audiolibro) | invariato, con i capitoli |
 | AAC | M4A senza nuova codifica, o MP3 se vuoi |
 | Opus, Musepack | MP3 |
 
-Conservare M4A, OGG e WMA suona meglio, perché ogni ulteriore conversione toglie qualità. Per convertire serve il programma gratuito ffmpeg. Se manca, compare un pulsante per scaricarlo. Il K-Lite Codec Pack non sostituisce ffmpeg: è pensato per la riproduzione. I due convivono senza problemi. I file protetti (M4P), gli audiolibri (M4B) e formati rari come DFF vengono solo contati nell'anteprima.
+Conservare M4A, OGG e WMA suona meglio, perché ogni ulteriore conversione toglie qualità. Per convertire serve il programma gratuito ffmpeg. Se manca, compare un pulsante per scaricarlo. Il K-Lite Codec Pack non sostituisce ffmpeg: è pensato per la riproduzione. I due convivono senza problemi. I file protetti (M4P) e formati rari come DFF vengono solo contati nell'anteprima.
 
 Nelle copie FLAC complete il programma riconosce il CD dalla durata delle tracce. Se lo inserisci più tardi, sa che lo hai già. Anche **Verifica la copia** funziona con questi album.
 
@@ -224,6 +260,7 @@ Segnaposto per cartelle e nomi dei file:
 | `{titel}`, `{kuenstler}` | Titolo e artista della traccia |
 | `{albumkuenstler}`, `{album}` | Artista e nome dell'album |
 | `{jahr}`, `{genre}` | Anno, genere |
+| `{komponist}` | Compositore, altrimenti artista dell'album |
 | `{cd}`, `{cds}` | Numero del CD, quantità di CD |
 | `{cdordner}` | «CD 1» con più CD, altrimenti vuoto |
 | `{format}` | FLAC o MP3 |

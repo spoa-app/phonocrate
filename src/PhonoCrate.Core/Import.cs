@@ -18,6 +18,9 @@ public sealed class ImportTrack
     public string Album { get; init; } = "";
     public string Year { get; init; } = "";
     public string Genre { get; init; } = "";
+    public string Composer { get; init; } = "";
+    /// <summary>Der Bereich, den dieses Programm früher in die Datei geschrieben hat.</summary>
+    public Area? Area { get; init; }
     public string? ReleaseId { get; init; }
     public string? RecordingId { get; init; }
     public int Number { get; set; }
@@ -31,6 +34,7 @@ public sealed class ImportTrack
     public FlacInfo? Flac { get; init; }
     public bool Lossless { get; init; }
     public int Bits { get; init; }
+    public Quality? Quality { get; set; }
     /// <summary>Länge in CD-Sektoren, wenn die Datei eine genaue Kopie von einer CD sein kann.</summary>
     public int? Sectors { get; init; }
     public string TargetExtension { get; set; } = "";
@@ -62,7 +66,7 @@ public sealed record FlacInfo(int SampleRate, int Channels, int Bits, long Sampl
     }
 }
 
-public enum ImportState { Ready, Unclear, Duplicate, Copied, Failed, NeedsConverter }
+public enum ImportState { Ready, Unclear, Duplicate, Better, Copied, Failed, NeedsConverter }
 
 /// <summary>Titel, die zusammen eine CD ergeben, entweder alle verlustfrei oder alle verlustbehaftet.</summary>
 public sealed class ImportAlbum
@@ -83,6 +87,15 @@ public sealed class ImportAlbum
     public ImportState State { get; set; }
     public string Note { get; set; } = "";
     public bool Selected { get; set; }
+    /// <summary>Die vorhandenen Titel, die diese besseren Dateien ersetzen.</summary>
+    public Replacement? Replaces { get; internal set; }
+    /// <summary>Qualität der Titel, die es in der Sammlung schon gibt.</summary>
+    public Quality? Existing { get; internal set; }
+    /// <summary>Rat zu einem Album, das es schon gibt, sonst leer.</summary>
+    public string Advice { get; internal set; } = "";
+    public Quality? Quality => Quality.OfAlbum(Tracks.Select(t => t.Quality).OfType<Quality>());
+    /// <summary>Wird nur ein Teil der Titel ersetzt, wird auch nur der kopiert.</summary>
+    internal IEnumerable<ImportTrack> ToCopy => Replaces == null ? Tracks : Tracks.Where(t => Replaces.Tracks.ContainsKey(t.Number));
 
     /// <summary>Zum Beispiel "FLAC" oder "M4A wird zu MP3".</summary>
     public string Formats
@@ -94,8 +107,8 @@ public sealed class ImportAlbum
             return from == to ? from : T($"{from} wird zu {to}");
         }
     }
-    public long Size => Tracks.Sum(t => t.Size);
-    public string TargetFolder => Path.GetDirectoryName(Tracks[0].Target) ?? "";
+    public long Size => ToCopy.Sum(t => t.Size);
+    public string TargetFolder => Replaces?.Item.Folder ?? Path.GetDirectoryName(Tracks[0].Target) ?? "";
     /// <summary>Nummern zwischen 1 und der höchsten, zu denen es keine Datei gibt.</summary>
     public List<int> Missing => Loose ? [] : Enumerable.Range(1, Tracks.Max(t => t.Number)).Except(Tracks.Select(t => t.Number)).ToList();
     internal string Name => $"{Key(Album.Artist)}|{Key(Album.Title)}|{Album.DiscNumber}";
@@ -124,6 +137,8 @@ public sealed class ImportPlan
 public sealed partial class Importer(OnlineData online, Settings settings)
 {
     private static readonly string[] Images = [".jpg", ".jpeg", ".png", ".gif"];
+    /// <summary>Hierhin kommen in der Sammlung die Dateien, die eine bessere Fassung ersetzt hat, nach Datum.</summary>
+    public const string ReplacedFolder = "PhonoCrate-Ersetzt";
     internal const string StagingPrefix = ".cdripper-import-";
     private const string VariousArtists = "Various Artists";
 
@@ -152,6 +167,8 @@ public sealed partial class Importer(OnlineData online, Settings settings)
 
     private readonly Lazy<Converter?> _converter = new(() => FfmpegTool.Find(settings.FfmpegPath) is { } path ? new Converter(path) : null);
     private Converter? Converter => _converter.Value;
+    /// <summary>Alles aus den gewählten Ordnern gehört in diesen Bereich. Null: Das Programm erkennt ihn selbst.</summary>
+    public Area? AllArea { get; init; }
     public string Root => Path.GetFullPath(settings.EffectiveTargetFolder);
 
     // ---- Bestandsaufnahme ----
@@ -207,8 +224,12 @@ public sealed partial class Importer(OnlineData online, Settings settings)
             ct.ThrowIfCancellationRequested();
             var rest = folder.OrderBy(t => t.Path, StringComparer.OrdinalIgnoreCase).ToList();
             foreach (var t in rest) t.TargetExtension = AudioFormats.TargetFor(t.Extension, t.Lossless, settings.LossyImport);
-            foreach (var known in FromRecords(folder.Key, rest)) plan.Albums.Add(known);
-            foreach (var group in Split(rest)) plan.Albums.Add(FromTags(folder.Key, group));
+            foreach (var known in FromRecords(folder.Key, rest))
+            {
+                if (AllArea is { } area) known.Album.OwnArea = area;
+                plan.Albums.Add(known);
+            }
+            foreach (var group in Split(rest)) plan.Albums.Add(FromTags(folder.Key, group, AllArea));
         }
         SetDiscCounts(plan.Albums);
     }
@@ -237,15 +258,19 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         if (artist == "" && (title == "" || ImportAlbum.Key(nameTitle).StartsWith(ImportAlbum.Key(title)))) artist = Clean(nameArtist, UnknownArtist());
         if (title == "")
             title = Clean(nameArtist == "" || ImportAlbum.Key(nameArtist) == ImportAlbum.Key(artist) ? nameTitle : $"{nameArtist} - {nameTitle}", UnknownTitle());
+        var album = Clean(tag.Album, UnknownAlbum());
+        // Eine M4B-Datei ohne Album ist meist ein ganzes Buch. Mehrere davon in einem Ordner gehören nicht zusammen.
+        if (extension == ".m4b" && album == "") album = title;
         return new ImportTrack
         {
             Path = path, Title = title, Number = number, Disc = (int)tag.Disc, DiscCount = (int)tag.DiscCount,
-            Artist = artist, AlbumArtist = Clean(string.Join(", ", tag.AlbumArtists), UnknownArtist()), Album = Clean(tag.Album, UnknownAlbum()),
-            Year = tag.Year is >= 1000 and <= 9999 ? tag.Year.ToString() : "", Genre = Clean(tag.FirstGenre),
+            Artist = artist, AlbumArtist = Clean(string.Join(", ", tag.AlbumArtists), UnknownArtist()), Album = album,
+            Year = tag.Year is >= 1000 and <= 9999 ? tag.Year.ToString() : "", Genre = Clean(tag.FirstGenre), Composer = Clean(tag.FirstComposer), Area = Tagger.ReadArea(file),
             ReleaseId = Guid.TryParse(tag.MusicBrainzReleaseId, out _) ? tag.MusicBrainzReleaseId : null,
             RecordingId = Guid.TryParse(tag.MusicBrainzTrackId, out _) ? tag.MusicBrainzTrackId : null,
             Length = length, Lossless = lossless, Bits = bits, Sectors = info != null ? info.IsCdAudio ? (int)(info.Samples / 588) : null : lossless ? CdSectors(properties, length) : null,
             Bitrate = properties.AudioBitrate, Size = new FileInfo(path).Length, HasPicture = tag.Pictures.Length > 0, Flac = info,
+            Quality = info != null ? new("FLAC", true, 0, info.SampleRate, info.Bits, info.Channels, false) : Quality.From(extension, properties),
         };
     }
 
@@ -287,6 +312,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
                     if (rest.FirstOrDefault(x => x.Extension == ext && t.Files.Contains(Path.GetFileName(x.Path), StringComparer.OrdinalIgnoreCase)) is { } found)
                     {
                         found.Number = t.Number;
+                        if (found.Quality is { Lossless: true } q) found.Quality = q with { Confirmed = t is { Confirmed: > 0, Unsure: false } };
                         tracks.Add(found);
                         rest.Remove(found);
                     }
@@ -318,19 +344,29 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         }
     }
 
+    /// <summary>„Teil 2“ kommt vor „Teil 10“.</summary>
+    private static readonly Comparer<string> NaturalOrder = Comparer<string>.Create((a, b) => StringComparer.OrdinalIgnoreCase.Compare(Padded(a), Padded(b)));
+    private static string Padded(string text) => Digits().Replace(text, m => m.Value.PadLeft(9, '0'));
+    [GeneratedRegex(@"\d+")] private static partial Regex Digits();
+
     private static bool Numbered(List<ImportTrack> tracks) => tracks.All(t => t.Number > 0) && tracks.Select(t => t.Number).Distinct().Count() == tracks.Count;
 
-    private static ImportAlbum FromTags(string folder, List<ImportTrack> tracks)
+    private static ImportAlbum FromTags(string folder, List<ImportTrack> tracks, Area? area = null)
     {
+        area ??= tracks.All(t => t.Extension == ".m4b") ? Area.Audiobook : tracks.Select(t => t.Area).Distinct().ToList() is [{ } same] ? same : null;
+        var book = (area ?? Areas.OfGenre(Most(tracks.Select(t => t.Genre)))) == Area.Audiobook;
         var problems = new List<string>();
         var renumbered = tracks.Any(t => t.Number == 0) || tracks.Select(t => t.Number).Distinct().Count() < tracks.Count;
         if (renumbered)
         {
-            problems.Add(T("Titelnummern fehlen oder sind doppelt"));
+            // Hörbücher sind oft nicht nummeriert, dann gilt die Reihenfolge der Dateinamen.
+            if (!book) problems.Add(T("Titelnummern fehlen oder sind doppelt"));
+            tracks = [.. tracks.OrderBy(t => t.Path, NaturalOrder)];
             for (var i = 0; i < tracks.Count; i++) tracks[i].Number = i + 1;
         }
         tracks = tracks.OrderBy(t => t.Number).ToList();
         var (title, number, count) = OnlineData.SplitDisc(Most(tracks.Select(t => t.Album)));
+        if (book && title == "") title = tracks.Count == 1 && tracks[0].Title != "" ? tracks[0].Title : Path.GetFileName(folder);
         var disc = tracks[0].Disc;
         if (disc == 0) disc = number > 0 ? number : DiscFolder().Match(Path.GetFileName(folder)) is { Success: true } m ? int.Parse(m.Groups[1].Value) : 1;
         disc = Math.Clamp(disc, 1, 99);
@@ -354,7 +390,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
             State = problems.Count > 0 ? ImportState.Unclear : ImportState.Ready, Note = string.Join(", ", problems),
             Album = new AlbumInfo
             {
-                Artist = artist, Title = title, Year = Most(tracks.Select(t => t.Year)), Genre = Most(tracks.Select(t => t.Genre)),
+                Artist = artist, Title = title, Year = Most(tracks.Select(t => t.Year)), Genre = Most(tracks.Select(t => t.Genre)), OwnArea = area, Composer = Most(tracks.Select(t => t.Composer)) is { Length: > 0 } composer ? composer : null,
                 DiscNumber = disc, DiscCount = Math.Clamp(Math.Max(Math.Max(tracks.Max(t => t.DiscCount), count), disc), 1, 99),
                 ReleaseId = tracks.Select(t => t.ReleaseId).Distinct().ToList() is [{ } id] ? id : null, Source = T("Tags der alten Dateien"),
                 Tracks = tracks.Select(t => new TrackInfo { Number = t.Number, Title = t.Title, Artist = t.Artist != "" ? t.Artist : artist, RecordingId = t.RecordingId }).ToList(),
@@ -432,7 +468,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
     /// <summary>Ein Ordner voller einzelner Lieder ist kein Album. Jedes Lied kommt dorthin, wo es hingehört.</summary>
     private async Task SortLooseAsync(ImportPlan plan, bool search, IProgress<string>? progress, CancellationToken ct)
     {
-        var open = plan.Albums.Where(a => a is { RecordPath: null, State: ImportState.Unclear } && (a.Renumbered || a.Album.Title == "" && (a.Missing.Count > 0 || a.Tracks.Count < 5))).ToList();
+        var open = plan.Albums.Where(a => a is { RecordPath: null, State: ImportState.Unclear, Album.IsAudiobook: false } && (a.Renumbered || a.Album.Title == "" && (a.Missing.Count > 0 || a.Tracks.Count < 5))).ToList();
         var total = open.Sum(a => a.Tracks.Count(t => t.Album != ""));
         var n = 0;
         foreach (var a in open)
@@ -467,10 +503,10 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         SetDiscCounts(plan.Albums);
     }
 
-    private sealed record Song(double Seconds, bool Lossless, string Where);
+    private sealed record Song(double Seconds, bool Lossless, string Where, CollectionItem? Item = null, int Number = 0);
 
     /// <summary>Lose Titel sammeln sich je Künstler in einem Album „Einzeltitel“. Was es schon gibt, zählt als doppelt.</summary>
-    private List<ImportAlbum> DecideLoose(ImportPlan plan, Collection collection)
+    private List<ImportAlbum> DecideLoose(ImportPlan plan, Collection collection, HashSet<(string, int)> claimed)
     {
         var songs = new Dictionary<string, List<Song>>();
         static string SongKey(string artist, string title) => $"{ImportAlbum.Key(WithoutGuests(artist))}|{ImportAlbum.Key(title)}";
@@ -484,7 +520,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
             var toc = i.Record.Toc;
             foreach (var t in toc.AudioTracks)
                 if (i.Record.Tracks.First(x => x.Number == t.Number).Files is { Count: > 0 } files && i.Album.Tracks.FirstOrDefault(x => x.Number == t.Number) is { } info)
-                    Add(info.Artist != "" ? info.Artist : i.Album.Artist, info.Title, new(toc.LengthOf(t).TotalSeconds, files.Any(f => f.EndsWith(".flac", StringComparison.OrdinalIgnoreCase)), i.Folder));
+                    Add(info.Artist != "" ? info.Artist : i.Album.Artist, info.Title, new(toc.LengthOf(t).TotalSeconds, files.Any(f => f.EndsWith(".flac", StringComparison.OrdinalIgnoreCase)), i.Folder, i, t.Number));
         }
         foreach (var a in plan.Albums.Where(a => a.State == ImportState.Ready))
             foreach (var t in a.Tracks)
@@ -495,18 +531,20 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         {
             var artist = Most(group.Select(t => t.MainArtist));
             var fresh = new List<ImportTrack>();
-            var twice = new List<(ImportTrack Track, string Where)>();
+            var twice = new List<(ImportTrack Track, Song Same)>();
             foreach (var t in group.OrderByDescending(t => t.Bitrate))
-                if (songs.GetValueOrDefault(SongKey(t.Artist, t.Title))?.FirstOrDefault(s => (s.Lossless || !t.Lossless) && Math.Abs(s.Seconds - t.Length.TotalSeconds) <= 3) is { } same) twice.Add((t, same.Where));
+                if (songs.GetValueOrDefault(SongKey(t.Artist, t.Title))?.FirstOrDefault(s => (s.Lossless || !t.Lossless || ReplacesLossy(s.Item)) && Math.Abs(s.Seconds - t.Length.TotalSeconds) <= 3) is { } same) twice.Add((t, same));
                 else
                 {
                     fresh.Add(t);
                     Add(t.Artist, t.Title, new(t.Length.TotalSeconds, t.Lossless, t.Path));
                 }
-            foreach (var (t, where) in twice)
+            foreach (var (t, same) in twice)
             {
                 t.Number = 1;
-                result.Add(Make([t], artist, LooseTitle, ImportState.Duplicate, T($"Schon vorhanden: {where}")));
+                var album = Make([t], artist, LooseTitle, ImportState.Duplicate, T($"Schon vorhanden: {same.Where}"));
+                if (same.Item != null) Compare(album, same.Item, new Dictionary<int, int> { [1] = same.Number }, claimed);
+                result.Add(album);
             }
             // Weitere Titel hängen sich an die an, die schon in der Sammlung stehen.
             var ordered = new Queue<ImportTrack>(fresh.OrderBy(t => t.Title, StringComparer.CurrentCultureIgnoreCase));
@@ -545,7 +583,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
 
     // ---- Doppelte und Zielnamen ----
 
-    private sealed record Winner(IReadOnlySet<int> Tracks, string Where, Toc Toc, bool Approximate, AlbumInfo Album);
+    private sealed record Winner(IReadOnlySet<int> Tracks, string Where, Toc Toc, bool Approximate, AlbumInfo Album, CollectionItem? Item = null);
 
     private void Decide(ImportPlan plan, Collection collection)
     {
@@ -569,19 +607,25 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         foreach (var i in collection.Items)
             foreach (var lossless in i.CompleteFormats.Select(f => f == ".flac").Distinct())
                 Win(Keys($"{ImportAlbum.Key(i.Album.Artist)}|{ImportAlbum.Key(i.Album.Title)}|{i.Album.DiscNumber}", lossless, "", i.Record.Approximate ? "" : i.Record.MusicBrainzDiscId),
-                    new(i.Record.Tracks.Where(t => t.IsAudio).Select(t => t.Number).ToHashSet(), i.Folder, i.Record.Toc, i.Record.Approximate, i.Album));
+                    new(i.Record.Tracks.Where(t => t.IsAudio).Select(t => t.Number).ToHashSet(), i.Folder, i.Record.Toc, i.Record.Approximate, i.Album, i));
 
         // Bei gleicher Qualität gewinnt die Fassung, die nicht umgewandelt werden muss.
         var ranked = plan.Albums.OrderByDescending(a => a.Lossless).ThenBy(a => a.State == ImportState.Unclear).ThenBy(a => a.Missing.Count)
             .ThenByDescending(a => a.Tracks.Count).ThenByDescending(a => a.Tracks.Min(t => t.Lossless ? t.Bits : 0)).ThenBy(a => a.Tracks.Count(t => t.Convert))
             .ThenByDescending(a => a.Tracks.Average(t => t.Bitrate)).ToList();
+        var claimed = new HashSet<(string, int)>();
         foreach (var a in ranked)
         {
             var name = a.State == ImportState.Unclear ? "" : a.Name;
-            var keys = Keys(name, a.Lossless, a.AudioKey, a.Approximate ? "" : a.Toc.MusicBrainzId).ToList();
-            if (Better(keys, a) is { } better)
+            var discId = a.Approximate ? "" : a.Toc.MusicBrainzId;
+            var keys = Keys(name, a.Lossless, a.AudioKey, discId).ToList();
+            var better = Better(keys, a);
+            // Eine verlustfreie Fassung ersetzt die schwächere in der Sammlung, statt daneben zu liegen.
+            if (better == null && a.Lossless && Better(Keys(name, false, "", discId), a) is { Item: not null } lossy && ReplacesLossy(lossy.Item) && SameLengths(a, lossy.Item)) better = lossy;
+            if (better != null)
             {
                 (a.State, a.Note) = (ImportState.Duplicate, T($"Schon vorhanden: {better.Where}"));
+                if (better.Item != null && SameLengths(a, better.Item)) Compare(a, better.Item, a.Tracks.ToDictionary(t => t.Number, t => t.Number), claimed);
                 // Unter allen Namen und Kennungen dieses Albums gilt ab jetzt dieselbe Fassung als vorhanden.
                 Win(keys, better);
                 continue;
@@ -589,7 +633,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
             if (!a.Lossless && name != "" && Better([name + "|verlustfrei"], a) is { } flac)
             {
                 // Neben FLAC ist nur MP3 als zweite Fassung vorgesehen, und auch das nur auf Wunsch.
-                if (!settings.WriteMp3 || a.Tracks.Any(t => t.Extension != ".mp3")) { (a.State, a.Note) = (ImportState.Duplicate, T($"Als FLAC vorhanden: {flac.Where}")); continue; }
+                if (!settings.WriteMp3 || a.Tracks.Any(t => t.Extension != ".mp3")) { (a.State, a.Note) = (ImportState.Duplicate, T($"Als FLAC vorhanden: {flac.Where}")); if (flac.Item != null) Compare(a, flac.Item, a.Tracks.ToDictionary(t => t.Number, t => t.Number), claimed); continue; }
                 // MP3 und FLAC derselben CD teilen sich Ordner, Namen und Kennung.
                 if (a.SameTracks(flac.Tracks) && flac.Tracks.All(n => flac.Album.Tracks.Any(x => x.Number == n))) (a.Toc, a.Approximate, a.Album) = (flac.Toc, flac.Approximate, flac.Album);
             }
@@ -601,19 +645,55 @@ public sealed partial class Importer(OnlineData online, Settings settings)
                 a.Note = missing.Count > 12 ? T("Einzelne Titel eines Albums") : T($"Es fehlen die Titel {string.Join(", ", missing)}");
         }
 
-        var loose = DecideLoose(plan, collection);
+        var loose = DecideLoose(plan, collection, claimed);
         plan.Albums.AddRange(loose);
         ranked.AddRange(loose);
         var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var a in ranked.Where(a => a.State != ImportState.Duplicate)) SetTargets(a, used);
+        foreach (var a in ranked.Where(a => a.State != ImportState.Duplicate && a.Replaces == null)) SetTargets(a, used);
         plan.Albums.Sort((x, y) => string.Compare(x.Album.Artist + "\n" + x.Album.Title + x.Album.DiscNumber.ToString("00") + (x.Lossless ? 0 : 1),
             y.Album.Artist + "\n" + y.Album.Title + y.Album.DiscNumber.ToString("00") + (y.Lossless ? 0 : 1), StringComparison.CurrentCultureIgnoreCase));
     }
+
+    /// <summary>Wer zu FLAC auch MP3 haben möchte, behält das vorhandene MP3 daneben.</summary>
+    private bool ReplacesLossy(CollectionItem? item) => item is { IsLossy: true } && !(settings.WriteMp3 && item.Formats.Contains(".mp3"));
+
+    /// <summary>Andere Längen heißen: eine andere Ausgabe oder Aufnahme. Die darf nichts ersetzen.</summary>
+    private static bool SameLengths(ImportAlbum a, CollectionItem item)
+    {
+        var toc = item.Record.Toc;
+        return a.Tracks.All(t => toc.AudioTracks.FirstOrDefault(x => x.Number == t.Number) is { } there && Math.Abs(toc.LengthOf(there).TotalSeconds - t.Length.TotalSeconds) <= 3);
+    }
+
+    /// <summary>Stellt die Dateien denen in der Sammlung gegenüber und rät zum Ersetzen oder Behalten.</summary>
+    /// <param name="numbers">Nummer in der Quelle und Nummer im vorhandenen Album.</param>
+    /// <param name="claimed">Titel, für die schon eine andere bessere Fassung vorgesehen ist.</param>
+    private void Compare(ImportAlbum a, CollectionItem item, Dictionary<int, int> numbers, HashSet<(string, int)> claimed)
+    {
+        a.Existing = Quality.OfAlbum(numbers.Values.Select(n => item.Qualities?.GetValueOrDefault(n)).OfType<Quality>());
+        if (a.Existing == null || a.Quality == null) return;
+        // Beim Umwandeln in ein Format mit Verlust ginge der Vorsprung wieder verloren.
+        var better = a.Tracks.Where(t => t.Quality is { } q && (t.Lossless || !t.Convert) && item.Qualities!.GetValueOrDefault(numbers[t.Number]) is { } old && q.IsClearlyBetterThan(old))
+            .ToDictionary(t => t.Number, t => numbers[t.Number]);
+        if (better.Values.Any(n => claimed.Contains((item.RecordPath, n)))) { a.Advice = T("Aus einem anderen Ordner kommt schon eine bessere Fassung. Empfehlung: nicht kopieren."); return; }
+        if (better.Count == 0) { a.Advice = T("Die Fassung in der Sammlung ist mindestens so gut. Empfehlung: nicht kopieren."); return; }
+        foreach (var number in better.Values) claimed.Add((item.RecordPath, number));
+        a.Replaces = new(item, better);
+        if (!a.Loose) (a.Album, a.Toc, a.Approximate) = (item.Album, a.Approximate && !item.Record.Approximate ? item.Record.Toc : a.Toc, a.Approximate && item.Record.Approximate);
+        a.Advice = better.Count == a.Tracks.Count ? T("Empfehlung: kopieren. Die bisherigen Dateien werden aufgehoben.") : T($"Empfehlung: die {better.Count} besseren Titel kopieren. Die bisherigen Dateien werden aufgehoben.");
+        a.State = Converter == null && a.ToCopy.Any(t => t.Convert) ? ImportState.NeedsConverter : ImportState.Better;
+        a.Selected = a.State == ImportState.Better;
+        var folder = Path.GetRelativePath(Root, item.Folder);
+        foreach (var t in a.ToCopy) t.Target = Path.Combine(folder, StemFor(item, numbers[t.Number]) + t.TargetExtension);
+    }
+
+    /// <summary>Die neue Datei heißt wie die alte, nur die Endung kann sich ändern.</summary>
+    private static string StemFor(CollectionItem item, int number) => Path.GetFileNameWithoutExtension(item.Record.Tracks.First(t => t.Number == number).Files.First());
 
     /// <summary>Unvollständige Angaben werden nicht geraten. Beim Nacharbeiten wird das ganze Album neu gesucht.</summary>
     private static AlbumInfo Unknown(ImportAlbum a)
     {
         var album = AlbumInfo.Unknown(a.Toc);
+        album.OwnArea = a.Album.OwnArea;
         foreach (var t in album.Tracks)
             if (a.Tracks.First(x => x.Number == t.Number).Title is { Length: > 0 } title) t.Title = title;
         return album;
@@ -651,7 +731,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
     /// </summary>
     public async Task CopyAsync(ImportPlan plan, Action<Copied> copied, IProgress<(string Text, double Fraction)>? progress = null, CancellationToken ct = default)
     {
-        var chosen = plan.Albums.Where(a => a is { Selected: true, State: ImportState.Ready or ImportState.Unclear or ImportState.Failed }).ToList();
+        var chosen = plan.Albums.Where(a => a is { Selected: true, State: ImportState.Ready or ImportState.Better or ImportState.Unclear or ImportState.Failed }).ToList();
         if (chosen.Count == 0) return;
         Directory.CreateDirectory(Root);
         foreach (var left in Directory.GetDirectories(Root, StagingPrefix + "*")) Directory.Delete(left, true);
@@ -669,8 +749,9 @@ public sealed partial class Importer(OnlineData online, Settings settings)
                 try
                 {
                     // Jedes lose Lied behält sein eigenes Bild.
-                    var cover = a.Loose ? null : await FindCoverAsync(a, ct);
-                    var result = await Task.Run(() => CopyAlbum(a, cover, bytes => progress?.Report((T($"{name} wird kopiert …"), (before + bytes) / (double)total)), ct), ct);
+                    var cover = a.Loose || a.Replaces != null ? null : await FindCoverAsync(a, ct);
+                    void Report(long bytes) => progress?.Report((T($"{name} wird kopiert …"), (before + bytes) / (double)total));
+                    var result = await Task.Run(() => a.Replaces != null ? ReplaceTracks(a, a.Replaces, Report, ct) : CopyAlbum(a, cover, Report, ct), ct);
                     (a.State, a.Selected, failures) = (ImportState.Copied, false, 0);
                     copied(result);
                 }
@@ -755,6 +836,93 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         finally { try { Directory.Delete(staging, true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } }
     }
 
+    /// <summary>
+    /// Tauscht einzelne Titel eines vorhandenen Albums gegen bessere Dateien. Tags, Namen und Cover richten sich nach dem Album in der Sammlung.
+    /// Die bisherigen Dateien wandern erst dann in den Ordner für Ersetztes, wenn alle neuen geprüft sind.
+    /// </summary>
+    private Copied ReplaceTracks(ImportAlbum a, Replacement replacement, Action<long> report, CancellationToken ct)
+    {
+        var item = replacement.Item;
+        var staging = Path.Combine(Root, StagingPrefix + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(staging);
+        var undo = new Stack<Action>();
+        try
+        {
+            var record = AlbumRecord.Load(item.RecordPath);
+            var picture = CoverFiles.Find(item.Folder, settings) is { } file ? OnlineData.ToCover(File.ReadAllBytes(file), "") : null;
+            var history = a.RecordPath != null ? AlbumRecord.Load(a.RecordPath) : null;
+            var whole = a.Tracks.Count == record.Tracks.Count(t => t.IsAudio) && replacement.Tracks.Count == a.Tracks.Count && replacement.Tracks.All(n => n.Key == n.Value);
+            // Stimmt das Inhaltsverzeichnis der neuen Dateien genau, erkennt das Programm danach auch die CD.
+            if (whole && !a.Loose && !a.Approximate && record.Approximate && !a.Tracks.Any(t => t.Convert) && a.Toc.Tracks.Select(t => t.Number).SequenceEqual(record.Tracks.Select(t => t.Number)))
+            {
+                (record.Approximate, record.MusicBrainzDiscId, record.FreedbId, record.LeadOut) = (false, a.Toc.MusicBrainzId, a.Toc.FreedbId, a.Toc.LeadOut);
+                foreach (var t in record.Tracks) t.Offset = a.Toc.Tracks.First(x => x.Number == t.Number).Offset;
+            }
+            long bytes = 0;
+            var ready = new List<(ImportTrack Track, RecordedTrack Old, string Temp)>();
+            foreach (var t in a.ToCopy)
+            {
+                var old = record.Tracks.First(x => x.Number == replacement.Tracks[t.Number]);
+                var temp = Path.Combine(staging, $"{old.Number:00}{t.TargetExtension}");
+                if (t.Convert)
+                {
+                    ConvertTrack(t, temp, ct);
+                    bytes += t.Size;
+                    report(bytes);
+                }
+                else CopyVerified(t.Path, temp, n => { bytes += n; report(bytes); }, ct);
+                if (!record.Album.IsUnknown && record.Album.Tracks.FirstOrDefault(x => x.Number == old.Number) is { } info)
+                    Tagger.Write(temp, t.TargetExtension, record.Album, info, picture, settings, record.Approximate ? null : record.Toc);
+                ready.Add((t, old, temp));
+            }
+            ct.ThrowIfCancellationRequested();
+
+            var kept = Path.Combine(Root, ReplacedFolder, DateTime.Now.ToString("yyyy-MM-dd"), Path.GetRelativePath(Root, item.Folder));
+            var result = new RipResult();
+            var renamed = new Dictionary<string, string>();
+            foreach (var (t, old, temp) in ready)
+            {
+                var stem = StemFor(item, replacement.Tracks[t.Number]);
+                foreach (var name in old.Files.Select(f => Path.GetFileName(f)!).Where(f => File.Exists(Path.Combine(item.Folder, f))))
+                {
+                    var away = Path.Combine(kept, name);
+                    for (var n = 2; File.Exists(away); n++) away = Path.Combine(kept, $"{Path.GetFileNameWithoutExtension(name)} ({n}){Path.GetExtension(name)}");
+                    Directory.CreateDirectory(kept);
+                    MoveBack(Path.Combine(item.Folder, name), away);
+                    renamed[name] = stem + t.TargetExtension;
+                }
+                var target = Path.Combine(item.Folder, stem + t.TargetExtension);
+                File.Move(temp, target);
+                undo.Push(() => File.Delete(target));
+                var before = history?.Tracks.FirstOrDefault(x => x.Number == t.Number);
+                old.Files = [Path.GetFileName(target)];
+                // Prüfsumme und Bestätigung gehörten zu den alten Dateien.
+                (old.Checksum, old.Confirmed, old.Unsure) = (before?.Checksum ?? "", before?.Confirmed ?? 0, before?.Unsure ?? false);
+                result.Tracks.Add(new(old.Number, old.Unsure ? TrackState.Suspicious : TrackState.Done, [target], "", old.Checksum, old.Confirmed));
+            }
+            if (whole) record.ImportedFrom = history != null ? history.ImportedFrom : a.Folder;
+            record.Save(item.RecordPath);
+            undo.Clear();
+            try { Retagger.UpdatePlaylists(item.Folder, renamed); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            result.Folders.Add(item.Folder);
+            if (!a.Loose) (a.Toc, a.Album, a.Approximate) = (record.Toc, record.Album, record.Approximate);
+            return new(a, item.RecordPath, result);
+        }
+        catch
+        {
+            while (undo.TryPop(out var back)) try { back(); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            throw;
+        }
+        finally { try { Directory.Delete(staging, true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } }
+
+        void MoveBack(string from, string to)
+        {
+            File.Move(from, to);
+            undo.Push(() => File.Move(to, from));
+        }
+    }
+
     private void ConvertTrack(ImportTrack t, string to, CancellationToken ct)
     {
         try { (Converter ?? throw new IOException(T("Zum Umwandeln fehlt ffmpeg."))).Convert(t.Path, to, t.Bits is 0 ? 16 : t.Bits, settings, ct); }
@@ -822,18 +990,18 @@ public sealed partial class Importer(OnlineData online, Settings settings)
 
     public static string Describe(ImportState s) => s switch
     {
-        ImportState.Ready => T("bereit"), ImportState.Unclear => T("unklar"), ImportState.Duplicate => T("doppelt"), ImportState.Copied => T("kopiert"), ImportState.NeedsConverter => T("wartet auf ffmpeg"), _ => T("fehlgeschlagen"),
+        ImportState.Ready => T("bereit"), ImportState.Unclear => T("unklar"), ImportState.Duplicate => T("doppelt"), ImportState.Better => T("bessere Fassung"), ImportState.Copied => T("kopiert"), ImportState.NeedsConverter => T("wartet auf ffmpeg"), _ => T("fehlgeschlagen"),
     };
 
     /// <summary>Jede Datei mit altem und neuem Pfad, als Tabelle für Excel.</summary>
     public static void SaveList(ImportPlan plan, string path) => Csv.Write(path,
-        [[T("Stand"), T("Hinweis"), T("Künstler"), T("Album"), "CD", T("Nr."), T("Titel"), T("Alte Datei"), T("Neue Datei")],
+        [[T("Stand"), T("Hinweis"), T("Künstler"), T("Album"), "CD", T("Nr."), T("Titel"), T("Alte Datei"), T("Neue Datei"), T("Qualität"), T("Qualität in der Sammlung"), T("Empfehlung")],
             .. plan.Albums.SelectMany(a => a.Tracks.Select(t => new[]
             {
                 Describe(a.State), a.Note, a.Album.Artist, a.Album.Title, a.Album.DiscNumber.ToString(), t.Number.ToString(),
-                a.Album.Tracks.FirstOrDefault(x => x.Number == t.Number)?.Title ?? t.Title, t.Path, a.State == ImportState.Duplicate ? "" : t.Target,
+                a.Album.Tracks.FirstOrDefault(x => x.Number == t.Number)?.Title ?? t.Title, t.Path, a.State == ImportState.Duplicate ? "" : t.Target, t.Quality?.Description ?? "", a.Existing?.Description ?? "", a.Advice,
             })),
-            .. plan.Unreadable.Select(u => new[] { T("nicht lesbar"), u.Reason, "", "", "", "", "", u.Path, "" })]);
+            .. plan.Unreadable.Select(u => new[] { T("nicht lesbar"), u.Reason, "", "", "", "", "", u.Path, "", "", "", "" })]);
 
     private void WriteLog(ImportPlan plan)
     {

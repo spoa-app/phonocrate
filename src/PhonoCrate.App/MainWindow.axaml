@@ -38,10 +38,13 @@
     <StackPanel DockPanel.Dock="Bottom" Spacing="12" Margin="0,12,0,0" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="2">
       <SelectableTextBlock Text="{Binding Status}" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-        <Button Content="{d:T 'Sammlung'}" Click="OpenCollection" ToolTip.Tip="{d:T 'Alle gespeicherten CDs ansehen und durchsuchen'}" />
+        <Button Content="{d:T 'Sammlung'}" Classes="accent" Click="OpenCollection" ToolTip.Tip="{d:T 'Alle gespeicherten CDs ansehen und durchsuchen'}" />
         <Button Content="{d:T 'Ordner öffnen'}" Click="OpenFolder" />
         <Button Content="{d:T 'Neu taggen'}" Click="OpenRecord" IsEnabled="{Binding CanEdit}" ToolTip.Tip="{d:T 'Gespeichertes Album öffnen, neu suchen und taggen'}" />
-        <Button Content="{d:T 'Einstellungen'}" Click="OpenSettings" IsEnabled="{Binding CanEdit}" />
+        <Button x:Name="SettingsButton" Click="OpenSettings" IsEnabled="{Binding CanEdit}" MinWidth="40" VerticalAlignment="Stretch" AutomationProperties.Name="{d:T 'Einstellungen'}" ToolTip.Tip="{d:T 'Einstellungen'}">
+          <!-- Zahnrad mit acht Zähnen, eigene Zeichnung -->
+          <PathIcon Width="18" Height="18" Data="F0 M20.16,10.00 L23.47,10.27 L23.47,13.73 L20.16,14.00 L19.18,16.36 L21.34,18.88 L18.88,21.34 L16.36,19.18 L14.00,20.16 L13.73,23.47 L10.27,23.47 L10.00,20.16 L7.64,19.18 L5.12,21.34 L2.66,18.88 L4.82,16.36 L3.84,14.00 L0.53,13.73 L0.53,10.27 L3.84,10.00 L4.82,7.64 L2.66,5.12 L5.12,2.66 L7.64,4.82 L10.00,3.84 L10.27,0.53 L13.73,0.53 L14.00,3.84 L16.36,4.82 L18.88,2.66 L21.34,5.12 L19.18,7.64 Z M8.2,12 A3.8,3.8 0 1 0 15.8,12 A3.8,3.8 0 1 0 8.2,12 Z" />
+        </Button>
         <Button Content="{d:T 'CD einlesen'}" Click="ReadAgain" IsEnabled="{Binding CanRead}" />
         <Button Content="{d:T 'Auswerfen'}" Click="Eject" IsEnabled="{Binding CanEdit}" />
         <Button Content="{d:T 'Abbrechen'}" Click="Cancel" IsVisible="{Binding Busy}" />
@@ -77,7 +80,7 @@
         <Button Grid.Column="1" Content="{d:T 'Angaben kopieren'}" Click="CopyDetails" Margin="8,0,0,0"
                 ToolTip.Tip="{d:T 'Kopiert Kennungen, Titelliste und Meldung, zum Beispiel für eine Rückfrage'}" />
       </Grid>
-      <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8" IsEnabled="{Binding HasDisc}">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" IsEnabled="{Binding HasDisc}">
         <TextBlock Grid.Row="1" Text="{d:T 'Edition'}" Classes="label" IsVisible="{Binding HasChoice}" />
         <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" AutomationProperties.Name="{d:T 'Edition'}" HorizontalAlignment="Stretch" ItemsSource="{Binding Albums}"
                   SelectedItem="{Binding SelectedAlbum}" IsVisible="{Binding HasChoice}">
@@ -100,6 +103,13 @@
           <TextBlock Text="{d:T 'von'}" VerticalAlignment="Center" />
           <TextBox AutomationProperties.Name="{d:T 'Anzahl der CDs im Album'}" Text="{Binding DiscCount}" MaxLength="2" Width="44" MinWidth="0" ToolTip.Tip="{d:T 'Anzahl der CDs im Album'}" />
         </StackPanel>
+        <TextBlock Grid.Row="5" Text="{d:T 'Bereich'}" Classes="label" />
+        <ComboBox Grid.Row="5" Grid.Column="1" AutomationProperties.Name="{d:T 'Bereich'}" MinWidth="150" ItemsSource="{Binding AreaNames}" SelectedIndex="{Binding AreaIndex}"
+                  ToolTip.Tip="{d:T 'Trennt Klassik, Filmmusik und Hörbücher von der übrigen Musik, zum Filtern und auf Wunsch mit eigenem Ordner'}" />
+        <Grid Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="16,0,0,0" IsVisible="{Binding IsClassical}">
+          <TextBlock Text="{d:T 'Komponist'}" VerticalAlignment="Center" />
+          <TextBox Grid.Column="1" AutomationProperties.Name="{d:T 'Komponist'}" Text="{Binding Composer}" />
+        </Grid>
       </Grid>
       </DockPanel>
     </Grid>
@@ -107,19 +117,19 @@
     <Panel KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
       <TextBlock Text="{d:T 'Keine CD eingelegt'}" FontSize="18" Opacity="{DynamicResource HintOpacity}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding NoDisc}" />
       <DockPanel IsVisible="{Binding !NoDisc}">
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="36,36,3*,2*,72,2*" ColumnSpacing="8" Margin="0,0,16,6">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="36,48,3*,2*,100,2*" ColumnSpacing="8" Margin="0,0,16,6">
           <CheckBox x:Name="AllTracks" AutomationProperties.Name="{d:T 'Alle Titel an- oder abwählen'}" IsChecked="True" Click="ToggleAll" IsEnabled="{Binding CanEdit}" ToolTip.Tip="{d:T 'Alle Titel an- oder abwählen'}" />
-          <TextBlock Grid.Column="1" Text="{d:T 'Nr.'}" Classes="label" />
-          <TextBlock Grid.Column="2" Text="{d:T 'Titel'}" Classes="label" />
-          <TextBlock Grid.Column="3" Text="{d:T 'Künstler'}" Classes="label" />
-          <TextBlock Grid.Column="4" Text="{d:T 'Länge'}" Classes="label" />
-          <TextBlock Grid.Column="5" Text="{d:T 'Stand'}" Classes="label" />
+          <TextBlock Grid.Column="1" Text="{d:T 'Nr.'}" Classes="label" Margin="0" />
+          <TextBlock Grid.Column="2" Text="{d:T 'Titel'}" Classes="label" Margin="0" />
+          <TextBlock Grid.Column="3" Text="{d:T 'Künstler'}" Classes="label" Margin="0" />
+          <TextBlock Grid.Column="4" Text="{d:T 'Länge'}" Classes="label" Margin="0" />
+          <TextBlock Grid.Column="5" Text="{d:T 'Stand'}" Classes="label" Margin="0" />
         </Grid>
         <ScrollViewer>
           <ItemsControl ItemsSource="{Binding Tracks}" Margin="0,0,16,0">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="l:TrackRow">
-                <Grid ColumnDefinitions="36,36,3*,2*,72,2*" ColumnSpacing="8" Margin="0,2">
+                <Grid ColumnDefinitions="36,48,3*,2*,100,2*" ColumnSpacing="8" Margin="0,2">
                   <CheckBox AutomationProperties.Name="{Binding SelectName}" IsChecked="{Binding Selected}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
                   <TextBlock Grid.Column="1" Text="{Binding Number}" VerticalAlignment="Center" />
                   <TextBox Grid.Column="2" AutomationProperties.Name="{Binding TitleName}" Text="{Binding Title}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />

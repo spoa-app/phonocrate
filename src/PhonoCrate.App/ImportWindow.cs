@@ -23,12 +23,15 @@ public sealed class ImportWindow : Window
     private readonly Button _ripped = new() { Content = T("Gerippte CDs"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
     private readonly CheckBox _online = new() { Content = T("Fehlende Angaben im Internet suchen"), IsChecked = true };
     private readonly ComboBox _lossy = new() { ItemsSource = new[] { T("M4A, OGG und WMA behalten"), T("M4A, OGG und WMA zu MP3") }, Width = 285 };
+    /// <summary>Gilt nur, solange das Fenster offen ist, damit niemand den Schalter vergisst.</summary>
+    private readonly CheckBox _clean = new() { Content = T("Quelle nach dem Kopieren löschen") };
+    private readonly ComboBox _area = new() { ItemsSource = new[] { T("Bereich selbst erkennen") }.Concat(Areas.All.Select(a => Areas.NameOf(a))).ToArray(), SelectedIndex = 0 };
     private readonly Button _install = new() { Content = T("ffmpeg herunterladen (39 MB)") };
     private readonly Button _choose = new() { Content = T("ffmpeg.exe wählen") };
     private readonly StackPanel _missing;
-    private readonly ComboBox _filter = new() { ItemsSource = new[] { T("Alle Alben"), T("Bereit"), T("Unklar"), T("Doppelt"), T("Unvollständig"), T("Kopiert"), T("Fehlgeschlagen"), T("Wartet auf ffmpeg") }, SelectedIndex = 0, MinWidth = 170 };
+    private readonly ComboBox _filter = new() { ItemsSource = new[] { T("Alle Alben"), T("Bereit"), T("Unklar"), T("Doppelt"), T("Bessere Fassung"), T("Unvollständig"), T("Kopiert"), T("Fehlgeschlagen"), T("Wartet auf ffmpeg") }, SelectedIndex = 0, MinWidth = 170 };
     private readonly ListBox _list = new();
-    private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Text = T("Die alten Ordner werden nur gelesen, dort ändert sich nichts.") };
+    private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Text = T("Ohne den Haken „Quelle nach dem Kopieren löschen“ werden die alten Ordner nur gelesen.") };
     private readonly ProgressBar _bar = new() { Maximum = 1, IsVisible = false, Margin = new Thickness(0, 8, 0, 0) };
     private readonly Button _save = new() { Content = T("Liste speichern") };
     private readonly Button _cancel = new() { Content = T("Abbrechen"), IsVisible = false };
@@ -43,7 +46,7 @@ public sealed class ImportWindow : Window
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         public ImportAlbum Album => album;
-        public bool CanSelect => album.State is ImportState.Ready or ImportState.Unclear or ImportState.Failed;
+        public bool CanSelect => album.State is ImportState.Ready or ImportState.Better or ImportState.Unclear or ImportState.Failed;
         public bool Selected { get => album.Selected; set { album.Selected = value; PropertyChanged?.Invoke(this, new(nameof(Selected))); changed(); } }
     }
 
@@ -104,6 +107,9 @@ public sealed class ImportWindow : Window
             if (_plan != null) await ScanAsync();
             if (problem != "") _status.Text = problem;
         };
+        ToolTip.SetTip(_area, T("Das Programm erkennt Klassik, Filmmusik und Hörbücher am Genre und an der Dateiart. Enthalten die Ordner nur eines davon, leg es hier fest."));
+        _area.SelectionChanged += async (_, _) => { if (_plan != null) await ScanAsync(); };
+        Zugang.Benenne(_area, T("Bereich"));
         _install.Click += async (_, _) => await InstallAsync();
         _choose.Click += async (_, _) => await ChooseConverterAsync();
         _missing = new StackPanel
@@ -113,7 +119,8 @@ public sealed class ImportWindow : Window
         };
         Grid.SetColumn(_lossy, 1);
         Grid.SetColumn(_filter, 2);
-        var options = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 8, Margin = new Thickness(0, 8), Children = { _online, _lossy, _filter } };
+        var options = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 8, Margin = new Thickness(0, 8), Children = { new WrapPanel { ItemSpacing = 16, LineSpacing = 8, Children = { _area, _online, _clean } }, _lossy, _filter } };
+        ToolTip.SetTip(_clean, T("Nur Dateien, deren Musik laut Prüfsumme unverändert in der Sammlung steht, und erst nach einer Rückfrage. Auf Netzlaufwerken löscht das Programm nichts."));
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _cancel, _save, _copy } };
         Grid.SetColumn(buttons, 1);
         var bottom = new StackPanel { Margin = new Thickness(0, 12, 0, 0), Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 12, Children = { _status, buttons } }, _bar } };
@@ -147,7 +154,7 @@ public sealed class ImportWindow : Window
 
     private void SetBusy(bool busy)
     {
-        _sources.IsEnabled = _target.IsEnabled = _browseTarget.IsEnabled = _ripped.IsEnabled = _browse.IsEnabled = _scan.IsEnabled = _online.IsEnabled = _lossy.IsEnabled = _install.IsEnabled = _choose.IsEnabled = _list.IsEnabled = !busy;
+        _sources.IsEnabled = _target.IsEnabled = _browseTarget.IsEnabled = _ripped.IsEnabled = _browse.IsEnabled = _scan.IsEnabled = _online.IsEnabled = _clean.IsEnabled = _lossy.IsEnabled = _install.IsEnabled = _choose.IsEnabled = _list.IsEnabled = !busy;
         _cancel.IsVisible = busy;
         _bar.IsVisible = busy;
         _target.PlaceholderText = T($"Wie beim Rippen: {_model.Settings.EffectiveTargetFolder}");
@@ -238,7 +245,7 @@ public sealed class ImportWindow : Window
             _status.Text = T("Die Ordner werden durchsucht …");
             var progress = new Progress<string>(t => { if (_work != null) _status.Text = t; });
             var collection = await _model.GetCollectionAsync();
-            _importer = _model.CreateImporter();
+            _importer = _model.CreateImporter(_area.SelectedIndex > 0 ? Areas.All[_area.SelectedIndex - 1] : null);
             _plan = await _importer.ScanAsync(sources, collection, _online.IsChecked == true, progress, ct);
             _status.Text = Summary(_plan);
             _missing.IsVisible = _plan.Albums.Any(a => a.State == ImportState.NeedsConverter);
@@ -278,6 +285,7 @@ public sealed class ImportWindow : Window
     {
         int Count(ImportState s) => p.Albums.Count(a => a.State == s);
         var text = T($"Bereit: {Count(ImportState.Ready)}, doppelt: {Count(ImportState.Duplicate)}, unklar: {Count(ImportState.Unclear)}.");
+        if (Count(ImportState.Better) is > 0 and var better) text += T($" Besser als in der Sammlung: {better}.");
         if (Count(ImportState.NeedsConverter) is > 0 and var waiting) text += T($" Ohne ffmpeg nicht möglich: {waiting}.");
         if (p.Unreadable.Count > 0) text += T($" {p.Unreadable.Count} Dateien nicht lesbar, siehe Liste.");
         if (p.OtherFormats.Count > 0) text += T($" Nicht unterstützt: {string.Join(", ", p.OtherFormats.Select(f => $"{f.Value} {f.Key[1..].ToUpperInvariant()}"))}.");
@@ -302,7 +310,38 @@ public sealed class ImportWindow : Window
             var failed = plan.Albums.Count(a => a.State == ImportState.Failed);
             _status.Text = T($"Fertig. {count - failed} von {count} Alben kopiert und geprüft.")
                            + (failed > 0 ? T($" {failed} fehlgeschlagen, wähle sie noch einmal aus.") : "") + T($" Die Liste liegt in der Sammlung unter „{Path.GetFileName(Importer.LogFolder(importer.Root))}“.");
+            if (_clean.IsChecked == true) await CleanAsync(plan, importer, ct);
         });
+    }
+
+    /// <summary>Vergleicht alles Kopierte noch einmal mit der Quelle, fragt nach und löscht dann.</summary>
+    private async Task CleanAsync(ImportPlan plan, Importer importer, CancellationToken ct)
+    {
+        var done = _status.Text;
+        var progress = new Progress<(string Text, double Fraction)>(p =>
+        {
+            if (_work == null) return;
+            _status.Text = T($"Kopie und Quelle werden verglichen: {p.Text}");
+            _bar.Value = p.Fraction;
+        });
+        CleanupPlan check;
+        try { check = await Task.Run(() => SourceCleanup.Check(plan, importer.Root, progress, ct), ct); }
+        catch (OperationCanceledException) { _status.Text = $"{done} {T("In der Quelle wurde nichts gelöscht.")}"; return; }
+        // Späte Fortschrittsmeldungen dürfen das Ergebnis nicht überschreiben.
+        await Task.Delay(50, CancellationToken.None);
+        var notes = (check.OnNetwork > 0 ? T($" {check.OnNetwork} Dateien auf Netzlaufwerken bleiben.") : "")
+                    + (check.Kept > 0 ? T($" {check.Kept} Dateien bleiben, weil sie umgewandelt wurden oder sich nicht sicher vergleichen lassen.") : "");
+        if (check.Files.Count == 0) { _status.Text = $"{done} {T("In der Quelle wurde nichts gelöscht.")}{notes}"; return; }
+        var size = check.Size < 1e9 ? T($"{check.Size / 1e6:0} MB") : T($"{check.Size / 1e9:0.0} GB");
+        var recycled = check.Files.All(f => SourceCleanup.HasRecycleBin(f.Path));
+        var question = T($"Dateien: {check.Files.Count}, Größe: {size}, Ordner: {check.Folders}. Die Musik darin steht laut Prüfsumme unverändert in der Sammlung.") + notes + "\n\n"
+                       + string.Join('\n', check.Files.Select(f => Path.GetDirectoryName(f.Path)).Distinct(StringComparer.OrdinalIgnoreCase).Take(6)) + (check.Folders > 6 ? "\n…" : "") + "\n\n"
+                       + (recycled ? T("Sie kommen in den Papierkorb, solange er groß genug ist.") : T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg."));
+        if (!await new AskWindow(T("Quelle löschen?"), question, T("Löschen"), T("Behalten")).ShowDialog<bool>(this)) { _status.Text = $"{done} {T("In der Quelle wurde nichts gelöscht.")}"; return; }
+        _status.Text = T("Die alten Dateien werden gelöscht …");
+        var settings = _model.Settings.Clone();
+        await Task.Run(() => SourceCleanup.Delete(check, settings, ct), CancellationToken.None);
+        _status.Text = $"{done} {T($"In der Quelle gelöscht: {check.Files.Count(f => !File.Exists(f.Path))} von {check.Files.Count} Dateien.")}{notes}";
     }
 
     private async Task SaveAsync()
@@ -320,7 +359,7 @@ public sealed class ImportWindow : Window
         _list.ItemsSource = _plan?.Albums.Where(a => _filter.SelectedIndex switch
         {
             1 => a.State == ImportState.Ready, 2 => a.State == ImportState.Unclear, 3 => a.State == ImportState.Duplicate,
-            4 => a.State != ImportState.Duplicate && a.Missing.Count > 0, 5 => a.State == ImportState.Copied, 6 => a.State == ImportState.Failed, 7 => a.State == ImportState.NeedsConverter, _ => true,
+            4 => a.Replaces != null, 5 => a.State != ImportState.Duplicate && a.Missing.Count > 0, 6 => a.State == ImportState.Copied, 7 => a.State == ImportState.Failed, 8 => a.State == ImportState.NeedsConverter, _ => true,
         }).Select(a => new Row(a, UpdateButtons)).ToList();
         UpdateButtons();
     }
@@ -336,6 +375,8 @@ public sealed class ImportWindow : Window
         var text = new StackPanel { Spacing = 2 };
         text.Children.Add(new TextBlock { Text = name, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
         text.Children.Add(new TextBlock { Text = T($"{a.Tracks.Count} Titel, {a.Formats}, {Importer.Describe(a.State)}{(a.Note != "" ? $". {a.Note}" : "")}"), TextWrapping = TextWrapping.Wrap });
+        if (a.Quality is { } here) text.Children.Add(new TextBlock { Text = a.Existing is { } there ? T($"Hier: {here.Description}. In der Sammlung: {there.Description}.") : T($"Qualität: {here.Description}"), TextWrapping = TextWrapping.Wrap });
+        if (a.Advice != "") text.Children.Add(new TextBlock { Text = a.Advice, TextWrapping = TextWrapping.Wrap });
         text.Children.Add(new TextBlock { Text = T($"Alt: {a.Folder}"), Classes = { "hint" } });
         if (a is { State: ImportState.Unclear, RecordPath: null })
             text.Children.Add(new TextBlock { Text = T($"Dateien: {string.Join(", ", a.Tracks.Take(4).Select(t => Path.GetFileName(t.Path)))}{(a.Tracks.Count > 4 ? " …" : "")}"), Classes = { "hint" } });

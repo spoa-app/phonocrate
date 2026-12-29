@@ -11,7 +11,7 @@ public sealed record Cover(byte[] Data, string MimeType, string Extension, strin
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.19.0";
+    public static readonly string Version = "0.22.0";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
 
@@ -230,6 +230,7 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
                 Genre = Items(r, "genres").Concat(Items(group, "genres"))
                     .OrderByDescending(x => x.TryGetProperty("count", out var c) ? c.GetInt32() : 0).Select(x => Str(x, "name"))
                     .Select(n => n == "" ? n : char.ToUpperInvariant(n[0]) + n[1..]).FirstOrDefault() ?? "",
+                OwnArea = Items(group, "secondary-types").Select(t => t.GetString() switch { "Audiobook" or "Audio drama" => Area.Audiobook, "Soundtrack" => Area.Soundtrack, _ => (Area?)null }).FirstOrDefault(t => t != null),
                 DiscNumber = number,
                 DiscCount = cds.Count,
                 ReleaseId = Str(r, "id"),
@@ -237,6 +238,12 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
                 Source = "MusicBrainz",
                 Match = match,
             };
+            // Bei Klassik nennt MusicBrainz zuerst die Komponisten, dann nach einem Strichpunkt die Ausführenden.
+            if ((album.Area == Area.Classical || album is { OwnArea: null, Genre: "" }) && artist.Split(';', 2) is [var composer, _])
+            {
+                album.Composer = composer.Trim();
+                if (album.Area == Area.Music) album.OwnArea = Area.Classical;
+            }
             var details = string.Join(", ", new[] { Left4(date), country, Str(r, "disambiguation"),
                 cds.Count > 1 ? T($"CD {album.DiscNumber} von {cds.Count}") : "", match switch { Match.DiscId => "", Match.LengthsFit => T("Titellängen passen"), _ => T("Titellängen weichen ab") } }.Where(x => x != ""));
             album.Description = $"{artist} – {album.Title}" + (details != "" ? $" ({details})" : "");
