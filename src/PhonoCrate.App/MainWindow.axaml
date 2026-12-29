@@ -107,19 +107,19 @@
     <Panel KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
       <TextBlock Text="{d:T 'Keine CD eingelegt'}" FontSize="18" Opacity="{DynamicResource HintOpacity}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding NoDisc}" />
       <DockPanel IsVisible="{Binding !NoDisc}">
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="36,36,3*,2*,72,2*" ColumnSpacing="8" Margin="0,0,16,6">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="36,48,3*,2*,100,2*" ColumnSpacing="8" Margin="0,0,16,6">
           <CheckBox x:Name="AllTracks" AutomationProperties.Name="{d:T 'Alle Titel an- oder abwählen'}" IsChecked="True" Click="ToggleAll" IsEnabled="{Binding CanEdit}" ToolTip.Tip="{d:T 'Alle Titel an- oder abwählen'}" />
-          <TextBlock Grid.Column="1" Text="{d:T 'Nr.'}" Classes="label" />
-          <TextBlock Grid.Column="2" Text="{d:T 'Titel'}" Classes="label" />
-          <TextBlock Grid.Column="3" Text="{d:T 'Künstler'}" Classes="label" />
-          <TextBlock Grid.Column="4" Text="{d:T 'Länge'}" Classes="label" />
-          <TextBlock Grid.Column="5" Text="{d:T 'Stand'}" Classes="label" />
+          <TextBlock Grid.Column="1" Text="{d:T 'Nr.'}" Classes="label" Margin="0" />
+          <TextBlock Grid.Column="2" Text="{d:T 'Titel'}" Classes="label" Margin="0" />
+          <TextBlock Grid.Column="3" Text="{d:T 'Künstler'}" Classes="label" Margin="0" />
+          <TextBlock Grid.Column="4" Text="{d:T 'Länge'}" Classes="label" Margin="0" />
+          <TextBlock Grid.Column="5" Text="{d:T 'Stand'}" Classes="label" Margin="0" />
         </Grid>
         <ScrollViewer>
           <ItemsControl ItemsSource="{Binding Tracks}" Margin="0,0,16,0">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="l:TrackRow">
-                <Grid ColumnDefinitions="36,36,3*,2*,72,2*" ColumnSpacing="8" Margin="0,2">
+                <Grid ColumnDefinitions="36,48,3*,2*,100,2*" ColumnSpacing="8" Margin="0,2">
                   <CheckBox AutomationProperties.Name="{Binding SelectName}" IsChecked="{Binding Selected}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
                   <TextBlock Grid.Column="1" Text="{Binding Number}" VerticalAlignment="Center" />
                   <TextBox Grid.Column="2" AutomationProperties.Name="{Binding TitleName}" Text="{Binding Title}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />

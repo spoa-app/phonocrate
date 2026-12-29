@@ -1,3 +1,4 @@
+using Avalonia.LogicalTree;
 using System.Reflection;
 using System.Text.Json;
 using Avalonia;
@@ -104,6 +105,8 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
     private static bool IsCut(Control c, Window window)
     {
         if (c is TextBlock { TextWrapping: TextWrapping.NoWrap } t && t.TextLayout.WidthIncludingTrailingWhitespace > t.Bounds.Width + 1) return true;
+        // Bricht eine Zeile mitten im Wort um, ist der Platz zu schmal. Im Japanischen ist das üblich.
+        if (c is TextBlock { TextWrapping: TextWrapping.Wrap, Text: { } words } w && w.TextLayout.TextLines.Skip(1).Any(l => l.FirstTextSourceIndex is var i && i > 0 && i < words.Length && char.IsLetter(words[i - 1]) && char.IsLetter(words[i]) && words[i] < 0x2E80)) return true;
         foreach (var a in c.GetVisualAncestors().OfType<Control>())
         {
             // Was in einem Rollbereich steht, lässt sich erreichen, solange er in diese Richtung rollt.
@@ -173,6 +176,9 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
             main.Show();
             main.Activate();
             await Check("Hauptfenster", main);
+            // Der Kopf der Titelliste erscheint sonst nur mit einer CD im Laufwerk.
+            main.FindControl<CheckBox>("AllTracks")!.GetLogicalAncestors().OfType<DockPanel>().First().IsVisible = true;
+            await Check("Titelliste", main);
             var tabs = main.GetVisualDescendants().OfType<TabControl>().ToList();
             tabs[0].SelectedIndex = 1;
             await Check("DVD", main);
