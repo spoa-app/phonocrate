@@ -1,5 +1,11 @@
 # Änderungen an PhonoCrate
 
+## 0.18.1 (28.12.2026)
+
+- Behoben: Antwortete Windows beim Auswählen eines Ordners oder einer Datei nicht, zum Beispiel wegen eines getrennten Netzlaufwerks, stand das ganze Programm. Jetzt läuft die Auswahl getrennt davon: PhonoCrate bleibt bedienbar, zeigt einen Hinweis, und der Pfad lässt sich eintippen.
+- Verbessert: Die Auswahl beginnt in einem Ordner, der erreichbar ist, statt auf den zuletzt benutzten zu warten.
+- Verbessert: Lässt sich die Datenbank der Sammlung nicht öffnen, weil ihr Laufwerk nicht antwortet, geht es nach 45 Sekunden mit einem Hinweis ohne sie weiter.
+
 ## 0.18.0 (28.12.2026)
 
 - Neu: Felder, Listen, Knöpfe und Fortschrittsbalken haben Namen für Bildschirmleseprogramme, und Meldungen werden vorgelesen.

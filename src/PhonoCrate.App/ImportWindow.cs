@@ -164,7 +164,7 @@ public sealed class ImportWindow : Window
 
     private async Task BrowseAsync()
     {
-        var choice = await StorageProvider.OrdnerAsync(new FolderPickerOpenOptions { Title = T("Alten Musikordner wählen"), AllowMultiple = true });
+        var choice = await this.OrdnerAsync(new FolderPickerOpenOptions { Title = T("Alten Musikordner wählen"), AllowMultiple = true });
         if (choice.Problem != "") _status.Text = choice.Problem;
         var lines = Sources().Concat(choice.Pfade).Distinct(StringComparer.OrdinalIgnoreCase);
         _sources.Text = string.Join(Environment.NewLine, lines);
@@ -172,7 +172,7 @@ public sealed class ImportWindow : Window
 
     private async Task BrowseTargetAsync()
     {
-        var choice = await StorageProvider.OrdnerAsync(new FolderPickerOpenOptions { Title = T("Ordner der Sammlung wählen") });
+        var choice = await this.OrdnerAsync(new FolderPickerOpenOptions { Title = T("Ordner der Sammlung wählen") });
         if (choice.Problem != "") _status.Text = choice.Problem;
         if (choice.Pfad is not { } path) return;
         _target.Text = path;
@@ -261,7 +261,7 @@ public sealed class ImportWindow : Window
 
     private async Task ChooseConverterAsync()
     {
-        var choice = await StorageProvider.DateiAsync(new FilePickerOpenOptions { Title = T("ffmpeg.exe wählen") });
+        var choice = await this.DateiAsync(new FilePickerOpenOptions { Title = T("ffmpeg.exe wählen") });
         if (choice.Problem != "") _status.Text = choice.Problem;
         if (choice.Pfad is { } path) await CheckConverterAsync(path);
     }
@@ -308,7 +308,7 @@ public sealed class ImportWindow : Window
     private async Task SaveAsync()
     {
         if (_plan is not { } plan) return;
-        var choice = await StorageProvider.SpeichernAsync(new FilePickerSaveOptions { Title = T("Liste speichern"), SuggestedFileName = T("Alte Musik.csv"), DefaultExtension = "csv" });
+        var choice = await this.SpeichernAsync(new FilePickerSaveOptions { Title = T("Liste speichern"), SuggestedFileName = T("Alte Musik.csv"), DefaultExtension = "csv" });
         if (choice.Problem != "") _status.Text = choice.Problem;
         if (choice.Pfad is not { } path) return;
         try { Importer.SaveList(plan, path); _status.Text = T($"Gespeichert: {path}"); }

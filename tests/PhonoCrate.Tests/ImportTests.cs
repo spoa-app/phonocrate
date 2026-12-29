@@ -533,6 +533,21 @@ public class LooseTrackTests
     public void DateinamenWerdenVerstanden(string name, int number, string artist, string title) => Assert.Equal((number, artist, title), Importer.FromFileName(name));
 
     [Fact]
+    public void EineDatenbankOhneAntwortHältNichtAuf()
+    {
+        var dir = Directory.CreateTempSubdirectory().FullName;
+        using var stuck = new ManualResetEventSlim();
+        var opened = DatabasePlace.OpenInTime(dir, dir, dir, TimeSpan.FromMilliseconds(100), () => { stuck.Wait(); return DatabasePlace.Open(dir, dir, dir); });
+        stuck.Set();
+        Assert.NotEqual("", opened.Problem);
+        Assert.Empty(PhonoCrate.Core.Collection.Scan(dir, opened.Database).Items);
+        opened.Database.Dispose();
+        var good = DatabasePlace.OpenInTime(dir, dir, dir, TimeSpan.FromSeconds(30));
+        good.Database.Dispose();
+        Assert.Equal("", good.Problem);
+    }
+
+    [Fact]
     public void DatenbankZiehtUm()
     {
         var dir = Directory.CreateTempSubdirectory().FullName;
