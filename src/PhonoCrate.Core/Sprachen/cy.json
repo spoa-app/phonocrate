@@ -960,5 +960,8 @@
  "Hörbücher": "Llyfrau llafar",
  "Musik": "Cerddoriaeth",
  "Komponist, sonst Künstler des Albums": "Cyfansoddwr, fel arall artist yr albwm",
- "Dateimanager": "Rheolwr ffeiliau"
+ "Dateimanager": "Rheolwr ffeiliau",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Mae gen ti fersiwn {0}. Daw fersiynau newydd drwy'r Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chwilio am ffmpeg mwy newydd wrth agor y gosodiadau",
+ "Autostart in den Windows-Einstellungen ändern": "Newid y cychwyn awtomatig yng ngosodiadau Windows"
 }

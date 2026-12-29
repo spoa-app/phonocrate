@@ -960,5 +960,8 @@
  "Hörbücher": "Hörbicher",
  "Musik": "Musek",
  "Komponist, sonst Künstler des Albums": "Komponist, soss Kënschtler vum Album",
- "Dateimanager": "Fichiersgestioun"
+ "Dateimanager": "Fichiersgestioun",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du hues Versioun {0}. Nei Versioune kommen iwwer de Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Beim Opmaache vun den Astellungen no engem méi neien ffmpeg kucken",
+ "Autostart in den Windows-Einstellungen ändern": "Autostart an de Windows-Astellungen änneren"
 }

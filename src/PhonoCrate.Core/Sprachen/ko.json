@@ -960,5 +960,8 @@
  "Hörbücher": "오디오북",
  "Musik": "음악",
  "Komponist, sonst Künstler des Albums": "작곡가, 없으면 앨범 아티스트",
- "Dateimanager": "파일 관리자"
+ "Dateimanager": "파일 관리자",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "현재 버전 {0}. 새 버전은 Microsoft Store를 통해 제공됩니다.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "설정을 열 때 새 ffmpeg 찾기",
+ "Autostart in den Windows-Einstellungen ändern": "Windows 설정에서 자동 시작 변경"
 }

@@ -960,5 +960,8 @@
  "Hörbücher": "有声书",
  "Musik": "音乐",
  "Komponist, sonst Künstler des Albums": "作曲家，否则为专辑艺术家",
- "Dateimanager": "文件管理器"
+ "Dateimanager": "文件管理器",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "你的版本是 {0}。新版本通过 Microsoft Store 提供。",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "打开设置时查找更新的 ffmpeg",
+ "Autostart in den Windows-Einstellungen ändern": "在 Windows 设置中更改自动启动"
 }

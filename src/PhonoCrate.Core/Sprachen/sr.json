@@ -960,5 +960,8 @@
  "Hörbücher": "Аудио-књиге",
  "Musik": "Музика",
  "Komponist, sonst Künstler des Albums": "Композитор, иначе извођач албума",
- "Dateimanager": "Управљач датотека"
+ "Dateimanager": "Управљач датотека",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Имаш верзију {0}. Нове верзије стижу преко Microsoft Store-а.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "При отварању подешавања потражи новији ffmpeg",
+ "Autostart in den Windows-Einstellungen ändern": "Промени аутоматско покретање у подешавањима Windows-а"
 }

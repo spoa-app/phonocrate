@@ -960,5 +960,8 @@
  "Hörbücher": "ऑडियोबुक",
  "Musik": "संगीत",
  "Komponist, sonst Künstler des Albums": "संगीतकार, वरना एल्बम का कलाकार",
- "Dateimanager": "फ़ाइल मैनेजर"
+ "Dateimanager": "फ़ाइल मैनेजर",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "आपका संस्करण {0} है। नए संस्करण Microsoft Store से आते हैं।",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "सेटिंग खोलने पर नया ffmpeg खोजें",
+ "Autostart in den Windows-Einstellungen ändern": "स्वतः शुरू होना Windows सेटिंग में बदलें"
 }
