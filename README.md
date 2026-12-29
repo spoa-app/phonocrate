@@ -67,4 +67,6 @@ A new version number in `src/PhonoCrate.App/PhonoCrate.App.csproj` and `src/Phon
 
 Copyright © 2026 SPoA.app
 
+PhonoCrate is open source under the EUPL 1.2. You may freely use, modify and share it under the terms of that licence. You use it at your own risk. There is no warranty, and liability is excluded to the extent permitted by law.
+
 Licensed under the EUPL, version 1.2 ([LICENSE.txt](LICENSE.txt), [all EU languages](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)). The folder [`Lizenzen`](Lizenzen) lists all bundled components.

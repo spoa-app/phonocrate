@@ -53,4 +53,6 @@ Hinweise zum Bauen und Übersetzen stehen im [englischen README](README.md#devel
 
 Copyright © 2026 SPoA.app
 
+PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.
+
 PhonoCrate steht unter der EUPL 1.2 ([LICENSE.txt](LICENSE.txt), [alle EU-Sprachen](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)). Der Ordner [`Lizenzen`](Lizenzen) nennt alle mitgelieferten Bausteine.
