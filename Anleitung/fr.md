@@ -1,4 +1,4 @@
-# PhonoCrate 0.20.0
+# PhonoCrate 0.21.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -19,7 +19,7 @@ Le programme d'installation place PhonoCrate dans `%LOCALAPPDATA%\Programs\Phono
 
 ## Langue
 
-Le programme existe en 29 langues : les 24 langues officielles de l'UE, ainsi que le norvégien, l'ukrainien, le turc, le japonais et l'afrikaans. Le programme d'installation propose la langue de Windows, et tu peux y en choisir une autre. Sans installation, le programme suit Windows ; si la langue n'est pas disponible, il utilise l'anglais. Tu peux la changer dans Réglages, Sortie, tout en haut. Le programme redémarre ensuite.
+Le programme existe en 31 langues : les 24 langues officielles de l'UE, ainsi que le romanche, le suisse allemand, le norvégien, l'ukrainien, le turc, le japonais et l'afrikaans. Le programme d'installation propose la langue de Windows, et tu peux y en choisir une autre. Sans installation, le programme suit Windows ; si la langue n'est pas disponible, il utilise l'anglais. Tu peux la changer dans Réglages, Sortie, tout en haut. Le programme redémarre ensuite.
 
 Si une traduction sonne faux, tu peux l'améliorer toi-même : **Ouvrir les fichiers de langue**, à côté du choix de la langue, montre le dossier prévu, avec un modèle de tous les textes et une courte explication. Tu peux aussi y ajouter une nouvelle langue. Ce mode d'emploi existe en français, allemand, anglais, espagnol, italien, portugais et maltais ; dans toutes les autres langues, c'est la version anglaise qui s'ouvre. Tu le trouves dans le fichier ZIP et dans Réglages, Aide et infos, **Ouvrir le mode d'emploi** ; le bouton l'affiche dans le navigateur. « Nouveautés » n'existe qu'en allemand. Les paramètres comme `{titel}` et les dossiers « Alte Fassungen » (anciennes versions) et « PhonoCrate-Protokolle » (journaux) portent le même nom dans toutes les langues, pour qu'une collection reste cohérente après un changement de langue.
 
@@ -75,7 +75,7 @@ Tout se trouve dans une base de données SQLite, `sammlung.db`, à côté des r�
 
 Si le dossier de la collection est inaccessible, par exemple parce que le NAS est éteint, la collection montre le dernier état connu.
 
-**Enregistrer l'inventaire** enregistre tous les CD, titres et artistes sous forme de tableau pour Excel.
+**Exporter la liste** enregistre toute la collection ou le résultat de la recherche en PDF à imprimer et à envoyer, ou en tableau (CSV) pour Excel. Tu choisis si seuls les albums ou aussi tous les titres y figurent, et si la qualité est indiquée. Les dossiers n'y sont que si tu coches la case : ils révèlent où se trouve ta musique, alors laisse-les de côté si tu transmets la liste.
 
 **Compléter les pochettes :** la pochette est enregistrée dans chaque dossier d'album sous `cover.jpg` et `folder.jpg`, car les lecteurs cherchent des noms différents. Le bouton ajoute les fichiers manquants aux anciens albums et ne modifie pas ceux qui existent. Tu choisis les noms dans Réglages, Pochettes. Si une image téléchargée dépasse 600 Ko, le programme prend de lui-même la version plus petite.
 
@@ -94,6 +94,17 @@ Sélectionne un album dans la **Collection**, ou plusieurs avec Ctrl et Maj, et 
 **Aperçu** montre chaque modification avec l'ancienne et la nouvelle valeur, et les anciens et nouveaux noms de fichiers. Seul **Enregistrer** les écrit. Un tableau des modifications se trouve ensuite dans la collection, sous `PhonoCrate-Protokolle`.
 
 L'album, l'année, le genre et la pochette valent toujours pour un album entier, pas pour des titres isolés. Le programme laisse les autres tags inchangés, par exemple le compositeur ou le commentaire. Pour cela, il y a Mp3tag.
+
+## Listes de lecture
+
+Dans la fenêtre **Collection**, **Listes de lecture** ouvre tes listes. Il y en a deux sortes :
+
+- **À la main :** sélectionne des albums ou des titres et clique sur **Ajouter à une liste**. Change l'ordre avec **Monter** et **Descendre**.
+- **Remplir selon des règles :** indique un genre, des années ou des mots, par exemple rock de 1980 à 1989. La liste contient alors tous les titres correspondants et ajoute les nouveaux d'elle-même.
+
+Chaque liste est un fichier M3U8 dans le dossier `Playlists` de la collection. VLC et d'autres lecteurs l'ouvrent, et **Lire** la lance dans le programme par défaut de Windows. Si tu renommes des titres ou les remplaces par une meilleure version, le programme met les listes à jour.
+
+**Transférer vers le lecteur** emporte les listes et les enregistre sur le lecteur en `.m3u`, car Bluesound ne mentionne que cette extension. Relance ensuite l'indexation du lecteur. Cela n'a pas encore été essayé sur un Bluesound Vault.
 
 ## Extraire vers A, collectionner dans B
 
@@ -150,7 +161,9 @@ Ce que signifie l'aperçu :
 
 Le bouton **CD extraits** ajoute le dossier dans lequel le programme extrait. Si tu changes le dossier de la collection, indique ici l'ancien. Les sommes de contrôle et les journaux de tes CD extraits suivent alors.
 
-Les anciens dossiers ne sont jamais modifiés. Chaque copie est relue et comparée à l'original. Le journal de ce qui est allé où se trouve dans la collection, sous `PhonoCrate-Protokolle`. Si tu annules, les albums terminés restent, et un nouveau passage continue avec le reste.
+Les anciens dossiers restent tels quels tant que tu n'actives pas **Supprimer la source après la copie**. Chaque copie est relue et comparée à l'original. Le journal de ce qui est allé où se trouve dans la collection, sous `PhonoCrate-Protokolle`. Si tu annules, les albums terminés restent, et un nouveau passage continue avec le reste.
+
+**Supprimer la source après la copie** fait le ménage dans les anciens dossiers après la copie. La case est toujours décochée au départ. Le programme compare encore une fois la musique de chaque fichier avec la copie par somme de contrôle, indique le nombre, la taille et les dossiers, puis demande confirmation. Les fichiers convertis et tout ce qui ne peut pas être comparé avec certitude restent. Il ne supprime jamais rien sur les lecteurs réseau. Sur les disques durs, les fichiers vont dans la corbeille ; sur les clés USB, ils sont perdus définitivement.
 
 **Chansons isolées :** les fichiers comme `Ace of Base - Cool Summer.mp3` qui n'appartiennent pas à un album complet vont dans `Ace of Base/Titres seuls`. Si les tags manquent, le programme prend l'artiste et le titre dans le nom du fichier. Si les tags indiquent un album, il cherche le bon numéro de titre sur MusicBrainz et place la chanson dans le dossier de l'album. Si la même chanson est déjà dans la collection, elle compte comme doublon. Seules les chansons dont l'artiste ou le titre ne peut pas être déterminé restent à préciser.
 

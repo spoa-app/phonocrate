@@ -40,7 +40,9 @@ public sealed class CollectionWindow : Window
     private readonly Button _retag = new() { Content = T("Neu taggen") };
     private readonly Button _covers = new() { Content = T("Cover ergänzen") };
     private readonly Button _ripped = new() { IsVisible = false };
-    private readonly Button _inventory = new() { Content = T("Inventar speichern") };
+    private readonly Button _export = new() { Content = T("Liste exportieren") };
+    private readonly Button _playlists = new() { Content = T("Wiedergabelisten") };
+    private readonly Button _enlist = new() { Content = T("Zur Wiedergabeliste") };
     private readonly Button _import = new() { Content = T("Alte Musik übernehmen") };
     private readonly Button _backup = new() { Content = T("Sammlung sichern"), Classes = { "accent" } };
     private readonly Button _player = new() { Content = T("Auf Player übertragen") };
@@ -95,11 +97,15 @@ public sealed class CollectionWindow : Window
         _import.Click += (_, _) => ImportWindow.Open(_model, (Window)Owner!);
         _backup.Click += (_, _) => BackupWindow.Open(_model, (Window)Owner!, false);
         _player.Click += (_, _) => BackupWindow.Open(_model, (Window)Owner!, true);
-        _inventory.Click += async (_, _) => await SaveInventoryAsync();
+        _export.Click += async (_, _) => await ExportAsync();
+        _playlists.Click += (_, _) => PlaylistWindow.Open(_model, (Window)Owner!);
+        _enlist.Click += async (_, _) => await ShowListsAsync();
         ToolTip.SetTip(_import, T("Alte Musikordner einlesen, Vorschau ansehen und in die Sammlung kopieren"));
         ToolTip.SetTip(_player, T("Bringt zum Beispiel den Bluesound Vault auf den Stand der Sammlung"));
         ToolTip.SetTip(_backup, T("Geprüfte Kopie der ganzen Sammlung auf einer anderen Festplatte anlegen oder aktualisieren"));
-        ToolTip.SetTip(_inventory, T("Alle CDs, Titel und Künstler als Tabelle für Excel"));
+        ToolTip.SetTip(_export, T("Die Sammlung oder das Suchergebnis als PDF oder Tabelle speichern"));
+        ToolTip.SetTip(_playlists, T("Listen für Player zusammenstellen, von Hand oder nach Regeln"));
+        ToolTip.SetTip(_enlist, T("Nimmt die markierten Alben oder Titel in eine Wiedergabeliste auf"));
         ToolTip.SetTip(_covers, T($"Legt in jedem Album das vorhandene Cover auch unter den fehlenden Namen ab: {string.Join(", ", _model.Settings.CoverFileNames)}"));
         ToolTip.SetTip(_retag, T("Öffnet das Album im Hauptfenster, auch zum Prüfen der Kopie"));
 
@@ -111,17 +117,17 @@ public sealed class CollectionWindow : Window
         var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _view, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
         var checks = new WrapPanel { LineSpacing = 8 };
         checks.Children.AddRange(_checks);
-        Grid.SetColumn(_all, 1);
-        _all.VerticalAlignment = VerticalAlignment.Top;
+        var marks = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _playlists, _all } };
+        Grid.SetColumn(marks, 1);
         var top = new StackPanel
         {
             Spacing = 8, Margin = new Thickness(0, 0, 0, 12),
             Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _search, sources } }, new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { limits, copies } },
-                new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { checks, _all } } },
+                new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { checks, marks } } },
         };
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _inventory, _covers, _folder, _retag, _edit } };
-        Grid.SetColumn(buttons, 1);
-        var bottom = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(0, 12, 0, 0), Children = { _summary, buttons } };
+        // Mit langen Beschriftungen stehen die Knöpfe in zwei Zeilen.
+        var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _export, _covers, _folder, _retag, _enlist, _edit } };
+        var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 12, 0, 0), Children = { _summary, buttons } };
         Zugang.Benenne(_search, _search.PlaceholderText);
         Zugang.Benenne(_view, T("Ansicht"));
         Zugang.Benenne(_from, T("Jahr von"));
@@ -147,13 +153,54 @@ public sealed class CollectionWindow : Window
         Fill();
     }
 
-    private async Task SaveInventoryAsync()
+    private async Task ExportAsync()
     {
         if (_model.Collection is not { } collection) return;
-        var choice = await this.SpeichernAsync(new Avalonia.Platform.Storage.FilePickerSaveOptions { Title = T("Inventar speichern"), SuggestedFileName = T($"Inventar {DateTime.Now:yyyy-MM-dd}.csv"), DefaultExtension = "csv" });
-        if (choice.Problem != "") _summary.Text = choice.Problem;
-        if (choice.Pfad is not { } path) return;
-        try { collection.SaveInventory(path); _summary.Text = T("Inventar gespeichert."); }
+        var shown = (_list.ItemsSource as IEnumerable<Entry> ?? []).Select(e => e.Item).DistinctBy(i => i.RecordPath, StringComparer.OrdinalIgnoreCase).ToList();
+        await new ExportWindow([.. collection.Items], shown).ShowDialog(this);
+    }
+
+    /// <summary>Zeigt die Listen, die sich von Hand füllen lassen.</summary>
+    private async Task ShowListsAsync()
+    {
+        try
+        {
+            var lists = await _model.WithPlaylistsAsync(s => s.Load());
+            var menu = new MenuFlyout();
+            foreach (var p in lists.Where(p => p.Rule == null)) Add(p.Name, p);
+            Add(T("Neue Liste"), new Playlist { Name = PlaylistWindow.FreeName(lists.Select(p => p.Name).ToHashSet(StringComparer.CurrentCultureIgnoreCase)) });
+            menu.ShowAt(_enlist);
+
+            void Add(string name, Playlist p)
+            {
+                // Ein Unterstrich im Namen ist kein Zugriffskürzel.
+                var item = new MenuItem { Header = new TextBlock { Text = name } };
+                Zugang.Benenne(item, name);
+                item.Click += async (_, _) => await EnlistAsync(p);
+                menu.Items.Add(item);
+            }
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _summary.Text = e.Message; }
+    }
+
+    private async Task EnlistAsync(Playlist list)
+    {
+        var chosen = Selection().SelectMany(e => e.Track is { } t ? [(e.Item, t.Number)] : e.Item.Album.Tracks.OrderBy(t => t.ShownNumber).Select(t => (e.Item, t.Number))).ToList();
+        var isNew = list.File == "";
+        try
+        {
+            var added = await _model.WithPlaylistsAsync(s =>
+            {
+                var fresh = chosen.Select(c => s.Entry(c.Item, c.Number)).OfType<PlaylistEntry>().Where(e => list.Entries.All(x => x.Path != e.Path)).Distinct().ToList();
+                list.Entries.AddRange(fresh);
+                s.Save(list);
+                return fresh.Count;
+            });
+            _summary.Text = added == 1 ? T($"1 Titel zu „{list.Name}“ hinzugefügt.") : T($"{added} Titel zu „{list.Name}“ hinzugefügt.");
+            // Eine neue Liste braucht gleich einen Namen.
+            if (isNew) PlaylistWindow.Open(_model, (Window)Owner!, list.File);
+            else _model.NotifyPlaylists();
+        }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _summary.Text = T($"Nicht gespeichert: {e.Message}"); }
     }
 
@@ -167,6 +214,7 @@ public sealed class CollectionWindow : Window
         var count = _list.SelectedItems?.Count ?? 0;
         _folder.IsEnabled = count == 1;
         _retag.IsEnabled = count == 1 && _model.CanEdit;
+        _enlist.IsEnabled = count > 0 && _model.Collection is { Offline: false };
         _edit.IsEnabled = count > 0 && _model.CanEdit && _model.Collection is { Offline: false };
     }
 

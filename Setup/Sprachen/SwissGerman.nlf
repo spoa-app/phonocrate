@@ -1,0 +1,191 @@
+﻿# Header, don't edit
+NLF v6
+# Start editing here
+# Language ID
+1156
+# Font and size - dash (-) means default
+-
+-
+# Codepage - dash (-) means ASCII code page
+-
+# RTL - anything else than RTL means LTR
+-
+# Translation by ..... (any credits should go here)
+# ^Branding
+Nullsoft Install System %s
+# ^SetupCaption
+Inschtallation vo $(^Name)
+# ^UninstallCaption
+Deinschtallation vo $(^Name)
+# ^LicenseSubCaption
+: Lizänzabkomme
+# ^ComponentsSubCaption
+: Inschtallationsoptione
+# ^DirSubCaption
+: Ziilordner
+# ^InstallingSubCaption
+: Wird inschtalliert
+# ^CompletedSubCaption
+: Fertig
+# ^UnComponentsSubCaption
+: Deinschtallationsoptione
+# ^UnDirSubCaption
+: Ordner
+# ^ConfirmSubCaption
+: Beschtätigung
+# ^UninstallingSubCaption
+: Wird entfernt
+# ^UnCompletedSubCaption
+: Fertig
+# ^BackBtn
+< &Zrugg
+# ^NextBtn
+&Wiiter >
+# ^AgreeBtn
+&Iiverstande
+# ^AcceptBtn
+Lizänzabkomme &aanäh
+# ^DontAcceptBtn
+Lizänzabkomme ab&lehne
+# ^InstallBtn
+&Inschtalliere
+# ^UninstallBtn
+&Deinschtalliere
+# ^CancelBtn
+Abbräche
+# ^CloseBtn
+&Zuetue
+# ^BrowseBtn
+&Sueche ...
+# ^ShowDetailsBtn
+&Details zeige
+# ^ClickNext
+Klick uf Wiiter zum wiitermache.
+# ^ClickInstall
+Klick uf Inschtalliere zum aafange.
+# ^ClickUninstall
+Klick uf Deinschtalliere zum aafange.
+# ^Name
+Name
+# ^Completed
+Fertig
+# ^LicenseText
+Bitte lis s Lizänzabkomme, bevor du $(^NameDA) inschtalliersch. Bisch iiverstande, klick uf Iiverstande.
+# ^LicenseTextCB
+Bitte lis s Lizänzabkomme, bevor du $(^NameDA) inschtalliersch. Bisch iiverstande, setz s Hääggli. $_CLICK
+# ^LicenseTextRB
+Bitte lis s Lizänzabkomme, bevor du $(^NameDA) inschtalliersch. Bisch iiverstande, wähl di passend Option. $_CLICK
+# ^UnLicenseText
+Bitte lis s Lizänzabkomme, bevor du $(^NameDA) entfernsch. Bisch iiverstande, klick uf Iiverstande.
+# ^UnLicenseTextCB
+Bitte lis s Lizänzabkomme, bevor du $(^NameDA) entfernsch. Bisch iiverstande, setz s Hääggli. $_CLICK
+# ^UnLicenseTextRB
+Bitte lis s Lizänzabkomme, bevor du $(^NameDA) entfernsch. Bisch iiverstande, wähl di passend Option. $_CLICK
+# ^Custom
+Eiges
+# ^ComponentsText
+Wähl d Komponänte, wo du wotsch inschtalliere. $_CLICK
+# ^ComponentsSubText1
+Art vo de Inschtallation:
+# ^ComponentsSubText2_NoInstTypes
+Wähl d Komponänte zum Inschtalliere:
+# ^ComponentsSubText2
+oder wähl zuesätzlichi Komponänte:
+# ^UnComponentsText
+Wähl d Komponänte, wo du wotsch entferne. $_CLICK
+# ^UnComponentsSubText1
+Art vo de Deinschtallation:
+# ^UnComponentsSubText2_NoInstTypes
+Wähl d Komponänte zum Entferne:
+# ^UnComponentsSubText2
+oder wähl zuesätzlichi Komponänte:
+# ^DirText
+$(^NameDA) chunnt i de Ordner da unde. Für en andere Ordner klick uf Sueche. $_CLICK
+# ^DirSubText
+Ziilordner
+# ^DirBrowseText
+Wähl de Ordner für $(^NameDA):
+# ^UnDirText
+$(^NameDA) wird us em Ordner da unde entfernt. Für en andere Ordner klick uf Sueche. $_CLICK
+# ^UnDirSubText
+""
+# ^UnDirBrowseText
+Wähl de Ordner, wo $(^NameDA) drin isch:
+# ^SpaceAvailable
+"Freie Speicher: "
+# ^SpaceRequired
+"Bruuchte Speicher: "
+# ^UninstallingText
+$(^NameDA) wird us em Ordner da unde entfernt. $_CLICK
+# ^UninstallingSubText
+Wird entfernt us:
+# ^FileError
+Fähler bim Schriibe vo de Datei: \r\n\t"$0"\r\nKlick uf Abbräche zum ufhöre,\r\nWiderhole zum s nomal probiere,\r\noder Ignoriere zum d Datei überspringe.
+# ^FileError_NoIgnore
+Fähler bim Schriibe vo de Datei: \r\n\t"$0"\r\nKlick uf Widerhole zum s nomal probiere,\r\noder Abbräche zum ufhöre.
+# ^CantWrite
+"Fähler bim Schriibe: "
+# ^CopyFailed
+Kopiere isch schiefgange
+# ^CopyTo
+"Wird kopiert nach "
+# ^Registering
+"Wird registriert: "
+# ^Unregistering
+"Registrierig wird entfernt: "
+# ^SymbolNotFound
+"Symbol nöd gfunde: "
+# ^CouldNotLoad
+"Nöd chöne lade: "
+# ^CreateFolder
+"Ordner wird aagleit: "
+# ^CreateShortcut
+"Verchnüpfig wird aagleit: "
+# ^CreatedUninstaller
+"Deinschtallationsprogramm wird aagleit: "
+# ^Delete
+"Datei wird glöscht: "
+# ^DeleteOnReboot
+"Datei wird nach em Neustart glöscht: "
+# ^ErrorCreatingShortcut
+"Fähler bim Aalegge vo de Verchnüpfig: "
+# ^ErrorCreating
+"Fähler bim Aalegge: "
+# ^ErrorDecompressing
+Fähler bim Uspacke. Isch s Setup beschädiget?
+# ^ErrorRegistering
+Fähler bim Registriere vo de DLL
+# ^ExecShell
+"ExecShell: "
+# ^Exec
+"Wird gstartet: "
+# ^Extract
+"Wird uspackt: "
+# ^ErrorWriting
+"Uspacke: Fähler bim Schriibe vo de Datei "
+# ^InvalidOpcode
+Setup beschädiget: ungültige Befähl
+# ^NoOLE
+"Keis OLE für: "
+# ^OutputFolder
+"Ziilordner: "
+# ^RemoveFolder
+"Ordner wird entfernt: "
+# ^RenameOnReboot
+"Umbenänne nach em Neustart: "
+# ^Rename
+"Umbenänne: "
+# ^Skipped
+"Übersprunge: "
+# ^CopyDetails
+Details i d Zwüscheablaag kopiere
+# ^LogInstall
+Inschtallation protokolliere
+# ^Byte
+B
+# ^Kilo
+ K
+# ^Mega
+ M
+# ^Giga
+ G

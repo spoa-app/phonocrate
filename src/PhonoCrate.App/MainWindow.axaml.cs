@@ -16,6 +16,9 @@ public partial class MainWindow : Window
         DataContext = _model;
         Startup.Step("Fensterinhalt laden");
         InitializeComponent();
+        // Ein Zahnrad allein sagt nicht jedem etwas: Der Hinweis erscheint auch bei der Bedienung mit der Tastatur.
+        SettingsButton.GotFocus += (_, e) => { if (e.NavigationMethod is Avalonia.Input.NavigationMethod.Tab or Avalonia.Input.NavigationMethod.Directional) ToolTip.SetIsOpen(SettingsButton, true); };
+        SettingsButton.LostFocus += (_, _) => ToolTip.SetIsOpen(SettingsButton, false);
         Startup.Step("DVD-Teil vorbereiten");
         Program.ErrorShown = t => _model.Status = t;
         _model.AttentionNeeded += () =>

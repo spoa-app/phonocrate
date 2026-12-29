@@ -1,5 +1,13 @@
 # Änderungen an PhonoCrate
 
+## 0.21.0 (29.12.2026)
+
+- Neu: „Liste exportieren“ speichert die Sammlung oder das Suchergebnis als PDF oder als Tabelle für Excel, mit oder ohne Titel, Qualität und Ordner. Das ersetzt „Inventar speichern“.
+- Neu: Wiedergabelisten, von Hand oder nach Regeln wie „Rock, 1980 bis 1989“. Sie gehen beim Übertragen mit auf den Player.
+- Neu: Beim Übernehmen alter Musik lässt sich die Quelle nach dem Kopieren löschen, nach einem Vergleich der Musik und einer Rückfrage. Auf Netzlaufwerken löscht das Programm nie.
+- Neu: PhonoCrate gibt es auch auf Schweizerdeutsch und Rätoromanisch.
+- Verbessert: „Sammlung“ im Hauptfenster ist farbig, „Einstellungen“ ist jetzt ein Zahnrad.
+
 ## 0.20.0 (29.12.2026)
 
 - Neu: PhonoCrate gibt es auch auf Norwegisch, Ukrainisch, Türkisch, Japanisch und Afrikaans.

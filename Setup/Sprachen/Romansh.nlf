@@ -1,0 +1,191 @@
+﻿# Header, don't edit
+NLF v6
+# Start editing here
+# Language ID
+1047
+# Font and size - dash (-) means default
+-
+-
+# Codepage - dash (-) means ASCII code page
+-
+# RTL - anything else than RTL means LTR
+-
+# Translation by ..... (any credits should go here)
+# ^Branding
+Nullsoft Install System %s
+# ^SetupCaption
+Installaziun da $(^Name)
+# ^UninstallCaption
+Disinstallaziun da $(^Name)
+# ^LicenseSubCaption
+: Cunvegna da licenza
+# ^ComponentsSubCaption
+: Opziuns d'installaziun
+# ^DirSubCaption
+: Ordinatur da destinaziun
+# ^InstallingSubCaption
+: Vegn installà
+# ^CompletedSubCaption
+: Finì
+# ^UnComponentsSubCaption
+: Opziuns da disinstallaziun
+# ^UnDirSubCaption
+: Ordinatur
+# ^ConfirmSubCaption
+: Conferma
+# ^UninstallingSubCaption
+: Vegn allontanà
+# ^UnCompletedSubCaption
+: Finì
+# ^BackBtn
+< &Enavos
+# ^NextBtn
+&Vinavant >
+# ^AgreeBtn
+&Acceptar
+# ^AcceptBtn
+&Acceptar la licenza
+# ^DontAcceptBtn
+&Refusar la licenza
+# ^InstallBtn
+&Installar
+# ^UninstallBtn
+&Disinstallar
+# ^CancelBtn
+Interrumper
+# ^CloseBtn
+&Serrar
+# ^BrowseBtn
+&Tschertgar ...
+# ^ShowDetailsBtn
+&Mussar detagls
+# ^ClickNext
+Clicca sin Vinavant per cuntinuar.
+# ^ClickInstall
+Clicca sin Installar per cumenzar.
+# ^ClickUninstall
+Clicca sin Disinstallar per cumenzar.
+# ^Name
+Num
+# ^Completed
+Finì
+# ^LicenseText
+Legia per plaschair la cunvegna da licenza avant che installar $(^NameDA). Sche ti es d'accord, clicca sin Acceptar.
+# ^LicenseTextCB
+Legia per plaschair la cunvegna da licenza avant che installar $(^NameDA). Sche ti es d'accord, marca la chaschetta. $_CLICK
+# ^LicenseTextRB
+Legia per plaschair la cunvegna da licenza avant che installar $(^NameDA). Sche ti es d'accord, tscherna l'opziun correspundenta. $_CLICK
+# ^UnLicenseText
+Legia per plaschair la cunvegna da licenza avant che allontanar $(^NameDA). Sche ti es d'accord, clicca sin Acceptar.
+# ^UnLicenseTextCB
+Legia per plaschair la cunvegna da licenza avant che allontanar $(^NameDA). Sche ti es d'accord, marca la chaschetta. $_CLICK
+# ^UnLicenseTextRB
+Legia per plaschair la cunvegna da licenza avant che allontanar $(^NameDA). Sche ti es d'accord, tscherna l'opziun correspundenta. $_CLICK
+# ^Custom
+Persunalisà
+# ^ComponentsText
+Tscherna las cumponentas che ti vuls installar. $_CLICK
+# ^ComponentsSubText1
+Tip d'installaziun:
+# ^ComponentsSubText2_NoInstTypes
+Tscherna las cumponentas d'installar:
+# ^ComponentsSubText2
+u tscherna cumponentas supplementaras:
+# ^UnComponentsText
+Tscherna las cumponentas che ti vuls allontanar. $_CLICK
+# ^UnComponentsSubText1
+Tip da disinstallaziun:
+# ^UnComponentsSubText2_NoInstTypes
+Tscherna las cumponentas d'allontanar:
+# ^UnComponentsSubText2
+u tscherna cumponentas supplementaras:
+# ^DirText
+$(^NameDA) vegn installà en l'ordinatur qua sut. Per in auter ordinatur clicca sin Tschertgar. $_CLICK
+# ^DirSubText
+Ordinatur da destinaziun
+# ^DirBrowseText
+Tscherna l'ordinatur per $(^NameDA):
+# ^UnDirText
+$(^NameDA) vegn allontanà da l'ordinatur qua sut. Per in auter ordinatur clicca sin Tschertgar. $_CLICK
+# ^UnDirSubText
+""
+# ^UnDirBrowseText
+Tscherna l'ordinatur, en il qual $(^NameDA) è:
+# ^SpaceAvailable
+"Spazi liber: "
+# ^SpaceRequired
+"Spazi necessari: "
+# ^UninstallingText
+$(^NameDA) vegn allontanà da l'ordinatur qua sut. $_CLICK
+# ^UninstallingSubText
+Vegn allontanà da:
+# ^FileError
+Sbagl cun scriver la datoteca: \r\n\t"$0"\r\nClicca sin Interrumper per terminar,\r\nRepeter per empruvar anc ina giada,\r\nu Ignorar per sursiglir questa datoteca.
+# ^FileError_NoIgnore
+Sbagl cun scriver la datoteca: \r\n\t"$0"\r\nClicca sin Repeter per empruvar anc ina giada,\r\nu Interrumper per terminar.
+# ^CantWrite
+"Sbagl cun scriver: "
+# ^CopyFailed
+Copiar n'è betg reussì
+# ^CopyTo
+"Copiar en "
+# ^Registering
+"Registrar: "
+# ^Unregistering
+"Allontanar la registraziun: "
+# ^SymbolNotFound
+"Betg chattà il simbol: "
+# ^CouldNotLoad
+"Betg pussaivel da chargiar: "
+# ^CreateFolder
+"Crear l'ordinatur: "
+# ^CreateShortcut
+"Crear la colliaziun: "
+# ^CreatedUninstaller
+"Crear il program da disinstallaziun: "
+# ^Delete
+"Stizzar la datoteca: "
+# ^DeleteOnReboot
+"Stizzar la datoteca suenter in nov start: "
+# ^ErrorCreatingShortcut
+"Sbagl cun crear la colliaziun: "
+# ^ErrorCreating
+"Sbagl cun crear: "
+# ^ErrorDecompressing
+Sbagl cun extrair las datas. È il setup donnegià?
+# ^ErrorRegistering
+Sbagl cun registrar la DLL
+# ^ExecShell
+"ExecShell: "
+# ^Exec
+"Exequir: "
+# ^Extract
+"Extrair: "
+# ^ErrorWriting
+"Extrair: sbagl cun scriver la datoteca "
+# ^InvalidOpcode
+Setup donnegià: cumond nunvalaivel
+# ^NoOLE
+"Nagin OLE per: "
+# ^OutputFolder
+"Ordinatur da destinaziun: "
+# ^RemoveFolder
+"Allontanar l'ordinatur: "
+# ^RenameOnReboot
+"Midar il num suenter in nov start: "
+# ^Rename
+"Midar il num: "
+# ^Skipped
+"Sursaglì: "
+# ^CopyDetails
+Copiar ils detagls en l'archiv provisoric
+# ^LogInstall
+Protocollar l'installaziun
+# ^Byte
+B
+# ^Kilo
+ K
+# ^Mega
+ M
+# ^Giga
+ G

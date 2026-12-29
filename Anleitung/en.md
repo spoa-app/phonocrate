@@ -1,4 +1,4 @@
-# PhonoCrate 0.20.0
+# PhonoCrate 0.21.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -19,7 +19,7 @@ Setup places PhonoCrate in `%LOCALAPPDATA%\Programs\PhonoCrate` for your Windows
 
 ## Language
 
-The program is available in 29 languages: all 24 official languages of the EU plus Norwegian, Ukrainian, Turkish, Japanese and Afrikaans. The setup suggests the language of Windows, and you can choose another one there. Without the setup, the program follows Windows; if that language is not available, it uses English. You can change it under Settings, Output, at the very top. The program then restarts.
+The program is available in 31 languages: all 24 official languages of the EU plus Romansh, Swiss German, Norwegian, Ukrainian, Turkish, Japanese and Afrikaans. The setup suggests the language of Windows, and you can choose another one there. Without the setup, the program follows Windows; if that language is not available, it uses English. You can change it under Settings, Output, at the very top. The program then restarts.
 
 If a translation sounds wrong, you can improve it yourself: **Open language files** next to the language setting shows the folder for this, with a template of all texts and a short explanation. You can also add a new language there. This manual is available in English, German, French, Spanish, Italian, Portuguese and Maltese; in all other languages the English one opens. You will find it in the ZIP file and through Settings, Help and info, **Open manual**; the button shows it in the browser. “What is new?” is in German only. Placeholders such as `{titel}` and the folders “Alte Fassungen” (old versions) and “PhonoCrate-Protokolle” (logs) have the same names in every language, so that a collection still fits together after switching.
 
@@ -75,7 +75,7 @@ Everything is kept in an SQLite database, `sammlung.db` next to the settings. Yo
 
 If the collection folder cannot be reached, for example because the NAS is off, the collection shows the last known state.
 
-**Save inventory** stores all CDs, tracks and artists as a table for Excel.
+**Export list** saves the whole collection or the current search result as a PDF for printing and sending, or as a table (CSV) for Excel. You choose whether it holds only the albums or all tracks too, and whether the quality is included. The folders are included only if you tick the box: they reveal where your music is stored, so leave them out when you pass the list on.
 
 **Add missing covers:** The cover is stored in every album folder as `cover.jpg` and `folder.jpg`, because players look for different names. The button adds missing files to older albums and does not change existing ones. You can set the names under Settings, Cover. If a downloaded image is larger than 600 KB, the program takes the smaller version by itself.
 
@@ -94,6 +94,17 @@ Select an album in the **Collection**, or several with Ctrl and Shift, and click
 **Preview** shows every change with old and new values and old and new file names. Only **Save** writes them. Afterwards, a table of the changes is stored in the collection under `PhonoCrate-Protokolle`.
 
 Album, year, genre and cover always apply to a whole album, not to single tracks. The program leaves other tags, such as composer or comment, unchanged. Mp3tag is the tool for those.
+
+## Playlists
+
+In the **Collection** window, **Playlists** opens your lists. There are two kinds:
+
+- **By hand:** Select albums or tracks and click **Add to playlist**. Change the order with **Move up** and **Move down**.
+- **Fill by rules:** Enter genre, years or search words, for example rock from 1980 to 1989. The list then holds all matching tracks and picks up new ones by itself.
+
+Each list is an M3U8 file in the `Playlists` folder of the collection. VLC and other players open it, and **Play** starts it in the default program of Windows. If you rename tracks or replace them with a better version, the program updates the lists.
+
+**Transfer to player** takes the lists along and stores them on the player as `.m3u`, because that is the only ending Bluesound mentions. Have the player re-index afterwards. This has not been tried on a Bluesound Vault yet.
 
 ## Rip to A, collect in B
 
@@ -150,7 +161,9 @@ What the preview means:
 
 The **Ripped CDs** button enters the folder the program rips to. If you change the collection folder, enter the previous one here as an old folder. Checksums and logs of your ripped CDs then move along.
 
-The old folders are never changed. Every copy is read again and compared with the original. Which file went where is recorded in the collection under `PhonoCrate-Protokolle`. If you cancel, finished albums are kept, and a new run continues with the rest.
+The old folders stay as they are unless you switch on **Delete source after copying**. Every copy is read again and compared with the original. Which file went where is recorded in the collection under `PhonoCrate-Protokolle`. If you cancel, finished albums are kept, and a new run continues with the rest.
+
+**Delete source after copying** tidies up the old folders after copying. The box is always unticked at first. The program compares the music of every file with the copy once more by checksum, names the number, size and folders, and asks you. Converted files and anything that cannot be compared reliably stay. It never deletes on network drives. On hard disks the files go to the recycle bin; on USB sticks they are gone for good.
 
 **Loose songs:** Files such as `Ace of Base - Cool Summer.mp3` that do not belong to a complete album go to `Ace of Base/Single Tracks`. If tags are missing, the program takes artist and title from the file name. If the tags name an album, it looks up the right track number at MusicBrainz and puts the song into the album folder. If the same song is already in the collection, it counts as a duplicate. Only songs whose artist or title cannot be determined remain unclear.
 

@@ -24,6 +24,7 @@ public static partial class Texts
         ("fr", "Français"), ("ga", "Gaeilge"), ("hr", "Hrvatski"), ("it", "Italiano"), ("lv", "Latviešu"), ("lt", "Lietuvių"), ("hu", "Magyar"), ("mt", "Malti"),
         ("nl", "Nederlands"), ("pl", "Polski"), ("pt", "Português"), ("ro", "Română"), ("sk", "Slovenčina"), ("sl", "Slovenščina"), ("fi", "Suomi"), ("sv", "Svenska"),
         ("af", "Afrikaans"), ("nb", "Norsk bokmål"), ("tr", "Türkçe"), ("uk", "Українська"), ("ja", "日本語"),
+        ("rm", "Rumantsch"), ("gsw", "Schwiizerdütsch"),
     ];
 
     private static readonly IReadOnlyDictionary<string, string> None = new Dictionary<string, string>();

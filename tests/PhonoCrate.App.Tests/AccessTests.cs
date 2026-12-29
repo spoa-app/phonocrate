@@ -17,7 +17,7 @@ using PhonoCrate.Core;
 namespace PhonoCrate.App.Tests;
 
 /// <summary>Öffnet jedes Fenster ohne Bildschirm und prüft, ob es sich mit Tastatur, Bildschirmleseprogramm, Kontrastdesign und großer Schrift bedienen lässt.</summary>
-public sealed class AccessTests : IClassFixture<AccessTests.Stage>
+public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
 {
     /// <summary>Startet die Oberfläche in der Demo mit einer gespeicherten CD.</summary>
     public sealed class Stage : IDisposable
@@ -204,6 +204,28 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
             await Open("Sammlung", new CollectionWindow(model));
             await Open("Auswahl wird geöffnet", DvdSicherung.Oberflaeche.Auswahl.Hinweis(new()));
             await Open("Alte Musik", Create(typeof(ImportWindow), model));
+            var items = model.Collection!.Items.ToList();
+            await Open("Export", new ExportWindow(items, items));
+            await Open("Rückfrage", new AskWindow(Texts.T("Quelle löschen?"), Texts.T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg."), Texts.T("Löschen"), Texts.T("Behalten")));
+            await model.WithPlaylistsAsync(s =>
+            {
+                foreach (var p in s.Load()) s.Delete(p);
+                s.Save(new() { Name = "Von Hand", Entries = [.. items[0].Album.Tracks.Select(t => s.Entry(items[0], t.Number)!), new("Fehlt/Lied.mp3", "Wer", "Was", 60)] });
+                s.Save(new() { Name = "Zuerst", Rule = new("", "Rock", 1980, 1989) });
+                return true;
+            });
+            var playlists = (PlaylistWindow)Create(typeof(PlaylistWindow), model);
+            playlists.Show();
+            playlists.Activate();
+            await (Task)typeof(PlaylistWindow).GetMethod("LoadAsync", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(playlists, [""])!;
+            var lists = playlists.GetVisualDescendants().OfType<ListBox>().First();
+            foreach (var p in lists.Items.OfType<Playlist>().ToList())
+            {
+                lists.SelectedItem = p;
+                playlists.GetVisualDescendants().OfType<ListBox>().Last().SelectAll();
+                await Check($"Wiedergabeliste {p.Name}", playlists);
+            }
+            playlists.Close();
             await Open("Sicherung", Create(typeof(BackupWindow), model, false));
             await Open("Bearbeiten", new EditWindow(model, model.Collection!.Items.ToList()));
             var list = Path.Combine(_stage.Folder, "nacharbeiten-test.json");

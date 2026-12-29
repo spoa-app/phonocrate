@@ -1,4 +1,4 @@
-# PhonoCrate 0.20.0
+# PhonoCrate 0.21.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -19,7 +19,7 @@ O instalador coloca o PhonoCrate em `%LOCALAPPDATA%\Programs\PhonoCrate` para a 
 
 ## Idioma
 
-O programa está disponível em 29 línguas: as 24 línguas oficiais da UE e ainda norueguês, ucraniano, turco, japonês e africâner. O instalador propõe a língua do Windows e aí podes escolher outra. Sem o instalador, o programa segue o Windows; se a língua não estiver disponível, usa o inglês. Podes mudá-la em Definições, Saída, no topo. Depois o programa reinicia.
+O programa está disponível em 31 línguas: as 24 línguas oficiais da UE e ainda romanche, alemão suíço, norueguês, ucraniano, turco, japonês e africâner. O instalador propõe a língua do Windows e aí podes escolher outra. Sem o instalador, o programa segue o Windows; se a língua não estiver disponível, usa o inglês. Podes mudá-la em Definições, Saída, no topo. Depois o programa reinicia.
 
 Se uma tradução soar mal, podes melhorá-la: **Abrir ficheiros de idioma**, junto à escolha do idioma, mostra a pasta própria, com um modelo de todos os textos e uma breve explicação. Aí também podes acrescentar uma nova língua. Este manual existe em português, alemão, inglês, francês, espanhol, italiano e maltês; em todas as outras línguas abre-se o inglês. Encontra-lo no ficheiro ZIP e em Definições, Ajuda e informações, **Abrir manual**; o botão mostra-o no navegador. «Novidades» só existe em alemão. Os marcadores como `{titel}` e as pastas «Alte Fassungen» (versões antigas) e «PhonoCrate-Protokolle» (registos) têm o mesmo nome em todas as línguas, para que uma coleção continue a bater certo depois da mudança.
 
@@ -75,7 +75,7 @@ Tudo está numa base de dados SQLite, `sammlung.db`, junto às definições. Pod
 
 Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está desligado, a coleção mostra o último estado conhecido.
 
-**Guardar inventário** guarda todos os CD, faixas e artistas como tabela para o Excel.
+**Exportar lista** guarda toda a coleção ou o resultado da pesquisa como PDF para imprimir e enviar, ou como tabela (CSV) para o Excel. Escolhes se contém só os álbuns ou também todas as faixas, e se a qualidade é indicada. As pastas só aparecem se marcares a caixa: revelam onde está a tua música, por isso deixa-as de fora se passares a lista a outros.
 
 **Acrescentar capas em falta:** a capa está em cada pasta de álbum como `cover.jpg` e `folder.jpg`, porque os leitores procuram nomes diferentes. O botão acrescenta os ficheiros em falta aos álbuns mais antigos e não altera os existentes. Os nomes escolhem-se em Definições, Capa. Se uma imagem transferida tiver mais de 600 KB, o programa usa por si a versão mais pequena.
 
@@ -94,6 +94,17 @@ Seleciona um álbum na **Coleção**, ou vários com Ctrl e Shift, e clica em **
 **Pré-visualização** mostra cada alteração com o valor antigo e o novo, e os nomes de ficheiro antigos e novos. Só **Guardar** as grava. Depois encontras uma tabela com as alterações na coleção, em `PhonoCrate-Protokolle`.
 
 O álbum, o ano, o género e a capa valem sempre para um álbum inteiro, não para faixas individuais. O programa não toca noutras etiquetas, como compositor ou comentário. Para isso há o Mp3tag.
+
+## Listas de reprodução
+
+Na janela **Coleção**, **Listas de reprodução** abre as tuas listas. Há dois tipos:
+
+- **À mão:** marca álbuns ou faixas e clica em **Adicionar a uma lista**. Muda a ordem com **Mover para cima** e **Mover para baixo**.
+- **Preencher segundo regras:** indica género, anos ou palavras, por exemplo rock de 1980 a 1989. A lista contém então todas as faixas correspondentes e inclui as novas por si só.
+
+Cada lista é um ficheiro M3U8 na pasta `Playlists` da coleção. O VLC e outros leitores abrem-no, e **Reproduzir** inicia-a no programa predefinido do Windows. Se mudares o nome das faixas ou as substituíres por uma versão melhor, o programa atualiza as listas.
+
+**Transferir para o leitor** leva as listas e guarda-as no leitor como `.m3u`, porque a Bluesound só menciona essa extensão. Depois manda o leitor reindexar. Ainda não foi experimentado num Bluesound Vault.
 
 ## Extrair em A, colecionar em B
 
@@ -150,7 +161,9 @@ O que significa a pré-visualização:
 
 O botão **CD extraídos** adiciona a pasta para onde o programa extrai. Se mudares a pasta da coleção, indica aqui a anterior. As somas de verificação e os registos dos teus CD extraídos mudam-se também.
 
-As pastas antigas nunca são alteradas. Cada cópia é lida de novo e comparada com o original. O que foi para onde fica anotado na coleção, em `PhonoCrate-Protokolle`. Se cancelares, os álbuns concluídos ficam, e uma nova execução continua com o resto.
+As pastas antigas ficam como estão enquanto não ativares **Eliminar a origem depois de copiar**. Cada cópia é lida de novo e comparada com o original. O que foi para onde fica anotado na coleção, em `PhonoCrate-Protokolle`. Se cancelares, os álbuns concluídos ficam, e uma nova execução continua com o resto.
+
+**Eliminar a origem depois de copiar** arruma as pastas antigas depois de copiar. A caixa está sempre desmarcada no início. O programa compara mais uma vez a música de cada ficheiro com a cópia através da soma de verificação, indica o número, o tamanho e as pastas e pergunta. Os ficheiros convertidos e tudo o que não se pode comparar com segurança ficam. Nunca elimina nada em unidades de rede. Nos discos rígidos os ficheiros vão para a reciclagem; nas pens USB perdem-se definitivamente.
 
 **Músicas soltas:** os ficheiros como `Ace of Base - Cool Summer.mp3`, que não pertencem a um álbum completo, vão para `Ace of Base/Faixas soltas`. Se faltarem etiquetas, o programa tira o artista e o título do nome do ficheiro. Se as etiquetas indicarem um álbum, procura o número de faixa certo no MusicBrainz e coloca a música na pasta do álbum. Se a mesma música já estiver na coleção, conta como duplicada. Só ficam duvidosas as músicas cujo artista ou título não se consegue determinar.
 
