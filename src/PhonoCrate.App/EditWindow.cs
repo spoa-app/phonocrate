@@ -40,7 +40,7 @@ public sealed class EditWindow : Window
     private readonly TextBox _performer = new() { PlaceholderText = T("Künstler für alle Titel in der Liste") };
     private readonly CheckBox _rename = new() { Content = T("Dateien und Ordner nach dem Muster umbenennen"), IsChecked = true };
     private readonly Image _picture = new() { Width = 130, Height = 130, Stretch = Stretch.Uniform };
-    private readonly TextBlock _pictureText = new() { TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(6) };
+    private readonly TextBlock _pictureText = new() { MaxWidth = 164, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(6) };
     private readonly Button _search = new() { Content = T("Im Internet suchen"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
     private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
     private readonly ProgressBar _bar = new() { Maximum = 1, IsVisible = false, Margin = new Thickness(0, 8, 0, 0) };
@@ -101,7 +101,7 @@ public sealed class EditWindow : Window
         Line(5, "", _number);
         var picture = new StackPanel
         {
-            Spacing = 8, Width = 180,
+            Spacing = 8, MinWidth = 180,
             Children = { new Border { Height = 132, Background = new SolidColorBrush(Color.Parse("#207F7F7F")), BackgroundSizing = BackgroundSizing.InnerBorderEdge, Child = new Panel { Children = { _picture, _pictureText } } }, choose, _search },
         };
         Grid.SetColumn(picture, 1);

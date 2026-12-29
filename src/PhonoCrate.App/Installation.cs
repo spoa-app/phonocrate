@@ -13,28 +13,33 @@ public static class Installation
     public const string RemoveArgument = "--alte-entfernen";
     /// <summary>Rückgabe an das Setup: Die alte Fassung läuft noch.</summary>
     private const int StillRunning = 3;
-    private const string Key = @"Software\PhonoCrate", UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PhonoCrate", ChosenDatabase = "DatenbankordnerNeu";
+    private const string Key = @"Software\PhonoCrate", UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PhonoCrate", ChosenDatabase = "DatenbankordnerNeu", NewLanguage = "SpracheNeu";
+    private static readonly string[] Subfolders = ["Lizenzen", "Datenschutz", "Sprachen"];
     private static readonly string[] DataFiles = ["sammlung.db", "nacharbeiten.json", "dvd-einstellungen.json", "fehler.log", "einstellungen.json"];
 
     /// <summary>Der Ordner für die Datenbank, der im Setup neu gewählt wurde, sonst null.</summary>
-    public static string? ChosenDatabaseFolder
+    public static string? ChosenDatabaseFolder => Chosen(ChosenDatabase);
+    public static void ForgetChosenDatabaseFolder() => Forget(ChosenDatabase);
+
+    /// <summary>Das Kürzel der Sprache, die im Setup neu gewählt wurde, sonst null.</summary>
+    public static string? ChosenLanguage => Chosen(NewLanguage);
+    public static void ForgetChosenLanguage() => Forget(NewLanguage);
+
+    private static string? Chosen(string name)
     {
-        get
-        {
-            if (!OperatingSystem.IsWindows()) return null;
-            using var key = Registry.CurrentUser.OpenSubKey(Key);
-            return key?.GetValue(ChosenDatabase) as string;
-        }
+        if (!OperatingSystem.IsWindows()) return null;
+        using var key = Registry.CurrentUser.OpenSubKey(Key);
+        return key?.GetValue(name) as string;
     }
 
-    public static void ForgetChosenDatabaseFolder()
+    private static void Forget(string name)
     {
         if (!OperatingSystem.IsWindows()) return;
         using var key = Registry.CurrentUser.OpenSubKey(Key, true);
-        key?.DeleteValue(ChosenDatabase, false);
+        key?.DeleteValue(name, false);
     }
 
-    /// <summary>Merkt sich für das Setup, wo Programm und Datenbank liegen, und hält nach einem Update die Version in der Windows-Liste der Apps aktuell.</summary>
+    /// <summary>Merkt sich für das Setup die Sprache und wo Programm und Datenbank liegen, und hält nach einem Update die Version in der Windows-Liste der Apps aktuell.</summary>
     public static void Remember(string exe, string databaseFolder)
     {
         if (!OperatingSystem.IsWindows()) return;
@@ -42,6 +47,7 @@ public static class Installation
         {
             key.SetValue("Programm", exe);
             key.SetValue("Datenbankordner", databaseFolder);
+            key.SetValue("Sprache", Texts.Language);
         }
         using var app = Registry.CurrentUser.OpenSubKey(UninstallKey, true);
         if (app?.GetValue("InstallLocation") is string folder && Same(folder, Path.GetDirectoryName(exe)!)) app.SetValue("DisplayVersion", OnlineData.Version);
@@ -95,12 +101,12 @@ public static class Installation
     {
         var folder = Path.GetDirectoryName(oldExe)!;
         var names = Directory.GetFiles(installed, "*.md").Concat(Directory.GetFiles(installed, "*.txt")).Select(f => Path.GetFileName(f)!)
-            .Concat(Directory.Exists(Path.Combine(installed, "Lizenzen")) ? Directory.GetFiles(Path.Combine(installed, "Lizenzen")).Select(f => Path.Combine("Lizenzen", Path.GetFileName(f))) : []);
+            .Concat(Subfolders.Where(s => Directory.Exists(Path.Combine(installed, s))).SelectMany(s => Directory.GetFiles(Path.Combine(installed, s)).Select(f => Path.Combine(s, Path.GetFileName(f)))));
         var all = true;
         foreach (var file in names.Select(n => Path.Combine(folder, n)).Prepend(Path.ChangeExtension(oldExe, ".alt.exe")).Prepend(oldExe))
             try { if (File.Exists(file)) File.Delete(file); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { all = false; }
-        foreach (var f in new[] { Path.Combine(folder, "Lizenzen"), folder })
+        foreach (var f in Subfolders.Select(s => Path.Combine(folder, s)).Append(folder))
             try { if (Directory.Exists(f) && !Directory.EnumerateFileSystemEntries(f).Any()) Directory.Delete(f); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { all = false; }
         return all;

@@ -12,8 +12,8 @@ public sealed class AppUpdate(HttpClient http)
     public const string Repository = "spoa-app/phonocrate";
     public const string ProjectUrl = "https://github.com/" + Repository;
 
-    /// <summary>Die Anleitung zur laufenden Version in der eingestellten Sprache.</summary>
-    public static string ManualUrl => $"{ProjectUrl}/blob/v{OnlineData.Version}/{(Texts.Language == "de" ? "LIESMICH" : "Anleitung/" + Texts.Language)}.md";
+    /// <summary>Die Anleitung zur laufenden Version in der eingestellten Sprache, sonst auf Englisch.</summary>
+    public static string ManualUrl => $"{ProjectUrl}/blob/v{OnlineData.Version}/{Texts.Language switch { "de" => "LIESMICH", "fr" or "es" or "it" or "mt" or "pt" => "Anleitung/" + Texts.Language, _ => "Anleitung/en" }}.md";
     private const string Api = "https://api.github.com/repos/" + Repository + "/releases/";
     private const string ExeName = "PhonoCrate.exe";
 
@@ -98,11 +98,11 @@ public sealed class AppUpdate(HttpClient http)
             try { File.Move(fresh, exe); }
             catch { File.Move(old, exe); throw; }
 
-            foreach (var text in zip.Entries.Where(e => e.Name.EndsWith(".md") || e.Name.EndsWith(".txt")))
+            foreach (var text in zip.Entries.Where(e => e.Name.EndsWith(".md") || e.Name.EndsWith(".txt") || e.FullName.Split('/') is [_, "Sprachen", _]))
                 try
                 {
-                    // Nur Anleitung, Changelog und Lizenz neben dem Programm und die Lizenzen der Bausteine in ihrem Ordner.
-                    var place = text.FullName.Split('/') is [_, "Lizenzen", _] ? Directory.CreateDirectory(Path.Combine(folder, "Lizenzen")).FullName : folder;
+                    // Nur Anleitung, Changelog und Lizenz neben dem Programm, die Lizenzen der Bausteine und die Sprachen in ihren Ordnern.
+                    var place = text.FullName.Split('/') is [_, ("Lizenzen" or "Sprachen") and var inside, _] ? Directory.CreateDirectory(Path.Combine(folder, inside)).FullName : folder;
                     await text.ExtractToFileAsync(Path.Combine(place, text.Name), true, CancellationToken.None);
                 }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }

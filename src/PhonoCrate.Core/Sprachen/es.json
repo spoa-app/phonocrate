@@ -838,5 +838,8 @@
  "Windows öffnet die Auswahl noch. Das dauert, wenn ein Laufwerk nicht antwortet, zum Beispiel ein getrenntes Netzlaufwerk.\n\nDu kannst weiter warten oder den Pfad eintippen.": "Windows sigue abriendo la selección. Tarda cuando una unidad no responde, por ejemplo una unidad de red desconectada.\n\nPuedes seguir esperando o escribir la ruta.",
  "Nicht länger warten": "No esperar más",
  "Auswahl wird geöffnet": "Abriendo la selección",
- "Das Laufwerk antwortet nicht.": "La unidad no responde."
+ "Das Laufwerk antwortet nicht.": "La unidad no responde.",
+ "Sprachdateien öffnen": "Abrir archivos de idioma",
+ "Übersetzungen verbessern oder eine Sprache ergänzen": "Mejorar traducciones o añadir un idioma",
+ "Zum Verbessern einer Übersetzung lege hier eine Datei mit dem Kürzel der Sprache an, zum Beispiel mt.json, und schreib nur die Zeilen hinein, die du ändern möchtest. Alle Texte stehen in Vorlage.json: links der deutsche Text, rechts die Übersetzung. Die linke Seite und Platzhalter in geschweiften Klammern müssen so bleiben.\n\nFür eine neue Sprache übersetze die ganze Vorlage und trag bei „@Name“ ihren Namen ein. Die Änderungen gelten nach einem Neustart von PhonoCrate und bleiben bei Updates erhalten.": "Para mejorar una traducción, crea aquí un archivo con el código del idioma, por ejemplo mt.json, y escribe solo las líneas que quieras cambiar. Vorlage.json contiene todos los textos: a la izquierda el texto alemán, a la derecha la traducción. La parte izquierda y los marcadores entre llaves deben quedar tal cual.\n\nPara un idioma nuevo, traduce toda la plantilla e indica su nombre en «@Name». Los cambios se aplican tras reiniciar PhonoCrate y se conservan al actualizar."
 }

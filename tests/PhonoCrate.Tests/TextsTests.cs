@@ -62,7 +62,9 @@ public partial class TextsTests
     }
 
     /// <summary>Jede Fassung der Anleitung gehört zur aktuellen Version und hat denselben Aufbau wie die deutsche.</summary>
-    [Theory, MemberData(nameof(Codes))]
+    public static TheoryData<string> Manuals => new(Directory.GetFiles(Path.Combine(Root, "Anleitung"), "*.md").Select(f => Path.GetFileNameWithoutExtension(f)));
+
+    [Theory, MemberData(nameof(Manuals))]
     public void JedeAnleitungIstVollständig(string code)
     {
         var german = File.ReadAllLines(Path.Combine(Root, "LIESMICH.md"));
@@ -107,4 +109,62 @@ public partial class TextsTests
     [Theory]
     [InlineData("mt", "mt"), InlineData("xx", "en")]
     public void NimmtEnglischWennEsDieSpracheNichtGibt(string wanted, string used) => Assert.Equal(used, Texts.Find(wanted));
+
+    [Fact]
+    public void KenntAlleAmtssprachenDerEu()
+    {
+        Assert.Equal(24, Texts.Languages.Count);
+        Assert.DoesNotContain(Texts.Languages, l => l.Code != "de" && Texts.Of(l.Code).Count == 0);
+        // Das Setup hat seine eigenen Texte, für jede Sprache eine Datei.
+        var setup = File.ReadAllText(Path.Combine(Root, "Setup", "PhonoCrate.nsi"));
+        Assert.DoesNotContain(Texts.Languages, l => !File.Exists(Path.Combine(Root, "Setup", "Sprachen", l.Code + ".nsh")) || !setup.Contains($"${{MACRO}} {l.Code} "));
+    }
+
+    /// <summary>Lädt Sprachdateien aus zwei Ordnern und stellt danach den üblichen Zustand wieder her.</summary>
+    private static void WithFiles(Action<string, string> test)
+    {
+        var folder = Directory.CreateTempSubdirectory().FullName;
+        var (supplied, own) = (Directory.CreateDirectory(Path.Combine(folder, "a")).FullName, Directory.CreateDirectory(Path.Combine(folder, "b")).FullName);
+        try { test(supplied, own); }
+        finally { Texts.Load(null, null); Directory.Delete(folder, true); }
+    }
+
+    [Fact]
+    public void MitgelieferteSprachdateiGiltNurFürIhreVersion() => WithFiles((supplied, own) =>
+    {
+        File.WriteAllText(Path.Combine(supplied, "it.json"), $$"""{"@Version": "{{OnlineData.Version}}", "Album": "Neu"}""");
+        File.WriteAllText(Path.Combine(supplied, "nl.json"), """{"@Version": "0.1.0", "Album": "Alt"}""");
+        Texts.Load(supplied, own);
+        Assert.Equal("Neu", Texts.Of("it")["Album"]);
+        Assert.NotEqual("Alt", Texts.Of("nl")["Album"]);
+    });
+
+    [Fact]
+    public void EigeneSprachdateiErgänztUndGewinnt() => WithFiles((supplied, own) =>
+    {
+        File.WriteAllText(Path.Combine(supplied, "mt.json"), $$"""{"@Version": "{{OnlineData.Version}}", "Album": "A"}""");
+        File.WriteAllText(Path.Combine(own, "mt.json"), """{"Album": "B", "Jahr": " ",}""");
+        File.WriteAllText(Path.Combine(own, "is.json"), """{"@Name": "Íslenska", "Album": "Plata"}""");
+        File.WriteAllText(Path.Combine(own, "no.json"), """{"Album": "ohne Namen"}""");
+        File.WriteAllText(Path.Combine(own, "sv.json"), "{kaputt");
+        File.WriteAllText(Path.Combine(own, "Vorlage.json"), """{"@Name": "Deutsch", "Album": "C"}""");
+        Texts.Load(supplied, own);
+        Assert.Equal("B", Texts.Of("mt")["Album"]);
+        Assert.NotEqual(" ", Texts.Of("mt")["Jahr"]);
+        Assert.Equal(("is", "Íslenska"), Texts.Languages.Last());
+        Assert.Equal(25, Texts.Languages.Count);
+        Assert.Equal("is", Texts.Find("is"));
+        Assert.True(Texts.Is("Plata", "Album"));
+        Assert.True(Texts.Of("sv").Count > 700);
+        Assert.Contains(Texts.Problems, p => p.Contains("sv.json"));
+    });
+
+    [Fact]
+    public void VorlageEnthältAlleTexte() => WithFiles((_, own) =>
+    {
+        var file = Path.Combine(own, "is.json");
+        Texts.WriteTemplate(file);
+        Texts.Load(null, own);
+        Assert.Empty(Used.Value.Except(Texts.Of("de").Keys.Concat(System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(file))!.Keys)));
+    });
 }

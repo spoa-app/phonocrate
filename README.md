@@ -29,7 +29,7 @@ For moving boxes full of CDs there is **batch mode**: insert one after the other
 - **Back up to another drive,** by hand or on a schedule, and every copy is read back
 - **Transfer to a player** with its own storage, such as the Bluesound Vault
 
-The interface and the manual are available in English, German, French, Spanish and Maltese. The screenshots show the demo mode with invented albums.
+The interface is available in all 24 official languages of the EU, the manual in English, German, French, Spanish, Italian, Portuguese and Maltese. The screenshots show the demo mode with invented albums.
 
 ## Install
 
@@ -54,11 +54,11 @@ You need the .NET 10 SDK, and ffmpeg for the tests.
     dotnet test tests/PhonoCrate.App.Tests
     dotnet test tests/DvdSicherung.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
-    Setup/paket.sh 0.18.1 ausgabe fertig    # ZIP and setup, on Linux with nsis and zip
+    Setup/paket.sh 0.19.0 ausgabe fertig    # ZIP and setup, on Linux with nsis and zip
 
 A new version number in `src/PhonoCrate.App/PhonoCrate.App.csproj` and `src/PhonoCrate.Core/Online.cs` on `main` is enough: GitHub tests, builds and publishes the release. The [changelog](CHANGELOG.md) is in German.
 
-**Texts and languages:** In the source code every text is written in German as `T("…")`, in XAML as `{d:T '…'}`. The translations are in `src/PhonoCrate.Core/Sprachen/*.json`, keyed by the German text. If one is missing, the test `JedeSpracheIstVollständig` names it. Another language needs a new file there and an entry in `Texts.Languages`.
+**Texts and languages:** In the source code every text is written in German as `T("…")`, in XAML as `{d:T '…'}`. The translations are in `src/PhonoCrate.Core/Sprachen/*.json`, keyed by the German text. If one is missing, the test `JedeSpracheIstVollständig` names it. Another language needs a new file there, an entry in `Texts.BuiltIn`, and a file for the setup in `Setup/Sprachen` with a line in `Setup/PhonoCrate.nsi`. Corrections by native speakers are very welcome.
 
 ## Licence
 

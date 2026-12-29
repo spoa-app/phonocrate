@@ -1,4 +1,4 @@
-# PhonoCrate 0.18.1
+# PhonoCrate 0.19.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -19,9 +19,9 @@ Le programme d'installation place PhonoCrate dans `%LOCALAPPDATA%\Programs\Phono
 
 ## Langue
 
-Le programme existe en allemand, anglais, français, espagnol et maltais. Il suit la langue de Windows ; si elle n'est pas disponible, il utilise l'anglais. Tu peux la changer dans Réglages, Sortie, tout en haut. Le programme redémarre ensuite.
+Le programme existe dans les 24 langues officielles de l'UE. Le programme d'installation propose la langue de Windows, et tu peux y en choisir une autre. Sans installation, le programme suit Windows ; si la langue n'est pas disponible, il utilise l'anglais. Tu peux la changer dans Réglages, Sortie, tout en haut. Le programme redémarre ensuite.
 
-Ce mode d'emploi existe dans les cinq langues. Tu le trouves dans le fichier ZIP et dans Réglages, Aide et infos, **Ouvrir le mode d'emploi** ; le bouton l'affiche dans le navigateur. « Nouveautés » n'existe qu'en allemand. Les paramètres comme `{titel}` et les dossiers « Alte Fassungen » (anciennes versions) et « PhonoCrate-Protokolle » (journaux) portent le même nom dans toutes les langues, pour qu'une collection reste cohérente après un changement de langue.
+Si une traduction sonne faux, tu peux l'améliorer toi-même : **Ouvrir les fichiers de langue**, à côté du choix de la langue, montre le dossier prévu, avec un modèle de tous les textes et une courte explication. Tu peux aussi y ajouter une nouvelle langue. Ce mode d'emploi existe en français, allemand, anglais, espagnol, italien, portugais et maltais ; dans toutes les autres langues, c'est la version anglaise qui s'ouvre. Tu le trouves dans le fichier ZIP et dans Réglages, Aide et infos, **Ouvrir le mode d'emploi** ; le bouton l'affiche dans le navigateur. « Nouveautés » n'existe qu'en allemand. Les paramètres comme `{titel}` et les dossiers « Alte Fassungen » (anciennes versions) et « PhonoCrate-Protokolle » (journaux) portent le même nom dans toutes les langues, pour qu'une collection reste cohérente après un changement de langue.
 
 ## Essayer sans CD
 

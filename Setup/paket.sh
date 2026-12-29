@@ -8,10 +8,13 @@ rm -rf "$ziel/paket"
 mkdir -p "$p"
 cp "$2/PhonoCrate.exe" "$p/"
 cp LIESMICH.md "$p/Anleitung.md"
-for l in en fr es mt; do cp "Anleitung/$l.md" "$p/Anleitung-$l.md"; done
+for f in Anleitung/*.md; do cp "$f" "$p/Anleitung-$(basename "$f")"; done
 cp CHANGELOG.md "$p/Changelog.md"
 cp LICENSE.txt "$p/"
 cp -r Lizenzen Datenschutz "$p/"
+# Das Programm nimmt mitgelieferte Sprachdateien nur, wenn sie zu seiner Version gehören.
+mkdir -p "$p/Sprachen"
+for f in src/PhonoCrate.Core/Sprachen/*.json; do sed "1s/{/{\n  \"@Version\": \"$1\",/" "$f" > "$p/Sprachen/$(basename "$f")"; done
 # Das Setup zeigt den Datenschutzhinweis als reinen Text und erkennt UTF-8 nur mit Kennung am Dateianfang.
 t="$ziel/paket/datenschutz"
 mkdir -p "$t"

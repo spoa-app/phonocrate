@@ -838,5 +838,8 @@
  "Windows öffnet die Auswahl noch. Das dauert, wenn ein Laufwerk nicht antwortet, zum Beispiel ein getrenntes Netzlaufwerk.\n\nDu kannst weiter warten oder den Pfad eintippen.": "Windows għadu qed jiftaħ l-għażla. Dan jieħu ż-żmien meta drive ma jirrispondix, pereżempju drive tan-network skonnettjat.\n\nTista' tkompli tistenna jew tittajpja l-path.",
  "Nicht länger warten": "Tistenniex aktar",
  "Auswahl wird geöffnet": "L-għażla qed tinfetaħ",
- "Das Laufwerk antwortet nicht.": "Id-drive mhux qed jirrispondi."
+ "Das Laufwerk antwortet nicht.": "Id-drive mhux qed jirrispondi.",
+ "Sprachdateien öffnen": "Iftaħ il-fajls tal-lingwa",
+ "Übersetzungen verbessern oder eine Sprache ergänzen": "Tejjeb it-traduzzjonijiet jew żid lingwa",
+ "Zum Verbessern einer Übersetzung lege hier eine Datei mit dem Kürzel der Sprache an, zum Beispiel mt.json, und schreib nur die Zeilen hinein, die du ändern möchtest. Alle Texte stehen in Vorlage.json: links der deutsche Text, rechts die Übersetzung. Die linke Seite und Platzhalter in geschweiften Klammern müssen so bleiben.\n\nFür eine neue Sprache übersetze die ganze Vorlage und trag bei „@Name“ ihren Namen ein. Die Änderungen gelten nach einem Neustart von PhonoCrate und bleiben bei Updates erhalten.": "Biex ittejjeb traduzzjoni, oħloq hawn fajl bil-kodiċi tal-lingwa, pereżempju mt.json, u ikteb fih biss il-linji li trid tibdel. Vorlage.json fih it-testi kollha: fuq ix-xellug it-test bil-Ġermaniż, fuq il-lemin it-traduzzjoni. In-naħa tax-xellug u l-postijiet fil-parentesi {} għandhom jibqgħu kif inhuma.\n\nGħal lingwa ġdida, ittraduċi l-mudell kollu u ikteb isimha f'“@Name”. It-tibdil jibda jgħodd meta terġa' tiftaħ PhonoCrate u jibqa' wara l-aġġornamenti."
 }

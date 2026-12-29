@@ -115,6 +115,19 @@ public sealed class MainModel : Observable
         return opened.Database;
     }
 
+    /// <summary>Übernimmt die Sprache aus dem Setup. Ist es die von Windows, bleibt es bei „Wie Windows“.</summary>
+    private void TakeChosenLanguage()
+    {
+        if (Program.DemoMode || Program.SettingsPath != Settings.DefaultPath || _settingsProblem != null || Installation.ChosenLanguage is not { } chosen) return;
+        Settings.Language = Texts.Find("") == chosen ? "" : chosen;
+        try
+        {
+            Settings.Save(Program.SettingsPath);
+            Installation.ForgetChosenLanguage();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { ErrorLog.Write(e); }
+    }
+
     /// <summary>Übernimmt den Ordner für die Datenbank, der im Setup gewählt wurde.</summary>
     private void TakeChosenDatabaseFolder()
     {
@@ -336,6 +349,7 @@ public sealed class MainModel : Observable
             Settings = new Settings();
             _settingsProblem = T($"Einstellungen nicht lesbar, es gelten die Standardwerte: {e.Message}");
         }
+        TakeChosenLanguage();
         Texts.Use(Settings.Language);
         Rework = new ReworkList(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "nacharbeiten.json"));
         Startup.Step("Laufwerke vorbereiten");

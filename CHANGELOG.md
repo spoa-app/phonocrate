@@ -1,5 +1,14 @@
 # Änderungen an PhonoCrate
 
+## 0.19.0 (29.12.2026)
+
+- Neu: PhonoCrate gibt es in allen 24 Amtssprachen der EU.
+- Neu: Das Setup schlägt die Sprache von Windows vor und lässt dich eine andere wählen. Das Programm übernimmt sie.
+- Neu: Die Texte liegen in eigenen Dateien. Mit „Sprachdateien öffnen“ (Einstellungen, Ausgabe) kannst du Übersetzungen verbessern oder eine Sprache ergänzen.
+- Neu: Anleitung und Datenschutzhinweise auf Italienisch und Portugiesisch.
+- Verbessert: „Sammlung sichern“ ist farbig hervorgehoben.
+- Verbessert: Lange Beschriftungen brechen um, statt abgeschnitten zu werden.
+
 ## 0.18.1 (28.12.2026)
 
 - Behoben: Antwortete Windows beim Auswählen eines Ordners oder einer Datei nicht, zum Beispiel wegen eines getrennten Netzlaufwerks, stand das ganze Programm. Jetzt läuft die Auswahl getrennt davon: PhonoCrate bleibt bedienbar, zeigt einen Hinweis, und der Pfad lässt sich eintippen.

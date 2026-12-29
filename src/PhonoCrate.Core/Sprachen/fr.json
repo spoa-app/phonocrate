@@ -838,5 +838,8 @@
  "Windows öffnet die Auswahl noch. Das dauert, wenn ein Laufwerk nicht antwortet, zum Beispiel ein getrenntes Netzlaufwerk.\n\nDu kannst weiter warten oder den Pfad eintippen.": "Windows ouvre encore la sélection. C'est long quand un lecteur ne répond pas, par exemple un lecteur réseau déconnecté.\n\nTu peux continuer d'attendre ou saisir le chemin.",
  "Nicht länger warten": "Ne plus attendre",
  "Auswahl wird geöffnet": "Ouverture de la sélection",
- "Das Laufwerk antwortet nicht.": "Le lecteur ne répond pas."
+ "Das Laufwerk antwortet nicht.": "Le lecteur ne répond pas.",
+ "Sprachdateien öffnen": "Ouvrir les fichiers de langue",
+ "Übersetzungen verbessern oder eine Sprache ergänzen": "Améliorer les traductions ou ajouter une langue",
+ "Zum Verbessern einer Übersetzung lege hier eine Datei mit dem Kürzel der Sprache an, zum Beispiel mt.json, und schreib nur die Zeilen hinein, die du ändern möchtest. Alle Texte stehen in Vorlage.json: links der deutsche Text, rechts die Übersetzung. Die linke Seite und Platzhalter in geschweiften Klammern müssen so bleiben.\n\nFür eine neue Sprache übersetze die ganze Vorlage und trag bei „@Name“ ihren Namen ein. Die Änderungen gelten nach einem Neustart von PhonoCrate und bleiben bei Updates erhalten.": "Pour améliorer une traduction, crée ici un fichier portant le code de la langue, par exemple mt.json, et n'y mets que les lignes que tu veux modifier. Vorlage.json contient tous les textes : à gauche le texte allemand, à droite la traduction. La partie gauche et les variables entre accolades doivent rester telles quelles.\n\nPour une nouvelle langue, traduis tout le modèle et indique son nom à « @Name ». Les modifications s'appliquent après un redémarrage de PhonoCrate et survivent aux mises à jour."
 }
