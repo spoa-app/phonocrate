@@ -959,5 +959,8 @@
  "Filmmusik": "موسيقى الأفلام",
  "Hörbücher": "الكتب الصوتية",
  "Musik": "موسيقى",
- "Komponist, sonst Künstler des Albums": "الملحّن، وإلا فنان الألبوم"
+ "Komponist, sonst Künstler des Albums": "الملحّن، وإلا فنان الألبوم",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "لديك الإصدار {0}. تصل الإصدارات الجديدة عبر Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "البحث عن إصدار أحدث من ffmpeg عند فتح الإعدادات",
+ "Autostart in den Windows-Einstellungen ändern": "تغيير التشغيل التلقائي في إعدادات Windows"
 }
