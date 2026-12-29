@@ -126,7 +126,7 @@ public partial class MainWindow : Window
 
     private async void CopyDetails(object? s, RoutedEventArgs e)
     {
-        if (Clipboard is { } clipboard) await clipboard.SetTextAsync(_model.Details());
+        if (Clipboard is { } clipboard) await clipboard.SetTextAsync(Texts.Plain(_model.Details()));
     }
 
     private async void CheckStored(object? s, RoutedEventArgs e) => await _model.CheckStoredAsync();

@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.23.0 (29.12.2026)
+
+- Neu: PhonoCrate gibt es auch auf Arabisch, mit Fenstern, PDF-Liste und Setup von rechts nach links. Pfade und lateinische Titel bleiben lesbar.
+
 ## 0.22.0 (29.12.2026)
 
 - Neu: „Doppelte vergleichen“ zeigt mehrfach gespeicherte CDs, Alben und Lieder nebeneinander. Du entscheidest für jede Fassung, ob sie bleibt, umzieht oder gelöscht wird. Eine bleibt immer, auf Netzlaufwerken geht nur Verschieben.

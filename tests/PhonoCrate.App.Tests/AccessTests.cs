@@ -112,7 +112,8 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             // Was in einem Rollbereich steht, lässt sich erreichen, solange er in diese Richtung rollt.
             if (a is ScrollContentPresenter { CanHorizontallyScroll: true }) return false;
             if (a is TextBox) return false;
-            if ((a.ClipToBounds || a == window) && c.TranslatePoint(new Point(c.Bounds.Width, 0), a) is { } p && (p.X > a.Bounds.Width + 1 || c.TranslatePoint(default, a)!.Value.X < -1)) return true;
+            // Von rechts nach links liegt der Anfang eines Elements rechts.
+            if ((a.ClipToBounds || a == window) && new[] { default, new Point(c.Bounds.Width, 0) }.Any(corner => c.TranslatePoint(corner, a) is { } p && (p.X > a.Bounds.Width + 1 || p.X < -1))) return true;
         }
         return false;
     }

@@ -26,7 +26,7 @@ public static class ListPdf
                 foreach (var (text, x, dy) in line.Parts) text.Draw(context, new Point(x, y + dy));
                 y += line.Height;
             }
-            var end = Layout(footer, 8, Brushes.Gray, PageWidth - 2 * Edge, align: TextAlignment.Right);
+            var end = Layout(footer, 8, Brushes.Gray, PageWidth - 2 * Edge, align: TextAlignment.End);
             end.Draw(context, new Point(Edge, PageHeight - Edge + 4));
         }
     }
@@ -34,8 +34,8 @@ public static class ListPdf
     /// <summary>Inter tauscht sonst Doppelpunkt und Klammern gegen Formen, die beim Suchen und Kopieren im PDF fehlen.</summary>
     private static readonly FontFeatureCollection Plain = [FontFeature.Parse("calt=0"), FontFeature.Parse("case=0")];
 
-    private static TextLayout Layout(string text, double size, IBrush brush, double width, FontWeight weight = FontWeight.Normal, TextAlignment align = TextAlignment.Left) =>
-        new(text, new Typeface(FontFamily.Default, FontStyle.Normal, weight), size, brush, align, TextWrapping.Wrap, maxWidth: Math.Max(20, width), fontFeatures: Plain);
+    private static TextLayout Layout(string text, double size, IBrush brush, double width, FontWeight weight = FontWeight.Normal, TextAlignment align = TextAlignment.Start) =>
+        new(text, new Typeface(FontFamily.Default, FontStyle.Normal, weight), size, brush, align, TextWrapping.Wrap, flowDirection: Texts.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight, maxWidth: Math.Max(20, width), fontFeatures: Plain);
 
     /// <summary>Muss im Oberflächenfaden laufen, weil Avalonia die Schriften dort setzt.</summary>
     public static async Task SaveAsync(string path, IReadOnlyList<CollectionItem> items, ListOptions o, DateTime now)
@@ -45,14 +45,14 @@ public static class ListPdf
         var lines = new List<Line>();
         void Add(string text, double size, IBrush brush, double indent = 0, FontWeight weight = FontWeight.Normal, double after = 1, bool keep = false, string right = "")
         {
-            var end = right == "" ? null : Layout(right, size, brush, width);
+            var end = right == "" ? null : Layout(right, size, brush, width, align: Texts.RightToLeft ? TextAlignment.End : TextAlignment.Start);
             var room = width - indent - (end == null ? 0 : end.WidthIncludingTrailingWhitespace + Gap);
             var main = Layout(text, size, brush, room, weight);
-            var parts = new List<(TextLayout, double, double)> { (main, Edge + indent, 0) };
-            if (end != null) parts.Add((end, PageWidth - Edge - end.WidthIncludingTrailingWhitespace, 0));
+            var parts = new List<(TextLayout, double, double)> { (main, Texts.RightToLeft ? PageWidth - Edge - indent - Math.Max(20, room) : Edge + indent, 0) };
+            if (end != null) parts.Add((end, Texts.RightToLeft ? Edge : PageWidth - Edge - end.WidthIncludingTrailingWhitespace, 0));
             lines.Add(new(Math.Max(main.Height, end?.Height ?? 0) + after, parts, keep));
         }
-        static string Join(params IEnumerable<string> parts) => string.Join(" · ", parts.Where(p => p != ""));
+        static string Join(params IEnumerable<string> parts) => string.Join(" · ", parts.Where(p => p != "").Select(Texts.Isolate));
 
         var albums = sorted.Count == 1 ? T("1 Album") : T($"{sorted.Count} Alben");
         Add(T("Musiksammlung"), 20, Brushes.Black, weight: FontWeight.SemiBold);
@@ -65,16 +65,16 @@ public static class ListPdf
             var name = a.IsUnknown ? a.Title : $"{a.Artist} – {a.Title}{(a.Year != "" ? $" ({a.Year})" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber} von {a.DiscCount}") : "")}";
             var details = Join(a.Genre, i.TrackCount == 1 ? T("1 Titel") : T($"{i.TrackCount} Titel"), ListExport.Time(ListExport.LengthOf(i)), ListExport.Formats(i));
             if (o.Quality && i.Quality is { } q) details = Join(details, T($"Qualität: {q.Description}"));
-            Add(name, 10.5, Brushes.Black, weight: FontWeight.SemiBold, keep: true);
+            Add(Texts.Isolate(name), 10.5, Brushes.Black, weight: FontWeight.SemiBold, keep: true);
             Add(details, 8.5, Brushes.DimGray, after: o.Folders || o.Tracks ? 2 : 7, keep: o.Folders || o.Tracks);
-            if (o.Folders) Add(i.Folder, 8.5, Brushes.DimGray, after: o.Tracks ? 2 : 7, keep: o.Tracks);
+            if (o.Folders) Add(Texts.Isolate(i.Folder), 8.5, Brushes.DimGray, after: o.Tracks ? 2 : 7, keep: o.Tracks);
             if (!o.Tracks) continue;
             var toc = i.Record.Toc;
             var tracks = toc.AudioTracks.ToList();
             foreach (var t in tracks)
             {
                 var info = a.Tracks.FirstOrDefault(x => x.Number == t.Number);
-                var title = $"{info?.ShownNumber ?? t.Number:00}  {info?.Title}{(info?.Artist is { Length: > 0 } own && own != a.Artist ? $" – {own}" : "")}";
+                var title = $"{info?.ShownNumber ?? t.Number:00}  {Texts.Isolate($"{info?.Title}{(info?.Artist is { Length: > 0 } own && own != a.Artist ? $" – {own}" : "")}")}";
                 // Haben alle Titel dieselbe Qualität, steht sie schon beim Album.
                 var quality = o.Quality && i.Qualities?.Values.Distinct().Count() > 1 ? i.Qualities.GetValueOrDefault(t.Number)?.Description ?? "" : "";
                 Add(title, 9, Brushes.Black, indent: 12, after: t == tracks[^1] ? 9 : 1, right: Join(quality, ListExport.Time(toc.LengthOf(t))));

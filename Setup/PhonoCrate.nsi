@@ -89,6 +89,7 @@ Page custom DatenbankSeite DatenbankPruefen
   !insertmacro ${MACRO} uk Ukrainian
   !insertmacro ${MACRO} tr Turkish
   !insertmacro ${MACRO} ja Japanese
+  !insertmacro ${MACRO} ar Arabic
   !insertmacro ${MACRO} af Afrikaans
   !insertmacro ${MACRO} gsw SwissGerman
   !insertmacro ${MACRO} rm Romansh
@@ -180,6 +181,7 @@ Function DatenbankSeite
   !insertmacro MUI_HEADER_TEXT "$(DB_TITEL)" "$(DB_KURZ)"
   nsDialogs::Create 1018
   Pop $0
+  nsDialogs::SetRTL $(^RTL)
   ${NSD_CreateLabel} 0 0 100% 24u "$(DB_TEXT)"
   Pop $0
   ${NSD_CreateDirRequest} 0 34u 78% 13u "$DbOrdner"
