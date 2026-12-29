@@ -1,4 +1,4 @@
-# PhonoCrate 0.24.0
+# PhonoCrate 0.25.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -19,7 +19,7 @@ Das Setup legt PhonoCrate für dein Windows-Konto unter `%LOCALAPPDATA%\Programs
 
 ## Sprache
 
-Das Programm gibt es in 32 Sprachen: in allen 24 Amtssprachen der EU sowie auf Rätoromanisch, Schweizerdeutsch, Norwegisch, Ukrainisch, Türkisch, Arabisch, Japanisch und Afrikaans. Auf Arabisch laufen die Fenster von rechts nach links. Das Setup schlägt die Sprache von Windows vor, dort kannst du auch eine andere wählen. Ohne Setup richtet sich das Programm nach Windows, gibt es die Sprache hier nicht, ist es Englisch. Ändern kannst du sie unter Einstellungen, Ausgabe, ganz oben. Danach startet das Programm neu.
+Das Programm gibt es in 42 Sprachen: in allen 24 Amtssprachen der EU sowie auf Rätoromanisch, Schweizerdeutsch, Norwegisch, Ukrainisch, Türkisch, Arabisch, Japanisch, Afrikaans, Isländisch, Luxemburgisch, Katalanisch, Walisisch, Albanisch, Serbisch, Mazedonisch, Chinesisch (vereinfacht), Koreanisch und Hindi. Auf Arabisch laufen die Fenster von rechts nach links. Das Setup schlägt die Sprache von Windows vor, dort kannst du auch eine andere wählen. Ohne Setup richtet sich das Programm nach Windows, gibt es die Sprache hier nicht, ist es Englisch. Ändern kannst du sie unter Einstellungen, Ausgabe, ganz oben. Danach startet das Programm neu.
 
 Klingt eine Übersetzung falsch, kannst du sie selbst verbessern: **Sprachdateien öffnen** neben der Sprachwahl zeigt den Ordner dafür, mit einer Vorlage aller Texte und einer kurzen Erklärung. Auch eine neue Sprache lässt sich dort ergänzen. Diese Anleitung gibt es auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch und Maltesisch, in allen anderen Sprachen öffnet sich die englische. Du findest sie im ZIP und über Einstellungen, Hilfe und Info, **Anleitung öffnen**; der Knopf zeigt sie im Browser. „Was ist neu?“ gibt es nur auf Deutsch. Auch die Platzhalter wie `{titel}` und die Ordner „Alte Fassungen“ und „PhonoCrate-Protokolle“ heißen in jeder Sprache gleich, damit eine Sammlung beim Umstellen zusammenpasst.
 

@@ -93,6 +93,16 @@ Page custom DatenbankSeite DatenbankPruefen
   !insertmacro ${MACRO} af Afrikaans
   !insertmacro ${MACRO} gsw SwissGerman
   !insertmacro ${MACRO} rm Romansh
+  !insertmacro ${MACRO} is Icelandic
+  !insertmacro ${MACRO} lb Luxembourgish
+  !insertmacro ${MACRO} ca Catalan
+  !insertmacro ${MACRO} cy Welsh
+  !insertmacro ${MACRO} sq Albanian
+  !insertmacro ${MACRO} sr Serbian
+  !insertmacro ${MACRO} mk Macedonian
+  !insertmacro ${MACRO} zh SimpChinese
+  !insertmacro ${MACRO} ko Korean
+  !insertmacro ${MACRO} hi Hindi
 !macroend
 
 !macro SPRACHE_LADEN KUERZEL NAME
