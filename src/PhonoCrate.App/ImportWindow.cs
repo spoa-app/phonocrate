@@ -26,7 +26,7 @@ public sealed class ImportWindow : Window
     private readonly Button _install = new() { Content = T("ffmpeg herunterladen (39 MB)") };
     private readonly Button _choose = new() { Content = T("ffmpeg.exe wählen") };
     private readonly StackPanel _missing;
-    private readonly ComboBox _filter = new() { ItemsSource = new[] { T("Alle Alben"), T("Bereit"), T("Unklar"), T("Doppelt"), T("Unvollständig"), T("Kopiert"), T("Fehlgeschlagen"), T("Wartet auf ffmpeg") }, SelectedIndex = 0, Width = 170 };
+    private readonly ComboBox _filter = new() { ItemsSource = new[] { T("Alle Alben"), T("Bereit"), T("Unklar"), T("Doppelt"), T("Unvollständig"), T("Kopiert"), T("Fehlgeschlagen"), T("Wartet auf ffmpeg") }, SelectedIndex = 0, MinWidth = 170 };
     private readonly ListBox _list = new();
     private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Text = T("Die alten Ordner werden nur gelesen, dort ändert sich nichts.") };
     private readonly ProgressBar _bar = new() { Maximum = 1, IsVisible = false, Margin = new Thickness(0, 8, 0, 0) };
@@ -92,7 +92,7 @@ public sealed class ImportWindow : Window
         CopyText.Enable(_list, o => o is Row { Album: var a }
             ? string.Join(Environment.NewLine, [$"{a.Album.Artist} – {a.Album.Title}", T($"{a.Tracks.Count} Titel, {a.Formats}, {Importer.Describe(a.State)}{(a.Note != "" ? $". {a.Note}" : "")}"), T($"Alt: {a.Folder}"), T($"Neu: {a.TargetFolder}")]) : "");
 
-        var side = new StackPanel { Spacing = 8, Width = 170, Children = { _browse, _ripped, _scan } };
+        var side = new StackPanel { Spacing = 8, MinWidth = 170, Children = { _browse, _ripped, _scan } };
         Grid.SetColumn(side, 1);
         var top = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _sources, side } };
         _lossy.SelectedIndex = (int)model.Settings.LossyImport;
