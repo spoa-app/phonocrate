@@ -1035,6 +1035,7 @@ public static class Csv
 
     private static string Field(string text)
     {
+        text = Texts.Plain(text);
         // Excel würde einen Titel wie "=1+1" als Formel ausführen.
         if (text.StartsWith('=')) text = "'" + text;
         return text.AsSpan().ContainsAny(";\"\r\n") ? $"\"{text.Replace("\"", "\"\"")}\"" : text;

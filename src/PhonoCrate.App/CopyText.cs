@@ -3,6 +3,7 @@ using Avalonia.Input;
 using Avalonia.Input.Platform;
 
 using DvdSicherung.Oberflaeche;
+using PhonoCrate.Core;
 
 namespace PhonoCrate.App;
 
@@ -13,7 +14,7 @@ public static class CopyText
     {
         async Task CopyAsync()
         {
-            if (list.SelectedItems is { Count: > 0 } items && TopLevel.GetTopLevel(list)?.Clipboard is { } clipboard) await clipboard.SetTextAsync(string.Join(Environment.NewLine, items.OfType<object>().Select(text)));
+            if (list.SelectedItems is { Count: > 0 } items && TopLevel.GetTopLevel(list)?.Clipboard is { } clipboard) await clipboard.SetTextAsync(Texts.Plain(string.Join(Environment.NewLine, items.OfType<object>().Select(text))));
         }
         var copy = new MenuItem { Header = T("Zeile kopieren") };
         copy.Click += async (_, _) => await CopyAsync();

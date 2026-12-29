@@ -23,7 +23,7 @@ public static partial class Texts
         ("bg", "Български"), ("es", "Español"), ("cs", "Čeština"), ("da", "Dansk"), ("de", "Deutsch"), ("et", "Eesti"), ("el", "Ελληνικά"), ("en", "English"),
         ("fr", "Français"), ("ga", "Gaeilge"), ("hr", "Hrvatski"), ("it", "Italiano"), ("lv", "Latviešu"), ("lt", "Lietuvių"), ("hu", "Magyar"), ("mt", "Malti"),
         ("nl", "Nederlands"), ("pl", "Polski"), ("pt", "Português"), ("ro", "Română"), ("sk", "Slovenčina"), ("sl", "Slovenščina"), ("fi", "Suomi"), ("sv", "Svenska"),
-        ("af", "Afrikaans"), ("nb", "Norsk bokmål"), ("tr", "Türkçe"), ("uk", "Українська"), ("ja", "日本語"),
+        ("af", "Afrikaans"), ("nb", "Norsk bokmål"), ("tr", "Türkçe"), ("uk", "Українська"), ("ja", "日本語"), ("ar", "العربية"),
         ("rm", "Rumantsch"), ("gsw", "Schwiizerdütsch"),
     ];
 
@@ -37,6 +37,36 @@ public static partial class Texts
     public static IReadOnlyList<(string Code, string Name)> Languages { get; private set; } = BuiltIn;
 
     public static string Language { get; private set; } = "de";
+
+    /// <summary>Ob die laufende Sprache von rechts nach links geschrieben wird. Das gilt auch für eine selbst ergänzte wie Hebräisch.</summary>
+    public static bool RightToLeft { get; private set; }
+
+    private static bool IsRightToLeft(string language)
+    {
+        try { return CultureInfo.GetCultureInfo(language).TextInfo.IsRightToLeft; }
+        catch (CultureNotFoundException) { return false; }
+    }
+
+    [GeneratedRegex(@"[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]")] private static partial Regex RightLetters();
+    [GeneratedRegex(@"^([A-Za-z]:|\\\\|/|https?:)")] private static partial Regex PathStart();
+
+    /// <summary>Ob ein Text auch in einer Sprache von rechts nach links von links nach rechts läuft: Pfade, Adressen, Namensmuster und alles in lateinischer Schrift.</summary>
+    public static bool RunsLeftToRight(string text) => PathStart().IsMatch(text) || text.Any(char.IsLetter) && !RightLetters().IsMatch(text);
+
+    /// <summary>
+    /// Rahmen aus zwei unsichtbaren Zeichen: Was darin steht, etwa ein Pfad, wird für sich angeordnet und bringt den Satz darum nicht durcheinander.
+    /// Ein Komma am Anfang gehört noch zum Satz.
+    /// </summary>
+    public static string Isolate(string value)
+    {
+        if (!RightToLeft || !value.Any(char.IsLetterOrDigit)) return value;
+        var start = value.Length - value.TrimStart(' ', ',', '،', '.').Length;
+        return $"{value[..start]}{(RunsLeftToRight(value[start..]) ? '\u2066' : '\u2067')}{value[start..]}\u2069";
+    }
+
+    /// <summary>Für die Zwischenablage: ohne die unsichtbaren Zeichen, denn mit ihnen wäre ein kopierter Pfad falsch.</summary>
+    public static string Plain(string text) => Isolates().Replace(text, "");
+    [GeneratedRegex(@"[\u2066-\u2069]")] private static partial Regex Isolates();
 
     /// <summary>Legt fest, wo außer im Programm selbst noch Sprachdateien liegen.</summary>
     /// <param name="supplied">Die mitgelieferten neben dem Programm. Sie gelten nur, wenn sie zu dieser Version gehören.</param>
@@ -100,7 +130,7 @@ public static partial class Texts
     }
 
     /// <summary>Stellt die Sprache ein. Ohne Angabe gilt die von Windows, und Englisch, falls es die hier nicht gibt.</summary>
-    public static void Use(string language) => Language = Find(language);
+    public static void Use(string language) => RightToLeft = IsRightToLeft(Language = Find(language));
 
     /// <summary>Welche Sprache bei dieser Einstellung gilt.</summary>
     public static string Find(string language)
@@ -132,7 +162,7 @@ public static partial class Texts
     private static string Fill(string text, List<object?> values) => Slot().Replace(text, m =>
         int.Parse(m.Groups[1].Value) is var i && i >= values.Count ? m.Value
         : values[i] is IFormattable f ? Format(f, m.Groups[2].Success ? m.Groups[2].Value : null)
-        : values[i]?.ToString() ?? "");
+        : Isolate(values[i]?.ToString() ?? ""));
 
     [GeneratedRegex(@"\{(\d+)(?::([^{}]*))?\}")] private static partial Regex Slot();
 
