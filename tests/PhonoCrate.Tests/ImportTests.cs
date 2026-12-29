@@ -70,7 +70,7 @@ public class ImportTests
         var results = ChecksumCheck.CheckAlbum(Assert.Single(c.Items).RecordPath, ChecksumDatabase.Parse(Demo.ChecksumAnswer(), Demo.Toc)!);
         Assert.All(results, r => Assert.Equal(12, r.Confirmed));
         var inventory = Path.Combine(_dir, "inventar.csv");
-        c.SaveInventory(inventory);
+        ListExport.SaveCsv(inventory, c.Items, new(true, true, true));
         Assert.Equal(5, File.ReadAllLines(inventory).Length);
         using var tags = TagLib.File.Create(Path.Combine(folder, "02 - Regen auf Blech.flac"));
         Assert.Single(tags.Tag.Pictures);
@@ -117,6 +117,57 @@ public class ImportTests
         var longer = (await Scan(s, false, Path.Combine(Old, "eins"))).Albums.Single(a => a.Lossless);
         Assert.Equal(ImportState.Ready, longer.State);
         Assert.EndsWith("Testsignale (2024) (2)", longer.TargetFolder);
+    }
+
+    [Fact]
+    public async Task QuelleWirdNurNachVergleichDerMusikGelöscht()
+    {
+        await OldAlbum("mp3", change: s => s.WriteFlac = false);
+        var foreign = Path.Combine(Old, "mp3", "Booklet.jpg");
+        File.WriteAllBytes(foreign, Demo.CoverImage());
+        var s = New;
+        var plan = await Scan(s);
+        // Vor dem Kopieren gibt es nichts zu löschen.
+        Assert.Empty(SourceCleanup.Check(plan, s.TargetFolder).Files);
+        await new Importer(Online(s), s).CopyAsync(plan, _ => { });
+        var files = Directory.GetFiles(Old, "*.mp3", SearchOption.AllDirectories).Order().ToList();
+        Assert.Equal((0, 0, 4), SourceCleanup.Check(plan, s.TargetFolder, isNetwork: _ => true) is var n ? (n.Files.Count, n.Kept, n.OnNetwork) : default);
+        // Eine beschädigte Kopie behält ihr Original.
+        var copy = Path.Combine(s.TargetFolder, plan.Albums[0].Tracks.Single(t => t.Path == files[1]).Target);
+        var bytes = File.ReadAllBytes(copy);
+        bytes[^3000] ^= 1;
+        File.WriteAllBytes(copy, bytes);
+        var check = SourceCleanup.Check(plan, s.TargetFolder);
+        Assert.Equal((3, 1, 0), (check.Files.Count, check.Kept, check.OnNetwork));
+        // Ist die „Kopie“ in Wahrheit dieselbe Datei, bleibt sie erst recht.
+        var other = Path.Combine(s.TargetFolder, plan.Albums[0].Tracks.Single(t => t.Path == files[0]).Target);
+        var aside = other + ".echt";
+        File.Move(other, aside);
+        File.CreateSymbolicLink(other, files[0]);
+        Assert.DoesNotContain(SourceCleanup.Check(plan, s.TargetFolder).Files, f => f.Path == files[0]);
+        File.Delete(other);
+        File.Move(aside, other);
+        Assert.Empty(SourceCleanup.Delete(check, s));
+        Assert.Equal([files[1], foreign], Directory.GetFiles(Old, "*", SearchOption.AllDirectories).Order(StringComparer.Ordinal));
+        Assert.Equal(4, Directory.GetFiles(s.TargetFolder, "*.mp3", SearchOption.AllDirectories).Length);
+    }
+
+    [Fact]
+    public async Task GerippteCdVerschwindetSamtBegleitdateien()
+    {
+        var rips = new Settings { TargetFolder = Old, WritePlaylist = true };
+        await new Ripper(new SimulatedDrive(Demo.Toc), Demo.Toc, rips).RunAsync(OnlineData.ParseMusicBrainz(Demo.MusicBrainzAnswer(), Demo.Toc, "DE")[0], Demo.Toc.Tracks.Select(t => t.Number).ToList(), OnlineData.ToCover(Demo.CoverImage(), ""));
+        var s = New;
+        s.WriteMp3 = rips.WriteMp3;
+        var plan = await Scan(s);
+        await new Importer(Online(s), s).CopyAsync(plan, _ => { });
+        var check = SourceCleanup.Check(plan, s.TargetFolder);
+        Assert.Equal((plan.Albums.Sum(a => a.Tracks.Count), 0), (check.Files.Count, check.Kept));
+        // Wer mittendrin nicht löschen kann, behält die Datei und erfährt davon.
+        Assert.Equal(check.Files.Count, SourceCleanup.Delete(check, s, recycle: _ => false).Count);
+        Assert.Empty(SourceCleanup.Delete(check, s));
+        Assert.Empty(Directory.GetFiles(Old, "*", SearchOption.AllDirectories));
+        Assert.False(Assert.Single(Collection.Scan(s.TargetFolder).Items).Incomplete);
     }
 
     [Fact]

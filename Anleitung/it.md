@@ -1,4 +1,4 @@
-# PhonoCrate 0.20.0
+# PhonoCrate 0.21.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -19,7 +19,7 @@ Il programma di installazione mette PhonoCrate in `%LOCALAPPDATA%\Programs\Phono
 
 ## Lingua
 
-Il programma è disponibile in 29 lingue: tutte le 24 lingue ufficiali dell'UE, oltre a norvegese, ucraino, turco, giapponese e afrikaans. Il programma di installazione propone la lingua di Windows e lì puoi sceglierne un'altra. Senza installazione il programma segue Windows; se la lingua non è disponibile, usa l'inglese. Puoi cambiarla in Impostazioni, Uscita, in cima. Poi il programma si riavvia.
+Il programma è disponibile in 31 lingue: tutte le 24 lingue ufficiali dell'UE, oltre a romancio, svizzero tedesco, norvegese, ucraino, turco, giapponese e afrikaans. Il programma di installazione propone la lingua di Windows e lì puoi sceglierne un'altra. Senza installazione il programma segue Windows; se la lingua non è disponibile, usa l'inglese. Puoi cambiarla in Impostazioni, Uscita, in cima. Poi il programma si riavvia.
 
 Se una traduzione suona male, puoi migliorarla tu: **Apri i file di lingua**, accanto alla scelta della lingua, mostra la cartella apposita, con un modello di tutti i testi e una breve spiegazione. Lì puoi anche aggiungere una nuova lingua. Questo manuale esiste in italiano, tedesco, inglese, francese, spagnolo, portoghese e maltese; in tutte le altre lingue si apre quello inglese. Lo trovi nel file ZIP e in Impostazioni, Aiuto e info, **Apri il manuale**; il pulsante lo mostra nel browser. «Novità» esiste solo in tedesco. I segnaposto come `{titel}` e le cartelle «Alte Fassungen» (vecchie versioni) e «PhonoCrate-Protokolle» (registri) si chiamano allo stesso modo in ogni lingua, così una raccolta resta coerente anche dopo il cambio.
 
@@ -75,7 +75,7 @@ Tutto si trova in un database SQLite, `sammlung.db`, accanto alle impostazioni. 
 
 Se la cartella della raccolta non è raggiungibile, per esempio perché il NAS è spento, la raccolta mostra l'ultimo stato conosciuto.
 
-**Salva inventario** salva tutti i CD, le tracce e gli artisti come tabella per Excel.
+**Esporta elenco** salva tutta la raccolta o il risultato della ricerca come PDF da stampare e inviare, oppure come tabella (CSV) per Excel. Scegli se contiene solo gli album o anche tutte le tracce, e se è indicata la qualità. Le cartelle ci sono solo se metti la spunta: rivelano dove si trova la tua musica, quindi lasciale fuori se passi l'elenco ad altri.
 
 **Aggiungi copertine mancanti:** la copertina si trova in ogni cartella di album come `cover.jpg` e `folder.jpg`, perché i lettori cercano nomi diversi. Il pulsante aggiunge i file mancanti agli album più vecchi e non cambia quelli esistenti. I nomi si scelgono in Impostazioni, Copertina. Se un'immagine scaricata supera i 600 KB, il programma prende da solo la versione più piccola.
 
@@ -94,6 +94,17 @@ Seleziona un album nella **Raccolta**, o più di uno con Ctrl e Maiusc, e fai cl
 **Anteprima** mostra ogni modifica con il valore vecchio e quello nuovo e i nomi dei file vecchi e nuovi. Solo **Salva** le scrive. Che cosa è cambiato si legge poi in una tabella nella raccolta, in `PhonoCrate-Protokolle`.
 
 Album, anno, genere e copertina valgono sempre per un album intero, non per singole tracce. Gli altri tag, come compositore o commento, restano invariati. Per quelli c'è Mp3tag.
+
+## Playlist
+
+Nella finestra **Raccolta**, **Playlist** apre le tue playlist. Ce ne sono due tipi:
+
+- **A mano:** seleziona album o tracce e fai clic su **Aggiungi alla playlist**. Cambia l'ordine con **Sposta su** e **Sposta giù**.
+- **Riempi secondo regole:** indica genere, anni o parole, per esempio rock dal 1980 al 1989. La playlist contiene allora tutte le tracce corrispondenti e aggiunge da sola quelle nuove.
+
+Ogni playlist è un file M3U8 nella cartella `Playlists` della raccolta. VLC e altri lettori lo aprono, e **Riproduci** la avvia nel programma predefinito di Windows. Se rinomini le tracce o le sostituisci con una versione migliore, il programma aggiorna le playlist.
+
+**Trasferisci sul lettore** porta con sé le playlist e le salva sul lettore come `.m3u`, perché Bluesound cita solo questa estensione. Poi fai reindicizzare il lettore. Non è ancora stato provato su un Bluesound Vault.
 
 ## Estrarre in A, raccogliere in B
 
@@ -150,7 +161,9 @@ Che cosa significa l'anteprima:
 
 Il pulsante **CD estratti** aggiunge la cartella in cui il programma estrae i CD. Se cambi la cartella della raccolta, indica qui quella precedente. Checksum e registri dei tuoi CD estratti vengono trasferiti insieme.
 
-Le vecchie cartelle non vengono mai modificate. Ogni copia viene riletta e confrontata con l'originale. Quale file è andato dove si legge nella raccolta, in `PhonoCrate-Protokolle`. Se annulli, gli album finiti restano e una nuova esecuzione continua con il resto.
+Le vecchie cartelle restano come sono finché non attivi **Elimina l'origine dopo la copia**. Ogni copia viene riletta e confrontata con l'originale. Quale file è andato dove si legge nella raccolta, in `PhonoCrate-Protokolle`. Se annulli, gli album finiti restano e una nuova esecuzione continua con il resto.
+
+**Elimina l'origine dopo la copia** ripulisce le vecchie cartelle dopo la copia. La spunta all'inizio è sempre tolta. Il programma confronta ancora una volta la musica di ogni file con la copia tramite checksum, indica numero, dimensione e cartelle e chiede conferma. I file convertiti e tutto ciò che non si può confrontare con sicurezza restano. Sulle unità di rete non elimina mai nulla. Sui dischi rigidi i file vanno nel cestino; sulle chiavette USB sono persi per sempre.
 
 **Brani sciolti:** i file come `Ace of Base - Cool Summer.mp3`, che non appartengono a un album completo, vanno in `Ace of Base/Brani singoli`. Se mancano i tag, il programma prende artista e titolo dal nome del file. Se nei tag c'è un album, cerca il numero di traccia giusto in MusicBrainz e mette il brano nella cartella dell'album. Se lo stesso brano è già nella raccolta, conta come doppione. Restano dubbi solo i brani di cui non si riesce a stabilire artista o titolo.
 

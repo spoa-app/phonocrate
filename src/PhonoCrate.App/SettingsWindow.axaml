@@ -159,7 +159,7 @@
           <TextBlock Text="{d:T 'Tags und Cover bearbeiten'}" FontWeight="SemiBold" />
           <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Markiere in der „Sammlung“ ein oder mehrere Alben oder Titel und klick auf „Bearbeiten“. „‹beibehalten›“ lässt unterschiedliche Werte, wie sie sind. Die Vorschau zeigt jede Änderung, erst „Speichern“ schreibt sie.'}" />
           <TextBlock Text="{d:T 'Alte Musik übernehmen'}" FontWeight="SemiBold" />
-          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Der Knopf im Fenster „Sammlung“ liest alte Musikordner ein und zeigt eine Vorschau mit altem und neuem Namen. Erst „Kopieren“ legt die gewählten Alben im Zielordner an. Die alten Ordner bleiben unverändert.'}" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Der Knopf im Fenster „Sammlung“ liest alte Musikordner ein und zeigt eine Vorschau mit altem und neuem Namen. Erst „Kopieren“ legt die gewählten Alben im Zielordner an.'}" />
           <TextBlock Text="{d:T 'Sammlung sichern'}" FontWeight="SemiBold" />
           <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Der Knopf im Fenster „Sammlung“ überträgt Neues und Geändertes auf eine andere Festplatte und prüft jede Kopie. Gelöscht wird nichts, alte Fassungen bleiben in einem eigenen Ordner.'}" />
           <TextBlock Text="{d:T 'Auf Player übertragen'}" FontWeight="SemiBold" />

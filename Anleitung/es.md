@@ -1,4 +1,4 @@
-# PhonoCrate 0.20.0
+# PhonoCrate 0.21.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -19,7 +19,7 @@ El instalador coloca PhonoCrate en `%LOCALAPPDATA%\Programs\PhonoCrate` para tu 
 
 ## Idioma
 
-El programa está disponible en 29 idiomas: los 24 idiomas oficiales de la UE y además noruego, ucraniano, turco, japonés y afrikáans. El instalador propone el idioma de Windows y allí puedes elegir otro. Sin el instalador, el programa sigue a Windows; si el idioma no está disponible, usa el inglés. Puedes cambiarlo en Ajustes, Salida, arriba del todo. Después el programa se reinicia.
+El programa está disponible en 31 idiomas: los 24 idiomas oficiales de la UE y además romanche, alemán suizo, noruego, ucraniano, turco, japonés y afrikáans. El instalador propone el idioma de Windows y allí puedes elegir otro. Sin el instalador, el programa sigue a Windows; si el idioma no está disponible, usa el inglés. Puedes cambiarlo en Ajustes, Salida, arriba del todo. Después el programa se reinicia.
 
 Si una traducción suena mal, puedes mejorarla: **Abrir archivos de idioma**, junto a la elección del idioma, muestra la carpeta para ello, con una plantilla de todos los textos y una breve explicación. Allí también puedes añadir un idioma nuevo. Este manual existe en español, alemán, inglés, francés, italiano, portugués y maltés; en los demás idiomas se abre el inglés. Lo encuentras en el archivo ZIP y en Ajustes, Ayuda, **Abrir el manual**; el botón lo muestra en el navegador. «Novedades» solo existe en alemán. Los marcadores como `{titel}` y las carpetas «Alte Fassungen» (versiones antiguas) y «PhonoCrate-Protokolle» (registros) se llaman igual en todos los idiomas, para que una colección siga encajando después de cambiar.
 
@@ -75,7 +75,7 @@ Todo está en una base de datos SQLite, `sammlung.db`, junto a los ajustes. Pued
 
 Si no se puede acceder a la carpeta de la colección, por ejemplo porque el NAS está apagado, la colección muestra el último estado conocido.
 
-**Guardar inventario** guarda todos los CD, pistas y artistas como tabla para Excel.
+**Exportar lista** guarda toda la colección o el resultado de la búsqueda como PDF para imprimir y enviar, o como tabla (CSV) para Excel. Eliges si contiene solo los álbumes o también todas las pistas, y si se indica la calidad. Las carpetas solo aparecen si marcas la casilla: revelan dónde está tu música, así que déjalas fuera si vas a pasar la lista a otros.
 
 **Completar carátulas:** la carátula se guarda en cada carpeta de álbum como `cover.jpg` y `folder.jpg`, porque los reproductores buscan nombres distintos. El botón añade los archivos que faltan a los álbumes antiguos y no cambia los que ya existen. Los nombres se eligen en Ajustes, Carátula. Si una imagen descargada supera los 600 KB, el programa toma por sí mismo la versión más pequeña.
 
@@ -94,6 +94,17 @@ Selecciona un álbum en la **Colección**, o varios con Ctrl y Mayús, y haz cli
 **Vista previa** muestra cada cambio con el valor antiguo y el nuevo, y los nombres de archivo antiguos y nuevos. Solo **Guardar** los escribe. Después hay una tabla con los cambios en la colección, en `PhonoCrate-Protokolle`.
 
 El álbum, el año, el género y la carátula valen siempre para un álbum entero, no para pistas sueltas. El programa no toca otras etiquetas, como compositor o comentario. Para eso está Mp3tag.
+
+## Listas de reproducción
+
+En la ventana **Colección**, **Listas de reproducción** abre tus listas. Hay dos tipos:
+
+- **A mano:** marca álbumes o pistas y haz clic en **Añadir a una lista**. Cambia el orden con **Subir** y **Bajar**.
+- **Llenar según reglas:** indica género, años o palabras, por ejemplo rock de 1980 a 1989. La lista contiene entonces todas las pistas que coinciden e incluye las nuevas por sí sola.
+
+Cada lista es un archivo M3U8 en la carpeta `Playlists` de la colección. VLC y otros reproductores lo abren, y **Reproducir** la inicia en el programa predeterminado de Windows. Si cambias el nombre de las pistas o las sustituyes por una versión mejor, el programa actualiza las listas.
+
+**Transferir al reproductor** lleva las listas y las guarda en el reproductor como `.m3u`, porque Bluesound solo menciona esa extensión. Haz después que el reproductor vuelva a indexar. Aún no se ha probado en un Bluesound Vault.
 
 ## Extraer en A, coleccionar en B
 
@@ -150,7 +161,9 @@ Qué significa la vista previa:
 
 El botón **CD extraídos** añade la carpeta en la que extrae el programa. Si cambias la carpeta de la colección, indica aquí la anterior. Las sumas de verificación y los registros de tus CD extraídos se trasladan también.
 
-Las carpetas antiguas no se modifican nunca. Cada copia se vuelve a leer y se compara con el original. Qué ha ido a dónde queda anotado en la colección, en `PhonoCrate-Protokolle`. Si cancelas, los álbumes terminados se conservan, y una nueva pasada sigue con el resto.
+Las carpetas antiguas se quedan como están mientras no actives **Eliminar el origen después de copiar**. Cada copia se vuelve a leer y se compara con el original. Qué ha ido a dónde queda anotado en la colección, en `PhonoCrate-Protokolle`. Si cancelas, los álbumes terminados se conservan, y una nueva pasada sigue con el resto.
+
+**Eliminar el origen después de copiar** limpia las carpetas antiguas después de copiar. La casilla siempre está desmarcada al principio. El programa compara otra vez la música de cada archivo con la copia mediante la suma de verificación, indica el número, el tamaño y las carpetas, y pregunta. Los archivos convertidos y todo lo que no se puede comparar con seguridad se quedan. Nunca elimina nada en unidades de red. En los discos duros los archivos van a la papelera; en las memorias USB se pierden para siempre.
 
 **Canciones sueltas:** los archivos como `Ace of Base - Cool Summer.mp3` que no pertenecen a un álbum completo van a `Ace of Base/Pistas sueltas`. Si faltan las etiquetas, el programa toma el artista y el título del nombre del archivo. Si las etiquetas indican un álbum, busca el número de pista correcto en MusicBrainz y coloca la canción en la carpeta del álbum. Si la misma canción ya está en la colección, cuenta como duplicada. Solo quedan por aclarar las canciones cuyo artista o título no se puede determinar.
 

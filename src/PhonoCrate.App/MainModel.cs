@@ -174,6 +174,7 @@ public sealed class MainModel : Observable
         if (found.Offline) Hint(T($"Der Ordner der Sammlung ist nicht erreichbar: {root}. Es gilt der letzte bekannte Stand."));
         else if (_databaseProblem != "") Hint(_databaseProblem);
         CollectionChanged?.Invoke();
+        _ = RefreshPlaylistsAsync();
     }
 
     /// <summary>Ein Hinweis, der nichts Wichtigeres verdrängt.</summary>
@@ -190,6 +191,36 @@ public sealed class MainModel : Observable
         foreach (var group in recordPaths.GroupBy(p => Ripped == null || Settings.IsInCollection(p)))
             if ((group.Key ? Collection : Ripped) is { } c) await c.UpdateAsync(group);
         CollectionChanged?.Invoke();
+        _ = RefreshPlaylistsAsync(TimeSpan.FromSeconds(3));
+    }
+
+    // ---- Wiedergabelisten ----
+
+    public event Action? PlaylistsChanged;
+    /// <summary>Immer nur ein Zugriff auf die Dateien der Listen, damit sich Fenster und Auffrischen nicht überschreiben.</summary>
+    private readonly SemaphoreSlim _playlists = new(1);
+    private int _playlistRound;
+    public void NotifyPlaylists() => PlaylistsChanged?.Invoke();
+
+    public async Task<T> WithPlaylistsAsync<T>(Func<Playlists, T> action)
+    {
+        var root = Settings.EffectiveCollectionFolder;
+        await _playlists.WaitAsync();
+        try { return await Task.Run(() => action(new(root))); }
+        finally { _playlists.Release(); }
+    }
+
+    /// <summary>Hält Listen mit Regeln und umbenannte Dateien aktuell.</summary>
+    /// <param name="delay">Fasst viele Änderungen kurz hintereinander zusammen, etwa beim Übernehmen.</param>
+    public async Task RefreshPlaylistsAsync(TimeSpan delay = default)
+    {
+        var round = ++_playlistRound;
+        if (delay > TimeSpan.Zero) await Task.Delay(delay);
+        if (round != _playlistRound || Collection is not { Offline: false } collection) return;
+        // Die Liste der Alben darf sich währenddessen nicht ändern.
+        var frozen = collection.Snapshot();
+        try { if ((await WithPlaylistsAsync(s => s.Refresh(frozen))).Count > 0) PlaylistsChanged?.Invoke(); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { ErrorLog.Write(e); }
     }
 
     public async Task<Collection> GetCollectionAsync()

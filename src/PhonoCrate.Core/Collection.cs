@@ -121,6 +121,9 @@ public sealed class Collection
         MarkDuplicates();
     }
 
+    /// <summary>Der jetzige Stand für eine Arbeit im Hintergrund.</summary>
+    public Collection Snapshot() => new([.. _items], _root, _database, Offline);
+
     public List<TrackHit> FindTracks(SearchQuery q, int limit = 1000) => _database.FindTracks(_root, q, limit);
     public HashSet<string> FindAlbums(SearchQuery q) => _database.FindAlbums(_root, q);
 
@@ -198,26 +201,6 @@ public sealed class Collection
         _database.Save(_root, fresh, paths);
         MarkDuplicates();
     }
-
-    /// <summary>Alle CDs, Titel und Künstler als Tabelle für Excel.</summary>
-    public void SaveInventory(string path) => Csv.Write(path,
-        [[T("Künstler"), T("Album"), T("Jahr"), T("Genre"), "CD", "CDs", T("Nr."), T("Titel"), T("Titelkünstler"), T("Länge"), T("Formate"), T("Qualität"), T("Ordner"), "Disc-ID"],
-            .. _items.OrderBy(i => i.Album.Artist, StringComparer.CurrentCultureIgnoreCase).ThenBy(i => i.Album.Year).ThenBy(i => i.Album.Title).ThenBy(i => i.Album.DiscNumber)
-                .SelectMany(i =>
-                {
-                    var toc = i.Record.Toc;
-                    var formats = string.Join(", ", i.Formats.Order().Select(f => f[1..].ToUpperInvariant()));
-                    return toc.AudioTracks.Select(t =>
-                    {
-                        var info = i.Album.Tracks.FirstOrDefault(x => x.Number == t.Number);
-                        var length = toc.LengthOf(t);
-                        return new[]
-                        {
-                            i.Album.Artist, i.Album.Title, i.Album.Year, i.Album.Genre, i.Album.DiscNumber.ToString(), i.Album.DiscCount.ToString(), (info?.ShownNumber ?? t.Number).ToString(),
-                            info?.Title ?? "", info?.Artist ?? "", $"{(int)length.TotalMinutes}:{length.Seconds:00}", formats, i.Qualities?.GetValueOrDefault(t.Number)?.Description ?? "", i.Folder, i.Record.Approximate ? "" : i.Record.MusicBrainzDiscId,
-                        };
-                    });
-                })]);
 
     private void MarkDuplicates()
     {
