@@ -357,6 +357,8 @@ public sealed class CollectionWindow : Window
 
     private void OpenFolder()
     {
-        if (_list.SelectedItem is Entry { Item: var item }) _model.ShowFolder(item.Folder);
+        if (_list.SelectedItem is not Entry { Item: var item } entry) return;
+        var file = entry.Track == null ? null : item.Record.Tracks.FirstOrDefault(t => t.Number == entry.Track.Number)?.Files.FirstOrDefault();
+        _model.ShowFolder(item.Folder, file == null ? null : Path.Combine(item.Folder, Path.GetFileName(file)));
     }
 }

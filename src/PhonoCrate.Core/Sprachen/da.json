@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Der er endnu ingen færdig version.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Listen står i samlingen under “{0}”.",
  "Lizenz und Quellcode": "Licens og kildekode",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate er fri software under EUPL 1.2, uden garanti. Du må bruge, dele og ændre det.",
  "Projekt auf GitHub öffnen": "Åbn projektet på GitHub",
  "ersetzt": "erstattet",
  "Bearbeiten": "Rediger",
@@ -959,5 +958,7 @@
  "Filmmusik": "Filmmusik",
  "Hörbücher": "Lydbøger",
  "Musik": "Musik",
- "Komponist, sonst Künstler des Albums": "Komponist, ellers albumkunstner"
+ "Komponist, sonst Künstler des Albums": "Komponist, ellers albumkunstner",
+ "Dateimanager": "Filhåndtering",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate er open source under EUPL 1.2. Du må frit bruge, ændre og dele det inden for denne licens. Brug sker på eget ansvar. Der er ingen garanti, og ansvar er udelukket, i det omfang loven tillader det."
 }

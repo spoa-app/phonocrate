@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Ainda não há uma versão pronta.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " A lista está na coleção em «{0}».",
  "Lizenz und Quellcode": "Licença e código-fonte",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "O PhonoCrate é software livre com a licença EUPL 1.2, sem garantia. Podes usá-lo, partilhá-lo e alterá-lo.",
  "Projekt auf GitHub öffnen": "Abrir o projeto no GitHub",
  "ersetzt": "substituído",
  "Bearbeiten": "Editar",
@@ -959,5 +958,7 @@
  "Filmmusik": "Bandas sonoras",
  "Hörbücher": "Audiolivros",
  "Musik": "Música",
- "Komponist, sonst Künstler des Albums": "Compositor ou, se faltar, artista do álbum"
+ "Komponist, sonst Künstler des Albums": "Compositor ou, se faltar, artista do álbum",
+ "Dateimanager": "Gestor de ficheiros",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "O PhonoCrate é de código aberto sob a EUPL 1.2. Podes usá-lo, alterá-lo e partilhá-lo livremente nos termos desta licença. A utilização é por tua conta e risco. Não há garantia e a responsabilidade está excluída na medida permitida por lei."
 }

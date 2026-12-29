@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Daar is nog geen klaar weergawe nie.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Die lys staan in die versameling by “{0}”.",
  "Lizenz und Quellcode": "Lisensie en bronkode",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate is vrye sagteware onder die EUPL 1.2, sonder waarborg. Jy mag dit gebruik, deel en verander.",
  "Projekt auf GitHub öffnen": "Maak projek op GitHub oop",
  "ersetzt": "vervang",
  "Bearbeiten": "Wysig",
@@ -959,5 +958,7 @@
  "Filmmusik": "Filmmusiek",
  "Hörbücher": "Oudioboeke",
  "Musik": "Musiek",
- "Komponist, sonst Künstler des Albums": "Komponis, anders albumkunstenaar"
+ "Komponist, sonst Künstler des Albums": "Komponis, anders albumkunstenaar",
+ "Dateimanager": "Lêerbestuurder",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate is oopbron onder die EUPL 1.2. Jy mag dit binne hierdie lisensie vrylik gebruik, verander en deel. Gebruik is op eie risiko. Daar is geen waarborg nie, en aanspreeklikheid is uitgesluit sover die wet dit toelaat."
 }

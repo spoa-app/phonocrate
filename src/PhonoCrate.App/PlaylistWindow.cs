@@ -78,7 +78,7 @@ public sealed class PlaylistWindow : Window
         _up.Click += async (_, _) => await MoveAsync(-1);
         _down.Click += async (_, _) => await MoveAsync(1);
         _remove.Click += async (_, _) => await RemoveAsync();
-        _play.Click += (_, _) => { if (Current is { File: not "" } p) _model.ShowFolder(p.File); };
+        _play.Click += (_, _) => { if (Current is { File: not "" } p) _model.OpenFile(p.File); };
         _name.LostFocus += async (_, _) => await RenameAsync();
         _name.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await RenameAsync(); };
         _byRule.IsCheckedChanged += async (_, _) => { if (!_filling) await SwitchAsync(); };

@@ -79,6 +79,8 @@ public sealed class Settings
     // Alte Musik übernehmen
     public LossyImport LossyImport { get; set; } = LossyImport.Keep;
     public string FfmpegPath { get; set; } = "ffmpeg";
+    /// <summary>Programm, das Ordner öffnet. Leer: der Explorer von Windows.</summary>
+    public string FileManager { get; set; } = "";
 
     // Sicherung der Sammlung auf einem anderen Datenträger
     public string BackupFolder { get; set; } = "";

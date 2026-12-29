@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Dokončane različice še ni.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Seznam je v zbirki pod »{0}«.",
  "Lizenz und Quellcode": "Licenca in izvorna koda",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate je prosto programje pod licenco EUPL 1.2, brez garancije. Smeš ga uporabljati, deliti in spreminjati.",
  "Projekt auf GitHub öffnen": "Odpri projekt na GitHubu",
  "ersetzt": "zamenjano",
  "Bearbeiten": "Uredi",
@@ -959,5 +958,7 @@
  "Filmmusik": "Filmska glasba",
  "Hörbücher": "Zvočne knjige",
  "Musik": "Glasba",
- "Komponist, sonst Künstler des Albums": "Skladatelj, sicer izvajalec albuma"
+ "Komponist, sonst Künstler des Albums": "Skladatelj, sicer izvajalec albuma",
+ "Dateimanager": "Upravitelj datotek",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate je odprtokoden pod licenco EUPL 1.2. V okviru te licence ga smeš prosto uporabljati, spreminjati in deliti. Uporaba je na lastno odgovornost. Garancije ni, odgovornost pa je izključena, kolikor to dovoljuje zakon."
 }

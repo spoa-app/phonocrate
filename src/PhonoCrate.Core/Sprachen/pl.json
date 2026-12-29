@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Nie ma jeszcze gotowej wersji.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Lista jest w kolekcji pod „{0}”.",
  "Lizenz und Quellcode": "Licencja i kod źródłowy",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate to wolne oprogramowanie na licencji EUPL 1.2, bez gwarancji. Możesz go używać, udostępniać i zmieniać.",
  "Projekt auf GitHub öffnen": "Otwórz projekt na GitHubie",
  "ersetzt": "zastąpiono",
  "Bearbeiten": "Edytuj",
@@ -959,5 +958,7 @@
  "Filmmusik": "Muzyka filmowa",
  "Hörbücher": "Audiobooki",
  "Musik": "Muzyka",
- "Komponist, sonst Künstler des Albums": "Kompozytor, w przeciwnym razie wykonawca albumu"
+ "Komponist, sonst Künstler des Albums": "Kompozytor, w przeciwnym razie wykonawca albumu",
+ "Dateimanager": "Menedżer plików",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate to program open source na licencji EUPL 1.2. W jej ramach możesz go swobodnie używać, zmieniać i przekazywać dalej. Używasz go na własne ryzyko. Nie ma gwarancji, a odpowiedzialność jest wyłączona w zakresie dozwolonym przez prawo."
 }

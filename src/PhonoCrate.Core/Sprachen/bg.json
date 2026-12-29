@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Още няма готова версия.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Списъкът е в колекцията под „{0}“.",
  "Lizenz und Quellcode": "Лиценз и изходен код",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate е свободен софтуер с лиценз EUPL 1.2, без гаранция. Можеш да го използваш, споделяш и променяш.",
  "Projekt auf GitHub öffnen": "Отвори проекта в GitHub",
  "ersetzt": "заменено",
  "Bearbeiten": "Редактирай",
@@ -959,5 +958,7 @@
  "Filmmusik": "Филмова музика",
  "Hörbücher": "Аудиокниги",
  "Musik": "Музика",
- "Komponist, sonst Künstler des Albums": "Композитор, иначе изпълнител на албума"
+ "Komponist, sonst Künstler des Albums": "Композитор, иначе изпълнител на албума",
+ "Dateimanager": "Файлов мениджър",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate е с отворен код под EUPL 1.2. В рамките на този лиценз можеш свободно да го използваш, променяш и споделяш. Използването е на собствен риск. Няма гаранция, а отговорността е изключена, доколкото законът позволява."
 }

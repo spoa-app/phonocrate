@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "完成した版はまだありません。",
  " Die Liste liegt in der Sammlung unter „{0}“.": " 一覧はコレクションの「{0}」にあります。",
  "Lizenz und Quellcode": "ライセンスとソースコード",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate は EUPL 1.2 による自由ソフトウェアで、保証はありません。使用、配布、変更ができます。",
  "Projekt auf GitHub öffnen": "GitHub でプロジェクトを開く",
  "ersetzt": "置き換え済み",
  "Bearbeiten": "編集",
@@ -959,5 +958,7 @@
  "Filmmusik": "映画音楽",
  "Hörbücher": "オーディオブック",
  "Musik": "音楽",
- "Komponist, sonst Künstler des Albums": "作曲者。なければアルバムのアーティスト"
+ "Komponist, sonst Künstler des Albums": "作曲者。なければアルバムのアーティスト",
+ "Dateimanager": "ファイルマネージャー",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate は EUPL 1.2 のオープンソースです。このライセンスの範囲で自由に使用、変更、配布できます。使用は自己責任でお願いします。保証はなく、法律が認める範囲で責任を負いません。"
 }

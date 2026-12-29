@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Nu există încă o versiune finală.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Lista este în colecție la „{0}”.",
  "Lizenz und Quellcode": "Licență și cod sursă",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate este software liber sub licența EUPL 1.2, fără garanție. Îl poți folosi, distribui și modifica.",
  "Projekt auf GitHub öffnen": "Deschide proiectul pe GitHub",
  "ersetzt": "înlocuit",
  "Bearbeiten": "Editează",
@@ -959,5 +958,7 @@
  "Filmmusik": "Muzică de film",
  "Hörbücher": "Cărți audio",
  "Musik": "Muzică",
- "Komponist, sonst Künstler des Albums": "Compozitor, altfel artistul albumului"
+ "Komponist, sonst Künstler des Albums": "Compozitor, altfel artistul albumului",
+ "Dateimanager": "Manager de fișiere",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate este open source sub EUPL 1.2. Îl poți folosi, modifica și distribui liber în cadrul acestei licențe. Folosirea este pe propriul risc. Nu există garanție, iar răspunderea este exclusă în măsura permisă de lege."
 }

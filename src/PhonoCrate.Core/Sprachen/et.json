@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Valmis versiooni veel pole.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Loend on kogus jaotises „{0}“.",
  "Lizenz und Quellcode": "Litsents ja lähtekood",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate on vaba tarkvara litsentsiga EUPL 1.2, ilma garantiita. Tohid seda kasutada, jagada ja muuta.",
  "Projekt auf GitHub öffnen": "Ava projekt GitHubis",
  "ersetzt": "asendatud",
  "Bearbeiten": "Muuda",
@@ -959,5 +958,7 @@
  "Filmmusik": "Filmimuusika",
  "Hörbücher": "Audioraamatud",
  "Musik": "Muusika",
- "Komponist, sonst Künstler des Albums": "Helilooja, muidu albumi esitaja"
+ "Komponist, sonst Künstler des Albums": "Helilooja, muidu albumi esitaja",
+ "Dateimanager": "Failihaldur",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate on avatud lähtekoodiga EUPL 1.2 litsentsi all. Selle litsentsi piires võid seda vabalt kasutada, muuta ja jagada. Kasutamine on omal vastutusel. Garantiid ei ole ja vastutus on välistatud niivõrd, kui seadus lubab."
 }

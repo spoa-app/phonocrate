@@ -35,6 +35,9 @@
             <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseDatabase" />
               <TextBox x:Name="DatabaseBox" Text="{Binding DatabaseFolder}" /></DockPanel></Grid>
           <TextBlock Classes="hint" Text="{d:T 'Eine vorhandene Datenbank zieht mit um, dafür startet das Programm neu. Am besten liegt sie auf einer Festplatte in diesem PC.'}" />
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateimanager'}" Classes="label" />
+            <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseFileManager" />
+              <TextBox Text="{Binding FileManager}" PlaceholderText="Windows Explorer" /></DockPanel></Grid>
           <CheckBox Content="{d:T 'FLAC schreiben (verlustfrei)'}" IsChecked="{Binding WriteFlac}" />
           <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteFlac}"><TextBlock Text="{d:T 'FLAC-Kompression (0 bis 8)'}" Classes="label" /><NumericUpDown Value="{Binding FlacCompression}" Minimum="0" Maximum="8" /></Grid>
           <CheckBox Content="{d:T 'MP3 schreiben'}" IsChecked="{Binding WriteMp3}" />
@@ -182,7 +185,7 @@
           <TextBlock Text="{d:T 'Woher die Daten kommen'}" FontWeight="SemiBold" />
           <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Titeldaten: MusicBrainz und GnuDB (Nachfolger von freedb). Cover: Cover Art Archive. Prüfsummen: CUETools-Datenbank. Übertragen werden nur das Inhaltsverzeichnis der CD, deine Suchbegriffe und die E-Mail-Adresse, falls du eine eingetragen hast.'}" />
           <TextBlock Text="{d:T 'Lizenz und Quellcode'}" FontWeight="SemiBold" />
-          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.'}" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.'}" />
           <Button Content="{d:T 'Projekt auf GitHub öffnen'}" Click="OpenProject" />
           <TextBlock Classes="hint" Text="{d:T 'Verwendet Avalonia, Microsoft.Data.Sqlite (beide MIT), SQLite (gemeinfrei), TagLibSharp und libsndfile (beide LGPL 2.1). Zum Umwandeln nutzt es das eigenständige Programm ffmpeg (GPL 3).'}" />
         </StackPanel></ScrollViewer>

@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.24.0 (29.12.2026)
+
+- Neu: „Ordner öffnen“ in der Sammlung markiert bei einem einzelnen Titel gleich die Datei. Statt des Explorers lässt sich ein anderer Dateimanager einstellen (Einstellungen, Ausgabe).
+- Neu: Haftungshinweis unter „Hilfe und Info“.
+
 ## 0.23.0 (29.12.2026)
 
 - Neu: PhonoCrate gibt es auch auf Arabisch, mit Fenstern, PDF-Liste und Setup von rechts nach links. Pfade und lateinische Titel bleiben lesbar.

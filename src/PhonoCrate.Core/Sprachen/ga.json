@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Níl leagan críochnaithe ann fós.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Tá an liosta sa bhailiúchán faoi “{0}”.",
  "Lizenz und Quellcode": "Ceadúnas agus cód foinse",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "Is saorbhogearra é PhonoCrate faoin gceadúnas EUPL 1.2, gan bharántas. Tá cead agat é a úsáid, a roinnt agus a athrú.",
  "Projekt auf GitHub öffnen": "Oscail an tionscadal ar GitHub",
  "ersetzt": "athsholáthraithe",
  "Bearbeiten": "Cuir in eagar",
@@ -959,5 +958,7 @@
  "Filmmusik": "Ceol scannán",
  "Hörbücher": "Closleabhair",
  "Musik": "Ceol",
- "Komponist, sonst Künstler des Albums": "Cumadóir, nó ealaíontóir an albaim"
+ "Komponist, sonst Künstler des Albums": "Cumadóir, nó ealaíontóir an albaim",
+ "Dateimanager": "Bainisteoir comhad",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "Is foinse oscailte é PhonoCrate faoin EUPL 1.2. Tá cead agat é a úsáid, a athrú agus a roinnt gan bhac faoin gceadúnas seo. Ar do phriacal féin a úsáidtear é. Níl aon bharántas ann, agus tá dliteanas eisiata a mhéid a cheadaíonn an dlí."
 }

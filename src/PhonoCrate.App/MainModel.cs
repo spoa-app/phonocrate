@@ -270,9 +270,20 @@ public sealed class MainModel : Observable
         _ = UpdateCollectionAsync(c.Album.Replaces != null ? [c.RecordPath] : c.Result.Folders.Select(f => AlbumRecord.PathFor(f, c.Album.Toc)).ToArray());
     }
 
-    public void ShowFolder(string folder)
+    public void OpenFile(string path) => Start(new(path) { UseShellExecute = true });
+
+    /// <summary>Öffnet den Ordner im eingestellten Dateimanager. Der Explorer markiert dabei auf Wunsch eine Datei.</summary>
+    public async void ShowFolder(string folder, string? file = null)
     {
-        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(folder) { UseShellExecute = true }); }
+        if (Settings.FileManager is { } own && own.Trim().Trim('"') is { Length: > 0 } manager) Start(new(manager) { ArgumentList = { folder } });
+        // Im Hintergrund, denn auf ein getrenntes Netzlaufwerk wartet Windows lange.
+        else if (file != null && OperatingSystem.IsWindows() && await Task.Run(() => File.Exists(file))) Start(new("explorer.exe", $"/select,\"{file}\""));
+        else OpenFile(folder);
+    }
+
+    private void Start(System.Diagnostics.ProcessStartInfo start)
+    {
+        try { System.Diagnostics.Process.Start(start); }
         catch (Exception e) { Status = T($"Ordner lässt sich nicht öffnen: {e.Message}"); }
     }
 
