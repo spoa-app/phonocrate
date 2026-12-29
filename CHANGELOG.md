@@ -1,5 +1,13 @@
 # Änderungen an PhonoCrate
 
+## 0.26.0 (29.12.2026)
+
+- Neu: PhonoCrate spielt deine Musik jetzt selbst ab. Alben, Titel und Wiedergabelisten startest du mit „Abspielen“ oder per Doppelklick, die Leiste unten hat Pause, Weiter, Zufall, Wiederholen und Lautstärke.
+- Neu: Warteschlange, in die du Alben und Titel mit der Maus ziehst und dort umordnest.
+- Neu: Überblenden mit 1 bis 12 Sekunden. Ausgeschaltet laufen Live-Alben und Klassik ohne Pause durch.
+- Neu: Gleiche Lautstärke für alle Stücke, ohne die Dateien zu ändern.
+- Geändert: Ein Doppelklick in der Sammlung spielt ab. Den Ordner öffnet weiterhin „Ordner öffnen“. Wiedergabelisten öffnest du mit „In anderem Player öffnen“ wie bisher im Standardprogramm von Windows.
+
 ## 0.25.0 (29.12.2026)
 
 - Neu: zehn weitere Sprachen, zusammen sind es 42: Isländisch, Luxemburgisch, Katalanisch, Walisisch, Albanisch, Serbisch, Mazedonisch, Chinesisch (vereinfacht), Koreanisch und Hindi.

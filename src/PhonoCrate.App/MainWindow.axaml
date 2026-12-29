@@ -2,7 +2,7 @@
         xmlns:l="using:PhonoCrate.App" xmlns:d="using:DvdSicherung.Oberflaeche" xmlns:c="using:PhonoCrate.Core"
         x:Class="PhonoCrate.App.MainWindow" x:DataType="l:MainModel"
         Title="{Binding WindowTitle}" Icon="/Assets/cd.ico" Width="960" Height="750" MinWidth="800" MinHeight="530">
-  <DockPanel>
+  <DockPanel x:Name="Root">
   <Border x:Name="CloseQuestion" DockPanel.Dock="Top" IsVisible="False" Padding="16,12" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
     <DockPanel>
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">

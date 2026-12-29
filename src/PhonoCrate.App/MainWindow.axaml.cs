@@ -20,6 +20,8 @@ public partial class MainWindow : Window
         SettingsButton.GotFocus += (_, e) => { if (e.NavigationMethod is Avalonia.Input.NavigationMethod.Tab or Avalonia.Input.NavigationMethod.Directional) ToolTip.SetIsOpen(SettingsButton, true); };
         SettingsButton.LostFocus += (_, _) => ToolTip.SetIsOpen(SettingsButton, false);
         Startup.Step("DVD-Teil vorbereiten");
+        DockPanel.SetDock(_bar = new PlayerBar(_model, false), Dock.Bottom);
+        Root.Children.Insert(Root.Children.Count - 1, _bar);
         Program.ErrorShown = t => _model.Status = t;
         _model.AttentionNeeded += () =>
         {
@@ -58,6 +60,7 @@ public partial class MainWindow : Window
     }
 
     private readonly DvdModell _dvd;
+    private readonly PlayerBar _bar;
     private bool _closing;
 
     private void KeepRunning(object? s, RoutedEventArgs e) => CloseQuestion.IsVisible = false;
@@ -67,6 +70,7 @@ public partial class MainWindow : Window
     {
         IsEnabled = false;
         _model.Cancel();
+        _model.ClosePlayer();
         // Wartet, bis unfertige Dateien gelöscht sind. Antwortet ein Laufwerk gar nicht mehr, geht es trotzdem zu.
         var patience = _dvd.Laeuft || _model.BackupRunning ? 30_000 : 5_000;
         await Task.WhenAny(Task.WhenAll(_dvd.Beenden(), _model.StopAutoBackupAsync()), Task.Delay(patience));

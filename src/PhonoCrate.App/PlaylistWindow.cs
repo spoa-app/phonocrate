@@ -28,6 +28,8 @@ public sealed class PlaylistWindow : Window
     private readonly Button _down = new() { Content = T("Nach unten") };
     private readonly Button _remove = new() { Content = T("Entfernen") };
     private readonly Button _play = new() { Content = T("Abspielen"), Classes = { "accent" } };
+    private readonly Button _queue = new() { Content = T("Zur Warteschlange") };
+    private readonly Button _outside = new() { Content = T("In anderem Player öffnen") };
     private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
     private readonly DockPanel _right;
     private HashSet<string> _known = [];
@@ -78,7 +80,11 @@ public sealed class PlaylistWindow : Window
         _up.Click += async (_, _) => await MoveAsync(-1);
         _down.Click += async (_, _) => await MoveAsync(1);
         _remove.Click += async (_, _) => await RemoveAsync();
-        _play.Click += (_, _) => { if (Current is { File: not "" } p) _model.OpenFile(p.File); };
+        _play.Click += (_, _) => Play(_tracks.SelectedItem as PlaylistEntry);
+        _tracks.DoubleTapped += (_, _) => Play(_tracks.SelectedItem as PlaylistEntry);
+        _queue.Click += (_, _) => { if (Current is { } p) _model.Enqueue([.. (Chosen() is { Count: > 0 } some ? some : p.Entries).Select(e => _model.PlayItem(e))]); };
+        _outside.Click += (_, _) => { if (Current is { File: not "" } p) _model.OpenFile(p.File); };
+        Dragging.Enable(_tracks, () => new([.. Chosen().Select(e => _model.PlayItem(e))], false));
         _name.LostFocus += async (_, _) => await RenameAsync();
         _name.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await RenameAsync(); };
         _byRule.IsCheckedChanged += async (_, _) => { if (!_filling) await SwitchAsync(); };
@@ -119,7 +125,7 @@ public sealed class PlaylistWindow : Window
         var nameRow = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 8, Children = { Label(T("Name der Liste")), At(_name, 0, 1) } };
         var head = new StackPanel { Margin = new Thickness(0, 0, 0, 12), Children = { nameRow, _byRule, _rule } };
         _byRule.Margin = new Thickness(0, 8, 0, 0);
-        var trackButtons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Right, Children = { _up, _down, _remove, _play } };
+        var trackButtons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Right, Children = { _up, _down, _remove, _outside, _queue, _play } };
         DockPanel.SetDock(head, Dock.Top);
         DockPanel.SetDock(trackButtons, Dock.Bottom);
         _right = new DockPanel { Children = { head, trackButtons, _tracks } };
@@ -137,6 +143,19 @@ public sealed class PlaylistWindow : Window
     private Playlist? Current => _lists.SelectedItem as Playlist;
     private string PathOf(PlaylistEntry e) => Path.GetFullPath(Path.Combine(_model.Settings.EffectiveCollectionFolder, e.Path.Replace('/', Path.DirectorySeparatorChar)));
     private static string Facts(Playlist p) => (p.Entries.Count == 1 ? T("1 Titel") : T($"{p.Entries.Count} Titel")) + (p.Rule != null ? $", {T("nach Regeln")}" : "");
+
+    private List<PlaylistEntry> Chosen()
+    {
+        var chosen = _tracks.SelectedItems?.OfType<PlaylistEntry>().ToHashSet() ?? [];
+        return [.. _tracks.Items.OfType<PlaylistEntry>().Where(chosen.Contains)];
+    }
+
+    private void Play(PlaylistEntry? from)
+    {
+        if (Current is not { Entries.Count: > 0 } p) return;
+        var items = p.Entries.Select(e => _model.PlayItem(e)).ToList();
+        _model.Player.Play(items, from != null && p.Entries.IndexOf(from) is >= 0 and var at ? items[at] : null);
+    }
 
     private void Reload() => _ = LoadAsync();
 
@@ -183,7 +202,7 @@ public sealed class PlaylistWindow : Window
     {
         var byHand = Current is { Rule: null } && _tracks.SelectedItems is { Count: > 0 };
         _up.IsEnabled = _down.IsEnabled = _remove.IsEnabled = byHand;
-        _play.IsEnabled = Current is { Entries.Count: > 0, File: not "" };
+        _play.IsEnabled = _queue.IsEnabled = _outside.IsEnabled = Current is { Entries.Count: > 0, File: not "" };
     }
 
     private async Task RunAsync(Func<Task> action)

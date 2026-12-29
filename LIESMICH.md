@@ -1,4 +1,4 @@
-# PhonoCrate 0.25.0
+# PhonoCrate 0.26.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -112,6 +112,17 @@ Markiere in der **Sammlung** ein Album oder mit Strg und Umschalt mehrere und kl
 
 Album, Jahr, Genre, Komponist, Bereich und Cover gelten immer für ein ganzes Album, nicht für einzelne Titel. Andere Tags, etwa den Kommentar, lässt das Programm unverändert. Dafür gibt es Mp3tag.
 
+## Musik hören
+
+In der **Sammlung** markierst du Alben oder Titel und klickst auf **Abspielen**. Ein Doppelklick geht auch. Die Leiste unten zeigt, was läuft, mit Pause, Weiter, Zufall, Wiederholen und Lautstärke.
+
+- **Warteschlange:** Der Knopf mit den Linien in der Leiste öffnet sie. Zieh Alben oder Titel mit der Maus hinein und ordne sie dort um, oder nimm die Knöpfe und die Alt-Taste mit den Pfeiltasten.
+- **Überblenden:** In der Warteschlange stellst du bis zu 12 Sekunden ein. Ausgeschaltet folgen die Stücke ohne Pause aufeinander, richtig für Live-Alben und Klassik.
+- **Gleiche Lautstärke für alle Stücke:** Das Programm misst jedes Stück beim ersten Hören und merkt sich das Ergebnis neben den Einstellungen. Die Musikdateien ändert es nicht. Ein Album am Stück behält seine leisen und lauten Stellen.
+- **Formate:** FLAC, MP3, OGG, Opus, WAV und AIFF spielt das Programm selbst. Für M4A, M4B, WMA und andere braucht es ffmpeg.
+
+Bricht das Netzlaufwerk kurz ab, spielt das laufende Stück meist weiter, weil es schon im Arbeitsspeicher liegt.
+
 ## Wiedergabelisten
 
 Im Fenster **Sammlung** öffnet **Wiedergabelisten** deine Listen. Es gibt zwei Arten:
@@ -119,7 +130,7 @@ Im Fenster **Sammlung** öffnet **Wiedergabelisten** deine Listen. Es gibt zwei 
 - **Von Hand:** Markiere Alben oder Titel und klick auf **Zur Wiedergabeliste**. Die Reihenfolge änderst du mit **Nach oben** und **Nach unten**.
 - **Nach Regeln füllen:** Gib Genre, Jahre oder Suchwörter an, zum Beispiel Rock von 1980 bis 1989. Die Liste enthält dann alle passenden Titel und nimmt neue von selbst auf.
 
-Jede Liste ist eine M3U8-Datei im Ordner `Playlists` der Sammlung. VLC und andere Player öffnen sie, **Abspielen** startet sie im Standardprogramm von Windows. Benennst du Titel um oder ersetzt sie durch eine bessere Fassung, zieht das Programm die Listen nach.
+Jede Liste ist eine M3U8-Datei im Ordner `Playlists` der Sammlung. VLC und andere Player öffnen sie. **Abspielen** spielt sie in PhonoCrate und **In anderem Player öffnen** im Standardprogramm von Windows. Benennst du Titel um oder ersetzt sie durch eine bessere Fassung, zieht das Programm die Listen nach.
 
 **Auf Player übertragen** nimmt die Listen mit und legt sie auf dem Player als `.m3u` ab, weil Bluesound nur diese Endung nennt. Lass den Player danach neu einlesen. Am Bluesound Vault ist das noch nicht erprobt.
 

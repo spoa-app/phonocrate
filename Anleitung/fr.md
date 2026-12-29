@@ -1,4 +1,4 @@
-# PhonoCrate 0.25.0
+# PhonoCrate 0.26.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -112,6 +112,17 @@ Sélectionne un album dans la **Collection**, ou plusieurs avec Ctrl et Maj, et 
 
 L'album, l'année, le genre, le compositeur, le domaine et la pochette valent toujours pour un album entier, pas pour des titres isolés. Le programme laisse les autres tags inchangés, par exemple le commentaire. Pour cela, il y a Mp3tag.
 
+## Écouter de la musique
+
+Dans la **Collection**, sélectionne des albums ou des titres et clique sur **Lire**. Un double clic marche aussi. La barre du bas montre ce qui est en cours, avec pause, suivant, aléatoire, répétition et volume.
+
+- **File d’attente :** le bouton avec les lignes dans la barre l'ouvre. Glisses-y des albums ou des titres avec la souris et change leur ordre, ou utilise les boutons et la touche Alt avec les flèches.
+- **Fondu enchaîné :** règle jusqu'à 12 secondes dans la file d'attente. Désactivé, les titres se suivent sans pause, ce qui convient aux albums live et au classique.
+- **Même volume pour tous les titres :** le programme mesure chaque titre à la première écoute et garde le résultat à côté des réglages. Il ne modifie pas les fichiers de musique. Un album lu dans l'ordre garde ses passages doux et forts.
+- **Formats :** le programme lit lui-même FLAC, MP3, OGG, Opus, WAV et AIFF. Pour M4A, M4B, WMA et d'autres, il lui faut ffmpeg.
+
+Si le lecteur réseau disparaît un instant, le titre en cours continue le plus souvent, car il est déjà en mémoire.
+
 ## Listes de lecture
 
 Dans la fenêtre **Collection**, **Listes de lecture** ouvre tes listes. Il y en a deux sortes :
@@ -119,7 +130,7 @@ Dans la fenêtre **Collection**, **Listes de lecture** ouvre tes listes. Il y en
 - **À la main :** sélectionne des albums ou des titres et clique sur **Ajouter à une liste**. Change l'ordre avec **Monter** et **Descendre**.
 - **Remplir selon des règles :** indique un genre, des années ou des mots, par exemple rock de 1980 à 1989. La liste contient alors tous les titres correspondants et ajoute les nouveaux d'elle-même.
 
-Chaque liste est un fichier M3U8 dans le dossier `Playlists` de la collection. VLC et d'autres lecteurs l'ouvrent, et **Lire** la lance dans le programme par défaut de Windows. Si tu renommes des titres ou les remplaces par une meilleure version, le programme met les listes à jour.
+Chaque liste est un fichier M3U8 dans le dossier `Playlists` de la collection. VLC et d'autres lecteurs l'ouvrent. **Lire** la joue dans PhonoCrate et **Ouvrir dans un autre lecteur** l'ouvre dans le programme par défaut de Windows. Si tu renommes des titres ou les remplaces par une meilleure version, le programme met les listes à jour.
 
 **Transférer vers le lecteur** emporte les listes et les enregistre sur le lecteur en `.m3u`, car Bluesound ne mentionne que cette extension. Relance ensuite l'indexation du lecteur. Cela n'a pas encore été essayé sur un Bluesound Vault.
 
