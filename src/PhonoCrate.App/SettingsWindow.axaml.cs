@@ -108,6 +108,20 @@ public partial class SettingsWindow : Window
     private async void OpenManual(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ManualUrl));
     private async void OpenProject(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ProjectUrl));
 
+    /// <summary>Öffnet den Ordner für eigene Sprachdateien. Die Vorlage darin ist immer die der laufenden Version.</summary>
+    private async void OpenLanguageFiles(object? s, RoutedEventArgs e)
+    {
+        var folder = Program.LanguageFolder;
+        try
+        {
+            Directory.CreateDirectory(folder);
+            Texts.WriteTemplate(Path.Combine(folder, "Vorlage.json"));
+            File.WriteAllText(Path.Combine(folder, "Info.txt"), T("Zum Verbessern einer Übersetzung lege hier eine Datei mit dem Kürzel der Sprache an, zum Beispiel mt.json, und schreib nur die Zeilen hinein, die du ändern möchtest. Alle Texte stehen in Vorlage.json: links der deutsche Text, rechts die Übersetzung. Die linke Seite und Platzhalter in geschweiften Klammern müssen so bleiben.\n\nFür eine neue Sprache übersetze die ganze Vorlage und trag bei „@Name“ ihren Namen ein. Die Änderungen gelten nach einem Neustart von PhonoCrate und bleiben bei Updates erhalten.").ReplaceLineEndings());
+        }
+        catch (Exception x) when (x is IOException or UnauthorizedAccessException) { Problem.Text = T($"Ordner lässt sich nicht öffnen: {x.Message}"); return; }
+        if (!await Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(folder))) Problem.Text = T($"Ordner lässt sich nicht öffnen: {folder}");
+    }
+
     private readonly CancellationTokenSource _closed = new();
 
     /// <summary>Zeigt, welches ffmpeg benutzt wird und ob es ein neueres gibt.</summary>

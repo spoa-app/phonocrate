@@ -1,4 +1,4 @@
-# PhonoCrate 0.18.1
+# PhonoCrate 0.19.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -19,9 +19,9 @@ Das Setup legt PhonoCrate für dein Windows-Konto unter `%LOCALAPPDATA%\Programs
 
 ## Sprache
 
-Das Programm gibt es auf Deutsch, Englisch, Französisch, Spanisch und Maltesisch. Es richtet sich nach der Sprache von Windows, gibt es die hier nicht, ist es Englisch. Ändern kannst du das unter Einstellungen, Ausgabe, ganz oben. Danach startet das Programm neu.
+Das Programm gibt es in allen 24 Amtssprachen der EU. Das Setup schlägt die Sprache von Windows vor, dort kannst du auch eine andere wählen. Ohne Setup richtet sich das Programm nach Windows, gibt es die Sprache hier nicht, ist es Englisch. Ändern kannst du sie unter Einstellungen, Ausgabe, ganz oben. Danach startet das Programm neu.
 
-Diese Anleitung gibt es in allen fünf Sprachen. Du findest sie im ZIP und über Einstellungen, Hilfe und Info, **Anleitung öffnen**; der Knopf zeigt sie im Browser. „Was ist neu?“ gibt es nur auf Deutsch. Auch die Platzhalter wie `{titel}` und die Ordner „Alte Fassungen“ und „PhonoCrate-Protokolle“ heißen in jeder Sprache gleich, damit eine Sammlung beim Umstellen zusammenpasst.
+Klingt eine Übersetzung falsch, kannst du sie selbst verbessern: **Sprachdateien öffnen** neben der Sprachwahl zeigt den Ordner dafür, mit einer Vorlage aller Texte und einer kurzen Erklärung. Auch eine neue Sprache lässt sich dort ergänzen. Diese Anleitung gibt es auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch und Maltesisch, in allen anderen Sprachen öffnet sich die englische. Du findest sie im ZIP und über Einstellungen, Hilfe und Info, **Anleitung öffnen**; der Knopf zeigt sie im Browser. „Was ist neu?“ gibt es nur auf Deutsch. Auch die Platzhalter wie `{titel}` und die Ordner „Alte Fassungen“ und „PhonoCrate-Protokolle“ heißen in jeder Sprache gleich, damit eine Sammlung beim Umstellen zusammenpasst.
 
 ## Ausprobieren ohne CD
 

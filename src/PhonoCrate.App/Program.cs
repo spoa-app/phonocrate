@@ -32,6 +32,10 @@ public static class Program
         System.Diagnostics.Process.Start(start);
     }
 
+    /// <summary>Eigene Sprachdateien liegen bei den Einstellungen, denn der Programmordner wird bei jedem Update überschrieben.</summary>
+    public static string LanguageFolder => Path.Combine(Path.GetDirectoryName(Path.GetFullPath(SettingsPath))!, "Sprachen");
+    public static void LoadTexts() => Texts.Load(Path.Combine(AppContext.BaseDirectory, "Sprachen"), LanguageFolder);
+
     [STAThread]
     public static void Main(string[] args)
     {
@@ -58,7 +62,8 @@ public static class Program
         if (i >= 0 && i + 1 < args.Length) { Installation.RemoveAsAdmin(args[i + 1], Environment.ProcessPath!); return; }
         if (!DemoMode && !StorePackage.Active && ExeName.Move(args)) { SingleInstance.End(); return; }
         // So früh schon, damit auch eine Meldung vor dem ersten Fenster in der eingestellten Sprache erscheint.
-        try { Texts.Use(Settings.Load(SettingsPath).Language); }
+        LoadTexts();
+        try { Texts.Use((DemoMode ? null : Installation.ChosenLanguage) ?? Settings.Load(SettingsPath).Language); }
         catch (Exception e) when (e is System.Text.Json.JsonException or IOException or UnauthorizedAccessException) { Texts.Use(""); }
         // „Neu taggen“ von außen darf neben dem laufenden Programm öffnen.
         if (!DemoMode && RetagFolder == null && !SingleInstance.Acquire(SettingsPath, args.Contains(SingleInstance.RestartArgument), Minimized)) return;
@@ -69,7 +74,7 @@ public static class Program
             var own = SettingsPath == Settings.DefaultPath;
             var problems = Folders.Rename();
             if (own) SettingsPath = Settings.DefaultPath;
-            foreach (var p in problems) ErrorLog.Write(p);
+            foreach (var p in problems.Concat<object>(Texts.Problems)) ErrorLog.Write(p);
         }
         Startup.Step("Oberfläche laden");
         var app = AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();

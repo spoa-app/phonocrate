@@ -24,14 +24,14 @@ public sealed class EinstellungenModell : Beobachtbar
     public string Meldung { get => _meldung; private set => Setze(ref _meldung, value); }
     public bool IstFehler { get => _istFehler; private set => Setze(ref _istFehler, value); }
 
-    public static IReadOnlyList<Wahl> VorhandenWahl { get; } = [
+    public static IReadOnlyList<Wahl> VorhandenWahl => [
         new(T("Neuen Ordner mit Nummer anlegen"), BeiVorhandenemOrdner.Nummerieren),
         new(T("Überschreiben"), BeiVorhandenemOrdner.Ueberschreiben), new(T("Nicht sichern"), BeiVorhandenemOrdner.Abbrechen)];
-    public static IReadOnlyList<Wahl> GesichertWahl { get; } = [
+    public static IReadOnlyList<Wahl> GesichertWahl => [
         new(T("Überspringen"), BeiBereitsGesicherterDisc.Ueberspringen), new(T("Noch einmal sichern"), BeiBereitsGesicherterDisc.ErneutSichern)];
-    public static IReadOnlyList<Wahl> LesefehlerWahl { get; } = [
+    public static IReadOnlyList<Wahl> LesefehlerWahl => [
         new(T("Abbrechen"), BeiLesefehler.Abbrechen), new(T("Lücken auffüllen und melden (nur ISO)"), BeiLesefehler.Auffuellen)];
-    public static IReadOnlyList<Wahl> AuswerfenWahl { get; } = [
+    public static IReadOnlyList<Wahl> AuswerfenWahl => [
         new(T("Nach erfolgreicher Sicherung"), Auswerfen.NachErfolg), new(T("Immer"), Auswerfen.Immer), new(T("Nie"), Auswerfen.Nie)];
     // Werte, die nur in der Datei eingetragen sind, bleiben wählbar und gehen beim Übernehmen nicht verloren.
     public IReadOnlyList<Wahl> TempoWahl => MitEigenem(_entwurf.Mp4Tempo,

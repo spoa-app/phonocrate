@@ -21,7 +21,9 @@
     <TabControl>
       <TabItem Header="{d:T 'Ausgabe'}">
         <ScrollViewer><StackPanel Classes="page">
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Sprache (Language)'}" Classes="label" /><ComboBox x:Name="LanguageBox" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Sprache (Language)'}" Classes="label" />
+            <DockPanel><Button x:Name="LanguageFiles" DockPanel.Dock="Right" Content="{d:T 'Sprachdateien öffnen'}" Margin="8,0,0,0" Click="OpenLanguageFiles"
+                               ToolTip.Tip="{d:T 'Übersetzungen verbessern oder eine Sprache ergänzen'}" /><ComboBox x:Name="LanguageBox" HorizontalAlignment="Stretch" /></DockPanel></Grid>
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Gerippte CDs speichern in'}" Classes="label" />
             <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseFolder" />
               <TextBox x:Name="TargetBox" Text="{Binding TargetFolder}" /></DockPanel></Grid>

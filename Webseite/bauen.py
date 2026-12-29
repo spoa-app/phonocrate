@@ -12,8 +12,15 @@ HIER = pathlib.Path(__file__).parent
 # Die einzige Stelle mit der Hauptadresse. Andere Domains, die auf denselben Ordner zeigen, leiten dorthin weiter.
 ADRESSE = "https://phonocrate.com/"
 GIT = "https://github.com/spoa-app/phonocrate"
-SPRACHEN = ["en", "de", "fr", "es", "mt"]
-ANLEITUNG = {l: f"{GIT}/blob/main/" + ("LIESMICH.md" if l == "de" else f"Anleitung/{l}.md") for l in SPRACHEN}
+SPRACHEN = ["en", "de", "fr", "es", "it", "pt", "mt"]
+
+
+def fassung(muster, l):
+    """Datei des Programms in dieser Sprache. Gibt es sie noch nicht, die englische."""
+    return muster.format(l) if (HIER.parent / muster.format(l)).exists() else muster.format("en")
+
+
+ANLEITUNG = {l: "LIESMICH.md" if l == "de" else fassung("Anleitung/{}.md", l) for l in SPRACHEN}
 SEITEN = {"start": "", "datenschutz": "privacy/", "impressum": "legal/"}
 e = html.escape
 
@@ -70,14 +77,17 @@ def bauen(aus, version, entwurf):
         for s in SEITEN:
             hoch = "../" * pfad(l, s).count("/")
             zu = lambda sprache, seite: (hoch + pfad(sprache, seite) + index) or "./"
-            programm = f"{GIT}/blob/main/Datenschutz/{l}.md"
+            datei = fassung("Datenschutz/{}.md", l)
+            programm = f"{GIT}/blob/main/{datei}"
+            # Zusatz „(englisch)“, solange es im Programm diese Sprache nicht gibt.
+            zusatz = lambda datei: "" if l == "en" or "en." not in datei else t["englisch"]
             wahl = "".join(f'<li><a href="{zu(x, s)}" lang="{x}" hreflang="{x}"{" aria-current=page" if x == l else ""}>{T[x]["name"]}</a></li>' for x in SPRACHEN)
             oben = f'<div class="oben"><a class="marke" href="{zu(l, "start")}"><img src="{hoch}icon.png" alt="" width="34" height="34">PhonoCrate</a><nav aria-label="{e(t["sprachwahl"])}"><ul class="sprachen">{wahl}</ul></nav></div>'
-            if s == "start": titel, inhalt = t["titel"], start(t, l, version, hoch, oben, kiste, programm)
+            if s == "start": titel, inhalt = t["titel"], start(t, l, version, hoch, oben, kiste, programm, zusatz(datei))
             elif s == "datenschutz":
                 titel = t["ds"][0]
                 ersatz = {"github": link("https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", e(t["github"])),
-                          "impressum": link(zu(l, "impressum"), e(t["impressum"])), "programm": link(programm, e(t["programmdatenschutz"])),
+                          "impressum": link(zu(l, "impressum"), e(t["impressum"])), "programm": link(programm, e(t["programmdatenschutz"] + zusatz(datei))),
                           "hoster": link("https://all-inkl.com/datenschutzinformationen/", "ALL-INKL.COM – Neue Medien Münnich") + ", Hauptstraße 68, 02742 Friedersdorf"}
                 inhalt = "".join((f"<h2>{e(h)}</h2>" if h else "") + f"<p>{e(p).format(**ersatz)}</p>" for h, p in t["ds"][1])
             else:
@@ -87,12 +97,12 @@ def bauen(aus, version, entwurf):
                 inhalt = (f"<h2>{e(gesetz)}</h2>{wer[0]}<h2>{e(kontakt)}</h2>{wer[1]}<p>{e(melden).format(github=link(GIT + '/issues', 'GitHub'))}</p>"
                           + "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in mehr) + (ZEIGEN if betreiber else ""))
             if s != "start": inhalt = f'<header class="band kopf">{oben}<h1 id="inhalt" tabindex="-1">{e(titel)}</h1></header><main class="band text">{inhalt}</main>'
-            fuss = [(zu(l, x), t[x]) for x in SEITEN if x != s] + [(ANLEITUNG[l], t["anleitung"]), (f"{GIT}/blob/main/CHANGELOG.md", t["aenderungen"]), (f"{GIT}/issues", t["fehler"]), (GIT, "GitHub")]
+            fuss = [(zu(l, x), t[x]) for x in SEITEN if x != s] + [(f"{GIT}/blob/main/{ANLEITUNG[l]}", t["anleitung"] + zusatz(ANLEITUNG[l])), (f"{GIT}/blob/main/CHANGELOG.md", t["aenderungen"]), (f"{GIT}/issues", t["fehler"]), (GIT, "GitHub")]
             inhalt += f'<footer class="band fuss"><ul>{"".join(f"<li>{link(z, e(x))}</li>" for z, x in fuss)}</ul><p>{e(t["lizenz"])}</p></footer>'
             andere = "".join(f'<link rel="alternate" hreflang="{x}" href="{ADRESSE}{pfad(x, s)}">' for x in SPRACHEN) + f'<link rel="alternate" hreflang="x-default" href="{ADRESSE}{pfad("en", s)}">'
             suche = '<meta name="robots" content="noindex,noarchive,nosnippet">' if s == "impressum" or entwurf else ""
             # Nur auf der englischen Startseite und nur, wenn jemand von außen kommt: sonst ließe sich Englisch nicht wählen.
-            weiter = "<script>{const l=(navigator.language||'').slice(0,2);if(!document.referrer.startsWith(location.origin+'/')&&['de','fr','es','mt'].includes(l))location.replace(l+'/')}</script>" if s == "start" and l == "en" and not entwurf else ""
+            weiter = f"<script>{{const l=(navigator.language||'').slice(0,2);if(!document.referrer.startsWith(location.origin+'/')&&{json.dumps([x for x in SPRACHEN if x != 'en'])}.includes(l))location.replace(l+'/')}}</script>" if s == "start" and l == "en" and not entwurf else ""
             seite = f'''<!DOCTYPE html>
 <html lang="{l}">
 <head>
@@ -128,11 +138,12 @@ RewriteRule ^([a-z][a-z]/)?legal(/|$) - [F]
             + "".join(f"<url><loc>{ADRESSE}{pfad(l, s)}</loc></url>" for l in SPRACHEN for s in ("start", "datenschutz")) + "</urlset>\n", "utf-8")
 
 
-def start(t, l, version, hoch, oben, kiste, programm):
+def start(t, l, version, hoch, oben, kiste, programm, zusatz):
     f = f"{GIT}/releases/download/v{version}/PhonoCrate-{version}-"
     v = lambda x: e(x).replace("{v}", version)
     punkte = lambda a, aussen: "".join(f"<{aussen}><h3>{e(x)}</h3><p>{e(y)}</p></{aussen}>" for x, y in a)
-    bild = lambda n, w, h, extra="": f'<figure class="bild"><img src="{hoch}{n}-{l}.webp" width="{w}" height="{h}" alt="{e(t["bild_" + n])}"{extra}><figcaption>{e(t["demo"])}</figcaption></figure>'
+    bildsprache = l if (HIER / f"statisch/cd-{l}.webp").exists() else "en"
+    bild = lambda n, w, h, extra="": f'<figure class="bild"><img src="{hoch}{n}-{bildsprache}.webp" width="{w}" height="{h}" alt="{e(t["bild_" + n])}"{extra}><figcaption>{e(t["demo"])}</figcaption></figure>'
     return f'''<header class="band kopf">{oben}
 <div class="held"><div><h1 id="inhalt" tabindex="-1">{e(t["h1"])}</h1><p>{e(t["unter"])}</p>
 <div class="knoepfe"><a class="knopf" href="{f}Setup.exe">{e(t["laden"])}</a><a class="knopf leer" href="{GIT}">{e(t["quelle"])}</a></div>
@@ -141,7 +152,7 @@ def start(t, l, version, hoch, oben, kiste, programm):
 <section class="band"><div class="ablauf"><div><h2>{e(t["ablauf_h"])}</h2><ol>{punkte(t["ablauf"], "li")}</ol></div>{bild("cd", 1440, 1125)}</div></section>
 <section class="band warm"><h2>{e(t["mehr_h"])}</h2><div class="liste">{punkte(t["mehr"], "div")}</div></section>
 <section class="band"><div class="ablauf sammlung">{bild("sammlung", 1440, 900, ' loading="lazy"')}<div><h2>{e(t["sammlung_h"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in t["sammlung"])}</div></div></section>
-<section class="band"><div class="ehrlich"><h2>{e(t["ehrlich_h"])}</h2><dl>{"".join(f"<div><dt>{e(x)}</dt><dd>{e(y).replace('{programmdatenschutz}', link(programm, e(t['programmdatenschutz'])))}</dd></div>" for x, y in t["ehrlich"])}</dl></div></section>
+<section class="band"><div class="ehrlich"><h2>{e(t["ehrlich_h"])}</h2><dl>{"".join(f"<div><dt>{e(x)}</dt><dd>{e(y).replace('{programmdatenschutz}', link(programm, e(t['programmdatenschutz'] + zusatz)))}</dd></div>" for x, y in t["ehrlich"])}</dl></div></section>
 <section class="band laden"><h2>{e(t["laden_h"])}</h2><ol>{"".join(f"<li>{v(x)}</li>" for x in t["schritte"])}</ol>
 <div class="knoepfe"><a class="knopf" href="{f}Setup.exe">{e(t["laden"])}</a><a class="knopf leer" href="{f}win-x64.zip">{e(t["zip"])}</a></div></section>
 </main>'''

@@ -1,6 +1,6 @@
 {
 "name":"Deutsch","titel":"PhonoCrate: CDs als FLAC und MP3 speichern","beschreibung":"Kostenloses Windows-Programm, das Audio-CDs erkennt, zweimal liest, mit anderen Kopien vergleicht und als FLAC oder MP3 speichert. Mit Tags, Cover und Sammlung.",
-"sprung":"Zum Inhalt springen","sprachwahl":"Sprache","h1":"Deine CDs als FLAC und MP3, Titel für Titel geprüft","unter":"PhonoCrate erkennt eine eingelegte CD, lädt Titel und Cover, liest alles zweimal und legt es sauber benannt in deine Sammlung.",
+"sprung":"Zum Inhalt springen","englisch":" (englisch)","sprachwahl":"Sprache","h1":"Deine CDs als FLAC und MP3, Titel für Titel geprüft","unter":"PhonoCrate erkennt eine eingelegte CD, lädt Titel und Cover, liest alles zweimal und legt es sauber benannt in deine Sammlung.",
 "laden":"Für Windows laden","quelle":"Quellcode auf GitHub","version":"Version {v} für Windows 10 und 11 (64 Bit). Kostenlos, ohne Werbung, Open Source.",
 "ablauf_h":"CD einlegen, den Rest macht das Programm",
 "ablauf":[["Erkennen","MusicBrainz und auf Wunsch GnuDB liefern Künstler, Titel und Jahr, das Cover Art Archive das Cover. Ist das Ergebnis unsicher, fragt PhonoCrate nach, statt zu raten."],["Lesen","Jeder Titel wird zweimal gelesen. Stimmen die Durchgänge nicht überein, liest das Programm die Stelle erneut."],["Vergleichen","Die Prüfsumme wird mit der CUETools-Datenbank abgeglichen. Du siehst, wie viele andere Kopien dieselben Daten enthalten."],["Speichern","FLAC, MP3 oder beides, mit Tags, Cover und Dateinamen nach deinem Muster. Danach kommt die CD heraus."]],

@@ -31,6 +31,9 @@ VIAddVersionKey "LegalCopyright" "© 2026 SPoA.app, EUPL 1.2"
 !define MUI_ICON "..\src\PhonoCrate.App\Assets\cd.ico"
 !define MUI_UNICON "..\src\PhonoCrate.App\Assets\cd.ico"
 !define MUI_ABORTWARNING
+!define MUI_LANGDLL_ALLLANGUAGES
+!define MUI_LANGDLL_WINDOWTITLE "PhonoCrate ${VERSION}"
+!define MUI_LANGDLL_INFO "Language · Sprache · Langue"
 !define MUI_WELCOMEPAGE_TEXT "$(WILLKOMMEN)"
 !insertmacro MUI_PAGE_WELCOME
 ; Zeigt nur an, was wohin übertragen wird. Eine Zustimmung ist das nicht, deshalb heißt der Knopf „Weiter“.
@@ -55,93 +58,65 @@ Page custom DatenbankSeite DatenbankPruefen
 !define MUI_UNCONFIRMPAGE_TEXT_TOP "$(WEG)"
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
-; Die erste Sprache gilt, wenn Windows eine andere benutzt.
-!insertmacro MUI_LANGUAGE "English"
-!insertmacro MUI_LANGUAGE "German"
-!insertmacro MUI_LANGUAGE "French"
-!insertmacro MUI_LANGUAGE "SpanishInternational"
+; Welche Sprachen es gibt, steht nur hier: Kürzel wie im Programm und Name bei NSIS.
+; Die erste gilt, wenn Windows eine andere benutzt.
+!macro SPRACHEN MACRO
+  !insertmacro ${MACRO} en English
+  !insertmacro ${MACRO} bg Bulgarian
+  !insertmacro ${MACRO} es Spanish
+  !insertmacro ${MACRO} cs Czech
+  !insertmacro ${MACRO} da Danish
+  !insertmacro ${MACRO} de German
+  !insertmacro ${MACRO} et Estonian
+  !insertmacro ${MACRO} el Greek
+  !insertmacro ${MACRO} fr French
+  !insertmacro ${MACRO} ga Irish
+  !insertmacro ${MACRO} hr Croatian
+  !insertmacro ${MACRO} it Italian
+  !insertmacro ${MACRO} lv Latvian
+  !insertmacro ${MACRO} lt Lithuanian
+  !insertmacro ${MACRO} hu Hungarian
+  !insertmacro ${MACRO} mt Maltese
+  !insertmacro ${MACRO} nl Dutch
+  !insertmacro ${MACRO} pl Polish
+  !insertmacro ${MACRO} pt Portuguese
+  !insertmacro ${MACRO} ro Romanian
+  !insertmacro ${MACRO} sk Slovak
+  !insertmacro ${MACRO} sl Slovenian
+  !insertmacro ${MACRO} fi Finnish
+  !insertmacro ${MACRO} sv Swedish
+!macroend
 
-LicenseLangString DATENSCHUTZ_TEXT ${LANG_ENGLISH} "${DATENSCHUTZORDNER}/en.txt"
-LicenseLangString DATENSCHUTZ_TEXT ${LANG_GERMAN} "${DATENSCHUTZORDNER}/de.txt"
-LicenseLangString DATENSCHUTZ_TEXT ${LANG_FRENCH} "${DATENSCHUTZORDNER}/fr.txt"
-LicenseLangString DATENSCHUTZ_TEXT ${LANG_SPANISHINTERNATIONAL} "${DATENSCHUTZORDNER}/es.txt"
-LangString DATENSCHUTZ ${LANG_ENGLISH} "Privacy"
-LangString DATENSCHUTZ ${LANG_GERMAN} "Datenschutz"
-LangString DATENSCHUTZ ${LANG_FRENCH} "Protection des données"
-LangString DATENSCHUTZ ${LANG_SPANISHINTERNATIONAL} "Protección de datos"
-LangString DATENSCHUTZ_KURZ ${LANG_ENGLISH} "Which data PhonoCrate sends, and to whom."
-LangString DATENSCHUTZ_KURZ ${LANG_GERMAN} "Welche Daten PhonoCrate wohin überträgt."
-LangString DATENSCHUTZ_KURZ ${LANG_FRENCH} "Quelles données PhonoCrate transmet et à qui."
-LangString DATENSCHUTZ_KURZ ${LANG_SPANISHINTERNATIONAL} "Qué datos envía PhonoCrate y a quién."
-LangString DATENSCHUTZ_ORT ${LANG_ENGLISH} "You can read this text again later in the “Datenschutz” folder of the program."
-LangString DATENSCHUTZ_ORT ${LANG_GERMAN} "Du findest diesen Text später im Ordner „Datenschutz“ des Programms."
-LangString DATENSCHUTZ_ORT ${LANG_FRENCH} "Tu retrouveras ce texte dans le dossier « Datenschutz » du programme."
-LangString DATENSCHUTZ_ORT ${LANG_SPANISHINTERNATIONAL} "Encontrarás este texto más tarde en la carpeta «Datenschutz» del programa."
-LangString DB_TITEL ${LANG_ENGLISH} "Collection database"
-LangString DB_TITEL ${LANG_GERMAN} "Datenbank der Sammlung"
-LangString DB_TITEL ${LANG_FRENCH} "Base de données de la collection"
-LangString DB_TITEL ${LANG_SPANISHINTERNATIONAL} "Base de datos de la colección"
-LangString DB_KURZ ${LANG_ENGLISH} "Where should PhonoCrate keep it?"
-LangString DB_KURZ ${LANG_GERMAN} "Wo soll PhonoCrate sie ablegen?"
-LangString DB_KURZ ${LANG_FRENCH} "Où PhonoCrate doit-il la conserver ?"
-LangString DB_KURZ ${LANG_SPANISHINTERNATIONAL} "¿Dónde debe guardarla PhonoCrate?"
-LangString DB_TEXT ${LANG_ENGLISH} "The database is the index of your collection. It contains no music. If in doubt, leave the folder as it is."
-LangString DB_TEXT ${LANG_GERMAN} "Die Datenbank ist das Verzeichnis deiner Sammlung, Musik enthält sie nicht. Im Zweifel lass den Ordner einfach so stehen."
-LangString DB_TEXT ${LANG_FRENCH} "La base de données est l'index de ta collection, elle ne contient pas de musique. Dans le doute, laisse le dossier tel quel."
-LangString DB_TEXT ${LANG_SPANISHINTERNATIONAL} "La base de datos es el índice de tu colección y no contiene música. En caso de duda, deja la carpeta como está."
-LangString DB_HINWEIS ${LANG_ENGLISH} "An existing database moves at the next start of PhonoCrate. It is best kept on a disk in this PC, not on a network drive. You can change this later under Settings, Output."
-LangString DB_HINWEIS ${LANG_GERMAN} "Eine vorhandene Datenbank zieht beim nächsten Start von PhonoCrate um. Am besten liegt sie auf einer Festplatte in diesem PC, nicht auf einem Netzlaufwerk. Ändern kannst du das später unter Einstellungen, Ausgabe."
-LangString DB_HINWEIS ${LANG_FRENCH} "Une base existante est déplacée au prochain démarrage de PhonoCrate. Le mieux est de la garder sur un disque de ce PC, pas sur un lecteur réseau. Tu peux changer cela plus tard dans les réglages."
-LangString DB_HINWEIS ${LANG_SPANISHINTERNATIONAL} "Una base de datos existente se traslada en el próximo inicio de PhonoCrate. Lo mejor es tenerla en un disco de este PC, no en una unidad de red. Puedes cambiarlo más tarde en los ajustes."
-LangString DB_UNGUELTIG ${LANG_ENGLISH} "Enter a complete folder, for example D:\PhonoCrate."
-LangString DB_UNGUELTIG ${LANG_GERMAN} "Gib einen vollständigen Ordner an, zum Beispiel D:\PhonoCrate."
-LangString DB_UNGUELTIG ${LANG_FRENCH} "Indique un dossier complet, par exemple D:\PhonoCrate."
-LangString DB_UNGUELTIG ${LANG_SPANISHINTERNATIONAL} "Indica una carpeta completa, por ejemplo D:\PhonoCrate."
-LangString DB_NETZ ${LANG_ENGLISH} "This is a network drive. If the connection drops, the database can be damaged or PhonoCrate can stall.$\r$\n$\r$\nUse this folder anyway?"
-LangString DB_NETZ ${LANG_GERMAN} "Das ist ein Netzlaufwerk. Bricht die Verbindung ab, kann die Datenbank Schaden nehmen oder PhonoCrate stocken.$\r$\n$\r$\nTrotzdem diesen Ordner nehmen?"
-LangString DB_NETZ ${LANG_FRENCH} "C'est un lecteur réseau. Si la connexion est interrompue, la base peut être endommagée ou PhonoCrate se bloquer.$\r$\n$\r$\nUtiliser quand même ce dossier ?"
-LangString DB_NETZ ${LANG_SPANISHINTERNATIONAL} "Es una unidad de red. Si se corta la conexión, la base de datos puede dañarse o PhonoCrate puede atascarse.$\r$\n$\r$\n¿Usar esta carpeta de todos modos?"
-LangString KEIN64 ${LANG_ENGLISH} "PhonoCrate needs 64-bit Windows 10 or 11."
-LangString KEIN64 ${LANG_GERMAN} "PhonoCrate braucht Windows 10 oder 11 mit 64 Bit."
-LangString KEIN64 ${LANG_FRENCH} "PhonoCrate nécessite Windows 10 ou 11 (64 bits)."
-LangString KEIN64 ${LANG_SPANISHINTERNATIONAL} "PhonoCrate necesita Windows 10 u 11 de 64 bits."
-LangString BEENDEN ${LANG_ENGLISH} "PhonoCrate is still running. Should Setup close it?$\r$\n$\r$\nIf it is reading a CD or backing up right now, that will be cancelled. In that case click “Cancel” and start Setup again later."
-LangString BEENDEN ${LANG_GERMAN} "PhonoCrate läuft noch. Soll das Setup es beenden?$\r$\n$\r$\nLiest es gerade eine CD oder sichert es, wird das abgebrochen. Klick dann auf „Abbrechen“ und starte das Setup später noch einmal."
-LangString BEENDEN ${LANG_FRENCH} "PhonoCrate est encore ouvert. Le programme d'installation doit-il le fermer ?$\r$\n$\r$\nS'il lit un CD ou fait une sauvegarde, l'opération sera annulée. Dans ce cas, clique sur « Annuler » et relance l'installation plus tard."
-LangString BEENDEN ${LANG_SPANISHINTERNATIONAL} "PhonoCrate sigue abierto. ¿Debe cerrarlo el instalador?$\r$\n$\r$\nSi está leyendo un CD o haciendo una copia, se cancelará. En ese caso, haz clic en «Cancelar» e inicia el instalador más tarde."
-LangString ZWINGEN ${LANG_ENGLISH} "PhonoCrate has not closed. Either it is waiting for an answer in its window, or it is hanging.$\r$\n$\r$\nForce it to close? Unfinished files will then be left incomplete.$\r$\n$\r$\n“No” waits a little longer."
-LangString ZWINGEN ${LANG_GERMAN} "PhonoCrate hat sich nicht beendet. Entweder wartet es in seinem Fenster auf eine Antwort, oder es hängt.$\r$\n$\r$\nJetzt zwangsweise beenden? Angefangene Dateien bleiben dann unfertig liegen.$\r$\n$\r$\n„Nein“ wartet noch etwas."
-LangString ZWINGEN ${LANG_FRENCH} "PhonoCrate ne s'est pas fermé. Soit il attend une réponse dans sa fenêtre, soit il est bloqué.$\r$\n$\r$\nForcer la fermeture ? Les fichiers commencés resteront incomplets.$\r$\n$\r$\n« Non » attend encore un peu."
-LangString ZWINGEN ${LANG_SPANISHINTERNATIONAL} "PhonoCrate no se ha cerrado. O bien espera una respuesta en su ventana, o bien está bloqueado.$\r$\n$\r$\n¿Forzar el cierre? Los archivos empezados quedarán incompletos.$\r$\n$\r$\n«No» espera un poco más."
-LangString BLEIBT ${LANG_ENGLISH} "PhonoCrate cannot be closed. Restart Windows and then start Setup again.$\r$\n$\r$\n$R1"
-LangString BLEIBT ${LANG_GERMAN} "PhonoCrate lässt sich nicht beenden. Starte Windows neu und danach das Setup noch einmal.$\r$\n$\r$\n$R1"
-LangString BLEIBT ${LANG_FRENCH} "Impossible de fermer PhonoCrate. Redémarre Windows, puis relance l'installation.$\r$\n$\r$\n$R1"
-LangString BLEIBT ${LANG_SPANISHINTERNATIONAL} "No se puede cerrar PhonoCrate. Reinicia Windows y vuelve a iniciar el instalador.$\r$\n$\r$\n$R1"
-LangString NEUER ${LANG_ENGLISH} "A newer version ($R2) is already installed. Replace it with ${VERSION} anyway?"
-LangString NEUER ${LANG_GERMAN} "Es ist schon eine neuere Version installiert ($R2). Trotzdem durch ${VERSION} ersetzen?"
-LangString NEUER ${LANG_FRENCH} "Une version plus récente ($R2) est déjà installée. La remplacer quand même par la ${VERSION} ?"
-LangString NEUER ${LANG_SPANISHINTERNATIONAL} "Ya hay instalada una versión más reciente ($R2). ¿Sustituirla de todos modos por la ${VERSION}?"
-LangString WILLKOMMEN ${LANG_ENGLISH} "This installs PhonoCrate ${VERSION} for your Windows account. Administrator rights are not needed.$\r$\n$\r$\nSettings, collection and music are not touched. This also updates an existing installation."
-LangString WILLKOMMEN ${LANG_GERMAN} "Das Setup installiert PhonoCrate ${VERSION} für dein Windows-Konto. Administratorrechte sind nicht nötig.$\r$\n$\r$\nEinstellungen, Sammlung und Musik bleiben unberührt. Eine vorhandene Installation wird aktualisiert."
-LangString WILLKOMMEN ${LANG_FRENCH} "Le programme d'installation installe PhonoCrate ${VERSION} pour ton compte Windows. Les droits d'administrateur ne sont pas nécessaires.$\r$\n$\r$\nLes réglages, la collection et la musique restent intacts. Une installation existante est mise à jour."
-LangString WILLKOMMEN ${LANG_SPANISHINTERNATIONAL} "El instalador instala PhonoCrate ${VERSION} para tu cuenta de Windows. No hacen falta derechos de administrador.$\r$\n$\r$\nLos ajustes, la colección y la música no se tocan. Una instalación existente se actualiza."
-LangString ABLOESEN ${LANG_ENGLISH} "PhonoCrate is also unpacked here without installation:$\r$\n$R3$\r$\n$\r$\nReplace it with the installed version? Shortcuts and autostart are moved over and the old program files are removed. Settings and music stay."
-LangString ABLOESEN ${LANG_GERMAN} "Hier liegt PhonoCrate noch ohne Installation:$\r$\n$R3$\r$\n$\r$\nDurch die installierte Fassung ablösen? Verknüpfungen und Autostart ziehen um, die alten Programmdateien werden entfernt. Einstellungen und Musik bleiben."
-LangString ABLOESEN ${LANG_FRENCH} "PhonoCrate se trouve aussi ici, sans installation :$\r$\n$R3$\r$\n$\r$\nLe remplacer par la version installée ? Les raccourcis et le démarrage automatique sont repris, les anciens fichiers du programme sont supprimés. Les réglages et la musique restent."
-LangString ABLOESEN ${LANG_SPANISHINTERNATIONAL} "PhonoCrate también está aquí sin instalar:$\r$\n$R3$\r$\n$\r$\n¿Sustituirlo por la versión instalada? Los accesos directos y el inicio automático se trasladan y los archivos antiguos del programa se eliminan. Los ajustes y la música se conservan."
-LangString DESKTOP ${LANG_ENGLISH} "Create a desktop shortcut"
-LangString DESKTOP ${LANG_GERMAN} "Verknüpfung auf dem Desktop anlegen"
-LangString DESKTOP ${LANG_FRENCH} "Créer un raccourci sur le bureau"
-LangString DESKTOP ${LANG_SPANISHINTERNATIONAL} "Crear un acceso directo en el escritorio"
-LangString STARTEN ${LANG_ENGLISH} "Start PhonoCrate"
-LangString STARTEN ${LANG_GERMAN} "PhonoCrate starten"
-LangString STARTEN ${LANG_FRENCH} "Démarrer PhonoCrate"
-LangString STARTEN ${LANG_SPANISHINTERNATIONAL} "Iniciar PhonoCrate"
-LangString WEG ${LANG_ENGLISH} "This removes PhonoCrate. Your settings, collection and music stay."
-LangString WEG ${LANG_GERMAN} "PhonoCrate wird entfernt. Deine Einstellungen, die Sammlung und die Musik bleiben."
-LangString WEG ${LANG_FRENCH} "PhonoCrate va être supprimé. Tes réglages, ta collection et ta musique restent."
-LangString WEG ${LANG_SPANISHINTERNATIONAL} "Se eliminará PhonoCrate. Tus ajustes, tu colección y tu música se conservan."
+!macro SPRACHE_LADEN KUERZEL NAME
+  !if "${NAME}" == "Maltese"
+    !insertmacro MUI_LANGUAGEEX "Sprachen" "Maltese"
+  !else
+    !insertmacro MUI_LANGUAGE "${NAME}"
+  !endif
+  !include "Sprachen/${KUERZEL}.nsh"
+  ; Wo der Datenschutzhinweis noch nicht übersetzt ist, steht er auf Englisch.
+  !if /FileExists "${DATENSCHUTZORDNER}/${KUERZEL}.txt"
+    LicenseLangString DATENSCHUTZ_TEXT ${LANG_${NAME}} "${DATENSCHUTZORDNER}/${KUERZEL}.txt"
+  !else
+    LicenseLangString DATENSCHUTZ_TEXT ${LANG_${NAME}} "${DATENSCHUTZORDNER}/en.txt"
+  !endif
+!macroend
+!insertmacro SPRACHEN SPRACHE_LADEN
 
+; Stellt $LANGUAGE nach dem Kürzel in $0 ein. Ein unbekanntes ändert nichts.
+!macro SPRACHE_EINSTELLEN KUERZEL NAME
+  ${If} $0 == "${KUERZEL}"
+    StrCpy $LANGUAGE ${LANG_${NAME}}
+  ${EndIf}
+!macroend
+; Schreibt das Kürzel zu $LANGUAGE nach $0.
+!macro SPRACHE_KUERZEL KUERZEL NAME
+  ${If} $LANGUAGE = ${LANG_${NAME}}
+    StrCpy $0 "${KUERZEL}"
+  ${EndIf}
+!macroend
+
+Var SpracheBisher ; die Sprache, in der das Programm ohne eine neue Wahl startet
 Var Vorhanden ; Version einer früheren Installation
 Var DbBisher ; Ordner, in dem die Datenbank der Sammlung bisher liegt
 Var DbOrdner ; der gewählte Ordner
@@ -171,6 +146,18 @@ Function .onInit
       Abort
     ${EndIf}
   ${EndIf}
+  ; Vorgeschlagen wird die Sprache des Programms, beim ersten Mal die von Windows. Ohne Fenster wird nicht gefragt.
+  ReadRegStr $0 HKCU "Software\PhonoCrate" "Sprache"
+  !insertmacro SPRACHEN SPRACHE_EINSTELLEN
+  StrCpy $SpracheBisher $LANGUAGE
+  ReadRegStr $0 HKCU "Software\PhonoCrate" "SpracheNeu"
+  !insertmacro SPRACHEN SPRACHE_EINSTELLEN
+  !insertmacro MUI_LANGDLL_DISPLAY
+FunctionEnd
+
+Function un.onInit
+  ReadRegStr $0 HKCU "Software\PhonoCrate" "Sprache"
+  !insertmacro SPRACHEN SPRACHE_EINSTELLEN
 FunctionEnd
 
 ; Ein Update bleibt in seinem Ordner.
@@ -354,6 +341,8 @@ Section
   File "${PAKET}\Lizenzen\*.*"
   SetOutPath "$INSTDIR\Datenschutz"
   File "${PAKET}\Datenschutz\*.*"
+  SetOutPath "$INSTDIR\Sprachen"
+  File "${PAKET}\Sprachen\*.json"
   SetOutPath "$INSTDIR"
   Delete "$INSTDIR\PhonoCrate.alt.exe"
   WriteUninstaller "$INSTDIR\Deinstallieren.exe"
@@ -394,6 +383,13 @@ Section
   ${Else}
     DeleteRegValue HKCU "Software\PhonoCrate" "DatenbankordnerNeu"
   ${EndIf}
+  ; Auch die Sprache übernimmt das Programm bei seinem nächsten Start in seine Einstellungen.
+  ${If} $LANGUAGE != $SpracheBisher
+    !insertmacro SPRACHEN SPRACHE_KUERZEL
+    WriteRegStr HKCU "Software\PhonoCrate" "SpracheNeu" "$0"
+  ${Else}
+    DeleteRegValue HKCU "Software\PhonoCrate" "SpracheNeu"
+  ${EndIf}
 SectionEnd
 
 Section Uninstall
@@ -409,6 +405,7 @@ Section Uninstall
   Delete "$INSTDIR\LICENSE.txt"
   RMDir /r "$INSTDIR\Lizenzen"
   RMDir /r "$INSTDIR\Datenschutz"
+  RMDir /r "$INSTDIR\Sprachen"
   Delete "$INSTDIR\Deinstallieren.exe"
   RMDir "$INSTDIR"
   Delete "$SMPROGRAMS\PhonoCrate.lnk"

@@ -1,0 +1,286 @@
+# PhonoCrate 0.19.0
+
+Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
+
+## Primeiros passos
+
+1. Transfere `PhonoCrate-…-Setup.exe` da [página de versões](https://github.com/spoa-app/phonocrate/releases/latest) e executa-o. Não são precisos direitos de administrador. Se preferires não instalar nada, extrai o ficheiro ZIP e faz duplo clique em `PhonoCrate.exe`.
+2. Se o Windows mostrar «O Windows protegeu o seu PC», clica em **Mais informações** e depois em **Executar mesmo assim**. O aviso aparece porque o programa não está assinado. A soma de verificação (SHA-256) na página de versões mostra se a transferência é autêntica.
+3. Escolhe pastas e formatos nas **Definições**. Se não mudares nada, FLAC e MP3 vão para `PhonoCrate`, na tua pasta de música.
+4. Insere um CD de áudio.
+
+## Instalar, atualizar, remover
+
+O instalador coloca o PhonoCrate em `%LOCALAPPDATA%\Programs\PhonoCrate` para a tua conta do Windows, com uma entrada no menu Iniciar e, se quiseres, no ambiente de trabalho. Deixa-o aí: em pastas como `C:\Program Files`, a atualização integrada não pode substituir nada.
+
+- **Atualizar à mão:** executa o instalador da nova versão. Reconhece a instalação existente e substitui apenas o programa. Se o PhonoCrate ainda estiver aberto, propõe fechá-lo.
+- **Se usavas o ZIP:** o instalador encontra essa cópia e propõe substituí-la. Os atalhos, o arranque automático e as definições são transferidos, os ficheiros antigos do programa são removidos e os teus próprios ficheiros na pasta ficam. Se estiver em `C:\Program Files`, o Windows pede uma vez direitos de administrador.
+- **Remover:** nas definições do Windows, em Aplicações. As definições, a coleção e a música ficam.
+
+## Idioma
+
+O programa está disponível nas 24 línguas oficiais da UE. O instalador propõe a língua do Windows e aí podes escolher outra. Sem o instalador, o programa segue o Windows; se a língua não estiver disponível, usa o inglês. Podes mudá-la em Definições, Saída, no topo. Depois o programa reinicia.
+
+Se uma tradução soar mal, podes melhorá-la: **Abrir ficheiros de idioma**, junto à escolha do idioma, mostra a pasta própria, com um modelo de todos os textos e uma breve explicação. Aí também podes acrescentar uma nova língua. Este manual existe em português, alemão, inglês, francês, espanhol, italiano e maltês; em todas as outras línguas abre-se o inglês. Encontra-lo no ficheiro ZIP e em Definições, Ajuda e informações, **Abrir manual**; o botão mostra-o no navegador. «Novidades» só existe em alemão. Os marcadores como `{titel}` e as pastas «Alte Fassungen» (versões antigas) e «PhonoCrate-Protokolle» (registos) têm o mesmo nome em todas as línguas, para que uma coleção continue a bater certo depois da mudança.
+
+## Experimentar sem CD
+
+Na linha de comandos, na pasta do programa:
+
+- `PhonoCrate.exe --demo` simula um CD conhecido.
+- `PhonoCrate.exe --demo-unbekannt` simula um CD desconhecido. Escreve por exemplo «Die Demoband» como artista.
+
+A demonstração guarda ficheiros reais na pasta dos CD extraídos e usa dados inventados.
+
+## O que acontece quando inseres um CD
+
+- **Correspondência clara:** o programa carrega os dados e a capa, guarda tudo e ejeta o CD. Depois podes inserir o seguinte.
+- **Nenhuma correspondência, ou nenhuma segura:** não guarda nada e avisa-te com um som. Escreve o artista e/ou o álbum e prime Enter. Se um álbum encontrado corresponder no número e na duração das faixas, o resto é automático. Caso contrário, escolhe a edição certa na lista e clica em **Guardar**.
+- **Não se encontra em lado nenhum:** escreve os títulos à mão e clica em **Guardar**.
+- **Erros de leitura:** o CD fica na unidade e a faixa afetada fica assinalada na lista de faixas e no registo. O álbum aparece depois na lista **Por completar**.
+
+Em Definições, Unidade, podes desativar a gravação automática. Aí também podes escolher que os CD desconhecidos sejam guardados sem perguntar, para os etiquetares mais tarde.
+
+## Muitos CD seguidos: modo em série
+
+Marca **Modo em série** no topo da janela principal. O programa lê então cada CD sem perguntar e ejeta-o, mesmo que algo não esteja claro. Ao ativá-lo, a gaveta abre-se se não houver nenhum CD na unidade. Fica ativo até o desativares.
+
+Os CD duvidosos juntam-se na lista **Por completar**. O botão aparece assim que houver algo nela:
+
+- **Faltam artista e título:** a música já está guardada, por agora em «Artista desconhecido». Clica em **Acrescentar títulos**, procura o álbum e clica em **Gravar etiquetas**. Os ficheiros e as pastas recebem então os nomes certos. Não precisas do CD.
+- **Faixas duvidosas:** limpa o CD e insere-o de novo. O programa reconhece-o e volta a ler apenas essas faixas.
+
+Os álbuns concluídos desaparecem sozinhos. A lista também funciona sem o modo em série e está em `nacharbeiten.json`, junto às definições.
+
+Se o programa não conseguir escrever, por exemplo porque o disco está cheio, o CD fica na unidade e a série para.
+
+## Coleção
+
+O botão **Coleção** mostra todos os CD da pasta da coleção. A pesquisa também encontra partes de palavras em título, artista, álbum, género e ano. Várias palavras restringem mais o resultado, os acentos não contam. Também podes limitar os anos e alternar entre **Álbuns** e **Faixas individuais**. Os botões por cima da lista mostram o que falta e em quantos CD. Um clique mostra só esses; com **Selecionar tudo** e **Editar** mudas todos de uma vez:
+
+- **Sem capa:** não há nenhuma imagem nem na pasta nem na música.
+- **Incompletos:** faltam ficheiros de música.
+- **Duplicados:** o mesmo CD ou o mesmo álbum está guardado mais do que uma vez. O programa não apaga nenhum.
+- **Sem ano**, **Sem género:** falta esse dado no álbum.
+- **Sem dados:** ainda faltam o artista e os títulos.
+- **Lidos com dúvidas:** pelo menos uma faixa não pôde ser lida com segurança ou difere de todas as cópias conhecidas.
+
+A janela pode ficar aberta durante a extração. Mostra apenas os CD que este programa guardou ou importou, porque os reconhece pelo `cd-info.json`.
+
+Tudo está numa base de dados SQLite, `sammlung.db`, junto às definições. Podes escolher outra pasta no instalador ou em Definições, Saída; uma base de dados existente muda-se também. Usa um disco deste PC, não uma unidade de rede: se a ligação cair, a base de dados pode danificar-se. Podes abri-la com programas como o DB Browser for SQLite, mas não a alteres: o que conta são os ficheiros `cd-info.json` nas pastas dos álbuns. Se apagares a base de dados, o programa reconstrói-a no próximo arranque.
+
+Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está desligado, a coleção mostra o último estado conhecido.
+
+**Guardar inventário** guarda todos os CD, faixas e artistas como tabela para o Excel.
+
+**Acrescentar capas em falta:** a capa está em cada pasta de álbum como `cover.jpg` e `folder.jpg`, porque os leitores procuram nomes diferentes. O botão acrescenta os ficheiros em falta aos álbuns mais antigos e não altera os existentes. Os nomes escolhem-se em Definições, Capa. Se uma imagem transferida tiver mais de 600 KB, o programa usa por si a versão mais pequena.
+
+**CD repetidos:** se inserires um CD que já está guardado por completo, ouves um som de aviso e o programa diz-te onde está. Não volta a ser lido. Se mesmo assim o quiseres ler de novo, põe «O ficheiro já existe» em «Substituir» nas definições.
+
+## Editar etiquetas e capas
+
+Seleciona um álbum na **Coleção**, ou vários com Ctrl e Shift, e clica em **Editar**. Também funciona com faixas individuais, se mudares no topo para **Faixas individuais**.
+
+- **Campos comuns:** artista, álbum, ano e género valem para todos os álbuns selecionados. Onde diferem, aparece «‹manter›» e cada álbum conserva o seu valor. «‹limpar›» remove o ano ou o género. A lista pendente contém os valores já usados.
+- **Faixas:** na lista mudas números, títulos e artistas um a um. **Preencher** põe um artista em todas as faixas da lista. Se mudares o artista do álbum, as faixas do mesmo artista mudam também, os convidados ficam.
+- **Juntar vários CD:** seleciona-os, dá a todos o mesmo nome de álbum e marca **Numerar os CD por esta ordem**. Conta a ordem da lista.
+- **Capa:** uma imagem escolhida substitui a capa de todos os álbuns selecionados. Para um só álbum, o programa pode procurar na Internet.
+- **Mudar nomes:** os ficheiros e as pastas recebem nomes segundo o teu padrão. Sem a marca, só mudam as etiquetas. Se tiveres o mesmo CD duas vezes, o segundo recebe uma pasta própria, terminada em «(2)».
+
+**Pré-visualização** mostra cada alteração com o valor antigo e o novo, e os nomes de ficheiro antigos e novos. Só **Guardar** as grava. Depois encontras uma tabela com as alterações na coleção, em `PhonoCrate-Protokolle`.
+
+O álbum, o ano, o género e a capa valem sempre para um álbum inteiro, não para faixas individuais. O programa não toca noutras etiquetas, como compositor ou comentário. Para isso há o Mp3tag.
+
+## Extrair em A, colecionar em B
+
+Em Definições, Saída, há duas pastas: **Guardar CD extraídos em** e **Pasta da coleção**. Se a segunda estiver vazia, é a mesma pasta. Assim podes extrair depressa para o disco local e ter a coleção no NAS.
+
+Se as pastas forem diferentes, na janela **Coleção** aparece um botão para **adicionar os CD extraídos** assim que houver algo à espera. Mostra uma pré-visualização e copia os CD para a coleção com verificação, somas de verificação e registo. Os ficheiros locais ficam até os apagares. Em ambos os casos, o programa avisa quando já tens um CD. Nenhuma das pastas pode estar dentro da outra.
+
+«Cópia de segurança da coleção» e «Transferir para o leitor» partem sempre da coleção.
+
+## Guardar DVD
+
+O separador **DVD** converte os DVD de filmes em ficheiros MP4 e os DVD de dados em ficheiros ISO. Quando inseres um DVD, o programa muda para esse separador e começa, se «Os novos DVD são guardados de imediato» estiver ativo. A pasta de destino, os formatos e a qualidade estão aí, em **Definições**.
+
+- O programa deteta os DVD com proteção contra cópia e indica-o. Não os guarda.
+- Enquanto um CD é lido ou o modo em série está ativo, a deteção de DVD fica parada. Ao contrário, os CD esperam enquanto um DVD é guardado.
+- Para MP4 é preciso o ffmpeg, ver abaixo.
+
+## Atualizações
+
+Em Definições, **Atualizações**, vês se há uma nova versão e o que muda. O botão de atualização transfere-a do GitHub, verifica a soma de verificação e substitui `PhonoCrate.exe`. As definições e a coleção ficam. No arranque, o programa avisa de uma nova versão, mas não instala nada por si. O programa só corre uma vez: um segundo arranque traz a janela aberta para a frente.
+
+Se uma nova versão não arrancar, a anterior está ao lado como `PhonoCrate.alt.exe`.
+
+## Antes «CD-Ripper»
+
+Até à versão 0.12.0, o programa chamava-se CD-Ripper. Se o ficheiro do programa ainda se chamar `CD-Ripper.exe`, passa a `PhonoCrate.exe` no próximo arranque. O arranque automático e os atalhos no ambiente de trabalho, no menu Iniciar e na barra de tarefas são adaptados. Os atalhos noutros sítios têm de ser criados de novo.
+
+Desde a versão 0.15.0, as pastas também se chamam PhonoCrate. No primeiro arranque, `%APPDATA%\CdRipper` e `%LOCALAPPDATA%\CdRipper` mudam de nome e as definições mantêm-se. Uma pasta `CD-Ripper` na tua pasta de música fica e continua a ser usada. Se alguma estiver em uso, fica como está e o próximo arranque tenta de novo. Na coleção, `CD-Ripper-Protokolle` passa a `PhonoCrate-Protokolle`. As cópias de segurança mantêm o seu ficheiro `cd-ripper-sicherung.json`. Todas as outras pastas que escolheste ficam como estão.
+
+## ffmpeg
+
+O programa gratuito ffmpeg converte formatos de música antigos e filmes em DVD. Não é preciso para extrair CD. Não faz parte do pacote:
+
+- Se já houver um ffmpeg adequado no PC, o programa encontra-o e usa-o. Procura junto a `PhonoCrate.exe`, no caminho de pesquisa do Windows, no winget, Chocolatey e Scoop, em `C:\ffmpeg` e nas pastas de programas. As versões reduzidas sem os formatos necessários são ignoradas.
+- Caso contrário, um clique transfere-o (39 MB, pouco mais de 100 MB depois de extraído): onde fizer falta, ou em Definições, **Atualizações**. A fonte é o pacote [imageio-ffmpeg](https://pypi.org/project/imageio-ffmpeg/) com a versão para Windows de [gyan.dev](https://www.gyan.dev/ffmpeg/builds/). A soma de verificação e o arranque são controlados antes de substituir uma versão anterior. Depois está em `%LOCALAPPDATA%\PhonoCrate\ffmpeg`.
+- Em **Atualizações** vês a versão, o local e se há uma versão mais recente do ffmpeg transferido. O programa não altera um ffmpeg instalado noutro sítio.
+
+## Importar música antiga
+
+Leva para a tua coleção a música de pastas antigas, por exemplo de um Bluesound Vault ou de um disco de cópias.
+
+1. Abre a **Coleção** e clica em **Importar música antiga**.
+2. Indica como destino a pasta da nova coleção, por exemplo `\\NAS\Música\Coleção`. Não pode ser a mesma que uma pasta antiga. O programa memoriza-a.
+3. Adiciona uma ou várias pastas antigas, também caminhos de rede, e clica em **Criar pré-visualização**. Este passo só lê.
+4. Revê a pré-visualização. A marca decide o que é incluído. Passa o rato sobre um álbum para veres os nomes de ficheiro antigos e novos.
+5. Clica em **Copiar**.
+
+O que significa a pré-visualização:
+
+- **Prontos:** estão todos os dados. O álbum é copiado, renomeado e etiquetado. Se faltar algo, o programa procura-o na Internet. Os dados existentes ficam.
+- **Duplicados:** o álbum já está na coleção, ou em melhor versão numa das pastas antigas. FLAC vem antes de MP3, completo antes de incompleto. Não é copiado nem apagado. Se o MP3 estiver ativo nas definições, as versões MP3 existentes são incluídas além do FLAC.
+- **Duvidosos:** faltam o artista, o álbum ou os títulos e não foram encontrados. Se o marcares mesmo assim, o álbum é incluído e aparece na lista **Por completar**.
+
+O botão **CD extraídos** adiciona a pasta para onde o programa extrai. Se mudares a pasta da coleção, indica aqui a anterior. As somas de verificação e os registos dos teus CD extraídos mudam-se também.
+
+As pastas antigas nunca são alteradas. Cada cópia é lida de novo e comparada com o original. O que foi para onde fica anotado na coleção, em `PhonoCrate-Protokolle`. Se cancelares, os álbuns concluídos ficam, e uma nova execução continua com o resto.
+
+**Músicas soltas:** os ficheiros como `Ace of Base - Cool Summer.mp3`, que não pertencem a um álbum completo, vão para `Ace of Base/Faixas soltas`. Se faltarem etiquetas, o programa tira o artista e o título do nome do ficheiro. Se as etiquetas indicarem um álbum, procura o número de faixa certo no MusicBrainz e coloca a música na pasta do álbum. Se a mesma música já estiver na coleção, conta como duplicada. Só ficam duvidosas as músicas cujo artista ou título não se consegue determinar.
+
+**Formatos:**
+
+| Ficheiro antigo | Na coleção |
+|---|---|
+| FLAC, MP3 | sem alterações |
+| WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, verificado bit a bit |
+| DSF (DSD) | FLAC com 88,2 kHz e 24 bits |
+| M4A, OGG, WMA | sem alterações, ou MP3 se quiseres |
+| AAC | M4A sem nova codificação, ou MP3 se quiseres |
+| Opus, Musepack | MP3 |
+
+Manter M4A, OGG e WMA soa melhor, porque cada nova conversão tira qualidade. A conversão é feita pelo programa gratuito ffmpeg. Se faltar, aparece um botão para o transferir. O K-Lite Codec Pack não substitui o ffmpeg: destina-se à reprodução. Os dois funcionam lado a lado. Os ficheiros protegidos (M4P), os audiolivros (M4B) e formatos raros como DFF são apenas contados na pré-visualização.
+
+Nas cópias FLAC completas, o programa reconhece o CD pela duração das faixas. Se o inserires mais tarde, sabe que já o tens. **Verificar cópia** também funciona com estes álbuns.
+
+## Cópia de segurança da coleção
+
+Mantém atualizada uma cópia de toda a coleção noutro disco. Encontras isto na janela **Coleção**.
+
+1. Escolhe uma pasta no outro disco. Se já tiver outra coisa, o programa propõe a subpasta `Musik-Sicherung`, para que nada se misture.
+2. O programa compara e mostra o que é novo, o que mudou e o que desapareceu.
+3. **Fazer cópia agora** transfere apenas esses ficheiros e volta a ler cada cópia para a verificar.
+
+Nada é apagado: os ficheiros substituídos e os desaparecidos vão para a pasta `Alte Fassungen` da cópia, ordenados por data. Podes esvaziá-la à mão quando faltar espaço.
+
+Uma cópia cancelada continua no mesmo ponto da próxima vez. Se a coleção não estiver acessível ou estiver vazia, não acontece nada. Se faltarem invulgarmente muitos ficheiros, o programa avisa antes de copiar.
+
+**Cópia automática:** depois de fazeres uma cópia à mão, o programa trata do resto, por predefinição todas as semanas. Em Definições, **Cópia de segurança**, escolhes todos os dias, todas as semanas, todos os meses, ao ligar o disco ou nunca, e a partir de que hora.
+
+- Se o disco não estiver ligado na altura, a cópia é feita assim que o ligares. Se faltar muito tempo, o programa lembra-te.
+- O programa tem de estar aberto. Se quiseres, arranca minimizado com o Windows.
+- O progresso e o resultado aparecem no topo da janela principal. Só desligues o disco quando a cópia tiver terminado.
+- Se faltarem invulgarmente muitos ficheiros na coleção, para e pergunta-te, em vez de os pôr de lado também na cópia.
+- Nenhuma cópia começa enquanto um CD é lido.
+
+**Verificar cópia de segurança** lê toda a cópia e compara-a com as somas de verificação em `phonocrate-sicherung.json`. Assim descobrem-se danos no disco. Vale a pena depois da primeira cópia e depois uma ou duas vezes por ano.
+
+## Transferir para um leitor
+
+Atualiza um leitor com memória própria, por exemplo o Bluesound Vault, segundo a coleção. Encontras isto na janela **Coleção**.
+
+- Só são transferidas a música e as capas. Se uma faixa existir em FLAC e MP3, vai só o FLAC, senão cada álbum apareceria duas vezes na biblioteca.
+- Da próxima vez só são transferidos os ficheiros novos e alterados. O que retirares da coleção desaparece também do leitor. Isto só vale para os ficheiros que o próprio programa lá pôs. Nos outros nunca toca.
+- O programa não guarda versões antigas no leitor. Para isso há a cópia de segurança.
+
+**Como atualizar o Vault:**
+
+1. Leva a música do Vault para a coleção com **Importar música antiga**.
+2. Cria de novo a pré-visualização para o Vault. Se agora todos os álbuns disserem «duplicado» e nenhum ficheiro aparecer como ilegível ou não suportado, está tudo incluído.
+3. Faz a cópia de segurança da coleção e executa **Verificar cópia de segurança**.
+4. Para experimentar, transfere para uma subpasta vazia do Vault e ouve.
+5. Só então esvazia a pasta de música do Vault no Explorador do Windows. O programa não o faz por si, de propósito.
+6. **Transferir para o leitor** e depois inicia «Reindex music collection» na aplicação BluOS.
+
+Encontras o Vault no Explorador em «Rede» ou pelo seu endereço IP, por exemplo `\\192.168.1.50`. Se o Windows pedir para iniciar sessão, entra como convidado (Guest). Segundo o fabricante, a música está na pasta `Shared` ou `Music`.
+
+## Reescrever as etiquetas mais tarde
+
+Cada pasta de álbum contém `cd-info.json` com o Disc ID do MusicBrainz, o ID do FreeDB, o índice do CD e as somas de verificação. O Disc ID está também nas etiquetas.
+
+Com **Reescrever etiquetas** escolhes uma pasta de álbum. O programa procura de novo, também por um artista ou álbum alterado. **Gravar etiquetas** atualiza depois as etiquetas, os nomes de ficheiro, a pasta e a capa. Não precisas do CD. O Mp3tag também pode editar os ficheiros. Se lá lhes mudares o nome, «Reescrever etiquetas» deixa de os encontrar.
+
+## Definições
+
+Todas as definições estão na janela **Definições**. São guardadas em `%APPDATA%\PhonoCrate\einstellungen.json`. Se houver um `einstellungen.json` junto ao EXE, vale esse.
+
+Marcadores para pastas e nomes de ficheiro:
+
+| Marcador | Significado |
+|---|---|
+| `{cdnr}` | Número de faixa completo: 01, 02, ou 101, 201 com vários CD |
+| `{nr}` | Número de faixa sem número do CD |
+| `{titel}`, `{kuenstler}` | Título e artista da faixa |
+| `{albumkuenstler}`, `{album}` | Artista e nome do álbum |
+| `{jahr}`, `{genre}` | Ano, género |
+| `{cd}`, `{cds}` | Número do CD, quantidade de CD |
+| `{cdordner}` | «CD 1» com vários CD, senão vazio |
+| `{format}` | FLAC ou MP3 |
+
+Uma barra separa as pastas. Para pastas separadas por formato, usa por exemplo `{format}/{albumkuenstler}/{album} ({jahr})`.
+
+Os álbuns com vários CD ficam numa só pasta, e `{cdnr}` põe à frente o número do CD: 101, 102, 201, 202. Os álbuns com um CD mantêm 01, 02. `{nr}` já está incluído em `{cdnr}`. Com o seletor **Numeração**, no topo da janela principal, escolhes 01 ou 101 à mão, mesmo antes de inserir o CD. Vale até o mudares ou fechares o programa. Se preferires subpastas «CD 1» e «CD 2», acrescenta `/{cdordner}` à pasta e usa `{nr}` no nome do ficheiro.
+
+Os DVD de bónus não contam. Se faltar o número do CD nos dados, escreve-o na janela principal, em «CD … de …».
+
+## De onde vêm os dados
+
+- MusicBrainz para os dados dos títulos, Cover Art Archive para as capas: ativos, gratuitos, sem registo.
+- GnuDB, o sucessor do freedb: é consultado quando o MusicBrainz não tem a certeza. O serviço exige um endereço de e-mail. Escreve-o em Definições, Dados dos títulos, senão é ignorado.
+- Base de dados CUETools para comparar somas de verificação: ativa, sem registo. Só é transmitido o índice do CD.
+
+A pasta `Datenschutz` explica que dados são transmitidos (`pt.md`).
+
+## A cópia está sem erros?
+
+Depois da leitura, o programa compara cada faixa com as somas de verificação de outras pessoas:
+
+- **Confirmada (n cópias):** outros leram exatamente os mesmos dados. A cópia está sem erros.
+- **Guardada, mas duvidosa:** o resto do CD coincide com outras cópias, esta faixa não. Limpa o CD e insere-o de novo, então só esta faixa volta a ser lida. Fora do modo em série, o CD não é ejetado sozinho.
+- **Não confirmada:** a base de dados não conhece esta edição. Isto não indica um erro.
+
+As somas de verificação da tua cópia estão em `cd-info.json` e no registo. Os álbuns já guardados verificam-se sem CD: **Reescrever etiquetas**, escolhe a pasta do álbum, **Verificar cópia**. Só funciona com ficheiros FLAC. Se uma faixa for diferente, o álbum vai para a lista **Por completar**.
+
+O AccurateRip não está incluído, porque exige uma autorização dos responsáveis.
+
+## Teclado, leitores de ecrã e texto grande
+
+- Tudo funciona sem rato. A tecla Tab vai de campo em campo, as setas servem em listas e separadores, a barra de espaço prime botões e marca caixas.
+- Os campos, as listas e as barras de progresso têm nomes para leitores de ecrã como o Narrador do Windows ou o NVDA. As mensagens são lidas assim que aparecem.
+- O PhonoCrate segue os temas de contraste do Windows e o tamanho do texto definido no Windows em «Acessibilidade». Um novo tamanho aplica-se depois de reiniciares o programa.
+
+Ainda ninguém o experimentou com um leitor de ecrã. Se usas um, conta-nos no GitHub como corre.
+
+## Se algo não funcionar
+
+Podes selecionar as mensagens com o rato e copiá-las com Ctrl+C, e as linhas das listas também com o botão direito. **Copiar dados** na janela principal põe na área de transferência tudo sobre o CD inserido.
+
+- A janela fica vazia ou o programa não arranca: envia `start.log`, `fehler.log` e, se existir, `haenger.dmp` de `%APPDATA%\PhonoCrate`. Os ficheiros ficam no teu PC até os enviares.
+- Um CD não é reconhecido: clica em **Ler CD** e verifica o campo «Unidade» em Definições, Unidade.
+
+## Compilar por ti
+
+O código-fonte está no [GitHub](https://github.com/spoa-app/phonocrate). Com o SDK do .NET 10:
+
+    dotnet test tests/PhonoCrate.Tests
+    dotnet test tests/PhonoCrate.App.Tests
+    dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
+
+Os testes precisam do ffmpeg.
+
+Bibliotecas usadas: Avalonia (MIT), Microsoft.Data.Sqlite (MIT), SQLite (domínio público), TagLibSharp (LGPL 2.1), libsndfile (LGPL 2.1, contém entre outros LAME, mpg123 e FLAC).
+
+## Licença
+
+Copyright © 2026 SPoA.app. Sob a licença EUPL, versão 1.2 (`LICENSE.txt`, [versões em todas as línguas da UE](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)). As licenças dos componentes usados estão na pasta `Lizenzen`.

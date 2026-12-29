@@ -1,4 +1,4 @@
-# PhonoCrate 0.18.1
+# PhonoCrate 0.19.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -19,9 +19,9 @@ El instalador coloca PhonoCrate en `%LOCALAPPDATA%\Programs\PhonoCrate` para tu 
 
 ## Idioma
 
-El programa está disponible en alemán, inglés, francés, español y maltés. Sigue el idioma de Windows; si no está disponible, usa el inglés. Puedes cambiarlo en Ajustes, Salida, arriba del todo. Después el programa se reinicia.
+El programa está disponible en los 24 idiomas oficiales de la UE. El instalador propone el idioma de Windows y allí puedes elegir otro. Sin el instalador, el programa sigue a Windows; si el idioma no está disponible, usa el inglés. Puedes cambiarlo en Ajustes, Salida, arriba del todo. Después el programa se reinicia.
 
-Este manual existe en los cinco idiomas. Lo encuentras en el archivo ZIP y en Ajustes, Ayuda, **Abrir el manual**; el botón lo muestra en el navegador. «Novedades» solo existe en alemán. Los marcadores como `{titel}` y las carpetas «Alte Fassungen» (versiones antiguas) y «PhonoCrate-Protokolle» (registros) se llaman igual en todos los idiomas, para que una colección siga encajando después de cambiar.
+Si una traducción suena mal, puedes mejorarla: **Abrir archivos de idioma**, junto a la elección del idioma, muestra la carpeta para ello, con una plantilla de todos los textos y una breve explicación. Allí también puedes añadir un idioma nuevo. Este manual existe en español, alemán, inglés, francés, italiano, portugués y maltés; en los demás idiomas se abre el inglés. Lo encuentras en el archivo ZIP y en Ajustes, Ayuda, **Abrir el manual**; el botón lo muestra en el navegador. «Novedades» solo existe en alemán. Los marcadores como `{titel}` y las carpetas «Alte Fassungen» (versiones antiguas) y «PhonoCrate-Protokolle» (registros) se llaman igual en todos los idiomas, para que una colección siga encajando después de cambiar.
 
 ## Probar sin CD
 

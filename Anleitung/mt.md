@@ -1,4 +1,4 @@
-# PhonoCrate 0.18.1
+# PhonoCrate 0.19.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -19,9 +19,9 @@ Is-Setup ipoġġi PhonoCrate f'`%LOCALAPPDATA%\Programs\PhonoCrate` għall-kont 
 
 ## Lingwa
 
-Il-programm jeżisti bil-Ġermaniż, bl-Ingliż, bil-Franċiż, bl-Ispanjol u bil-Malti. Jimxi mal-lingwa ta' Windows; jekk din ma teżistix, juża l-Ingliż. Tista' tibdilha taħt Issettjar, Output, fuq nett. Wara, il-programm jerġa' jibda.
+Il-programm jeżisti fl-24 lingwa uffiċjali tal-UE. L-installazzjoni tipproponi l-lingwa ta' Windows, u hemmhekk tista' tagħżel oħra. Mingħajr l-installazzjoni, il-programm jimxi ma' Windows; jekk il-lingwa ma teżistix, juża l-Ingliż. Tista' tibdilha taħt Issettjar, Output, fuq nett. Wara, il-programm jerġa' jibda.
 
-Dan il-manwal jeżisti bil-ħames lingwi. Issibu fil-fajl ZIP u taħt Issettjar, Għajnuna, **Iftaħ il-manwal**; il-buttuna turih fil-browser. “X'hemm ġdid?” jeżisti bil-Ġermaniż biss. Il-kodiċijiet bħal `{titel}` u l-fowlders “Alte Fassungen” (verżjonijiet qodma) u “PhonoCrate-Protokolle” (reġistri) għandhom l-istess isem f'kull lingwa, biex kollezzjoni tibqa' taqbel wara li tibdel il-lingwa.
+Jekk traduzzjoni ma tinstemax sew, tista' ttejjibha int stess: **Iftaħ il-fajls tal-lingwa** ħdejn l-għażla tal-lingwa juri l-fowlder għal dan, b'mudell tat-testi kollha u spjegazzjoni qasira. Hemmhekk tista' żżid ukoll lingwa ġdida. Dan il-manwal jeżisti bil-Malti, bil-Ġermaniż, bl-Ingliż, bil-Franċiż, bl-Ispanjol, bit-Taljan u bil-Portugiż; fil-lingwi l-oħra kollha jinfetaħ dak bl-Ingliż. Issibu fil-fajl ZIP u taħt Issettjar, Għajnuna, **Iftaħ il-manwal**; il-buttuna turih fil-browser. “X'hemm ġdid?” jeżisti bil-Ġermaniż biss. Il-kodiċijiet bħal `{titel}` u l-fowlders “Alte Fassungen” (verżjonijiet qodma) u “PhonoCrate-Protokolle” (reġistri) għandhom l-istess isem f'kull lingwa, biex kollezzjoni tibqa' taqbel wara li tibdel il-lingwa.
 
 ## Biex tipprova mingħajr CD
 

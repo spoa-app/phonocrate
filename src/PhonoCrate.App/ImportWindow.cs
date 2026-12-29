@@ -92,7 +92,7 @@ public sealed class ImportWindow : Window
         CopyText.Enable(_list, o => o is Row { Album: var a }
             ? string.Join(Environment.NewLine, [$"{a.Album.Artist} – {a.Album.Title}", T($"{a.Tracks.Count} Titel, {a.Formats}, {Importer.Describe(a.State)}{(a.Note != "" ? $". {a.Note}" : "")}"), T($"Alt: {a.Folder}"), T($"Neu: {a.TargetFolder}")]) : "");
 
-        var side = new StackPanel { Spacing = 8, Width = 170, Children = { _browse, _ripped, _scan } };
+        var side = new StackPanel { Spacing = 8, MinWidth = 170, Children = { _browse, _ripped, _scan } };
         Grid.SetColumn(side, 1);
         var top = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _sources, side } };
         _lossy.SelectedIndex = (int)model.Settings.LossyImport;

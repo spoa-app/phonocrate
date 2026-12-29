@@ -3,6 +3,7 @@ using System.Text.Json;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Media;
@@ -81,6 +82,37 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
         return Interactive(window).Where(c => !c.GetVisualAncestors().TakeWhile(a => a != scroll).Any(a => a is ScrollViewer) && c.TranslatePoint(new Point(c.Bounds.Width, c.Bounds.Height), window) is { } p
             && (p.X + scroll.Offset.X > scroll.Extent.Width + 1 || p.Y + scroll.Offset.Y > scroll.Extent.Height + 1)).Select(c => $"{name}: „{Name(c)}“ liegt außerhalb");
     }, () => Look.TextScale = scale);
+
+    public static TheoryData<string> Languages => new(Texts.Languages.Select(l => l.Code));
+
+    /// <summary>Übersetzungen sind oft länger als der deutsche Text. Nichts darf dabei abgeschnitten werden oder aus dem Fenster rutschen.</summary>
+    [Theory, MemberData(nameof(Languages))]
+    public Task JedeSpracheHatPlatz(string language) => InEveryWindow((name, window) =>
+        Interactive(window).Concat(window.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible && t.TextTrimming == TextTrimming.None && !string.IsNullOrWhiteSpace(t.Text)))
+            .Where(c => IsCut(c, window)).Select(c => $"{language}, {name}: „{(c as TextBlock)?.Text ?? Name(c)}“ ist abgeschnitten"), () => SetLanguage(language));
+
+    /// <summary>Das Hauptfenster nimmt die Sprache aus den Einstellungen, die übrigen Fenster die laufende.</summary>
+    private void SetLanguage(string language)
+    {
+        var path = Path.Combine(_stage.Folder, "einstellungen.json");
+        var settings = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!;
+        settings["Language"] = language;
+        File.WriteAllText(path, settings.ToJsonString());
+        Texts.Use(language);
+    }
+
+    private static bool IsCut(Control c, Window window)
+    {
+        if (c is TextBlock { TextWrapping: TextWrapping.NoWrap } t && t.TextLayout.WidthIncludingTrailingWhitespace > t.Bounds.Width + 1) return true;
+        foreach (var a in c.GetVisualAncestors().OfType<Control>())
+        {
+            // Was in einem Rollbereich steht, lässt sich erreichen, solange er in diese Richtung rollt.
+            if (a is ScrollContentPresenter { CanHorizontallyScroll: true }) return false;
+            if (a is TextBox) return false;
+            if ((a.ClipToBounds || a == window) && c.TranslatePoint(new Point(c.Bounds.Width, 0), a) is { } p && (p.X > a.Bounds.Width + 1 || c.TranslatePoint(default, a)!.Value.X < -1)) return true;
+        }
+        return false;
+    }
 
     private static string? Name(Control c) => ControlAutomationPeer.CreatePeerForElement(c).GetName();
 
@@ -175,6 +207,7 @@ public sealed class AccessTests : IClassFixture<AccessTests.Stage>
         finally
         {
             Look.TextScale = 1;
+            SetLanguage("de");
             Look.Apply(Application.Current!, Blue, null);
         }
         Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems.Distinct()));
