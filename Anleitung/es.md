@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.20.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -19,7 +19,7 @@ El instalador coloca PhonoCrate en `%LOCALAPPDATA%\Programs\PhonoCrate` para tu 
 
 ## Idioma
 
-El programa está disponible en los 24 idiomas oficiales de la UE. El instalador propone el idioma de Windows y allí puedes elegir otro. Sin el instalador, el programa sigue a Windows; si el idioma no está disponible, usa el inglés. Puedes cambiarlo en Ajustes, Salida, arriba del todo. Después el programa se reinicia.
+El programa está disponible en 29 idiomas: los 24 idiomas oficiales de la UE y además noruego, ucraniano, turco, japonés y afrikáans. El instalador propone el idioma de Windows y allí puedes elegir otro. Sin el instalador, el programa sigue a Windows; si el idioma no está disponible, usa el inglés. Puedes cambiarlo en Ajustes, Salida, arriba del todo. Después el programa se reinicia.
 
 Si una traducción suena mal, puedes mejorarla: **Abrir archivos de idioma**, junto a la elección del idioma, muestra la carpeta para ello, con una plantilla de todos los textos y una breve explicación. Allí también puedes añadir un idioma nuevo. Este manual existe en español, alemán, inglés, francés, italiano, portugués y maltés; en los demás idiomas se abre el inglés. Lo encuentras en el archivo ZIP y en Ajustes, Ayuda, **Abrir el manual**; el botón lo muestra en el navegador. «Novedades» solo existe en alemán. Los marcadores como `{titel}` y las carpetas «Alte Fassungen» (versiones antiguas) y «PhonoCrate-Protokolle» (registros) se llaman igual en todos los idiomas, para que una colección siga encajando después de cambiar.
 
@@ -64,6 +64,10 @@ El botón **Colección** muestra todos los CD de la carpeta de la colección. La
 - **Sin año**, **Sin género:** al álbum le falta ese dato.
 - **Sin datos:** todavía faltan el artista y los títulos.
 - **Lectura dudosa:** al menos una pista no se pudo leer de forma fiable o difiere de todas las copias conocidas.
+- **Con pérdida:** Estos álbumes solo existen en MP3 o en un formato parecido.
+- **Calidad baja:** Al menos una pista está tan comprimida que se nota al oírla.
+
+Cada álbum y cada pista muestran su calidad, desde **original confirmado** (otras personas han leído los mismos datos del mismo CD), pasando por **sin pérdida**, **muy buena** y **buena**, hasta **baja**, junto con el formato y la tasa de bits. Pasa el ratón por un álbum para verla en cada pista. El programa lee para ello los datos técnicos del archivo: no puede saber si un archivo FLAC fue antes un MP3. Solo el original confirmado tiene un origen seguro.
 
 La ventana puede quedar abierta durante la extracción. Solo muestra los CD que este programa ha guardado o importado, porque los reconoce por su `cd-info.json`.
 
@@ -141,6 +145,7 @@ Qué significa la vista previa:
 
 - **Listo:** están todos los datos. El álbum se copia, se renombra y se etiqueta. Si falta algo, el programa lo busca en Internet. Los datos existentes se conservan.
 - **Duplicado:** el álbum ya está en la colección, o en mejor versión en una de las carpetas antiguas. FLAC va antes que MP3, completo antes que incompleto. No se copia ni se borra. Si MP3 está activado en los ajustes, las versiones MP3 existentes se incluyen además de FLAC.
+- **Versión mejor:** El álbum ya existe, pero aquí suena mejor. La vista previa muestra la calidad de ambas versiones y una recomendación, y la casilla está marcada. Al copiar solo se sustituyen las pistas mejores; las etiquetas, los nombres de archivo y la carátula de la colección se conservan. Los archivos anteriores van a la carpeta `PhonoCrate-Ersetzt` de la colección, ordenados por fecha. Puedes vaciarla a mano.
 - **Por aclarar:** faltan el artista, el álbum o los títulos y no se encontraron. Si lo marcas de todos modos, el álbum se incluye y aparece en la lista **Por completar**.
 
 El botón **CD extraídos** añade la carpeta en la que extrae el programa. Si cambias la carpeta de la colección, indica aquí la anterior. Las sumas de verificación y los registros de tus CD extraídos se trasladan también.

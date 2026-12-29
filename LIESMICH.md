@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.20.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -19,7 +19,7 @@ Das Setup legt PhonoCrate für dein Windows-Konto unter `%LOCALAPPDATA%\Programs
 
 ## Sprache
 
-Das Programm gibt es in allen 24 Amtssprachen der EU. Das Setup schlägt die Sprache von Windows vor, dort kannst du auch eine andere wählen. Ohne Setup richtet sich das Programm nach Windows, gibt es die Sprache hier nicht, ist es Englisch. Ändern kannst du sie unter Einstellungen, Ausgabe, ganz oben. Danach startet das Programm neu.
+Das Programm gibt es in 29 Sprachen: in allen 24 Amtssprachen der EU sowie auf Norwegisch, Ukrainisch, Türkisch, Japanisch und Afrikaans. Das Setup schlägt die Sprache von Windows vor, dort kannst du auch eine andere wählen. Ohne Setup richtet sich das Programm nach Windows, gibt es die Sprache hier nicht, ist es Englisch. Ändern kannst du sie unter Einstellungen, Ausgabe, ganz oben. Danach startet das Programm neu.
 
 Klingt eine Übersetzung falsch, kannst du sie selbst verbessern: **Sprachdateien öffnen** neben der Sprachwahl zeigt den Ordner dafür, mit einer Vorlage aller Texte und einer kurzen Erklärung. Auch eine neue Sprache lässt sich dort ergänzen. Diese Anleitung gibt es auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch und Maltesisch, in allen anderen Sprachen öffnet sich die englische. Du findest sie im ZIP und über Einstellungen, Hilfe und Info, **Anleitung öffnen**; der Knopf zeigt sie im Browser. „Was ist neu?“ gibt es nur auf Deutsch. Auch die Platzhalter wie `{titel}` und die Ordner „Alte Fassungen“ und „PhonoCrate-Protokolle“ heißen in jeder Sprache gleich, damit eine Sammlung beim Umstellen zusammenpasst.
 
@@ -64,6 +64,10 @@ Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet a
 - **Ohne Jahr**, **Ohne Genre:** Die Angabe fehlt beim Album.
 - **Ohne Titeldaten:** Künstler und Titel fehlen noch.
 - **Unsicher gelesen:** Mindestens ein Titel ließ sich nicht sicher lesen oder weicht von allen bekannten Kopien ab.
+- **Mit Verlust:** Diese Alben gibt es nur als MP3 oder in einem ähnlichen Format.
+- **Schwache Qualität:** Mindestens ein Titel ist hörbar stark komprimiert.
+
+Bei jedem Album und jedem Titel steht die Qualität, von **bestätigtes Original** (andere haben von derselben CD dieselben Daten gelesen) über **verlustfrei**, **sehr gut** und **gut** bis **schwach**, dazu Format und Bitrate. Fährst du mit der Maus über ein Album, siehst du sie für jeden Titel. Das Programm liest dafür die technischen Angaben der Datei: Ob eine FLAC-Datei früher einmal ein MP3 war, erkennt es nicht. Sicher ist die Herkunft nur beim bestätigten Original.
 
 Das Fenster kann beim Rippen offen bleiben. Angezeigt werden nur CDs, die dieses Programm gespeichert oder übernommen hat, denn es erkennt sie an der `cd-info.json`.
 
@@ -141,6 +145,7 @@ Was die Vorschau bedeutet:
 
 - **Bereit:** Alle Angaben sind da. Das Album wird kopiert, umbenannt und getaggt. Fehlt etwas, sucht das Programm es im Internet. Vorhandene Angaben bleiben.
 - **Doppelt:** Das Album gibt es schon in der Sammlung oder in besserer Fassung in einem der alten Ordner. FLAC geht vor MP3, vollständig vor unvollständig. Es wird nicht kopiert und nicht gelöscht. Ist MP3 in den Einstellungen eingeschaltet, kommen vorhandene MP3-Fassungen zusätzlich zu FLAC mit.
+- **Bessere Fassung:** Das Album gibt es schon, aber hier klingt es besser. Die Vorschau zeigt die Qualität beider Fassungen und eine Empfehlung, der Haken ist gesetzt. Beim Kopieren werden nur die besseren Titel ersetzt, Tags, Dateinamen und Cover der Sammlung bleiben. Die bisherigen Dateien kommen in den Ordner `PhonoCrate-Ersetzt` in der Sammlung, nach Datum sortiert. Den kannst du von Hand leeren.
 - **Unklar:** Künstler, Album oder Titel fehlen und ließen sich nicht finden. Setzt du den Haken trotzdem, kommt das Album mit und steht auf der Liste **Nacharbeiten**.
 
 Der Knopf **Gerippte CDs** trägt den Ordner ein, in den das Programm rippt. Wechselst du den Ordner der Sammlung, trägst du den bisherigen hier als alten Ordner ein. Prüfsummen und Protokolle deiner gerippten CDs ziehen dann mit um.

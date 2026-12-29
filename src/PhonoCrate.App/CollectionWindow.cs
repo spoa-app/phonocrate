@@ -253,7 +253,7 @@ public sealed class CollectionWindow : Window
             },
         };
         if (i.Qualities?.GetValueOrDefault(t.Number) is { } quality) panel.Children.Add(new TextBlock { Text = T($"Qualität: {quality.Description}"), Classes = { "hint" } });
-        ToolTip.SetTip(panel, i.Folder);
+        ToolTip.SetTip(panel, i.Qualities?.GetValueOrDefault(t.Number) is { } q ? $"{T($"Qualität: {q.Description}")}\n{i.Folder}" : i.Folder);
         return panel;
     }
 
@@ -275,8 +275,22 @@ public sealed class CollectionWindow : Window
         panel.Children.Add(new TextBlock { Text = facts, Classes = { "hint" } });
         if (i.Quality is { } quality) panel.Children.Add(new TextBlock { Text = T($"Qualität: {quality.Description}"), Classes = { "hint" } });
         if (hints.Count > 0) panel.Children.Add(new TextBlock { Text = string.Join(". ", hints) + ".", TextWrapping = TextWrapping.Wrap });
-        ToolTip.SetTip(panel, i.Folder);
+        ToolTip.SetTip(panel, QualityTip(i));
         return panel;
+    }
+
+    /// <summary>Format und Qualität, einzeln für jeden Titel, sobald sie sich unterscheiden. Dieselben Angaben stehen in der Ansicht „Einzelne Titel“ auch ohne Maus.</summary>
+    internal static string QualityTip(CollectionItem i)
+    {
+        var lines = new List<string>();
+        var tracks = i.Album.Tracks.Where(t => i.Qualities?.ContainsKey(t.Number) == true).Select(t => (Track: t, Text: i.Qualities![t.Number].Description)).ToList();
+        if (tracks.Select(t => t.Text).Distinct().Count() == 1) lines.Add(T($"Qualität: {tracks[0].Text}"));
+        else
+        {
+            lines.AddRange(tracks.Take(30).Select(t => $"{t.Track.ShownNumber:00} {t.Track.Title}: {t.Text}"));
+            if (tracks.Count > 30) lines.Add("…");
+        }
+        return string.Join('\n', [.. lines, i.Folder]);
     }
 
     private void OpenFolder()

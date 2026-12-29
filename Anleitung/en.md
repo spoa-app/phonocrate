@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.20.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -19,7 +19,7 @@ Setup places PhonoCrate in `%LOCALAPPDATA%\Programs\PhonoCrate` for your Windows
 
 ## Language
 
-The program is available in all 24 official languages of the EU. The setup suggests the language of Windows, and you can choose another one there. Without the setup, the program follows Windows; if that language is not available, it uses English. You can change it under Settings, Output, at the very top. The program then restarts.
+The program is available in 29 languages: all 24 official languages of the EU plus Norwegian, Ukrainian, Turkish, Japanese and Afrikaans. The setup suggests the language of Windows, and you can choose another one there. Without the setup, the program follows Windows; if that language is not available, it uses English. You can change it under Settings, Output, at the very top. The program then restarts.
 
 If a translation sounds wrong, you can improve it yourself: **Open language files** next to the language setting shows the folder for this, with a template of all texts and a short explanation. You can also add a new language there. This manual is available in English, German, French, Spanish, Italian, Portuguese and Maltese; in all other languages the English one opens. You will find it in the ZIP file and through Settings, Help and info, **Open manual**; the button shows it in the browser. “What is new?” is in German only. Placeholders such as `{titel}` and the folders “Alte Fassungen” (old versions) and “PhonoCrate-Protokolle” (logs) have the same names in every language, so that a collection still fits together after switching.
 
@@ -64,6 +64,10 @@ The **Collection** button shows all CDs in the collection folder. The search als
 - **No year**, **No genre:** The album lacks this information.
 - **No track data:** Artist and title are still missing.
 - **Uncertain reads:** At least one track could not be read reliably or differs from all known copies.
+- **Lossy:** These albums exist only as MP3 or in a similar format.
+- **Low quality:** At least one track is compressed so much that you can hear it.
+
+Every album and every track shows its quality, from **confirmed original** (others have read the same data from the same CD) through **lossless**, **very good** and **good** to **low**, along with format and bit rate. Hover over an album to see it for each track. The program reads the technical details of the file for this: it cannot tell whether a FLAC file was once an MP3. Only a confirmed original has a certain origin.
 
 The window can stay open while ripping. It only shows CDs that this program has saved or imported, because it recognises them by their `cd-info.json`.
 
@@ -141,6 +145,7 @@ What the preview means:
 
 - **Ready:** All details are there. The album is copied, renamed and tagged. If something is missing, the program looks it up on the Internet. Existing details stay.
 - **Duplicate:** The album is already in the collection, or in a better version in one of the old folders. FLAC comes before MP3, complete before incomplete. It is neither copied nor deleted. If MP3 is turned on in the settings, existing MP3 versions are included in addition to FLAC.
+- **Better version:** The album is already there, but this one sounds better. The preview shows the quality of both versions and a recommendation, and the tick is set. Copying replaces only the better tracks; tags, file names and cover of the collection stay. The previous files go to the folder `PhonoCrate-Ersetzt` in the collection, sorted by date. You can empty it by hand.
 - **Unclear:** Artist, album or titles are missing and could not be found. If you tick it anyway, the album is included and appears in the **To complete** list.
 
 The **Ripped CDs** button enters the folder the program rips to. If you change the collection folder, enter the previous one here as an old folder. Checksums and logs of your ripped CDs then move along.

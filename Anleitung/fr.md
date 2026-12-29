@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.20.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -19,7 +19,7 @@ Le programme d'installation place PhonoCrate dans `%LOCALAPPDATA%\Programs\Phono
 
 ## Langue
 
-Le programme existe dans les 24 langues officielles de l'UE. Le programme d'installation propose la langue de Windows, et tu peux y en choisir une autre. Sans installation, le programme suit Windows ; si la langue n'est pas disponible, il utilise l'anglais. Tu peux la changer dans Réglages, Sortie, tout en haut. Le programme redémarre ensuite.
+Le programme existe en 29 langues : les 24 langues officielles de l'UE, ainsi que le norvégien, l'ukrainien, le turc, le japonais et l'afrikaans. Le programme d'installation propose la langue de Windows, et tu peux y en choisir une autre. Sans installation, le programme suit Windows ; si la langue n'est pas disponible, il utilise l'anglais. Tu peux la changer dans Réglages, Sortie, tout en haut. Le programme redémarre ensuite.
 
 Si une traduction sonne faux, tu peux l'améliorer toi-même : **Ouvrir les fichiers de langue**, à côté du choix de la langue, montre le dossier prévu, avec un modèle de tous les textes et une courte explication. Tu peux aussi y ajouter une nouvelle langue. Ce mode d'emploi existe en français, allemand, anglais, espagnol, italien, portugais et maltais ; dans toutes les autres langues, c'est la version anglaise qui s'ouvre. Tu le trouves dans le fichier ZIP et dans Réglages, Aide et infos, **Ouvrir le mode d'emploi** ; le bouton l'affiche dans le navigateur. « Nouveautés » n'existe qu'en allemand. Les paramètres comme `{titel}` et les dossiers « Alte Fassungen » (anciennes versions) et « PhonoCrate-Protokolle » (journaux) portent le même nom dans toutes les langues, pour qu'une collection reste cohérente après un changement de langue.
 
@@ -64,6 +64,10 @@ Le bouton **Collection** montre tous les CD du dossier de la collection. La rech
 - **Sans année**, **Sans genre :** l'indication manque à l'album.
 - **Sans données :** l'artiste et les titres manquent encore.
 - **Lecture incertaine :** au moins un titre n'a pas pu être lu de façon fiable ou diffère de toutes les copies connues.
+- **Avec perte :** ces albums n'existent qu'en MP3 ou dans un format semblable.
+- **Qualité faible :** au moins un titre est si comprimé que cela s'entend.
+
+Chaque album et chaque titre affichent leur qualité, de **original confirmé** (d'autres personnes ont lu les mêmes données sur le même CD) à **faible**, en passant par **sans perte**, **très bonne** et **bonne**, avec le format et le débit. Passe la souris sur un album pour la voir titre par titre. Le programme lit pour cela les données techniques du fichier : il ne peut pas savoir si un fichier FLAC était autrefois un MP3. Seul l'original confirmé a une origine certaine.
 
 La fenêtre peut rester ouverte pendant l'extraction. Elle ne montre que les CD que ce programme a enregistrés ou importés, car il les reconnaît à leur `cd-info.json`.
 
@@ -141,6 +145,7 @@ Ce que signifie l'aperçu :
 
 - **Prêt :** toutes les informations sont là. L'album est copié, renommé et tagué. S'il manque quelque chose, le programme cherche sur Internet. Les informations existantes restent.
 - **En double :** l'album est déjà dans la collection, ou en meilleure version dans l'un des anciens dossiers. FLAC passe avant MP3, complet avant incomplet. Il n'est ni copié ni supprimé. Si MP3 est activé dans les réglages, les versions MP3 existantes sont reprises en plus de FLAC.
+- **Meilleure version :** l'album existe déjà, mais il sonne mieux ici. L'aperçu montre la qualité des deux versions et une recommandation, et la case est cochée. La copie ne remplace que les titres de meilleure qualité ; les tags, les noms de fichier et la pochette de la collection restent. Les anciens fichiers vont dans le dossier `PhonoCrate-Ersetzt` de la collection, classés par date. Tu peux le vider à la main.
 - **À préciser :** l'artiste, l'album ou les titres manquent et n'ont pas été trouvés. Si tu coches quand même, l'album est repris et apparaît dans la liste **À compléter**.
 
 Le bouton **CD extraits** ajoute le dossier dans lequel le programme extrait. Si tu changes le dossier de la collection, indique ici l'ancien. Les sommes de contrôle et les journaux de tes CD extraits suivent alors.

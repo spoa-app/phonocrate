@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.20.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -19,7 +19,7 @@ O instalador coloca o PhonoCrate em `%LOCALAPPDATA%\Programs\PhonoCrate` para a 
 
 ## Idioma
 
-O programa está disponível nas 24 línguas oficiais da UE. O instalador propõe a língua do Windows e aí podes escolher outra. Sem o instalador, o programa segue o Windows; se a língua não estiver disponível, usa o inglês. Podes mudá-la em Definições, Saída, no topo. Depois o programa reinicia.
+O programa está disponível em 29 línguas: as 24 línguas oficiais da UE e ainda norueguês, ucraniano, turco, japonês e africâner. O instalador propõe a língua do Windows e aí podes escolher outra. Sem o instalador, o programa segue o Windows; se a língua não estiver disponível, usa o inglês. Podes mudá-la em Definições, Saída, no topo. Depois o programa reinicia.
 
 Se uma tradução soar mal, podes melhorá-la: **Abrir ficheiros de idioma**, junto à escolha do idioma, mostra a pasta própria, com um modelo de todos os textos e uma breve explicação. Aí também podes acrescentar uma nova língua. Este manual existe em português, alemão, inglês, francês, espanhol, italiano e maltês; em todas as outras línguas abre-se o inglês. Encontra-lo no ficheiro ZIP e em Definições, Ajuda e informações, **Abrir manual**; o botão mostra-o no navegador. «Novidades» só existe em alemão. Os marcadores como `{titel}` e as pastas «Alte Fassungen» (versões antigas) e «PhonoCrate-Protokolle» (registos) têm o mesmo nome em todas as línguas, para que uma coleção continue a bater certo depois da mudança.
 
@@ -64,6 +64,10 @@ O botão **Coleção** mostra todos os CD da pasta da coleção. A pesquisa tamb
 - **Sem ano**, **Sem género:** falta esse dado no álbum.
 - **Sem dados:** ainda faltam o artista e os títulos.
 - **Lidos com dúvidas:** pelo menos uma faixa não pôde ser lida com segurança ou difere de todas as cópias conhecidas.
+- **Com perdas:** Estes álbuns só existem em MP3 ou num formato semelhante.
+- **Qualidade baixa:** Pelo menos uma faixa está tão comprimida que se nota ao ouvir.
+
+Cada álbum e cada faixa mostram a sua qualidade, de **original confirmado** (outras pessoas leram os mesmos dados do mesmo CD) até **baixa**, passando por **sem perdas**, **muito boa** e **boa**, juntamente com o formato e a taxa de bits. Passa o rato por um álbum para a veres em cada faixa. O programa lê para isso os dados técnicos do ficheiro: não consegue saber se um ficheiro FLAC foi antes um MP3. Só o original confirmado tem uma origem certa.
 
 A janela pode ficar aberta durante a extração. Mostra apenas os CD que este programa guardou ou importou, porque os reconhece pelo `cd-info.json`.
 
@@ -141,6 +145,7 @@ O que significa a pré-visualização:
 
 - **Prontos:** estão todos os dados. O álbum é copiado, renomeado e etiquetado. Se faltar algo, o programa procura-o na Internet. Os dados existentes ficam.
 - **Duplicados:** o álbum já está na coleção, ou em melhor versão numa das pastas antigas. FLAC vem antes de MP3, completo antes de incompleto. Não é copiado nem apagado. Se o MP3 estiver ativo nas definições, as versões MP3 existentes são incluídas além do FLAC.
+- **Versão melhor:** O álbum já existe, mas aqui soa melhor. A pré-visualização mostra a qualidade das duas versões e uma recomendação, e a caixa está marcada. Ao copiar só são substituídas as faixas melhores; as etiquetas, os nomes dos ficheiros e a capa da coleção mantêm-se. Os ficheiros anteriores vão para a pasta `PhonoCrate-Ersetzt` da coleção, ordenados por data. Podes esvaziá-la à mão.
 - **Duvidosos:** faltam o artista, o álbum ou os títulos e não foram encontrados. Se o marcares mesmo assim, o álbum é incluído e aparece na lista **Por completar**.
 
 O botão **CD extraídos** adiciona a pasta para onde o programa extrai. Se mudares a pasta da coleção, indica aqui a anterior. As somas de verificação e os registos dos teus CD extraídos mudam-se também.
