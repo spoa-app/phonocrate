@@ -7,6 +7,8 @@ public sealed class TagEdit
     public string? Title { get; set; }
     public string? Year { get; set; }
     public string? Genre { get; set; }
+    public string? Composer { get; set; }
+    public Area? Area { get; set; }
     public int? DiscNumber { get; set; }
     public int? DiscCount { get; set; }
     /// <summary>Macht aus den Alben CD 1 bis n in ihrer Reihenfolge.</summary>
@@ -21,7 +23,7 @@ public sealed class TagEdit
         var number = NumberDiscs ? position : DiscNumber ?? old.DiscNumber;
         return new AlbumInfo
         {
-            Artist = artist, Title = Title ?? old.Title, Year = Year ?? old.Year, Genre = Genre ?? old.Genre,
+            Artist = artist, Title = Title ?? old.Title, Year = Year ?? old.Year, Genre = Genre ?? old.Genre, OwnArea = Area ?? old.OwnArea, Composer = Composer ?? old.Composer,
             DiscNumber = number, DiscCount = Math.Max(number, NumberDiscs ? count : DiscCount ?? old.DiscCount),
             ReleaseId = old.ReleaseId, ReleaseGroupId = old.ReleaseGroupId, Source = old.Source, Description = old.Description, Numbering = old.Numbering, Match = old.Match,
             Tracks = old.Tracks.Select(t =>
@@ -44,6 +46,8 @@ public sealed class TagEdit
         Add(T("Album"), old.Title, now.Title);
         Add(T("Jahr"), old.Year, now.Year);
         Add(T("Genre"), old.Genre, now.Genre);
+        Add(T("Bereich"), Areas.NameOf(old.Area), Areas.NameOf(now.Area));
+        Add(T("Komponist"), old.Composer ?? "", now.Composer ?? "");
         Add("CD", $"{old.DiscNumber}/{old.DiscCount}", $"{now.DiscNumber}/{now.DiscCount}");
         foreach (var t in now.Tracks)
         {

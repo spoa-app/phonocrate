@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:c="using:PhonoCrate.Core" xmlns:d="using:DvdSicherung.Oberflaeche" x:Class="PhonoCrate.App.SettingsWindow" x:DataType="c:Settings"
-        Title="{d:T 'Einstellungen'}" Icon="/Assets/cd.ico" Width="820" Height="620" MinWidth="600" MinHeight="420" WindowStartupLocation="CenterOwner">
+        Title="{d:T 'Einstellungen'}" Icon="/Assets/cd.ico" Width="900" Height="640" MinWidth="600" MinHeight="420" WindowStartupLocation="CenterOwner">
   <Window.Styles>
     <Style Selector="TabItem"><Setter Property="FontSize" Value="16" /></Style>
     <Style Selector="StackPanel.page"><Setter Property="Spacing" Value="12" /><Setter Property="Margin" Value="4,12,20,12" /></Style>
@@ -60,6 +60,15 @@
           <TextBlock x:Name="PreviewText" TextWrapping="Wrap" />
           <TextBlock Text="{d:T 'Platzhalter'}" FontWeight="SemiBold" />
           <TextBlock x:Name="PlaceholderText" Classes="hint" LineHeight="20" />
+        </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem Header="{d:T 'Bereiche'}">
+        <ScrollViewer><StackPanel Classes="page">
+          <TextBlock Classes="hint" Text="{d:T 'Klassik, Filmmusik und Hörbücher bleiben in derselben Sammlung und lassen sich dort einzeln anzeigen. Auf Wunsch bekommt jeder Bereich einen eigenen Ordner.'}" />
+          <StackPanel x:Name="AreaPanel" Spacing="8" />
+          <TextBlock Text="{d:T 'Vorschau'}" FontWeight="SemiBold" />
+          <TextBlock x:Name="AreaPreview" TextWrapping="Wrap" />
+          <TextBlock Classes="hint" Text="{d:T 'Das gilt für neue Alben. Vorhandene ziehen um, wenn du sie in der Sammlung markierst und unter „Bearbeiten“ speicherst. Vorher siehst du eine Vorschau.'}" />
         </StackPanel></ScrollViewer>
       </TabItem>
       <TabItem Header="{d:T 'Titeldaten'}">

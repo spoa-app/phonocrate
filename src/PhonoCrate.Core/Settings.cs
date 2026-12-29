@@ -39,6 +39,11 @@ public sealed class Settings
     public string FolderPattern { get; set; } = "{albumkuenstler}/{album} ({jahr})";
     public string FilePattern { get; set; } = "{cdnr} - {titel}";
     public string CompilationFilePattern { get; set; } = "{cdnr} - {kuenstler} - {titel}";
+    /// <summary>Eigene Ordner und Namen je Bereich. Was hier fehlt oder ausgeschaltet ist, folgt den Mustern für Musik.</summary>
+    public Dictionary<Area, AreaPlace> AreaPlaces { get; set; } = [];
+    /// <summary>Ordner- und Dateimuster des Bereichs. Null, wenn für ihn die Muster für Musik gelten.</summary>
+    public (string Folder, string File)? PlaceOf(Area area) => AreaPlaces.GetValueOrDefault(area) is { Separate: true } p
+        ? (string.IsNullOrWhiteSpace(p.FolderPattern) ? Areas.DefaultFolder(area) : p.FolderPattern, string.IsNullOrWhiteSpace(p.FilePattern) ? Areas.DefaultFile : p.FilePattern) : null;
     public string InvalidCharReplacement { get; set; } = "_";
     public bool ReplaceSpaces { get; set; }
 
@@ -85,6 +90,12 @@ public sealed class Settings
     public DateTime? LastBackup { get; set; }
     /// <summary>Musikordner eines Players, zum Beispiel des Bluesound Vault.</summary>
     public string PlayerFolder { get; set; } = "";
+
+    // Doppelte in der Sammlung
+    /// <summary>Auch Lieder als doppelt zeigen, die auf mehreren Alben liegen, etwa auf einem Best-of.</summary>
+    public bool DuplicateSongs { get; set; }
+    /// <summary>Dorthin kamen zuletzt aussortierte Fassungen.</summary>
+    public string DuplicateFolder { get; set; } = "";
 
     /// <summary>Kürzel aus <see cref="Texts.Languages"/>. Leer: wie Windows.</summary>
     public string Language { get; set; } = "";
@@ -233,6 +244,7 @@ public sealed class Settings
         ReadOffsetSamples = Math.Clamp(ReadOffsetSamples, -5880, 5880);
         ReadSpeed = Math.Clamp(ReadSpeed, 0, 72);
         if (string.IsNullOrWhiteSpace(FilePattern)) FilePattern = new Settings().FilePattern;
+        AreaPlaces ??= [];
         if (string.IsNullOrWhiteSpace(CompilationFilePattern)) CompilationFilePattern = FilePattern;
         if (string.IsNullOrWhiteSpace(FfmpegPath)) FfmpegPath = FfmpegTool.Automatic;
         if (CoverFileNames.Count == 0) CoverFileName = new Settings().CoverFileName;

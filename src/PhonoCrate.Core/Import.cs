@@ -18,6 +18,9 @@ public sealed class ImportTrack
     public string Album { get; init; } = "";
     public string Year { get; init; } = "";
     public string Genre { get; init; } = "";
+    public string Composer { get; init; } = "";
+    /// <summary>Der Bereich, den dieses Programm früher in die Datei geschrieben hat.</summary>
+    public Area? Area { get; init; }
     public string? ReleaseId { get; init; }
     public string? RecordingId { get; init; }
     public int Number { get; set; }
@@ -164,6 +167,8 @@ public sealed partial class Importer(OnlineData online, Settings settings)
 
     private readonly Lazy<Converter?> _converter = new(() => FfmpegTool.Find(settings.FfmpegPath) is { } path ? new Converter(path) : null);
     private Converter? Converter => _converter.Value;
+    /// <summary>Alles aus den gewählten Ordnern gehört in diesen Bereich. Null: Das Programm erkennt ihn selbst.</summary>
+    public Area? AllArea { get; init; }
     public string Root => Path.GetFullPath(settings.EffectiveTargetFolder);
 
     // ---- Bestandsaufnahme ----
@@ -219,8 +224,12 @@ public sealed partial class Importer(OnlineData online, Settings settings)
             ct.ThrowIfCancellationRequested();
             var rest = folder.OrderBy(t => t.Path, StringComparer.OrdinalIgnoreCase).ToList();
             foreach (var t in rest) t.TargetExtension = AudioFormats.TargetFor(t.Extension, t.Lossless, settings.LossyImport);
-            foreach (var known in FromRecords(folder.Key, rest)) plan.Albums.Add(known);
-            foreach (var group in Split(rest)) plan.Albums.Add(FromTags(folder.Key, group));
+            foreach (var known in FromRecords(folder.Key, rest))
+            {
+                if (AllArea is { } area) known.Album.OwnArea = area;
+                plan.Albums.Add(known);
+            }
+            foreach (var group in Split(rest)) plan.Albums.Add(FromTags(folder.Key, group, AllArea));
         }
         SetDiscCounts(plan.Albums);
     }
@@ -249,11 +258,14 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         if (artist == "" && (title == "" || ImportAlbum.Key(nameTitle).StartsWith(ImportAlbum.Key(title)))) artist = Clean(nameArtist, UnknownArtist());
         if (title == "")
             title = Clean(nameArtist == "" || ImportAlbum.Key(nameArtist) == ImportAlbum.Key(artist) ? nameTitle : $"{nameArtist} - {nameTitle}", UnknownTitle());
+        var album = Clean(tag.Album, UnknownAlbum());
+        // Eine M4B-Datei ohne Album ist meist ein ganzes Buch. Mehrere davon in einem Ordner gehören nicht zusammen.
+        if (extension == ".m4b" && album == "") album = title;
         return new ImportTrack
         {
             Path = path, Title = title, Number = number, Disc = (int)tag.Disc, DiscCount = (int)tag.DiscCount,
-            Artist = artist, AlbumArtist = Clean(string.Join(", ", tag.AlbumArtists), UnknownArtist()), Album = Clean(tag.Album, UnknownAlbum()),
-            Year = tag.Year is >= 1000 and <= 9999 ? tag.Year.ToString() : "", Genre = Clean(tag.FirstGenre),
+            Artist = artist, AlbumArtist = Clean(string.Join(", ", tag.AlbumArtists), UnknownArtist()), Album = album,
+            Year = tag.Year is >= 1000 and <= 9999 ? tag.Year.ToString() : "", Genre = Clean(tag.FirstGenre), Composer = Clean(tag.FirstComposer), Area = Tagger.ReadArea(file),
             ReleaseId = Guid.TryParse(tag.MusicBrainzReleaseId, out _) ? tag.MusicBrainzReleaseId : null,
             RecordingId = Guid.TryParse(tag.MusicBrainzTrackId, out _) ? tag.MusicBrainzTrackId : null,
             Length = length, Lossless = lossless, Bits = bits, Sectors = info != null ? info.IsCdAudio ? (int)(info.Samples / 588) : null : lossless ? CdSectors(properties, length) : null,
@@ -332,19 +344,29 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         }
     }
 
+    /// <summary>„Teil 2“ kommt vor „Teil 10“.</summary>
+    private static readonly Comparer<string> NaturalOrder = Comparer<string>.Create((a, b) => StringComparer.OrdinalIgnoreCase.Compare(Padded(a), Padded(b)));
+    private static string Padded(string text) => Digits().Replace(text, m => m.Value.PadLeft(9, '0'));
+    [GeneratedRegex(@"\d+")] private static partial Regex Digits();
+
     private static bool Numbered(List<ImportTrack> tracks) => tracks.All(t => t.Number > 0) && tracks.Select(t => t.Number).Distinct().Count() == tracks.Count;
 
-    private static ImportAlbum FromTags(string folder, List<ImportTrack> tracks)
+    private static ImportAlbum FromTags(string folder, List<ImportTrack> tracks, Area? area = null)
     {
+        area ??= tracks.All(t => t.Extension == ".m4b") ? Area.Audiobook : tracks.Select(t => t.Area).Distinct().ToList() is [{ } same] ? same : null;
+        var book = (area ?? Areas.OfGenre(Most(tracks.Select(t => t.Genre)))) == Area.Audiobook;
         var problems = new List<string>();
         var renumbered = tracks.Any(t => t.Number == 0) || tracks.Select(t => t.Number).Distinct().Count() < tracks.Count;
         if (renumbered)
         {
-            problems.Add(T("Titelnummern fehlen oder sind doppelt"));
+            // Hörbücher sind oft nicht nummeriert, dann gilt die Reihenfolge der Dateinamen.
+            if (!book) problems.Add(T("Titelnummern fehlen oder sind doppelt"));
+            tracks = [.. tracks.OrderBy(t => t.Path, NaturalOrder)];
             for (var i = 0; i < tracks.Count; i++) tracks[i].Number = i + 1;
         }
         tracks = tracks.OrderBy(t => t.Number).ToList();
         var (title, number, count) = OnlineData.SplitDisc(Most(tracks.Select(t => t.Album)));
+        if (book && title == "") title = tracks.Count == 1 && tracks[0].Title != "" ? tracks[0].Title : Path.GetFileName(folder);
         var disc = tracks[0].Disc;
         if (disc == 0) disc = number > 0 ? number : DiscFolder().Match(Path.GetFileName(folder)) is { Success: true } m ? int.Parse(m.Groups[1].Value) : 1;
         disc = Math.Clamp(disc, 1, 99);
@@ -368,7 +390,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
             State = problems.Count > 0 ? ImportState.Unclear : ImportState.Ready, Note = string.Join(", ", problems),
             Album = new AlbumInfo
             {
-                Artist = artist, Title = title, Year = Most(tracks.Select(t => t.Year)), Genre = Most(tracks.Select(t => t.Genre)),
+                Artist = artist, Title = title, Year = Most(tracks.Select(t => t.Year)), Genre = Most(tracks.Select(t => t.Genre)), OwnArea = area, Composer = Most(tracks.Select(t => t.Composer)) is { Length: > 0 } composer ? composer : null,
                 DiscNumber = disc, DiscCount = Math.Clamp(Math.Max(Math.Max(tracks.Max(t => t.DiscCount), count), disc), 1, 99),
                 ReleaseId = tracks.Select(t => t.ReleaseId).Distinct().ToList() is [{ } id] ? id : null, Source = T("Tags der alten Dateien"),
                 Tracks = tracks.Select(t => new TrackInfo { Number = t.Number, Title = t.Title, Artist = t.Artist != "" ? t.Artist : artist, RecordingId = t.RecordingId }).ToList(),
@@ -446,7 +468,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
     /// <summary>Ein Ordner voller einzelner Lieder ist kein Album. Jedes Lied kommt dorthin, wo es hingehört.</summary>
     private async Task SortLooseAsync(ImportPlan plan, bool search, IProgress<string>? progress, CancellationToken ct)
     {
-        var open = plan.Albums.Where(a => a is { RecordPath: null, State: ImportState.Unclear } && (a.Renumbered || a.Album.Title == "" && (a.Missing.Count > 0 || a.Tracks.Count < 5))).ToList();
+        var open = plan.Albums.Where(a => a is { RecordPath: null, State: ImportState.Unclear, Album.IsAudiobook: false } && (a.Renumbered || a.Album.Title == "" && (a.Missing.Count > 0 || a.Tracks.Count < 5))).ToList();
         var total = open.Sum(a => a.Tracks.Count(t => t.Album != ""));
         var n = 0;
         foreach (var a in open)
@@ -671,6 +693,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
     private static AlbumInfo Unknown(ImportAlbum a)
     {
         var album = AlbumInfo.Unknown(a.Toc);
+        album.OwnArea = a.Album.OwnArea;
         foreach (var t in album.Tracks)
             if (a.Tracks.First(x => x.Number == t.Number).Title is { Length: > 0 } title) t.Title = title;
         return album;

@@ -1,4 +1,4 @@
-# PhonoCrate 0.21.0
+# PhonoCrate 0.22.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -60,7 +60,7 @@ Le bouton **Collection** montre tous les CD du dossier de la collection. La rech
 
 - **Sans pochette :** il n'y a d'image ni dans le dossier ni dans la musique.
 - **Incomplets :** des fichiers musicaux manquent.
-- **En double :** le même CD ou le même album est présent plusieurs fois. Le programme n'en supprime aucun.
+- **En double :** le même CD ou le même album est présent plusieurs fois. C'est toi qui décides de leur sort, voir plus bas.
 - **Sans année**, **Sans genre :** l'indication manque à l'album.
 - **Sans données :** l'artiste et les titres manquent encore.
 - **Lecture incertaine :** au moins un titre n'a pas pu être lu de façon fiable ou diffère de toutes les copies connues.
@@ -81,6 +81,23 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 
 **CD en double :** si tu insères un CD déjà entièrement enregistré, tu entends un son d'avertissement et le programme indique où il se trouve. Il n'est pas relu. Pour le relire quand même, règle « Fichier déjà présent » sur « Remplacer » dans les réglages.
 
+## Comparer les doublons
+
+**Comparer les doublons** dans la fenêtre **Collection** montre côte à côte les CD, albums et chansons présents plusieurs fois, avec le dossier, la taille, le format et la qualité. Quand la différence est nette, un conseil est indiqué. Rien n'est sélectionné : tu décides pour chaque version si elle reste, déménage ou est supprimée. Une version reste toujours dans la collection, et le programme vérifie d'abord qu'elle est bien là.
+
+- **Déplacer :** la version va dans un dossier de ton choix en dehors de la collection.
+- **Supprimer :** les fichiers vont dans la corbeille. Sur les clés USB, ils sont perdus définitivement. Sur les lecteurs réseau, on peut seulement déplacer.
+
+Une chanson présente sur un album et sur un best of ne compte pas comme doublon. Pour voir aussi ces chansons, coche **Montrer aussi les chansons présentes sur plusieurs albums, par exemple sur un best of**. Si tu en supprimes une, l'album n'est plus complet ; le programme le signale. Ce qui a été fait est noté sous `PhonoCrate-Protokolle`.
+
+## Classique, musique de film et livres audio
+
+Le programme classe les albums dans les domaines **Musique**, **Classique**, **Musique de film** et **Livres audio**. Il se fie au genre, pour les CD aussi à MusicBrainz, et compte les fichiers M4B parmi les livres audio. Tout reste dans une seule collection, où tu peux afficher un domaine seul. Si le programme se trompe, change le **Domaine** dans la fenêtre principale ou sous **Modifier**, aussi pour plusieurs albums à la fois. Le genre reste tel quel.
+
+**Dossiers à part :** par défaut, tous les domaines partagent les mêmes dossiers. Sous Réglages, **Domaines**, tu donnes à chaque domaine le sien, par exemple `Classique/{komponist}/{album}`. Il se trouve dans la collection. Cela vaut pour les nouveaux albums. Les autres déménagent quand tu les sélectionnes et les enregistres sous **Modifier** ; tu vois d'abord un aperçu.
+
+**Les livres audio** s'importent comme l'ancienne musique. Les fichiers M4B restent inchangés et gardent leurs chapitres. S'il manque des numéros de titre, l'ordre des noms de fichiers compte. Les listes de lecture remplies par des règles ne contiennent des livres audio que si tu indiques leur genre.
+
 ## Modifier les tags et les pochettes
 
 Sélectionne un album dans la **Collection**, ou plusieurs avec Ctrl et Maj, et clique sur **Modifier**. Cela marche aussi avec des titres isolés si tu passes en haut à **Titres seuls**.
@@ -93,7 +110,7 @@ Sélectionne un album dans la **Collection**, ou plusieurs avec Ctrl et Maj, et 
 
 **Aperçu** montre chaque modification avec l'ancienne et la nouvelle valeur, et les anciens et nouveaux noms de fichiers. Seul **Enregistrer** les écrit. Un tableau des modifications se trouve ensuite dans la collection, sous `PhonoCrate-Protokolle`.
 
-L'album, l'année, le genre et la pochette valent toujours pour un album entier, pas pour des titres isolés. Le programme laisse les autres tags inchangés, par exemple le compositeur ou le commentaire. Pour cela, il y a Mp3tag.
+L'album, l'année, le genre, le compositeur, le domaine et la pochette valent toujours pour un album entier, pas pour des titres isolés. Le programme laisse les autres tags inchangés, par exemple le commentaire. Pour cela, il y a Mp3tag.
 
 ## Listes de lecture
 
@@ -175,10 +192,11 @@ Les anciens dossiers restent tels quels tant que tu n'actives pas **Supprimer la
 | WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, vérifié bit par bit |
 | DSF (DSD) | FLAC en 88,2 kHz et 24 bits |
 | M4A, OGG, WMA | inchangé, ou MP3 si tu le souhaites |
+| M4B (livre audio) | inchangé, avec les chapitres |
 | AAC | M4A sans réencodage, ou MP3 si tu le souhaites |
 | Opus, Musepack | MP3 |
 
-Garder M4A, OGG et WMA donne un meilleur son, car chaque nouvelle conversion coûte de la qualité. C'est le programme gratuit ffmpeg qui convertit. S'il manque, un bouton de téléchargement apparaît. Le K-Lite Codec Pack ne remplace pas ffmpeg : il est prévu pour la lecture. Les deux fonctionnent côte à côte. Les fichiers protégés (M4P), les livres audio (M4B) et les formats rares comme DFF sont seulement comptés dans l'aperçu.
+Garder M4A, OGG et WMA donne un meilleur son, car chaque nouvelle conversion coûte de la qualité. C'est le programme gratuit ffmpeg qui convertit. S'il manque, un bouton de téléchargement apparaît. Le K-Lite Codec Pack ne remplace pas ffmpeg : il est prévu pour la lecture. Les deux fonctionnent côte à côte. Les fichiers protégés (M4P) et les formats rares comme DFF sont seulement comptés dans l'aperçu.
 
 Pour les copies FLAC complètes, le programme reconnaît le CD à la durée des titres. Si tu l'insères plus tard, il sait que tu l'as déjà. **Vérifier la copie** fonctionne aussi avec ces albums.
 
@@ -242,6 +260,7 @@ Paramètres pour les dossiers et les noms de fichiers :
 | `{titel}`, `{kuenstler}` | Titre et artiste du morceau |
 | `{albumkuenstler}`, `{album}` | Artiste et nom de l'album |
 | `{jahr}`, `{genre}` | Année, genre |
+| `{komponist}` | Compositeur, sinon artiste de l'album |
 | `{cd}`, `{cds}` | Numéro du CD, nombre de CD |
 | `{cdordner}` | « CD 1 » s'il y a plusieurs CD, sinon vide |
 | `{format}` | FLAC ou MP3 |

@@ -1,4 +1,4 @@
-# PhonoCrate 0.21.0
+# PhonoCrate 0.22.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -60,7 +60,7 @@ Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet a
 
 - **Ohne Cover:** Weder im Ordner noch in der Musik steckt ein Bild.
 - **Unvollständig:** Es fehlen Musikdateien.
-- **Doppelt:** Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Das Programm löscht keine davon.
+- **Doppelt:** Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Was mit ihnen geschieht, entscheidest du, siehe unten.
 - **Ohne Jahr**, **Ohne Genre:** Die Angabe fehlt beim Album.
 - **Ohne Titeldaten:** Künstler und Titel fehlen noch.
 - **Unsicher gelesen:** Mindestens ein Titel ließ sich nicht sicher lesen oder weicht von allen bekannten Kopien ab.
@@ -81,6 +81,23 @@ Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt d
 
 **Doppelte CDs:** Legst du eine CD ein, die schon vollständig gespeichert ist, kommt ein Warnton, und das Programm sagt dir, wo sie liegt. Sie wird nicht noch einmal gelesen. Willst du sie trotzdem neu einlesen, stell in den Einstellungen „Datei schon vorhanden“ auf „Überschreiben“.
 
+## Doppelte vergleichen
+
+**Doppelte vergleichen** im Fenster **Sammlung** zeigt mehrfach gespeicherte CDs, Alben und Lieder nebeneinander, mit Ordner, Größe, Format und Qualität. Wo es einen klaren Unterschied gibt, steht eine Empfehlung dabei. Ausgewählt ist nichts: Du legst für jede Fassung fest, ob sie bleibt, umzieht oder gelöscht wird. Eine Fassung bleibt immer in der Sammlung, und das Programm sieht vorher nach, ob sie wirklich da ist.
+
+- **Verschieben:** Die Fassung kommt in einen Ordner deiner Wahl außerhalb der Sammlung.
+- **Löschen:** Die Dateien kommen in den Papierkorb. Auf USB-Sticks sind sie endgültig weg. Auf Netzlaufwerken geht nur Verschieben.
+
+Ein Lied, das auf einem Album und auf einem Best-of liegt, gilt nicht als doppelt. Willst du auch solche Lieder sehen, setz den Haken bei **Auch Lieder zeigen, die auf mehreren Alben liegen, etwa auf einem Best-of**. Löschst du dort eines, ist das Album danach nicht mehr vollständig; das Programm weist darauf hin. Was geschehen ist, steht unter `PhonoCrate-Protokolle`.
+
+## Klassik, Filmmusik und Hörbücher
+
+Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik** und **Hörbücher** ein. Es richtet sich nach dem Genre, bei CDs auch nach MusicBrainz, und zählt M4B-Dateien zu den Hörbüchern. Alles bleibt in einer Sammlung, dort zeigst du einen Bereich allein an. Liegt das Programm falsch, änderst du den **Bereich** im Hauptfenster oder unter **Bearbeiten**, auch für mehrere Alben auf einmal. Das Genre bleibt dabei, wie es ist.
+
+**Eigene Ordner:** Ab Werk liegen alle Bereiche in denselben Ordnern. Unter Einstellungen, **Bereiche**, gibst du jedem Bereich einen eigenen, zum Beispiel `Klassik/{komponist}/{album}`. Er liegt innerhalb der Sammlung. Das gilt für neue Alben. Vorhandene ziehen um, wenn du sie markierst und unter **Bearbeiten** speicherst, vorher siehst du eine Vorschau.
+
+**Hörbücher** übernimmst du wie alte Musik. M4B-Dateien bleiben unverändert und behalten ihre Kapitel. Fehlen Titelnummern, gilt die Reihenfolge der Dateinamen. In Wiedergabelisten nach Regeln kommen Hörbücher nur, wenn du ihr Genre angibst.
+
 ## Tags und Cover bearbeiten
 
 Markiere in der **Sammlung** ein Album oder mit Strg und Umschalt mehrere und klick auf **Bearbeiten**. Das geht auch mit einzelnen Titeln, wenn du oben auf **Einzelne Titel** umschaltest.
@@ -93,7 +110,7 @@ Markiere in der **Sammlung** ein Album oder mit Strg und Umschalt mehrere und kl
 
 **Vorschau** zeigt jede Änderung mit altem und neuem Wert und alten und neuen Dateinamen. Erst **Speichern** schreibt sie. Was geändert wurde, steht danach als Tabelle in der Sammlung unter `PhonoCrate-Protokolle`.
 
-Album, Jahr, Genre und Cover gelten immer für ein ganzes Album, nicht für einzelne Titel. Andere Tags, etwa Komponist oder Kommentar, lässt das Programm unverändert. Dafür gibt es Mp3tag.
+Album, Jahr, Genre, Komponist, Bereich und Cover gelten immer für ein ganzes Album, nicht für einzelne Titel. Andere Tags, etwa den Kommentar, lässt das Programm unverändert. Dafür gibt es Mp3tag.
 
 ## Wiedergabelisten
 
@@ -175,10 +192,11 @@ Die alten Ordner bleiben, wie sie sind, solange du **Quelle nach dem Kopieren l�
 | WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, auf das Bit genau geprüft |
 | DSF (DSD) | FLAC mit 88,2 kHz und 24 Bit |
 | M4A, OGG, WMA | unverändert, oder auf Wunsch MP3 |
+| M4B (Hörbuch) | unverändert, mit Kapiteln |
 | AAC | M4A ohne neues Kodieren, oder auf Wunsch MP3 |
 | Opus, Musepack | MP3 |
 
-M4A, OGG und WMA zu behalten klingt besser, denn jedes weitere Umwandeln kostet Qualität. Zum Umwandeln dient das kostenlose ffmpeg. Fehlt es, erscheint ein Knopf zum Herunterladen. Das K-Lite Codec Pack ersetzt ffmpeg nicht: Es ist für die Wiedergabe in Playern gedacht. Beides verträgt sich nebeneinander. Kopiergeschützte Dateien (M4P), Hörbücher (M4B) und seltene Formate wie DFF zählt die Vorschau nur.
+M4A, OGG und WMA zu behalten klingt besser, denn jedes weitere Umwandeln kostet Qualität. Zum Umwandeln dient das kostenlose ffmpeg. Fehlt es, erscheint ein Knopf zum Herunterladen. Das K-Lite Codec Pack ersetzt ffmpeg nicht: Es ist für die Wiedergabe in Playern gedacht. Beides verträgt sich nebeneinander. Kopiergeschützte Dateien (M4P) und seltene Formate wie DFF zählt die Vorschau nur.
 
 Bei vollständigen FLAC-Kopien erkennt das Programm die CD an den Titellängen. Legst du sie später ein, weiß es, dass du sie schon hast. Auch **Kopie prüfen** geht mit diesen Alben.
 
@@ -242,6 +260,7 @@ Platzhalter für Ordner und Dateinamen:
 | `{titel}`, `{kuenstler}` | Titel und Künstler des Stücks |
 | `{albumkuenstler}`, `{album}` | Künstler und Name des Albums |
 | `{jahr}`, `{genre}` | Jahr, Genre |
+| `{komponist}` | Komponist, sonst Künstler des Albums |
 | `{cd}`, `{cds}` | Nummer der CD, Anzahl der CDs |
 | `{cdordner}` | „CD 1“ bei mehreren CDs, sonst leer |
 | `{format}` | FLAC oder MP3 |

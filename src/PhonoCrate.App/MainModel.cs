@@ -170,6 +170,7 @@ public sealed class MainModel : Observable
             Hint(T($"Der Ordner der Sammlung antwortet nicht: {root}. Ist das Laufwerk verbunden?"));
         var (found, ripped) = await search;
         if (root != Settings.EffectiveCollectionFolder || rips != Settings.EffectiveTargetFolder) return;
+        found.CountSongs = Settings.DuplicateSongs;
         (Collection, Ripped) = (found, ripped);
         if (found.Offline) Hint(T($"Der Ordner der Sammlung ist nicht erreichbar: {root}. Es gilt der letzte bekannte Stand."));
         else if (_databaseProblem != "") Hint(_databaseProblem);
@@ -259,7 +260,7 @@ public sealed class MainModel : Observable
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return T($"Einstellung nicht gespeichert: {e.Message}"); }
     }
 
-    public Importer CreateImporter() => new(_online, Settings.ForCollection());
+    public Importer CreateImporter(Area? area) => new(_online, Settings.ForCollection()) { AllArea = area };
 
     /// <summary>Ein altes Album ist kopiert. Ohne Titeldaten kommt es auf die Liste zum Nacharbeiten.</summary>
     public void OnImported(Importer.Copied c)
@@ -346,7 +347,23 @@ public sealed class MainModel : Observable
     public string Year { get => _year; set => Set(ref _year, value); }
     public string DiscNumber { get => _discNumber; set => Set(ref _discNumber, value); }
     public string DiscCount { get => _discCount; set => Set(ref _discCount, value); }
-    public string Genre { get => _genre; set => Set(ref _genre, value); }
+    public string Genre
+    {
+        get => _genre;
+        set
+        {
+            // Solange niemand den Bereich von Hand anders gewählt hat, entscheidet das Genre.
+            var follows = AreaIndex == (int)Areas.OfGenre(_genre);
+            Set(ref _genre, value);
+            if (follows) AreaIndex = (int)Areas.OfGenre(value);
+        }
+    }
+    private int _area;
+    public int AreaIndex { get => _area; set { if (value >= 0) { Set(ref _area, value); Changed(nameof(IsClassical)); } } }
+    public bool IsClassical => _area == (int)Area.Classical;
+    public string[] AreaNames { get; } = [.. Areas.All.Select(Areas.NameOf)];
+    private string _composer = "";
+    public string Composer { get => _composer; set => Set(ref _composer, value); }
     public Bitmap? CoverImage { get => _coverImage; private set { Set(ref _coverImage, value); Changed(nameof(NoCover)); } }
     public bool NoCover => _coverImage == null;
     public bool Busy
@@ -537,6 +554,7 @@ public sealed class MainModel : Observable
         _selected = null;
         Changed(nameof(SelectedAlbum));
         Artist = Title = Year = Genre = DiscText = "";
+        (AreaIndex, Composer) = (0, "");
         DiscNumber = DiscCount = "1";
         DiscChanged();
     }
@@ -813,7 +831,7 @@ public sealed class MainModel : Observable
 
     private void Show(AlbumInfo a)
     {
-        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre;
+        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; AreaIndex = (int)a.Area; Composer = a.Composer ?? "";
         DiscNumber = a.DiscNumber.ToString(); DiscCount = a.DiscCount.ToString();
         foreach (var row in Tracks)
         {
@@ -865,7 +883,7 @@ public sealed class MainModel : Observable
         }
         var album = new AlbumInfo
         {
-            Artist = Artist.Trim(), Title = Title.Trim(), Year = Year.Trim(), Genre = Genre.Trim(),
+            Artist = Artist.Trim(), Title = Title.Trim(), Year = Year.Trim(), Genre = Genre.Trim(), OwnArea = AreaIndex == (int)Areas.OfGenre(Genre) ? null : (Area)AreaIndex, Composer = Composer.Trim() is { Length: > 0 } composer ? composer : null,
             DiscNumber = number, DiscCount = Math.Max(number, count),
             ReleaseId = _selected?.ReleaseId, ReleaseGroupId = _selected?.ReleaseGroupId, Numbering = _storedNumbering ?? (Numbering)NumberingIndex, Source = _selected?.Source ?? T("von Hand eingetragen"),
             Tracks = Tracks.Select(t => new TrackInfo { Number = t.Number, OwnNumber = t.OwnNumber, Title = t.Title.Trim(), Artist = t.Artist.Trim(), RecordingId = t.RecordingId }).ToList(),
@@ -989,6 +1007,30 @@ public sealed class MainModel : Observable
         }
         finally { Busy = false; }
         return problems;
+    }
+
+    /// <summary>Stellt um, ob ein Lied auf zwei Alben als doppelt gilt, auch für die Prüfung in der Sammlung.</summary>
+    public void CountDuplicateSongs(bool count)
+    {
+        if (Change(s => s.DuplicateSongs = count) is { Length: > 0 } problem) Status = problem;
+        if (Collection != null) Collection.CountSongs = count;
+        CollectionChanged?.Invoke();
+    }
+
+    /// <summary>Verschiebt und löscht die ausgewählten Fassungen und bringt Sammlung und Wiedergabelisten auf den neuen Stand.</summary>
+    public async Task<DuplicateResult> CleanDuplicatesAsync(IReadOnlyList<DuplicateGroup> groups, string target, IProgress<(string, double)> progress, CancellationToken ct)
+    {
+        Busy = true;
+        try
+        {
+            Change(s => s.DuplicateFolder = target);
+            var settings = Settings.Clone();
+            var result = await Task.Run(() => Duplicates.Apply(groups, settings.EffectiveCollectionFolder, target, settings, progress, ct), CancellationToken.None);
+            await UpdateCollectionAsync([.. result.Touched.Distinct(StringComparer.OrdinalIgnoreCase)]);
+            if (_recordPath != null && result.Touched.Contains(_recordPath, StringComparer.OrdinalIgnoreCase)) { Clear(); Status = IdleText(); }
+            return result;
+        }
+        finally { Busy = false; }
     }
 
     private void OnProgress(Progress p)

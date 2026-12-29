@@ -14,7 +14,7 @@ public enum QualityGrade { Weak, Good, VeryGood, Lossless, Confirmed }
 public sealed record Quality(string Format, bool Lossless, int Bitrate, int SampleRate, int Bits, int Channels, bool Confirmed)
 {
     /// <summary>Ab dieser Bitrate ist bei Stereo kaum noch ein Unterschied zum Original zu hören. Neuere Verfahren brauchen weniger.</summary>
-    private int Transparent => Format switch { "OPUS" => 130, "M4A" or "AAC" or "OGG" => 180, _ => 220 };
+    private int Transparent => Format switch { "OPUS" => 130, "M4A" or "M4B" or "AAC" or "OGG" => 180, _ => 220 };
 
     /// <summary>Bitrate im Verhältnis zu dem, was dieses Format für sehr guten Klang braucht. Macht verschiedene Formate vergleichbar.</summary>
     private double Score => Bitrate * (Channels == 1 ? 1.7 : 1) / Transparent * (SampleRate is > 0 and < 32000 ? 0.5 : 1);
