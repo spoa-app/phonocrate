@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "I na dat anc nagina versiun finida.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " La glista è en la collecziun sut «{0}».",
  "Lizenz und Quellcode": "Licenza e code da funtauna",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate è software liber sut la EUPL 1.2, senza garanzia. Ti dastgas al duvrar, dar vinavant e midar.",
  "Projekt auf GitHub öffnen": "Avrir il project sin GitHub",
  "ersetzt": "remplazzà",
  "Bearbeiten": "Modifitgar",
@@ -960,6 +959,8 @@
  "Hörbücher": "Cudeschs auditivs",
  "Musik": "Musica",
  "Komponist, sonst Künstler des Albums": "Cumponist, uschiglio artist da l'album",
+ "Dateimanager": "Administratur da datotecas",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate è open source sut la EUPL 1.2. Ti dastgas l'utilisar, midar e dar vinavant libramain en il rom da questa licenza. L'utilisaziun è sin atgna ristga. I na dat nagina garanzia, e la responsabladad è exclusa, uschenavant che la lescha lubescha quai.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Ti has la versiun {0}. Novas versiuns vegnan sur il Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Tschertgar in ffmpeg pli nov cun avrir ils parameters",
  "Autostart in den Windows-Einstellungen ändern": "Midar l'autostart en ils parameters da Windows"

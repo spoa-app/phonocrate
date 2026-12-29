@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Valmista versiota ei vielä ole.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Lista on kokoelmassa kohdassa ”{0}”.",
  "Lizenz und Quellcode": "Lisenssi ja lähdekoodi",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate on vapaa ohjelma lisenssillä EUPL 1.2, ilman takuuta. Saat käyttää, jakaa ja muuttaa sitä.",
  "Projekt auf GitHub öffnen": "Avaa projekti GitHubissa",
  "ersetzt": "korvattu",
  "Bearbeiten": "Muokkaa",
@@ -960,6 +959,8 @@
  "Hörbücher": "Äänikirjat",
  "Musik": "Musiikki",
  "Komponist, sonst Künstler des Albums": "Säveltäjä, muuten albumin esittäjä",
+ "Dateimanager": "Tiedostonhallinta",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate on avointa lähdekoodia EUPL 1.2 -lisenssillä. Saat käyttää, muuttaa ja jakaa sitä vapaasti lisenssin puitteissa. Käyttö tapahtuu omalla vastuulla. Takuuta ei ole, ja vastuu on suljettu pois lain sallimissa rajoissa.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sinulla on versio {0}. Uudet versiot tulevat Microsoft Storen kautta.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Etsi uudempi ffmpeg, kun asetukset avataan",
  "Autostart in den Windows-Einstellungen ändern": "Muuta automaattista käynnistystä Windowsin asetuksissa"

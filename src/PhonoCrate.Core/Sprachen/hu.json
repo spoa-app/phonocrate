@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Még nincs kész verzió.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " A lista a gyűjteményben a(z) „{0}” alatt van.",
  "Lizenz und Quellcode": "Licenc és forráskód",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "A PhonoCrate szabad szoftver az EUPL 1.2 licenc alatt, garancia nélkül. Használhatod, továbbadhatod és módosíthatod.",
  "Projekt auf GitHub öffnen": "A projekt megnyitása a GitHubon",
  "ersetzt": "lecserélve",
  "Bearbeiten": "Szerkesztés",
@@ -960,6 +959,8 @@
  "Hörbücher": "Hangoskönyvek",
  "Musik": "Zene",
  "Komponist, sonst Künstler des Albums": "Zeneszerző, különben az album előadója",
+ "Dateimanager": "Fájlkezelő",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "A PhonoCrate nyílt forráskódú, EUPL 1.2 licenccel. A licenc keretein belül szabadon használhatod, módosíthatod és továbbadhatod. A használat saját felelősségre történik. Nincs garancia, és a felelősség kizárt, amennyire a törvény engedi.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "A {0} verziót használod. Az új verziók a Microsoft Store-ból érkeznek.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Újabb ffmpeg keresése a beállítások megnyitásakor",
  "Autostart in den Windows-Einstellungen ändern": "Automatikus indítás módosítása a Windows beállításaiban"

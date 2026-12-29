@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Es git nonig e fertigi Version.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " D Lischte isch i de Sammlig under «{0}».",
  "Lizenz und Quellcode": "Lizänz und Quellcode",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate isch freii Software under de EUPL 1.2, ohni Gwährleischtig. Du törfsch s bruuche, wiitergää und ändere.",
  "Projekt auf GitHub öffnen": "Projekt uf GitHub uftue",
  "ersetzt": "ersetzt",
  "Bearbeiten": "Bearbeite",
@@ -960,6 +959,8 @@
  "Hörbücher": "Hörbüecher",
  "Musik": "Musig",
  "Komponist, sonst Künstler des Albums": "Komponischt, suscht Künschtler vom Album",
+ "Dateimanager": "Dateimanager",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate isch Open Source under de EUPL 1.2. Du törfsch es im Rahme vo dere Lizänz frei bruuche, verändere und wiitergee. D Nutzig gschiet uf eigeti Gfahr. Es git kei Garantie, und d Haftig isch uusgschlosse, sowiit s Gsetz es erlaubt.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du häsch d Version {0}. Neui Versione chömed über de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Bim Uftue vo de Iistellige nach eme neuere ffmpeg sueche",
  "Autostart in den Windows-Einstellungen ändern": "Autostart i de Windows-Iistellige ändere"

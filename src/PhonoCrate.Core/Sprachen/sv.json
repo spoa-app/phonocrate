@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Det finns ingen färdig version än.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Listan finns i samlingen under ”{0}”.",
  "Lizenz und Quellcode": "Licens och källkod",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate är fri programvara under EUPL 1.2, utan garanti. Du får använda, dela och ändra det.",
  "Projekt auf GitHub öffnen": "Öppna projektet på GitHub",
  "ersetzt": "ersatt",
  "Bearbeiten": "Redigera",
@@ -960,6 +959,8 @@
  "Hörbücher": "Ljudböcker",
  "Musik": "Musik",
  "Komponist, sonst Künstler des Albums": "Kompositör, annars albumartist",
+ "Dateimanager": "Filhanterare",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate är öppen källkod under EUPL 1.2. Du får fritt använda, ändra och dela det inom ramen för licensen. Användning sker på egen risk. Det finns ingen garanti, och ansvar är uteslutet så långt lagen tillåter.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du har version {0}. Nya versioner kommer via Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Sök efter en nyare ffmpeg när inställningarna öppnas",
  "Autostart in den Windows-Einstellungen ändern": "Ändra automatisk start i Windows-inställningarna"

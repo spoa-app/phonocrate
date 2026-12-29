@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Još nema gotove verzije.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Popis je u zbirci pod „{0}”.",
  "Lizenz und Quellcode": "Licenca i izvorni kod",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate je slobodan softver pod licencom EUPL 1.2, bez jamstva. Smiješ ga koristiti, dijeliti i mijenjati.",
  "Projekt auf GitHub öffnen": "Otvori projekt na GitHubu",
  "ersetzt": "zamijenjeno",
  "Bearbeiten": "Uredi",
@@ -960,6 +959,8 @@
  "Hörbücher": "Audioknjige",
  "Musik": "Glazba",
  "Komponist, sonst Künstler des Albums": "Skladatelj, inače izvođač albuma",
+ "Dateimanager": "Upravitelj datoteka",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate je otvorenog koda pod licencom EUPL 1.2. U okviru te licence smiješ ga slobodno koristiti, mijenjati i dijeliti. Korištenje je na vlastitu odgovornost. Nema jamstva, a odgovornost je isključena koliko to zakon dopušta.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Imaš verziju {0}. Nove verzije dolaze putem trgovine Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Pri otvaranju postavki potraži noviji ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Promijeni automatsko pokretanje u postavkama sustava Windows"

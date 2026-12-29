@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "لا يوجد إصدار جاهز بعد.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " القائمة موجودة في المجموعة تحت «{0}».",
  "Lizenz und Quellcode": "الرخصة والشيفرة المصدرية",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate برنامج حر برخصة EUPL 1.2، دون ضمان. يحق لك استخدامه ومشاركته وتعديله.",
  "Projekt auf GitHub öffnen": "فتح المشروع على GitHub",
  "ersetzt": "استُبدل",
  "Bearbeiten": "تحرير",
@@ -960,6 +959,8 @@
  "Hörbücher": "الكتب الصوتية",
  "Musik": "موسيقى",
  "Komponist, sonst Künstler des Albums": "الملحّن، وإلا فنان الألبوم",
+ "Dateimanager": "مدير الملفات",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate برنامج مفتوح المصدر برخصة EUPL 1.2. يحق لك استخدامه وتعديله ومشاركته بحرية في إطار هذه الرخصة. الاستخدام على مسؤوليتك الخاصة. لا يوجد ضمان، والمسؤولية مستبعدة بقدر ما يسمح به القانون.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "لديك الإصدار {0}. تصل الإصدارات الجديدة عبر Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "البحث عن إصدار أحدث من ffmpeg عند فتح الإعدادات",
  "Autostart in den Windows-Einstellungen ändern": "تغيير التشغيل التلقائي في إعدادات Windows"

@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Għad m'hemm l-ebda verżjoni lesta.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Il-lista tinsab fil-kollezzjoni taħt “{0}”.",
  "Lizenz und Quellcode": "Liċenzja u kodiċi sors",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate huwa softwer ħieles taħt l-EUPL 1.2, mingħajr garanzija. Tista' tużah, taqsmu u tibdlu.",
  "Projekt auf GitHub öffnen": "Iftaħ il-proġett fuq GitHub",
  "ersetzt": "mibdul",
  "Bearbeiten": "Editja",
@@ -960,6 +959,8 @@
  "Hörbücher": "Awdjokotba",
  "Musik": "Mużika",
  "Komponist, sonst Künstler des Albums": "Kompożitur, inkella l-artist tal-album",
+ "Dateimanager": "Maniġer tal-fajls",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate huwa open source taħt l-EUPL 1.2. Tista' tużah, tibdlu u taqsmu liberament skont din il-liċenzja. L-użu huwa għar-riskju tiegħek. M'hemm l-ebda garanzija, u r-responsabbiltà hija eskluża safejn tippermetti l-liġi.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Għandek il-verżjoni {0}. Verżjonijiet ġodda jaslu permezz tal-Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Fittex ffmpeg aktar ġdid meta tiftaħ is-settings",
  "Autostart in den Windows-Einstellungen ändern": "Ibdel il-bidu awtomatiku fis-settings tal-Windows"

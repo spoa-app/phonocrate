@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Δεν υπάρχει ακόμη έτοιμη έκδοση.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Η λίστα είναι στη συλλογή, στο «{0}».",
  "Lizenz und Quellcode": "Άδεια και πηγαίος κώδικας",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "Το PhonoCrate είναι ελεύθερο λογισμικό με άδεια EUPL 1.2, χωρίς εγγύηση. Μπορείς να το χρησιμοποιείς, να το μοιράζεσαι και να το αλλάζεις.",
  "Projekt auf GitHub öffnen": "Άνοιγμα του έργου στο GitHub",
  "ersetzt": "αντικαταστάθηκε",
  "Bearbeiten": "Επεξεργασία",
@@ -960,6 +959,8 @@
  "Hörbücher": "Ηχητικά βιβλία",
  "Musik": "Μουσική",
  "Komponist, sonst Künstler des Albums": "Συνθέτης, αλλιώς καλλιτέχνης του άλμπουμ",
+ "Dateimanager": "Διαχείριση αρχείων",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "Το PhonoCrate είναι ανοιχτού κώδικα με άδεια EUPL 1.2. Στο πλαίσιο της άδειας μπορείς ελεύθερα να το χρησιμοποιείς, να το αλλάζεις και να το μοιράζεσαι. Η χρήση γίνεται με δική σου ευθύνη. Δεν υπάρχει εγγύηση και η ευθύνη αποκλείεται όσο το επιτρέπει ο νόμος.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Έχεις την έκδοση {0}. Οι νέες εκδόσεις έρχονται μέσω του Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Αναζήτηση νεότερου ffmpeg στο άνοιγμα των ρυθμίσεων",
  "Autostart in den Windows-Einstellungen ändern": "Αλλαγή αυτόματης εκκίνησης στις ρυθμίσεις των Windows"

@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Henüz hazır bir sürüm yok.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Liste koleksiyonda “{0}” altında duruyor.",
  "Lizenz und Quellcode": "Lisans ve kaynak kodu",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate, EUPL 1.2 altında garantisiz özgür yazılımdır. Kullanabilir, paylaşabilir ve değiştirebilirsin.",
  "Projekt auf GitHub öffnen": "Projeyi GitHub’da aç",
  "ersetzt": "değiştirildi",
  "Bearbeiten": "Düzenle",
@@ -960,6 +959,8 @@
  "Hörbücher": "Sesli kitaplar",
  "Musik": "Müzik",
  "Komponist, sonst Künstler des Albums": "Besteci, yoksa albüm sanatçısı",
+ "Dateimanager": "Dosya yöneticisi",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate, EUPL 1.2 altında açık kaynaktır. Bu lisans çerçevesinde onu özgürce kullanabilir, değiştirebilir ve paylaşabilirsin. Kullanım riski sana aittir. Garanti yoktur ve yasaların izin verdiği ölçüde sorumluluk kabul edilmez.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sende sürüm {0} var. Yeni sürümler Microsoft Store üzerinden gelir.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Ayarlar açılınca daha yeni ffmpeg ara",
  "Autostart in den Windows-Einstellungen ändern": "Otomatik başlatmayı Windows ayarlarında değiştir"

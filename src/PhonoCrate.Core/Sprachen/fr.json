@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Il n'y a pas encore de version prête.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " La liste se trouve dans la collection sous « {0} ».",
  "Lizenz und Quellcode": "Licence et code source",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate est un logiciel libre sous licence EUPL 1.2, sans garantie. Tu peux l'utiliser, le partager et le modifier.",
  "Projekt auf GitHub öffnen": "Ouvrir le projet sur GitHub",
  "ersetzt": "remplacée",
  "Bearbeiten": "Modifier",
@@ -960,6 +959,8 @@
  "Hörbücher": "Livres audio",
  "Musik": "Musique",
  "Komponist, sonst Künstler des Albums": "Compositeur, sinon artiste de l'album",
+ "Dateimanager": "Gestionnaire de fichiers",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate est open source sous EUPL 1.2. Dans le cadre de cette licence, tu peux l'utiliser, le modifier et le partager librement. L'utilisation se fait à tes risques. Il n'y a aucune garantie, et la responsabilité est exclue dans la mesure permise par la loi.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tu as la version {0}. Les nouvelles versions arrivent par le Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chercher un ffmpeg plus récent à l’ouverture des paramètres",
  "Autostart in den Windows-Einstellungen ändern": "Modifier le démarrage automatique dans les paramètres Windows"

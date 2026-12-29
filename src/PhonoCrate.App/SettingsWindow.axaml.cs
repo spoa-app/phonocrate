@@ -166,6 +166,16 @@ public partial class SettingsWindow : Window
         if (problem != null) FfmpegState.Text = problem;
     }
 
+    private async void ChooseFileManager(object? s, RoutedEventArgs e)
+    {
+        var choice = await this.DateiAsync(new FilePickerOpenOptions { Title = T("Dateimanager") });
+        Problem.Text = choice.Problem;
+        if (choice.Pfad is not { } path) return;
+        _settings.FileManager = path;
+        DataContext = null;
+        DataContext = _settings;
+    }
+
     private async void ChooseFfmpeg(object? s, RoutedEventArgs e)
     {
         var choice = await this.DateiAsync(new FilePickerOpenOptions { Title = T("ffmpeg.exe wählen") });

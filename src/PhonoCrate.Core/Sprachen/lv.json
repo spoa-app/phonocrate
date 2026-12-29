@@ -740,7 +740,6 @@
  "Es gibt noch keine fertige Version.": "Gatavas versijas vēl nav.",
  " Die Liste liegt in der Sammlung unter „{0}“.": " Saraksts ir kolekcijā sadaļā „{0}”.",
  "Lizenz und Quellcode": "Licence un pirmkods",
- "PhonoCrate ist freie Software unter der EUPL 1.2, ohne Gewährleistung. Du darfst es benutzen, weitergeben und ändern.": "PhonoCrate ir brīva programmatūra ar licenci EUPL 1.2, bez garantijas. Drīksti to lietot, kopīgot un mainīt.",
  "Projekt auf GitHub öffnen": "Atvērt projektu GitHub vietnē",
  "ersetzt": "aizstāts",
  "Bearbeiten": "Rediģēt",
@@ -960,6 +959,8 @@
  "Hörbücher": "Audiogrāmatas",
  "Musik": "Mūzika",
  "Komponist, sonst Künstler des Albums": "Komponists, citādi albuma izpildītājs",
+ "Dateimanager": "Failu pārvaldnieks",
+ "PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.": "PhonoCrate ir atvērtā koda programma ar EUPL 1.2 licenci. Šīs licences ietvaros drīksti to brīvi lietot, mainīt un nodot tālāk. Lietošana ir uz paša risku. Garantijas nav, un atbildība ir izslēgta, ciktāl to atļauj likums.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tev ir versija {0}. Jaunas versijas nāk caur Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Atverot iestatījumus, meklēt jaunāku ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Mainīt automātisko palaišanu Windows iestatījumos"
