@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.20.0 (29.12.2026)
+
+- Neu: PhonoCrate gibt es auch auf Norwegisch, Ukrainisch, Türkisch, Japanisch und Afrikaans.
+- Neu: Die Sammlung zeigt zu jedem Album und Titel die Qualität, von „bestätigtes Original“ bis „schwach“. Zwei neue Knöpfe finden Alben mit Verlust und mit schwacher Qualität. Dafür liest das Programm die Sammlung beim ersten Start einmal neu ein.
+- Neu: Beim Übernehmen vergleicht das Programm die Qualität mit der Sammlung und gibt eine Empfehlung. Bessere Titel ersetzen die vorhandenen, die bisherigen Dateien kommen in den Ordner „PhonoCrate-Ersetzt“ in der Sammlung.
+- Behoben: Die Spalte mit der Titelnummer war für manche Sprachen zu schmal.
+
 ## 0.19.0 (29.12.2026)
 
 - Neu: PhonoCrate gibt es in allen 24 Amtssprachen der EU.

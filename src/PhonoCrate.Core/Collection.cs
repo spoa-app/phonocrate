@@ -14,6 +14,13 @@ public sealed class CollectionItem
     public bool Duplicate { get; internal set; }
     /// <summary>Liegt ein Bild im Ordner oder steckt eines in der Musik? Null, wenn das noch nicht bekannt ist.</summary>
     public bool? HasCover { get; init; }
+    /// <summary>Je Titel die beste vorhandene Datei. Null, wenn das noch nicht bekannt ist.</summary>
+    public IReadOnlyDictionary<int, Quality>? Qualities { get; init; }
+    /// <summary>Null, wenn keine Datei da oder lesbar ist.</summary>
+    public Quality? Quality => _quality ??= Quality.OfAlbum(Qualities?.Values ?? []);
+    private Quality? _quality;
+    public bool IsWeak => Quality is { Grade: QualityGrade.Weak };
+    public bool IsLossy => Quality is { Lossless: false };
 
     public AlbumInfo Album => Record.Album;
     public string Folder => Path.GetDirectoryName(RecordPath)!;
@@ -33,7 +40,8 @@ public sealed class CollectionItem
         try
         {
             var record = AlbumRecord.Load(recordPath);
-            var present = Directory.EnumerateFiles(Path.GetDirectoryName(recordPath)!).Select(f => Path.GetFileName(f)!).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var folder = Path.GetDirectoryName(recordPath)!;
+            var present = Directory.EnumerateFiles(folder).Select(f => Path.GetFileName(f)!).ToHashSet(StringComparer.OrdinalIgnoreCase);
             var perTrack = record.Tracks.Where(t => t.IsAudio)
                 .Select(t => t.Files.Where(present.Contains).Select(f => Path.GetExtension(f).ToLowerInvariant()).ToHashSet()).ToList();
             var formats = perTrack.SelectMany(f => f).ToHashSet();
@@ -41,11 +49,21 @@ public sealed class CollectionItem
             {
                 RecordPath = recordPath, Record = record, Formats = formats,
                 CompleteFormats = formats.Where(f => perTrack.All(t => t.Contains(f))).ToHashSet(),
+                Qualities = record.Tracks.Where(t => t.IsAudio).Select(t => (t.Number, Best: Best(folder, t, present))).Where(t => t.Best != null).DistinctBy(t => t.Number).ToDictionary(t => t.Number, t => t.Best!),
                 HasCover = present.Any(f => Path.GetExtension(f).ToLowerInvariant() is ".jpg" or ".jpeg" or ".png" or ".gif")
                     ? true : HasEmbeddedCover(record.Tracks.SelectMany(t => t.Files).Where(present.Contains).Select(f => Path.Combine(Path.GetDirectoryName(recordPath)!, f)).FirstOrDefault()),
             };
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
+    }
+
+    /// <summary>Gibt es den Titel verlustfrei, kommt es auf die Fassung daneben nicht an.</summary>
+    private static Quality? Best(string folder, RecordedTrack t, HashSet<string> present)
+    {
+        var files = t.Files.Where(present.Contains).Select(f => Path.Combine(folder, f)).ToList();
+        var flac = files.Where(f => Path.GetExtension(f).Equals(".flac", StringComparison.OrdinalIgnoreCase)).ToList();
+        return (flac.Count > 0 ? flac : files).Select(f => Quality.Read(f, t is { Confirmed: > 0, Unsure: false })).OfType<Quality>()
+            .Aggregate((Quality?)null, (best, q) => best == null || q.IsClearlyBetterThan(best) ? q : best);
     }
 
     private static bool? HasEmbeddedCover(string? file)
@@ -183,7 +201,7 @@ public sealed class Collection
 
     /// <summary>Alle CDs, Titel und Künstler als Tabelle für Excel.</summary>
     public void SaveInventory(string path) => Csv.Write(path,
-        [[T("Künstler"), T("Album"), T("Jahr"), T("Genre"), "CD", "CDs", T("Nr."), T("Titel"), T("Titelkünstler"), T("Länge"), T("Formate"), T("Ordner"), "Disc-ID"],
+        [[T("Künstler"), T("Album"), T("Jahr"), T("Genre"), "CD", "CDs", T("Nr."), T("Titel"), T("Titelkünstler"), T("Länge"), T("Formate"), T("Qualität"), T("Ordner"), "Disc-ID"],
             .. _items.OrderBy(i => i.Album.Artist, StringComparer.CurrentCultureIgnoreCase).ThenBy(i => i.Album.Year).ThenBy(i => i.Album.Title).ThenBy(i => i.Album.DiscNumber)
                 .SelectMany(i =>
                 {
@@ -196,7 +214,7 @@ public sealed class Collection
                         return new[]
                         {
                             i.Album.Artist, i.Album.Title, i.Album.Year, i.Album.Genre, i.Album.DiscNumber.ToString(), i.Album.DiscCount.ToString(), (info?.ShownNumber ?? t.Number).ToString(),
-                            info?.Title ?? "", info?.Artist ?? "", $"{(int)length.TotalMinutes}:{length.Seconds:00}", formats, i.Folder, i.Record.Approximate ? "" : i.Record.MusicBrainzDiscId,
+                            info?.Title ?? "", info?.Artist ?? "", $"{(int)length.TotalMinutes}:{length.Seconds:00}", formats, i.Qualities?.GetValueOrDefault(t.Number)?.Description ?? "", i.Folder, i.Record.Approximate ? "" : i.Record.MusicBrainzDiscId,
                         };
                     });
                 })]);

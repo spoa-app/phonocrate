@@ -85,6 +85,11 @@ Page custom DatenbankSeite DatenbankPruefen
   !insertmacro ${MACRO} sl Slovenian
   !insertmacro ${MACRO} fi Finnish
   !insertmacro ${MACRO} sv Swedish
+  !insertmacro ${MACRO} nb Norwegian
+  !insertmacro ${MACRO} uk Ukrainian
+  !insertmacro ${MACRO} tr Turkish
+  !insertmacro ${MACRO} ja Japanese
+  !insertmacro ${MACRO} af Afrikaans
 !macroend
 
 !macro SPRACHE_LADEN KUERZEL NAME

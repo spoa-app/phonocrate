@@ -28,6 +28,8 @@ public sealed class CollectionWindow : Window
         (T("Ohne Genre"), T("Trag das Genre unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal."), i => i.LacksGenre),
         (T("Ohne Titeldaten"), T("Künstler und Titel fehlen noch. Markier die CD und klick auf „Neu taggen“."), i => i.Album.IsUnknown),
         (T("Unsicher gelesen"), T("Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein."), i => i.BadTracks.Count > 0),
+        (T("Mit Verlust"), T("Diese Alben gibt es nur als MP3 oder in einem ähnlichen Format. Hast du die CD noch, bekommst du durch neues Einlesen das Original."), i => i.IsLossy),
+        (T("Schwache Qualität"), T("Mindestens ein Titel ist so stark komprimiert, dass man es hören kann. Hier lohnt sich neues Einlesen zuerst."), i => i.IsWeak),
     ];
     private readonly ToggleButton[] _checks = Checks.Select(_ => new ToggleButton { Margin = new Thickness(0, 0, 8, 0), Padding = new Thickness(10, 4) }).ToArray();
     private int _check;
@@ -250,7 +252,8 @@ public sealed class CollectionWindow : Window
                 new TextBlock { Text = T($"{t.Seconds / 60}:{t.Seconds % 60:00}, Titel {Shown(i, t)} auf {a.Title}{(a.Year != "" ? $" ({a.Year})" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber}") : "")}"), Classes = { "hint" } },
             },
         };
-        ToolTip.SetTip(panel, i.Folder);
+        if (i.Qualities?.GetValueOrDefault(t.Number) is { } quality) panel.Children.Add(new TextBlock { Text = T($"Qualität: {quality.Description}"), Classes = { "hint" } });
+        ToolTip.SetTip(panel, i.Qualities?.GetValueOrDefault(t.Number) is { } q ? $"{T($"Qualität: {q.Description}")}\n{i.Folder}" : i.Folder);
         return panel;
     }
 
@@ -270,9 +273,24 @@ public sealed class CollectionWindow : Window
         var panel = new StackPanel { Spacing = 2 };
         panel.Children.Add(new TextBlock { Text = name, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
         panel.Children.Add(new TextBlock { Text = facts, Classes = { "hint" } });
+        if (i.Quality is { } quality) panel.Children.Add(new TextBlock { Text = T($"Qualität: {quality.Description}"), Classes = { "hint" } });
         if (hints.Count > 0) panel.Children.Add(new TextBlock { Text = string.Join(". ", hints) + ".", TextWrapping = TextWrapping.Wrap });
-        ToolTip.SetTip(panel, i.Folder);
+        ToolTip.SetTip(panel, QualityTip(i));
         return panel;
+    }
+
+    /// <summary>Format und Qualität, einzeln für jeden Titel, sobald sie sich unterscheiden. Dieselben Angaben stehen in der Ansicht „Einzelne Titel“ auch ohne Maus.</summary>
+    internal static string QualityTip(CollectionItem i)
+    {
+        var lines = new List<string>();
+        var tracks = i.Album.Tracks.Where(t => i.Qualities?.ContainsKey(t.Number) == true).Select(t => (Track: t, Text: i.Qualities![t.Number].Description)).ToList();
+        if (tracks.Select(t => t.Text).Distinct().Count() == 1) lines.Add(T($"Qualität: {tracks[0].Text}"));
+        else
+        {
+            lines.AddRange(tracks.Take(30).Select(t => $"{t.Track.ShownNumber:00} {t.Track.Title}: {t.Text}"));
+            if (tracks.Count > 30) lines.Add("…");
+        }
+        return string.Join('\n', [.. lines, i.Folder]);
     }
 
     private void OpenFolder()

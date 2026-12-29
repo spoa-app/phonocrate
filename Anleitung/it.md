@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.20.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -19,7 +19,7 @@ Il programma di installazione mette PhonoCrate in `%LOCALAPPDATA%\Programs\Phono
 
 ## Lingua
 
-Il programma è disponibile in tutte le 24 lingue ufficiali dell'UE. Il programma di installazione propone la lingua di Windows e lì puoi sceglierne un'altra. Senza installazione il programma segue Windows; se la lingua non è disponibile, usa l'inglese. Puoi cambiarla in Impostazioni, Uscita, in cima. Poi il programma si riavvia.
+Il programma è disponibile in 29 lingue: tutte le 24 lingue ufficiali dell'UE, oltre a norvegese, ucraino, turco, giapponese e afrikaans. Il programma di installazione propone la lingua di Windows e lì puoi sceglierne un'altra. Senza installazione il programma segue Windows; se la lingua non è disponibile, usa l'inglese. Puoi cambiarla in Impostazioni, Uscita, in cima. Poi il programma si riavvia.
 
 Se una traduzione suona male, puoi migliorarla tu: **Apri i file di lingua**, accanto alla scelta della lingua, mostra la cartella apposita, con un modello di tutti i testi e una breve spiegazione. Lì puoi anche aggiungere una nuova lingua. Questo manuale esiste in italiano, tedesco, inglese, francese, spagnolo, portoghese e maltese; in tutte le altre lingue si apre quello inglese. Lo trovi nel file ZIP e in Impostazioni, Aiuto e info, **Apri il manuale**; il pulsante lo mostra nel browser. «Novità» esiste solo in tedesco. I segnaposto come `{titel}` e le cartelle «Alte Fassungen» (vecchie versioni) e «PhonoCrate-Protokolle» (registri) si chiamano allo stesso modo in ogni lingua, così una raccolta resta coerente anche dopo il cambio.
 
@@ -64,6 +64,10 @@ Il pulsante **Raccolta** mostra tutti i CD nella cartella della raccolta. La ric
 - **Senza anno**, **Senza genere:** all'album manca questo dato.
 - **Senza dati:** mancano ancora artista e titoli.
 - **Letti con incertezza:** almeno una traccia non si è potuta leggere in modo sicuro o è diversa da tutte le copie conosciute.
+- **Con perdita:** Questi album esistono solo in MP3 o in un formato simile.
+- **Qualità bassa:** Almeno un brano è così compresso che si sente.
+
+Ogni album e ogni brano mostrano la qualità, da **originale confermato** (altre persone hanno letto gli stessi dati dallo stesso CD) a **bassa**, passando per **senza perdita**, **ottima** e **buona**, insieme al formato e al bitrate. Passa il mouse su un album per vederla brano per brano. Il programma legge i dati tecnici del file: non può sapere se un file FLAC era prima un MP3. Solo l'originale confermato ha un'origine certa.
 
 La finestra può restare aperta durante l'estrazione. Mostra solo i CD che questo programma ha salvato o importato, perché li riconosce dal loro `cd-info.json`.
 
@@ -141,6 +145,7 @@ Che cosa significa l'anteprima:
 
 - **Pronti:** ci sono tutti i dati. L'album viene copiato, rinominato e provvisto di tag. Se manca qualcosa, il programma lo cerca in Internet. I dati esistenti restano.
 - **Doppioni:** l'album è già nella raccolta, o in una versione migliore in una delle vecchie cartelle. FLAC viene prima di MP3, completo prima di incompleto. Non viene copiato né eliminato. Se nelle impostazioni è attivo MP3, le versioni MP3 esistenti vengono incluse oltre a FLAC.
+- **Versione migliore:** L'album esiste già, ma qui suona meglio. L'anteprima mostra la qualità di entrambe le versioni e un consiglio, e la casella è spuntata. La copia sostituisce solo i brani migliori; tag, nomi dei file e copertina della raccolta restano. I file precedenti vanno nella cartella `PhonoCrate-Ersetzt` della raccolta, ordinati per data. Puoi svuotarla a mano.
 - **Dubbi:** artista, album o titoli mancano e non si sono trovati. Se metti comunque la spunta, l'album viene incluso e compare nell'elenco **Da completare**.
 
 Il pulsante **CD estratti** aggiunge la cartella in cui il programma estrae i CD. Se cambi la cartella della raccolta, indica qui quella precedente. Checksum e registri dei tuoi CD estratti vengono trasferiti insieme.

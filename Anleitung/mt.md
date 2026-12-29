@@ -1,4 +1,4 @@
-# PhonoCrate 0.19.0
+# PhonoCrate 0.20.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -19,7 +19,7 @@ Is-Setup ipoġġi PhonoCrate f'`%LOCALAPPDATA%\Programs\PhonoCrate` għall-kont 
 
 ## Lingwa
 
-Il-programm jeżisti fl-24 lingwa uffiċjali tal-UE. L-installazzjoni tipproponi l-lingwa ta' Windows, u hemmhekk tista' tagħżel oħra. Mingħajr l-installazzjoni, il-programm jimxi ma' Windows; jekk il-lingwa ma teżistix, juża l-Ingliż. Tista' tibdilha taħt Issettjar, Output, fuq nett. Wara, il-programm jerġa' jibda.
+Il-programm jeżisti f'29 lingwa: l-24 lingwa uffiċjali tal-UE, kif ukoll in-Norveġiż, l-Ukren, it-Tork, il-Ġappuniż u l-Afrikaans. L-installazzjoni tipproponi l-lingwa ta' Windows, u hemmhekk tista' tagħżel oħra. Mingħajr l-installazzjoni, il-programm jimxi ma' Windows; jekk il-lingwa ma teżistix, juża l-Ingliż. Tista' tibdilha taħt Issettjar, Output, fuq nett. Wara, il-programm jerġa' jibda.
 
 Jekk traduzzjoni ma tinstemax sew, tista' ttejjibha int stess: **Iftaħ il-fajls tal-lingwa** ħdejn l-għażla tal-lingwa juri l-fowlder għal dan, b'mudell tat-testi kollha u spjegazzjoni qasira. Hemmhekk tista' żżid ukoll lingwa ġdida. Dan il-manwal jeżisti bil-Malti, bil-Ġermaniż, bl-Ingliż, bil-Franċiż, bl-Ispanjol, bit-Taljan u bil-Portugiż; fil-lingwi l-oħra kollha jinfetaħ dak bl-Ingliż. Issibu fil-fajl ZIP u taħt Issettjar, Għajnuna, **Iftaħ il-manwal**; il-buttuna turih fil-browser. “X'hemm ġdid?” jeżisti bil-Ġermaniż biss. Il-kodiċijiet bħal `{titel}` u l-fowlders “Alte Fassungen” (verżjonijiet qodma) u “PhonoCrate-Protokolle” (reġistri) għandhom l-istess isem f'kull lingwa, biex kollezzjoni tibqa' taqbel wara li tibdel il-lingwa.
 
@@ -64,6 +64,10 @@ Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfi
 - **Bla sena**, **Bla ġeneru:** Din l-informazzjoni hija nieqsa mill-album.
 - **Bla dejta:** L-artist u t-titli għadhom neqsin.
 - **Qari mhux żgur:** Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli jew hija differenti mill-kopji magħrufa kollha.
+- **B'telf:** Dawn l-albums jeżistu biss bħala MP3 jew f'format simili.
+- **Kwalità baxxa:** Mill-inqas traċċa waħda hija kkompressata tant li tinstema'.
+
+Kull album u kull traċċa juru l-kwalità tagħhom, minn **oriġinal ikkonfermat** (oħrajn qraw l-istess data mill-istess CD) sa **baxxa**, u bejniethom **mingħajr telf**, **tajba ħafna** u **tajba**, flimkien mal-format u r-rata tal-bits. Għaddi l-maws fuq album biex taraha għal kull traċċa. Il-programm jaqra d-dettalji tekniċi tal-fajl: ma jistax jgħid jekk fajl FLAC kienx qabel MP3. L-oriġini hija żgura biss għall-oriġinal ikkonfermat.
 
 It-tieqa tista' tibqa' miftuħa waqt l-estrazzjoni. Turi biss CDs li dan il-programm issejvja jew importa, għax jagħrafhom mill-`cd-info.json`.
 
@@ -141,6 +145,7 @@ Xi tfisser il-previżjoni:
 
 - **Lest:** Id-dettalji kollha hemm. L-album jiġi kkupjat, jingħata isem ġdid u jiġi ttaggjat. Jekk jonqos xi ħaġa, il-programm ifittixha fuq l-Internet. Id-dettalji li diġà hemm jibqgħu.
 - **Doppju:** L-album diġà jinsab fil-kollezzjoni, jew f'verżjoni aħjar f'wieħed mill-fowlders qodma. FLAC jiġi qabel MP3, komplut qabel mhux komplut. La jiġi kkupjat u lanqas jitħassar. Jekk MP3 ikun mixgħul fl-issettjar, verżjonijiet MP3 li diġà hemm jiddaħħlu flimkien ma' FLAC.
+- **Verżjoni aħjar:** L-album diġà jeżisti, imma hawn jinstema' aħjar. Il-previżjoni turi l-kwalità taż-żewġ verżjonijiet u rakkomandazzjoni, u l-kaxxa hija mmarkata. L-ikkopjar jibdel biss it-traċċi aħjar; it-tags, l-ismijiet tal-fajls u l-qoxra tal-kollezzjoni jibqgħu. Il-fajls ta' qabel imorru fil-folder `PhonoCrate-Ersetzt` tal-kollezzjoni, skont id-data. Tista' tbattlu b'idejk.
 - **Mhux ċar:** L-artist, l-album jew it-titli neqsin u ma nstabux. Jekk timmarkah xorta waħda, l-album jiddaħħal u jidher fil-lista **X'jitlesta**.
 
 Il-buttuna **CDs estratti** żżid il-fowlder li fih jestratta l-programm. Jekk tibdel il-fowlder tal-kollezzjoni, agħti hawn dak ta' qabel bħala fowlder qadim. Iċ-checksums u r-reġistri tas-CDs estratti tiegħek jiġu magħhom.
