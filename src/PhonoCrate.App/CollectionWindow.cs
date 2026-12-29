@@ -14,7 +14,7 @@ public sealed class CollectionWindow : Window
 {
     private readonly MainModel _model;
     private readonly TextBox _search = new() { PlaceholderText = T("Suchen, auch Wortteile: Titel, Künstler, Album, Genre, Jahr") };
-    private readonly ComboBox _view = new() { ItemsSource = new[] { T("Alben"), T("Einzelne Titel") }, SelectedIndex = 0, Width = 140 };
+    private readonly ComboBox _view = new() { ItemsSource = new[] { T("Alben"), T("Einzelne Titel") }, SelectedIndex = 0, MinWidth = 140 };
     private readonly TextBox _from = new() { MaxLength = 4, Width = 64 };
     private readonly TextBox _to = new() { MaxLength = 4, Width = 64 };
     /// <summary>Was sich an der Sammlung prüfen lässt, mit einem Rat, wie es sich beheben lässt.</summary>
