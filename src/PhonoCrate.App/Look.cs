@@ -1,11 +1,14 @@
 using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
+using Avalonia.Input.Platform;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Microsoft.Win32;
+using PhonoCrate.Core;
 
 namespace PhonoCrate.App;
 
@@ -29,7 +32,36 @@ public static class Look
             Apply(app, platform.GetColorValues());
             platform.ColorValuesChanged += (_, values) => Apply(app, values);
         }
-        Window.WindowOpenedEvent.AddClassHandler<Window>((w, _) => Enlarge(w));
+        Window.WindowOpenedEvent.AddClassHandler<Window>((w, _) =>
+        {
+            w.FlowDirection = Texts.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            Enlarge(w);
+        });
+        // Beim Eingabefeld nur der Text darin, damit Rand und Pfeil an ihrem Platz bleiben.
+        TextPresenter.TextProperty.Changed.AddClassHandler<TextPresenter>((text, _) => Direct(text, text.Text, TextPresenter.TextAlignmentProperty));
+        SelectableTextBlock.CopyingToClipboardEvent.AddClassHandler<SelectableTextBlock>((block, e) =>
+        {
+            if (!Texts.RightToLeft || TopLevel.GetTopLevel(block)?.Clipboard is not { } clipboard) return;
+            e.Handled = true;
+            _ = clipboard.SetTextAsync(Texts.Plain(block.SelectedText));
+        });
+        TextBlock.TextProperty.Changed.AddClassHandler<TextBlock>((block, _) => Direct(block, block.Text, TextBlock.TextAlignmentProperty));
+    }
+
+    /// <summary>In einem Fenster von rechts nach links laufen Pfade, Namensmuster und lateinische Titel trotzdem von links nach rechts, sonst wandern ihre Satzzeichen. Am rechten Rand stehen sie weiter.</summary>
+    private static void Direct(Control c, string? text, StyledProperty<TextAlignment> alignment)
+    {
+        if (!Texts.RightToLeft || c.GetValue(alignment) == TextAlignment.Center) return;
+        if (text != null && Texts.RunsLeftToRight(text))
+        {
+            c.FlowDirection = FlowDirection.LeftToRight;
+            c.SetValue(alignment, TextAlignment.Right);
+        }
+        else if (c.IsSet(Visual.FlowDirectionProperty))
+        {
+            c.ClearValue(Visual.FlowDirectionProperty);
+            c.ClearValue(alignment);
+        }
     }
 
     private static void Apply(Application app, PlatformColorValues values) =>
