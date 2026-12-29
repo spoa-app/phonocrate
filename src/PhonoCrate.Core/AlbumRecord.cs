@@ -175,7 +175,7 @@ public static class Retagger
         // Ist eine Datei gesperrt, soll das auffallen, bevor die ersten geändert sind.
         foreach (var m in moves) File.Open(m.From, FileMode.Open, FileAccess.ReadWrite, FileShare.Read).Dispose();
         foreach (var m in moves)
-            Tagger.Write(m.From, Path.GetExtension(m.From).ToLowerInvariant(), album, album.Tracks.First(x => x.Number == m.Track.Number), cover, settings, record.Approximate ? null : toc);
+            Tagger.Write(m.From, Path.GetExtension(m.From).ToLowerInvariant(), album, album.Tracks.First(x => x.Number == m.Track.Number), cover, settings, record.Approximate ? null : toc, (record.Album.Composer ?? "") != (album.Composer ?? ""));
 
         static string Parked(FileMove m) => $"{m.To}.umbenennen";
         var waiting = new List<FileMove>();

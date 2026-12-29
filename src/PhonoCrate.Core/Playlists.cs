@@ -121,7 +121,8 @@ public sealed class Playlists(string root)
         var genre = CollectionDatabase.Fold(rule.Genre.Trim());
         var items = collection.Items.ToDictionary(i => i.RecordPath, StringComparer.OrdinalIgnoreCase);
         return collection.FindTracks(new(rule.Text, rule.YearFrom, rule.YearTo), int.MaxValue)
-            .Where(h => items.TryGetValue(h.RecordPath, out var i) && (genre == "" || CollectionDatabase.Fold(i.Album.Genre).Contains(genre)))
+            .Where(h => items.TryGetValue(h.RecordPath, out var i) && // Kapitel eines Hörbuchs haben zwischen Liedern nichts zu suchen, außer sie sind ausdrücklich gefragt.
+                (genre == "" ? !i.Album.IsAudiobook : CollectionDatabase.Fold(i.Album.Genre).Contains(genre)))
             .Select(h => (Item: items[h.RecordPath], h.Number))
             .OrderBy(h => h.Item.Album.Artist, StringComparer.CurrentCultureIgnoreCase).ThenBy(h => h.Item.Album.Year).ThenBy(h => h.Item.Album.Title, StringComparer.CurrentCultureIgnoreCase)
             .ThenBy(h => h.Item.Album.DiscNumber).ThenBy(h => h.Number)

@@ -206,6 +206,22 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Open("Alte Musik", Create(typeof(ImportWindow), model));
             var items = model.Collection!.Items.ToList();
             await Open("Export", new ExportWindow(items, items));
+            // Eine zweite Fassung der Demo-CD, damit es etwas zu vergleichen gibt.
+            var twin = Path.Combine(_stage.Folder, "Musik", "Doppelt");
+            Directory.CreateDirectory(twin);
+            foreach (var f in Directory.GetFiles(items[0].Folder)) File.Copy(f, Path.Combine(twin, Path.GetFileName(f)), true);
+            await model.Collection.UpdateAsync([Path.Combine(twin, "cd-info.json")]);
+            var twice = Create(typeof(DuplicateWindow), model);
+            twice.Show();
+            twice.Activate();
+            await (Task)typeof(DuplicateWindow).GetMethod("LoadAsync", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(twice, [""])!;
+            var choice = twice.GetVisualDescendants().OfType<ComboBox>().Last();
+            await Check("Doppelte", twice);
+            choice.SelectedIndex = 1;
+            await Check("Doppelte, ausgewählt", twice);
+            twice.Close();
+            Directory.Delete(twin, true);
+            await model.Collection.UpdateAsync([Path.Combine(twin, "cd-info.json")]);
             await Open("Rückfrage", new AskWindow(Texts.T("Quelle löschen?"), Texts.T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg."), Texts.T("Löschen"), Texts.T("Behalten")));
             await model.WithPlaylistsAsync(s =>
             {

@@ -25,6 +25,7 @@ public sealed class ImportWindow : Window
     private readonly ComboBox _lossy = new() { ItemsSource = new[] { T("M4A, OGG und WMA behalten"), T("M4A, OGG und WMA zu MP3") }, Width = 285 };
     /// <summary>Gilt nur, solange das Fenster offen ist, damit niemand den Schalter vergisst.</summary>
     private readonly CheckBox _clean = new() { Content = T("Quelle nach dem Kopieren löschen") };
+    private readonly ComboBox _area = new() { ItemsSource = new[] { T("Bereich selbst erkennen") }.Concat(Areas.All.Select(a => Areas.NameOf(a))).ToArray(), SelectedIndex = 0 };
     private readonly Button _install = new() { Content = T("ffmpeg herunterladen (39 MB)") };
     private readonly Button _choose = new() { Content = T("ffmpeg.exe wählen") };
     private readonly StackPanel _missing;
@@ -106,6 +107,9 @@ public sealed class ImportWindow : Window
             if (_plan != null) await ScanAsync();
             if (problem != "") _status.Text = problem;
         };
+        ToolTip.SetTip(_area, T("Das Programm erkennt Klassik, Filmmusik und Hörbücher am Genre und an der Dateiart. Enthalten die Ordner nur eines davon, leg es hier fest."));
+        _area.SelectionChanged += async (_, _) => { if (_plan != null) await ScanAsync(); };
+        Zugang.Benenne(_area, T("Bereich"));
         _install.Click += async (_, _) => await InstallAsync();
         _choose.Click += async (_, _) => await ChooseConverterAsync();
         _missing = new StackPanel
@@ -115,7 +119,7 @@ public sealed class ImportWindow : Window
         };
         Grid.SetColumn(_lossy, 1);
         Grid.SetColumn(_filter, 2);
-        var options = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 8, Margin = new Thickness(0, 8), Children = { new WrapPanel { ItemSpacing = 16, Children = { _online, _clean } }, _lossy, _filter } };
+        var options = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 8, Margin = new Thickness(0, 8), Children = { new WrapPanel { ItemSpacing = 16, LineSpacing = 8, Children = { _area, _online, _clean } }, _lossy, _filter } };
         ToolTip.SetTip(_clean, T("Nur Dateien, deren Musik laut Prüfsumme unverändert in der Sammlung steht, und erst nach einer Rückfrage. Auf Netzlaufwerken löscht das Programm nichts."));
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _cancel, _save, _copy } };
         Grid.SetColumn(buttons, 1);
@@ -241,7 +245,7 @@ public sealed class ImportWindow : Window
             _status.Text = T("Die Ordner werden durchsucht …");
             var progress = new Progress<string>(t => { if (_work != null) _status.Text = t; });
             var collection = await _model.GetCollectionAsync();
-            _importer = _model.CreateImporter();
+            _importer = _model.CreateImporter(_area.SelectedIndex > 0 ? Areas.All[_area.SelectedIndex - 1] : null);
             _plan = await _importer.ScanAsync(sources, collection, _online.IsChecked == true, progress, ct);
             _status.Text = Summary(_plan);
             _missing.IsVisible = _plan.Albums.Any(a => a.State == ImportState.NeedsConverter);

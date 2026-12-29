@@ -1,4 +1,4 @@
-# PhonoCrate 0.21.0
+# PhonoCrate 0.22.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -60,7 +60,7 @@ The **Collection** button shows all CDs in the collection folder. The search als
 
 - **No cover:** There is no picture in the folder or in the music.
 - **Incomplete:** Music files are missing.
-- **Duplicates:** The same CD or the same album is stored more than once. The program deletes none of them.
+- **Duplicates:** The same CD or the same album is stored more than once. You decide what happens to them, see below.
 - **No year**, **No genre:** The album lacks this information.
 - **No track data:** Artist and title are still missing.
 - **Uncertain reads:** At least one track could not be read reliably or differs from all known copies.
@@ -81,6 +81,23 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 
 **Duplicate CDs:** If you insert a CD that is already completely saved, you hear a warning sound and the program tells you where it is. It is not read again. If you want to read it again anyway, set “File already exists” to “Overwrite” in the settings.
 
+## Comparing duplicates
+
+**Compare duplicates** in the **Collection** window shows CDs, albums and songs that are stored more than once side by side, with folder, size, format and quality. Where there is a clear difference, there is a recommendation. Nothing is selected: you decide for each version whether it stays, moves or is deleted. One version always stays in the collection, and the program first checks that it is really there.
+
+- **Move:** The version goes to a folder of your choice outside the collection.
+- **Delete:** The files go to the recycle bin. On USB sticks they are gone for good. On network drives you can only move.
+
+A song that is on an album and on a best-of does not count as a duplicate. To see such songs too, tick **Also show songs that are on several albums, for example on a best-of**. If you delete one there, that album is no longer complete; the program points this out. What was done is recorded under `PhonoCrate-Protokolle`.
+
+## Classical music, film music and audiobooks
+
+The program sorts albums into the areas **Music**, **Classical**, **Film music** and **Audiobooks**. It goes by the genre, for CDs also by MusicBrainz, and counts M4B files as audiobooks. Everything stays in one collection, where you can show a single area. If the program gets it wrong, change the **Area** in the main window or under **Edit**, also for several albums at once. The genre stays as it is.
+
+**Own folders:** By default all areas share the same folders. Under Settings, **Areas**, you give each area its own, for example `Classical/{komponist}/{album}`. It is inside the collection. This applies to new albums. Existing ones move when you select them and save them under **Edit**; you see a preview first.
+
+**Audiobooks** are imported like old music. M4B files stay unchanged and keep their chapters. If track numbers are missing, the order of the file names applies. Playlists filled by rules contain audiobooks only if you enter their genre.
+
 ## Editing tags and covers
 
 Select an album in the **Collection**, or several with Ctrl and Shift, and click **Edit**. This also works with single tracks if you switch to **Single tracks** at the top.
@@ -93,7 +110,7 @@ Select an album in the **Collection**, or several with Ctrl and Shift, and click
 
 **Preview** shows every change with old and new values and old and new file names. Only **Save** writes them. Afterwards, a table of the changes is stored in the collection under `PhonoCrate-Protokolle`.
 
-Album, year, genre and cover always apply to a whole album, not to single tracks. The program leaves other tags, such as composer or comment, unchanged. Mp3tag is the tool for those.
+Album, year, genre, composer, area and cover always apply to a whole album, not to single tracks. The program leaves other tags, such as the comment, unchanged. Mp3tag is the tool for those.
 
 ## Playlists
 
@@ -175,10 +192,11 @@ The old folders stay as they are unless you switch on **Delete source after copy
 | WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, verified bit by bit |
 | DSF (DSD) | FLAC at 88.2 kHz and 24 bit |
 | M4A, OGG, WMA | unchanged, or MP3 if you wish |
+| M4B (audiobook) | unchanged, with chapters |
 | AAC | M4A without re-encoding, or MP3 if you wish |
 | Opus, Musepack | MP3 |
 
-Keeping M4A, OGG and WMA sounds better, because every further conversion costs quality. The free ffmpeg does the converting. If it is missing, a download button appears. The K-Lite Codec Pack does not replace ffmpeg: it is meant for playback. Both work side by side. Copy-protected files (M4P), audiobooks (M4B) and rare formats such as DFF are only counted in the preview.
+Keeping M4A, OGG and WMA sounds better, because every further conversion costs quality. The free ffmpeg does the converting. If it is missing, a download button appears. The K-Lite Codec Pack does not replace ffmpeg: it is meant for playback. Both work side by side. Copy-protected files (M4P) and rare formats such as DFF are only counted in the preview.
 
 For complete FLAC copies, the program recognises the CD by its track lengths. If you insert it later, it knows that you already have it. **Verify copy** also works with these albums.
 
@@ -242,6 +260,7 @@ Placeholders for folders and file names:
 | `{titel}`, `{kuenstler}` | Title and artist of the track |
 | `{albumkuenstler}`, `{album}` | Artist and name of the album |
 | `{jahr}`, `{genre}` | Year, genre |
+| `{komponist}` | Composer, otherwise album artist |
 | `{cd}`, `{cds}` | Number of the CD, number of CDs |
 | `{cdordner}` | “CD 1” with several CDs, otherwise empty |
 | `{format}` | FLAC or MP3 |

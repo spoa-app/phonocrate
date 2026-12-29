@@ -1,4 +1,4 @@
-# PhonoCrate 0.21.0
+# PhonoCrate 0.22.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -60,7 +60,7 @@ Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfi
 
 - **Bla qoxra:** M'hemmx stampa la fil-fowlder u lanqas fil-mużika.
 - **Mhux kompluti:** Hemm fajls tal-mużika neqsin.
-- **Doppji:** L-istess CD jew l-istess album jinsab aktar minn darba. Il-programm ma jħassar l-ebda wieħed.
+- **Doppji:** L-istess CD jew l-istess album jinsab aktar minn darba. Int tiddeċiedi x'jiġri minnhom, ara hawn taħt.
 - **Bla sena**, **Bla ġeneru:** Din l-informazzjoni hija nieqsa mill-album.
 - **Bla dejta:** L-artist u t-titli għadhom neqsin.
 - **Qari mhux żgur:** Mill-inqas traċċa waħda ma setgħetx tinqara b'mod affidabbli jew hija differenti mill-kopji magħrufa kollha.
@@ -81,6 +81,23 @@ Jekk il-fowlder tal-kollezzjoni ma jistax jintlaħaq, pereżempju għax in-NAS m
 
 **CDs doppji:** Jekk iddaħħal CD li diġà huwa ssejvjat kompletament, tisma' ħoss ta' twissija u l-programm jgħidlek fejn jinsab. Ma jerġax jinqara. Jekk trid taqrah xorta waħda, agħżel “Ikteb fuqu” għal “Jekk il-fajl diġà jeżisti” fl-issettjar.
 
+## Tqabbil tad-doppji
+
+**Qabbel id-doppji** fit-tieqa **Kollezzjoni** juri ħdejn xulxin CDs, albums u kanzunetti ssejvjati aktar minn darba, bil-fowlder, id-daqs, il-format u l-kwalità. Fejn hemm differenza ċara, tidher rakkomandazzjoni. Xejn mhu magħżul: int tiddeċiedi għal kull verżjoni jekk tibqax, tiċċaqlaqx jew titħassarx. Verżjoni waħda dejjem tibqa' fil-kollezzjoni, u l-programm l-ewwel jiċċekkja li tabilħaqq qiegħda hemm.
+
+- **Mexxi:** Il-verżjoni tmur f'fowlder li tagħżel int barra mill-kollezzjoni.
+- **Tħassir:** Il-fajls imorru fir-Recycle Bin. Fuq USB sticks jintilfu għal dejjem. Fuq drives tan-network tista' biss tmexxi.
+
+Kanzunetta li tinsab f'album u f'best-of ma tgħoddx bħala doppja. Biex tara wkoll kanzunetti bħal dawn, immarka **Uri wkoll kanzunetti li jinsabu f'aktar minn album wieħed, pereżempju f'best-of**. Jekk tħassar waħda, dak l-album ma jibqax komplut; il-programm iwissik. Dak li sar jinkiteb taħt `PhonoCrate-Protokolle`.
+
+## Mużika klassika, mużika tal-films u awdjokotba
+
+Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-films** u **Awdjokotba**. Jimxi mal-ġeneru, għas-CDs anke ma' MusicBrainz, u jgħodd il-fajls M4B bħala awdjokotba. Kollox jibqa' f'kollezzjoni waħda, fejn tista' turi qasam wieħed biss. Jekk il-programm jiżbalja, ibdel il-**Qasam** fit-tieqa ewlenija jew taħt **Editja**, anke għal diversi albums f'daqqa. Il-ġeneru jibqa' kif inhu.
+
+**Fowlders separati:** Mill-bidu l-oqsma kollha jużaw l-istess fowlders. Taħt Issettjar, **Oqsma**, tagħti lil kull qasam tiegħu, pereżempju `Klassika/{komponist}/{album}`. Ikun ġewwa l-kollezzjoni. Dan jgħodd għal albums ġodda. Dawk eżistenti jiċċaqalqu meta tagħżilhom u ssejvjahom taħt **Editja**; l-ewwel tara previżjoni.
+
+**L-awdjokotba** jiġu importati bħall-mużika antika. Il-fajls M4B jibqgħu kif inhuma u jżommu l-kapitli. Jekk in-numri tat-traċċi jkunu neqsin, tgħodd l-ordni tal-ismijiet tal-fajls. Playlists mimlija skont regoli jinkludu awdjokotba biss jekk tikteb il-ġeneru tagħhom.
+
 ## Kif teditja t-tags u l-qxur
 
 Agħżel album fil-**Kollezzjoni**, jew diversi b'Ctrl u Shift, u kklikkja **Editja**. Dan jaħdem ukoll bi traċċi waħidhom jekk taqleb fuq għal **Traċċi waħidhom**.
@@ -93,7 +110,7 @@ Agħżel album fil-**Kollezzjoni**, jew diversi b'Ctrl u Shift, u kklikkja **Edi
 
 **Previżjoni** turi kull bidla bil-valur il-qadim u l-ġdid, u l-ismijiet qodma u ġodda tal-fajls. **Issejvja** biss jiktibhom. Wara, tabella tal-bidliet tinsab fil-kollezzjoni taħt `PhonoCrate-Protokolle`.
 
-L-album, is-sena, il-ġeneru u l-qoxra dejjem jgħoddu għal album sħiħ, mhux għal traċċi waħidhom. Il-programm iħalli tags oħra kif inhuma, bħall-kompożitur jew il-kumment. Għal dawk hemm Mp3tag.
+L-album, is-sena, il-ġeneru, il-kompożitur, il-qasam u l-qoxra dejjem jgħoddu għal album sħiħ, mhux għal traċċi waħidhom. Il-programm iħalli tags oħra kif inhuma, bħall-kumment. Għal dawk hemm Mp3tag.
 
 ## Playlists
 
@@ -175,10 +192,11 @@ Il-fowlders il-qodma jibqgħu kif inhuma sakemm ma tixgħelx **Ħassar is-sors w
 | WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, ivverifikat bit b'bit |
 | DSF (DSD) | FLAC bi 88.2 kHz u 24 bit |
 | M4A, OGG, WMA | mhux mibdul, jew MP3 jekk trid |
+| M4B (awdjoktieb) | kif inhu, bil-kapitli |
 | AAC | M4A mingħajr kodifikazzjoni ġdida, jew MP3 jekk trid |
 | Opus, Musepack | MP3 |
 
-Jekk iżżomm M4A, OGG u WMA jinstemgħu aħjar, għax kull konverżjoni oħra tnaqqas il-kwalità. Il-konverżjoni jagħmilha l-programm bla ħlas ffmpeg. Jekk ikun nieqes, tidher buttuna biex tniżżlu. Il-K-Lite Codec Pack ma jiħux post ffmpeg: huwa maħsub biex iddoqq. It-tnejn jaħdmu ħdejn xulxin. Fajls protetti (M4P), kotba bl-awdjo (M4B) u formati rari bħal DFF jingħaddu biss fil-previżjoni.
+Jekk iżżomm M4A, OGG u WMA jinstemgħu aħjar, għax kull konverżjoni oħra tnaqqas il-kwalità. Il-konverżjoni jagħmilha l-programm bla ħlas ffmpeg. Jekk ikun nieqes, tidher buttuna biex tniżżlu. Il-K-Lite Codec Pack ma jiħux post ffmpeg: huwa maħsub biex iddoqq. It-tnejn jaħdmu ħdejn xulxin. Fajls protetti (M4P) u formati rari bħal DFF jingħaddu biss fil-previżjoni.
 
 F'kopji FLAC kompluti, il-programm jagħraf is-CD mit-tul tat-traċċi. Jekk iddaħħlu aktar tard, ikun jaf li diġà għandek. **Ivverifika l-kopja** taħdem ukoll b'dawn l-albums.
 
@@ -242,6 +260,7 @@ Kodiċijiet għall-fowlders u l-ismijiet tal-fajls:
 | `{titel}`, `{kuenstler}` | Titlu u artist tat-traċċa |
 | `{albumkuenstler}`, `{album}` | Artist u isem tal-album |
 | `{jahr}`, `{genre}` | Sena, ġeneru |
+| `{komponist}` | Kompożitur, inkella l-artist tal-album |
 | `{cd}`, `{cds}` | Numru tas-CD, għadd ta' CDs |
 | `{cdordner}` | “CD 1” b'diversi CDs, inkella vojt |
 | `{format}` | FLAC jew MP3 |

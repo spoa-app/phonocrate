@@ -1,4 +1,4 @@
-# PhonoCrate 0.21.0
+# PhonoCrate 0.22.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -60,7 +60,7 @@ Il pulsante **Raccolta** mostra tutti i CD nella cartella della raccolta. La ric
 
 - **Senza copertina:** non c'è un'immagine né nella cartella né nella musica.
 - **Incompleti:** mancano file musicali.
-- **Doppioni:** lo stesso CD o lo stesso album è salvato più volte. Il programma non ne elimina nessuno.
+- **Doppioni:** lo stesso CD o lo stesso album è salvato più volte. Decidi tu cosa farne, vedi sotto.
 - **Senza anno**, **Senza genere:** all'album manca questo dato.
 - **Senza dati:** mancano ancora artista e titoli.
 - **Letti con incertezza:** almeno una traccia non si è potuta leggere in modo sicuro o è diversa da tutte le copie conosciute.
@@ -81,6 +81,23 @@ Se la cartella della raccolta non è raggiungibile, per esempio perché il NAS �
 
 **CD doppi:** se inserisci un CD già salvato per intero, senti un suono di avviso e il programma ti dice dove si trova. Non viene letto di nuovo. Se vuoi rileggerlo comunque, imposta «Il file esiste già» su «Sovrascrivi».
 
+## Confrontare i doppioni
+
+**Confronta i doppioni** nella finestra **Raccolta** mostra uno accanto all'altro CD, album e brani salvati più volte, con cartella, dimensione, formato e qualità. Dove c'è una differenza chiara compare un consiglio. Non è selezionato nulla: decidi tu per ogni versione se resta, si sposta o viene eliminata. Una versione resta sempre nella raccolta, e il programma controlla prima che ci sia davvero.
+
+- **Sposta:** la versione va in una cartella a tua scelta fuori dalla raccolta.
+- **Eliminare:** i file vanno nel cestino. Sulle chiavette USB sono persi per sempre. Sulle unità di rete si può solo spostare.
+
+Un brano presente in un album e in un best of non conta come doppione. Per vedere anche questi brani, spunta **Mostra anche i brani presenti in più album, per esempio in un best of**. Se ne elimini uno, quell'album non è più completo; il programma lo segnala. Ciò che è stato fatto è annotato in `PhonoCrate-Protokolle`.
+
+## Musica classica, colonne sonore e audiolibri
+
+Il programma divide gli album nei settori **Musica**, **Classica**, **Colonne sonore** e **Audiolibri**. Si basa sul genere, per i CD anche su MusicBrainz, e considera audiolibri i file M4B. Tutto resta in una sola raccolta, dove puoi mostrare un singolo settore. Se il programma sbaglia, cambia il **Settore** nella finestra principale o in **Modifica**, anche per più album insieme. Il genere resta com'è.
+
+**Cartelle proprie:** all'inizio tutti i settori usano le stesse cartelle. In Impostazioni, **Settori**, assegni a ogni settore la sua, per esempio `Classica/{komponist}/{album}`. Si trova dentro la raccolta. Vale per i nuovi album. Quelli esistenti si spostano quando li selezioni e li salvi con **Modifica**; prima vedi un'anteprima.
+
+**Gli audiolibri** si importano come la vecchia musica. I file M4B restano invariati e conservano i capitoli. Se mancano i numeri di traccia, vale l'ordine dei nomi dei file. Le playlist riempite con regole contengono audiolibri solo se indichi il loro genere.
+
 ## Modificare tag e copertine
 
 Seleziona un album nella **Raccolta**, o più di uno con Ctrl e Maiusc, e fai clic su **Modifica**. Funziona anche con singole tracce, se in alto passi a **Singole tracce**.
@@ -93,7 +110,7 @@ Seleziona un album nella **Raccolta**, o più di uno con Ctrl e Maiusc, e fai cl
 
 **Anteprima** mostra ogni modifica con il valore vecchio e quello nuovo e i nomi dei file vecchi e nuovi. Solo **Salva** le scrive. Che cosa è cambiato si legge poi in una tabella nella raccolta, in `PhonoCrate-Protokolle`.
 
-Album, anno, genere e copertina valgono sempre per un album intero, non per singole tracce. Gli altri tag, come compositore o commento, restano invariati. Per quelli c'è Mp3tag.
+Album, anno, genere, compositore, settore e copertina valgono sempre per un album intero, non per singole tracce. Gli altri tag, come il commento, restano invariati. Per quelli c'è Mp3tag.
 
 ## Playlist
 
@@ -175,10 +192,11 @@ Le vecchie cartelle restano come sono finché non attivi **Elimina l'origine dop
 | WAV, AIFF, ALAC, APE, WavPack, WMA Lossless | FLAC, verificato bit per bit |
 | DSF (DSD) | FLAC a 88,2 kHz e 24 bit |
 | M4A, OGG, WMA | invariato, o MP3 se vuoi |
+| M4B (audiolibro) | invariato, con i capitoli |
 | AAC | M4A senza nuova codifica, o MP3 se vuoi |
 | Opus, Musepack | MP3 |
 
-Conservare M4A, OGG e WMA suona meglio, perché ogni ulteriore conversione toglie qualità. Per convertire serve il programma gratuito ffmpeg. Se manca, compare un pulsante per scaricarlo. Il K-Lite Codec Pack non sostituisce ffmpeg: è pensato per la riproduzione. I due convivono senza problemi. I file protetti (M4P), gli audiolibri (M4B) e formati rari come DFF vengono solo contati nell'anteprima.
+Conservare M4A, OGG e WMA suona meglio, perché ogni ulteriore conversione toglie qualità. Per convertire serve il programma gratuito ffmpeg. Se manca, compare un pulsante per scaricarlo. Il K-Lite Codec Pack non sostituisce ffmpeg: è pensato per la riproduzione. I due convivono senza problemi. I file protetti (M4P) e formati rari come DFF vengono solo contati nell'anteprima.
 
 Nelle copie FLAC complete il programma riconosce il CD dalla durata delle tracce. Se lo inserisci più tardi, sa che lo hai già. Anche **Verifica la copia** funziona con questi album.
 
@@ -242,6 +260,7 @@ Segnaposto per cartelle e nomi dei file:
 | `{titel}`, `{kuenstler}` | Titolo e artista della traccia |
 | `{albumkuenstler}`, `{album}` | Artista e nome dell'album |
 | `{jahr}`, `{genre}` | Anno, genere |
+| `{komponist}` | Compositore, altrimenti artista dell'album |
 | `{cd}`, `{cds}` | Numero del CD, quantità di CD |
 | `{cdordner}` | «CD 1» con più CD, altrimenti vuoto |
 | `{format}` | FLAC o MP3 |

@@ -80,7 +80,7 @@
         <Button Grid.Column="1" Content="{d:T 'Angaben kopieren'}" Click="CopyDetails" Margin="8,0,0,0"
                 ToolTip.Tip="{d:T 'Kopiert Kennungen, Titelliste und Meldung, zum Beispiel für eine Rückfrage'}" />
       </Grid>
-      <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8" IsEnabled="{Binding HasDisc}">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" IsEnabled="{Binding HasDisc}">
         <TextBlock Grid.Row="1" Text="{d:T 'Edition'}" Classes="label" IsVisible="{Binding HasChoice}" />
         <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" AutomationProperties.Name="{d:T 'Edition'}" HorizontalAlignment="Stretch" ItemsSource="{Binding Albums}"
                   SelectedItem="{Binding SelectedAlbum}" IsVisible="{Binding HasChoice}">
@@ -103,6 +103,13 @@
           <TextBlock Text="{d:T 'von'}" VerticalAlignment="Center" />
           <TextBox AutomationProperties.Name="{d:T 'Anzahl der CDs im Album'}" Text="{Binding DiscCount}" MaxLength="2" Width="44" MinWidth="0" ToolTip.Tip="{d:T 'Anzahl der CDs im Album'}" />
         </StackPanel>
+        <TextBlock Grid.Row="5" Text="{d:T 'Bereich'}" Classes="label" />
+        <ComboBox Grid.Row="5" Grid.Column="1" AutomationProperties.Name="{d:T 'Bereich'}" MinWidth="150" ItemsSource="{Binding AreaNames}" SelectedIndex="{Binding AreaIndex}"
+                  ToolTip.Tip="{d:T 'Trennt Klassik, Filmmusik und Hörbücher von der übrigen Musik, zum Filtern und auf Wunsch mit eigenem Ordner'}" />
+        <Grid Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="16,0,0,0" IsVisible="{Binding IsClassical}">
+          <TextBlock Text="{d:T 'Komponist'}" VerticalAlignment="Center" />
+          <TextBox Grid.Column="1" AutomationProperties.Name="{d:T 'Komponist'}" Text="{Binding Composer}" />
+        </Grid>
       </Grid>
       </DockPanel>
     </Grid>

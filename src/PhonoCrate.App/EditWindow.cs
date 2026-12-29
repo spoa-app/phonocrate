@@ -35,7 +35,8 @@ public sealed class EditWindow : Window
     private readonly List<Row> _rows;
     private readonly bool _wholeAlbums;
     private readonly Settings _settings;
-    private readonly ComboBox _artist, _album, _year, _genre, _disc, _discs;
+    private readonly ComboBox _artist, _album, _year, _genre, _disc, _discs, _composer;
+    private readonly ComboBox _area = new() { MinWidth = 150 };
     private readonly CheckBox _number = new() { Content = T("CDs in dieser Reihenfolge durchnummerieren") };
     private readonly TextBox _performer = new() { PlaceholderText = T("Künstler für alle Titel in der Liste") };
     private readonly CheckBox _rename = new() { Content = T("Dateien und Ordner nach dem Muster umbenennen"), IsChecked = true };
@@ -49,6 +50,8 @@ public sealed class EditWindow : Window
     private readonly SelectableTextBlock _preview = new() { TextWrapping = TextWrapping.Wrap };
     private readonly Control _editor, _previewPage;
     private Cover? _cover;
+    private readonly List<Area?> _areas;
+    private readonly int _areaBefore;
     private List<MainModel.AlbumChange>? _changes;
     private bool _busy, _saved;
 
@@ -70,6 +73,12 @@ public sealed class EditWindow : Window
         _genre = Field(a => a.Genre, true);
         _disc = Field(a => a.DiscNumber.ToString(), false);
         _discs = Field(a => a.DiscCount.ToString(), false);
+        _composer = Field(a => a.Composer ?? "", true);
+        // Bei gemischter Auswahl bleibt ohne Eingabe jedes Album in seinem Bereich.
+        var areas = items.Select(i => i.Album.Area).Distinct().ToList();
+        _areas = areas.Count > 1 ? [null, .. Areas.All.Cast<Area?>()] : [.. Areas.All.Cast<Area?>()];
+        _area.ItemsSource = _areas.Select(a => a is { } known ? Areas.NameOf(known) : Keep).ToList();
+        _area.SelectedIndex = _areaBefore = areas.Count > 1 ? 0 : (int)areas[0];
         _number.IsVisible = items.Count > 1;
         _number.IsCheckedChanged += (_, _) => _disc.IsEnabled = _discs.IsEnabled = _number.IsChecked != true;
 
@@ -80,7 +89,7 @@ public sealed class EditWindow : Window
         _search.IsVisible = items.Select(i => i.Folder).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 1;
         ShowCover();
 
-        var fields = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,Auto"), RowSpacing = 8, ColumnSpacing = 12 };
+        var fields = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,Auto,Auto"), RowSpacing = 8, ColumnSpacing = 12 };
         void Line(int row, string label, Control control)
         {
             var text = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center };
@@ -98,7 +107,13 @@ public sealed class EditWindow : Window
         Line(4, "CD", new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _disc, new TextBlock { Text = T("von"), VerticalAlignment = VerticalAlignment.Center }, _discs } });
         Zugang.Benenne(_disc, T("Nummer dieser CD im Album"));
         Zugang.Benenne(_discs, T("Anzahl der CDs im Album"));
-        Line(5, "", _number);
+        var composerLabel = new TextBlock { Text = T("Komponist"), VerticalAlignment = VerticalAlignment.Center };
+        Grid.SetColumn(composerLabel, 1);
+        Grid.SetColumn(_composer, 2);
+        Line(5, T("Bereich"), new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*"), ColumnSpacing = 12, Children = { _area, composerLabel, _composer } });
+        Zugang.Benenne(_area, T("Bereich"));
+        Zugang.Benenne(_composer, T("Komponist"));
+        Line(6, "", _number);
         var picture = new StackPanel
         {
             Spacing = 8, MinWidth = 180,
@@ -234,6 +249,8 @@ public sealed class EditWindow : Window
         var edit = new TagEdit();
         if (!_wholeAlbums) return edit;
         (edit.Artist, edit.Title, edit.Year, edit.Genre, edit.NumberDiscs) = (Value(_artist), Value(_album), Value(_year), Value(_genre), _number.IsChecked == true);
+        edit.Composer = Value(_composer);
+        if (_area.SelectedIndex != _areaBefore) edit.Area = _areas[_area.SelectedIndex];
         if (edit.Artist == "" || edit.Title == "") { _status.Text = T("Künstler und Album dürfen nicht leer sein."); return null; }
         if (edit.Year is { Length: > 0 } year && !(year.Length >= 4 && year[..4].All(char.IsAsciiDigit))) { _status.Text = T("Das Jahr braucht vier Ziffern."); return null; }
         if (edit.NumberDiscs) return edit;

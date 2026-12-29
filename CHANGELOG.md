@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.22.0 (29.12.2026)
+
+- Neu: „Doppelte vergleichen“ zeigt mehrfach gespeicherte CDs, Alben und Lieder nebeneinander. Du entscheidest für jede Fassung, ob sie bleibt, umzieht oder gelöscht wird. Eine bleibt immer, auf Netzlaufwerken geht nur Verschieben.
+- Neu: Bereiche für Klassik, Filmmusik und Hörbücher. Das Programm erkennt sie, du kannst sie einzeln anzeigen, von Hand ändern und auf Wunsch in eigene Ordner legen, Klassik zum Beispiel nach Komponist.
+- Neu: Hörbücher lassen sich übernehmen, auch als M4B mit Kapiteln.
+- Neu: Komponist als eigenes Feld und als Platzhalter {komponist} in den Namensmustern.
+
 ## 0.21.0 (29.12.2026)
 
 - Neu: „Liste exportieren“ speichert die Sammlung oder das Suchergebnis als PDF oder als Tabelle für Excel, mit oder ohne Titel, Qualität und Ordner. Das ersetzt „Inventar speichern“.

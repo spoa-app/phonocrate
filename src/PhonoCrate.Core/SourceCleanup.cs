@@ -49,7 +49,7 @@ public static partial class SourceCleanup
     /// Führen zwei Pfade zur selben Datei, etwa über eine Verknüpfung oder eine eigene Freigabe, wäre mit der Quelle auch die Kopie weg.
     /// Eine gesperrte Datei lässt sich über keinen anderen Weg öffnen, das deckt jeden solchen Fall auf.
     /// </summary>
-    private static bool SameFile(string from, string to)
+    internal static bool SameFile(string from, string to)
     {
         using var locked = new FileStream(from, FileMode.Open, FileAccess.Read, FileShare.None);
         try { using var other = new FileStream(to, FileMode.Open, FileAccess.Read, FileShare.ReadWrite); return false; }
@@ -84,7 +84,7 @@ public static partial class SourceCleanup
     }
 
     /// <summary>Was das Programm neben einer gerippten CD angelegt hat, nützt ohne die Musik nichts mehr. In fremden Ordnern ist es leer.</summary>
-    private static List<string> OwnRemains(string folder, Settings settings)
+    internal static List<string> OwnRemains(string folder, Settings settings)
     {
         if (!Directory.Exists(folder)) return [];
         var all = Directory.GetFiles(folder);
@@ -99,10 +99,10 @@ public static partial class SourceCleanup
     // ---- Vergleichen ----
 
     /// <summary>SHA-256 der Audiodaten ohne Tags. Null bei Formaten, in denen sich beides nicht sicher trennen lässt.</summary>
-    internal static string? AudioHash(string path, CancellationToken ct = default)
+    public static string? AudioHash(string path, CancellationToken ct = default)
     {
         using var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 16);
-        var range = Path.GetExtension(path).ToLowerInvariant() switch { ".flac" => Flac(f), ".mp3" => Mp3(f), ".m4a" => Mp4(f), _ => null };
+        var range = Path.GetExtension(path).ToLowerInvariant() switch { ".flac" => Flac(f), ".mp3" => Mp3(f), ".m4a" or ".m4b" => Mp4(f), _ => null };
         if (range is not var (start, end) || end - start < 1024) return null;
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         var buffer = new byte[1 << 20];
@@ -216,7 +216,7 @@ public static partial class SourceCleanup
         catch (ArgumentException) { return false; }
     }
 
-    private static bool Recycle(string path)
+    internal static bool Recycle(string path)
     {
         if (!OperatingSystem.IsWindows()) { File.Delete(path); return true; }
         var from = Marshal.StringToHGlobalUni(path + "\0");

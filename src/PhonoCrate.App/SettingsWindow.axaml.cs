@@ -183,7 +183,34 @@ public partial class SettingsWindow : Window
         Id3.SelectedIndex = _settings.Id3Version - 3;
         Size.SelectedIndex = Array.IndexOf(Sizes, _settings.CoverSize);
         Mode.SelectedIndex = (int)_settings.ReadMode;
+        ShowAreas();
         ShowPreview();
+    }
+
+    /// <summary>Für jeden Bereich ein Schalter und seine Muster. Leere Felder zeigen die Vorgabe.</summary>
+    private void ShowAreas()
+    {
+        AreaPanel.Children.Clear();
+        foreach (var area in Areas.Special)
+        {
+            if (!_settings.AreaPlaces.TryGetValue(area, out var place)) _settings.AreaPlaces[area] = place = new();
+            var name = Areas.NameOf(area);
+            var own = new CheckBox { Content = T($"{name}: eigener Ordner"), IsChecked = place.Separate };
+            var fields = new StackPanel { Spacing = 8, IsEnabled = place.Separate };
+            void Field(string label, string value, string normal, Action<string> set)
+            {
+                var box = new TextBox { Text = value, PlaceholderText = normal };
+                Zugang.Benenne(box, $"{name}: {label}");
+                box.TextChanged += (_, _) => { set((box.Text ?? "").Trim()); ShowPreview(); };
+                Grid.SetColumn(box, 1);
+                fields.Children.Add(new Grid { Classes = { "row" }, ColumnDefinitions = new ColumnDefinitions("260,*"), Children = { new TextBlock { Text = label, Classes = { "label" } }, box } });
+            }
+            Field(T("Ordner"), place.FolderPattern, Areas.DefaultFolder(area), v => place.FolderPattern = v);
+            Field(T("Dateiname"), place.FilePattern, Areas.DefaultFile, v => place.FilePattern = v);
+            own.IsCheckedChanged += (_, _) => { place.Separate = fields.IsEnabled = own.IsChecked == true; ShowPreview(); };
+            AreaPanel.Children.Add(own);
+            AreaPanel.Children.Add(fields);
+        }
     }
 
     /// <summary>Dieser Ordner für die Datenbank ist schon in Ordnung oder trotz Warnung gewollt.</summary>
@@ -199,6 +226,7 @@ public partial class SettingsWindow : Window
     private void Accept(object? s, RoutedEventArgs e)
     {
         var unknown = new[] { _settings.FolderPattern, _settings.FilePattern, _settings.CompilationFilePattern }
+            .Concat(_settings.AreaPlaces.Values.Where(p => p.Separate).SelectMany(p => new[] { p.FolderPattern, p.FilePattern }))
             .SelectMany(p => NameTemplate.UnknownPlaceholders(p ?? "")).ToArray();
         if (unknown.Length > 0) { Problem.Text = T($"Unbekannter Platzhalter: {{{unknown[0]}}}"); return; }
         if (!_settings.WriteFlac && !_settings.WriteMp3) { Problem.Text = T("Wähle mindestens FLAC oder MP3."); return; }
@@ -232,6 +260,7 @@ public partial class SettingsWindow : Window
         {
             FolderPattern = FolderPattern.Text ?? "", FilePattern = FilePattern.Text ?? "", CompilationFilePattern = CompilationPattern.Text ?? "",
             InvalidCharReplacement = Replacement.Text ?? "", ReplaceSpaces = Spaces.IsChecked == true,
+            AreaPlaces = _settings.AreaPlaces,
         };
         var normal = new AlbumInfo
         {
@@ -244,6 +273,12 @@ public partial class SettingsWindow : Window
             Tracks = [new() { Number = 7, Title = T("Sonne"), Artist = T("Gastband") }],
         };
         PreviewText.Text = $"{NameTemplate.BuildPath(s, normal, normal.Tracks[0], "FLAC")}.flac\n{NameTemplate.BuildPath(s, sampler, sampler.Tracks[0], "MP3")}.mp3";
+        AreaPreview.Text = string.Join('\n', new (Area Area, string Artist, string? Composer, string Title, string Track, string Extension)[]
+        {
+            (Area.Classical, "Berliner Philharmoniker", "Ludwig van Beethoven", "Symphony No. 5", "Allegro con brio", "flac"),
+            (Area.Soundtrack, T("Beispielband"), null, T("Erstes Album"), T("Sonne"), "flac"), (Area.Audiobook, "Jules Verne", null, "Michel Strogoff", T($"Titel {1:00}"), "mp3"),
+        }.Select(x => new AlbumInfo { Artist = x.Artist, Composer = x.Composer, Title = x.Title, Year = "1998", OwnArea = x.Area, Tracks = [new() { Number = 1, Title = x.Track, Artist = x.Artist }] })
+            .Select(a => $"{NameTemplate.BuildPath(s, a, a.Tracks[0], "FLAC")}.{(a.IsAudiobook ? "mp3" : "flac")}"));
     }
 
     private async void ChooseFolder(object? s, RoutedEventArgs e) => await ChooseAsync(T("Ordner für gerippte CDs wählen"), p => _settings.TargetFolder = p);

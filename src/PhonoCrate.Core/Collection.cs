@@ -11,7 +11,12 @@ public sealed class CollectionItem
     public required IReadOnlySet<string> Formats { get; init; }
     /// <summary>Formate, in denen jeder Musiktitel der CD vorliegt.</summary>
     public required IReadOnlySet<string> CompleteFormats { get; init; }
-    public bool Duplicate { get; internal set; }
+    /// <summary>Das ganze Album liegt mehrfach vor.</summary>
+    public bool DuplicateAlbum { get; internal set; }
+    /// <summary>Titel, die es auch auf einem anderen Album gibt. Leer, solange das nicht als doppelt gelten soll.</summary>
+    public IReadOnlySet<int> DuplicateTracks { get; internal set; } = Empty;
+    internal static readonly IReadOnlySet<int> Empty = new HashSet<int>();
+    public bool Duplicate => DuplicateAlbum || DuplicateTracks.Count > 0;
     /// <summary>Liegt ein Bild im Ordner oder steckt eines in der Musik? Null, wenn das noch nicht bekannt ist.</summary>
     public bool? HasCover { get; init; }
     /// <summary>Je Titel die beste vorhandene Datei. Null, wenn das noch nicht bekannt ist.</summary>
@@ -19,7 +24,8 @@ public sealed class CollectionItem
     /// <summary>Null, wenn keine Datei da oder lesbar ist.</summary>
     public Quality? Quality => _quality ??= Quality.OfAlbum(Qualities?.Values ?? []);
     private Quality? _quality;
-    public bool IsWeak => Quality is { Grade: QualityGrade.Weak };
+    /// <summary>Für Sprache genügt eine niedrige Bitrate.</summary>
+    public bool IsWeak => !Album.IsAudiobook && Quality is { Grade: QualityGrade.Weak };
     public bool IsLossy => Quality is { Lossless: false };
 
     public AlbumInfo Album => Record.Album;
@@ -122,7 +128,7 @@ public sealed class Collection
     }
 
     /// <summary>Der jetzige Stand für eine Arbeit im Hintergrund.</summary>
-    public Collection Snapshot() => new([.. _items], _root, _database, Offline);
+    public Collection Snapshot() => new([.. _items], _root, _database, Offline) { CountSongs = _songs };
 
     public List<TrackHit> FindTracks(SearchQuery q, int limit = 1000) => _database.FindTracks(_root, q, limit);
     public HashSet<string> FindAlbums(SearchQuery q) => _database.FindAlbums(_root, q);
@@ -202,18 +208,20 @@ public sealed class Collection
         MarkDuplicates();
     }
 
+    private bool _songs;
+    /// <summary>Gilt ein Lied als doppelt, das zum Beispiel auf einem Album und auf einem Best-of liegt?</summary>
+    public bool CountSongs
+    {
+        get => _songs;
+        set { if (_songs != value) { _songs = value; MarkDuplicates(); } }
+    }
+
     private void MarkDuplicates()
     {
-        foreach (var i in _items) i.Duplicate = false;
-        Mark(_items.GroupBy(i => i.Record.MusicBrainzDiscId));
-        Mark(_items.Where(i => !i.Album.IsUnknown && !Importer.IsLoose(i.Album.Title)).GroupBy(i => $"{i.Album.Artist.Trim()}\n{i.Album.Title.Trim()}\n{i.Album.DiscNumber}".ToUpperInvariant()));
-
-        static void Mark(IEnumerable<IEnumerable<CollectionItem>> groups)
-        {
-            // FLAC in einem und MP3 im anderen Ordner ist kein doppeltes Album.
-            foreach (var group in groups.Select(g => g.ToList()))
-                foreach (var i in group)
-                    if (group.Any(o => o != i && o.Formats.Overlaps(i.Formats))) i.Duplicate = true;
-        }
+        foreach (var i in _items) (i.DuplicateAlbum, i.DuplicateTracks) = (false, CollectionItem.Empty);
+        var albums = Duplicates.Albums(_items);
+        foreach (var i in albums.SelectMany(g => g)) i.DuplicateAlbum = true;
+        if (!_songs) return;
+        foreach (var i in Duplicates.Songs(_items, albums).SelectMany(g => g).GroupBy(t => t.Item)) i.Key.DuplicateTracks = i.Select(t => t.Number).ToHashSet();
     }
 }
