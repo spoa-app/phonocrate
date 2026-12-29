@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.25.0 (29.12.2026)
+
+- Neu: zehn weitere Sprachen, zusammen sind es 42: Isländisch, Luxemburgisch, Katalanisch, Walisisch, Albanisch, Serbisch, Mazedonisch, Chinesisch (vereinfacht), Koreanisch und Hindi.
+
 ## 0.24.0 (29.12.2026)
 
 - Neu: „Ordner öffnen“ in der Sammlung markiert bei einem einzelnen Titel gleich die Datei. Statt des Explorers lässt sich ein anderer Dateimanager einstellen (Einstellungen, Ausgabe).
