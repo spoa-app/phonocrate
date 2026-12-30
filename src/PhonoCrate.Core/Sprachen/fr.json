@@ -985,6 +985,9 @@
  "Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.": "Glisse ici des albums ou des titres, ou clique sur « Lire ».",
  "Zufall": "Aléatoire",
  "Zur Warteschlange": "Ajouter à la file d’attente",
+ "Weitere Aktionen": "Autres actions",
+ "Läuft gerade": "En cours de lecture",
+ "Titel des Albums": "Titres de l'album",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tu as la version {0}. Les nouvelles versions arrivent par le Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chercher un ffmpeg plus récent à l’ouverture des paramètres",
  "Autostart in den Windows-Einstellungen ändern": "Modifier le démarrage automatique dans les paramètres Windows"

@@ -985,6 +985,9 @@
  "Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.": "Húzz ide albumokat vagy számokat, vagy kattints erre: „Lejátszás”.",
  "Zufall": "Véletlen sorrend",
  "Zur Warteschlange": "Várólistára",
+ "Weitere Aktionen": "További műveletek",
+ "Läuft gerade": "Most szól",
+ "Titel des Albums": "Az album számai",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "A {0} verziót használod. Az új verziók a Microsoft Store-ból érkeznek.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Újabb ffmpeg keresése a beállítások megnyitásakor",
  "Autostart in den Windows-Einstellungen ändern": "Automatikus indítás módosítása a Windows beállításaiban"

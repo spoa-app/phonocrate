@@ -985,6 +985,9 @@
  "Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.": "Σύρε εδώ άλμπουμ ή κομμάτια, ή κάνε κλικ στο «Αναπαραγωγή».",
  "Zufall": "Τυχαία",
  "Zur Warteschlange": "Προσθήκη στην ουρά",
+ "Weitere Aktionen": "Περισσότερες ενέργειες",
+ "Läuft gerade": "Παίζει τώρα",
+ "Titel des Albums": "Κομμάτια του άλμπουμ",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Έχεις την έκδοση {0}. Οι νέες εκδόσεις έρχονται μέσω του Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Αναζήτηση νεότερου ffmpeg στο άνοιγμα των ρυθμίσεων",
  "Autostart in den Windows-Einstellungen ändern": "Αλλαγή αυτόματης εκκίνησης στις ρυθμίσεις των Windows"

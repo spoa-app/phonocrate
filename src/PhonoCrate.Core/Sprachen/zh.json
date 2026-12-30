@@ -985,6 +985,9 @@
  "Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.": "把专辑或曲目拖到这里，或点击“播放”。",
  "Zufall": "随机播放",
  "Zur Warteschlange": "加入播放队列",
+ "Weitere Aktionen": "更多操作",
+ "Läuft gerade": "正在播放",
+ "Titel des Albums": "专辑中的曲目",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "你的版本是 {0}。新版本通过 Microsoft Store 提供。",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "打开设置时查找更新的 ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "在 Windows 设置中更改自动启动"

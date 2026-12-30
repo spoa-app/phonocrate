@@ -1,4 +1,4 @@
-# PhonoCrate 0.26.0
+# PhonoCrate 0.27.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -56,7 +56,9 @@ Se il programma non riesce a scrivere, per esempio perché il disco è pieno, il
 
 ## Raccolta
 
-Il pulsante **Raccolta** mostra tutti i CD nella cartella della raccolta. La ricerca trova anche parti di parole in titolo, artista, album, genere e anno. Più parole restringono il risultato, gli accenti non contano. Puoi anche limitare gli anni e passare da **Album** a **Singole tracce**. I pulsanti sopra l'elenco mostrano che cosa manca e in quanti CD. Un clic mostra solo quelli; con **Seleziona tutto** e **Modifica** li cambi in una volta:
+Gli album sono a sinistra; l'album scelto, con copertina e tracce, è a destra, oppure sotto nelle finestre strette. I pulsanti in basso valgono per gli album selezionati o, se selezioni tracce a destra, solo per quelle. Tutto ciò che riguarda l'intera raccolta si trova in **Altre azioni**: Importa vecchia musica, Trasferisci sul lettore, Confronta i doppioni, Aggiungi copertine mancanti, Esporta elenco.
+
+Il pulsante **Raccolta** mostra tutti i CD nella cartella della raccolta. La ricerca trova anche parti di parole in titolo, artista, album, genere e anno. Più parole restringono il risultato, gli accenti non contano. Puoi anche limitare gli anni e passare da **Album** a **Singole tracce**. L'elenco **Tutti i CD** sotto la ricerca mostra che cosa manca e in quanti CD. Scegli una voce per vedere solo quelli; con **Seleziona tutto** e **Modifica** li cambi in una volta:
 
 - **Senza copertina:** non c'è un'immagine né nella cartella né nella musica.
 - **Incompleti:** mancano file musicali.
@@ -114,7 +116,7 @@ Album, anno, genere, compositore, settore e copertina valgono sempre per un albu
 
 ## Ascoltare musica
 
-Nella **Raccolta** seleziona album o tracce e fai clic su **Riproduci**. Va bene anche un doppio clic. La barra in basso mostra ciò che è in riproduzione, con pausa, avanti, casuale, ripeti e volume.
+Nella **Raccolta** seleziona album o tracce e fai clic su **Riproduci**. Va bene anche un doppio clic. Un doppio clic su una traccia riproduce l'album da lì, e la traccia in corso è contrassegnata. La barra in basso mostra ciò che è in riproduzione, con pausa, avanti, casuale, ripeti e volume.
 
 - **Coda:** la apre il pulsante con le linee nella barra. Trascinaci album o tracce con il mouse e cambiane l'ordine, oppure usa i pulsanti e il tasto Alt con le frecce.
 - **Dissolvenza:** imposta fino a 12 secondi nella coda. Se è disattivata, le tracce si susseguono senza pausa, come serve per gli album dal vivo e la musica classica.
@@ -174,7 +176,7 @@ Il programma gratuito ffmpeg converte vecchi formati musicali e film in DVD. Per
 
 Porta nella tua raccolta la musica di vecchie cartelle, per esempio di un Bluesound Vault o di un disco di backup.
 
-1. Apri la **Raccolta** e fai clic su **Importa vecchia musica**.
+1. Apri la **Raccolta** e fai clic su **Altre azioni**, **Importa vecchia musica**.
 2. Come destinazione indica la cartella della nuova raccolta, per esempio `\\NAS\Musica\Raccolta`. Non può essere la stessa di una vecchia cartella. Il programma la ricorda.
 3. Aggiungi una o più vecchie cartelle, anche percorsi di rete, e fai clic su **Crea anteprima**. Questo passo legge soltanto.
 4. Controlla l'anteprima. La spunta decide che cosa viene incluso. Passa il mouse su un album per vedere i nomi dei file vecchi e nuovi.

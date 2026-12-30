@@ -985,6 +985,9 @@
  "Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.": "Sem povleci albume ali skladbe ali klikni »Predvajaj«.",
  "Zufall": "Naključno",
  "Zur Warteschlange": "Dodaj v čakalno vrsto",
+ "Weitere Aktionen": "Več dejanj",
+ "Läuft gerade": "Zdaj se predvaja",
+ "Titel des Albums": "Skladbe albuma",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Imaš različico {0}. Nove različice prihajajo prek trgovine Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Ob odpiranju nastavitev poišči novejši ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Spremeni samodejni zagon v nastavitvah sistema Windows"

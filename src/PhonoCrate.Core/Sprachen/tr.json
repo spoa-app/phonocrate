@@ -985,6 +985,9 @@
  "Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.": "Buraya albüm veya parça sürükle ya da “Çal” düğmesine tıkla.",
  "Zufall": "Karışık",
  "Zur Warteschlange": "Sıraya ekle",
+ "Weitere Aktionen": "Diğer işlemler",
+ "Läuft gerade": "Şu an çalıyor",
+ "Titel des Albums": "Albümdeki parçalar",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sende sürüm {0} var. Yeni sürümler Microsoft Store üzerinden gelir.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Ayarlar açılınca daha yeni ffmpeg ara",
  "Autostart in den Windows-Einstellungen ändern": "Otomatik başlatmayı Windows ayarlarında değiştir"

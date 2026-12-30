@@ -985,6 +985,9 @@
  "Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.": "Arrastra aquí álbumes o pistas, o haz clic en «Reproducir».",
  "Zufall": "Aleatorio",
  "Zur Warteschlange": "Añadir a la cola",
+ "Weitere Aktionen": "Más acciones",
+ "Läuft gerade": "Sonando ahora",
+ "Titel des Albums": "Pistas del álbum",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tienes la versión {0}. Las versiones nuevas llegan por Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Buscar un ffmpeg más reciente al abrir los ajustes",
  "Autostart in den Windows-Einstellungen ändern": "Cambiar el inicio automático en la configuración de Windows"

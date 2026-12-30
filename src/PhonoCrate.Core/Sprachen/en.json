@@ -985,6 +985,9 @@
  "Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.": "Drag albums or tracks here, or click “Play”.",
  "Zufall": "Shuffle",
  "Zur Warteschlange": "Add to queue",
+ "Weitere Aktionen": "More actions",
+ "Läuft gerade": "Now playing",
+ "Titel des Albums": "Tracks of the album",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "You have version {0}. New versions come through the Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Look for a newer ffmpeg when opening the settings",
  "Autostart in den Windows-Einstellungen ändern": "Change autostart in Windows Settings"

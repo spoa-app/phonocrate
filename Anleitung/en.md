@@ -1,4 +1,4 @@
-# PhonoCrate 0.26.0
+# PhonoCrate 0.27.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -56,7 +56,9 @@ If the program cannot write, for example because the disk is full, the CD stays 
 
 ## Collection
 
-The **Collection** button shows all CDs in the collection folder. The search also finds parts of words in title, artist, album, genre and year. Several words narrow it down further, accents do not matter. You can also set a range of years and switch between **Albums** and **Single tracks**. The buttons above the list show what is missing and on how many CDs. A click shows only those, **Select all** and **Edit** changes them in one go:
+The albums are on the left, the chosen album with its cover and tracks is on the right, or below in narrow windows. The buttons at the bottom apply to the selected albums or, if you select tracks on the right, only to those. Everything that concerns the whole collection is under **More actions**: Import old music, Transfer to player, Compare duplicates, Add missing covers, Export list.
+
+The **Collection** button shows all CDs in the collection folder. The search also finds parts of words in title, artist, album, genre and year. Several words narrow it down further, accents do not matter. You can also set a range of years and switch between **Albums** and **Single tracks**. The **All CDs** list below the search shows what is missing and on how many CDs. Choose an entry to see only those, **Select all** and **Edit** changes them in one go:
 
 - **No cover:** There is no picture in the folder or in the music.
 - **Incomplete:** Music files are missing.
@@ -114,7 +116,7 @@ Album, year, genre, composer, area and cover always apply to a whole album, not 
 
 ## Listening to music
 
-In the **Collection**, select albums or tracks and click **Play**. A double click works too. The bar at the bottom shows what is playing, with pause, next, shuffle, repeat and volume.
+In the **Collection**, select albums or tracks and click **Play**. A double click works too. A double click on a track plays the album from there, and the current track is marked. The bar at the bottom shows what is playing, with pause, next, shuffle, repeat and volume.
 
 - **Queue:** The button with the lines in the bar opens it. Drag albums or tracks into it with the mouse and rearrange them there, or use the buttons and the Alt key with the arrow keys.
 - **Crossfade:** Set up to 12 seconds in the queue. When it is off, tracks follow without a gap, which is right for live albums and classical music.
@@ -174,7 +176,7 @@ The free program ffmpeg converts old music formats and DVD films. It is not need
 
 Brings music from older folders, such as a Bluesound Vault or a backup disk, into your collection.
 
-1. Open the **Collection** and click **Import old music**.
+1. Open the **Collection** and click **More actions**, **Import old music**.
 2. As the target, enter the folder of the new collection, for example `\\NAS\Music\Collection`. It must not be the same as an old folder. The program remembers it.
 3. Enter one or more old folders, network paths included, and click **Create preview**. This only reads.
 4. Go through the preview. The tick decides what is included. Hover over an album to see the old and new file names.

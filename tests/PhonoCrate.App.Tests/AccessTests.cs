@@ -221,6 +221,13 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             model.Player.Clear();
             await Open("Warteschlange, leer", Create(typeof(QueueWindow), model));
             await Open("Sammlung", new CollectionWindow(model));
+            await Open("Sammlung, schmal", new CollectionWindow(model) { Width = 1 });
+            var single = new CollectionWindow(model);
+            single.Show();
+            single.Activate();
+            single.GetVisualDescendants().OfType<ComboBox>().First(c => c.SelectedItem is string s && s == Texts.T("Alben")).SelectedIndex = 1;
+            await Check("Sammlung, einzelne Titel", single);
+            single.Close();
             await Open("Auswahl wird geöffnet", DvdSicherung.Oberflaeche.Auswahl.Hinweis(new()));
             await Open("Alte Musik", Create(typeof(ImportWindow), model));
             var items = model.Collection!.Items.ToList();
@@ -329,6 +336,50 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         queue.Close();
         collection.Close();
         player.Clear();
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Ein Doppelklick auf einen Titel des gezeigten Albums spielt ab dort. Die Leiste steht nur in einem Fenster.</summary>
+    [Fact]
+    public Task AlbumMitTiteln() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await StartAsync();
+        var model = (MainModel)main.DataContext!;
+        static T Field<T>(object o, string name) => (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(o)!;
+        main.Show();
+        typeof(MainWindow).GetMethod("OpenCollection", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(main, [null, null]);
+        var window = Field<CollectionWindow>(main, "_collection");
+        await Task.Delay(300);
+        var view = window.GetVisualDescendants().OfType<AlbumView>().Single();
+        Assert.Equal(4, view.All.Count);
+        var row = view.Tracks.ContainerFromIndex(2)!;
+        var at = row.TranslatePoint(new Point(80, row.Bounds.Height / 2), window)!.Value;
+        for (var i = 0; i < 2; i++) { window.MouseDown(at, MouseButton.Left); window.MouseUp(at, MouseButton.Left); }
+        for (var i = 0; i < 100 && model.Player.State.Position < 0.2; i++) await Task.Delay(50);
+        Assert.Equal((4, model.Player.Items[2]), (model.Player.Items.Length, model.Player.State.Current));
+        await Task.Delay(300);
+        Assert.Equal(2, window.GetVisualDescendants().OfType<PathIcon>().Count(p => p.IsEffectivelyVisible && Name(p) == "Läuft gerade"));
+
+        // Mit einem markierten Titel gelten die Knöpfe für ihn, nach einem Klick auf das Album wieder für alle.
+        void Enqueue() { model.Player.Clear(); Field<Button>(window, "_queue").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent)); }
+        Enqueue();
+        Assert.Single(model.Player.Items);
+        var album = Field<ListBox>(window, "_list").ContainerFromIndex(0)!;
+        at = album.TranslatePoint(new Point(80, 20), window)!.Value;
+        window.MouseDown(at, MouseButton.Left);
+        window.MouseUp(at, MouseButton.Left);
+        Enqueue();
+        Assert.Equal(4, model.Player.Items.Length);
+
+        var bar = Field<PlayerBar>(main, "_bar");
+        Assert.False(bar.IsVisible);
+        window.WindowState = WindowState.Minimized;
+        Assert.True(bar.IsVisible);
+        window.WindowState = WindowState.Normal;
+        Assert.False(bar.IsVisible);
+        window.Close();
+        Assert.True(bar.IsVisible);
+        model.Player.Clear();
         return true;
     }, CancellationToken.None);
 

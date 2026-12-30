@@ -28,11 +28,12 @@ For moving boxes full of CDs there is **batch mode**: insert one after the other
 - **Import old music folders:** files are copied, renamed and checked for duplicates. The originals stay, unless you have them deleted after a verified copy
 - **Sort out duplicates:** see versions side by side with their quality and decide what stays; one version is always kept
 - **Classical, film music and audiobooks** are recognised and can have folders of their own
+- **Listen to your music:** play albums, tracks and playlists, with a queue, crossfade and even volume, without changing the files
 - **Lists and playlists:** export the collection as PDF or Excel table, build playlists by hand or by rules
 - **Back up to another drive,** by hand or on a schedule, and every copy is read back
 - **Transfer to a player** with its own storage, such as the Bluesound Vault
 
-The interface is available in more than 30 languages, including all 24 official languages of the EU, the manual in English, German, French, Spanish, Italian, Portuguese and Maltese. The screenshots show the demo mode with invented albums.
+The interface is available in 42 languages, including all 24 official languages of the EU, the manual in English, German, French, Spanish, Italian, Portuguese and Maltese. The screenshots show the demo mode with invented albums.
 
 ## Install
 
@@ -57,7 +58,7 @@ You need the .NET 10 SDK, and ffmpeg for the tests.
     dotnet test tests/PhonoCrate.App.Tests
     dotnet test tests/DvdSicherung.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
-    Setup/paket.sh 0.26.0 ausgabe fertig    # ZIP and setup, on Linux with nsis and zip
+    Setup/paket.sh 0.27.0 ausgabe fertig    # ZIP and setup, on Linux with nsis and zip
 
 A new version number in `src/PhonoCrate.App/PhonoCrate.App.csproj` and `src/PhonoCrate.Core/Online.cs` on `main` is enough: GitHub tests, builds and publishes the release. The [changelog](CHANGELOG.md) is in German.
 

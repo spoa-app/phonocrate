@@ -985,6 +985,9 @@
  "Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.": "앨범이나 곡을 여기로 끌어 오거나 ‘재생’을 클릭하세요.",
  "Zufall": "임의 재생",
  "Zur Warteschlange": "대기열에 추가",
+ "Weitere Aktionen": "추가 작업",
+ "Läuft gerade": "재생 중",
+ "Titel des Albums": "앨범의 곡",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "현재 버전 {0}. 새 버전은 Microsoft Store를 통해 제공됩니다.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "설정을 열 때 새 ffmpeg 찾기",
  "Autostart in den Windows-Einstellungen ändern": "Windows 설정에서 자동 시작 변경"
