@@ -24,9 +24,9 @@ For moving boxes full of CDs there is **batch mode**: insert one after the other
 ![Collection window with search, filters and seven sample albums](Bilder/sammlung-en.png)
 
 - **Search and tidy up:** find parts of words in title, artist, album, genre and year, and see at a glance where a cover, year or genre is missing
-- **Edit tags and covers** for one or many albums, with a preview of every change
+- **Edit tags and covers** for one or many albums, with a preview of every change; search online for a missing cover right at the album
 - **Import old music folders:** files are copied, renamed and checked for duplicates. The originals stay, unless you have them deleted after a verified copy
-- **Sort out duplicates:** see versions side by side with their quality and decide what stays; one version is always kept
+- **Sort out duplicates:** see versions side by side with their quality and decide what stays; one version is always kept, and deleting asks first, also on network drives
 - **Classical, film music, audiobooks, nature sounds and sound effects** are recognised and can have folders of their own; you can add areas yourself, with keywords for recognition
 - **Listen to your music:** play albums, tracks and playlists, with a queue, crossfade and even volume, without changing the files
 - **Lists and playlists:** export the collection as PDF or Excel table, build playlists by hand or by rules

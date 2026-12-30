@@ -22,9 +22,9 @@ Für ganze Umzugskartons gibt es den **Stapelbetrieb**: CD um CD einlegen, ohne 
 ![Fenster Sammlung mit Suche, Filtern und sieben Beispielalben](Bilder/sammlung-de.png)
 
 - **Suchen und aufräumen:** Wortteile in Titel, Künstler, Album, Genre und Jahr finden und auf einen Blick sehen, wo Cover, Jahr oder Genre fehlen
-- **Tags und Cover bearbeiten,** für ein Album oder viele, mit Vorschau jeder Änderung
+- **Tags und Cover bearbeiten,** für ein Album oder viele, mit Vorschau jeder Änderung; ein fehlendes Cover suchst du direkt am Album im Internet
 - **Alte Musikordner übernehmen:** Dateien werden kopiert, benannt und auf Doppelte geprüft. Die Originale bleiben, außer du lässt sie nach geprüftem Kopieren löschen
-- **Doppelte aufräumen:** Fassungen mit ihrer Qualität nebeneinander sehen und entscheiden, was bleibt; eine bleibt immer
+- **Doppelte aufräumen:** Fassungen mit ihrer Qualität nebeneinander sehen und entscheiden, was bleibt; eine bleibt immer, und vor dem Löschen fragt das Programm nach, auch auf Netzlaufwerken
 - **Klassik, Filmmusik, Hörbücher, Naturgeräusche und Effekte** werden erkannt und bekommen auf Wunsch eigene Ordner; eigene Bereiche legst du mit Stichwörtern für die Erkennung selbst an
 - **Musik hören:** Alben, Titel und Wiedergabelisten abspielen, mit Warteschlange, Überblenden und gleicher Lautstärke, ohne die Dateien zu ändern
 - **Listen und Wiedergabelisten:** Sammlung als PDF oder Excel-Tabelle speichern, Wiedergabelisten von Hand oder nach Regeln zusammenstellen
