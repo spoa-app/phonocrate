@@ -54,6 +54,8 @@ public sealed class EditWindow : Window
     private readonly int _areaBefore;
     private List<MainModel.AlbumChange>? _changes;
     private bool _busy, _saved;
+    /// <summary>Die Änderungen stehen schon fest, es gibt kein Zurück zu den Eingaben.</summary>
+    private readonly bool _preset;
 
     /// <param name="tracks">Nur diese Titel, sonst ganze Alben.</param>
     public EditWindow(MainModel model, List<CollectionItem> items, HashSet<(string Path, int Number)>? tracks = null)
@@ -163,6 +165,19 @@ public sealed class EditWindow : Window
         Zugang.Reihenfolge(pages, bottom);
         // Mitten im Schreiben bliebe unklar, was schon geändert ist.
         Closing += (_, e) => e.Cancel = _busy;
+    }
+
+    /// <summary>Zeigt für fertige Änderungen gleich die Vorschau.</summary>
+    public EditWindow(MainModel model, IReadOnlyList<MainModel.AlbumChange> changes, bool rename) : this(model, [.. changes.Select(c => c.Item)])
+    {
+        (_preset, _rename.IsChecked, _editor.IsVisible, _next.IsEnabled) = (true, rename, false, false);
+        Opened += async (_, _) =>
+        {
+            var (text, touched) = await Task.Run(() => Describe([.. changes], false, rename));
+            _next.IsEnabled = true;
+            _preview.Text = text;
+            ShowPreview(touched);
+        };
     }
 
     /// <summary>Ein Feld für alle Alben. Unterscheiden sie sich, bleibt es ohne Eingabe bei „beibehalten“.</summary>
@@ -276,7 +291,7 @@ public sealed class EditWindow : Window
     private void ShowPreview(List<MainModel.AlbumChange>? changes)
     {
         _changes = changes;
-        (_editor.IsVisible, _previewPage.IsVisible, _back.IsVisible) = (changes == null, changes != null, changes != null);
+        (_editor.IsVisible, _previewPage.IsVisible, _back.IsVisible) = (changes == null, changes != null, changes != null && !_preset);
         _next.Content = changes == null ? T("Vorschau") : changes.Count == 1 ? T("1 Album speichern") : T($"{changes.Count} Alben speichern");
         _status.Text = changes == null ? "" : T("Noch ist nichts geändert.");
     }

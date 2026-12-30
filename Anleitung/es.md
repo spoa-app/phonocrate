@@ -1,4 +1,4 @@
-# PhonoCrate 0.31.0
+# PhonoCrate 0.32.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -79,7 +79,11 @@ Si no se puede acceder a la carpeta de la colección, por ejemplo porque el NAS 
 
 **Exportar lista** guarda toda la colección o el resultado de la búsqueda como PDF para imprimir y enviar, o como tabla (CSV) para Excel. Eliges si contiene solo los álbumes o también todas las pistas, y si se indica la calidad. Las carpetas solo aparecen si marcas la casilla: revelan dónde está tu música, así que déjalas fuera si vas a pasar la lista a otros.
 
-**Buscar carátula:** si falta la carátula, junto al álbum elegido aparecen **Buscar carátula** y **Elegir imagen del PC**. La búsqueda muestra carátulas de Internet para el artista y el álbum, también de distintas ediciones. Si no encuentra nada, acorta el título. La imagen elegida se guarda en la carpeta y en los archivos de música, todo lo demás queda como está.
+**Buscar carátula:** si falta la carátula, junto al álbum elegido aparecen **Buscar carátula** y **Elegir imagen del PC**. La búsqueda muestra carátulas de Internet para el artista y el álbum, también de distintas ediciones. Si no encuentra nada, acorta el título. La imagen elegida se guarda en la carpeta y en los archivos de música, todo lo demás queda como está. Si ninguna encaja, **Buscar imágenes en Google** abre tu navegador con el artista y el álbum. Haz allí clic derecho en la imagen, elige «Copiar imagen» y haz clic en **Pegar imagen** en el programa o pulsa Ctrl+V. También puedes arrastrar un archivo de imagen a la ventana. Las imágenes de la red pueden estar protegidas por derechos de autor.
+
+**Unificar grafías:** si un artista aparece en la colección a veces como «AC-DC» y a veces como «ACDC», el programa lo indica junto al álbum. El botón muestra las grafías con el número de álbumes. Elige la correcta o escribe otra, por ejemplo «AC/DC». Después una vista previa muestra cada cambio; antes no se escribe nada. Los archivos y carpetas conservan su nombre, salvo que marques **Renombrar archivos y carpetas según el patrón**. Todos los casos juntos están en **Más acciones**.
+
+**Carpeta:** junto al álbum elegido aparece la carpeta donde están los archivos. Un clic la abre.
 
 **Completar carátulas:** la carátula se guarda en cada carpeta de álbum como `cover.jpg` y `folder.jpg`, porque los reproductores buscan nombres distintos. El botón añade los archivos que faltan a los álbumes antiguos y no cambia los que ya existen. Los nombres se eligen en Ajustes, Carátula. Si una imagen descargada supera los 600 KB, el programa toma por sí mismo la versión más pequeña.
 
@@ -92,7 +96,7 @@ Si no se puede acceder a la carpeta de la colección, por ejemplo porque el NAS 
 - **Mover:** la versión va a una carpeta que elijas fuera de la colección.
 - **Eliminar:** los archivos van a la papelera. En memorias USB se pierden para siempre. En unidades de red pueden perderse para siempre, salvo que el NAS tenga su propia papelera.
 
-**Versiones:** si un álbum está guardado varias veces, **Comparar versiones** a su lado abre solo sus versiones. **Aceptar la recomendación** conserva la versión recomendada y marca las demás para ordenar: van a la papelera, o se mueven donde no la hay. Solo **Ordenar** lo lleva a cabo, tras preguntarte.
+**Versiones:** si un álbum está guardado varias veces, **Comparar versiones** a su lado abre solo sus versiones. **Aceptar la recomendación** conserva la versión recomendada y marca las demás para ordenar: van a la papelera, o se mueven donde no la hay. Solo **Ordenar** lo lleva a cabo, tras preguntarte. Debajo están las pistas de las versiones una al lado de otra, tal como están de verdad en las carpetas, con duración y calidad. Las diferencias y las pistas que faltan van en negrita. En la lista de todos los duplicados las muestra **Comparar pistas**.
 
 Una canción que está en un álbum y en un recopilatorio no cuenta como duplicada. Si quieres ver también esas canciones, marca **Mostrar también canciones que están en varios álbumes, por ejemplo en un recopilatorio**. Si eliminas una, ese álbum deja de estar completo; el programa lo avisa. Lo que se ha hecho queda anotado en `PhonoCrate-Protokolle`.
 

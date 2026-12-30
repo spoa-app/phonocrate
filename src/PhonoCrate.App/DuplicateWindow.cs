@@ -175,15 +175,68 @@ public sealed class DuplicateWindow : Window
             follow.Click += (_, _) => Follow(g);
             advice.Children.Add(follow);
         }
+        var tracks = new StackPanel { Spacing = 6, IsVisible = false };
+        if (!g.IsSong)
+        {
+            var compare = new Button { Content = T("Titel vergleichen") };
+            Zugang.Benenne(compare, $"{T("Titel vergleichen")}: {g.Name}");
+            compare.Click += async (_, _) => { compare.IsVisible = false; await ShowTracksAsync(g, tracks); };
+            advice.Children.Add(compare);
+            // Geht es nur um dieses eine Album, stehen seine Titel gleich da.
+            if (_only != null) { compare.IsVisible = false; _ = ShowTracksAsync(g, tracks); }
+        }
         return new StackPanel
         {
             Spacing = 6,
             Children =
             {
                 new SelectableTextBlock { Text = g.Name, FontWeight = FontWeight.SemiBold, FontSize = 15, TextWrapping = TextWrapping.Wrap },
-                advice, cards,
+                advice, cards, tracks,
             },
         };
+    }
+
+    /// <summary>Liest die Dateien der Fassungen und stellt ihre Titel nebeneinander.</summary>
+    private static async Task ShowTracksAsync(DuplicateGroup g, StackPanel panel)
+    {
+        var status = new SelectableTextBlock { Text = T("Die Titel werden gelesen …"), TextWrapping = TextWrapping.Wrap };
+        Zugang.Meldung(status);
+        panel.Children.Add(status);
+        panel.IsVisible = true;
+        List<TrackRowCompare> rows;
+        try { rows = await Task.Run(() => TrackCompare.Rows([.. g.Copies.Select(c => TrackCompare.Read(c.Item))])); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { status.Text = e.Message; return; }
+        var different = rows.Count(r => r.Differs);
+        status.Text = different == 0 ? T("Alle Titel stimmen in Name und Länge überein.") : T($"Titel mit Unterschieden: {different} von {rows.Count}. Sie sind fett gedruckt.");
+        var grid = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions(string.Join(',', Enumerable.Repeat("*", g.Copies.Count))), ColumnSpacing = 12, RowSpacing = 4,
+            RowDefinitions = new RowDefinitions(string.Join(',', Enumerable.Repeat("Auto", rows.Count + 1))),
+        };
+        void Cell(int row, int column, string text, bool strong)
+        {
+            var cell = new SelectableTextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontWeight = strong ? FontWeight.SemiBold : FontWeight.Normal };
+            Grid.SetRow(cell, row);
+            Grid.SetColumn(cell, column);
+            grid.Children.Add(cell);
+        }
+        for (var c = 0; c < g.Copies.Count; c++) Cell(0, c, $"{T("Ordner")}: {Path.GetFileName(g.Copies[c].Item.Folder)}", true);
+        for (var n = 0; n < rows.Count; n++)
+            for (var c = 0; c < g.Copies.Count; c++) Cell(n + 1, c, Text(rows[n], rows[n].Copies[c]), rows[n].Differs);
+        panel.Children.Add(grid);
+
+        // Der Unterschied steht auch als Wort da, nicht nur an der Schrift.
+        static string Text(TrackRowCompare row, FolderTrack? t)
+        {
+            if (t == null) return T("Fehlt hier");
+            var length = TimeSpan.FromSeconds(Math.Round(t.Seconds));
+            var facts = new List<string>();
+            if (t.Seconds > 0) facts.Add($"{(int)length.TotalMinutes}:{length.Seconds:00}" + (row.OtherLength ? $" ({T("andere Länge")})" : ""));
+            if (t.Quality is { } quality) facts.Add(quality.Facts);
+            if (row.OtherTitle) facts.Add(T("anderer Name"));
+            if (!t.Listed) facts.Add(T("gehört nicht zum gespeicherten Album"));
+            return $"{(t.Number > 0 ? $"{t.Number}. " : "")}{t.Title}\n{Texts.Isolate(string.Join(", ", facts))}";
+        }
     }
 
     private Border Card(DuplicateGroup g, DuplicateCopy c)

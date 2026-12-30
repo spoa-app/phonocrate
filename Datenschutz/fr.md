@@ -7,6 +7,7 @@ Pour les fonctions suivantes, PhonoCrate interroge des services tiers. Comme pou
 - MusicBrainz : identifiant et table des matières du CD, ou termes de recherche comme l'artiste et le titre, pour trouver les données et la pochette de l'album.
 - GnuDB : identifiant et table des matières du CD et ton adresse e-mail, pour trouver les données de l'album. Sans adresse saisie, GnuDB n'est pas interrogé.
 - Cover Art Archive (Internet Archive) : identifiant de l'album, pour charger la pochette.
+- Google : seulement si tu cliques sur « Chercher des images sur Google ». Ton navigateur s'ouvre alors avec l'artiste et le titre de l'album comme recherche.
 - Base de données CUETools : table des matières du CD, pour comparer les sommes de contrôle.
 - GitHub : pour chercher de nouvelles versions au démarrage et les télécharger si tu le souhaites.
 - PyPI : pour télécharger ffmpeg si tu le souhaites et en chercher de nouvelles versions.

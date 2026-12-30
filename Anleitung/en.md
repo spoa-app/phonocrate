@@ -1,4 +1,4 @@
-# PhonoCrate 0.31.0
+# PhonoCrate 0.32.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -79,7 +79,11 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 
 **Export list** saves the whole collection or the current search result as a PDF for printing and sending, or as a table (CSV) for Excel. You choose whether it holds only the albums or all tracks too, and whether the quality is included. The folders are included only if you tick the box: they reveal where your music is stored, so leave them out when you pass the list on.
 
-**Find cover:** If the cover is missing, **Find cover** and **Choose picture from PC** appear next to the selected album. The search shows covers from the Internet for the artist and album, including different editions. If it finds nothing, shorten the title. The chosen picture goes into the folder and the music files, everything else stays as it is.
+**Find cover:** If the cover is missing, **Find cover** and **Choose picture from PC** appear next to the selected album. The search shows covers from the Internet for the artist and album, including different editions. If it finds nothing, shorten the title. The chosen picture goes into the folder and the music files, everything else stays as it is. If none fits, **Search images on Google** opens your browser with the artist and album. Right-click the image there, choose “Copy image” and click **Paste image** in the program or press Ctrl+V. You can also drag an image file into the window. Images from the web may be protected by copyright.
+
+**Unify spellings:** If an artist appears in the collection sometimes as “AC-DC” and sometimes as “ACDC”, the program points this out next to the album. The button there shows the spellings with the number of albums. Choose the right one or type another, for example “AC/DC”. A preview then shows every change; nothing is written before that. Files and folders keep their names unless you tick **Rename files and folders by the pattern**. You find all cases at once under **More actions**.
+
+**Folder:** The folder that holds the files is shown with the selected album. A click opens it.
 
 **Add missing covers:** The cover is stored in every album folder as `cover.jpg` and `folder.jpg`, because players look for different names. The button adds missing files to older albums and does not change existing ones. You can set the names under Settings, Cover. If a downloaded image is larger than 600 KB, the program takes the smaller version by itself.
 
@@ -92,7 +96,7 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 - **Move:** The version goes to a folder of your choice outside the collection.
 - **Delete:** The files go to the recycle bin. On USB sticks they are gone for good. On network drives they may be gone for good, unless the NAS has its own recycle bin.
 
-**Copies:** If an album is stored more than once, **Compare copies** next to it opens only its copies. **Accept recommendation** keeps the recommended copy and marks the others for tidying up: they go to the recycle bin, or are moved where there is none. Only **Tidy up** carries it out, after asking you.
+**Copies:** If an album is stored more than once, **Compare copies** next to it opens only its copies. **Accept recommendation** keeps the recommended copy and marks the others for tidying up: they go to the recycle bin, or are moved where there is none. Only **Tidy up** carries it out, after asking you. Below, the tracks of the copies are listed side by side as they really are in the folders, with length and quality. Differences and missing tracks are bold. In the list of all duplicates, **Compare tracks** shows them.
 
 A song that is on an album and on a best-of does not count as a duplicate. To see such songs too, tick **Also show songs that are on several albums, for example on a best-of**. If you delete one there, that album is no longer complete; the program points this out. What was done is recorded under `PhonoCrate-Protokolle`.
 

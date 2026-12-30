@@ -1,4 +1,4 @@
-# PhonoCrate 0.31.0
+# PhonoCrate 0.32.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -79,7 +79,11 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 
 **Exporter la liste** enregistre toute la collection ou le résultat de la recherche en PDF à imprimer et à envoyer, ou en tableau (CSV) pour Excel. Tu choisis si seuls les albums ou aussi tous les titres y figurent, et si la qualité est indiquée. Les dossiers n'y sont que si tu coches la case : ils révèlent où se trouve ta musique, alors laisse-les de côté si tu transmets la liste.
 
-**Chercher une pochette :** si la pochette manque, **Chercher une pochette** et **Choisir une image du PC** apparaissent à côté de l'album choisi. La recherche montre des pochettes trouvées sur Internet pour l'artiste et l'album, aussi de différentes éditions. Si elle ne trouve rien, raccourcis le titre. L'image choisie va dans le dossier et dans les fichiers de musique, tout le reste ne change pas.
+**Chercher une pochette :** si la pochette manque, **Chercher une pochette** et **Choisir une image du PC** apparaissent à côté de l'album choisi. La recherche montre des pochettes trouvées sur Internet pour l'artiste et l'album, aussi de différentes éditions. Si elle ne trouve rien, raccourcis le titre. L'image choisie va dans le dossier et dans les fichiers de musique, tout le reste ne change pas. Si aucune ne convient, **Chercher des images sur Google** ouvre ton navigateur avec l'artiste et l'album. Fais-y un clic droit sur l'image, choisis « Copier l'image » et clique dans le programme sur **Coller une image** ou appuie sur Ctrl+V. Tu peux aussi glisser un fichier image dans la fenêtre. Les images trouvées sur le web peuvent être protégées par le droit d'auteur.
+
+**Unifier les noms :** si un artiste apparaît dans la collection tantôt comme « AC-DC », tantôt comme « ACDC », le programme le signale à côté de l'album. Le bouton montre les orthographes avec le nombre d'albums. Choisis la bonne ou saisis-en une autre, par exemple « AC/DC ». Un aperçu montre ensuite chaque modification, rien n'est écrit avant. Les fichiers et dossiers gardent leur nom, sauf si tu coches **Renommer fichiers et dossiers selon le modèle**. Tous les cas se trouvent sous **Autres actions**.
+
+**Dossier :** le dossier où se trouvent les fichiers est indiqué avec l'album choisi. Un clic l'ouvre.
 
 **Compléter les pochettes :** la pochette est enregistrée dans chaque dossier d'album sous `cover.jpg` et `folder.jpg`, car les lecteurs cherchent des noms différents. Le bouton ajoute les fichiers manquants aux anciens albums et ne modifie pas ceux qui existent. Tu choisis les noms dans Réglages, Pochettes. Si une image téléchargée dépasse 600 Ko, le programme prend de lui-même la version plus petite.
 
@@ -92,7 +96,7 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 - **Déplacer :** la version va dans un dossier de ton choix en dehors de la collection.
 - **Supprimer :** les fichiers vont dans la corbeille. Sur les clés USB, ils sont perdus définitivement. Sur les lecteurs réseau, ils peuvent être perdus définitivement, sauf si le NAS a sa propre corbeille.
 
-**Versions :** si un album est présent plusieurs fois, **Comparer les versions** à côté ouvre seulement ses versions. **Suivre le conseil** garde la version conseillée et marque les autres à ranger : elles vont dans la corbeille, ou sont déplacées là où il n'y en a pas. Seul **Ranger** l'exécute, après une question.
+**Versions :** si un album est présent plusieurs fois, **Comparer les versions** à côté ouvre seulement ses versions. **Suivre le conseil** garde la version conseillée et marque les autres à ranger : elles vont dans la corbeille, ou sont déplacées là où il n'y en a pas. Seul **Ranger** l'exécute, après une question. En dessous, les titres des versions sont côte à côte, tels qu'ils se trouvent vraiment dans les dossiers, avec durée et qualité. Les différences et les titres manquants sont en gras. Dans la liste de tous les doublons, **Comparer les titres** les affiche.
 
 Une chanson présente sur un album et sur un best of ne compte pas comme doublon. Pour voir aussi ces chansons, coche **Montrer aussi les chansons présentes sur plusieurs albums, par exemple sur un best of**. Si tu en supprimes une, l'album n'est plus complet ; le programme le signale. Ce qui a été fait est noté sous `PhonoCrate-Protokolle`.
 

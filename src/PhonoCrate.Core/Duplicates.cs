@@ -36,12 +36,12 @@ public static class Duplicates
 {
     // ---- Finden ----
 
-    /// <summary>Dieselbe CD oder dasselbe Album in einem gemeinsamen Format. FLAC in einem und MP3 im anderen Ordner ist nicht doppelt.</summary>
+    /// <summary>Dieselbe CD oder dasselbe Album in einem gemeinsamen Format, auch wenn der Name etwas anders geschrieben ist. FLAC in einem und MP3 im anderen Ordner ist nicht doppelt.</summary>
     internal static List<List<CollectionItem>> Albums(IReadOnlyList<CollectionItem> items)
     {
         var sets = new Sets<CollectionItem>(items);
         foreach (var group in items.Where(i => i.Record.MusicBrainzDiscId != "").GroupBy(i => i.Record.MusicBrainzDiscId)
-                     .Concat(items.Where(i => !i.Album.IsUnknown && !Importer.IsLoose(i.Album.Title)).GroupBy(i => $"{i.Album.Artist.Trim()}\n{i.Album.Title.Trim()}\n{i.Album.DiscNumber}".ToUpperInvariant())))
+                     .Concat(items.Where(i => !i.Album.IsUnknown && !Importer.IsLoose(i.Album.Title)).GroupBy(i => $"{Spellings.Key(i.Album.Artist)}\n{ImportAlbum.Key(CollectionDatabase.Fold(i.Album.Title))}\n{i.Album.DiscNumber}")))
             sets.Join([.. group], (a, b) => a.Formats.Overlaps(b.Formats));
         return sets.Groups();
     }

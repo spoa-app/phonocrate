@@ -91,10 +91,14 @@ public sealed class AlbumView : DockPanel
     private readonly TextBlock _title = new() { FontSize = 18, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBlock _artist = new() { TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBlock _facts = new() { Classes = { "hint" } };
+    private readonly TextBlock _path = new() { Classes = { "hint" }, TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis, TextDecorations = TextDecorations.Underline };
+    /// <summary>Der Ordner des Albums, ein Klick öffnet ihn.</summary>
+    private readonly Button _folder;
     private readonly TextBlock _hints = new() { TextWrapping = TextWrapping.Wrap };
     private readonly Button _search = new() { Content = T("Cover suchen") };
     private readonly Button _file = new() { Content = T("Bild vom PC wählen") };
     private readonly Button _compare = new() { Content = T("Fassungen vergleichen") };
+    private readonly Button _spelling = new() { Content = T("Schreibweisen angleichen") };
     private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
     private readonly WrapPanel _actions;
     private readonly Grid _head;
@@ -109,7 +113,10 @@ public sealed class AlbumView : DockPanel
     {
         _model = model;
         _cover = new CoverBox(covers, Covers.Large) { VerticalAlignment = VerticalAlignment.Top };
-        _actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 4, 0, 0), Children = { _search, _file, _compare } };
+        _actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 4, 0, 0), Children = { _search, _file, _compare, _spelling } };
+        _folder = new Button { Content = _path, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0, 2), MinHeight = 24, HorizontalAlignment = HorizontalAlignment.Left, Cursor = new(Avalonia.Input.StandardCursorType.Hand) };
+        _folder.Click += (_, _) => { if (_item != null) _model.ShowFolder(_item.Folder); };
+        _spelling.Click += (_, _) => { if (_item != null) SpellingWindow.Open(_model, (Window)Window.Owner!, _item.OtherSpellings?.Key); };
         _search.Click += async (_, _) => { if (_item is { } i) await SetCoverAsync(i, await new CoverWindow(_model, i.Album).ShowDialog<Cover?>(Window)); };
         _file.Click += async (_, _) =>
         {
@@ -122,7 +129,7 @@ public sealed class AlbumView : DockPanel
         _cover.PictureKnown += known => (_search.IsVisible, _file.IsVisible) = (!known, !known);
         Zugang.Meldung(_status);
         Say("");
-        var text = new StackPanel { Spacing = 4, Children = { _title, _artist, _facts, _hints, _actions, _status } };
+        var text = new StackPanel { Spacing = 4, Children = { _title, _artist, _facts, _folder, _hints, _actions, _status } };
         Grid.SetColumn(text, 1);
         _head = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Margin = new Thickness(0, 0, 0, 8), Children = { _cover, text } };
         SetDock(_head, Dock.Top);
@@ -162,25 +169,36 @@ public sealed class AlbumView : DockPanel
             _item = null;
             _title.Text = chosen.Count > 0 ? T($"{chosen.Count} CDs") : "";
             Say("");
-            (_actions.IsVisible, _artist.Text, _facts.Text, _hints.IsVisible, _cover.IsVisible, Tracks.IsVisible) = (false, "", "", false, false, false);
+            (_actions.IsVisible, _artist.Text, _facts.Text, _hints.IsVisible, _cover.IsVisible, Tracks.IsVisible, _folder.IsVisible) = (false, "", "", false, false, false, false);
             Tracks.ItemsSource = All = [];
             return;
         }
+        ShowHints(item);
         if (item == _item) return;
         if (_item?.RecordPath != item.RecordPath) Say("");
         _item = item;
         (_search.IsVisible, _file.IsVisible) = (item.LacksCover, item.LacksCover);
-        (_compare.IsVisible, _actions.IsVisible) = (item.Duplicate, true);
+        _actions.IsVisible = true;
         (_cover.IsVisible, Tracks.IsVisible) = (true, true);
         var a = item.Album;
         _cover.Show(item);
         _title.Text = a.Title;
         _artist.Text = $"{a.Artist}{(a.Year != "" ? $" ({a.Year})" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber} von {a.DiscCount}") : "")}";
         _facts.Text = CollectionWindow.Facts(item) + (item.Quality is { } q ? $"\n{T($"Qualität: {q.Description}")}" : "");
-        var hints = CollectionWindow.Hints(item);
-        (_hints.Text, _hints.IsVisible) = (string.Join(". ", hints) + ".", hints.Count > 0);
+        (_path.Text, _folder.IsVisible) = (item.Folder, true);
+        Zugang.Benenne(_folder, $"{T("Ordner öffnen")}: {item.Folder}");
+        ToolTip.SetTip(_folder, $"{T("Ordner öffnen")}: {Texts.Isolate(item.Folder)}");
         ToolTip.SetTip(_head, CollectionWindow.QualityTip(item));
         Tracks.ItemsSource = All = [.. a.Tracks.OrderBy(t => t.ShownNumber).Select(t => new AlbumTrack(item, t, _model.PlayItems(item, t.Number).FirstOrDefault()))];
+    }
+
+    /// <summary>Was an einem Album auffällt, kann sich ändern, ohne dass es selbst neu eingelesen wird.</summary>
+    private void ShowHints(CollectionItem item)
+    {
+        var hints = CollectionWindow.Hints(item);
+        if (item.OtherSpellings?.Names.Select(n => n.Name).Where(n => n != item.Album.Artist.Trim()).ToList() is { Count: > 0 } others) hints.Add(T($"Auch geschrieben: {string.Join(", ", others)}"));
+        (_hints.Text, _hints.IsVisible) = (string.Join(". ", hints) + ".", hints.Count > 0);
+        (_compare.IsVisible, _spelling.IsVisible) = (item.Duplicate, item.OtherSpellings != null);
     }
 
     public void Mark(string? path)

@@ -148,6 +148,8 @@ public static class Retagger
         // Dieselbe CD ein zweites Mal bekommt einen eigenen Ordner, sonst würden sich Musik und Angaben beider Kopien mischen.
         string FreeFolder(string wanted)
         {
+            // Unterscheidet sich der Name nur in Groß- und Kleinschreibung, ist es für Windows derselbe Ordner. Ein Umzug würde dann Cover und Protokoll löschen.
+            if (wanted.Equals(folder, StringComparison.OrdinalIgnoreCase)) wanted = folder;
             if (free.TryGetValue(wanted, out var found)) return found;
             found = wanted;
             for (var n = 2; IsTaken(found); n++) found = $"{wanted} ({n})";
