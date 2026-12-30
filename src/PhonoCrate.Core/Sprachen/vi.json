@@ -1012,5 +1012,8 @@
  "Alle Empfehlungen übernehmen": "Áp dụng mọi đề xuất",
  "Empfehlung übernehmen": "Áp dụng đề xuất",
  "Wähl bei jeder Fassung, was mit ihr geschieht, und klick dann unten auf „Aufräumen“. Vorher fragt das Programm noch einmal. Eine Fassung bleibt immer in der Sammlung.": "Với mỗi bản, hãy chọn việc cần làm, rồi nhấn “Dọn dẹp” ở dưới. Trước đó chương trình sẽ hỏi lại một lần. Luôn có một bản ở lại trong bộ sưu tập.",
- "Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.": "Trên ổ đĩa mạng, Windows không có Thùng rác. Những gì xóa ở đó có thể mất vĩnh viễn. Thùng rác của chính ổ đĩa mạng, ví dụ trên NAS, có thể giữ lại, nhưng chương trình không thể dựa vào điều đó."
+ "Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.": "Trên ổ đĩa mạng, Windows không có Thùng rác. Những gì xóa ở đó có thể mất vĩnh viễn. Thùng rác của chính ổ đĩa mạng, ví dụ trên NAS, có thể giữ lại, nhưng chương trình không thể dựa vào điều đó.",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Bạn đang dùng phiên bản {0}. Phiên bản mới đến qua Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Tìm ffmpeg mới hơn khi mở cài đặt",
+ "Autostart in den Windows-Einstellungen ändern": "Đổi tự khởi động trong Cài đặt Windows"
 }

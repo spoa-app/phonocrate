@@ -1012,5 +1012,8 @@
  "Alle Empfehlungen übernehmen": "Принять все рекомендации",
  "Empfehlung übernehmen": "Принять рекомендацию",
  "Wähl bei jeder Fassung, was mit ihr geschieht, und klick dann unten auf „Aufräumen“. Vorher fragt das Programm noch einmal. Eine Fassung bleibt immer in der Sammlung.": "Для каждой версии выберите, что с ней сделать, затем нажмите внизу «Навести порядок». Перед этим программа ещё раз спросит. Одна версия всегда остаётся в коллекции.",
- "Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.": "На сетевых дисках у Windows нет корзины. Удалённое может пропасть навсегда. Корзина на самом сетевом диске, например в NAS, может его сохранить, но программа не может на это полагаться."
+ "Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.": "На сетевых дисках у Windows нет корзины. Удалённое может пропасть навсегда. Корзина на самом сетевом диске, например в NAS, может его сохранить, но программа не может на это полагаться.",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "У вас версия {0}. Новые версии приходят через Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Искать более новый ffmpeg при открытии настроек",
+ "Autostart in den Windows-Einstellungen ändern": "Изменить автозапуск в параметрах Windows"
 }

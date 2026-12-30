@@ -1012,5 +1012,8 @@
  "Alle Empfehlungen übernehmen": "Tanggapin ang lahat ng mungkahi",
  "Empfehlung übernehmen": "Tanggapin ang mungkahi",
  "Wähl bei jeder Fassung, was mit ihr geschieht, und klick dann unten auf „Aufräumen“. Vorher fragt das Programm noch einmal. Eine Fassung bleibt immer in der Sammlung.": "Piliin sa bawat bersyon kung ano ang gagawin dito, at i-click ang “Maglinis” sa ibaba. Magtatanong muna ulit ang programa. Laging may isang bersyong mananatili sa koleksyon.",
- "Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.": "Walang Recycle Bin ang Windows sa mga network drive. Puwedeng tuluyang mawala ang binubura doon. Baka mapanatili ito ng recycle bin ng mismong network drive, halimbawa sa NAS, pero hindi makakaasa rito ang programa."
+ "Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.": "Walang Recycle Bin ang Windows sa mga network drive. Puwedeng tuluyang mawala ang binubura doon. Baka mapanatili ito ng recycle bin ng mismong network drive, halimbawa sa NAS, pero hindi makakaasa rito ang programa.",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Bersyon {0} ang gamit mo. Dumarating ang mga bagong bersyon sa Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Maghanap ng mas bagong ffmpeg kapag binuksan ang mga setting",
+ "Autostart in den Windows-Einstellungen ändern": "Baguhin ang awtomatikong pagsisimula sa Windows Settings"
 }

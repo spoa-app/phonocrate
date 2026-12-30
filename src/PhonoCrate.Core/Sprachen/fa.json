@@ -1012,5 +1012,8 @@
  "Alle Empfehlungen übernehmen": "پذیرفتن همهٔ پیشنهادها",
  "Empfehlung übernehmen": "پذیرفتن پیشنهاد",
  "Wähl bei jeder Fassung, was mit ihr geschieht, und klick dann unten auf „Aufräumen“. Vorher fragt das Programm noch einmal. Eine Fassung bleibt immer in der Sammlung.": "برای هر نسخه انتخاب کنید با آن چه شود، سپس پایین روی «مرتب کردن» کلیک کنید. برنامه پیش از آن یک‌بار دیگر می‌پرسد. همیشه یک نسخه در مجموعه می‌ماند.",
- "Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.": "ویندوز در درایوهای شبکه سطل بازیافت ندارد. آنچه آنجا حذف شود شاید برای همیشه از میان برود. سطل بازیافت خود درایو شبکه، برای نمونه روی NAS، شاید آن را نگه دارد، اما برنامه نمی‌تواند روی آن حساب کند."
+ "Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.": "ویندوز در درایوهای شبکه سطل بازیافت ندارد. آنچه آنجا حذف شود شاید برای همیشه از میان برود. سطل بازیافت خود درایو شبکه، برای نمونه روی NAS، شاید آن را نگه دارد، اما برنامه نمی‌تواند روی آن حساب کند.",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "نسخهٔ شما {0} است. نسخه‌های تازه از راه Microsoft Store می‌آیند.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "جست‌وجوی ffmpeg تازه‌تر هنگام باز کردن تنظیمات",
+ "Autostart in den Windows-Einstellungen ändern": "تغییر شروع خودکار در تنظیمات ویندوز"
 }
