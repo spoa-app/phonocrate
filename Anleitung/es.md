@@ -1,4 +1,4 @@
-# PhonoCrate 0.30.0
+# PhonoCrate 0.31.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -19,7 +19,7 @@ El instalador coloca PhonoCrate en `%LOCALAPPDATA%\Programs\PhonoCrate` para tu 
 
 ## Idioma
 
-El programa está disponible en 43 idiomas: los 24 idiomas oficiales de la UE y además romanche, alemán suizo, noruego, ucraniano, turco, árabe, hebreo, japonés, afrikáans, islandés, luxemburgués, catalán, galés, albanés, serbio, macedonio, chino simplificado, coreano e hindi. En árabe las ventanas van de derecha a izquierda. El instalador propone el idioma de Windows y allí puedes elegir otro. Sin el instalador, el programa sigue a Windows; si el idioma no está disponible, usa el inglés. Puedes cambiarlo en Ajustes, Salida, arriba del todo. Después el programa se reinicia.
+El programa está disponible en 48 idiomas: los 24 idiomas oficiales de la UE y además romanche, alemán suizo, noruego, ucraniano, turco, árabe, hebreo, japonés, afrikáans, islandés, luxemburgués, catalán, galés, albanés, serbio, macedonio, chino simplificado, coreano, hindi, ruso, persa, vietnamita, indonesio y filipino. En árabe, hebreo y persa las ventanas van de derecha a izquierda. El instalador propone el idioma de Windows y allí puedes elegir otro. Sin el instalador, el programa sigue a Windows; si el idioma no está disponible, usa el inglés. Puedes cambiarlo en Ajustes, Salida, arriba del todo. Después el programa se reinicia.
 
 Si una traducción suena mal, puedes mejorarla: **Abrir archivos de idioma**, junto a la elección del idioma, muestra la carpeta para ello, con una plantilla de todos los textos y una breve explicación. Allí también puedes añadir un idioma nuevo. Este manual existe en español, alemán, inglés, francés, italiano, portugués y maltés; en los demás idiomas se abre el inglés. Lo encuentras en el archivo ZIP y en Ajustes, Ayuda, **Abrir el manual**; el botón lo muestra en el navegador. «Novedades» solo existe en alemán. Los marcadores como `{titel}` y las carpetas «Alte Fassungen» (versiones antiguas) y «PhonoCrate-Protokolle» (registros) se llaman igual en todos los idiomas, para que una colección siga encajando después de cambiar.
 

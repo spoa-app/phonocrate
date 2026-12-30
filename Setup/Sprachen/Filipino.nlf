@@ -1,0 +1,191 @@
+﻿# Header, don't edit
+NLF v6
+# Start editing here
+# Language ID
+1124
+# Font and size - dash (-) means default
+-
+-
+# Codepage - dash (-) means ASCII code page
+-
+# RTL - anything else than RTL means LTR
+-
+# Translation by ..... (any credits should go here)
+# ^Branding
+Nullsoft Install System %s
+# ^SetupCaption
+Setup ng $(^Name)
+# ^UninstallCaption
+Pag-uninstall ng $(^Name)
+# ^LicenseSubCaption
+: Kasunduan sa Lisensya
+# ^ComponentsSubCaption
+: Mga Opsyon sa Pag-install
+# ^DirSubCaption
+: Folder ng Pag-install
+# ^InstallingSubCaption
+: Ini-install
+# ^CompletedSubCaption
+: Tapos na
+# ^UnComponentsSubCaption
+: Mga Opsyon sa Pag-uninstall
+# ^UnDirSubCaption
+: Folder ng Pag-uninstall
+# ^ConfirmSubCaption
+: Kumpirmasyon
+# ^UninstallingSubCaption
+: Ina-uninstall
+# ^UnCompletedSubCaption
+: Tapos na
+# ^BackBtn
+< &Bumalik
+# ^NextBtn
+&Susunod >
+# ^AgreeBtn
+Suma&sang-ayon ako
+# ^AcceptBtn
+&Tinatanggap ko ang mga tuntunin ng Kasunduan sa Lisensya
+# ^DontAcceptBtn
+&Hindi ko tinatanggap ang mga tuntunin ng Kasunduan sa Lisensya
+# ^InstallBtn
+&I-install
+# ^UninstallBtn
+I-&uninstall
+# ^CancelBtn
+Kanselahin
+# ^CloseBtn
+Isa&ra
+# ^BrowseBtn
+Mag-bro&wse...
+# ^ShowDetailsBtn
+Ipakita ang mga &detalye
+# ^ClickNext
+I-click ang Susunod para magpatuloy.
+# ^ClickInstall
+I-click ang I-install para simulan ang pag-install.
+# ^ClickUninstall
+I-click ang I-uninstall para simulan ang pag-uninstall.
+# ^Name
+Pangalan
+# ^Completed
+Tapos na
+# ^LicenseText
+Basahin ang kasunduan sa lisensya bago i-install ang $(^NameDA). Kung tinatanggap mo ang lahat ng tuntunin, i-click ang Sumasang-ayon ako.
+# ^LicenseTextCB
+Basahin ang kasunduan sa lisensya bago i-install ang $(^NameDA). Kung tinatanggap mo ang lahat ng tuntunin, i-check ang kahon sa ibaba. $_CLICK
+# ^LicenseTextRB
+Basahin ang kasunduan sa lisensya bago i-install ang $(^NameDA). Kung tinatanggap mo ang lahat ng tuntunin, piliin ang unang opsyon sa ibaba. $_CLICK
+# ^UnLicenseText
+Basahin ang kasunduan sa lisensya bago i-uninstall ang $(^NameDA). Kung tinatanggap mo ang lahat ng tuntunin, i-click ang Sumasang-ayon ako.
+# ^UnLicenseTextCB
+Basahin ang kasunduan sa lisensya bago i-uninstall ang $(^NameDA). Kung tinatanggap mo ang lahat ng tuntunin, i-check ang kahon sa ibaba. $_CLICK
+# ^UnLicenseTextRB
+Basahin ang kasunduan sa lisensya bago i-uninstall ang $(^NameDA). Kung tinatanggap mo ang lahat ng tuntunin, piliin ang unang opsyon sa ibaba. $_CLICK
+# ^Custom
+Pasadya
+# ^ComponentsText
+I-check ang mga bahaging gusto mong i-install at alisin ang check sa mga ayaw mo. $_CLICK
+# ^ComponentsSubText1
+Piliin ang uri ng pag-install:
+# ^ComponentsSubText2_NoInstTypes
+Piliin ang mga bahaging ii-install:
+# ^ComponentsSubText2
+O piliin ang mga opsyonal na bahaging gusto mong i-install:
+# ^UnComponentsText
+I-check ang mga bahaging gusto mong i-uninstall at alisin ang check sa mga ayaw mo. $_CLICK
+# ^UnComponentsSubText1
+Piliin ang uri ng pag-uninstall:
+# ^UnComponentsSubText2_NoInstTypes
+Piliin ang mga bahaging ia-uninstall:
+# ^UnComponentsSubText2
+O piliin ang mga opsyonal na bahaging gusto mong i-uninstall:
+# ^DirText
+Ii-install ang $(^NameDA) sa sumusunod na folder. Para mag-install sa ibang folder, i-click ang Mag-browse at pumili ng iba. $_CLICK
+# ^DirSubText
+Destinasyong Folder
+# ^DirBrowseText
+Piliin ang folder kung saan ii-install ang $(^NameDA):
+# ^UnDirText
+Ia-uninstall ang $(^NameDA) mula sa sumusunod na folder. Para mag-uninstall sa ibang folder, i-click ang Mag-browse at pumili ng iba. $_CLICK
+# ^UnDirSubText
+""
+# ^UnDirBrowseText
+Piliin ang folder kung saan ia-uninstall ang $(^NameDA):
+# ^SpaceAvailable
+"Bakanteng espasyo: "
+# ^SpaceRequired
+"Kailangang espasyo: "
+# ^UninstallingText
+Ia-uninstall ang $(^NameDA) mula sa sumusunod na folder. $_CLICK
+# ^UninstallingSubText
+Ina-uninstall mula sa:
+# ^FileError
+Error sa pagbukas ng file para sulatan: \r\n\r\n$0\r\n\r\nI-click ang Abort para ihinto ang pag-install,\r\nRetry para subukan ulit, o\r\nIgnore para laktawan ang file na ito.
+# ^FileError_NoIgnore
+Error sa pagbukas ng file para sulatan: \r\n\r\n$0\r\n\r\nI-click ang Retry para subukan ulit, o\r\nCancel para ihinto ang pag-install.
+# ^CantWrite
+"Hindi maisulat: "
+# ^CopyFailed
+Nabigo ang pagkopya
+# ^CopyTo
+"Kopyahin sa "
+# ^Registering
+"Inirerehistro: "
+# ^Unregistering
+"Inaalis sa rehistro: "
+# ^SymbolNotFound
+"Hindi nakita ang symbol: "
+# ^CouldNotLoad
+"Hindi ma-load: "
+# ^CreateFolder
+"Gumawa ng folder: "
+# ^CreateShortcut
+"Gumawa ng shortcut: "
+# ^CreatedUninstaller
+"Nagawa ang uninstaller: "
+# ^Delete
+"Burahin ang file: "
+# ^DeleteOnReboot
+"Burahin sa pag-restart: "
+# ^ErrorCreatingShortcut
+"Error sa paggawa ng shortcut: "
+# ^ErrorCreating
+"Error sa paggawa: "
+# ^ErrorDecompressing
+Error sa pag-decompress ng data! Sira ba ang installer?
+# ^ErrorRegistering
+Error sa pagrehistro ng DLL
+# ^ExecShell
+"ExecShell: "
+# ^Exec
+"Patakbuhin: "
+# ^Extract
+"I-extract: "
+# ^ErrorWriting
+"I-extract: error sa pagsulat ng file "
+# ^InvalidOpcode
+Sira ang installer: di-wastong opcode
+# ^NoOLE
+"Walang OLE para sa: "
+# ^OutputFolder
+"Output folder: "
+# ^RemoveFolder
+"Alisin ang folder: "
+# ^RenameOnReboot
+"Palitan ang pangalan sa pag-restart: "
+# ^Rename
+"Palitan ang pangalan: "
+# ^Skipped
+"Nilaktawan: "
+# ^CopyDetails
+Kopyahin ang mga detalye sa clipboard
+# ^LogInstall
+I-log ang pag-install
+# ^Byte
+B
+# ^Kilo
+ K
+# ^Mega
+ M
+# ^Giga
+ G

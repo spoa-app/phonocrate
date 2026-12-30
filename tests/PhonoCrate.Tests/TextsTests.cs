@@ -113,7 +113,7 @@ public partial class TextsTests
     [Fact]
     public void KenntAlleSprachen()
     {
-        Assert.Equal(43, Texts.Languages.Count);
+        Assert.Equal(48, Texts.Languages.Count);
         Assert.DoesNotContain(Texts.Languages, l => l.Code != "de" && Texts.Of(l.Code).Count == 0);
         // Das Setup hat seine eigenen Texte, für jede Sprache eine Datei.
         var setup = File.ReadAllText(Path.Combine(Root, "Setup", "PhonoCrate.nsi"));
@@ -152,7 +152,7 @@ public partial class TextsTests
         Assert.Equal("B", Texts.Of("mt")["Album"]);
         Assert.NotEqual(" ", Texts.Of("mt")["Jahr"]);
         Assert.Equal(("fo", "Føroyskt"), Texts.Languages.Last());
-        Assert.Equal(44, Texts.Languages.Count);
+        Assert.Equal(49, Texts.Languages.Count);
         Assert.Equal("fo", Texts.Find("fo"));
         Assert.True(Texts.Is("Fløga", "Album"));
         Assert.True(Texts.Of("sv").Count > 700);
