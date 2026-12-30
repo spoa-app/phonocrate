@@ -1012,5 +1012,8 @@
  "Alle Empfehlungen übernehmen": "קבלת כל ההמלצות",
  "Empfehlung übernehmen": "קבלת ההמלצה",
  "Wähl bei jeder Fassung, was mit ihr geschieht, und klick dann unten auf „Aufräumen“. Vorher fragt das Programm noch einmal. Eine Fassung bleibt immer in der Sammlung.": "בחרו לכל גרסה מה ייעשה בה, ואז לחצו למטה על «סידור». לפני כן התוכנה שואלת שוב. גרסה אחת תמיד נשארת באוסף.",
- "Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.": "בכונני רשת אין ל-Windows סל מיחזור. מה שנמחק עלול להיעלם לצמיתות. סל מיחזור בכונן הרשת עצמו, למשל ב-NAS, עשוי לשמור אותו, אבל התוכנה לא יכולה לסמוך על כך."
+ "Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.": "בכונני רשת אין ל-Windows סל מיחזור. מה שנמחק עלול להיעלם לצמיתות. סל מיחזור בכונן הרשת עצמו, למשל ב-NAS, עשוי לשמור אותו, אבל התוכנה לא יכולה לסמוך על כך.",
+ "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "מותקנת אצלכם גרסה {0}. גרסאות חדשות מגיעות דרך Microsoft Store.",
+ "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "לחפש ffmpeg חדש יותר בעת פתיחת ההגדרות",
+ "Autostart in den Windows-Einstellungen ändern": "שינוי ההפעלה האוטומטית בהגדרות Windows"
 }
