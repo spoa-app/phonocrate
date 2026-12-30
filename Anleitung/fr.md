@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.0
+# PhonoCrate 0.32.1
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -79,7 +79,7 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 
 **Exporter la liste** enregistre toute la collection ou le résultat de la recherche en PDF à imprimer et à envoyer, ou en tableau (CSV) pour Excel. Tu choisis si seuls les albums ou aussi tous les titres y figurent, et si la qualité est indiquée. Les dossiers n'y sont que si tu coches la case : ils révèlent où se trouve ta musique, alors laisse-les de côté si tu transmets la liste.
 
-**Chercher une pochette :** si la pochette manque, **Chercher une pochette** et **Choisir une image du PC** apparaissent à côté de l'album choisi. La recherche montre des pochettes trouvées sur Internet pour l'artiste et l'album, aussi de différentes éditions. Si elle ne trouve rien, raccourcis le titre. L'image choisie va dans le dossier et dans les fichiers de musique, tout le reste ne change pas. Si aucune ne convient, **Chercher des images sur Google** ouvre ton navigateur avec l'artiste et l'album. Fais-y un clic droit sur l'image, choisis « Copier l'image » et clique dans le programme sur **Coller une image** ou appuie sur Ctrl+V. Tu peux aussi glisser un fichier image dans la fenêtre. Les images trouvées sur le web peuvent être protégées par le droit d'auteur.
+**Chercher une pochette :** si la pochette manque, **Chercher une pochette** et **Choisir une image du PC** apparaissent à côté de l'album choisi. La recherche montre des pochettes trouvées sur Internet pour l'artiste et l'album, aussi de différentes éditions. Si elle ne trouve rien, raccourcis le titre. L'image choisie va dans le dossier et dans les fichiers de musique, tout le reste ne change pas. Si aucune ne convient, **Chercher des images sur Google** ouvre ton navigateur avec l'artiste et l'album. Fais-y un clic droit sur l'image, choisis « Copier l'image » et clique dans le programme sur **Coller une image** ou appuie sur Ctrl+V. Tu peux aussi glisser dans la fenêtre l'image du navigateur ou un fichier image. Les images trouvées sur le web peuvent être protégées par le droit d'auteur.
 
 **Unifier les noms :** si un artiste apparaît dans la collection tantôt comme « AC-DC », tantôt comme « ACDC », le programme le signale à côté de l'album. Le bouton montre les orthographes avec le nombre d'albums. Choisis la bonne ou saisis-en une autre, par exemple « AC/DC ». Un aperçu montre ensuite chaque modification, rien n'est écrit avant. Les fichiers et dossiers gardent leur nom, sauf si tu coches **Renommer fichiers et dossiers selon le modèle**. Tous les cas se trouvent sous **Autres actions**.
 

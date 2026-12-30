@@ -25,6 +25,7 @@ For moving boxes full of CDs there is **batch mode**: insert one after the other
 
 - **Search and tidy up:** find parts of words in title, artist, album, genre and year, and see at a glance where a cover, year or genre is missing
 - **Edit tags and covers** for one or many albums, with a preview of every change; search online for a missing cover right at the album
+- **Unify artist names:** find different spellings such as AC-DC and ACDC and make them the same
 - **Import old music folders:** files are copied, renamed and checked for duplicates. The originals stay, unless you have them deleted after a verified copy
 - **Sort out duplicates:** see versions side by side with their quality and decide what stays; one version is always kept, and deleting asks first, also on network drives
 - **Classical, film music, audiobooks, nature sounds and sound effects** are recognised and can have folders of their own; you can add areas yourself, with keywords for recognition
@@ -58,7 +59,7 @@ You need the .NET 10 SDK, and ffmpeg for the tests.
     dotnet test tests/PhonoCrate.App.Tests
     dotnet test tests/DvdSicherung.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
-    Setup/paket.sh 0.32.0 ausgabe fertig    # ZIP and setup, on Linux with nsis and zip
+    Setup/paket.sh 0.32.1 ausgabe fertig    # ZIP and setup, on Linux with nsis and zip
 
 A new version number in `src/PhonoCrate.App/PhonoCrate.App.csproj` and `src/PhonoCrate.Core/Online.cs` on `main` is enough: GitHub tests, builds and publishes the release. The [changelog](CHANGELOG.md) is in German.
 

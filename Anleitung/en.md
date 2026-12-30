@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.0
+# PhonoCrate 0.32.1
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -79,7 +79,7 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 
 **Export list** saves the whole collection or the current search result as a PDF for printing and sending, or as a table (CSV) for Excel. You choose whether it holds only the albums or all tracks too, and whether the quality is included. The folders are included only if you tick the box: they reveal where your music is stored, so leave them out when you pass the list on.
 
-**Find cover:** If the cover is missing, **Find cover** and **Choose picture from PC** appear next to the selected album. The search shows covers from the Internet for the artist and album, including different editions. If it finds nothing, shorten the title. The chosen picture goes into the folder and the music files, everything else stays as it is. If none fits, **Search images on Google** opens your browser with the artist and album. Right-click the image there, choose “Copy image” and click **Paste image** in the program or press Ctrl+V. You can also drag an image file into the window. Images from the web may be protected by copyright.
+**Find cover:** If the cover is missing, **Find cover** and **Choose picture from PC** appear next to the selected album. The search shows covers from the Internet for the artist and album, including different editions. If it finds nothing, shorten the title. The chosen picture goes into the folder and the music files, everything else stays as it is. If none fits, **Search images on Google** opens your browser with the artist and album. Right-click the image there, choose “Copy image” and click **Paste image** in the program or press Ctrl+V. You can also drag the image from the browser, or an image file, into the window. Images from the web may be protected by copyright.
 
 **Unify spellings:** If an artist appears in the collection sometimes as “AC-DC” and sometimes as “ACDC”, the program points this out next to the album. The button there shows the spellings with the number of albums. Choose the right one or type another, for example “AC/DC”. A preview then shows every change; nothing is written before that. Files and folders keep their names unless you tick **Rename files and folders by the pattern**. You find all cases at once under **More actions**.
 

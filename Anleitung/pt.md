@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.0
+# PhonoCrate 0.32.1
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -79,7 +79,7 @@ Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está 
 
 **Exportar lista** guarda toda a coleção ou o resultado da pesquisa como PDF para imprimir e enviar, ou como tabela (CSV) para o Excel. Escolhes se contém só os álbuns ou também todas as faixas, e se a qualidade é indicada. As pastas só aparecem se marcares a caixa: revelam onde está a tua música, por isso deixa-as de fora se passares a lista a outros.
 
-**Procurar capa:** se faltar a capa, ao lado do álbum escolhido aparecem **Procurar capa** e **Escolher imagem do PC**. A procura mostra capas da Internet para o artista e o álbum, também de edições diferentes. Se não encontrar nada, encurta o título. A imagem escolhida vai para a pasta e para os ficheiros de música, tudo o resto fica como está. Se nenhuma servir, **Procurar imagens no Google** abre o teu navegador com o artista e o álbum. Aí, clica com o botão direito na imagem, escolhe «Copiar imagem» e clica no programa em **Colar imagem** ou prime Ctrl+V. Também podes arrastar um ficheiro de imagem para a janela. As imagens da rede podem estar protegidas por direitos de autor.
+**Procurar capa:** se faltar a capa, ao lado do álbum escolhido aparecem **Procurar capa** e **Escolher imagem do PC**. A procura mostra capas da Internet para o artista e o álbum, também de edições diferentes. Se não encontrar nada, encurta o título. A imagem escolhida vai para a pasta e para os ficheiros de música, tudo o resto fica como está. Se nenhuma servir, **Procurar imagens no Google** abre o teu navegador com o artista e o álbum. Aí, clica com o botão direito na imagem, escolhe «Copiar imagem» e clica no programa em **Colar imagem** ou prime Ctrl+V. Também podes arrastar para a janela a imagem do navegador ou um ficheiro de imagem. As imagens da rede podem estar protegidas por direitos de autor.
 
 **Uniformizar grafias:** se um artista aparecer na coleção ora como «AC-DC», ora como «ACDC», o programa indica-o ao lado do álbum. O botão mostra as grafias com o número de álbuns. Escolhe a certa ou escreve outra, por exemplo «AC/DC». Depois uma pré-visualização mostra cada alteração; antes disso nada é escrito. Os ficheiros e as pastas mantêm o nome, a não ser que marques **Mudar os nomes de ficheiros e pastas segundo o padrão**. Todos os casos juntos estão em **Mais ações**.
 

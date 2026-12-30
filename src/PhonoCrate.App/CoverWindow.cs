@@ -77,11 +77,12 @@ public sealed class CoverWindow : Window
             await PasteAsync();
         };
         DragDrop.SetAllowDrop(this, true);
-        DragDrop.AddDragOverHandler(this, (_, e) => e.DragEffects = e.DataTransfer.Contains(DataFormat.File) ? DragDropEffects.Copy : DragDropEffects.None);
+        DragDrop.AddDragOverHandler(this, (_, e) => e.DragEffects = CoverFile.CanDrop(e.DataTransfer) ? DragDropEffects.Copy : DragDropEffects.None);
         DragDrop.AddDropHandler(this, async (_, e) =>
         {
-            if (e.DataTransfer.TryGetFile()?.TryGetLocalPath() is not { } path) return;
-            await TakeAsync(() => CoverFile.FromFileAsync(path), T("Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen."));
+            // Die Daten gibt es nur, bis dieser Aufruf zurückkehrt, deshalb zuerst lesen.
+            var read = CoverFile.FromDropAsync(e.DataTransfer);
+            await TakeAsync(() => read, T("Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen."));
         });
         var cancel = new Button { Content = T("Abbrechen"), IsCancel = true };
         cancel.Click += (_, _) => Close(null);
@@ -128,7 +129,7 @@ public sealed class CoverWindow : Window
             _list.ScrollIntoView(0);
             _status.Text = T("Klick auf „Übernehmen“, um dieses Bild zu nehmen.");
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or System.Runtime.InteropServices.COMException or TimeoutException) { _status.Text = T($"Bild lässt sich nicht öffnen: {e.Message}"); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or System.Runtime.InteropServices.COMException or TimeoutException or HttpRequestException or OperationCanceledException) { _status.Text = T($"Bild lässt sich nicht öffnen: {e.Message}"); }
     }
 
     private static StackPanel View(Hit hit)

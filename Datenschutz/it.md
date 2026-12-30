@@ -7,7 +7,7 @@ Per le funzioni seguenti PhonoCrate contatta servizi di terzi. Come in ogni conn
 - MusicBrainz: identificativo e indice del CD, oppure termini di ricerca come artista e titolo, per trovare i dati e la copertina dell'album.
 - GnuDB: identificativo e indice del CD e il tuo indirizzo e-mail, per trovare i dati dell'album. Se non inserisci un indirizzo, GnuDB non viene contattato.
 - Cover Art Archive (Internet Archive): identificativo dell'album, per scaricare la copertina.
-- Google: solo se fai clic su «Cerca immagini su Google». Si apre allora il tuo browser con l'artista e il titolo dell'album come ricerca.
+- Google: solo se fai clic su «Cerca immagini su Google». Si apre allora il tuo browser con l'artista e il titolo dell'album come ricerca. Se trascini un'immagine dal browser nel programma, questo la scarica se necessario dal suo sito web.
 - Database CUETools: indice del CD, per confrontare i checksum.
 - GitHub: per cercare nuove versioni all'avvio e, se vuoi, scaricarle.
 - PyPI: per scaricare ffmpeg, se vuoi, e cercarne versioni più recenti.

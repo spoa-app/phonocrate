@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.0
+# PhonoCrate 0.32.1
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -79,7 +79,7 @@ Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt d
 
 **Liste exportieren** speichert die ganze Sammlung oder das aktuelle Suchergebnis als PDF zum Ausdrucken und Verschicken oder als Tabelle (CSV) für Excel. Du wählst, ob nur die Alben oder auch alle Titel darin stehen und ob die Qualität dabei ist. Die Ordner kommen nur mit, wenn du den Haken setzt: Sie verraten, wo deine Musik liegt, also lass sie weg, wenn du die Liste weitergibst.
 
-**Cover suchen:** Fehlt das Cover, stehen neben dem gewählten Album **Cover suchen** und **Bild vom PC wählen**. Die Suche zeigt Cover aus dem Internet zu Künstler und Album, auch von verschiedenen Ausgaben. Findet sie nichts, kürze den Titel. Das gewählte Bild kommt in den Ordner und in die Musikdateien, alles andere bleibt, wie es ist. Passt keines, öffnet **Bei Google Bilder suchen** deinen Browser mit Künstler und Album. Klick dort mit der rechten Maustaste auf das Bild, wähl „Bild kopieren“ und klick im Programm auf **Bild einfügen** oder drück Strg+V. Eine Bilddatei kannst du auch ins Fenster ziehen. Bilder aus dem Netz können urheberrechtlich geschützt sein.
+**Cover suchen:** Fehlt das Cover, stehen neben dem gewählten Album **Cover suchen** und **Bild vom PC wählen**. Die Suche zeigt Cover aus dem Internet zu Künstler und Album, auch von verschiedenen Ausgaben. Findet sie nichts, kürze den Titel. Das gewählte Bild kommt in den Ordner und in die Musikdateien, alles andere bleibt, wie es ist. Passt keines, öffnet **Bei Google Bilder suchen** deinen Browser mit Künstler und Album. Klick dort mit der rechten Maustaste auf das Bild, wähl „Bild kopieren“ und klick im Programm auf **Bild einfügen** oder drück Strg+V. Du kannst das Bild auch aus dem Browser oder als Datei ins Fenster ziehen. Bilder aus dem Netz können urheberrechtlich geschützt sein.
 
 **Schreibweisen angleichen:** Steht ein Künstler mal als „AC-DC“ und mal als „ACDC“ in der Sammlung, weist das Programm am Album darauf hin. Der Knopf daneben zeigt die Schreibweisen mit der Zahl der Alben. Du wählst die richtige oder tippst eine andere ein, zum Beispiel „AC/DC“. Danach zeigt eine Vorschau jede Änderung, vorher wird nichts geschrieben. Dateien und Ordner behalten ihre Namen, außer du setzt den Haken bei **Dateien und Ordner nach dem Muster umbenennen**. Alle Fälle auf einmal findest du unter **Weitere Aktionen**.
 

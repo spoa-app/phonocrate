@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.0
+# PhonoCrate 0.32.1
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -79,7 +79,7 @@ Se la cartella della raccolta non è raggiungibile, per esempio perché il NAS �
 
 **Esporta elenco** salva tutta la raccolta o il risultato della ricerca come PDF da stampare e inviare, oppure come tabella (CSV) per Excel. Scegli se contiene solo gli album o anche tutte le tracce, e se è indicata la qualità. Le cartelle ci sono solo se metti la spunta: rivelano dove si trova la tua musica, quindi lasciale fuori se passi l'elenco ad altri.
 
-**Cerca copertina:** se manca la copertina, accanto all'album scelto compaiono **Cerca copertina** e **Scegli immagine dal PC**. La ricerca mostra copertine da Internet per l'artista e l'album, anche di edizioni diverse. Se non trova nulla, accorcia il titolo. L'immagine scelta va nella cartella e nei file musicali, tutto il resto non cambia. Se nessuna va bene, **Cerca immagini su Google** apre il browser con artista e album. Lì fai clic destro sull'immagine, scegli «Copia immagine» e fai clic nel programma su **Incolla immagine** oppure premi Ctrl+V. Puoi anche trascinare un file immagine nella finestra. Le immagini della rete possono essere protette dal diritto d'autore.
+**Cerca copertina:** se manca la copertina, accanto all'album scelto compaiono **Cerca copertina** e **Scegli immagine dal PC**. La ricerca mostra copertine da Internet per l'artista e l'album, anche di edizioni diverse. Se non trova nulla, accorcia il titolo. L'immagine scelta va nella cartella e nei file musicali, tutto il resto non cambia. Se nessuna va bene, **Cerca immagini su Google** apre il browser con artista e album. Lì fai clic destro sull'immagine, scegli «Copia immagine» e fai clic nel programma su **Incolla immagine** oppure premi Ctrl+V. Puoi anche trascinare nella finestra l'immagine dal browser o un file immagine. Le immagini della rete possono essere protette dal diritto d'autore.
 
 **Unifica le grafie:** se un artista compare nella raccolta a volte come «AC-DC» e a volte come «ACDC», il programma lo segnala accanto all'album. Il pulsante mostra le grafie con il numero di album. Scegli quella giusta o scrivine un'altra, per esempio «AC/DC». Poi un'anteprima mostra ogni modifica; prima non viene scritto nulla. File e cartelle mantengono il nome, a meno che tu non spunti **Rinomina file e cartelle secondo lo schema**. Tutti i casi insieme sono in **Altre azioni**.
 

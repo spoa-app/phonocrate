@@ -23,6 +23,7 @@ Für ganze Umzugskartons gibt es den **Stapelbetrieb**: CD um CD einlegen, ohne 
 
 - **Suchen und aufräumen:** Wortteile in Titel, Künstler, Album, Genre und Jahr finden und auf einen Blick sehen, wo Cover, Jahr oder Genre fehlen
 - **Tags und Cover bearbeiten,** für ein Album oder viele, mit Vorschau jeder Änderung; ein fehlendes Cover suchst du direkt am Album im Internet
+- **Künstlernamen angleichen:** verschiedene Schreibweisen wie AC-DC und ACDC finden und vereinheitlichen
 - **Alte Musikordner übernehmen:** Dateien werden kopiert, benannt und auf Doppelte geprüft. Die Originale bleiben, außer du lässt sie nach geprüftem Kopieren löschen
 - **Doppelte aufräumen:** Fassungen mit ihrer Qualität nebeneinander sehen und entscheiden, was bleibt; eine bleibt immer, und vor dem Löschen fragt das Programm nach, auch auf Netzlaufwerken
 - **Klassik, Filmmusik, Hörbücher, Naturgeräusche und Effekte** werden erkannt und bekommen auf Wunsch eigene Ordner; eigene Bereiche legst du mit Stichwörtern für die Erkennung selbst an

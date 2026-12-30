@@ -527,6 +527,53 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         return true;
     }, CancellationToken.None);
 
+    /// <summary>So wie es Browser unter Windows liefern: als Datei ohne Pfad, als eingebettetes Bild oder nur als Adresse.</summary>
+    [Fact]
+    public Task BilderAusDemBrowserAblegen() => _stage.Session.Dispatch(async () =>
+    {
+        var picture = Demo.CoverImage();
+        static DataTransfer Html(string html)
+        {
+            var data = new DataTransfer();
+            data.Add(DataTransferItem.Create(DataFormat.CreateBytesPlatformFormat("HTML Format"), System.Text.Encoding.UTF8.GetBytes("Version:0.9\r\n<html><!--StartFragment-->" + html + "<!--EndFragment--></html>")));
+            return data;
+        }
+        var virtualFile = new DataTransfer();
+        virtualFile.Add(DataTransferItem.Create(DataFormat.File, PathlessFile.Create(picture)));
+        Assert.True(CoverFile.CanDrop(virtualFile));
+        Assert.Equal(picture, (await CoverFile.FromDropAsync(virtualFile))!.Data);
+        Assert.Equal(picture, (await CoverFile.FromDropAsync(Html($"<a href='x'><img alt=\"a\" src=\"data:image/jpeg;base64,{Convert.ToBase64String(picture)}\"></a>")))!.Data);
+        var web = new Web(picture);
+        Assert.Equal(picture, (await CoverFile.FromDropAsync(Html("<img src=\"https://example.com/a.jpg?b=1&amp;c=2\">"), web))!.Data);
+        Assert.Equal("https://example.com/a.jpg?b=1&c=2", web.Asked);
+        Assert.Null(await CoverFile.FromDropAsync(Html("<img src=\"file:///C:/geheim.jpg\">")));
+        Assert.Null(await CoverFile.FromDropAsync(Html("<b>Text</b>")));
+        return true;
+    }, CancellationToken.None);
+
+    private sealed class Web(byte[] answer) : HttpMessageHandler
+    {
+        public string Asked = "";
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage r, CancellationToken ct) { Asked = r.RequestUri!.AbsoluteUri; return Task.FromResult(new HttpResponseMessage { Content = new ByteArrayContent(answer) }); }
+    }
+
+    /// <summary>Avalonia lässt eigene Klassen dafür nicht zu, deshalb ein Stellvertreter.</summary>
+    public class PathlessFile : DispatchProxy
+    {
+        private byte[] _data = [];
+        public static Avalonia.Platform.Storage.IStorageFile Create(byte[] data)
+        {
+            var file = Create<Avalonia.Platform.Storage.IStorageFile, PathlessFile>();
+            ((PathlessFile)(object)file)._data = data;
+            return file;
+        }
+
+        protected override object? Invoke(MethodInfo? method, object?[]? arguments) => method!.Name switch
+        {
+            "get_Name" => "bild.jpg", "get_Path" => new Uri("virtual-file:///bild.jpg"), "OpenReadAsync" => Task.FromResult<Stream>(new MemoryStream(_data)), "Dispose" => null, _ => throw new NotSupportedException(method.Name),
+        };
+    }
+
     /// <summary>Ein neuer Bereich aus den Einstellungen steht danach in der Sammlung zur Wahl und bekommt passende Alben.</summary>
     [Fact]
     public Task EigenenBereichAnlegen() => _stage.Session.Dispatch(async () =>
