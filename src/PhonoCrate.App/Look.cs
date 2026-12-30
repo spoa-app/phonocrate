@@ -18,6 +18,8 @@ public static class Look
     /// <summary>Die Farben eines Kontrastdesigns.</summary>
     public sealed record Contrast(Color Window, Color Text, Color Highlight, Color HighlightText, Color Button, Color ButtonText, Color Disabled);
 
+    /// <summary>Das Blau von PhonoCrate. Die Akzentfarbe von Windows ist oft ein Grau, darin fallen die wichtigen Knöpfe nicht auf.</summary>
+    private static readonly Color Blue = Color.FromRgb(0, 99, 184);
     private static ResourceDictionary? _own;
     private static Styles? _borders;
 
@@ -65,7 +67,7 @@ public static class Look
     }
 
     private static void Apply(Application app, PlatformColorValues values) =>
-        Apply(app, values.AccentColor1, values.ContrastPreference == ColorContrastPreference.High && OperatingSystem.IsWindows() ? FromWindows() : null);
+        Apply(app, Blue, values.ContrastPreference == ColorContrastPreference.High && OperatingSystem.IsWindows() ? FromWindows() : null);
 
     /// <param name="contrast">Null für die normalen Farben.</param>
     public static void Apply(Application app, Color accent, Contrast? contrast)
@@ -82,8 +84,10 @@ public static class Look
             _own["HintOpacity"] = 0.75;
             foreach (var (variant, text) in new[] { (ThemeVariant.Light, Color.FromRgb(90, 90, 90)), (ThemeVariant.Dark, Color.FromRgb(175, 175, 175)) })
                 _own.ThemeDictionaries[variant] = Fill(new ResourceDictionary(), ["TextControlPlaceholderForeground", "ComboBoxPlaceHolderForeground"], text);
-            // Weiße Schrift auf der Akzentfarbe von Windows ist oft zu schwach, deshalb die Farbe abdunkeln, bis es reicht.
             while (Ratio(accent, Colors.White) < 5) accent = Mix(accent, Colors.Black, 0.05);
+            // Regler und Markierungen, im dunklen Design etwas heller.
+            palettes[ThemeVariant.Light] = new ColorPaletteResources { Accent = accent };
+            palettes[ThemeVariant.Dark] = new ColorPaletteResources { Accent = Mix(accent, Colors.White, 0.1) };
             Pair(["AccentButton", "ToggleButton*Checked"], accent, Colors.White, accent);
             foreach (var state in new[] { "PointerOver", "Pressed" })
             {

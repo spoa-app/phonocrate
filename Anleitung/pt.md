@@ -1,4 +1,4 @@
-# PhonoCrate 0.26.0
+# PhonoCrate 0.27.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -56,7 +56,9 @@ Se o programa não conseguir escrever, por exemplo porque o disco está cheio, o
 
 ## Coleção
 
-O botão **Coleção** mostra todos os CD da pasta da coleção. A pesquisa também encontra partes de palavras em título, artista, álbum, género e ano. Várias palavras restringem mais o resultado, os acentos não contam. Também podes limitar os anos e alternar entre **Álbuns** e **Faixas individuais**. Os botões por cima da lista mostram o que falta e em quantos CD. Um clique mostra só esses; com **Selecionar tudo** e **Editar** mudas todos de uma vez:
+Os álbuns estão à esquerda; o álbum escolhido, com a capa e as faixas, está à direita, ou por baixo em janelas estreitas. Os botões em baixo aplicam-se aos álbuns marcados ou, se marcares faixas à direita, só a essas. Tudo o que diz respeito à coleção inteira está em **Mais ações**: Importar música antiga, Transferir para o leitor, Comparar duplicados, Acrescentar capas em falta, Exportar lista.
+
+O botão **Coleção** mostra todos os CD da pasta da coleção. A pesquisa também encontra partes de palavras em título, artista, álbum, género e ano. Várias palavras restringem mais o resultado, os acentos não contam. Também podes limitar os anos e alternar entre **Álbuns** e **Faixas individuais**. A lista **Todos os CD** por baixo da pesquisa mostra o que falta e em quantos CD. Escolhe uma entrada para veres só esses; com **Selecionar tudo** e **Editar** mudas todos de uma vez:
 
 - **Sem capa:** não há nenhuma imagem nem na pasta nem na música.
 - **Incompletos:** faltam ficheiros de música.
@@ -114,7 +116,7 @@ O álbum, o ano, o género, o compositor, a área e a capa valem sempre para um 
 
 ## Ouvir música
 
-Na **Coleção**, marca álbuns ou faixas e clica em **Reproduzir**. Um duplo clique também funciona. A barra em baixo mostra o que está a tocar, com pausa, seguinte, aleatório, repetir e volume.
+Na **Coleção**, marca álbuns ou faixas e clica em **Reproduzir**. Um duplo clique também funciona. Um duplo clique numa faixa reproduz o álbum a partir daí, e a faixa atual fica assinalada. A barra em baixo mostra o que está a tocar, com pausa, seguinte, aleatório, repetir e volume.
 
 - **Fila de espera:** o botão com as linhas na barra abre-a. Arrasta para lá álbuns ou faixas com o rato e muda a ordem, ou usa os botões e a tecla Alt com as setas.
 - **Transição:** define até 12 segundos na fila. Desligada, as faixas seguem-se sem pausa, o ideal para álbuns ao vivo e música clássica.
@@ -174,7 +176,7 @@ O programa gratuito ffmpeg converte formatos de música antigos e filmes em DVD.
 
 Leva para a tua coleção a música de pastas antigas, por exemplo de um Bluesound Vault ou de um disco de cópias.
 
-1. Abre a **Coleção** e clica em **Importar música antiga**.
+1. Abre a **Coleção** e clica em **Mais ações**, **Importar música antiga**.
 2. Indica como destino a pasta da nova coleção, por exemplo `\\NAS\Música\Coleção`. Não pode ser a mesma que uma pasta antiga. O programa memoriza-a.
 3. Adiciona uma ou várias pastas antigas, também caminhos de rede, e clica em **Criar pré-visualização**. Este passo só lê.
 4. Revê a pré-visualização. A marca decide o que é incluído. Passa o rato sobre um álbum para veres os nomes de ficheiro antigos e novos.

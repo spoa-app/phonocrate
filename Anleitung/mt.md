@@ -1,4 +1,4 @@
-# PhonoCrate 0.26.0
+# PhonoCrate 0.27.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -56,7 +56,9 @@ Jekk il-programm ma jistax jikteb, pereżempju għax id-diska mimlija, is-CD jib
 
 ## Kollezzjoni
 
-Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfittxija ssib ukoll partijiet minn kliem fit-titlu, l-artist, l-album, il-ġeneru u s-sena. Aktar kliem idejqu t-tfittxija, l-aċċenti ma jgħoddux. Tista' wkoll tillimita s-snin u taqleb bejn **Albums** u **Traċċi waħidhom**. Il-buttuni fuq il-lista juru x'hemm nieqes u f'kemm CDs. Klikk turi dawk biss, u b'**Agħżel kollox** u **Editja** tibdilhom f'daqqa:
+L-albums qegħdin fuq ix-xellug, u l-album magħżul bil-qoxra u t-traċċi tiegħu fuq il-lemin, jew taħt fi twieqi dojoq. Il-buttuni t'isfel jgħoddu għall-albums magħżula jew, jekk tagħżel traċċi fuq il-lemin, għal dawk biss. Dak kollu li jikkonċerna l-kollezzjoni kollha qiegħed taħt **Aktar azzjonijiet**: Importa mużika antika, Ittrasferixxi għall-plejer, Qabbel id-doppji, Żid il-qxur neqsin, Esporta l-lista.
+
+Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfittxija ssib ukoll partijiet minn kliem fit-titlu, l-artist, l-album, il-ġeneru u s-sena. Aktar kliem idejqu t-tfittxija, l-aċċenti ma jgħoddux. Tista' wkoll tillimita s-snin u taqleb bejn **Albums** u **Traċċi waħidhom**. Il-lista **Is-CDs kollha** taħt it-tfittxija turi x'hemm nieqes u f'kemm CDs. Agħżel waħda biex tara dawk biss, u b'**Agħżel kollox** u **Editja** tibdilhom f'daqqa:
 
 - **Bla qoxra:** M'hemmx stampa la fil-fowlder u lanqas fil-mużika.
 - **Mhux kompluti:** Hemm fajls tal-mużika neqsin.
@@ -114,7 +116,7 @@ L-album, is-sena, il-ġeneru, il-kompożitur, il-qasam u l-qoxra dejjem jgħoddu
 
 ## Tisma' l-mużika
 
-Fil-**Kollezzjoni** agħżel albums jew traċċi u kklikkja fuq **Daqq**. Taħdem ukoll klikk doppja. L-istrixxa t'isfel turi x'qed jindaqq, b'pawża, li jmiss, każwali, irrepeti u volum.
+Fil-**Kollezzjoni** agħżel albums jew traċċi u kklikkja fuq **Daqq**. Taħdem ukoll klikk doppja. Klikk doppja fuq traċċa ddoqq l-album minn hemm, u t-traċċa li tkun qed tindaqq tkun immarkata. L-istrixxa t'isfel turi x'qed jindaqq, b'pawża, li jmiss, każwali, irrepeti u volum.
 
 - **Kju:** tiftaħha l-buttuna bil-linji fl-istrixxa. Iġbed fiha albums jew traċċi bil-maws u ibdel l-ordni hemm, jew uża l-buttuni u t-tasta Alt mal-vleġeġ.
 - **Taħlit bejn it-traċċi:** issettja sa 12-il sekonda fil-kju. Meta jkun mitfi, it-traċċi jindaqqu wara xulxin bla waqfa, kif jixraq għal albums live u mużika klassika.
@@ -174,7 +176,7 @@ Il-programm bla ħlas ffmpeg jikkonverti formati qodma tal-mużika u films fuq D
 
 Iġib fil-kollezzjoni tiegħek mużika minn fowlders qodma, pereżempju minn Bluesound Vault jew minn diska tal-backup.
 
-1. Iftaħ il-**Kollezzjoni** u kklikkja **Importa mużika antika**.
+1. Iftaħ il-**Kollezzjoni** u kklikkja **Aktar azzjonijiet**, **Importa mużika antika**.
 2. Bħala destinazzjoni agħti l-fowlder tal-kollezzjoni l-ġdida, pereżempju `\\NAS\Mużika\Kollezzjoni`. Ma jistax ikun l-istess bħal fowlder qadim. Il-programm jiftakru.
 3. Żid fowlder qadim wieħed jew aktar, anke paths tan-network, u kklikkja **Oħloq previżjoni**. Dan il-pass jaqra biss.
 4. Għaddi mill-previżjoni. Il-marka tiddeċiedi x'jiddaħħal. Poġġi l-maws fuq album biex tara l-ismijiet qodma u ġodda tal-fajls.

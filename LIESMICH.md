@@ -1,4 +1,4 @@
-# PhonoCrate 0.26.0
+# PhonoCrate 0.27.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -56,7 +56,9 @@ Kann das Programm nicht schreiben, etwa weil die Festplatte voll ist, bleibt die
 
 ## Sammlung
 
-Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet auch Wortteile in Titel, Künstler, Album, Genre und Jahr. Mehrere Wörter grenzen weiter ein, Akzente spielen keine Rolle. Zusätzlich kannst du Jahre von bis angeben und zwischen **Alben** und **Einzelne Titel** umschalten. Die Knöpfe über der Liste zeigen, wo etwas fehlt und bei wie vielen CDs. Ein Klick zeigt nur diese, **Alle markieren** und **Bearbeiten** ändert sie auf einmal:
+Links stehen die Alben, rechts das gewählte Album mit Cover und Titeln, in schmalen Fenstern darunter. Die Knöpfe unten gelten für die markierten Alben oder, wenn du rechts Titel markierst, nur für diese. Alles, was die ganze Sammlung betrifft, steht unter **Weitere Aktionen**: Alte Musik übernehmen, Auf Player übertragen, Doppelte vergleichen, Cover ergänzen, Liste exportieren.
+
+Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet auch Wortteile in Titel, Künstler, Album, Genre und Jahr. Mehrere Wörter grenzen weiter ein, Akzente spielen keine Rolle. Zusätzlich kannst du Jahre von bis angeben und zwischen **Alben** und **Einzelne Titel** umschalten. Die Auswahl **Alle CDs** unter der Suche zeigt, wo etwas fehlt und bei wie vielen CDs. Wähle einen Punkt, dann siehst du nur diese, **Alle markieren** und **Bearbeiten** ändert sie auf einmal:
 
 - **Ohne Cover:** Weder im Ordner noch in der Musik steckt ein Bild.
 - **Unvollständig:** Es fehlen Musikdateien.
@@ -114,7 +116,7 @@ Album, Jahr, Genre, Komponist, Bereich und Cover gelten immer für ein ganzes Al
 
 ## Musik hören
 
-In der **Sammlung** markierst du Alben oder Titel und klickst auf **Abspielen**. Ein Doppelklick geht auch. Die Leiste unten zeigt, was läuft, mit Pause, Weiter, Zufall, Wiederholen und Lautstärke.
+In der **Sammlung** markierst du Alben oder Titel und klickst auf **Abspielen**. Ein Doppelklick geht auch. Ein Doppelklick auf einen Titel spielt das Album ab dort weiter, das laufende Stück ist markiert. Die Leiste unten zeigt, was läuft, mit Pause, Weiter, Zufall, Wiederholen und Lautstärke.
 
 - **Warteschlange:** Der Knopf mit den Linien in der Leiste öffnet sie. Zieh Alben oder Titel mit der Maus hinein und ordne sie dort um, oder nimm die Knöpfe und die Alt-Taste mit den Pfeiltasten.
 - **Überblenden:** In der Warteschlange stellst du bis zu 12 Sekunden ein. Ausgeschaltet folgen die Stücke ohne Pause aufeinander, richtig für Live-Alben und Klassik.
@@ -174,7 +176,7 @@ Das kostenlose Programm ffmpeg wandelt alte Musikformate und DVD-Filme um. Das R
 
 Bringt Musik aus älteren Ordnern, etwa vom Bluesound Vault oder von einer Sicherungsplatte, in deine Sammlung.
 
-1. **Sammlung** öffnen und auf **Alte Musik übernehmen** klicken.
+1. **Sammlung** öffnen und auf **Weitere Aktionen**, **Alte Musik übernehmen** klicken.
 2. Bei **Ziel** den Ordner der neuen Sammlung eintragen, zum Beispiel `\\NAS\Musik\Sammlung`. Er darf nicht derselbe sein wie ein alter Ordner. Das Programm merkt ihn sich.
 3. Einen oder mehrere alte Ordner eintragen, auch Netzwerkpfade, und auf **Vorschau erstellen** klicken. Dabei wird nur gelesen.
 4. Vorschau durchsehen. Der Haken entscheidet, was mitkommt. Fährst du mit der Maus über ein Album, siehst du die alten und neuen Dateinamen.

@@ -1,4 +1,4 @@
-# PhonoCrate 0.26.0
+# PhonoCrate 0.27.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -56,7 +56,9 @@ Si el programa no puede escribir, por ejemplo porque el disco está lleno, el CD
 
 ## Colección
 
-El botón **Colección** muestra todos los CD de la carpeta de la colección. La búsqueda también encuentra partes de palabras en título, artista, álbum, género y año. Varias palabras la acotan más, los acentos no importan. También puedes limitar los años y cambiar entre **Álbumes** y **Pistas sueltas**. Los botones sobre la lista muestran qué falta y en cuántos CD. Un clic muestra solo esos; con **Seleccionar todo** y **Editar** los cambias de una vez:
+Los álbumes están a la izquierda; el álbum elegido, con su carátula y sus pistas, a la derecha, o debajo en ventanas estrechas. Los botones de abajo valen para los álbumes marcados o, si marcas pistas a la derecha, solo para ellas. Todo lo que afecta a la colección entera está en **Más acciones**: Importar música antigua, Transferir al reproductor, Comparar duplicados, Completar carátulas, Exportar lista.
+
+El botón **Colección** muestra todos los CD de la carpeta de la colección. La búsqueda también encuentra partes de palabras en título, artista, álbum, género y año. Varias palabras la acotan más, los acentos no importan. También puedes limitar los años y cambiar entre **Álbumes** y **Pistas sueltas**. La lista **Todos los CD** debajo de la búsqueda muestra qué falta y en cuántos CD. Elige una entrada para ver solo esos; con **Seleccionar todo** y **Editar** los cambias de una vez:
 
 - **Sin carátula:** no hay ninguna imagen ni en la carpeta ni en la música.
 - **Incompletos:** faltan archivos de música.
@@ -114,7 +116,7 @@ El álbum, el año, el género, el compositor, el área y la carátula valen sie
 
 ## Escuchar música
 
-En la **Colección**, marca álbumes o pistas y haz clic en **Reproducir**. También vale un doble clic. La barra de abajo muestra lo que suena, con pausa, siguiente, aleatorio, repetir y volumen.
+En la **Colección**, marca álbumes o pistas y haz clic en **Reproducir**. También vale un doble clic. Un doble clic en una pista reproduce el álbum desde ahí, y la pista actual queda marcada. La barra de abajo muestra lo que suena, con pausa, siguiente, aleatorio, repetir y volumen.
 
 - **Cola de reproducción:** la abre el botón con las líneas de la barra. Arrastra a ella álbumes o pistas con el ratón y cambia allí el orden, o usa los botones y la tecla Alt con las flechas.
 - **Fundido:** ajusta hasta 12 segundos en la cola. Desactivado, las pistas se siguen sin pausa, lo adecuado para discos en directo y música clásica.
@@ -174,7 +176,7 @@ El programa gratuito ffmpeg convierte formatos de música antiguos y películas 
 
 Lleva a tu colección la música de carpetas antiguas, por ejemplo de un Bluesound Vault o de un disco de copias.
 
-1. Abre la **Colección** y haz clic en **Importar música antigua**.
+1. Abre la **Colección** y haz clic en **Más acciones**, **Importar música antigua**.
 2. Indica como destino la carpeta de la colección nueva, por ejemplo `\\NAS\Música\Colección`. No puede ser la misma que una carpeta antigua. El programa la recuerda.
 3. Añade una o varias carpetas antiguas, también rutas de red, y haz clic en **Crear vista previa**. Este paso solo lee.
 4. Repasa la vista previa. La marca decide qué se incluye. Pasa el ratón por encima de un álbum para ver los nombres de archivo antiguos y nuevos.

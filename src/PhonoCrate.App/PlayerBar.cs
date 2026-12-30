@@ -39,7 +39,9 @@ public sealed class PlayerBar : UserControl
     private readonly Button _queue = Icon(new Button(), QueueShape, T("Warteschlange"));
     private readonly DispatcherTimer _timer;
     /// <summary>Die Anzeige ändert Regler und Schalter, ohne dass jemand sie bedient hat.</summary>
-    private bool _showing, _dragging;
+    private bool _showing, _dragging, _elsewhere;
+    /// <summary>Ein anderes Fenster zeigt die Leiste schon.</summary>
+    public bool Elsewhere { set { _elsewhere = value; Show(); } }
     private TopLevel? _window;
 
     /// <param name="always">Auch zeigen, solange nichts in der Warteschlange steht.</param>
@@ -141,7 +143,7 @@ public sealed class PlayerBar : UserControl
     private void Show()
     {
         var s = _player.State;
-        IsVisible = _always || s.Current != null;
+        IsVisible = !_elsewhere && (_always || s.Current != null);
         if (!IsVisible) return;
         _showing = true;
         _title.Text = s.Current?.Name ?? T("Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.");

@@ -117,7 +117,10 @@ public partial class MainWindow : Window
         _model.ScanCollection();
         if (_collection != null) { _collection.Activate(); return; }
         _collection = new CollectionWindow(_model);
-        _collection.Closed += (_, _) => _collection = null;
+        // Die Leiste steht immer nur in einem Fenster: in der Sammlung, solange sie zu sehen ist.
+        _collection.Closed += (_, _) => { _collection = null; _bar.Elsewhere = false; };
+        _collection.PropertyChanged += (_, change) => { if (change.Property == WindowStateProperty && _collection != null) _bar.Elsewhere = _collection.WindowState != WindowState.Minimized; };
+        _bar.Elsewhere = true;
         _collection.Show(this);
     }
 

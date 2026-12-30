@@ -92,6 +92,23 @@ public static class CoverFiles
     public static string? Find(string folder, Settings settings) => settings.CoverFileNames
         .SelectMany(n => new[] { ".jpg", ".png", ".gif" }.Select(e => Path.Combine(folder, n + e))).FirstOrDefault(File.Exists);
 
+    /// <summary>Das Bild eines Albums: aus dem Ordner, sonst aus der Musik. Null, wenn es keines gibt oder der Ordner nicht erreichbar ist.</summary>
+    public static byte[]? Load(CollectionItem item, Settings settings)
+    {
+        try
+        {
+            var file = Find(item.Folder, settings) ?? Directory.EnumerateFiles(item.Folder).Order(StringComparer.OrdinalIgnoreCase).FirstOrDefault(f => Path.GetExtension(f).ToLowerInvariant() is ".jpg" or ".jpeg" or ".png" or ".gif");
+            if (file != null) return File.ReadAllBytes(file);
+            foreach (var music in item.Record.Tracks.SelectMany(t => t.Files).Select(f => Path.Combine(item.Folder, f)).Where(File.Exists).Take(1))
+            {
+                using var tags = TagLib.File.Create(music, "taglib/" + Path.GetExtension(music).TrimStart('.').ToLowerInvariant(), TagLib.ReadStyle.None);
+                return tags.Tag.Pictures.FirstOrDefault()?.Data.Data;
+            }
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException) { }
+        return null;
+    }
+
     /// <summary>Kopiert ein vorhandenes Cover auf die Namen, die noch fehlen. Ändert keine vorhandene Datei.</summary>
     /// <returns>Zahl der ergänzten Ordner und der Ordner, in die sich nicht schreiben ließ.</returns>
     public static (int Added, int Failed) Complete(IEnumerable<string> folders, Settings settings)

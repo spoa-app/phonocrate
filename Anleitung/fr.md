@@ -1,4 +1,4 @@
-# PhonoCrate 0.26.0
+# PhonoCrate 0.27.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -56,7 +56,9 @@ Si le programme ne peut pas écrire, par exemple parce que le disque est plein, 
 
 ## Collection
 
-Le bouton **Collection** montre tous les CD du dossier de la collection. La recherche trouve aussi des parties de mots dans le titre, l'artiste, l'album, le genre et l'année. Plusieurs mots affinent la recherche, les accents ne comptent pas. Tu peux aussi limiter les années et passer de **Albums** à **Titres seuls**. Les boutons au-dessus de la liste montrent ce qui manque et pour combien de CD. Un clic n'affiche que ceux-là, **Tout sélectionner** puis **Modifier** les change en une fois :
+Les albums sont à gauche, l'album choisi avec sa pochette et ses titres est à droite, ou en dessous dans une fenêtre étroite. Les boutons du bas valent pour les albums sélectionnés ou, si tu sélectionnes des titres à droite, seulement pour ceux-ci. Tout ce qui concerne la collection entière se trouve sous **Autres actions** : Importer l'ancienne musique, Transférer vers le lecteur, Comparer les doublons, Compléter les pochettes, Exporter la liste.
+
+Le bouton **Collection** montre tous les CD du dossier de la collection. La recherche trouve aussi des parties de mots dans le titre, l'artiste, l'album, le genre et l'année. Plusieurs mots affinent la recherche, les accents ne comptent pas. Tu peux aussi limiter les années et passer de **Albums** à **Titres seuls**. Le choix **Tous les CD** sous la recherche montre ce qui manque et pour combien de CD. Choisis une entrée pour n'afficher que ceux-là, **Tout sélectionner** puis **Modifier** les change en une fois :
 
 - **Sans pochette :** il n'y a d'image ni dans le dossier ni dans la musique.
 - **Incomplets :** des fichiers musicaux manquent.
@@ -114,7 +116,7 @@ L'album, l'année, le genre, le compositeur, le domaine et la pochette valent to
 
 ## Écouter de la musique
 
-Dans la **Collection**, sélectionne des albums ou des titres et clique sur **Lire**. Un double clic marche aussi. La barre du bas montre ce qui est en cours, avec pause, suivant, aléatoire, répétition et volume.
+Dans la **Collection**, sélectionne des albums ou des titres et clique sur **Lire**. Un double clic marche aussi. Un double clic sur un titre lit l'album à partir de là, et le titre en cours est marqué. La barre du bas montre ce qui est en cours, avec pause, suivant, aléatoire, répétition et volume.
 
 - **File d’attente :** le bouton avec les lignes dans la barre l'ouvre. Glisses-y des albums ou des titres avec la souris et change leur ordre, ou utilise les boutons et la touche Alt avec les flèches.
 - **Fondu enchaîné :** règle jusqu'à 12 secondes dans la file d'attente. Désactivé, les titres se suivent sans pause, ce qui convient aux albums live et au classique.
@@ -174,7 +176,7 @@ Le programme gratuit ffmpeg convertit les anciens formats de musique et les film
 
 Reprend dans ta collection la musique de dossiers plus anciens, par exemple d'un Bluesound Vault ou d'un disque de sauvegarde.
 
-1. Ouvre la **Collection** et clique sur **Importer l'ancienne musique**.
+1. Ouvre la **Collection** et clique sur **Autres actions**, **Importer l'ancienne musique**.
 2. Indique comme cible le dossier de la nouvelle collection, par exemple `\\NAS\Musique\Collection`. Il ne doit pas être le même qu'un ancien dossier. Le programme le retient.
 3. Ajoute un ou plusieurs anciens dossiers, y compris des chemins réseau, et clique sur **Créer l'aperçu**. Cette étape ne fait que lire.
 4. Parcours l'aperçu. La coche décide de ce qui est repris. Passe la souris sur un album pour voir les anciens et les nouveaux noms de fichiers.

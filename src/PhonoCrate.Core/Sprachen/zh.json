@@ -984,5 +984,8 @@
  "Wiederholen: dieses Stück": "重复：当前曲目",
  "Zieh Alben oder Titel hierher, oder klick auf „Abspielen“.": "把专辑或曲目拖到这里，或点击“播放”。",
  "Zufall": "随机播放",
- "Zur Warteschlange": "加入播放队列"
+ "Zur Warteschlange": "加入播放队列",
+ "Weitere Aktionen": "更多操作",
+ "Läuft gerade": "正在播放",
+ "Titel des Albums": "专辑中的曲目"
 }

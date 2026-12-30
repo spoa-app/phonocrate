@@ -1,5 +1,13 @@
 # Änderungen an PhonoCrate
 
+## 0.27.0 (30.12.2026)
+
+- Neu: Die Sammlung zeigt links die Alben mit kleinem Cover und rechts das gewählte Album mit großem Cover und allen Titeln. Ein Doppelklick auf einen Titel spielt das Album ab dort weiter, das laufende Stück ist markiert. In schmalen Fenstern stehen die Titel unter den Alben.
+- Neu: Einzelne Titel lassen sich direkt im Album markieren und dann abspielen, in eine Liste nehmen oder bearbeiten.
+- Geändert: Die Leiste zum Abspielen steht nur noch in einem Fenster, in der Sammlung, solange sie offen ist, sonst im Hauptfenster.
+- Geändert: Was fehlt oder doppelt ist, wählst du in der Sammlung aus einer Liste statt über zehn Knöpfe. Selteneres wie „Alte Musik übernehmen“, „Auf Player übertragen“ und „Liste exportieren“ steht unter „Weitere Aktionen“. So bleibt mehr Platz für die Musik.
+- Behoben: Die wichtigen Knöpfe sind immer blau. Bisher folgten sie der Akzentfarbe von Windows und waren deshalb auf manchen PCs grau.
+
 ## 0.26.0 (29.12.2026)
 
 - Neu: PhonoCrate spielt deine Musik jetzt selbst ab. Alben, Titel und Wiedergabelisten startest du mit „Abspielen“ oder per Doppelklick, die Leiste unten hat Pause, Weiter, Zufall, Wiederholen und Lautstärke.
