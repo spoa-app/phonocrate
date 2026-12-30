@@ -236,7 +236,7 @@
  "Künstler und Titel fehlen. Du brauchst die CD dafür nicht.": "Kulang ang artist at mga pamagat. Hindi kailangan ang CD para dito.",
  "Titel {0} unsicher. Reinige die CD und leg sie wieder ein, nur diese Titel werden neu gelesen.": "Hindi tiyak ang kanta {0}. Linisin ang CD at ipasok ulit, iyon lang ang babasahin ulit.",
  "Unbekannte CD, eingelesen am {0:dd.MM.yyyy} um {1:HH:mm} Uhr": "Hindi kilalang CD, binasa noong {0:dd.MM.yyyy}, {1:HH:mm}",
- "Titeldaten ergänzen": "Punan ang datos ng kanta",
+ "Titeldaten ergänzen": "Punan ang datos",
  "Von der Liste nehmen": "Alisin sa listahan",
  "Die Musikdateien bleiben erhalten": "Nananatili ang mga file ng musika",
  "Einstellungen: {0}\nFehlerprotokoll: {1}": "Mga setting: {0}\nLog ng error: {1}",
