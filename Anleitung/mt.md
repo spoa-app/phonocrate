@@ -1,4 +1,4 @@
-# PhonoCrate 0.27.0
+# PhonoCrate 0.28.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -94,7 +94,9 @@ Kanzunetta li tinsab f'album u f'best-of ma tgħoddx bħala doppja. Biex tara wk
 
 ## Mużika klassika, mużika tal-films u awdjokotba
 
-Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-films** u **Awdjokotba**. Jimxi mal-ġeneru, għas-CDs anke ma' MusicBrainz, u jgħodd il-fajls M4B bħala awdjokotba. Kollox jibqa' f'kollezzjoni waħda, fejn tista' turi qasam wieħed biss. Jekk il-programm jiżbalja, ibdel il-**Qasam** fit-tieqa ewlenija jew taħt **Editja**, anke għal diversi albums f'daqqa. Il-ġeneru jibqa' kif inhu.
+Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-films**, **Awdjokotba**, **Ħsejjes tan-natura** u **Ħsejjes u effetti**. Jimxi mal-ġeneru, għas-CDs anke ma' MusicBrainz, u jgħodd il-fajls M4B bħala awdjokotba. Kollox jibqa' f'kollezzjoni waħda, fejn tista' turi qasam wieħed biss. Jekk il-programm jiżbalja, ibdel il-**Qasam** fit-tieqa ewlenija jew taħt **Editja**, anke għal diversi albums f'daqqa. Il-ġeneru jibqa' kif inhu.
+
+**Oqsma tiegħek:** Taħt Issettjar, **Oqsma**, toħloq tiegħek, pereżempju għall-kanzunetti tat-tfal. Tista' tibdel l-isem, tordna u titfi l-oqsma kollha ħlief Mużika, u tneħħi dawk tiegħek. Bil-**Kliem ewlieni** l-programm jikklassifika waħdu: jgħoddu fil-ġeneru u bħala kliem sħiħ fit-titlu tal-album. Ġeneru magħruf jiġi qabel it-titlu, għalhekk soundtrack ta' “Star Trek” jibqa' mużika tal-films. Dak li tissettja bl-idejn jibqa' dejjem. Jekk tneħħi qasam, il-programm jistaqsi f'liema qasam ieħor għandhom imorru l-albums tiegħu. Il-fajls jibqgħu fejn huma.
 
 **Fowlders separati:** Mill-bidu l-oqsma kollha jużaw l-istess fowlders. Taħt Issettjar, **Oqsma**, tagħti lil kull qasam tiegħu, pereżempju `Klassika/{komponist}/{album}`. Ikun ġewwa l-kollezzjoni. Dan jgħodd għal albums ġodda. Dawk eżistenti jiċċaqalqu meta tagħżilhom u ssejvjahom taħt **Editja**; l-ewwel tara previżjoni.
 

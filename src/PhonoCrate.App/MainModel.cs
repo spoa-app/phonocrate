@@ -413,7 +413,7 @@ public sealed class MainModel : Observable
     private void ShowResult(string text) => (Status, _keepStatus) = (text, true);
     public string DiscText { get => _discText; set => Set(ref _discText, value); }
     public string Artist { get => _artist; set => Set(ref _artist, value); }
-    public string Title { get => _title; set => Set(ref _title, value); }
+    public string Title { get => _title; set => FollowArea(() => Set(ref _title, value)); }
     public string Year { get => _year; set => Set(ref _year, value); }
     public string DiscNumber { get => _discNumber; set => Set(ref _discNumber, value); }
     public string DiscCount { get => _discCount; set => Set(ref _discCount, value); }
@@ -422,16 +422,40 @@ public sealed class MainModel : Observable
         get => _genre;
         set
         {
-            // Solange niemand den Bereich von Hand anders gewählt hat, entscheidet das Genre.
-            var follows = AreaIndex == (int)Areas.OfGenre(_genre);
-            Set(ref _genre, value);
-            if (follows) AreaIndex = (int)Areas.OfGenre(value);
+            FollowArea(() => Set(ref _genre, value));
         }
     }
-    private int _area;
-    public int AreaIndex { get => _area; set { if (value >= 0) { Set(ref _area, value); Changed(nameof(IsClassical)); } } }
-    public bool IsClassical => _area == (int)Area.Classical;
-    public string[] AreaNames { get; } = [.. Areas.All.Select(Areas.NameOf)];
+    /// <summary>Solange niemand den Bereich von Hand anders gewählt hat, entscheiden Genre und Titel.</summary>
+    private void FollowArea(Action change)
+    {
+        var follows = _area == Areas.Current.Recognize(_genre, _title);
+        change();
+        if (follows) ChooseArea(Areas.Current.Recognize(_genre, _title));
+    }
+    private Area _area = Area.Music;
+    private void ChooseArea(Area area)
+    {
+        _area = area;
+        Changed(nameof(AreaIndex));
+        Changed(nameof(IsClassical));
+    }
+    public int AreaIndex { get => Math.Max(0, Array.IndexOf(Areas.All, _area)); set { if (value >= 0 && value < Areas.All.Length && value != AreaIndex) ChooseArea(Areas.All[value]); } }
+    public bool IsClassical => _area == Area.Classical;
+    public string[] AreaNames => [.. Areas.All.Select(Areas.NameOf)];
+    /// <summary>Nach einer Änderung der Bereiche.</summary>
+    public event Action? AreasChanged;
+    /// <summary>Gehören Alben zu diesem Bereich? Ja auch, solange die Sammlung noch nicht durchsucht ist.</summary>
+    public bool UsesArea(Area area) => Collection == null || new[] { Collection, Ripped }.OfType<Collection>().SelectMany(c => c.Items).Any(i => i.Album.Area == area || i.Album.OwnArea == area);
+    private void UseAreas()
+    {
+        var before = AreaNames;
+        var follows = _area == Areas.Current.Recognize(_genre, _title);
+        Areas.Use(Settings);
+        if (follows || !Areas.Current.Knows(_area)) _area = Areas.Current.Recognize(_genre, _title);
+        if (!before.SequenceEqual(AreaNames)) Changed(nameof(AreaNames));
+        ChooseArea(_area);
+        AreasChanged?.Invoke();
+    }
     private string _composer = "";
     public string Composer { get => _composer; set => Set(ref _composer, value); }
     public Bitmap? CoverImage { get => _coverImage; private set { Set(ref _coverImage, value); Changed(nameof(NoCover)); } }
@@ -469,6 +493,7 @@ public sealed class MainModel : Observable
         }
         TakeChosenLanguage();
         Texts.Use(Settings.Language);
+        Areas.Use(Settings);
         Rework = new ReworkList(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "nacharbeiten.json"));
         Startup.Step("Laufwerke vorbereiten");
         _online = new OnlineData(_http, () => Settings);
@@ -901,7 +926,7 @@ public sealed class MainModel : Observable
 
     private void Show(AlbumInfo a)
     {
-        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; AreaIndex = (int)a.Area; Composer = a.Composer ?? "";
+        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; ChooseArea(a.Area); Composer = a.Composer ?? "";
         DiscNumber = a.DiscNumber.ToString(); DiscCount = a.DiscCount.ToString();
         foreach (var row in Tracks)
         {
@@ -953,7 +978,7 @@ public sealed class MainModel : Observable
         }
         var album = new AlbumInfo
         {
-            Artist = Artist.Trim(), Title = Title.Trim(), Year = Year.Trim(), Genre = Genre.Trim(), OwnArea = AreaIndex == (int)Areas.OfGenre(Genre) ? null : (Area)AreaIndex, Composer = Composer.Trim() is { Length: > 0 } composer ? composer : null,
+            Artist = Artist.Trim(), Title = Title.Trim(), Year = Year.Trim(), Genre = Genre.Trim(), OwnArea = _area == Areas.Current.Recognize(Genre.Trim(), Title.Trim()) ? null : _area, Composer = Composer.Trim() is { Length: > 0 } composer ? composer : null,
             DiscNumber = number, DiscCount = Math.Max(number, count),
             ReleaseId = _selected?.ReleaseId, ReleaseGroupId = _selected?.ReleaseGroupId, Numbering = _storedNumbering ?? (Numbering)NumberingIndex, Source = _selected?.Source ?? T("von Hand eingetragen"),
             Tracks = Tracks.Select(t => new TrackInfo { Number = t.Number, OwnNumber = t.OwnNumber, Title = t.Title.Trim(), Artist = t.Artist.Trim(), RecordingId = t.RecordingId }).ToList(),
@@ -1141,6 +1166,7 @@ public sealed class MainModel : Observable
             s.Save(Program.SettingsPath);
             var moved = (s.EffectiveTargetFolder, s.EffectiveCollectionFolder) != (Settings.EffectiveTargetFolder, Settings.EffectiveCollectionFolder);
             Settings = s;
+            UseAreas();
             _autoBackup?.Reset();
             if (moved) RescanCollection();
             Changed(nameof(BatchMode));

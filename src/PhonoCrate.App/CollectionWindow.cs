@@ -16,7 +16,8 @@ public sealed class CollectionWindow : Window
     private readonly MainModel _model;
     private readonly TextBox _search = new() { PlaceholderText = T("Suchen, auch Wortteile: Titel, Künstler, Album, Genre, Jahr") };
     private readonly ComboBox _view = new() { ItemsSource = new[] { T("Alben"), T("Einzelne Titel") }, SelectedIndex = 0, MinWidth = 140 };
-    private readonly ComboBox _kind = new() { ItemsSource = Areas.All.Select(Areas.NameOf).Prepend(T("Alle Bereiche")).ToArray(), SelectedIndex = 0 };
+    private readonly ComboBox _kind = new();
+    private Area[] _areas = [];
     private readonly TextBox _from = new() { MaxLength = 4, Width = 64 };
     private readonly TextBox _to = new() { MaxLength = 4, Width = 64 };
     /// <summary>Was sich an der Sammlung prüfen lässt, mit einem Rat, wie es sich beheben lässt.</summary>
@@ -190,10 +191,12 @@ public sealed class CollectionWindow : Window
         Zugang.Reihenfolge(main, bar);
 
         _model.CollectionChanged += Fill;
+        _model.AreasChanged += ShowAreas;
+        ShowAreas();
         _model.PropertyChanged += OnModelChanged;
         _model.PlayerChanged += ShowRunning;
         ShowRunning();
-        Closed += (_, _) => { _model.PlayerChanged -= ShowRunning; _model.CollectionChanged -= Fill; _model.PropertyChanged -= OnModelChanged; };
+        Closed += (_, _) => { _model.PlayerChanged -= ShowRunning; _model.AreasChanged -= ShowAreas; _model.CollectionChanged -= Fill; _model.PropertyChanged -= OnModelChanged; };
         Opened += (_, _) =>
         {
             // Wie breit die Knöpfe sind, hängt von der Sprache ab.
@@ -217,6 +220,18 @@ public sealed class CollectionWindow : Window
         Grid.SetColumn(_album, _album.IsVisible && !below ? 1 : 0);
         Grid.SetRow(_album, _album.IsVisible && below ? 1 : 0);
         _album.Small = below;
+    }
+
+    private void ShowAreas()
+    {
+        var chosen = _kind.SelectedIndex > 0 ? _areas[_kind.SelectedIndex - 1] : null;
+        _filling = true;
+        _areas = Areas.All;
+        _album.Show([]);
+        _kind.ItemsSource = _areas.Select(Areas.NameOf).Prepend(T("Alle Bereiche")).ToArray();
+        _kind.SelectedIndex = chosen == null ? 0 : Array.IndexOf(_areas, chosen) + 1;
+        _filling = false;
+        Fill();
     }
 
     /// <summary>Zeigt das zuerst markierte Album, bei mehreren nur ihre Zahl.</summary>
@@ -361,7 +376,7 @@ public sealed class CollectionWindow : Window
         (_ripped.IsVisible, _ripped.Content) = (waiting > 0, waiting == 1 ? T("1 gerippte CD übernehmen") : T($"{waiting} gerippte CDs übernehmen"));
         var selected = ListSelection().Select(e => (e.Item.RecordPath, e.Track?.Number)).ToHashSet();
         var query = new SearchQuery(_search.Text ?? "", Year(_from), Year(_to));
-        var items = _kind.SelectedIndex <= 0 ? collection.Items : [.. collection.Items.Where(i => i.Album.Area == Areas.All[_kind.SelectedIndex - 1])];
+        var items = _kind.SelectedIndex <= 0 ? collection.Items : [.. collection.Items.Where(i => i.Album.Area == _areas[_kind.SelectedIndex - 1])];
         var chosen = items.Where(Checks[check].Applies);
         for (var n = 0; n < Checks.Length; n++) _checks[n].Count(items.Count(Checks[n].Applies));
         List<Entry> shown;

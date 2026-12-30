@@ -67,7 +67,17 @@
       </TabItem>
       <TabItem Header="{d:T 'Bereiche'}">
         <ScrollViewer><StackPanel Classes="page">
-          <TextBlock Classes="hint" Text="{d:T 'Klassik, Filmmusik und Hörbücher bleiben in derselben Sammlung und lassen sich dort einzeln anzeigen. Auf Wunsch bekommt jeder Bereich einen eigenen Ordner.'}" />
+          <TextBlock Classes="hint" Text="{d:T 'Alle Bereiche liegen in derselben Sammlung und lassen sich dort einzeln anzeigen. Du kannst eigene anlegen, sie umbenennen, ordnen und abschalten. Was nirgends hingehört, zählt zur Musik.'}" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" KeyboardNavigation.TabNavigation="Local">
+            <ListBox x:Name="AreaBox" AutomationProperties.Name="{d:T 'Bereiche'}" MinHeight="190" MaxHeight="270" />
+            <StackPanel Grid.Column="1" Spacing="8">
+              <Button x:Name="AreaNew" Content="{d:T 'Neuer Bereich'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="AddArea" />
+              <Button x:Name="AreaUp" Content="{d:T 'Nach oben'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="RaiseArea" />
+              <Button x:Name="AreaDown" Content="{d:T 'Nach unten'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="LowerArea" />
+              <Button x:Name="AreaRemove" Content="{d:T 'Entfernen'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="RemoveArea"
+                      ToolTip.Tip="{d:T 'Entfernt nur den Bereich. Seine Alben bleiben, wo sie sind, und werden neu eingeordnet.'}" />
+            </StackPanel>
+          </Grid>
           <StackPanel x:Name="AreaPanel" Spacing="8" />
           <TextBlock Text="{d:T 'Vorschau'}" FontWeight="SemiBold" />
           <TextBlock x:Name="AreaPreview" TextWrapping="Wrap" />

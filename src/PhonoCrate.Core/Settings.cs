@@ -39,11 +39,17 @@ public sealed class Settings
     public string FolderPattern { get; set; } = "{albumkuenstler}/{album} ({jahr})";
     public string FilePattern { get; set; } = "{cdnr} - {titel}";
     public string CompilationFilePattern { get; set; } = "{cdnr} - {kuenstler} - {titel}";
-    /// <summary>Eigene Ordner und Namen je Bereich. Was hier fehlt oder ausgeschaltet ist, folgt den Mustern für Musik.</summary>
-    public Dictionary<Area, AreaPlace> AreaPlaces { get; set; } = [];
-    /// <summary>Ordner- und Dateimuster des Bereichs. Null, wenn für ihn die Muster für Musik gelten.</summary>
-    public (string Folder, string File)? PlaceOf(Area area) => AreaPlaces.GetValueOrDefault(area) is { Separate: true } p
-        ? (string.IsNullOrWhiteSpace(p.FolderPattern) ? Areas.DefaultFolder(area) : p.FolderPattern, string.IsNullOrWhiteSpace(p.FilePattern) ? Areas.DefaultFile : p.FilePattern) : null;
+    /// <summary>Die Bereiche neben der Musik in ihrer Reihenfolge, auf Wunsch mit eigenen Ordnern und Namen.</summary>
+    public List<AreaSettings> AreaList { get; set; } = [];
+    /// <summary>Bis 0.27.0 standen hier die Ordner der Bereiche.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string, AreaSettings>? AreaPlaces { get; set; }
+    /// <summary>Entfernte Bereiche und wohin ihre Alben seither gehören. So müssen die Dateien nicht geändert werden.</summary>
+    public Dictionary<string, string> MovedAreas { get; set; } = [];
+    public AreaSet Areas() => new(AreaList, MovedAreas);
+    /// <summary>Ordner- und Dateimuster für ein Album. Null, wenn dafür die Muster für Musik gelten.</summary>
+    public (string Folder, string File)? PlaceOf(AlbumInfo album) => Areas() is var areas && areas.Find(areas.Of(album)) is { Separate: true } p
+        ? (string.IsNullOrWhiteSpace(p.FolderPattern) ? p.DefaultFolder : p.FolderPattern, string.IsNullOrWhiteSpace(p.FilePattern) ? Core.Areas.DefaultFile : p.FilePattern) : null;
     public string InvalidCharReplacement { get; set; } = "_";
     public bool ReplaceSpaces { get; set; }
 
@@ -248,7 +254,11 @@ public sealed class Settings
         ReadOffsetSamples = Math.Clamp(ReadOffsetSamples, -5880, 5880);
         ReadSpeed = Math.Clamp(ReadSpeed, 0, 72);
         if (string.IsNullOrWhiteSpace(FilePattern)) FilePattern = new Settings().FilePattern;
-        AreaPlaces ??= [];
+        AreaList = AreaSet.Complete(AreaList ?? []);
+        foreach (var (id, old) in AreaPlaces ?? [])
+            if (old != null && AreaList.FirstOrDefault(a => a.Id == id) is { } area) (area.Separate, area.FolderPattern, area.FilePattern) = (old.Separate, old.FolderPattern ?? "", old.FilePattern ?? "");
+        AreaPlaces = null;
+        MovedAreas ??= [];
         (Player ??= new()).Normalize();
         if (string.IsNullOrWhiteSpace(CompilationFilePattern)) CompilationFilePattern = FilePattern;
         if (string.IsNullOrWhiteSpace(FfmpegPath)) FfmpegPath = FfmpegTool.Automatic;

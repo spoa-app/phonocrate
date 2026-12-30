@@ -78,7 +78,7 @@ public sealed class EditWindow : Window
         var areas = items.Select(i => i.Album.Area).Distinct().ToList();
         _areas = areas.Count > 1 ? [null, .. Areas.All.Cast<Area?>()] : [.. Areas.All.Cast<Area?>()];
         _area.ItemsSource = _areas.Select(a => a is { } known ? Areas.NameOf(known) : Keep).ToList();
-        _area.SelectedIndex = _areaBefore = areas.Count > 1 ? 0 : (int)areas[0];
+        _area.SelectedIndex = _areaBefore = areas.Count > 1 ? 0 : _areas.IndexOf(areas[0]);
         _number.IsVisible = items.Count > 1;
         _number.IsCheckedChanged += (_, _) => _disc.IsEnabled = _discs.IsEnabled = _number.IsChecked != true;
 

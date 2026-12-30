@@ -26,7 +26,7 @@ public class AreaTests
         return path;
     }
 
-    private Settings Separate(params Area[] areas) => new() { TargetFolder = New, AreaPlaces = areas.ToDictionary(a => a, _ => new AreaPlace { Separate = true }) };
+    private Settings Separate(params Area[] areas) => new() { TargetFolder = New, AreaList = [.. areas.Select(a => new AreaSettings { Id = a.Id, Separate = true })] };
 
     private async Task<(ImportPlan Plan, Collection Collection)> Import(Settings s, Area? all = null)
     {
@@ -37,11 +37,67 @@ public class AreaTests
     }
 
     [Theory]
-    [InlineData("Klassik", Area.Classical), InlineData("Classical", Area.Classical), InlineData("Música clásica", Area.Classical), InlineData("Barock", Area.Classical), InlineData("Κλασική μουσική", Area.Classical), InlineData("Klasik", Area.Classical)]
-    [InlineData("Classic Rock", Area.Music), InlineData("Rock Opera", Area.Music), InlineData("Baroque Pop", Area.Music), InlineData("Neoclassical Metal", Area.Music), InlineData("Rock", Area.Music), InlineData("", Area.Music)]
-    [InlineData("Soundtrack", Area.Soundtrack), InlineData("OST", Area.Soundtrack), InlineData("Filmmusik", Area.Soundtrack), InlineData("サウンドトラック", Area.Soundtrack), InlineData("Lost Wave", Area.Music)]
-    [InlineData("Hörbuch", Area.Audiobook), InlineData("Audiobook", Area.Audiobook), InlineData("Books & Spoken", Area.Audiobook), InlineData("Аудіокнига", Area.Audiobook)]
-    public void GenreVerrätDenBereich(string genre, Area area) => Assert.Equal(area, Areas.OfGenre(genre));
+    [InlineData("Klassik", "Classical"), InlineData("Classical", "Classical"), InlineData("Música clásica", "Classical"), InlineData("Barock", "Classical"), InlineData("Κλασική μουσική", "Classical"), InlineData("Klasik", "Classical")]
+    [InlineData("Classic Rock", "Music"), InlineData("Rock Opera", "Music"), InlineData("Baroque Pop", "Music"), InlineData("Neoclassical Metal", "Music"), InlineData("Rock", "Music"), InlineData("", "Music")]
+    [InlineData("Soundtrack", "Soundtrack"), InlineData("OST", "Soundtrack"), InlineData("Filmmusik", "Soundtrack"), InlineData("サウンドトラック", "Soundtrack"), InlineData("Lost Wave", "Music")]
+    [InlineData("Hörbuch", "Audiobook"), InlineData("Audiobook", "Audiobook"), InlineData("Books & Spoken", "Audiobook"), InlineData("Аудіокнига", "Audiobook")]
+    public void GenreVerrätDenBereich(string genre, string area) => Assert.Equal(area, Areas.OfGenre(genre).Id);
+
+    [Theory]
+    [InlineData("Nature Sounds", "Nature"), InlineData("Naturgeräusche", "Nature"), InlineData("Nature", "Nature"), InlineData("Sound Effects", "Effects"), InlineData("Geräusche", "Effects"), InlineData("Good Natured Pop", "Music")]
+    public void GeräuscheHabenEigeneBereiche(string genre, string area) => Assert.Equal(area, Areas.OfGenre(genre).Id);
+
+    [Fact]
+    public void EigeneBereicheMitStichwörtern()
+    {
+        var set = new AreaSet([new() { Id = "Kinder", Name = "Kinderlieder", Keywords = "Kinder, Meer" }, new() { Id = "Effects", Keywords = "Star Trek" }, new() { Id = "Classical", Hidden = true }]);
+        Assert.Equal(["Music", "Kinder", "Effects", "Soundtrack", "Audiobook", "Nature"], set.All.Select(a => a.Id));
+        Assert.Equal("Kinderlieder", set.NameOf(new("Kinder")));
+        string Of(string genre, string title, Area? own = null) => set.Of(new AlbumInfo { Genre = genre, Title = title, OwnArea = own }).Id;
+        Assert.Equal("Kinder", Of("Kinder", "Lieder"));
+        Assert.Equal("Effects", Of("", "Star Trek: Sounds of the Enterprise"));
+        // Ein bekanntes Genre geht vor dem Titel, von Hand Gesetztes vor allem.
+        Assert.Equal("Soundtrack", Of("Soundtrack", "Star Trek"));
+        Assert.Equal("Music", Of("Kinder", "Star Trek", Area.Music));
+        Assert.Equal(("Kinder", "Music"), (Of("Pop", "Am Meer"), Of("Pop", "Meerschaum")));
+        // Abgeschaltete und entfernte Bereiche geben ihre Alben zurück.
+        Assert.Equal(("Music", "Music"), (Of("Klassik", "Requiem"), Of("Rock", "Lieder", new Area("Weg"))));
+        Assert.Equal("Nature", Of("", "Naturgeräusche: Regen im Wald"));
+    }
+
+    [Fact]
+    public void AlbenEinesEntferntenBereichsKommenInDenGewählten()
+    {
+        var album = new AlbumInfo { Genre = "Pop", Title = "Lieder", OwnArea = new("Alt") };
+        var moved = new Dictionary<string, string> { ["Alt"] = "Mitte", ["Mitte"] = "Nature" };
+        Assert.Equal(Area.Nature, new AreaSet([], moved).Of(album));
+        Assert.Equal("Alt", new AreaSet([new() { Id = "Alt" }], moved).Of(album).Id);
+        Assert.Equal(Area.Music, new AreaSet([], new Dictionary<string, string> { ["Alt"] = "Mitte", ["Mitte"] = "Alt" }).Of(album));
+    }
+
+    [Fact]
+    public void AlteEinstellungenBehaltenIhreOrdner()
+    {
+        var path = Path.Combine(_dir, "alt.json");
+        File.WriteAllText(path, """{ "Version": 3, "AreaPlaces": { "Classical": { "Separate": true, "FolderPattern": "K/{album}", "FilePattern": "" } } }""");
+        var s = Settings.Load(path);
+        var classical = s.AreaList.Single(a => a.Id == "Classical");
+        Assert.Equal((true, "K/{album}", 5), (classical.Separate, classical.FolderPattern, s.AreaList.Count));
+        s.Save(path);
+        Assert.DoesNotContain("AreaPlaces", File.ReadAllText(path));
+        Assert.Equal("K/{album}", Settings.Load(path).AreaList.Single(a => a.Id == "Classical").FolderPattern);
+    }
+
+    [Fact]
+    public void EigeneBereicheStehenInAlbumUndDateinamen()
+    {
+        var s = new Settings { AreaList = [new() { Id = "Kinder", Name = "Für {Kinder}", Separate = true }] };
+        var album = new AlbumInfo { Artist = "A", Title = "B", OwnArea = new("Kinder"), Tracks = [new() { Number = 1, Title = "C", Artist = "A" }] };
+        Assert.Equal("Für (Kinder)/A/B/01 - C", NameTemplate.BuildPath(s, album, album.Tracks[0], "FLAC").Replace(Path.DirectorySeparatorChar, '/'));
+        var json = System.Text.Json.JsonSerializer.Serialize(album);
+        Assert.Contains("\"OwnArea\":\"Kinder\"", json);
+        Assert.Equal(new Area("Kinder"), System.Text.Json.JsonSerializer.Deserialize<AlbumInfo>(json)!.OwnArea);
+    }
 
     [Fact]
     public void JederBereichHatAufWunschEigeneOrdner()
@@ -52,7 +108,7 @@ public class AreaTests
         Assert.Equal("Wiener Philharmoniker/Requiem (1990)/01 - Introitus", PathOf(Separate(Area.Audiobook)));
         var s = Separate(Area.Classical);
         Assert.Equal("Klassik/Mozart/Requiem/01 - Introitus", PathOf(s));
-        s.AreaPlaces[Area.Classical].FolderPattern = "K/{album}";
+        s.AreaList[0].FolderPattern = "K/{album}";
         Assert.Equal("K/Requiem/01 - Introitus", PathOf(s.Clone()));
         // Von Hand als gewöhnliche Musik eingeordnet.
         album.OwnArea = Area.Music;

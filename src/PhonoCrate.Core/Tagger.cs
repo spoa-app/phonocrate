@@ -41,7 +41,7 @@ public static class Tagger
     private static void WriteArea(TagLib.File file, Area? area)
     {
         if (area == null && ReadArea(file) == null) return;
-        var value = area?.ToString();
+        var value = area?.Id;
         if (file.GetTag(TagTypes.Xiph) is TagLib.Ogg.XiphComment x) x.SetField(Areas.TagName, value == null ? [] : [value]);
         if (file.GetTag(TagTypes.Apple) is TagLib.Mpeg4.AppleTag a) a.SetDashBox(Vendor, Areas.TagName, value ?? "");
         if (file.GetTag(TagTypes.Id3v2) is TagLib.Id3v2.Tag i)
@@ -54,6 +54,6 @@ public static class Tagger
     {
         var text = (file.GetTag(TagTypes.Xiph) as TagLib.Ogg.XiphComment)?.GetFirstField(Areas.TagName) ?? (file.GetTag(TagTypes.Apple) as TagLib.Mpeg4.AppleTag)?.GetDashBox(Vendor, Areas.TagName)
                    ?? (file.GetTag(TagTypes.Id3v2) is TagLib.Id3v2.Tag i ? TagLib.Id3v2.UserTextInformationFrame.Get(i, Areas.TagName, false)?.Text.FirstOrDefault() : null);
-        return Enum.TryParse<Area>(text, out var area) && Enum.IsDefined(area) ? area : null;
+        return Area.Parse(text);
     }
 }

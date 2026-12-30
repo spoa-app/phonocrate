@@ -1,4 +1,4 @@
-# PhonoCrate 0.27.0
+# PhonoCrate 0.28.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -94,7 +94,9 @@ Une chanson présente sur un album et sur un best of ne compte pas comme doublon
 
 ## Classique, musique de film et livres audio
 
-Le programme classe les albums dans les domaines **Musique**, **Classique**, **Musique de film** et **Livres audio**. Il se fie au genre, pour les CD aussi à MusicBrainz, et compte les fichiers M4B parmi les livres audio. Tout reste dans une seule collection, où tu peux afficher un domaine seul. Si le programme se trompe, change le **Domaine** dans la fenêtre principale ou sous **Modifier**, aussi pour plusieurs albums à la fois. Le genre reste tel quel.
+Le programme classe les albums dans les domaines **Musique**, **Classique**, **Musique de film**, **Livres audio**, **Sons de la nature** et **Bruitages et effets**. Il se fie au genre, pour les CD aussi à MusicBrainz, et compte les fichiers M4B parmi les livres audio. Tout reste dans une seule collection, où tu peux afficher un domaine seul. Si le programme se trompe, change le **Domaine** dans la fenêtre principale ou sous **Modifier**, aussi pour plusieurs albums à la fois. Le genre reste tel quel.
+
+**Tes propres domaines :** sous Réglages, **Domaines**, tu crées les tiens, par exemple pour les chansons pour enfants. Tu peux renommer, ordonner et désactiver tous les domaines sauf Musique, et supprimer les tiens. Avec les **Mots-clés**, le programme classe tout seul : ils comptent dans le genre et comme mots entiers dans le titre de l'album. Un genre connu passe avant le titre, une bande originale de « Star Trek » reste donc de la musique de film. Ce que tu fixes à la main reste toujours. Si tu supprimes un domaine, le programme demande dans quel autre mettre ses albums. Les fichiers restent où ils sont.
 
 **Dossiers à part :** par défaut, tous les domaines partagent les mêmes dossiers. Sous Réglages, **Domaines**, tu donnes à chaque domaine le sien, par exemple `Classique/{komponist}/{album}`. Il se trouve dans la collection. Cela vaut pour les nouveaux albums. Les autres déménagent quand tu les sélectionnes et les enregistres sous **Modifier** ; tu vois d'abord un aperçu.
 

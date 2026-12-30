@@ -26,6 +26,7 @@ public sealed class ImportWindow : Window
     /// <summary>Gilt nur, solange das Fenster offen ist, damit niemand den Schalter vergisst.</summary>
     private readonly CheckBox _clean = new() { Content = T("Quelle nach dem Kopieren löschen") };
     private readonly ComboBox _area = new() { ItemsSource = new[] { T("Bereich selbst erkennen") }.Concat(Areas.All.Select(a => Areas.NameOf(a))).ToArray(), SelectedIndex = 0 };
+    private readonly Area[] _areas = Areas.All;
     private readonly Button _install = new() { Content = T("ffmpeg herunterladen (39 MB)") };
     private readonly Button _choose = new() { Content = T("ffmpeg.exe wählen") };
     private readonly StackPanel _missing;
@@ -245,7 +246,7 @@ public sealed class ImportWindow : Window
             _status.Text = T("Die Ordner werden durchsucht …");
             var progress = new Progress<string>(t => { if (_work != null) _status.Text = t; });
             var collection = await _model.GetCollectionAsync();
-            _importer = _model.CreateImporter(_area.SelectedIndex > 0 ? Areas.All[_area.SelectedIndex - 1] : null);
+            _importer = _model.CreateImporter(_area.SelectedIndex > 0 ? _areas[_area.SelectedIndex - 1] : null);
             _plan = await _importer.ScanAsync(sources, collection, _online.IsChecked == true, progress, ct);
             _status.Text = Summary(_plan);
             _missing.IsVisible = _plan.Albums.Any(a => a.State == ImportState.NeedsConverter);
