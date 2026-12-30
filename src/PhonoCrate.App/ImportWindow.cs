@@ -17,7 +17,7 @@ public sealed class ImportWindow : Window
     private readonly MainModel _model;
     private readonly TextBox _sources = new() { AcceptsReturn = true, MinHeight = 76, PlaceholderText = T(@"Ein Ordner je Zeile, zum Beispiel \\VAULT\Shared\Music") };
     private readonly Button _browse = new() { Content = T("Ordner hinzufügen"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
-    private readonly Button _scan = new() { Content = T("Vorschau erstellen"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
+    private readonly Button _scan = new() { Content = T("Vorschau erstellen") };
     private readonly TextBox _target = new();
     private readonly Button _browseTarget = new() { Content = T("Wählen") };
     private readonly Button _ripped = new() { Content = T("Gerippte CDs"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
@@ -32,11 +32,17 @@ public sealed class ImportWindow : Window
     private readonly StackPanel _missing;
     private readonly ComboBox _filter = new() { ItemsSource = new[] { T("Alle Alben"), T("Bereit"), T("Unklar"), T("Doppelt"), T("Bessere Fassung"), T("Unvollständig"), T("Kopiert"), T("Fehlgeschlagen"), T("Wartet auf ffmpeg") }, SelectedIndex = 0, MinWidth = 170 };
     private readonly ListBox _list = new();
+    /// <summary>Steht dort, wo später die Vorschau erscheint.</summary>
+    private readonly TextBlock _first = new()
+    {
+        TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, MaxWidth = 520, Margin = new Thickness(16), FontSize = 15, IsHitTestVisible = false,
+        Text = T("Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“."),
+    };
     private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Text = T("Ohne den Haken „Quelle nach dem Kopieren löschen“ werden die alten Ordner nur gelesen.") };
     private readonly ProgressBar _bar = new() { Maximum = 1, IsVisible = false, Margin = new Thickness(0, 8, 0, 0) };
     private readonly Button _save = new() { Content = T("Liste speichern") };
     private readonly Button _cancel = new() { Content = T("Abbrechen"), IsVisible = false };
-    private readonly Button _copy = new() { Content = T("Kopieren"), Classes = { "accent" } };
+    private readonly Button _copy = new() { Content = T("Kopieren") };
     private ImportPlan? _plan;
     /// <summary>Gehört zur Vorschau, damit beim Kopieren dieselben Einstellungen gelten.</summary>
     private Importer? _importer;
@@ -96,7 +102,7 @@ public sealed class ImportWindow : Window
         CopyText.Enable(_list, o => o is Row { Album: var a }
             ? string.Join(Environment.NewLine, [$"{a.Album.Artist} – {a.Album.Title}", T($"{a.Tracks.Count} Titel, {a.Formats}, {Importer.Describe(a.State)}{(a.Note != "" ? $". {a.Note}" : "")}"), T($"Alt: {a.Folder}"), T($"Neu: {a.TargetFolder}")]) : "");
 
-        var side = new StackPanel { Spacing = 8, MinWidth = 170, Children = { _browse, _ripped, _scan } };
+        var side = new StackPanel { Spacing = 8, MinWidth = 170, Children = { _browse, _ripped } };
         Grid.SetColumn(side, 1);
         var top = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _sources, side } };
         _lossy.SelectedIndex = (int)model.Settings.LossyImport;
@@ -128,7 +134,9 @@ public sealed class ImportWindow : Window
         var targetLabel = new TextBlock { Text = T("Ziel (Sammlung)"), VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(_target, 1);
         Grid.SetColumn(_browseTarget, 2);
-        var target = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(0, 8, 0, 0), Children = { targetLabel, _target, _browseTarget } };
+        // Erst Quelle und Ziel, dann die Vorschau.
+        Grid.SetColumn(_scan, 3);
+        var target = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto,Auto"), ColumnSpacing = 8, Margin = new Thickness(0, 8, 0, 0), Children = { targetLabel, _target, _browseTarget, _scan } };
         var header = new StackPanel { Children = { new TextBlock { Text = T("Alte Musikordner"), Margin = new Thickness(0, 0, 0, 4) }, top, target, options, _missing } };
         _list.Margin = new Thickness(0, 8, 0, 0);
         Zugang.Benenne(_sources, T("Alte Musikordner"));
@@ -149,7 +157,7 @@ public sealed class ImportWindow : Window
         };
         DockPanel.SetDock(header, Dock.Top);
         DockPanel.SetDock(bottom, Dock.Bottom);
-        Content = new DockPanel { Margin = new Thickness(16), Children = { header, bottom, _list } };
+        Content = new DockPanel { Margin = new Thickness(16), Children = { header, bottom, new Panel { Children = { _list, _first } } } };
         SetBusy(false);
     }
 
@@ -167,6 +175,10 @@ public sealed class ImportWindow : Window
         var chosen = _plan?.Albums.Where(a => a.Selected).ToList() ?? [];
         _copy.Content = chosen.Count == 0 ? T("Kopieren") : T($"{(chosen.Count == 1 ? T("1 Album") : T($"{chosen.Count} Alben"))} kopieren ({(chosen.Sum(a => a.Size) is var size && size < 1e9 ? T($"{size / 1e6:0} MB") : T($"{size / 1e9:0.0} GB"))})");
         _copy.IsEnabled = _work == null && chosen.Count > 0;
+        // Blau ist immer der nächste Schritt.
+        _scan.Classes.Set("accent", _plan == null);
+        _copy.Classes.Set("accent", _plan != null);
+        _first.IsVisible = _plan == null && _work == null;
         _save.IsEnabled = _work == null && _plan is { Albums.Count: > 0 };
     }
 

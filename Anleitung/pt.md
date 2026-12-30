@@ -1,4 +1,4 @@
-# PhonoCrate 0.31.0
+# PhonoCrate 0.32.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -79,7 +79,11 @@ Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está 
 
 **Exportar lista** guarda toda a coleção ou o resultado da pesquisa como PDF para imprimir e enviar, ou como tabela (CSV) para o Excel. Escolhes se contém só os álbuns ou também todas as faixas, e se a qualidade é indicada. As pastas só aparecem se marcares a caixa: revelam onde está a tua música, por isso deixa-as de fora se passares a lista a outros.
 
-**Procurar capa:** se faltar a capa, ao lado do álbum escolhido aparecem **Procurar capa** e **Escolher imagem do PC**. A procura mostra capas da Internet para o artista e o álbum, também de edições diferentes. Se não encontrar nada, encurta o título. A imagem escolhida vai para a pasta e para os ficheiros de música, tudo o resto fica como está.
+**Procurar capa:** se faltar a capa, ao lado do álbum escolhido aparecem **Procurar capa** e **Escolher imagem do PC**. A procura mostra capas da Internet para o artista e o álbum, também de edições diferentes. Se não encontrar nada, encurta o título. A imagem escolhida vai para a pasta e para os ficheiros de música, tudo o resto fica como está. Se nenhuma servir, **Procurar imagens no Google** abre o teu navegador com o artista e o álbum. Aí, clica com o botão direito na imagem, escolhe «Copiar imagem» e clica no programa em **Colar imagem** ou prime Ctrl+V. Também podes arrastar um ficheiro de imagem para a janela. As imagens da rede podem estar protegidas por direitos de autor.
+
+**Uniformizar grafias:** se um artista aparecer na coleção ora como «AC-DC», ora como «ACDC», o programa indica-o ao lado do álbum. O botão mostra as grafias com o número de álbuns. Escolhe a certa ou escreve outra, por exemplo «AC/DC». Depois uma pré-visualização mostra cada alteração; antes disso nada é escrito. Os ficheiros e as pastas mantêm o nome, a não ser que marques **Mudar os nomes de ficheiros e pastas segundo o padrão**. Todos os casos juntos estão em **Mais ações**.
+
+**Pasta:** junto ao álbum escolhido aparece a pasta onde estão os ficheiros. Um clique abre-a.
 
 **Acrescentar capas em falta:** a capa está em cada pasta de álbum como `cover.jpg` e `folder.jpg`, porque os leitores procuram nomes diferentes. O botão acrescenta os ficheiros em falta aos álbuns mais antigos e não altera os existentes. Os nomes escolhem-se em Definições, Capa. Se uma imagem transferida tiver mais de 600 KB, o programa usa por si a versão mais pequena.
 
@@ -92,7 +96,7 @@ Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está 
 - **Mover:** a versão vai para uma pasta à tua escolha fora da coleção.
 - **Eliminar:** os ficheiros vão para a reciclagem. Em pens USB perdem-se para sempre. Em unidades de rede podem perder-se para sempre, a não ser que o NAS tenha a sua própria reciclagem.
 
-**Versões:** se um álbum estiver guardado mais do que uma vez, **Comparar versões** ao lado abre só as versões dele. **Aceitar a recomendação** mantém a versão recomendada e marca as outras para arrumar: vão para a reciclagem, ou são movidas onde não a há. Só **Arrumar** o executa, depois de te perguntar.
+**Versões:** se um álbum estiver guardado mais do que uma vez, **Comparar versões** ao lado abre só as versões dele. **Aceitar a recomendação** mantém a versão recomendada e marca as outras para arrumar: vão para a reciclagem, ou são movidas onde não a há. Só **Arrumar** o executa, depois de te perguntar. Por baixo estão as faixas das versões lado a lado, tal como estão de facto nas pastas, com duração e qualidade. As diferenças e as faixas em falta estão a negrito. Na lista de todos os duplicados, **Comparar faixas** mostra-as.
 
 Uma canção que está num álbum e num best of não conta como duplicada. Para ver também essas canções, marca **Mostrar também canções que estão em vários álbuns, por exemplo num best of**. Se eliminares uma, esse álbum deixa de estar completo; o programa avisa. O que foi feito fica registado em `PhonoCrate-Protokolle`.
 

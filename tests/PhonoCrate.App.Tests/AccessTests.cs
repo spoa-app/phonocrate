@@ -1,3 +1,4 @@
+using Avalonia.Input.Platform;
 using Avalonia.LogicalTree;
 using System.Reflection;
 using System.Text.Json;
@@ -250,6 +251,10 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await (Task)typeof(DuplicateWindow).GetMethod("LoadAsync", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(twice, [""])!;
             // Zuletzt steht „Löschen“, davor „Verschieben“. Erst mit ihm erscheint der Ordner.
             var choice = twice.GetVisualDescendants().OfType<RadioButton>().SkipLast(1).Last();
+            typeof(DuplicateWindow).GetField("_only", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(twice, items[0].RecordPath);
+            await (Task)typeof(DuplicateWindow).GetMethod("LoadAsync", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(twice, [""])!;
+            await Task.Delay(300);
+            choice = twice.GetVisualDescendants().OfType<RadioButton>().SkipLast(1).Last();
             await Check("Doppelte", twice);
             choice.IsChecked = true;
             await Check("Doppelte, ausgewählt", twice);
@@ -259,6 +264,18 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             found.Activate();
             await Check("Sammlung mit Doppelten", found);
             found.Close();
+            var twinRecord = Path.Combine(twin, "cd-info.json");
+            var renamed = AlbumRecord.Load(twinRecord);
+            renamed.Album.Artist = renamed.Album.Artist.ToUpperInvariant() + "!";
+            renamed.Save(twinRecord);
+            await model.Collection.UpdateAsync([twinRecord]);
+            var names = Create(typeof(SpellingWindow), model, null!);
+            names.Show();
+            names.Activate();
+            Assert.NotEmpty(names.GetVisualDescendants().OfType<RadioButton>());
+            await Check("Schreibweisen", names);
+            names.Close();
+            await Open("Vorschau der Schreibweisen", new EditWindow(model, [new(items[0], new TagEdit { Artist = "ACDC" }.Apply(items[0].Album, new Dictionary<int, (string, string)>()))], false));
             Directory.Delete(twin, true);
             await model.Collection.UpdateAsync([Path.Combine(twin, "cd-info.json")]);
             await Open("Rückfrage", new AskWindow(Texts.T("Quelle löschen?"), Texts.T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg."), Texts.T("Löschen"), Texts.T("Behalten")));
@@ -438,9 +455,15 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         var covers = window.OwnedWindows.OfType<CoverWindow>().Single();
         var pictures = Field<ListBox>(covers, "_list");
         await Until(() => pictures.ItemCount > 0);
-        pictures.SelectedIndex = 0;
+        // Ein kopiertes Bild steht vorn zur Auswahl, gewählt wird hier trotzdem das gefundene.
+        var before = pictures.ItemCount;
+        await covers.Clipboard!.SetBitmapAsync(new Avalonia.Media.Imaging.Bitmap(new MemoryStream(Demo.CoverImage())));
+        Click(Field<Button>(covers, "_paste"));
+        await Until(() => pictures.ItemCount == before + 1 && pictures.SelectedIndex == 0);
         await Task.Delay(200);
         Shot(covers, "cover.png");
+        Assert.Contains("AC%2FDC%20Live", CoverWindow.GoogleSearch("AC/DC Live").AbsoluteUri);
+        pictures.SelectedIndex = 1;
         Click(Field<Button>(covers, "_accept"));
         await Until(() => model.CanEdit && File.Exists(Path.Combine(twin, "cover.jpg")));
         await Until(() => !Field<Button>(view, "_search").IsVisible);
@@ -469,6 +492,36 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         twice.GetVisualDescendants().OfType<RadioButton>().ElementAt(2).IsChecked = true;
         Assert.False(run.IsEnabled);
         twice.Close();
+
+        // Dieselbe Band anders geschrieben: Der Hinweis steht am Album, nach der Vorschau ist sie einheitlich.
+        var other = AlbumRecord.Load(record);
+        other.Album.Artist = first.Album.Artist.ToUpperInvariant() + "!";
+        other.Save(record);
+        await model.Collection.UpdateAsync([record]);
+        ((Action)typeof(MainModel).GetField("CollectionChanged", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!)();
+        Choose(record);
+        await Until(() => Field<Button>(view, "_spelling").IsVisible);
+        Assert.True(Field<Button>(view, "_folder").IsVisible);
+        await Task.Delay(200);
+        Shot(window, "schreibweise.png");
+        Click(Field<Button>(view, "_spelling"));
+        await Until(() => main.OwnedWindows.OfType<SpellingWindow>().Any());
+        var names = main.OwnedWindows.OfType<SpellingWindow>().Single();
+        await Task.Delay(200);
+        names.GetVisualDescendants().OfType<TextBox>().First().Text = "AC/DC";
+        await Task.Delay(200);
+        Shot(names, "angleichen.png");
+        Click(Field<Button>(names, "_next"));
+        await Until(() => names.OwnedWindows.OfType<EditWindow>().Any());
+        var edit = names.OwnedWindows.OfType<EditWindow>().Single();
+        await Until(() => Field<object?>(edit, "_changes") != null);
+        await Task.Delay(200);
+        Shot(edit, "vorschau.png");
+        Click(Field<Button>(edit, "_next"));
+        await Until(() => model.CanEdit && Spellings.Find(model.Collection.Items).Count == 0);
+        Assert.Contains(model.Collection.Items, i => i.RecordPath == record && i.Album.Artist == "AC/DC");
+        await Until(() => names.OwnedWindows.Count == 0);
+        names.Close();
         window.Close();
         Directory.Delete(twin, true);
         return true;

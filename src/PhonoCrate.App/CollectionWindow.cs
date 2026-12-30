@@ -34,6 +34,7 @@ public sealed class CollectionWindow : Window
         (T("Unsicher gelesen"), T("Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein."), i => i.BadTracks.Count > 0),
         (T("Mit Verlust"), T("Diese Alben gibt es nur als MP3 oder in einem ähnlichen Format. Hast du die CD noch, bekommst du durch neues Einlesen das Original."), i => i.IsLossy),
         (T("Schwache Qualität"), T("Mindestens ein Titel ist so stark komprimiert, dass man es hören kann. Hier lohnt sich neues Einlesen zuerst."), i => i.IsWeak),
+        (T("Schreibweisen"), T("Derselbe Künstler steht in verschiedenen Schreibweisen in der Sammlung. Wähl ein Album aus und klick rechts daneben auf „Schreibweisen angleichen“."), i => i.OtherSpellings != null),
     ];
     /// <summary>Ein Punkt der Auswahl mit der Zahl seiner Funde, die sich laufend ändert.</summary>
     private sealed class CheckLine(string name) : System.ComponentModel.INotifyPropertyChanged
@@ -58,6 +59,7 @@ public sealed class CollectionWindow : Window
     private readonly Button _edit = new() { Content = T("Bearbeiten") };
     private readonly Button _retag = new() { Content = T("Neu taggen") };
     private readonly MenuItem _covers = new() { Header = T("Cover ergänzen") };
+    private readonly MenuItem _spellings = new() { Header = T("Schreibweisen angleichen") };
     private readonly Button _ripped = new() { IsVisible = false };
     private readonly MenuItem _export = new() { Header = T("Liste exportieren") };
     private readonly Button _playlists = new() { Content = T("Wiedergabelisten") };
@@ -132,6 +134,7 @@ public sealed class CollectionWindow : Window
         ToolTip.SetTip(_play, T("Spielt die markierten Alben oder Titel, auch mit Doppelklick. Ein einzelner Titel spielt danach mit der Liste weiter."));
         ToolTip.SetTip(_queue, T("Hängt die markierten Alben oder Titel an die Warteschlange an. Du kannst sie auch mit der Maus nach unten auf die Leiste ziehen."));
         _folder.Click += (_, _) => OpenFolder();
+        _spellings.Click += (_, _) => SpellingWindow.Open(_model, (Window)Owner!);
         _retag.Click += async (_, _) =>
         {
             if (Selection().FirstOrDefault() is not { Item: var item } || !_model.CanEdit) return;
@@ -167,7 +170,7 @@ public sealed class CollectionWindow : Window
         static TextBlock Label(string text) => new() { Text = text, VerticalAlignment = VerticalAlignment.Center };
         var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _kind, _view, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
         Grid.SetColumn(limits, 1);
-        _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, new Separator(), _export } };
+        _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, _spellings, new Separator(), _export } };
         var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _ripped, _twice, _playlists, _more, _backup } };
         Grid.SetColumn(tools, 1);
         var filters = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _checkBox, _order } };

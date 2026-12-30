@@ -1,5 +1,15 @@
 # Änderungen an PhonoCrate
 
+## 0.32.0 (30.12.2026)
+
+- Neu: Künstler, die mal so und mal so geschrieben sind, etwa AC-DC und ACDC, lassen sich angleichen. Der Hinweis steht am Album. Du wählst die richtige Schreibweise oder tippst eine ein, eine Vorschau zeigt vorher jede Änderung.
+- Neu: Beim gewählten Album steht der Ordner mit den Dateien, ein Klick öffnet ihn.
+- Neu: „Doppelte vergleichen“ stellt die Titel der Fassungen nebeneinander, mit Länge und Qualität. Grundlage sind die Dateien im Ordner, Unterschiede sind fett.
+- Verbessert: Doppelte Alben findet das Programm auch, wenn Künstler oder Titel etwas anders geschrieben sind.
+- Neu: „Cover suchen“ öffnet auf Wunsch die Google-Bildersuche im Browser. Kopierte Bilder fügst du mit „Bild einfügen“ oder Strg+V ein, Bilddateien lassen sich ins Fenster ziehen.
+- Verbessert: „Alte Musik übernehmen“ sagt, dass zuerst die Vorschau kommt. Blau ist immer der nächste Schritt.
+- Behoben: Änderte sich beim Bearbeiten nur die Groß- und Kleinschreibung des Ordners, konnten unter Windows Cover und Protokoll verloren gehen.
+
 ## 0.31.0 (30.12.2026)
 
 - Neu: Fünf weitere Sprachen für Programm und Setup: Russisch, Persisch (von rechts nach links), Vietnamesisch, Indonesisch und Philippinisch. Damit sind es 48 Sprachen.

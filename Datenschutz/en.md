@@ -7,6 +7,7 @@ For the functions below, PhonoCrate contacts third-party services. As with any i
 - MusicBrainz: ID and table of contents of the CD, or search terms such as artist and title, to find album data and covers.
 - GnuDB: ID and table of contents of the CD and your e-mail address, to find album data. GnuDB is not contacted unless you enter an address.
 - Cover Art Archive (Internet Archive): ID of the album, to load the cover.
+- Google: only when you click “Search images on Google”. Your browser then opens with the artist and album title as the search term.
 - CUETools database: table of contents of the CD, to compare checksums.
 - GitHub: to look for new versions at startup and to download them if you wish.
 - PyPI: to download ffmpeg if you wish and to look for newer builds of it.

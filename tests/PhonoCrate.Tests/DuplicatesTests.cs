@@ -179,4 +179,71 @@ public class DuplicatesTests
         Assert.NotEqual("", Duplicates.CheckTarget("weg", Settings));
         Assert.Equal("", Duplicates.CheckTarget(Away, Settings));
     }
+
+    [Theory]
+    [InlineData("AC-DC", "ACDC", true)]
+    [InlineData("AC/DC", "Ac Dc", true)]
+    [InlineData("Björk", "BJORK", true)]
+    [InlineData("The Beatles", "Beatles, The", true)]
+    [InlineData("Simon & Garfunkel", "Simon and Garfunkel", true)]
+    [InlineData("The The", "The", true)]
+    [InlineData("Queen", "Queens", false)]
+    [InlineData("!!!", "???", false)]
+    [InlineData("東京", "京都", false)]
+    [InlineData("Y", "E", false)]
+    public void SchreibweisenDesselbenKünstlers(string a, string b, bool same) => Assert.Equal(same, Spellings.Key(a) == Spellings.Key(b));
+
+    [Fact]
+    public void AndereSchreibweiseWirdGefundenUndAngeglichen()
+    {
+        var one = Album("AC-DC/Live", "AC-DC", "Live!", ".flac", 0, Two);
+        Album("ACDC/Live", "ACDC", "Live", ".flac", 0, Two);
+        Album("ACDC/Power", "ACDC", "Power", ".flac", 0, [("Drei", 100)]);
+        Album("Queen/Live", "Queen", "Live", ".flac", 0, [("Vier", 100)]);
+        // Auch beim Vergleich der Doppelten ist es dasselbe Album.
+        Assert.Equal(2, Assert.Single(Find()).Copies.Count);
+        var items = Collection.Scan(Root).Items;
+        var group = Assert.Single(Spellings.Find(items));
+        Assert.Equal([new("ACDC", 2, 0), new Spelling("AC-DC", 1, 0)], group.Names);
+        Assert.Equal(["ACDC", "ACDC", "AC-DC"], items.Where(i => i.OtherSpellings != null).Select(i => i.Album.Artist).OrderByDescending(a => a, StringComparer.Ordinal));
+        Assert.Empty(Spellings.Apply(items, new Dictionary<string, string>()));
+        var changes = Spellings.Apply(items, new Dictionary<string, string> { ["ACDC"] = "ACDC", ["AC-DC"] = "ACDC" });
+        Assert.Equal((one, "ACDC"), (Assert.Single(changes).Item.Folder, changes[0].New.Artist));
+        Assert.Equal(3, Spellings.Apply(items, new Dictionary<string, string> { ["ACDC"] = "AC/DC", ["AC-DC"] = "AC/DC" }).Count);
+    }
+
+    [Fact]
+    public void NurGroßUndKleinschreibungLässtDenOrdnerStehen()
+    {
+        var folder = Album("Acdc/Live", "Acdc", "Live", ".flac", 0, Two);
+        var s = new Settings { TargetFolder = Root, FolderPattern = "{albumkuenstler}/{album}", FilePattern = "{albumkuenstler} - {titel}" };
+        var item = Assert.Single(Collection.Scan(Root).Items);
+        var path = Assert.Single(Retagger.Write(item.RecordPath, new TagEdit { Artist = "ACDC" }.Apply(item.Album, new Dictionary<int, (string, string)>()), null, s));
+        Assert.Equal(folder, Path.GetDirectoryName(path));
+        Assert.True(File.Exists(Path.Combine(folder, "cover.jpg")));
+        Assert.True(File.Exists(Path.Combine(folder, "ACDC - Eins.flac")));
+    }
+
+    [Fact]
+    public void TitelStehenNebeneinander()
+    {
+        static FolderTrack T(int n, string title, double seconds) => new(n, title, seconds, null, true);
+        var rows = TrackCompare.Rows([[T(1, "Eins", 200), T(2, "Zwei", 180), T(3, "Drei", 90)], [T(1, "eins!", 201), T(2, "Two", 181), T(4, "Drei", 120), T(5, "Zugabe", 60)]]);
+        Assert.Equal(4, rows.Count);
+        Assert.False(rows[0].Differs);
+        Assert.True(rows[1] is { OtherTitle: true, OtherLength: false, Missing: false });
+        Assert.True(rows[2] is { OtherTitle: false, OtherLength: true, Missing: false });
+        Assert.True(rows[3].Missing && rows[3].Copies[0] == null);
+    }
+
+    [Fact]
+    public void VerglichenWirdWasImOrdnerLiegt()
+    {
+        var folder = Album("A/X", "A", "X", ".flac", 0, Two);
+        File.Delete(Path.Combine(folder, "02 Zwei.flac"));
+        Write(Path.Combine(folder, "Fremd.mp3"), ".mp3");
+        var tracks = TrackCompare.Read(Assert.Single(Collection.Scan(Root).Items));
+        Assert.Equal([("Eins", true), ("Fremd", false)], tracks.Select(t => (t.Title, t.Listed)));
+        Assert.All(tracks, t => Assert.True(t.Seconds > 0 && t.Quality != null));
+    }
 }
