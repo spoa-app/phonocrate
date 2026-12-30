@@ -31,7 +31,7 @@ Für ganze Umzugskartons gibt es den **Stapelbetrieb**: CD um CD einlegen, ohne 
 - **Auf eine andere Festplatte sichern,** von Hand oder nach Plan, und jede Kopie wird nachgelesen
 - **Auf einen Player übertragen,** der eigenen Speicher hat, etwa den Bluesound Vault
 
-Die Oberfläche gibt es in 42 Sprachen, darunter alle 24 Amtssprachen der EU, die Anleitung auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch und Maltesisch. Die Bilder zeigen den Demomodus mit erfundenen Alben.
+Die Oberfläche gibt es in 43 Sprachen, darunter alle 24 Amtssprachen der EU, die Anleitung auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch und Maltesisch. Die Bilder zeigen den Demomodus mit erfundenen Alben.
 
 ## Installieren
 

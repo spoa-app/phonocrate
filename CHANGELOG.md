@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.30.0 (30.12.2026)
+
+- Neu: PhonoCrate gibt es auch auf Hebräisch, mit Fenstern, PDF-Liste und Setup von rechts nach links. Damit sind es 43 Sprachen.
+
 ## 0.29.0 (30.12.2026)
 
 - Neu: Fehlt einem Album das Cover, stehen in der Sammlung direkt daneben „Cover suchen“ und „Bild vom PC wählen“. Die Suche zeigt mehrere Treffer aus dem Internet, du wählst einen aus.

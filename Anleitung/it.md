@@ -1,4 +1,4 @@
-# PhonoCrate 0.29.0
+# PhonoCrate 0.30.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -19,7 +19,7 @@ Il programma di installazione mette PhonoCrate in `%LOCALAPPDATA%\Programs\Phono
 
 ## Lingua
 
-Il programma è disponibile in 42 lingue: tutte le 24 lingue ufficiali dell'UE, oltre a romancio, svizzero tedesco, norvegese, ucraino, turco, arabo, giapponese, afrikaans, islandese, lussemburghese, catalano, gallese, albanese, serbo, macedone, cinese semplificato, coreano e hindi. In arabo le finestre vanno da destra a sinistra. Il programma di installazione propone la lingua di Windows e lì puoi sceglierne un'altra. Senza installazione il programma segue Windows; se la lingua non è disponibile, usa l'inglese. Puoi cambiarla in Impostazioni, Uscita, in cima. Poi il programma si riavvia.
+Il programma è disponibile in 43 lingue: tutte le 24 lingue ufficiali dell'UE, oltre a romancio, svizzero tedesco, norvegese, ucraino, turco, arabo, ebraico, giapponese, afrikaans, islandese, lussemburghese, catalano, gallese, albanese, serbo, macedone, cinese semplificato, coreano e hindi. In arabo le finestre vanno da destra a sinistra. Il programma di installazione propone la lingua di Windows e lì puoi sceglierne un'altra. Senza installazione il programma segue Windows; se la lingua non è disponibile, usa l'inglese. Puoi cambiarla in Impostazioni, Uscita, in cima. Poi il programma si riavvia.
 
 Se una traduzione suona male, puoi migliorarla tu: **Apri i file di lingua**, accanto alla scelta della lingua, mostra la cartella apposita, con un modello di tutti i testi e una breve spiegazione. Lì puoi anche aggiungere una nuova lingua. Questo manuale esiste in italiano, tedesco, inglese, francese, spagnolo, portoghese e maltese; in tutte le altre lingue si apre quello inglese. Lo trovi nel file ZIP e in Impostazioni, Aiuto e info, **Apri il manuale**; il pulsante lo mostra nel browser. «Novità» esiste solo in tedesco. I segnaposto come `{titel}` e le cartelle «Alte Fassungen» (vecchie versioni) e «PhonoCrate-Protokolle» (registri) si chiamano allo stesso modo in ogni lingua, così una raccolta resta coerente anche dopo il cambio.
 
