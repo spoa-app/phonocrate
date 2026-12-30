@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.32.1 (30.12.2026)
+
+- Geändert: Das Zahnrad für die Einstellungen steht im Hauptfenster oben rechts in der Zeile mit CD und DVD, und zwar bei beiden Reitern.
+- Behoben: Bilder lassen sich jetzt auch direkt aus dem Browser in das Fenster „Cover suchen“ ziehen. Bisher ging das nur mit gespeicherten Dateien.
+
 ## 0.32.0 (30.12.2026)
 
 - Neu: Künstler, die mal so und mal so geschrieben sind, etwa AC-DC und ACDC, lassen sich angleichen. Der Hinweis steht am Album. Du wählst die richtige Schreibweise oder tippst eine ein, eine Vorschau zeigt vorher jede Änderung.

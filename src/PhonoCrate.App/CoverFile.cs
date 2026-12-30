@@ -1,4 +1,9 @@
+using System.Net;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.RegularExpressions;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
@@ -9,8 +14,10 @@ using SkiaSharp;
 namespace PhonoCrate.App;
 
 /// <summary>Ein Cover aus einer eigenen Datei.</summary>
-public static class CoverFile
+public static partial class CoverFile
 {
+    private const long Limit = 50_000_000;
+
     public static FilePickerFileType Types => new(T("Bilder")) { Patterns = ["*.jpg", "*.jpeg", "*.png", "*.gif", "*.webp"] };
 
     /// <returns>Beides leer, wenn die Auswahl abgebrochen wurde.</returns>
@@ -56,11 +63,51 @@ public static class CoverFile
         return ToJpeg(png.ToArray()) is { } jpeg ? OnlineData.ToCover(jpeg, T("eigene Datei")) : null;
     }
 
+    private static readonly DataFormat<byte[]> Html = DataFormat.CreateBytesPlatformFormat("HTML Format");
+    [GeneratedRegex(@"<img\b[^>]*?\ssrc\s*=\s*[""']([^""']+)", RegexOptions.IgnoreCase)] private static partial Regex Source();
+
+    public static bool CanDrop(IDataTransfer data) => data.Contains(DataFormat.File) || data.Contains(Html);
+
+    /// <summary>Eine Datei aus dem Explorer oder ein Bild aus dem Browser. Browser liefern eine Datei ohne Pfad oder nur die Adresse des Bildes.</summary>
+    public static Task<Cover?> FromDropAsync(IDataTransfer data, HttpMessageHandler? handler = null)
+    {
+        // Hier noch nichts abwarten: Nach dem Ablegen gibt Windows die Daten frei.
+        var file = data.TryGetFile();
+        if (file?.TryGetLocalPath() is { } path) return FromFileAsync(path);
+        Cover? cover = null;
+        try { if (file is IStorageFile open && open.OpenReadAsync() is { IsCompletedSuccessfully: true } ready) using (var stream = ready.Result) cover = Read(Bytes(stream)); }
+        catch (Exception e) when (e is IOException or COMException or NotSupportedException) { }
+        finally { file?.Dispose(); }
+        if (cover != null) return Task.FromResult<Cover?>(cover);
+        var html = data.TryGetValue(Html) is { } bytes ? Encoding.UTF8.GetString(bytes) : "";
+        return Source().Match(html) is { Success: true } m ? FromAddressAsync(WebUtility.HtmlDecode(m.Groups[1].Value), handler) : Task.FromResult<Cover?>(null);
+    }
+
+    private static byte[] Bytes(Stream stream)
+    {
+        using var copy = new MemoryStream();
+        var part = new byte[81920];
+        for (int n; (n = stream.Read(part, 0, part.Length)) > 0 && copy.Length < Limit;) copy.Write(part, 0, n);
+        return copy.ToArray();
+    }
+
+    private static async Task<Cover?> FromAddressAsync(string address, HttpMessageHandler? handler)
+    {
+        if (address.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) && address.IndexOf(";base64,", StringComparison.OrdinalIgnoreCase) is > 0 and var at)
+        {
+            try { return Read(Convert.FromBase64String(address[(at + 8)..])); }
+            catch (FormatException) { return null; }
+        }
+        if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) || uri.Scheme is not ("https" or "http")) return null;
+        using var http = OnlineData.CreateClient(handler);
+        return Read(await http.GetByteArrayAsync(uri));
+    }
+
     /// <returns>Null, wenn es kein passendes Bild ist.</returns>
     public static async Task<Cover?> FromFileAsync(string path)
     {
         // Ein Cover ist nie so groß. So bleibt ein versehentlich abgelegter Film folgenlos.
-        if (new FileInfo(path) is not { Exists: true, Length: < 50_000_000 }) return null;
+        if (new FileInfo(path) is not { Exists: true, Length: < Limit }) return null;
         return Read(await File.ReadAllBytesAsync(path));
     }
 }

@@ -7,7 +7,7 @@ Għal dawn il-funzjonijiet, PhonoCrate jikkuntattja servizzi ta' terzi. Bħal f'
 - MusicBrainz: l-identifikatur u l-werrej tas-CD, jew kliem tat-tiftix bħall-artist u t-titlu, biex jinstabu t-tagħrif u l-qoxra tal-album.
 - GnuDB: l-identifikatur u l-werrej tas-CD u l-indirizz elettroniku tiegħek, biex jinstab it-tagħrif tal-album. Mingħajr indirizz, GnuDB ma jiġix ikkuntattjat.
 - Cover Art Archive (Internet Archive): l-identifikatur tal-album, biex titniżżel il-qoxra.
-- Google: biss meta tikklikkja fuq “Fittex stampi fuq Google”. Il-browser tiegħek imbagħad jinfetaħ bl-artist u t-titlu tal-album bħala tfittxija.
+- Google: biss meta tikklikkja fuq “Fittex stampi fuq Google”. Il-browser tiegħek imbagħad jinfetaħ bl-artist u t-titlu tal-album bħala tfittxija. Jekk tkaxkar stampa mill-browser fil-programm, dan iniżżilha mis-sit tagħha jekk ikun meħtieġ.
 - Id-database CUETools: il-werrej tas-CD, biex jitqabblu ċ-checksums.
 - GitHub: biex ifittex verżjonijiet ġodda fil-bidu u jniżżilhom jekk trid.
 - PyPI: biex iniżżel ffmpeg jekk trid u jfittex verżjonijiet aktar ġodda tiegħu.
