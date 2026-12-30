@@ -383,6 +383,60 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         return true;
     }, CancellationToken.None);
 
+    /// <summary>Ein neuer Bereich aus den Einstellungen steht danach in der Sammlung zur Wahl und bekommt passende Alben.</summary>
+    [Fact]
+    public Task EigenenBereichAnlegen() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await StartAsync();
+        var model = (MainModel)main.DataContext!;
+        static T Field<T>(object o, string name) => (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(o)!;
+        static void Click(Button b) => b.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        var before = model.Settings.Clone();
+        var collection = new CollectionWindow(model);
+        collection.Show();
+        var window = new SettingsWindow(model.Settings.Clone(), false, model.UsesArea);
+        window.Show();
+        var pages = window.GetVisualDescendants().OfType<TabControl>().First();
+        pages.SelectedItem = pages.Items.OfType<TabItem>().Single(t => (string)t.Header! == "Bereiche");
+        await Task.Delay(100);
+        Click(window.FindControl<Button>("AreaNew")!);
+        var boxes = window.FindControl<StackPanel>("AreaPanel")!.GetLogicalDescendants().OfType<TextBox>().ToList();
+        boxes[0].Text = "Messtöne";
+        boxes[1].Text = "Testsignale";
+        await Task.Delay(100);
+        Click(window.FindControl<Button>("AreaUp")!);
+        Click(window.GetVisualDescendants().OfType<Button>().Single(b => b.IsDefault));
+        var changed = Field<Settings>(window, "_settings");
+        Assert.Equal("Messtöne", changed.AreaList[^2].Id);
+        model.Apply(changed);
+        Assert.Equal("Messtöne", model.Collection!.Items[0].Album.Area.Id);
+        var kinds = collection.GetVisualDescendants().OfType<ComboBox>().First(c => c.ItemCount == 8);
+        kinds.SelectedIndex = 6;
+        Assert.Equal("Messtöne", kinds.SelectedItem);
+        Assert.Equal(1, Field<ListBox>(collection, "_list").ItemCount);
+
+        // Beim Entfernen fragt das Programm nach dem neuen Bereich.
+        window = new SettingsWindow(model.Settings.Clone(), false, model.UsesArea);
+        window.Show();
+        window.FindControl<ListBox>("AreaBox")!.SelectedIndex = 4;
+        window.FindControl<Button>("AreaRemove")!.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        await Task.Delay(200);
+        var ask = window.OwnedWindows.OfType<AskWindow>().Single();
+        ask.GetVisualDescendants().OfType<ComboBox>().Single().SelectedItem = "Geräusche & Effekte";
+        Click(ask.GetVisualDescendants().OfType<Button>().First());
+        await Task.Delay(200);
+        Click(window.GetVisualDescendants().OfType<Button>().Single(b => b.IsDefault));
+        model.Apply(Field<Settings>(window, "_settings"));
+        Assert.Equal(Area.Effects, model.Collection.Items[0].Album.Area);
+
+        // Ohne den Bereich zählt das Album wieder zur Musik, die Auswahl springt zurück.
+        model.Apply(before);
+        Assert.Equal(Area.Music, model.Collection.Items[0].Album.Area);
+        Assert.Equal(0, kinds.SelectedIndex);
+        collection.Close();
+        return true;
+    }, CancellationToken.None);
+
     /// <summary>Liest die Demo-CD einmal ein, damit die Sammlung nicht leer ist.</summary>
     private async Task<MainWindow> StartAsync()
     {

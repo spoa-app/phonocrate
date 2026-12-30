@@ -28,13 +28,13 @@ public static partial class NameTemplate
     {
         var folder = BuildFolder(s, album, track, format);
         // Wechselnde Stimmen oder Orchester machen in einem eigenen Bereich noch keinen Sampler.
-        var file = Render(s.PlaceOf(album.Area) is { } own ? own.File : album.IsCompilation ? s.CompilationFilePattern : s.FilePattern, s, album, track, format);
+        var file = Render(s.PlaceOf(album) is { } own ? own.File : album.IsCompilation ? s.CompilationFilePattern : s.FilePattern, s, album, track, format);
         if (file == "") file = track.ShownNumber.ToString("00");
         return Path.Combine(folder, file);
     }
 
     private static string BuildFolder(Settings s, AlbumInfo album, TrackInfo track, string format) =>
-        Render(s.PlaceOf(album.Area)?.Folder ?? s.FolderPattern, s, album, track, format);
+        Render(s.PlaceOf(album)?.Folder ?? s.FolderPattern, s, album, track, format);
 
     private static string Render(string pattern, Settings s, AlbumInfo a, TrackInfo t, string format)
     {

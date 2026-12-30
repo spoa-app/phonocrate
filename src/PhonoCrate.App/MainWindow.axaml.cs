@@ -159,7 +159,7 @@ public partial class MainWindow : Window
 
     private async Task OpenSettingsAsync(bool updates)
     {
-        var window = new SettingsWindow(_model.Settings.Clone(), updates);
+        var window = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea);
         var changed = await window.ShowDialog<Settings?>(this);
         var databaseFolder = _model.DatabaseFolder;
         if (changed != null) _model.Apply(changed);

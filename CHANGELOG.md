@@ -1,5 +1,11 @@
 # Änderungen an PhonoCrate
 
+## 0.28.0 (30.12.2026)
+
+- Neu: Zwei Bereiche mehr, „Naturgeräusche“ und „Geräusche & Effekte“. Das Programm erkennt sie am Genre und an eindeutigen Albumtiteln.
+- Neu: Eigene Bereiche. Unter Einstellungen, Bereiche, legst du sie an, benennst sie um, ordnest sie, schaltest sie ab oder entfernst sie. Beim Entfernen fragt das Programm, in welchen anderen Bereich die Alben kommen. Musikdateien werden dabei weder verschoben noch gelöscht.
+- Neu: Stichwörter je Bereich. Kommt eines im Genre oder im Albumtitel vor, ordnet das Programm das Album dort ein. Was du von Hand festgelegt hast, bleibt.
+
 ## 0.27.0 (30.12.2026)
 
 - Neu: Die Sammlung zeigt links die Alben mit kleinem Cover und rechts das gewählte Album mit großem Cover und allen Titeln. Ein Doppelklick auf einen Titel spielt das Album ab dort weiter, das laufende Stück ist markiert. In schmalen Fenstern stehen die Titel unter den Alben.

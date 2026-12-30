@@ -1,4 +1,4 @@
-# PhonoCrate 0.27.0
+# PhonoCrate 0.28.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -94,7 +94,9 @@ A song that is on an album and on a best-of does not count as a duplicate. To se
 
 ## Classical music, film music and audiobooks
 
-The program sorts albums into the areas **Music**, **Classical**, **Film music** and **Audiobooks**. It goes by the genre, for CDs also by MusicBrainz, and counts M4B files as audiobooks. Everything stays in one collection, where you can show a single area. If the program gets it wrong, change the **Area** in the main window or under **Edit**, also for several albums at once. The genre stays as it is.
+The program sorts albums into the areas **Music**, **Classical**, **Film music**, **Audiobooks**, **Nature sounds** and **Sounds & effects**. It goes by the genre, for CDs also by MusicBrainz, and counts M4B files as audiobooks. Everything stays in one collection, where you can show a single area. If the program gets it wrong, change the **Area** in the main window or under **Edit**, also for several albums at once. The genre stays as it is.
+
+**Your own areas:** Under Settings, **Areas**, you create your own, for example for children's songs. You can rename, reorder and turn off every area except Music, and remove your own ones. With **Keywords** the program sorts albums by itself: they count in the genre and as whole words in the album title. A known genre takes precedence over the title, so a “Star Trek” soundtrack stays film music. What you set by hand always stays. If you remove an area, the program asks which other area its albums should go to. The files stay where they are.
 
 **Own folders:** By default all areas share the same folders. Under Settings, **Areas**, you give each area its own, for example `Classical/{komponist}/{album}`. It is inside the collection. This applies to new albums. Existing ones move when you select them and save them under **Edit**; you see a preview first.
 

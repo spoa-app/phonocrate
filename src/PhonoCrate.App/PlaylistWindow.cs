@@ -236,10 +236,11 @@ public sealed class PlaylistWindow : Window
         _name.SelectAll();
     }
 
-    internal static string FreeName(HashSet<string> names)
+    internal static string FreeName(HashSet<string> names, string? wanted = null)
     {
-        var name = T("Neue Liste");
-        for (var n = 2; names.Contains(name); n++) name = $"{T("Neue Liste")} {n}";
+        wanted ??= T("Neue Liste");
+        var name = wanted;
+        for (var n = 2; names.Contains(name); n++) name = $"{wanted} {n}";
         return name;
     }
 

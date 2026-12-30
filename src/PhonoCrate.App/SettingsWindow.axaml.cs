@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using Avalonia.Platform.Storage;
 using PhonoCrate.Core;
 using DvdSicherung.Oberflaeche;
@@ -11,11 +12,14 @@ public partial class SettingsWindow : Window
 {
     private static readonly int[] Sizes = [250, 500, 1200, 0];
     private Settings _settings;
+    private readonly Func<Area, bool> _usesArea;
 
     public SettingsWindow() : this(new Settings()) { }
 
-    public SettingsWindow(Settings settings, bool updates = false)
+    /// <param name="usesArea">Sagt, ob Alben zu einem Bereich gehören.</param>
+    public SettingsWindow(Settings settings, bool updates = false, Func<Area, bool>? usesArea = null)
     {
+        _usesArea = usesArea ?? (_ => false);
         _settings = settings;
         DataContext = settings;
         InitializeComponent();
@@ -34,6 +38,7 @@ public partial class SettingsWindow : Window
         foreach (var box in new[] { FolderPattern, FilePattern, CompilationPattern, Replacement }) box.TextChanged += (_, _) => ShowPreview();
         Spaces.IsCheckedChanged += (_, _) => ShowPreview();
         Rhythm.SelectionChanged += (_, _) => HourRow.IsVisible = Rhythm.SelectedIndex > (int)BackupRhythm.OnConnect;
+        AreaBox.SelectionChanged += (_, _) => ShowArea();
         ShowChoices();
         (AutostartBox.IsVisible, AutostartButton.IsVisible) = (!StorePackage.Active, StorePackage.Active);
         AutostartBox.IsChecked = Autostart.Enabled;
@@ -206,30 +211,114 @@ public partial class SettingsWindow : Window
         ShowPreview();
     }
 
-    /// <summary>Für jeden Bereich ein Schalter und seine Muster. Leere Felder zeigen die Vorgabe.</summary>
+    /// <summary>Zeile in der Liste der Bereiche. Der Name ändert sich beim Tippen.</summary>
+    private sealed class AreaLine(AreaSettings area) : System.ComponentModel.INotifyPropertyChanged
+    {
+        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+        public AreaSettings Area => area;
+        public string Text => area.Hidden ? T($"{area.DisplayName} (abgeschaltet)") : area.DisplayName;
+        public void Changed() => PropertyChanged?.Invoke(this, new(nameof(Text)));
+        public override string ToString() => Text;
+    }
+
+    private System.Collections.ObjectModel.ObservableCollection<AreaLine> _areas = [];
+    private readonly HashSet<AreaSettings> _new = new(ReferenceEqualityComparer.Instance);
+
     private void ShowAreas()
     {
+        _settings.AreaList = AreaSet.Complete(_settings.AreaList);
+        _areas = [.. _settings.AreaList.Select(a => new AreaLine(a))];
+        AreaBox.ItemTemplate ??= new Avalonia.Controls.Templates.FuncDataTemplate<AreaLine>((_, _) => { var text = new TextBlock(); text.Bind(TextBlock.TextProperty, new Avalonia.Data.Binding(nameof(AreaLine.Text))); return text; });
+        AreaBox.ItemsSource = _areas;
+        AreaBox.SelectedIndex = 0;
+        ShowArea();
+    }
+
+    /// <summary>Die Angaben zum gewählten Bereich. Leere Felder zeigen die Vorgabe.</summary>
+    private void ShowArea()
+    {
         AreaPanel.Children.Clear();
-        foreach (var area in Areas.Special)
+        var at = AreaBox.SelectedIndex;
+        (AreaUp.IsEnabled, AreaDown.IsEnabled) = (at > 0, at >= 0 && at < _areas.Count - 1);
+        AreaRemove.IsEnabled = false;
+        if (at < 0) return;
+        var line = _areas[at];
+        var area = line.Area;
+        AreaRemove.IsEnabled = !area.IsBuiltIn;
+        TextBox Field(Panel panel, string label, string value, string normal, Action<string> set)
         {
-            if (!_settings.AreaPlaces.TryGetValue(area, out var place)) _settings.AreaPlaces[area] = place = new();
-            var name = Areas.NameOf(area);
-            var own = new CheckBox { Content = T($"{name}: eigener Ordner"), IsChecked = place.Separate };
-            var fields = new StackPanel { Spacing = 8, IsEnabled = place.Separate };
-            void Field(string label, string value, string normal, Action<string> set)
-            {
-                var box = new TextBox { Text = value, PlaceholderText = normal };
-                Zugang.Benenne(box, $"{name}: {label}");
-                box.TextChanged += (_, _) => { set((box.Text ?? "").Trim()); ShowPreview(); };
-                Grid.SetColumn(box, 1);
-                fields.Children.Add(new Grid { Classes = { "row" }, ColumnDefinitions = new ColumnDefinitions("260,*"), Children = { new TextBlock { Text = label, Classes = { "label" } }, box } });
-            }
-            Field(T("Ordner"), place.FolderPattern, Areas.DefaultFolder(area), v => place.FolderPattern = v);
-            Field(T("Dateiname"), place.FilePattern, Areas.DefaultFile, v => place.FilePattern = v);
-            own.IsCheckedChanged += (_, _) => { place.Separate = fields.IsEnabled = own.IsChecked == true; ShowPreview(); };
-            AreaPanel.Children.Add(own);
-            AreaPanel.Children.Add(fields);
+            var box = new TextBox { Text = value, PlaceholderText = normal };
+            Zugang.Benenne(box, label);
+            box.TextChanged += (_, _) => { set((box.Text ?? "").Trim()); ShowPreview(); };
+            Grid.SetColumn(box, 1);
+            panel.Children.Add(new Grid { Classes = { "row" }, ColumnDefinitions = new ColumnDefinitions("260,*"), Children = { new TextBlock { Text = label, Classes = { "label" } }, box } });
+            return box;
         }
+        var fields = new StackPanel { Spacing = 8, IsEnabled = !area.Hidden };
+        var use = new CheckBox { Content = T("Bereich verwenden"), IsChecked = !area.Hidden };
+        use.IsCheckedChanged += (_, _) => { area.Hidden = use.IsChecked != true; fields.IsEnabled = !area.Hidden; line.Changed(); ShowPreview(); };
+        var places = new StackPanel { Spacing = 8, IsEnabled = area.Separate };
+        TextBox? folder = null;
+        Field(fields, T("Name des Bereichs"), area.Name, area.IsBuiltIn ? Areas.BuiltInName(area.Area) : area.Id, v =>
+        {
+            area.Name = v;
+            line.Changed();
+            if (folder != null) folder.PlaceholderText = area.DefaultFolder;
+        });
+        Field(fields, T("Stichwörter"), area.Keywords, "", v => area.Keywords = v);
+        fields.Children.Add(new TextBlock { Classes = { "hint" }, Text = T("Durch Komma getrennt. Kommt eines im Genre oder als Wort im Albumtitel vor, gehört das Album hierher. Was du von Hand festlegst, bleibt.") });
+        var own = new CheckBox { Content = T("Eigener Ordner"), IsChecked = area.Separate };
+        own.IsCheckedChanged += (_, _) => { area.Separate = places.IsEnabled = own.IsChecked == true; ShowPreview(); };
+        folder = Field(places, T("Ordner"), area.FolderPattern, area.DefaultFolder, v => area.FolderPattern = v);
+        Field(places, T("Dateiname"), area.FilePattern, Areas.DefaultFile, v => area.FilePattern = v);
+        fields.Children.Add(own);
+        fields.Children.Add(places);
+        AreaPanel.Children.Add(use);
+        AreaPanel.Children.Add(fields);
+        ShowPreview();
+    }
+
+    private void AddArea(object? s, RoutedEventArgs e)
+    {
+        var taken = _areas.SelectMany(a => new[] { a.Area.Id, a.Area.DisplayName }).Append(Area.Music.Id).Append(T("Musik")).ToHashSet(StringComparer.CurrentCultureIgnoreCase);
+        var name = PlaylistWindow.FreeName(taken, T("Neuer Bereich"));
+        var area = new AreaSettings { Id = name, Name = name };
+        _new.Add(area);
+        _areas.Add(new(area));
+        AreaBox.SelectedIndex = _areas.Count - 1;
+        // Der Name ist nur ein Platzhalter und gleich zum Überschreiben markiert.
+        if (AreaPanel.GetLogicalDescendants().OfType<TextBox>().FirstOrDefault() is { } box) { box.Focus(); box.SelectAll(); }
+    }
+
+    private async void RemoveArea(object? s, RoutedEventArgs e)
+    {
+        var at = AreaBox.SelectedIndex;
+        if (at < 0 || _areas[at].Area is not { IsBuiltIn: false } area) return;
+        if (!_new.Contains(area) && _usesArea(area.Area))
+        {
+            var others = _areas.Select(a => a.Area).Where(a => !ReferenceEquals(a, area) && !a.Hidden).ToList();
+            var target = new ComboBox { ItemsSource = others.Select(a => a.DisplayName).Prepend(T("Musik")).ToList(), SelectedIndex = 0, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
+            Zugang.Benenne(target, T("Bereich"));
+            if (!await new AskWindow(T("Entfernen"), T($"Wohin mit den Alben aus „{area.DisplayName}“? Die Dateien bleiben, wo sie sind."), T("Entfernen"), T("Abbrechen"), target).ShowDialog<bool>(this)) return;
+            var chosen = target.SelectedIndex > 0 ? others[target.SelectedIndex - 1] : null;
+            _settings.MovedAreas[area.Id] = chosen?.Id ?? Area.Music.Id;
+            // Auch was nur über Stichwörter hierher kam, soll im neuen Bereich landen.
+            if (chosen != null && area.Keywords != "") chosen.Keywords = string.Join(", ", new[] { chosen.Keywords, area.Keywords }.Where(k => k != ""));
+        }
+        _areas.RemoveAt(at);
+        AreaBox.SelectedIndex = Math.Min(at, _areas.Count - 1);
+        ShowArea();
+    }
+
+    private void RaiseArea(object? s, RoutedEventArgs e) => MoveArea(-1);
+    private void LowerArea(object? s, RoutedEventArgs e) => MoveArea(1);
+    private void MoveArea(int by)
+    {
+        var at = AreaBox.SelectedIndex;
+        if (at < 0 || at + by < 0 || at + by >= _areas.Count) return;
+        _areas.Move(at, at + by);
+        AreaBox.SelectedIndex = at + by;
+        ShowArea();
     }
 
     /// <summary>Dieser Ordner für die Datenbank ist schon in Ordnung oder trotz Warnung gewollt.</summary>
@@ -244,8 +333,17 @@ public partial class SettingsWindow : Window
 
     private void Accept(object? s, RoutedEventArgs e)
     {
+        _settings.AreaList = [.. _areas.Select(a => a.Area)];
+        if (_settings.AreaList.Select(a => a.DisplayName).Append(T("Musik")).GroupBy(n => n, StringComparer.CurrentCultureIgnoreCase).FirstOrDefault(g => g.Count() > 1) is { } same) { Problem.Text = T($"Zwei Bereiche heißen „{same.Key}“. Gib einem davon einen anderen Namen."); return; }
+        // Neue Bereiche bekommen ihren ersten Namen als Kennung, dann finden Alben auch auf einem anderen PC in einen gleichnamigen Bereich.
+        foreach (var area in _settings.AreaList.Where(a => _new.Contains(a)))
+            if (_settings.AreaList.All(a => ReferenceEquals(a, area) || !a.Id.Equals(area.DisplayName, StringComparison.OrdinalIgnoreCase)) && !area.DisplayName.Equals(Area.Music.Id, StringComparison.OrdinalIgnoreCase) && Area.Parse(area.DisplayName) is { } id)
+            {
+                foreach (var old in _settings.MovedAreas.Where(m => m.Value == area.Id).Select(m => m.Key).ToList()) _settings.MovedAreas[old] = id.Id;
+                area.Id = id.Id;
+            }
         var unknown = new[] { _settings.FolderPattern, _settings.FilePattern, _settings.CompilationFilePattern }
-            .Concat(_settings.AreaPlaces.Values.Where(p => p.Separate).SelectMany(p => new[] { p.FolderPattern, p.FilePattern }))
+            .Concat(_settings.AreaList.Where(p => p is { Separate: true, Hidden: false }).SelectMany(p => new[] { p.FolderPattern, p.FilePattern }))
             .SelectMany(p => NameTemplate.UnknownPlaceholders(p ?? "")).ToArray();
         if (unknown.Length > 0) { Problem.Text = T($"Unbekannter Platzhalter: {{{unknown[0]}}}"); return; }
         if (!_settings.WriteFlac && !_settings.WriteMp3) { Problem.Text = T("Wähle mindestens FLAC oder MP3."); return; }
@@ -279,7 +377,7 @@ public partial class SettingsWindow : Window
         {
             FolderPattern = FolderPattern.Text ?? "", FilePattern = FilePattern.Text ?? "", CompilationFilePattern = CompilationPattern.Text ?? "",
             InvalidCharReplacement = Replacement.Text ?? "", ReplaceSpaces = Spaces.IsChecked == true,
-            AreaPlaces = _settings.AreaPlaces,
+            AreaList = [.. _areas.Select(a => a.Area)],
         };
         var normal = new AlbumInfo
         {
@@ -292,12 +390,17 @@ public partial class SettingsWindow : Window
             Tracks = [new() { Number = 7, Title = T("Sonne"), Artist = T("Gastband") }],
         };
         PreviewText.Text = $"{NameTemplate.BuildPath(s, normal, normal.Tracks[0], "FLAC")}.flac\n{NameTemplate.BuildPath(s, sampler, sampler.Tracks[0], "MP3")}.mp3";
-        AreaPreview.Text = string.Join('\n', new (Area Area, string Artist, string? Composer, string Title, string Track, string Extension)[]
+        if (AreaBox.SelectedIndex < 0) return;
+        // Ein Beispiel für den gewählten Bereich.
+        var chosen = _areas[AreaBox.SelectedIndex].Area.Area;
+        var (artist, composer, title, track) = chosen.Id switch
         {
-            (Area.Classical, "Berliner Philharmoniker", "Ludwig van Beethoven", "Symphony No. 5", "Allegro con brio", "flac"),
-            (Area.Soundtrack, T("Beispielband"), null, T("Erstes Album"), T("Sonne"), "flac"), (Area.Audiobook, "Jules Verne", null, "Michel Strogoff", T($"Titel {1:00}"), "mp3"),
-        }.Select(x => new AlbumInfo { Artist = x.Artist, Composer = x.Composer, Title = x.Title, Year = "1998", OwnArea = x.Area, Tracks = [new() { Number = 1, Title = x.Track, Artist = x.Artist }] })
-            .Select(a => $"{NameTemplate.BuildPath(s, a, a.Tracks[0], "FLAC")}.{(a.IsAudiobook ? "mp3" : "flac")}"));
+            "Classical" => ("Berliner Philharmoniker", "Ludwig van Beethoven", "Symphony No. 5", "Allegro con brio"),
+            "Audiobook" => ("Jules Verne", null, "Michel Strogoff", T($"Titel {1:00}")),
+            _ => (T("Beispielband"), (string?)null, T("Erstes Album"), T("Sonne")),
+        };
+        var example = new AlbumInfo { Artist = artist, Composer = composer, Title = title, Year = "1998", OwnArea = chosen, Tracks = [new() { Number = 1, Title = track, Artist = artist }] };
+        AreaPreview.Text = $"{NameTemplate.BuildPath(s, example, example.Tracks[0], "FLAC")}.{(chosen == Area.Audiobook ? "mp3" : "flac")}";
     }
 
     private async void ChooseFolder(object? s, RoutedEventArgs e) => await ChooseAsync(T("Ordner für gerippte CDs wählen"), p => _settings.TargetFolder = p);

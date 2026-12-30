@@ -9,7 +9,7 @@ namespace PhonoCrate.App;
 /// <summary>Rückfrage vor etwas, das sich nicht einfach zurücknehmen lässt. Die Eingabetaste löst nie das Löschen aus.</summary>
 public sealed class AskWindow : Window
 {
-    public AskWindow(string title, string text, string yes, string no)
+    public AskWindow(string title, string text, string yes, string no, Control? choice = null)
     {
         Title = title;
         Width = 520;
@@ -27,6 +27,7 @@ public sealed class AskWindow : Window
             Margin = new Thickness(16), Spacing = 16,
             Children = { message, new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Spacing = 8, Children = { accept, refuse } } },
         };
+        if (choice != null) ((StackPanel)Content).Children.Insert(1, choice);
         Opened += (_, _) => refuse.Focus();
     }
 }

@@ -151,7 +151,7 @@ def start(t, l, version, hoch, oben, kiste, programm, zusatz):
 <main>
 <section class="band"><div class="ablauf"><div><h2>{e(t["ablauf_h"])}</h2><ol>{punkte(t["ablauf"], "li")}</ol></div>{bild("cd", 1440, 1125)}</div></section>
 <section class="band warm"><h2>{e(t["mehr_h"])}</h2><div class="liste">{punkte(t["mehr"], "div")}</div></section>
-<section class="band"><div class="ablauf sammlung">{bild("sammlung", 1440, 900, ' loading="lazy"')}<div><h2>{e(t["sammlung_h"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in t["sammlung"])}</div></div></section>
+<section class="band"><div class="ablauf sammlung">{bild("sammlung", 1440, 969, ' loading="lazy"')}<div><h2>{e(t["sammlung_h"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in t["sammlung"])}</div></div></section>
 <section class="band"><div class="ehrlich"><h2>{e(t["ehrlich_h"])}</h2><dl>{"".join(f"<div><dt>{e(x)}</dt><dd>{e(y).replace('{programmdatenschutz}', link(programm, e(t['programmdatenschutz'] + zusatz)))}</dd></div>" for x, y in t["ehrlich"])}</dl></div></section>
 <section class="band laden"><h2>{e(t["laden_h"])}</h2><ol>{"".join(f"<li>{v(x)}</li>" for x in t["schritte"])}</ol>
 <div class="knoepfe"><a class="knopf" href="{f}Setup.exe">{e(t["laden"])}</a><a class="knopf leer" href="{f}win-x64.zip">{e(t["zip"])}</a></div></section>

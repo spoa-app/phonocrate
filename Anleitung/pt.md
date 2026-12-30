@@ -1,4 +1,4 @@
-# PhonoCrate 0.27.0
+# PhonoCrate 0.28.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -94,7 +94,9 @@ Uma canção que está num álbum e num best of não conta como duplicada. Para 
 
 ## Música clássica, bandas sonoras e audiolivros
 
-O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas sonoras** e **Audiolivros**. Guia-se pelo género, nos CD também pelo MusicBrainz, e conta os ficheiros M4B como audiolivros. Tudo fica numa só coleção, onde podes mostrar uma área sozinha. Se o programa se enganar, muda a **Área** na janela principal ou em **Editar**, também para vários álbuns de uma vez. O género fica como está.
+O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas sonoras**, **Audiolivros**, **Sons da natureza** e **Sons e efeitos**. Guia-se pelo género, nos CD também pelo MusicBrainz, e conta os ficheiros M4B como audiolivros. Tudo fica numa só coleção, onde podes mostrar uma área sozinha. Se o programa se enganar, muda a **Área** na janela principal ou em **Editar**, também para vários álbuns de uma vez. O género fica como está.
+
+**Áreas tuas:** em Definições, **Áreas**, crias as tuas, por exemplo para canções infantis. Podes mudar o nome, ordenar e desativar todas menos Música, e remover as tuas. Com as **Palavras-chave** o programa classifica sozinho: contam no género e como palavras inteiras no título do álbum. Um género conhecido vem antes do título, por isso uma banda sonora de «Star Trek» continua em Bandas sonoras. O que defines à mão mantém-se sempre. Se removeres uma área, o programa pergunta para que outra vão os seus álbuns. Os ficheiros ficam onde estão.
 
 **Pastas próprias:** de origem, todas as áreas usam as mesmas pastas. Em Definições, **Áreas**, dás a cada área a sua, por exemplo `Clássica/{komponist}/{album}`. Fica dentro da coleção. Vale para álbuns novos. Os existentes mudam de lugar quando os selecionas e os guardas em **Editar**; antes vês uma pré-visualização.
 

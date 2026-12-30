@@ -1,4 +1,4 @@
-# PhonoCrate 0.27.0
+# PhonoCrate 0.28.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -94,7 +94,9 @@ Una canción que está en un álbum y en un recopilatorio no cuenta como duplica
 
 ## Música clásica, bandas sonoras y audiolibros
 
-El programa reparte los álbumes en las áreas **Música**, **Clásica**, **Bandas sonoras** y **Audiolibros**. Se guía por el género, en los CD también por MusicBrainz, y cuenta los archivos M4B como audiolibros. Todo sigue en una sola colección, donde puedes mostrar un área sola. Si el programa se equivoca, cambia el **Área** en la ventana principal o en **Editar**, también para varios álbumes a la vez. El género no cambia.
+El programa reparte los álbumes en las áreas **Música**, **Clásica**, **Bandas sonoras**, **Audiolibros**, **Sonidos de la naturaleza** y **Sonidos y efectos**. Se guía por el género, en los CD también por MusicBrainz, y cuenta los archivos M4B como audiolibros. Todo sigue en una sola colección, donde puedes mostrar un área sola. Si el programa se equivoca, cambia el **Área** en la ventana principal o en **Editar**, también para varios álbumes a la vez. El género no cambia.
+
+**Áreas propias:** en Ajustes, **Áreas**, creas las tuyas, por ejemplo para canciones infantiles. Puedes cambiar el nombre, ordenar y desactivar todas menos Música, y quitar las tuyas. Con las **Palabras clave** el programa clasifica solo: cuentan en el género y como palabras completas en el título del álbum. Un género conocido va antes que el título, así que una banda sonora de «Star Trek» sigue en Bandas sonoras. Lo que fijas a mano se mantiene siempre. Si quitas un área, el programa pregunta a qué otra van sus álbumes. Los archivos se quedan donde están.
 
 **Carpetas propias:** de fábrica todas las áreas comparten las mismas carpetas. En Ajustes, **Áreas**, das a cada área la suya, por ejemplo `Clásica/{komponist}/{album}`. Está dentro de la colección. Vale para los álbumes nuevos. Los existentes se mueven cuando los seleccionas y los guardas en **Editar**; antes ves una vista previa.
 
