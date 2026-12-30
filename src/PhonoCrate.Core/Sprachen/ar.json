@@ -856,7 +856,7 @@
  "Hier: {0}. In der Sammlung: {1}.": "هنا: {0}. في المجموعة: {1}.",
  "Qualität: {0}": "الجودة: {0}",
  "{0}, {1} kBit/s": "{0}، {1} kBit/s",
- "{0}, {1} Bit, {2:0.#} kHz": "{0}، {1} بت، {2:0.#} kHz",
+ "{0}, {1} Bit, {2:0.#} kHz": "{0}، {1} بت، ⁦{2:0.#} kHz⁩",
  "PDF zum Ausdrucken und Verschicken": "PDF للطباعة والإرسال",
  "CSV für Excel": "CSV لبرنامج Excel",
  "Nur Alben": "الألبومات فقط",

@@ -24,16 +24,16 @@ For moving boxes full of CDs there is **batch mode**: insert one after the other
 ![Collection window with search, filters and seven sample albums](Bilder/sammlung-en.png)
 
 - **Search and tidy up:** find parts of words in title, artist, album, genre and year, and see at a glance where a cover, year or genre is missing
-- **Edit tags and covers** for one or many albums, with a preview of every change
+- **Edit tags and covers** for one or many albums, with a preview of every change; search online for a missing cover right at the album
 - **Import old music folders:** files are copied, renamed and checked for duplicates. The originals stay, unless you have them deleted after a verified copy
-- **Sort out duplicates:** see versions side by side with their quality and decide what stays; one version is always kept
+- **Sort out duplicates:** see versions side by side with their quality and decide what stays; one version is always kept, and deleting asks first, also on network drives
 - **Classical, film music, audiobooks, nature sounds and sound effects** are recognised and can have folders of their own; you can add areas yourself, with keywords for recognition
 - **Listen to your music:** play albums, tracks and playlists, with a queue, crossfade and even volume, without changing the files
 - **Lists and playlists:** export the collection as PDF or Excel table, build playlists by hand or by rules
 - **Back up to another drive,** by hand or on a schedule, and every copy is read back
 - **Transfer to a player** with its own storage, such as the Bluesound Vault
 
-The interface is available in 42 languages, including all 24 official languages of the EU, the manual in English, German, French, Spanish, Italian, Portuguese and Maltese. The screenshots show the demo mode with invented albums.
+The interface is available in 43 languages, including all 24 official languages of the EU, the manual in English, German, French, Spanish, Italian, Portuguese and Maltese. The screenshots show the demo mode with invented albums.
 
 ## Install
 
@@ -58,7 +58,7 @@ You need the .NET 10 SDK, and ffmpeg for the tests.
     dotnet test tests/PhonoCrate.App.Tests
     dotnet test tests/DvdSicherung.Tests
     dotnet publish src/PhonoCrate.App -c Release -r win-x64 -o ausgabe
-    Setup/paket.sh 0.29.0 ausgabe fertig    # ZIP and setup, on Linux with nsis and zip
+    Setup/paket.sh 0.30.0 ausgabe fertig    # ZIP and setup, on Linux with nsis and zip
 
 A new version number in `src/PhonoCrate.App/PhonoCrate.App.csproj` and `src/PhonoCrate.Core/Online.cs` on `main` is enough: GitHub tests, builds and publishes the release. The [changelog](CHANGELOG.md) is in German.
 

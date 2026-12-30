@@ -23,7 +23,7 @@ public static partial class Texts
         ("bg", "Български"), ("es", "Español"), ("cs", "Čeština"), ("da", "Dansk"), ("de", "Deutsch"), ("et", "Eesti"), ("el", "Ελληνικά"), ("en", "English"),
         ("fr", "Français"), ("ga", "Gaeilge"), ("hr", "Hrvatski"), ("it", "Italiano"), ("lv", "Latviešu"), ("lt", "Lietuvių"), ("hu", "Magyar"), ("mt", "Malti"),
         ("nl", "Nederlands"), ("pl", "Polski"), ("pt", "Português"), ("ro", "Română"), ("sk", "Slovenčina"), ("sl", "Slovenščina"), ("fi", "Suomi"), ("sv", "Svenska"),
-        ("af", "Afrikaans"), ("nb", "Norsk bokmål"), ("tr", "Türkçe"), ("uk", "Українська"), ("ja", "日本語"), ("ar", "العربية"),
+        ("af", "Afrikaans"), ("nb", "Norsk bokmål"), ("tr", "Türkçe"), ("uk", "Українська"), ("ja", "日本語"), ("ar", "العربية"), ("he", "עברית"),
         ("rm", "Rumantsch"), ("gsw", "Schwiizerdütsch"),
         ("is", "Íslenska"), ("lb", "Lëtzebuergesch"), ("ca", "Català"), ("cy", "Cymraeg"), ("sq", "Shqip"), ("sr", "Српски"), ("mk", "Македонски"),
         ("zh", "简体中文"), ("ko", "한국어"), ("hi", "हिन्दी"),
@@ -40,7 +40,7 @@ public static partial class Texts
 
     public static string Language { get; private set; } = "de";
 
-    /// <summary>Ob die laufende Sprache von rechts nach links geschrieben wird. Das gilt auch für eine selbst ergänzte wie Hebräisch.</summary>
+    /// <summary>Ob die laufende Sprache von rechts nach links geschrieben wird. Das gilt auch für eine selbst ergänzte wie Persisch.</summary>
     public static bool RightToLeft { get; private set; }
 
     private static bool IsRightToLeft(string language)

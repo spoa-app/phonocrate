@@ -90,6 +90,7 @@ Page custom DatenbankSeite DatenbankPruefen
   !insertmacro ${MACRO} tr Turkish
   !insertmacro ${MACRO} ja Japanese
   !insertmacro ${MACRO} ar Arabic
+  !insertmacro ${MACRO} he Hebrew
   !insertmacro ${MACRO} af Afrikaans
   !insertmacro ${MACRO} gsw SwissGerman
   !insertmacro ${MACRO} rm Romansh
