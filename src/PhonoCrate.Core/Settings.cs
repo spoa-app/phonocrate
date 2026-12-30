@@ -7,6 +7,8 @@ namespace PhonoCrate.Core;
 public enum Mp3Mode { Vbr, Cbr }
 public enum ExistingFiles { Skip, Overwrite, Rename }
 public enum ReadMode { Fast, Secure }
+/// <summary>Reihenfolge der Alben in der Sammlung.</summary>
+public enum AlbumOrder { Artist, Title, Year }
 
 /// <summary>Alle Einstellungen. Wird als lesbare JSON-Datei gespeichert.</summary>
 public sealed class Settings
@@ -100,6 +102,8 @@ public sealed class Settings
     public DateTime? LastBackup { get; set; }
     /// <summary>Musikordner eines Players, zum Beispiel des Bluesound Vault.</summary>
     public string PlayerFolder { get; set; } = "";
+
+    public AlbumOrder AlbumOrder { get; set; }
 
     // Doppelte in der Sammlung
     /// <summary>Auch Lieder als doppelt zeigen, die auf mehreren Alben liegen, etwa auf einem Best-of.</summary>
@@ -248,6 +252,7 @@ public sealed class Settings
         Mp3VbrQuality = Math.Clamp(Mp3VbrQuality, 0, 9);
         Mp3Bitrate = Encoder.Bitrates.MinBy(b => Math.Abs(b - Mp3Bitrate));
         Id3Version = Id3Version == 4 ? 4 : 3;
+        if (!Enum.IsDefined(AlbumOrder)) AlbumOrder = AlbumOrder.Artist;
         CoverSize = CoverSize is 0 or 250 or 500 or 1200 ? CoverSize : 1200;
         BackupFromHour = Math.Clamp(BackupFromHour, 0, 23);
         ReadRetries = Math.Clamp(ReadRetries, 1, 100);

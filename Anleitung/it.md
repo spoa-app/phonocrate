@@ -1,4 +1,4 @@
-# PhonoCrate 0.28.0
+# PhonoCrate 0.29.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -56,7 +56,7 @@ Se il programma non riesce a scrivere, per esempio perché il disco è pieno, il
 
 ## Raccolta
 
-Gli album sono a sinistra; l'album scelto, con copertina e tracce, è a destra, oppure sotto nelle finestre strette. I pulsanti in basso valgono per gli album selezionati o, se selezioni tracce a destra, solo per quelle. Tutto ciò che riguarda l'intera raccolta si trova in **Altre azioni**: Importa vecchia musica, Trasferisci sul lettore, Confronta i doppioni, Aggiungi copertine mancanti, Esporta elenco.
+Gli album sono a sinistra; l'album scelto, con copertina e tracce, è a destra, oppure sotto nelle finestre strette. I pulsanti in basso valgono per gli album selezionati o, se selezioni tracce a destra, solo per quelle. Tutto ciò che riguarda l'intera raccolta si trova in **Altre azioni**: Importa vecchia musica, Trasferisci sul lettore, Confronta i doppioni, Aggiungi copertine mancanti, Esporta elenco. Sopra l'elenco scegli l'ordine: **Per artista**, **Per titolo dell'album** o **Per anno**.
 
 Il pulsante **Raccolta** mostra tutti i CD nella cartella della raccolta. La ricerca trova anche parti di parole in titolo, artista, album, genere e anno. Più parole restringono il risultato, gli accenti non contano. Puoi anche limitare gli anni e passare da **Album** a **Singole tracce**. L'elenco **Tutti i CD** sotto la ricerca mostra che cosa manca e in quanti CD. Scegli una voce per vedere solo quelli; con **Seleziona tutto** e **Modifica** li cambi in una volta:
 
@@ -79,6 +79,8 @@ Se la cartella della raccolta non è raggiungibile, per esempio perché il NAS �
 
 **Esporta elenco** salva tutta la raccolta o il risultato della ricerca come PDF da stampare e inviare, oppure come tabella (CSV) per Excel. Scegli se contiene solo gli album o anche tutte le tracce, e se è indicata la qualità. Le cartelle ci sono solo se metti la spunta: rivelano dove si trova la tua musica, quindi lasciale fuori se passi l'elenco ad altri.
 
+**Cerca copertina:** se manca la copertina, accanto all'album scelto compaiono **Cerca copertina** e **Scegli immagine dal PC**. La ricerca mostra copertine da Internet per l'artista e l'album, anche di edizioni diverse. Se non trova nulla, accorcia il titolo. L'immagine scelta va nella cartella e nei file musicali, tutto il resto non cambia.
+
 **Aggiungi copertine mancanti:** la copertina si trova in ogni cartella di album come `cover.jpg` e `folder.jpg`, perché i lettori cercano nomi diversi. Il pulsante aggiunge i file mancanti agli album più vecchi e non cambia quelli esistenti. I nomi si scelgono in Impostazioni, Copertina. Se un'immagine scaricata supera i 600 KB, il programma prende da solo la versione più piccola.
 
 **CD doppi:** se inserisci un CD già salvato per intero, senti un suono di avviso e il programma ti dice dove si trova. Non viene letto di nuovo. Se vuoi rileggerlo comunque, imposta «Il file esiste già» su «Sovrascrivi».
@@ -88,7 +90,9 @@ Se la cartella della raccolta non è raggiungibile, per esempio perché il NAS �
 **Confronta i doppioni** nella finestra **Raccolta** mostra uno accanto all'altro CD, album e brani salvati più volte, con cartella, dimensione, formato e qualità. Dove c'è una differenza chiara compare un consiglio. Non è selezionato nulla: decidi tu per ogni versione se resta, si sposta o viene eliminata. Una versione resta sempre nella raccolta, e il programma controlla prima che ci sia davvero.
 
 - **Sposta:** la versione va in una cartella a tua scelta fuori dalla raccolta.
-- **Eliminare:** i file vanno nel cestino. Sulle chiavette USB sono persi per sempre. Sulle unità di rete si può solo spostare.
+- **Eliminare:** i file vanno nel cestino. Sulle chiavette USB sono persi per sempre. Sulle unità di rete possono essere persi per sempre, a meno che il NAS abbia un proprio cestino.
+
+**Versioni:** se un album è salvato più volte, **Confronta le versioni** accanto apre solo le sue versioni. **Segui il consiglio** tiene la versione consigliata e segna le altre da riordinare: vanno nel cestino, o vengono spostate dove non c'è. Solo **Riordina** lo esegue, dopo una domanda.
 
 Un brano presente in un album e in un best of non conta come doppione. Per vedere anche questi brani, spunta **Mostra anche i brani presenti in più album, per esempio in un best of**. Se ne elimini uno, quell'album non è più completo; il programma lo segnala. Ciò che è stato fatto è annotato in `PhonoCrate-Protokolle`.
 

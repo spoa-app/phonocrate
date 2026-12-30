@@ -4,7 +4,7 @@ O PhonoCrate não recolhe dados de utilização nem mostra publicidade. A SPoA.a
 
 Para as funções seguintes, o PhonoCrate contacta serviços de terceiros. Como em qualquer ligação à Internet, estes veem o teu endereço IP.
 
-- MusicBrainz: identificador e índice do CD, ou termos de pesquisa como artista e título, para encontrar os dados do álbum.
+- MusicBrainz: identificador e índice do CD, ou termos de pesquisa como artista e título, para encontrar os dados e a capa do álbum.
 - GnuDB: identificador e índice do CD e o teu endereço de e-mail, para encontrar os dados do álbum. Se não indicares um endereço, o GnuDB não é contactado.
 - Cover Art Archive (Internet Archive): identificador do álbum, para transferir a capa.
 - Base de dados CUETools: índice do CD, para comparar somas de verificação.

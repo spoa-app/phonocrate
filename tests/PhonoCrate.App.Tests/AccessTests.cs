@@ -231,6 +231,13 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Open("Auswahl wird geöffnet", DvdSicherung.Oberflaeche.Auswahl.Hinweis(new()));
             await Open("Alte Musik", Create(typeof(ImportWindow), model));
             var items = model.Collection!.Items.ToList();
+            var covers = new CoverWindow(model, items[0].Album);
+            covers.Show();
+            covers.Activate();
+            for (var i = 0; i < 60 && covers.GetVisualDescendants().OfType<ListBoxItem>().FirstOrDefault() == null; i++) await Task.Delay(100);
+            covers.GetVisualDescendants().OfType<ListBox>().Single().SelectedIndex = 0;
+            await Check("Cover suchen", covers);
+            covers.Close();
             await Open("Export", new ExportWindow(items, items));
             // Eine zweite Fassung der Demo-CD, damit es etwas zu vergleichen gibt.
             var twin = Path.Combine(_stage.Folder, "Musik", "Doppelt");
@@ -241,11 +248,17 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             twice.Show();
             twice.Activate();
             await (Task)typeof(DuplicateWindow).GetMethod("LoadAsync", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(twice, [""])!;
-            var choice = twice.GetVisualDescendants().OfType<ComboBox>().Last();
+            // Zuletzt steht „Löschen“, davor „Verschieben“. Erst mit ihm erscheint der Ordner.
+            var choice = twice.GetVisualDescendants().OfType<RadioButton>().SkipLast(1).Last();
             await Check("Doppelte", twice);
-            choice.SelectedIndex = 1;
+            choice.IsChecked = true;
             await Check("Doppelte, ausgewählt", twice);
             twice.Close();
+            var found = new CollectionWindow(model);
+            found.Show();
+            found.Activate();
+            await Check("Sammlung mit Doppelten", found);
+            found.Close();
             Directory.Delete(twin, true);
             await model.Collection.UpdateAsync([Path.Combine(twin, "cd-info.json")]);
             await Open("Rückfrage", new AskWindow(Texts.T("Quelle löschen?"), Texts.T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg."), Texts.T("Löschen"), Texts.T("Behalten")));
@@ -380,6 +393,84 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         window.Close();
         Assert.True(bar.IsVisible);
         model.Player.Clear();
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Fehlt das Cover, stehen die Knöpfe dafür am Album. Doppeltes führt von dort zum Vergleich genau dieser Fassungen.</summary>
+    [Fact]
+    public Task CoverUndDoppelteAmAlbum() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await StartAsync();
+        var model = (MainModel)main.DataContext!;
+        static T Field<T>(object o, string name) => (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(o)!;
+        static void Click(Button b) { Assert.True(b.IsEffectivelyVisible && b.IsEffectivelyEnabled, Name(b)); b.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent)); }
+        static async Task Until(Func<bool> done) { for (var i = 0; i < 100 && !done(); i++) await Task.Delay(50); Assert.True(done()); }
+        void Shot(Window w, string name) { if (Environment.GetEnvironmentVariable("PHONOCRATE_BILDER") is { } folder) { AvaloniaHeadlessPlatform.ForceRenderTimerTick(); w.CaptureRenderedFrame()!.Save(Path.Combine(folder, name)); } }
+
+        // Eine zweite Fassung ohne Bild, weder im Ordner noch in der Musik.
+        var first = model.Collection!.Items[0];
+        var twin = Path.Combine(_stage.Folder, "Musik", "Ohne Bild");
+        Directory.CreateDirectory(twin);
+        foreach (var f in Directory.GetFiles(first.Folder).Where(f => !f.EndsWith(".jpg"))) File.Copy(f, Path.Combine(twin, Path.GetFileName(f)));
+        foreach (var f in Directory.GetFiles(twin).Where(f => Path.GetExtension(f) is ".mp3" or ".flac"))
+        {
+            using var tags = TagLib.File.Create(f);
+            tags.Tag.Pictures = [];
+            tags.Save();
+        }
+        var record = Path.Combine(twin, "cd-info.json");
+        await model.Collection.UpdateAsync([record]);
+        main.Show();
+        typeof(MainWindow).GetMethod("OpenCollection", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(main, [null, null]);
+        var window = Field<CollectionWindow>(main, "_collection");
+        await Task.Delay(300);
+        var (list, view) = (Field<ListBox>(window, "_list"), Field<AlbumView>(window, "_album"));
+        void Choose(string path) => list.SelectedItem = list.Items.First(e => ((CollectionItem)e!.GetType().GetProperty("Item")!.GetValue(e)!).RecordPath == path);
+
+        Choose(first.RecordPath);
+        await Task.Delay(300);
+        Assert.False(Field<Button>(view, "_search").IsVisible);
+        Choose(record);
+        await Task.Delay(300);
+        Shot(window, "album.png");
+        Click(Field<Button>(view, "_search"));
+        await Until(() => window.OwnedWindows.OfType<CoverWindow>().Any());
+        var covers = window.OwnedWindows.OfType<CoverWindow>().Single();
+        var pictures = Field<ListBox>(covers, "_list");
+        await Until(() => pictures.ItemCount > 0);
+        pictures.SelectedIndex = 0;
+        await Task.Delay(200);
+        Shot(covers, "cover.png");
+        Click(Field<Button>(covers, "_accept"));
+        await Until(() => model.CanEdit && File.Exists(Path.Combine(twin, "cover.jpg")));
+        await Until(() => !Field<Button>(view, "_search").IsVisible);
+        Assert.False(model.Collection.Items.Single(i => i.RecordPath == record).LacksCover);
+        // Tags und Dateinamen sind geblieben.
+        Assert.Equal(first.Album.Title, model.Collection.Items.Single(i => i.RecordPath == record).Album.Title);
+        Assert.Equal(Directory.GetFiles(first.Folder).Select(Path.GetFileName).Order(), Directory.GetFiles(twin).Select(Path.GetFileName).Order());
+
+        // Die Reihenfolge bleibt gespeichert.
+        Field<ComboBox>(window, "_order").SelectedIndex = 1;
+        Assert.Equal(AlbumOrder.Title, Settings.Load(Program.SettingsPath).AlbumOrder);
+
+        Click(Field<Button>(view, "_compare"));
+        await Until(() => main.OwnedWindows.OfType<DuplicateWindow>().Any());
+        var twice = main.OwnedWindows.OfType<DuplicateWindow>().Single();
+        await Until(() => twice.GetVisualDescendants().OfType<RadioButton>().Count() == 6);
+        Assert.True(Field<Button>(twice, "_everything").IsVisible);
+        var run = Field<Button>(twice, "_run");
+        Assert.False(run.IsEnabled);
+        var delete = twice.GetVisualDescendants().OfType<RadioButton>().Last();
+        delete.IsChecked = true;
+        Assert.True(run.IsEnabled);
+        await Task.Delay(200);
+        Shot(twice, "doppelte.png");
+        // Beide zu löschen geht nicht.
+        twice.GetVisualDescendants().OfType<RadioButton>().ElementAt(2).IsChecked = true;
+        Assert.False(run.IsEnabled);
+        twice.Close();
+        window.Close();
+        Directory.Delete(twin, true);
         return true;
     }, CancellationToken.None);
 

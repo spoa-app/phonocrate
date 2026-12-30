@@ -12,8 +12,8 @@ public sealed class DuplicateCopy
     public required IReadOnlyList<string> Files { get; init; }
     public long Size { get; init; }
     public Quality? Quality => Track is { } n ? Item.Qualities?.GetValueOrDefault(n) : Item.Quality;
-    /// <summary>Auf Netzlaufwerken gibt es keinen Papierkorb, dort wird nur verschoben.</summary>
-    public bool CanDelete { get; init; }
+    /// <summary>Auf Netzlaufwerken hat Windows keinen Papierkorb. Darauf weist die Rückfrage vor dem Löschen hin.</summary>
+    public bool OnNetwork { get; init; }
     public bool Recommended { get; internal set; }
     public DuplicateAction Action { get; set; }
 
@@ -96,7 +96,7 @@ public static class Duplicates
             ct.ThrowIfCancellationRequested();
             var files = i.Record.Tracks.Where(t => t.IsAudio && (number == null || t.Number == number)).SelectMany(t => t.Files).Select(f => new FileInfo(Path.Combine(i.Folder, Path.GetFileName(f)))).Where(f => f.Exists).ToList();
             if (!network.TryGetValue(i.Folder, out var there)) network[i.Folder] = there = isNetwork(i.Folder);
-            return new() { Item = i, Track = number, Files = [.. files.Select(f => f.FullName)], Size = files.Sum(f => f.Length), CanDelete = !there };
+            return new() { Item = i, Track = number, Files = [.. files.Select(f => f.FullName)], Size = files.Sum(f => f.Length), OnNetwork = there };
         }
     }
 
@@ -183,11 +183,10 @@ public static class Duplicates
     /// Zwischen Laufwerken wird erst kopiert und geprüft, dann das Original entfernt.
     /// </summary>
     /// <param name="recycle">Nur für Tests.</param>
-    /// <param name="isNetwork">Nur für Tests.</param>
     public static DuplicateResult Apply(IReadOnlyList<DuplicateGroup> groups, string root, string target, Settings settings, IProgress<(string Text, double Fraction)>? progress = null, CancellationToken ct = default,
-        Func<string, bool>? recycle = null, Func<string, bool>? isNetwork = null)
+        Func<string, bool>? recycle = null)
     {
-        (recycle, isNetwork) = (recycle ?? SourceCleanup.Recycle, isNetwork ?? SourceCleanup.IsNetwork);
+        recycle ??= SourceCleanup.Recycle;
         root = Path.GetFullPath(root);
         var chosen = Chosen(groups);
         var (failed, touched, log) = (new List<string>(), new List<string>(), new List<string[]>());
@@ -211,7 +210,6 @@ public static class Duplicates
                         if (c.Files.Count > 0 && kept.Files.Any(f => Path.GetFileName(f).Equals(Path.GetFileName(c.Files[0]), StringComparison.OrdinalIgnoreCase) && SourceCleanup.SameFile(c.Files[0], f)))
                             throw new IOException(T($"Beide Ordner führen zu denselben Dateien: {kept.Item.Folder}"));
                     }
-                if (c.Action == DuplicateAction.Delete && (!c.CanDelete || isNetwork(c.Item.Folder))) throw new IOException(T("Auf Netzlaufwerken gibt es keinen Papierkorb, deshalb geht hier nur Verschieben."));
                 touched.Add(c.Item.RecordPath);
                 var steps = new List<(string From, string To)>();
                 // Auch was vor einem Fehler schon geschehen ist, steht im Protokoll.

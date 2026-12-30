@@ -1,4 +1,4 @@
-# PhonoCrate 0.28.0
+# PhonoCrate 0.29.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -56,7 +56,7 @@ Si el programa no puede escribir, por ejemplo porque el disco está lleno, el CD
 
 ## Colección
 
-Los álbumes están a la izquierda; el álbum elegido, con su carátula y sus pistas, a la derecha, o debajo en ventanas estrechas. Los botones de abajo valen para los álbumes marcados o, si marcas pistas a la derecha, solo para ellas. Todo lo que afecta a la colección entera está en **Más acciones**: Importar música antigua, Transferir al reproductor, Comparar duplicados, Completar carátulas, Exportar lista.
+Los álbumes están a la izquierda; el álbum elegido, con su carátula y sus pistas, a la derecha, o debajo en ventanas estrechas. Los botones de abajo valen para los álbumes marcados o, si marcas pistas a la derecha, solo para ellas. Todo lo que afecta a la colección entera está en **Más acciones**: Importar música antigua, Transferir al reproductor, Comparar duplicados, Completar carátulas, Exportar lista. Encima de la lista eliges el orden: **Por artista**, **Por título del álbum** o **Por año**.
 
 El botón **Colección** muestra todos los CD de la carpeta de la colección. La búsqueda también encuentra partes de palabras en título, artista, álbum, género y año. Varias palabras la acotan más, los acentos no importan. También puedes limitar los años y cambiar entre **Álbumes** y **Pistas sueltas**. La lista **Todos los CD** debajo de la búsqueda muestra qué falta y en cuántos CD. Elige una entrada para ver solo esos; con **Seleccionar todo** y **Editar** los cambias de una vez:
 
@@ -79,6 +79,8 @@ Si no se puede acceder a la carpeta de la colección, por ejemplo porque el NAS 
 
 **Exportar lista** guarda toda la colección o el resultado de la búsqueda como PDF para imprimir y enviar, o como tabla (CSV) para Excel. Eliges si contiene solo los álbumes o también todas las pistas, y si se indica la calidad. Las carpetas solo aparecen si marcas la casilla: revelan dónde está tu música, así que déjalas fuera si vas a pasar la lista a otros.
 
+**Buscar carátula:** si falta la carátula, junto al álbum elegido aparecen **Buscar carátula** y **Elegir imagen del PC**. La búsqueda muestra carátulas de Internet para el artista y el álbum, también de distintas ediciones. Si no encuentra nada, acorta el título. La imagen elegida se guarda en la carpeta y en los archivos de música, todo lo demás queda como está.
+
 **Completar carátulas:** la carátula se guarda en cada carpeta de álbum como `cover.jpg` y `folder.jpg`, porque los reproductores buscan nombres distintos. El botón añade los archivos que faltan a los álbumes antiguos y no cambia los que ya existen. Los nombres se eligen en Ajustes, Carátula. Si una imagen descargada supera los 600 KB, el programa toma por sí mismo la versión más pequeña.
 
 **CD duplicados:** si insertas un CD que ya está guardado por completo, oyes un sonido de aviso y el programa indica dónde está. No se vuelve a leer. Si aun así quieres leerlo de nuevo, pon «Si el archivo ya existe» en «Sobrescribir» en los ajustes.
@@ -88,7 +90,9 @@ Si no se puede acceder a la carpeta de la colección, por ejemplo porque el NAS 
 **Comparar duplicados** en la ventana **Colección** muestra lado a lado los CD, álbumes y canciones que están varias veces, con carpeta, tamaño, formato y calidad. Si hay una diferencia clara, aparece una recomendación. No hay nada seleccionado: tú decides para cada versión si se queda, se mueve o se elimina. Siempre queda una versión en la colección, y el programa comprueba antes que de verdad está ahí.
 
 - **Mover:** la versión va a una carpeta que elijas fuera de la colección.
-- **Eliminar:** los archivos van a la papelera. En memorias USB se pierden para siempre. En unidades de red solo se puede mover.
+- **Eliminar:** los archivos van a la papelera. En memorias USB se pierden para siempre. En unidades de red pueden perderse para siempre, salvo que el NAS tenga su propia papelera.
+
+**Versiones:** si un álbum está guardado varias veces, **Comparar versiones** a su lado abre solo sus versiones. **Aceptar la recomendación** conserva la versión recomendada y marca las demás para ordenar: van a la papelera, o se mueven donde no la hay. Solo **Ordenar** lo lleva a cabo, tras preguntarte.
 
 Una canción que está en un álbum y en un recopilatorio no cuenta como duplicada. Si quieres ver también esas canciones, marca **Mostrar también canciones que están en varios álbumes, por ejemplo en un recopilatorio**. Si eliminas una, ese álbum deja de estar completo; el programa lo avisa. Lo que se ha hecho queda anotado en `PhonoCrate-Protokolle`.
 

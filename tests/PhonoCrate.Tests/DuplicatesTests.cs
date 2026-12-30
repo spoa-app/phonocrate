@@ -32,8 +32,8 @@ public class DuplicatesTests
     }
 
     private List<DuplicateGroup> Find(bool songs = false, bool network = false) => Duplicates.Find(Collection.Scan(Root), songs, default, _ => network);
-    private DuplicateResult Apply(List<DuplicateGroup> groups, bool network = false) =>
-        Duplicates.Apply(groups, Root, Away, Settings, null, default, f => { File.Delete(f); return true; }, _ => network);
+    private DuplicateResult Apply(List<DuplicateGroup> groups) =>
+        Duplicates.Apply(groups, Root, Away, Settings, null, default, f => { File.Delete(f); return true; });
     private static DuplicateCopy In(DuplicateGroup g, string folder) => g.Copies.Single(c => c.Item.Folder == folder);
 
     private static readonly (string, int)[] Two = [("Eins", 200), ("Zwei", 180)];
@@ -82,7 +82,7 @@ public class DuplicatesTests
         var g = Find();
         Assert.True(In(g[0], two).Recommended);
         In(g[0], one).Action = DuplicateAction.Move;
-        var r = Apply(g, network: true);
+        var r = Apply(g);
         Assert.Empty(r.Failed);
         Assert.Equal((1, 0), (r.Moved, r.Deleted));
         Assert.False(Directory.Exists(one));
@@ -92,17 +92,15 @@ public class DuplicatesTests
     }
 
     [Fact]
-    public void LöschenLässtFremdesLiegenUndGehtNieAufNetzlaufwerken()
+    public void LöschenLässtFremdesLiegenUndGehtAuchAufNetzlaufwerken()
     {
         var one = Album("A/X", "A", "X", ".flac", 0, Two);
         var two = Album("A/X (2)", "A", "X", ".flac", 3, Two);
         File.WriteAllText(Path.Combine(one, "Booklet.pdf"), "pdf");
-        var g = Find();
+        Assert.False(Find()[0].Copies[0].OnNetwork);
+        var g = Find(network: true);
+        Assert.True(g[0].Copies[0].OnNetwork);
         In(g[0], one).Action = DuplicateAction.Delete;
-        Assert.Single(Apply(g, network: true).Failed);
-        Assert.Equal(5, Directory.GetFiles(one).Length);
-        Assert.False(Find(network: true)[0].Copies[0].CanDelete);
-
         Assert.Equal(1, Apply(g).Deleted);
         Assert.Equal(["Booklet.pdf"], Directory.GetFiles(one).Select(Path.GetFileName));
         Assert.Equal(4, Directory.GetFiles(two).Length);

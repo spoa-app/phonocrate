@@ -1,4 +1,6 @@
+using Avalonia.Controls;
 using Avalonia.Platform.Storage;
+using DvdSicherung.Oberflaeche;
 using PhonoCrate.Core;
 using SkiaSharp;
 
@@ -8,6 +10,15 @@ namespace PhonoCrate.App;
 public static class CoverFile
 {
     public static FilePickerFileType Types => new(T("Bilder")) { Patterns = ["*.jpg", "*.jpeg", "*.png", "*.gif", "*.webp"] };
+
+    /// <returns>Beides leer, wenn die Auswahl abgebrochen wurde.</returns>
+    public static async Task<(Cover? Cover, string Problem)> ChooseAsync(Window window)
+    {
+        var choice = await window.DateiAsync(new FilePickerOpenOptions { Title = T("Cover wählen"), FileTypeFilter = [Types] });
+        if (choice.Pfad is not { } path) return (null, choice.Problem);
+        try { return Read(await File.ReadAllBytesAsync(path)) is { } cover ? (cover, "") : (null, T("Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.")); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return (null, T($"Bild lässt sich nicht öffnen: {e.Message}")); }
+    }
 
     /// <summary>Browser speichern Bilder oft als WebP. Player kennen das nicht, deshalb wird daraus ein JPG.</summary>
     /// <returns>Null, wenn es kein passendes Bild ist.</returns>

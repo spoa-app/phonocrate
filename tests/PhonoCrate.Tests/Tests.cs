@@ -339,6 +339,28 @@ public class OnlineTests
         Assert.Equal(4, fake.Requests.Count);
     }
 
+    [Fact]
+    public async Task CoverSucheZeigtJedesBildEinmal()
+    {
+        // Zuerst findet die Suche mit Künstler nichts, dann mit dem Titel allein zwei Alben mit drei Ausgaben.
+        var releases = """{"releases":[{"id":"a1","title":"Eins","date":"1999-01-02","country":"DE","artist-credit":[{"name":"X"}],"release-group":{"id":"A"}},{"id":"a2","title":"Eins","release-group":{"id":"A"}},{"id":"b1","title":"Zwei","release-group":{"id":"B"}},{"id":"c1","title":"Drei","release-group":{"id":"C"}}]}""";
+        var fake = new Fake(r =>
+        {
+            var url = Uri.UnescapeDataString(r.RequestUri!.ToString());
+            if (r.RequestUri.Host != "coverartarchive.org") return (HttpStatusCode.OK, Encoding.UTF8.GetBytes(url.Contains("artist:") ? """{"releases":[]}""" : releases));
+            return url.Contains("/c1/") ? (HttpStatusCode.NotFound, []) : (HttpStatusCode.OK, [0xFF, 0xD8, 0xFF, (byte)(url.Contains("/a2/") ? 2 : 1)]);
+        });
+        var (hits, problems) = (new List<CoverHit>(), new List<string>());
+        await Online(fake).FindCoversAsync("Verschiedene", "Eins", null, hits.Add, problems);
+        Assert.Empty(problems);
+        Assert.Equal([("release", "a1", "X – Eins, 1999, DE"), ("release", "a2", "Eins")], hits.Select(h => (h.Kind, h.Id, h.Text)));
+        // Mit bekannter Kennung kommt deren Bild zuerst.
+        hits.Clear();
+        await Online(fake).FindCoversAsync("K", "Eins", new() { Artist = "K", Title = "Eins", Year = "1998", ReleaseGroupId = "A" }, hits.Add, problems);
+        Assert.Equal(("release-group", "A", "K – Eins, 1998"), (hits[0].Kind, hits[0].Id, hits[0].Text));
+        Assert.Equal(".jpg", (await Online(fake).LoadCoverAsync(hits[0], problems))!.Extension);
+    }
+
     [Theory]
     [InlineData(true, 1200, 500)]
     [InlineData(false, 1200, 1200)]

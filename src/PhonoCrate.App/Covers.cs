@@ -82,6 +82,8 @@ public sealed class CoverBox : Border
     private readonly PathIcon _disc = new() { Data = Geometry.Parse(Disc), Opacity = 0.35 };
     private CollectionItem? _item;
     private Wish? _wish;
+    /// <summary>Meldet nach dem Laden, ob es ein Bild gibt.</summary>
+    public event Action<bool>? PictureKnown;
 
     public CoverBox(Covers covers, int width)
     {
@@ -121,8 +123,9 @@ public sealed class CoverBox : Border
         var ready = _item != null && _covers.TryGet(_item, out known);
         // Bis das große Bild da ist, genügt das kleine.
         Set(known);
+        if (ready && known == null) PictureKnown?.Invoke(false);
         if (_item == null || ready && (_width == Covers.Small || known == null) || TopLevel.GetTopLevel(this) == null) return;
-        _covers.Request(_wish = new(_item, _width, Set));
+        _covers.Request(_wish = new(_item, _width, p => { Set(p); PictureKnown?.Invoke(p != null); }));
     }
 
     private void Set(Bitmap? picture) => (_image.Source, _disc.IsVisible) = (picture, picture == null);

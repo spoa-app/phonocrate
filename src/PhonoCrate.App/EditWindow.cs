@@ -218,29 +218,17 @@ public sealed class EditWindow : Window
 
     private async Task ChooseCoverAsync()
     {
-        var choice = await this.DateiAsync(new FilePickerOpenOptions
-        {
-            Title = T("Cover wählen"),
-            FileTypeFilter = [CoverFile.Types],
-        });
-        if (choice.Problem != "") _status.Text = choice.Problem;
-        if (choice.Pfad is not { } path) return;
-        try
-        {
-            if (CoverFile.Read(await File.ReadAllBytesAsync(path)) is { } cover) { _cover = cover; ShowCover(); }
-            else _status.Text = T("Bitte ein Bild im Format JPG, PNG, GIF oder WebP wählen.");
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _status.Text = T($"Bild lässt sich nicht öffnen: {e.Message}"); }
+        var (cover, problem) = await CoverFile.ChooseAsync(this);
+        if (problem != "") _status.Text = problem;
+        if (cover != null) { _cover = cover; ShowCover(); }
     }
 
     private async Task SearchCoverAsync()
     {
-        _search.IsEnabled = false;
-        _status.Text = T("Cover wird gesucht …");
-        var (cover, problem) = await _model.FindCoverAsync(_items[0].Album);
-        if (cover != null) { _cover = cover; ShowCover(); }
-        _status.Text = cover != null ? T("Cover gefunden. Es wird erst mit dem Speichern übernommen.") : problem != "" ? problem : T("Kein Cover gefunden.");
-        _search.IsEnabled = true;
+        if (await new CoverWindow(_model, _items[0].Album).ShowDialog<Cover?>(this) is not { } cover) return;
+        _cover = cover;
+        ShowCover();
+        _status.Text = T("Cover gefunden. Es wird erst mit dem Speichern übernommen.");
     }
 
     /// <summary>Liest die Eingaben. Bei einem Fehler steht er in der Statuszeile, und das Ergebnis ist null.</summary>

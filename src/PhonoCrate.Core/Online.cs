@@ -7,11 +7,16 @@ namespace PhonoCrate.Core;
 
 public sealed record Cover(byte[] Data, string MimeType, string Extension, string Source);
 
+/// <summary>Ein Cover zur Auswahl, zunächst nur als kleines Bild.</summary>
+/// <param name="Kind">"release" oder "release-group", wie im Cover Art Archive.</param>
+/// <param name="Text">Künstler, Album, Jahr und Land der Ausgabe.</param>
+public sealed record CoverHit(string Kind, string Id, string Text, byte[] Preview);
+
 /// <summary>Titeldaten von MusicBrainz und GnuDB, Cover vom Cover Art Archive.</summary>
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.28.0";
+    public static readonly string Version = "0.29.0";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
 
@@ -152,6 +157,55 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         if (album.ReleaseGroupId != null) await FromArchive("release-group", album.ReleaseGroupId);
         return cover;
     }
+
+    /// <summary>Sucht Cover nach Künstler und Album. Gleiche Bilder kommen nur einmal.</summary>
+    /// <param name="known">Album mit bekannter Kennung, deren Cover zuerst kommt.</param>
+    /// <param name="found">Bekommt jeden Treffer, sobald er da ist.</param>
+    public async Task FindCoversAsync(string artist, string title, AlbumInfo? known, Action<CoverHit> found, ICollection<string> problems, CancellationToken ct = default)
+    {
+        const int limit = 24;
+        var s = settings();
+        var wanted = new List<(string Kind, string Id, string Text)>();
+        var name = known == null ? "" : $"{known.Artist} – {known.Title}{(known.Year != "" ? $", {known.Year}" : "")}";
+        if (known?.ReleaseId is { } release) wanted.Add(("release", release, name));
+        if (known?.ReleaseGroupId is { } group) wanted.Add(("release-group", group, name));
+        // Bei Samplern heißt der Künstler überall anders, dann hilft der Albumtitel allein.
+        foreach (var by in new[] { artist, "" }.Distinct())
+        {
+            var terms = new[] { (Field: "artist", Text: by), (Field: "release", Text: title) }.Where(t => t.Text.Trim() != "").Select(t => $"{t.Field}:({Escape(t.Text)})").ToList();
+            if (terms.Count == 0 || by == "" && title.Trim() == "") break;
+            List<JsonElement> releases = [];
+            var failed = problems.Count;
+            await Try("MusicBrainz", async () =>
+            {
+                var json = await MusicBrainzCallAsync(s, $"{s.MusicBrainzServer.TrimEnd('/')}/ws/2/release?query={Uri.EscapeDataString(string.Join(" AND ", terms))}&limit=50&fmt=json", ct);
+                if (json == null) return;
+                using var doc = JsonDocument.Parse(json);
+                releases = [.. Items(doc.RootElement, "releases").Select(r => r.Clone())];
+            }, problems, ct);
+            // Erst von jedem Album eine Ausgabe, danach die übrigen: Ihre Cover können sich unterscheiden.
+            wanted.AddRange(releases.GroupBy(r => Str(r.TryGetProperty("release-group", out var g) ? g : default, "id") is { Length: > 0 } id ? id : Str(r, "id"))
+                .SelectMany((g, album) => g.Select((r, n) => (Release: r, Album: album, Edition: n))).OrderBy(x => x.Edition).ThenBy(x => x.Album).Select(x => x.Release).Where(r => Str(r, "id") != "")
+                .Select(r => ("release", Str(r, "id"), string.Join(", ", new[] { Credit(r) is { Length: > 0 } credit ? $"{credit} – {Str(r, "title")}" : Str(r, "title"), Left4(Str(r, "date")), Str(r, "country") }.Where(x => x != "")))));
+            if (releases.Count > 0 || problems.Count > failed) break;
+        }
+        var seen = new HashSet<string>();
+        foreach (var part in wanted.DistinctBy(w => w.Id).Take(limit).Chunk(4))
+        {
+            var hits = await Task.WhenAll(part.Select(async w =>
+            {
+                Cover? small = null;
+                await Try("Cover Art Archive", async () => small = await ImageAsync(s, $"https://coverartarchive.org/{w.Kind}/{w.Id}/front-250", "Cover Art Archive", ct), problems, ct);
+                return small == null ? null : new CoverHit(w.Kind, w.Id, w.Text, small.Data);
+            }));
+            foreach (var hit in hits.OfType<CoverHit>())
+                if (seen.Add(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(hit.Preview)))) found(hit);
+        }
+    }
+
+    /// <summary>Lädt das ausgewählte Cover in der eingestellten Größe.</summary>
+    public Task<Cover?> LoadCoverAsync(CoverHit hit, ICollection<string> problems, CancellationToken ct = default) =>
+        FindCoverAsync(hit.Kind == "release" ? new() { ReleaseId = hit.Id } : new() { ReleaseGroupId = hit.Id }, problems, ct);
 
     private static bool Same(string a, string b)
     {

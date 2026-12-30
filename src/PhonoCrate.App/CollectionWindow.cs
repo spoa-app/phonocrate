@@ -18,13 +18,14 @@ public sealed class CollectionWindow : Window
     private readonly ComboBox _view = new() { ItemsSource = new[] { T("Alben"), T("Einzelne Titel") }, SelectedIndex = 0, MinWidth = 140 };
     private readonly ComboBox _kind = new();
     private Area[] _areas = [];
+    private readonly ComboBox _order = new() { ItemsSource = new[] { T("Nach Interpret"), T("Nach Albumtitel"), T("Nach Jahr") } };
     private readonly TextBox _from = new() { MaxLength = 4, Width = 64 };
     private readonly TextBox _to = new() { MaxLength = 4, Width = 64 };
     /// <summary>Was sich an der Sammlung prüfen lässt, mit einem Rat, wie es sich beheben lässt.</summary>
     private static (string Name, string Advice, Func<CollectionItem, bool> Applies)[] Checks =>
     [
         (T("Alle CDs"), "", _ => true),
-        (T("Ohne Cover"), T("Weder im Ordner noch in der Musik steckt ein Bild. Markier ein Album und klick auf „Bearbeiten“, dort sucht das Programm auch im Internet."), i => i.LacksCover),
+        (T("Ohne Cover"), T("Weder im Ordner noch in der Musik steckt ein Bild. Wähl ein Album aus und klick rechts daneben auf „Cover suchen“ oder „Bild vom PC wählen“."), i => i.LacksCover),
         (T("Unvollständig"), T("Es fehlen Musikdateien. Leg die CD noch einmal ein, dann liest das Programm die fehlenden Titel."), i => i.Incomplete),
         (T("Doppelt"), T("Dieselbe CD oder dasselbe Album ist mehrfach gespeichert. Mit „Doppelte vergleichen“ siehst du die Fassungen nebeneinander und entscheidest, was mit ihnen geschieht."), i => i.Duplicate),
         (T("Ohne Jahr"), T("Trag das Jahr unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal."), i => i.LacksYear),
@@ -61,7 +62,7 @@ public sealed class CollectionWindow : Window
     private readonly MenuItem _export = new() { Header = T("Liste exportieren") };
     private readonly Button _playlists = new() { Content = T("Wiedergabelisten") };
     private readonly Button _enlist = new() { Content = T("Zur Wiedergabeliste") };
-    private readonly MenuItem _twice = new() { Header = T("Doppelte vergleichen") };
+    private readonly Button _twice = new() { Content = T("Doppelte vergleichen") };
     private readonly MenuItem _import = new() { Header = T("Alte Musik übernehmen") };
     private readonly Button _backup = new() { Content = T("Sammlung sichern"), Classes = { "accent" } };
     private readonly MenuItem _player = new() { Header = T("Auf Player übertragen") };
@@ -96,6 +97,14 @@ public sealed class CollectionWindow : Window
         _to.TextChanged += (_, _) => Fill();
         _view.SelectionChanged += (_, _) => Fill();
         _kind.SelectionChanged += (_, _) => Fill();
+        _order.SelectedIndex = (int)_model.Settings.AlbumOrder;
+        _order.SelectionChanged += (_, _) =>
+        {
+            var problem = _model.Change(s => s.AlbumOrder = (AlbumOrder)Math.Max(0, _order.SelectedIndex));
+            Fill();
+            if (_list.SelectedItem is { } chosen) _list.ScrollIntoView(chosen);
+            if (problem != "") _summary.Text = problem;
+        };
         _checkBox.ItemsSource = _checks;
         _checkBox.SelectedIndex = 0;
         var line = new FuncDataTemplate<CheckLine>((_, _) => { var text = new TextBlock(); text.Bind(TextBlock.TextProperty, new Avalonia.Data.Binding(nameof(CheckLine.Text))); return text; });
@@ -107,7 +116,7 @@ public sealed class CollectionWindow : Window
         _list.AddHandler(PointerPressedEvent, (_, _) => _album.Tracks.UnselectAll(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
         _list.KeyDown += (_, e) => { if (e.Key != Avalonia.Input.Key.Tab) _album.Tracks.UnselectAll(); };
         _album.Tracks.SelectionChanged += (_, _) => UpdateButtons();
-        _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : item.Track is { } t ? TrackRow(item.Item, t) : new AlbumLine(item.Item, _pictures, AlbumRow(item.Item), _running));
+        _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : item.Track is { } t ? TrackRow(item.Item, t) : new AlbumLine(item.Item, _pictures, AlbumRow(item.Item, _model.Settings.AlbumOrder), _running));
         CopyText.Enable(_list, o => o is Entry e ? Text(e) : "");
         CopyText.Enable(_album.Tracks, o => o is AlbumTrack t ? Text(ToEntry(t)) : "");
         static string Text(Entry e) => e is { Item: var i, Track: var t }
@@ -158,13 +167,14 @@ public sealed class CollectionWindow : Window
         static TextBlock Label(string text) => new() { Text = text, VerticalAlignment = VerticalAlignment.Center };
         var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _kind, _view, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
         Grid.SetColumn(limits, 1);
-        _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _twice, _covers, new Separator(), _export } };
-        var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _ripped, _playlists, _more, _backup } };
+        _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, new Separator(), _export } };
+        var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _ripped, _twice, _playlists, _more, _backup } };
         Grid.SetColumn(tools, 1);
+        var filters = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _checkBox, _order } };
         var top = new StackPanel
         {
             Spacing = 8, Margin = new Thickness(0, 0, 0, 12),
-            Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _search, limits } }, new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Children = { _checkBox, tools } } },
+            Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _search, limits } }, new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Children = { filters, tools } } },
         };
         // Mit langen Beschriftungen stehen die Knöpfe in zwei Zeilen.
         var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _play, _queue, _enlist, _edit, _retag, _folder } };
@@ -175,6 +185,7 @@ public sealed class CollectionWindow : Window
         Zugang.Benenne(_search, _search.PlaceholderText);
         Zugang.Benenne(_kind, T("Bereich"));
         Zugang.Benenne(_view, T("Ansicht"));
+        Zugang.Benenne(_order, T("Reihenfolge"));
         Zugang.Benenne(_from, T("Jahr von"));
         Zugang.Benenne(_to, T("Jahr bis"));
         Zugang.Benenne(_checkBox, T("Anzeigen"));
@@ -211,7 +222,7 @@ public sealed class CollectionWindow : Window
     private void Arrange()
     {
         var below = _split.Bounds.Width < 780;
-        _album.IsVisible = _view.SelectedIndex == 0;
+        _album.IsVisible = _order.IsVisible = _view.SelectedIndex == 0;
         var columns = !_album.IsVisible || below ? "*" : "5*,6*";
         var rows = _album.IsVisible && below ? "*,*" : "*";
         if (_split.ColumnDefinitions.Count != columns.Split(',').Length || _split.RowDefinitions.Count != rows.Split(',').Length)
@@ -316,6 +327,7 @@ public sealed class CollectionWindow : Window
         _folder.IsEnabled = albums == 1;
         _retag.IsEnabled = albums == 1 && _model.CanEdit;
         _enlist.IsEnabled = _play.IsEnabled = _queue.IsEnabled = albums > 0 && _model.Collection is { Offline: false };
+        _album.CanChange = _model.CanEdit && _model.Collection is { Offline: false };
         _edit.IsEnabled = albums > 0 && _model.CanEdit && _model.Collection is { Offline: false };
     }
 
@@ -393,8 +405,15 @@ public sealed class CollectionWindow : Window
         else
         {
             var matches = query.IsEmpty ? null : collection.FindAlbums(query);
-            shown = chosen.Where(i => matches == null || matches.Contains(i.RecordPath))
-                .OrderBy(i => i.Album.Artist, StringComparer.CurrentCultureIgnoreCase).ThenBy(i => i.Album.Year).ThenBy(i => i.Album.Title, StringComparer.CurrentCultureIgnoreCase).ThenBy(i => i.Album.DiscNumber)
+            var found = chosen.Where(i => matches == null || matches.Contains(i.RecordPath));
+            var names = StringComparer.CurrentCultureIgnoreCase;
+            shown = (_model.Settings.AlbumOrder switch
+                {
+                    AlbumOrder.Title => found.OrderBy(i => i.Album.Title, names).ThenBy(i => i.Album.Artist, names).ThenBy(i => i.Album.Year),
+                    // Alben ohne Jahr stehen am Ende.
+                    AlbumOrder.Year => found.OrderBy(i => i.Album.Year == "").ThenBy(i => i.Album.Year).ThenBy(i => i.Album.Artist, names).ThenBy(i => i.Album.Title, names),
+                    _ => found.OrderBy(i => i.Album.Artist, names).ThenBy(i => i.Album.Year).ThenBy(i => i.Album.Title, names),
+                }).ThenBy(i => i.Album.DiscNumber)
                 .Select(i => new Entry(i, null)).ToList();
             var all = collection.Items.Count == 1 ? T("1 CD") : T($"{collection.Items.Count} CDs");
             count = shown.Count == collection.Items.Count ? all : T($"{shown.Count} von {all}");
@@ -451,12 +470,14 @@ public sealed class CollectionWindow : Window
     }
 
     /// <summary>Kurz gehalten, alles Weitere steht beim gewählten Album.</summary>
-    private static StackPanel AlbumRow(CollectionItem i)
+    private static StackPanel AlbumRow(CollectionItem i, AlbumOrder order)
     {
         var a = i.Album;
         var panel = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
-        panel.Children.Add(new TextBlock { Text = a.Title, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
-        var second = $"{(a.IsUnknown ? Facts(i) : a.Artist)}{(a.Year != "" ? $", {a.Year}" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber} von {a.DiscCount}") : "")}";
+        // Fett steht, wonach die Liste geordnet ist.
+        var byArtist = order == AlbumOrder.Artist && !a.IsUnknown;
+        panel.Children.Add(new TextBlock { Text = byArtist ? a.Artist : a.Title, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
+        var second = $"{(a.IsUnknown ? Facts(i) : byArtist ? a.Title : a.Artist)}{(a.Year != "" ? $", {a.Year}" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber} von {a.DiscCount}") : "")}";
         panel.Children.Add(new TextBlock { Text = second, Classes = { "hint" }, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis });
         if (Hints(i) is { Count: > 0 } hints) panel.Children.Add(new TextBlock { Text = string.Join(". ", hints) + ".", Classes = { "hint" }, TextWrapping = TextWrapping.Wrap });
         ToolTip.SetTip(panel, QualityTip(i));
