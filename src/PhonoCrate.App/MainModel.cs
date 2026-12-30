@@ -1063,10 +1063,17 @@ public sealed class MainModel : Observable
 
     public sealed record AlbumChange(CollectionItem Item, AlbumInfo New);
 
-    public async Task<(Cover? Cover, string Problem)> FindCoverAsync(AlbumInfo album)
+    public async Task<string> FindCoversAsync(string artist, string title, AlbumInfo? known, Action<CoverHit> found, CancellationToken ct)
     {
         var problems = new List<string>();
-        var cover = await _online.FindCoverAsync(album, problems);
+        await _online.FindCoversAsync(artist, title, known, found, problems, ct);
+        return problems.FirstOrDefault() ?? "";
+    }
+
+    public async Task<(Cover? Cover, string Problem)> LoadCoverAsync(CoverHit hit, CancellationToken ct)
+    {
+        var problems = new List<string>();
+        var cover = await _online.LoadCoverAsync(hit, problems, ct);
         return (cover, problems.FirstOrDefault() ?? "");
     }
 

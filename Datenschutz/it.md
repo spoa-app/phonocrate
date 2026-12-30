@@ -4,7 +4,7 @@ PhonoCrate non raccoglie dati di utilizzo e non mostra pubblicità. SPoA.app non
 
 Per le funzioni seguenti PhonoCrate contatta servizi di terzi. Come in ogni connessione a Internet, questi vedono il tuo indirizzo IP.
 
-- MusicBrainz: identificativo e indice del CD, oppure termini di ricerca come artista e titolo, per trovare i dati dell'album.
+- MusicBrainz: identificativo e indice del CD, oppure termini di ricerca come artista e titolo, per trovare i dati e la copertina dell'album.
 - GnuDB: identificativo e indice del CD e il tuo indirizzo e-mail, per trovare i dati dell'album. Se non inserisci un indirizzo, GnuDB non viene contattato.
 - Cover Art Archive (Internet Archive): identificativo dell'album, per scaricare la copertina.
 - Database CUETools: indice del CD, per confrontare i checksum.

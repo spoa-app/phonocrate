@@ -4,7 +4,7 @@ PhonoCrate ma jiġborx data dwar l-użu u ma jurix reklami. SPoA.app ma topera l
 
 Għal dawn il-funzjonijiet, PhonoCrate jikkuntattja servizzi ta' terzi. Bħal f'kull konnessjoni tal-internet, dawn jaraw l-indirizz IP tiegħek.
 
-- MusicBrainz: l-identifikatur u l-werrej tas-CD, jew kliem tat-tiftix bħall-artist u t-titlu, biex jinstab it-tagħrif tal-album.
+- MusicBrainz: l-identifikatur u l-werrej tas-CD, jew kliem tat-tiftix bħall-artist u t-titlu, biex jinstabu t-tagħrif u l-qoxra tal-album.
 - GnuDB: l-identifikatur u l-werrej tas-CD u l-indirizz elettroniku tiegħek, biex jinstab it-tagħrif tal-album. Mingħajr indirizz, GnuDB ma jiġix ikkuntattjat.
 - Cover Art Archive (Internet Archive): l-identifikatur tal-album, biex titniżżel il-qoxra.
 - Id-database CUETools: il-werrej tas-CD, biex jitqabblu ċ-checksums.

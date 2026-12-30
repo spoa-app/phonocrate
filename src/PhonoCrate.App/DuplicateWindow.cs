@@ -13,6 +13,12 @@ public sealed class DuplicateWindow : Window
 {
     private const int Page = 30;
     private readonly MainModel _model;
+    /// <summary>Nur die Fassungen dieses Albums, null zeigt alle.</summary>
+    private string? _only;
+    private readonly Button _everything = new() { Content = T("Alle Doppelten zeigen") };
+    private readonly Button _advise = new() { Content = T("Alle Empfehlungen übernehmen") };
+    private readonly Border _network;
+    private readonly Grid _place;
     private readonly CheckBox _songs = new() { Content = T("Auch Lieder zeigen, die auf mehreren Alben liegen, etwa auf einem Best-of") };
     private readonly StackPanel _list = new() { Spacing = 16, Margin = new Thickness(0, 0, 16, 0) };
     private readonly Button _more = new() { Content = T("Weitere anzeigen"), HorizontalAlignment = HorizontalAlignment.Center };
@@ -24,14 +30,23 @@ public sealed class DuplicateWindow : Window
     private readonly Button _cancel = new() { Content = T("Abbrechen"), IsVisible = false };
     private readonly Button _run = new() { Content = T("Aufräumen"), Classes = { "accent" } };
     private List<DuplicateGroup> _groups = [];
+    /// <summary>Bringt die Auswahl einer gezeigten Fassung auf den Stand der Daten.</summary>
+    private readonly Dictionary<DuplicateCopy, Action> _refresh = [];
     private int _shown, _round;
     private CancellationTokenSource? _work;
     private static DuplicateWindow? _open;
 
-    public static void Open(MainModel model, Window owner)
+    /// <param name="only">Zeigt nur die Fassungen dieses Albums.</param>
+    public static void Open(MainModel model, Window owner, CollectionItem? only = null)
     {
-        if (_open != null) { _open.Activate(); return; }
-        _open = new DuplicateWindow(model);
+        if (_open != null)
+        {
+            _open._only = only?.RecordPath;
+            _open.Reload();
+            _open.Activate();
+            return;
+        }
+        _open = new DuplicateWindow(model) { _only = only?.RecordPath };
         _open.Closed += (_, _) => _open = null;
         _open.Show(owner);
     }
@@ -54,17 +69,25 @@ public sealed class DuplicateWindow : Window
         _target.TextChanged += (_, _) => UpdateButtons();
         _run.Click += async (_, _) => await RunAsync();
         _cancel.Click += (_, _) => _work?.Cancel();
+        _everything.Click += (_, _) => { _only = null; Reload(); };
+        // Lieder bleiben außen vor: Sonst fehlten Alben einzelne Titel, ohne dass es jemand so entschieden hat.
+        _advise.Click += (_, _) => { foreach (var g in _groups.Where(g => !g.IsSong && g.Copies.All(c => c.Action == DuplicateAction.Keep))) Follow(g); };
+        _network = new Border
+        {
+            Padding = new Thickness(12), CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(1), BorderBrush = Brushes.Gray, IsVisible = false,
+            Child = new SelectableTextBlock { TextWrapping = TextWrapping.Wrap, Text = T("Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.") },
+        };
 
-        var intro = new TextBlock { Classes = { "hint" }, TextWrapping = TextWrapping.Wrap, Text = T("Es geschieht nichts von selbst: Wähle bei jeder Fassung, ob sie bleibt, umzieht oder gelöscht wird. Eine Fassung bleibt immer in der Sammlung.") };
-        var top = new StackPanel { Spacing = 8, Margin = new Thickness(0, 0, 0, 12), Children = { intro, _songs } };
+        var intro = new TextBlock { Classes = { "hint" }, TextWrapping = TextWrapping.Wrap, Text = T("Wähl bei jeder Fassung, was mit ihr geschieht, und klick dann unten auf „Aufräumen“. Vorher fragt das Programm noch einmal. Eine Fassung bleibt immer in der Sammlung.") };
+        var top = new StackPanel { Spacing = 8, Margin = new Thickness(0, 0, 0, 12), Children = { intro, _network, new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Children = { _everything, _advise } }, _songs } };
         _scroll = new ScrollViewer { Content = new StackPanel { Spacing = 16, Children = { _list, _more } } };
         var label = new TextBlock { Text = T("Verschieben nach"), VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(_target, 1);
         Grid.SetColumn(_browse, 2);
-        var place = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), ColumnSpacing = 8, Children = { label, _target, _browse } };
+        _place = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), ColumnSpacing = 8, Children = { label, _target, _browse } };
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Bottom, Children = { _cancel, _run } };
         Grid.SetColumn(buttons, 1);
-        var bottom = new StackPanel { Margin = new Thickness(0, 12, 0, 0), Spacing = 8, Children = { place, new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 12, Children = { _status, buttons } }, _bar } };
+        var bottom = new StackPanel { Margin = new Thickness(0, 12, 0, 0), Spacing = 8, Children = { _place, new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 12, Children = { _status, buttons } }, _bar } };
         Zugang.Benenne(_target, T("Verschieben nach"));
         Zugang.Benenne(_bar, T("Fortschritt"));
         Zugang.Meldung(_status);
@@ -74,9 +97,15 @@ public sealed class DuplicateWindow : Window
         Content = new DockPanel { Margin = new Thickness(16), Children = { top, bottom, _scroll } };
 
         _model.CollectionChanged += Reload;
-        Closed += (_, _) => { _model.CollectionChanged -= Reload; _work?.Cancel(); };
+        _model.PropertyChanged += OnModelChanged;
+        Closed += (_, _) => { _model.CollectionChanged -= Reload; _model.PropertyChanged -= OnModelChanged; _work?.Cancel(); };
         Opened += (_, _) => Reload();
         UpdateButtons();
+    }
+
+    private void OnModelChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MainModel.CanEdit) && _work == null && Duplicates.Chosen(_groups).Count > 0) UpdateButtons();
     }
 
     private void Reload() { if (_work == null) _ = LoadAsync(); }
@@ -94,9 +123,16 @@ public sealed class DuplicateWindow : Window
         if (round != _round) return;
         var chosen = _groups.SelectMany(g => g.Copies).Where(c => c.Action != DuplicateAction.Keep).ToDictionary(c => (c.Item.RecordPath, c.Track), c => c.Action);
         foreach (var c in found.SelectMany(g => g.Copies))
-            if (chosen.TryGetValue((c.Item.RecordPath, c.Track), out var action) && (c.CanDelete || action != DuplicateAction.Delete)) c.Action = action;
+            if (chosen.TryGetValue((c.Item.RecordPath, c.Track), out var action)) c.Action = action;
+        if (_only != null)
+        {
+            var mine = found.Where(g => g.Copies.Any(c => c.Item.RecordPath.Equals(_only, StringComparison.OrdinalIgnoreCase))).ToList();
+            // Ist hier schon aufgeräumt, geht es mit den übrigen Funden weiter.
+            if (mine.Count > 0 || result != "") found = mine; else _only = null;
+        }
         (_groups, _shown) = (found, 0);
         _list.Children.Clear();
+        _refresh.Clear();
         ShowMore();
         UpdateButtons(result != "" ? result : frozen.Offline ? T($"Der Ordner der Sammlung ist nicht erreichbar: {_model.Settings.EffectiveCollectionFolder}. Es gilt der letzte bekannte Stand.") : "");
     }
@@ -106,6 +142,18 @@ public sealed class DuplicateWindow : Window
         foreach (var g in _groups.Skip(_shown).Take(Page)) _list.Children.Add(View(g));
         _shown = Math.Min(_groups.Count, _shown + Page);
         _more.IsVisible = _shown < _groups.Count;
+    }
+
+    /// <summary>Behält die empfohlene Fassung. Die übrigen kommen in den Papierkorb. Wo es keinen gibt, ziehen sie um, endgültig löscht nur, wer es selbst auswählt.</summary>
+    private void Follow(DuplicateGroup g)
+    {
+        if (!g.Copies.Any(c => c.Recommended)) return;
+        foreach (var c in g.Copies)
+        {
+            c.Action = c.Recommended ? DuplicateAction.Keep : !c.OnNetwork && SourceCleanup.HasRecycleBin(c.Item.Folder) ? DuplicateAction.Delete : DuplicateAction.Move;
+            if (_refresh.TryGetValue(c, out var refresh)) refresh();
+        }
+        UpdateButtons();
     }
 
     private StackPanel View(DuplicateGroup g)
@@ -119,13 +167,21 @@ public sealed class DuplicateWindow : Window
             Grid.SetColumn(card, i % 2);
             cards.Children.Add(card);
         }
+        var advice = new WrapPanel { ItemSpacing = 12, LineSpacing = 4, Children = { new SelectableTextBlock { Text = g.Advice, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center } } };
+        if (g.Copies.Any(c => c.Recommended))
+        {
+            var follow = new Button { Content = T("Empfehlung übernehmen") };
+            Zugang.Benenne(follow, $"{T("Empfehlung übernehmen")}: {g.Name}");
+            follow.Click += (_, _) => Follow(g);
+            advice.Children.Add(follow);
+        }
         return new StackPanel
         {
             Spacing = 6,
             Children =
             {
                 new SelectableTextBlock { Text = g.Name, FontWeight = FontWeight.SemiBold, FontSize = 15, TextWrapping = TextWrapping.Wrap },
-                new SelectableTextBlock { Text = g.Advice, TextWrapping = TextWrapping.Wrap }, cards,
+                advice, cards,
             },
         };
     }
@@ -142,12 +198,16 @@ public sealed class DuplicateWindow : Window
         if (!g.IsSong && c.Item.Incomplete) Line(T("Es fehlen Musikdateien"));
         Line($"{T("Größe")}: {Size(c.Size)}");
         Line($"{T("Ordner")}: {folder}");
-        string[] names = c.CanDelete ? [T("Behalten"), T("Verschieben"), T("Löschen")] : [T("Behalten"), T("Verschieben")];
-        var action = new ComboBox { ItemsSource = names, SelectedIndex = (int)c.Action, MinWidth = 150, Margin = new Thickness(0, 4, 0, 0) };
-        Zugang.Benenne(action, $"{T("Ordner")}: {folder}");
-        action.SelectionChanged += (_, _) => { c.Action = (DuplicateAction)Math.Max(0, action.SelectedIndex); UpdateButtons(); };
-        panel.Children.Add(action);
-        if (!c.CanDelete) panel.Children.Add(new TextBlock { Text = T("Auf Netzlaufwerken gibt es keinen Papierkorb, deshalb geht hier nur Verschieben."), Classes = { "hint" }, TextWrapping = TextWrapping.Wrap });
+        var choices = new WrapPanel { ItemSpacing = 16, Margin = new Thickness(0, 4, 0, 0) };
+        foreach (var (name, action) in new[] { (T("Behalten"), DuplicateAction.Keep), (T("Verschieben"), DuplicateAction.Move), (T("Löschen"), DuplicateAction.Delete) })
+        {
+            var choice = new RadioButton { Content = name, MinWidth = 0, IsChecked = c.Action == action };
+            Zugang.Benenne(choice, $"{name}, {T("Ordner")}: {folder}");
+            choice.IsCheckedChanged += (_, _) => { if (choice.IsChecked == true && c.Action != action) { c.Action = action; UpdateButtons(); } };
+            choices.Children.Add(choice);
+        }
+        _refresh[c] = () => ((RadioButton)choices.Children[(int)c.Action]).IsChecked = true;
+        panel.Children.Add(choices);
         return new Border { Padding = new Thickness(12), CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(c.Recommended ? 2 : 1), BorderBrush = Brushes.Gray, Child = panel };
     }
 
@@ -160,9 +220,16 @@ public sealed class DuplicateWindow : Window
         _songs.IsEnabled = _scroll.IsEnabled = _target.IsEnabled = _browse.IsEnabled = _work == null;
         _cancel.IsVisible = _bar.IsVisible = _work != null;
         _run.IsEnabled = _work == null && chosen.Count > 0 && _model.CanEdit;
+        _everything.IsVisible = _only != null;
+        _everything.IsEnabled = _advise.IsEnabled = _work == null;
+        _advise.IsVisible = _groups.Count(g => !g.IsSong && g.Copies.Any(c => c.Recommended)) > 1;
+        _network.IsVisible = _groups.Any(g => g.Copies.Any(c => c.OnNetwork));
+        // Der Ordner zählt erst, wenn etwas umziehen soll.
+        _place.IsVisible = move > 0;
         if (_work != null) return;
         _status.Text = result != "" ? result : _groups.Count == 0 ? T("Nichts ist doppelt.")
             : Duplicates.WithoutSurvivor(_groups).FirstOrDefault() is { } none ? $"{none.Name}: {T("Eine Fassung muss bleiben.")}"
+            : chosen.Count > 0 && !_model.CanEdit ? T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal.")
             : chosen.Count > 0 ? T($"Verschieben: {move}, löschen: {delete}, zusammen {Size(chosen.Sum(c => c.Size))}.")
             : T($"Funde: {_groups.Count}. Ausgewählt ist nichts.");
         if (_run.IsEnabled && Duplicates.WithoutSurvivor(_groups).Count > 0) _run.IsEnabled = false;
@@ -178,6 +245,8 @@ public sealed class DuplicateWindow : Window
     private async Task RunAsync()
     {
         var chosen = Duplicates.Chosen(_groups);
+        // Fehlt der Ordner noch, fragt das Programm gleich danach.
+        if (chosen.Any(c => c.Action == DuplicateAction.Move) && string.IsNullOrWhiteSpace(_target.Text)) await BrowseAsync();
         var target = (_target.Text ?? "").Trim().Trim('"');
         var (move, delete) = (chosen.Where(c => c.Action == DuplicateAction.Move).ToList(), chosen.Where(c => c.Action == DuplicateAction.Delete).ToList());
         if (move.Count > 0 && Duplicates.CheckTarget(target, _model.Settings) is { Length: > 0 } problem) { _status.Text = problem; _target.Focus(); return; }
@@ -186,7 +255,8 @@ public sealed class DuplicateWindow : Window
         var question = new List<string>();
         if (move.Count > 0) question.Add($"{T("Verschieben nach")} {target}: {move.Count}, {Size(move.Sum(c => c.Size))}" + "\n" + Names(move));
         if (delete.Count > 0) question.Add($"{T("Löschen")}: {delete.Count}, {Size(delete.Sum(c => c.Size))}" + "\n" + Names(delete) + "\n"
-                                           + (delete.All(c => SourceCleanup.HasRecycleBin(c.Item.Folder)) ? T("Sie kommen in den Papierkorb, solange er groß genug ist.") : T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg.")));
+                                           + (delete.Any(c => c.OnNetwork) ? T("Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.")
+                                               : delete.All(c => SourceCleanup.HasRecycleBin(c.Item.Folder)) ? T("Sie kommen in den Papierkorb, solange er groß genug ist.") : T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg.")));
         if (chosen.Where(c => c.Track != null && !Importer.IsLoose(c.Item.Album.Title)).Select(c => c.Item).Distinct().Count() is > 0 and var torn) question.Add(T($"Alben, denen danach einzelne Lieder fehlen: {torn}"));
         if (!await new AskWindow(T("Aufräumen") + "?", string.Join("\n\n", question), T("Aufräumen"), T("Abbrechen")).ShowDialog<bool>(this)) return;
 

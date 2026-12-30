@@ -1,4 +1,4 @@
-# PhonoCrate 0.28.0
+# PhonoCrate 0.29.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -56,7 +56,7 @@ Si le programme ne peut pas écrire, par exemple parce que le disque est plein, 
 
 ## Collection
 
-Les albums sont à gauche, l'album choisi avec sa pochette et ses titres est à droite, ou en dessous dans une fenêtre étroite. Les boutons du bas valent pour les albums sélectionnés ou, si tu sélectionnes des titres à droite, seulement pour ceux-ci. Tout ce qui concerne la collection entière se trouve sous **Autres actions** : Importer l'ancienne musique, Transférer vers le lecteur, Comparer les doublons, Compléter les pochettes, Exporter la liste.
+Les albums sont à gauche, l'album choisi avec sa pochette et ses titres est à droite, ou en dessous dans une fenêtre étroite. Les boutons du bas valent pour les albums sélectionnés ou, si tu sélectionnes des titres à droite, seulement pour ceux-ci. Tout ce qui concerne la collection entière se trouve sous **Autres actions** : Importer l'ancienne musique, Transférer vers le lecteur, Comparer les doublons, Compléter les pochettes, Exporter la liste. Au-dessus de la liste, tu choisis l'ordre : **Par artiste**, **Par titre d'album** ou **Par année**.
 
 Le bouton **Collection** montre tous les CD du dossier de la collection. La recherche trouve aussi des parties de mots dans le titre, l'artiste, l'album, le genre et l'année. Plusieurs mots affinent la recherche, les accents ne comptent pas. Tu peux aussi limiter les années et passer de **Albums** à **Titres seuls**. Le choix **Tous les CD** sous la recherche montre ce qui manque et pour combien de CD. Choisis une entrée pour n'afficher que ceux-là, **Tout sélectionner** puis **Modifier** les change en une fois :
 
@@ -79,6 +79,8 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 
 **Exporter la liste** enregistre toute la collection ou le résultat de la recherche en PDF à imprimer et à envoyer, ou en tableau (CSV) pour Excel. Tu choisis si seuls les albums ou aussi tous les titres y figurent, et si la qualité est indiquée. Les dossiers n'y sont que si tu coches la case : ils révèlent où se trouve ta musique, alors laisse-les de côté si tu transmets la liste.
 
+**Chercher une pochette :** si la pochette manque, **Chercher une pochette** et **Choisir une image du PC** apparaissent à côté de l'album choisi. La recherche montre des pochettes trouvées sur Internet pour l'artiste et l'album, aussi de différentes éditions. Si elle ne trouve rien, raccourcis le titre. L'image choisie va dans le dossier et dans les fichiers de musique, tout le reste ne change pas.
+
 **Compléter les pochettes :** la pochette est enregistrée dans chaque dossier d'album sous `cover.jpg` et `folder.jpg`, car les lecteurs cherchent des noms différents. Le bouton ajoute les fichiers manquants aux anciens albums et ne modifie pas ceux qui existent. Tu choisis les noms dans Réglages, Pochettes. Si une image téléchargée dépasse 600 Ko, le programme prend de lui-même la version plus petite.
 
 **CD en double :** si tu insères un CD déjà entièrement enregistré, tu entends un son d'avertissement et le programme indique où il se trouve. Il n'est pas relu. Pour le relire quand même, règle « Fichier déjà présent » sur « Remplacer » dans les réglages.
@@ -88,7 +90,9 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 **Comparer les doublons** dans la fenêtre **Collection** montre côte à côte les CD, albums et chansons présents plusieurs fois, avec le dossier, la taille, le format et la qualité. Quand la différence est nette, un conseil est indiqué. Rien n'est sélectionné : tu décides pour chaque version si elle reste, déménage ou est supprimée. Une version reste toujours dans la collection, et le programme vérifie d'abord qu'elle est bien là.
 
 - **Déplacer :** la version va dans un dossier de ton choix en dehors de la collection.
-- **Supprimer :** les fichiers vont dans la corbeille. Sur les clés USB, ils sont perdus définitivement. Sur les lecteurs réseau, on peut seulement déplacer.
+- **Supprimer :** les fichiers vont dans la corbeille. Sur les clés USB, ils sont perdus définitivement. Sur les lecteurs réseau, ils peuvent être perdus définitivement, sauf si le NAS a sa propre corbeille.
+
+**Versions :** si un album est présent plusieurs fois, **Comparer les versions** à côté ouvre seulement ses versions. **Suivre le conseil** garde la version conseillée et marque les autres à ranger : elles vont dans la corbeille, ou sont déplacées là où il n'y en a pas. Seul **Ranger** l'exécute, après une question.
 
 Une chanson présente sur un album et sur un best of ne compte pas comme doublon. Pour voir aussi ces chansons, coche **Montrer aussi les chansons présentes sur plusieurs albums, par exemple sur un best of**. Si tu en supprimes une, l'album n'est plus complet ; le programme le signale. Ce qui a été fait est noté sous `PhonoCrate-Protokolle`.
 

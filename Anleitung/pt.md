@@ -1,4 +1,4 @@
-# PhonoCrate 0.28.0
+# PhonoCrate 0.29.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -56,7 +56,7 @@ Se o programa não conseguir escrever, por exemplo porque o disco está cheio, o
 
 ## Coleção
 
-Os álbuns estão à esquerda; o álbum escolhido, com a capa e as faixas, está à direita, ou por baixo em janelas estreitas. Os botões em baixo aplicam-se aos álbuns marcados ou, se marcares faixas à direita, só a essas. Tudo o que diz respeito à coleção inteira está em **Mais ações**: Importar música antiga, Transferir para o leitor, Comparar duplicados, Acrescentar capas em falta, Exportar lista.
+Os álbuns estão à esquerda; o álbum escolhido, com a capa e as faixas, está à direita, ou por baixo em janelas estreitas. Os botões em baixo aplicam-se aos álbuns marcados ou, se marcares faixas à direita, só a essas. Tudo o que diz respeito à coleção inteira está em **Mais ações**: Importar música antiga, Transferir para o leitor, Comparar duplicados, Acrescentar capas em falta, Exportar lista. Por cima da lista escolhes a ordem: **Por artista**, **Por título do álbum** ou **Por ano**.
 
 O botão **Coleção** mostra todos os CD da pasta da coleção. A pesquisa também encontra partes de palavras em título, artista, álbum, género e ano. Várias palavras restringem mais o resultado, os acentos não contam. Também podes limitar os anos e alternar entre **Álbuns** e **Faixas individuais**. A lista **Todos os CD** por baixo da pesquisa mostra o que falta e em quantos CD. Escolhe uma entrada para veres só esses; com **Selecionar tudo** e **Editar** mudas todos de uma vez:
 
@@ -79,6 +79,8 @@ Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está 
 
 **Exportar lista** guarda toda a coleção ou o resultado da pesquisa como PDF para imprimir e enviar, ou como tabela (CSV) para o Excel. Escolhes se contém só os álbuns ou também todas as faixas, e se a qualidade é indicada. As pastas só aparecem se marcares a caixa: revelam onde está a tua música, por isso deixa-as de fora se passares a lista a outros.
 
+**Procurar capa:** se faltar a capa, ao lado do álbum escolhido aparecem **Procurar capa** e **Escolher imagem do PC**. A procura mostra capas da Internet para o artista e o álbum, também de edições diferentes. Se não encontrar nada, encurta o título. A imagem escolhida vai para a pasta e para os ficheiros de música, tudo o resto fica como está.
+
 **Acrescentar capas em falta:** a capa está em cada pasta de álbum como `cover.jpg` e `folder.jpg`, porque os leitores procuram nomes diferentes. O botão acrescenta os ficheiros em falta aos álbuns mais antigos e não altera os existentes. Os nomes escolhem-se em Definições, Capa. Se uma imagem transferida tiver mais de 600 KB, o programa usa por si a versão mais pequena.
 
 **CD repetidos:** se inserires um CD que já está guardado por completo, ouves um som de aviso e o programa diz-te onde está. Não volta a ser lido. Se mesmo assim o quiseres ler de novo, põe «O ficheiro já existe» em «Substituir» nas definições.
@@ -88,7 +90,9 @@ Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está 
 **Comparar duplicados** na janela **Coleção** mostra lado a lado os CD, álbuns e canções guardados mais do que uma vez, com pasta, tamanho, formato e qualidade. Quando há uma diferença clara, aparece uma recomendação. Não há nada selecionado: decides para cada versão se fica, muda de lugar ou é eliminada. Fica sempre uma versão na coleção, e o programa verifica antes se ela está mesmo lá.
 
 - **Mover:** a versão vai para uma pasta à tua escolha fora da coleção.
-- **Eliminar:** os ficheiros vão para a reciclagem. Em pens USB perdem-se para sempre. Em unidades de rede só dá para mover.
+- **Eliminar:** os ficheiros vão para a reciclagem. Em pens USB perdem-se para sempre. Em unidades de rede podem perder-se para sempre, a não ser que o NAS tenha a sua própria reciclagem.
+
+**Versões:** se um álbum estiver guardado mais do que uma vez, **Comparar versões** ao lado abre só as versões dele. **Aceitar a recomendação** mantém a versão recomendada e marca as outras para arrumar: vão para a reciclagem, ou são movidas onde não a há. Só **Arrumar** o executa, depois de te perguntar.
 
 Uma canção que está num álbum e num best of não conta como duplicada. Para ver também essas canções, marca **Mostrar também canções que estão em vários álbuns, por exemplo num best of**. Se eliminares uma, esse álbum deixa de estar completo; o programa avisa. O que foi feito fica registado em `PhonoCrate-Protokolle`.
 

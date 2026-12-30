@@ -4,7 +4,7 @@ PhonoCrate has no telemetry and shows no advertising. SPoA.app does not operate 
 
 For the functions below, PhonoCrate contacts third-party services. As with any internet connection, they can see your IP address.
 
-- MusicBrainz: ID and table of contents of the CD, or search terms such as artist and title, to find album data.
+- MusicBrainz: ID and table of contents of the CD, or search terms such as artist and title, to find album data and covers.
 - GnuDB: ID and table of contents of the CD and your e-mail address, to find album data. GnuDB is not contacted unless you enter an address.
 - Cover Art Archive (Internet Archive): ID of the album, to load the cover.
 - CUETools database: table of contents of the CD, to compare checksums.

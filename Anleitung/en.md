@@ -1,4 +1,4 @@
-# PhonoCrate 0.28.0
+# PhonoCrate 0.29.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -56,7 +56,7 @@ If the program cannot write, for example because the disk is full, the CD stays 
 
 ## Collection
 
-The albums are on the left, the chosen album with its cover and tracks is on the right, or below in narrow windows. The buttons at the bottom apply to the selected albums or, if you select tracks on the right, only to those. Everything that concerns the whole collection is under **More actions**: Import old music, Transfer to player, Compare duplicates, Add missing covers, Export list.
+The albums are on the left, the chosen album with its cover and tracks is on the right, or below in narrow windows. The buttons at the bottom apply to the selected albums or, if you select tracks on the right, only to those. Everything that concerns the whole collection is under **More actions**: Import old music, Transfer to player, Compare duplicates, Add missing covers, Export list. Above the list you choose the order: **By artist**, **By album title** or **By year**.
 
 The **Collection** button shows all CDs in the collection folder. The search also finds parts of words in title, artist, album, genre and year. Several words narrow it down further, accents do not matter. You can also set a range of years and switch between **Albums** and **Single tracks**. The **All CDs** list below the search shows what is missing and on how many CDs. Choose an entry to see only those, **Select all** and **Edit** changes them in one go:
 
@@ -79,6 +79,8 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 
 **Export list** saves the whole collection or the current search result as a PDF for printing and sending, or as a table (CSV) for Excel. You choose whether it holds only the albums or all tracks too, and whether the quality is included. The folders are included only if you tick the box: they reveal where your music is stored, so leave them out when you pass the list on.
 
+**Find cover:** If the cover is missing, **Find cover** and **Choose picture from PC** appear next to the selected album. The search shows covers from the Internet for the artist and album, including different editions. If it finds nothing, shorten the title. The chosen picture goes into the folder and the music files, everything else stays as it is.
+
 **Add missing covers:** The cover is stored in every album folder as `cover.jpg` and `folder.jpg`, because players look for different names. The button adds missing files to older albums and does not change existing ones. You can set the names under Settings, Cover. If a downloaded image is larger than 600 KB, the program takes the smaller version by itself.
 
 **Duplicate CDs:** If you insert a CD that is already completely saved, you hear a warning sound and the program tells you where it is. It is not read again. If you want to read it again anyway, set “File already exists” to “Overwrite” in the settings.
@@ -88,7 +90,9 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 **Compare duplicates** in the **Collection** window shows CDs, albums and songs that are stored more than once side by side, with folder, size, format and quality. Where there is a clear difference, there is a recommendation. Nothing is selected: you decide for each version whether it stays, moves or is deleted. One version always stays in the collection, and the program first checks that it is really there.
 
 - **Move:** The version goes to a folder of your choice outside the collection.
-- **Delete:** The files go to the recycle bin. On USB sticks they are gone for good. On network drives you can only move.
+- **Delete:** The files go to the recycle bin. On USB sticks they are gone for good. On network drives they may be gone for good, unless the NAS has its own recycle bin.
+
+**Copies:** If an album is stored more than once, **Compare copies** next to it opens only its copies. **Accept recommendation** keeps the recommended copy and marks the others for tidying up: they go to the recycle bin, or are moved where there is none. Only **Tidy up** carries it out, after asking you.
 
 A song that is on an album and on a best-of does not count as a duplicate. To see such songs too, tick **Also show songs that are on several albums, for example on a best-of**. If you delete one there, that album is no longer complete; the program points this out. What was done is recorded under `PhonoCrate-Protokolle`.
 

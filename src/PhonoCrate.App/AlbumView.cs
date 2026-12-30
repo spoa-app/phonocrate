@@ -92,6 +92,11 @@ public sealed class AlbumView : DockPanel
     private readonly TextBlock _artist = new() { TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBlock _facts = new() { Classes = { "hint" } };
     private readonly TextBlock _hints = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly Button _search = new() { Content = T("Cover suchen") };
+    private readonly Button _file = new() { Content = T("Bild vom PC wählen") };
+    private readonly Button _compare = new() { Content = T("Fassungen vergleichen") };
+    private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly WrapPanel _actions;
     private readonly Grid _head;
     private CollectionItem? _item;
     private string? _running;
@@ -104,7 +109,20 @@ public sealed class AlbumView : DockPanel
     {
         _model = model;
         _cover = new CoverBox(covers, Covers.Large) { VerticalAlignment = VerticalAlignment.Top };
-        var text = new StackPanel { Spacing = 4, Children = { _title, _artist, _facts, _hints } };
+        _actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 4, 0, 0), Children = { _search, _file, _compare } };
+        _search.Click += async (_, _) => { if (_item is { } i) await SetCoverAsync(i, await new CoverWindow(_model, i.Album).ShowDialog<Cover?>(Window)); };
+        _file.Click += async (_, _) =>
+        {
+            if (_item is not { } i) return;
+            var (cover, problem) = await CoverFile.ChooseAsync(Window);
+            if (problem != "") Say(problem);
+            await SetCoverAsync(i, cover);
+        };
+        _compare.Click += (_, _) => { if (_item != null) DuplicateWindow.Open(_model, (Window)Window.Owner!, _item); };
+        _cover.PictureKnown += known => (_search.IsVisible, _file.IsVisible) = (!known, !known);
+        Zugang.Meldung(_status);
+        Say("");
+        var text = new StackPanel { Spacing = 4, Children = { _title, _artist, _facts, _hints, _actions, _status } };
         Grid.SetColumn(text, 1);
         _head = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Margin = new Thickness(0, 0, 0, 8), Children = { _cover, text } };
         SetDock(_head, Dock.Top);
@@ -113,6 +131,24 @@ public sealed class AlbumView : DockPanel
         Children.AddRange([_head, Tracks]);
         Small = false;
     }
+
+    private Window Window => (Window)TopLevel.GetTopLevel(this)!;
+
+    private void Say(string text) => (_status.Text, _status.IsVisible) = (text, text != "");
+
+    /// <summary>Schreibt nur das Cover. Tags, Dateinamen und Ordner bleiben, wie sie sind.</summary>
+    private async Task SetCoverAsync(CollectionItem item, Cover? cover)
+    {
+        if (cover == null) return;
+        if (!_model.CanEdit) { Say(T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal.")); return; }
+        Say(T("Das Cover wird geladen …"));
+        var problems = await _model.EditAsync([new(item, item.Album)], cover, false, new Progress<int>());
+        // Gelang es, zeigt die Ansicht schon das neu eingelesene Album mit Bild.
+        Say(problems.FirstOrDefault() ?? "");
+    }
+
+    /// <summary>Nur bei erreichbarer Sammlung und ohne laufenden Vorgang.</summary>
+    public bool CanChange { set => _search.IsEnabled = _file.IsEnabled = value; }
 
     /// <summary>Unter der Liste der Alben ist weniger Platz.</summary>
     public bool Small { set => _cover.Edge = value ? 72 : 150; }
@@ -125,12 +161,16 @@ public sealed class AlbumView : DockPanel
         {
             _item = null;
             _title.Text = chosen.Count > 0 ? T($"{chosen.Count} CDs") : "";
-            (_artist.Text, _facts.Text, _hints.IsVisible, _cover.IsVisible, Tracks.IsVisible) = ("", "", false, false, false);
+            Say("");
+            (_actions.IsVisible, _artist.Text, _facts.Text, _hints.IsVisible, _cover.IsVisible, Tracks.IsVisible) = (false, "", "", false, false, false);
             Tracks.ItemsSource = All = [];
             return;
         }
         if (item == _item) return;
+        if (_item?.RecordPath != item.RecordPath) Say("");
         _item = item;
+        (_search.IsVisible, _file.IsVisible) = (item.LacksCover, item.LacksCover);
+        (_compare.IsVisible, _actions.IsVisible) = (item.Duplicate, true);
         (_cover.IsVisible, Tracks.IsVisible) = (true, true);
         var a = item.Album;
         _cover.Show(item);

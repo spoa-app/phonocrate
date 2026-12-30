@@ -4,7 +4,7 @@ PhonoCrate sammelt keine Nutzungsdaten und zeigt keine Werbung. SPoA.app betreib
 
 Für diese Funktionen fragt PhonoCrate fremde Dienste. Wie bei jeder Internetverbindung sehen sie deine IP-Adresse.
 
-- MusicBrainz: Kennung und Inhaltsverzeichnis der CD oder Suchbegriffe wie Künstler und Titel, um Titeldaten zu finden.
+- MusicBrainz: Kennung und Inhaltsverzeichnis der CD oder Suchbegriffe wie Künstler und Titel, um Titeldaten und Cover zu finden.
 - GnuDB: Kennung und Inhaltsverzeichnis der CD und deine E-Mail-Adresse, um Titeldaten zu finden. Ohne eingetragene Adresse wird GnuDB nicht gefragt.
 - Cover Art Archive (Internet Archive): Kennung des Albums, um das Cover zu laden.
 - CUETools-Datenbank: Inhaltsverzeichnis der CD, um Prüfsummen zu vergleichen.

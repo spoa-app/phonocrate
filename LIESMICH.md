@@ -1,4 +1,4 @@
-# PhonoCrate 0.28.0
+# PhonoCrate 0.29.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -56,7 +56,7 @@ Kann das Programm nicht schreiben, etwa weil die Festplatte voll ist, bleibt die
 
 ## Sammlung
 
-Links stehen die Alben, rechts das gewählte Album mit Cover und Titeln, in schmalen Fenstern darunter. Die Knöpfe unten gelten für die markierten Alben oder, wenn du rechts Titel markierst, nur für diese. Alles, was die ganze Sammlung betrifft, steht unter **Weitere Aktionen**: Alte Musik übernehmen, Auf Player übertragen, Doppelte vergleichen, Cover ergänzen, Liste exportieren.
+Links stehen die Alben, rechts das gewählte Album mit Cover und Titeln, in schmalen Fenstern darunter. Die Knöpfe unten gelten für die markierten Alben oder, wenn du rechts Titel markierst, nur für diese. Alles, was die ganze Sammlung betrifft, steht unter **Weitere Aktionen**: Alte Musik übernehmen, Auf Player übertragen, Doppelte vergleichen, Cover ergänzen, Liste exportieren. Über der Liste wählst du die Reihenfolge: **Nach Interpret**, **Nach Albumtitel** oder **Nach Jahr**.
 
 Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet auch Wortteile in Titel, Künstler, Album, Genre und Jahr. Mehrere Wörter grenzen weiter ein, Akzente spielen keine Rolle. Zusätzlich kannst du Jahre von bis angeben und zwischen **Alben** und **Einzelne Titel** umschalten. Die Auswahl **Alle CDs** unter der Suche zeigt, wo etwas fehlt und bei wie vielen CDs. Wähle einen Punkt, dann siehst du nur diese, **Alle markieren** und **Bearbeiten** ändert sie auf einmal:
 
@@ -79,6 +79,8 @@ Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt d
 
 **Liste exportieren** speichert die ganze Sammlung oder das aktuelle Suchergebnis als PDF zum Ausdrucken und Verschicken oder als Tabelle (CSV) für Excel. Du wählst, ob nur die Alben oder auch alle Titel darin stehen und ob die Qualität dabei ist. Die Ordner kommen nur mit, wenn du den Haken setzt: Sie verraten, wo deine Musik liegt, also lass sie weg, wenn du die Liste weitergibst.
 
+**Cover suchen:** Fehlt das Cover, stehen neben dem gewählten Album **Cover suchen** und **Bild vom PC wählen**. Die Suche zeigt Cover aus dem Internet zu Künstler und Album, auch von verschiedenen Ausgaben. Findet sie nichts, kürze den Titel. Das gewählte Bild kommt in den Ordner und in die Musikdateien, alles andere bleibt, wie es ist.
+
 **Cover ergänzen:** Das Cover liegt in jedem Albumordner als `cover.jpg` und `folder.jpg`, weil Player unterschiedliche Namen suchen. Der Knopf ergänzt fehlende Dateien bei älteren Alben und ändert keine vorhandenen. Die Namen stellst du unter Einstellungen, Cover, ein. Ist ein heruntergeladenes Bild größer als 600 KB, nimmt das Programm von selbst die kleinere Fassung.
 
 **Doppelte CDs:** Legst du eine CD ein, die schon vollständig gespeichert ist, kommt ein Warnton, und das Programm sagt dir, wo sie liegt. Sie wird nicht noch einmal gelesen. Willst du sie trotzdem neu einlesen, stell in den Einstellungen „Datei schon vorhanden“ auf „Überschreiben“.
@@ -88,7 +90,9 @@ Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt d
 **Doppelte vergleichen** im Fenster **Sammlung** zeigt mehrfach gespeicherte CDs, Alben und Lieder nebeneinander, mit Ordner, Größe, Format und Qualität. Wo es einen klaren Unterschied gibt, steht eine Empfehlung dabei. Ausgewählt ist nichts: Du legst für jede Fassung fest, ob sie bleibt, umzieht oder gelöscht wird. Eine Fassung bleibt immer in der Sammlung, und das Programm sieht vorher nach, ob sie wirklich da ist.
 
 - **Verschieben:** Die Fassung kommt in einen Ordner deiner Wahl außerhalb der Sammlung.
-- **Löschen:** Die Dateien kommen in den Papierkorb. Auf USB-Sticks sind sie endgültig weg. Auf Netzlaufwerken geht nur Verschieben.
+- **Löschen:** Die Dateien kommen in den Papierkorb. Auf USB-Sticks sind sie endgültig weg. Auf Netzlaufwerken sind sie möglicherweise endgültig weg, außer das NAS hat einen eigenen Papierkorb.
+
+**Fassungen:** Steht bei einem Album „Mehrfach vorhanden“, öffnet **Fassungen vergleichen** daneben nur dessen Fassungen. **Empfehlung übernehmen** behält die empfohlene Fassung und wählt die anderen zum Aufräumen aus: Sie kommen in den Papierkorb, oder sie ziehen um, wo es keinen gibt. Erst **Aufräumen** führt es aus, nach einer Rückfrage.
 
 Ein Lied, das auf einem Album und auf einem Best-of liegt, gilt nicht als doppelt. Willst du auch solche Lieder sehen, setz den Haken bei **Auch Lieder zeigen, die auf mehreren Alben liegen, etwa auf einem Best-of**. Löschst du dort eines, ist das Album danach nicht mehr vollständig; das Programm weist darauf hin. Was geschehen ist, steht unter `PhonoCrate-Protokolle`.
 

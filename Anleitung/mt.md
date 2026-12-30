@@ -1,4 +1,4 @@
-# PhonoCrate 0.28.0
+# PhonoCrate 0.29.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -56,7 +56,7 @@ Jekk il-programm ma jistax jikteb, pereżempju għax id-diska mimlija, is-CD jib
 
 ## Kollezzjoni
 
-L-albums qegħdin fuq ix-xellug, u l-album magħżul bil-qoxra u t-traċċi tiegħu fuq il-lemin, jew taħt fi twieqi dojoq. Il-buttuni t'isfel jgħoddu għall-albums magħżula jew, jekk tagħżel traċċi fuq il-lemin, għal dawk biss. Dak kollu li jikkonċerna l-kollezzjoni kollha qiegħed taħt **Aktar azzjonijiet**: Importa mużika antika, Ittrasferixxi għall-plejer, Qabbel id-doppji, Żid il-qxur neqsin, Esporta l-lista.
+L-albums qegħdin fuq ix-xellug, u l-album magħżul bil-qoxra u t-traċċi tiegħu fuq il-lemin, jew taħt fi twieqi dojoq. Il-buttuni t'isfel jgħoddu għall-albums magħżula jew, jekk tagħżel traċċi fuq il-lemin, għal dawk biss. Dak kollu li jikkonċerna l-kollezzjoni kollha qiegħed taħt **Aktar azzjonijiet**: Importa mużika antika, Ittrasferixxi għall-plejer, Qabbel id-doppji, Żid il-qxur neqsin, Esporta l-lista. Fuq il-lista tagħżel l-ordni: **Skont l-artist**, **Skont it-titlu tal-album** jew **Skont is-sena**.
 
 Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfittxija ssib ukoll partijiet minn kliem fit-titlu, l-artist, l-album, il-ġeneru u s-sena. Aktar kliem idejqu t-tfittxija, l-aċċenti ma jgħoddux. Tista' wkoll tillimita s-snin u taqleb bejn **Albums** u **Traċċi waħidhom**. Il-lista **Is-CDs kollha** taħt it-tfittxija turi x'hemm nieqes u f'kemm CDs. Agħżel waħda biex tara dawk biss, u b'**Agħżel kollox** u **Editja** tibdilhom f'daqqa:
 
@@ -79,6 +79,8 @@ Jekk il-fowlder tal-kollezzjoni ma jistax jintlaħaq, pereżempju għax in-NAS m
 
 **Esporta l-lista** jissejvja l-kollezzjoni kollha jew ir-riżultat tat-tiftixa bħala PDF biex tistampa u tibgħat, jew bħala tabella (CSV) għal Excel. Tagħżel jekk ikunx fiha l-albums biss jew it-traċċi kollha wkoll, u jekk tiġix indikata l-kwalità. Il-fowlders jidhru biss jekk timmarka l-kaxxa: jikxfu fejn tinsab il-mużika tiegħek, għalhekk ħallihom barra jekk tgħaddi l-lista lil ħaddieħor.
 
+**Fittex qoxra:** Jekk il-qoxra tkun nieqsa, ħdejn l-album magħżul jidhru **Fittex qoxra** u **Agħżel stampa mill-PC**. It-tiftix juri qxur mill-Internet għall-artist u l-album, anke ta' edizzjonijiet differenti. Jekk ma jsib xejn, qassar it-titlu. L-istampa magħżula tmur fil-fowlder u fil-fajls tal-mużika, il-bqija jibqa' kif inhu.
+
 **Żid il-qxur neqsin:** Il-qoxra tiġi ssejvjata f'kull fowlder ta' album bħala `cover.jpg` u `folder.jpg`, għax il-plejers ifittxu ismijiet differenti. Il-buttuna żżid il-fajls neqsin fl-albums qodma u ma tibdilx dawk li hemm. L-ismijiet tagħżilhom taħt Issettjar, Qxur. Jekk stampa mniżżla tkun akbar minn 600 KB, il-programm jieħu waħdu l-verżjoni iżgħar.
 
 **CDs doppji:** Jekk iddaħħal CD li diġà huwa ssejvjat kompletament, tisma' ħoss ta' twissija u l-programm jgħidlek fejn jinsab. Ma jerġax jinqara. Jekk trid taqrah xorta waħda, agħżel “Ikteb fuqu” għal “Jekk il-fajl diġà jeżisti” fl-issettjar.
@@ -88,7 +90,9 @@ Jekk il-fowlder tal-kollezzjoni ma jistax jintlaħaq, pereżempju għax in-NAS m
 **Qabbel id-doppji** fit-tieqa **Kollezzjoni** juri ħdejn xulxin CDs, albums u kanzunetti ssejvjati aktar minn darba, bil-fowlder, id-daqs, il-format u l-kwalità. Fejn hemm differenza ċara, tidher rakkomandazzjoni. Xejn mhu magħżul: int tiddeċiedi għal kull verżjoni jekk tibqax, tiċċaqlaqx jew titħassarx. Verżjoni waħda dejjem tibqa' fil-kollezzjoni, u l-programm l-ewwel jiċċekkja li tabilħaqq qiegħda hemm.
 
 - **Mexxi:** Il-verżjoni tmur f'fowlder li tagħżel int barra mill-kollezzjoni.
-- **Tħassir:** Il-fajls imorru fir-Recycle Bin. Fuq USB sticks jintilfu għal dejjem. Fuq drives tan-network tista' biss tmexxi.
+- **Tħassir:** Il-fajls imorru fir-Recycle Bin. Fuq USB sticks jintilfu għal dejjem. Fuq drives tan-netwerk jistgħu jintilfu għal dejjem, sakemm in-NAS ma jkollux Recycle Bin tiegħu.
+
+**Verżjonijiet:** Jekk album ikun issejvjat aktar minn darba, **Qabbel il-verżjonijiet** ħdejh jiftaħ il-verżjonijiet tiegħu biss. **Aċċetta r-rakkomandazzjoni** iżomm il-verżjoni rakkomandata u jimmarka l-oħrajn biex jiġu rranġati: imorru fir-Recycle Bin, jew jitmexxew fejn ma jkunx hemm. **Irranġa** biss iwettaq dan, wara li jistaqsik.
 
 Kanzunetta li tinsab f'album u f'best-of ma tgħoddx bħala doppja. Biex tara wkoll kanzunetti bħal dawn, immarka **Uri wkoll kanzunetti li jinsabu f'aktar minn album wieħed, pereżempju f'best-of**. Jekk tħassar waħda, dak l-album ma jibqax komplut; il-programm iwissik. Dak li sar jinkiteb taħt `PhonoCrate-Protokolle`.
 

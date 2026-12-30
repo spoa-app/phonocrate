@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.29.0 (30.12.2026)
+
+- Neu: Fehlt einem Album das Cover, stehen in der Sammlung direkt daneben „Cover suchen“ und „Bild vom PC wählen“. Die Suche zeigt mehrere Treffer aus dem Internet, du wählst einen aus.
+- Neu: Die Albumliste lässt sich nach Interpret, Albumtitel oder Jahr ordnen. Das Programm merkt sich die Wahl.
+- Verbessert: „Doppelte vergleichen“ steht sichtbar über der Liste. Bei einem doppelten Album öffnet „Fassungen vergleichen“ nur dessen Fassungen. Behalten, Verschieben und Löschen stehen offen zur Wahl, Empfehlungen übernimmst du mit einem Klick.
+- Neu: Doppelte lassen sich auch auf Netzlaufwerken löschen. Die Rückfrage weist darauf hin, dass sie danach möglicherweise endgültig weg sind.
+
 ## 0.28.0 (30.12.2026)
 
 - Neu: Zwei Bereiche mehr, „Naturgeräusche“ und „Geräusche & Effekte“. Das Programm erkennt sie am Genre und an eindeutigen Albumtiteln.
