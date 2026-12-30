@@ -104,6 +104,11 @@ Page custom DatenbankSeite DatenbankPruefen
   !insertmacro ${MACRO} zh SimpChinese
   !insertmacro ${MACRO} ko Korean
   !insertmacro ${MACRO} hi Hindi
+  !insertmacro ${MACRO} ru Russian
+  !insertmacro ${MACRO} fa Farsi
+  !insertmacro ${MACRO} vi Vietnamese
+  !insertmacro ${MACRO} id Indonesian
+  !insertmacro ${MACRO} fil Filipino
 !macroend
 
 !macro SPRACHE_LADEN KUERZEL NAME

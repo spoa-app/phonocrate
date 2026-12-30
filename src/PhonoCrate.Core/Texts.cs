@@ -27,6 +27,7 @@ public static partial class Texts
         ("rm", "Rumantsch"), ("gsw", "Schwiizerdütsch"),
         ("is", "Íslenska"), ("lb", "Lëtzebuergesch"), ("ca", "Català"), ("cy", "Cymraeg"), ("sq", "Shqip"), ("sr", "Српски"), ("mk", "Македонски"),
         ("zh", "简体中文"), ("ko", "한국어"), ("hi", "हिन्दी"),
+        ("ru", "Русский"), ("fa", "فارسی"), ("vi", "Tiếng Việt"), ("id", "Bahasa Indonesia"), ("fil", "Filipino"),
     ];
 
     private static readonly IReadOnlyDictionary<string, string> None = new Dictionary<string, string>();
@@ -40,7 +41,7 @@ public static partial class Texts
 
     public static string Language { get; private set; } = "de";
 
-    /// <summary>Ob die laufende Sprache von rechts nach links geschrieben wird. Das gilt auch für eine selbst ergänzte wie Persisch.</summary>
+    /// <summary>Ob die laufende Sprache von rechts nach links geschrieben wird. Das gilt auch für eine selbst ergänzte wie Urdu.</summary>
     public static bool RightToLeft { get; private set; }
 
     private static bool IsRightToLeft(string language)

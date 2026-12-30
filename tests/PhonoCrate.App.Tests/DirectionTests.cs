@@ -33,9 +33,12 @@ public partial class AccessTests
             title.Text = "ماذا الآن؟";
             Assert.Equal(FlowDirection.RightToLeft, Of(title));
             window.Close();
-            Texts.Use("he");
-            Assert.True(Texts.RightToLeft);
-            Assert.Contains($"\u2066{path}\u2069", Texts.T($"Sammlung: {path}"));
+            foreach (var language in new[] { "he", "fa" })
+            {
+                Texts.Use(language);
+                Assert.True(Texts.RightToLeft);
+                Assert.Contains($"\u2066{path}\u2069", Texts.T($"Sammlung: {path}"));
+            }
         }
         finally { Texts.Use("de"); }
         Assert.Equal("Sammlung: X", Texts.T($"Sammlung: {"X"}"));

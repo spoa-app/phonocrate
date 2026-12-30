@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.31.0 (30.12.2026)
+
+- Neu: Fünf weitere Sprachen für Programm und Setup: Russisch, Persisch (von rechts nach links), Vietnamesisch, Indonesisch und Philippinisch. Damit sind es 48 Sprachen.
+
 ## 0.30.0 (30.12.2026)
 
 - Neu: PhonoCrate gibt es auch auf Hebräisch, mit Fenstern, PDF-Liste und Setup von rechts nach links. Damit sind es 43 Sprachen.

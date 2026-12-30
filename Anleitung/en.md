@@ -1,4 +1,4 @@
-# PhonoCrate 0.30.0
+# PhonoCrate 0.31.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -19,7 +19,7 @@ Setup places PhonoCrate in `%LOCALAPPDATA%\Programs\PhonoCrate` for your Windows
 
 ## Language
 
-The program is available in 43 languages: all 24 official languages of the EU plus Romansh, Swiss German, Norwegian, Ukrainian, Turkish, Arabic, Hebrew, Japanese, Afrikaans, Icelandic, Luxembourgish, Catalan, Welsh, Albanian, Serbian, Macedonian, Chinese (simplified), Korean and Hindi. In Arabic the windows run from right to left. The setup suggests the language of Windows, and you can choose another one there. Without the setup, the program follows Windows; if that language is not available, it uses English. You can change it under Settings, Output, at the very top. The program then restarts.
+The program is available in 48 languages: all 24 official languages of the EU plus Romansh, Swiss German, Norwegian, Ukrainian, Turkish, Arabic, Hebrew, Japanese, Afrikaans, Icelandic, Luxembourgish, Catalan, Welsh, Albanian, Serbian, Macedonian, Chinese (simplified), Korean, Hindi, Russian, Persian, Vietnamese, Indonesian and Filipino. In Arabic, Hebrew and Persian the windows run from right to left. The setup suggests the language of Windows, and you can choose another one there. Without the setup, the program follows Windows; if that language is not available, it uses English. You can change it under Settings, Output, at the very top. The program then restarts.
 
 If a translation sounds wrong, you can improve it yourself: **Open language files** next to the language setting shows the folder for this, with a template of all texts and a short explanation. You can also add a new language there. This manual is available in English, German, French, Spanish, Italian, Portuguese and Maltese; in all other languages the English one opens. You will find it in the ZIP file and through Settings, Help and info, **Open manual**; the button shows it in the browser. “What is new?” is in German only. Placeholders such as `{titel}` and the folders “Alte Fassungen” (old versions) and “PhonoCrate-Protokolle” (logs) have the same names in every language, so that a collection still fits together after switching.
 
