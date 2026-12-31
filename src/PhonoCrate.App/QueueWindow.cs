@@ -149,7 +149,7 @@ public sealed class QueueWindow : Window
             _current = state.Current;
             var offset = _list.Scroll?.Offset;
             _list.ItemsSource = items;
-            foreach (var i in items.Where(chosen.Contains)) _list.SelectedItems!.Add(i);
+            _list.Choose(items.Where(chosen.Contains));
             if (moved && _current != null) _list.ScrollIntoView(_current); else if (offset is { } o) Avalonia.Threading.Dispatcher.UIThread.Post(() => { if (_list.Scroll is { } s) s.Offset = o; });
         }
         _status.Text = items.Length == 0 ? T("Die Warteschlange ist leer. Zieh aus der Sammlung Alben oder Titel hierher, oder markier sie dort und klick auf „Zur Warteschlange“.")
@@ -159,7 +159,7 @@ public sealed class QueueWindow : Window
 
     private void UpdateButtons()
     {
-        var count = _list.SelectedItems?.Count ?? 0;
+        var count = _list.Selection.Count;
         _play.IsEnabled = count == 1;
         _up.IsEnabled = _down.IsEnabled = _remove.IsEnabled = count > 0;
         _clear.IsEnabled = _list.ItemCount > 0;
@@ -167,7 +167,7 @@ public sealed class QueueWindow : Window
 
     private List<PlayItem> Selection()
     {
-        var chosen = _list.SelectedItems?.OfType<PlayItem>().ToHashSet() ?? [];
+        var chosen = _list.Chosen().OfType<PlayItem>().ToHashSet();
         return [.. _list.Items.OfType<PlayItem>().Where(chosen.Contains)];
     }
 
@@ -188,8 +188,7 @@ public sealed class QueueWindow : Window
     {
         change();
         Fill();
-        _list.SelectedItems!.Clear();
-        foreach (var i in chosen) _list.SelectedItems.Add(i);
+        _list.Choose(chosen);
         _list.ScrollIntoView(chosen[0]);
         _list.ContainerFromItem(chosen[0])?.Focus();
     }

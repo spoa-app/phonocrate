@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.33.1 (31.12.2026)
+
+- Behoben: In der Sammlung zeigte ein angeklicktes Album manchmal nur „2 CDs“ oder „3 CDs“ statt seiner Titel, und das blieb so bis zum Neustart. Es passierte, wenn sich die Sammlung genau während eines Klicks aktualisierte.
+
 ## 0.33.0 (31.12.2026)
 
 - Neu: Auto-DJ. Der Knopf mit dem Kopfhörer in der Abspielleiste schaltet ihn ein. Er sucht aus der Warteschlange das Stück mit dem passendsten Tempo, gleicht das Tempo an, ohne die Tonhöhe zu ändern, und mischt beide im Takt. Passt nichts, blendet er normal über. Was du selbst verschiebst, bleibt an seinem Platz.

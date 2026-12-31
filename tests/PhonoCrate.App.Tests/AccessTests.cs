@@ -529,6 +529,53 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         return true;
     }, CancellationToken.None);
 
+    /// <summary>Wird die Liste neu gefüllt, während die Maustaste gedrückt ist, zeigt jeder Klick danach weiter die Titel genau eines Albums.</summary>
+    [Fact]
+    public Task TitelBleibenBeimNeuFuellenSichtbar() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await StartAsync();
+        var model = (MainModel)main.DataContext!;
+        static T Field<T>(object o, string name) => (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(o)!;
+        var first = model.Collection!.Items[0];
+        var root = Path.Combine(_stage.Folder, "Musik", "Viele");
+        var paths = new List<string>();
+        for (var i = 0; i < 4; i++)
+        {
+            var folder = Directory.CreateDirectory(Path.Combine(root, $"{i}")).FullName;
+            foreach (var f in Directory.GetFiles(first.Folder)) File.Copy(f, Path.Combine(folder, Path.GetFileName(f)), true);
+            var record = AlbumRecord.Load(first.RecordPath);
+            record.Album.Title = $"Album {i}";
+            paths.Add(Path.Combine(folder, "cd-info.json"));
+            record.Save(paths[^1]);
+        }
+        await model.Collection.UpdateAsync(paths);
+        main.Show();
+        typeof(MainWindow).GetMethod("OpenCollection", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(main, [null, null]);
+        var window = Field<CollectionWindow>(main, "_collection");
+        await Task.Delay(300);
+        var (list, view) = (Field<ListBox>(window, "_list"), Field<AlbumView>(window, "_album"));
+        async Task Click(int row, bool refill)
+        {
+            var at = list.ContainerFromIndex(row)!.TranslatePoint(new Point(80, 20), window)!.Value;
+            window.MouseDown(at, MouseButton.Left);
+            if (refill) ((Action)typeof(MainModel).GetField("CollectionChanged", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!)();
+            window.MouseUp(at, MouseButton.Left);
+            await Task.Delay(100);
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Assert.Equal((1, 4, row), (list.Selection.Count, view.All.Count, list.SelectedIndex));
+        }
+        foreach (var refill in new[] { false, true })
+        {
+            list.SelectAll();
+            await Task.Delay(100);
+            for (var row = 2; row >= 0; row--) await Click(row, refill);
+            for (var row = 0; row < 3; row++) await Click(row, false);
+        }
+        window.Close();
+        Directory.Delete(root, true);
+        return true;
+    }, CancellationToken.None);
+
     /// <summary>So wie es Browser unter Windows liefern: als Datei ohne Pfad, als eingebettetes Bild oder nur als Adresse.</summary>
     [Fact]
     public Task BilderAusDemBrowserAblegen() => _stage.Session.Dispatch(async () =>

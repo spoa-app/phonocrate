@@ -107,7 +107,7 @@ public sealed class AlbumView : DockPanel
 
     public ListBox Tracks { get; } = new() { SelectionMode = SelectionMode.Multiple };
     public IReadOnlyList<AlbumTrack> All { get; private set; } = [];
-    public List<AlbumTrack> Selected => Tracks.SelectedItems is { Count: > 0 } chosen ? [.. All.Where(chosen.Contains)] : [];
+    public List<AlbumTrack> Selected => Tracks.Chosen() is { Count: > 0 } chosen ? [.. All.Where(chosen.Contains)] : [];
 
     public AlbumView(MainModel model, Covers covers)
     {

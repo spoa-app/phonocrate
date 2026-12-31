@@ -76,7 +76,7 @@ public sealed class CollectionWindow : Window
     /// <summary>Das gewählte Album mit seinen Titeln, rechts neben den Alben oder darunter.</summary>
     private readonly AlbumView _album;
     private readonly Grid _split;
-    private bool _filling;
+    private bool _filling, _held, _late;
     private string? _running;
 
     /// <summary>Eine Zeile: ein Album oder ein einzelner Titel daraus.</summary>
@@ -204,13 +204,17 @@ public sealed class CollectionWindow : Window
         Content = new DockPanel { Children = { bar, main } };
         Zugang.Reihenfolge(main, bar);
 
-        _model.CollectionChanged += Fill;
+        // Solange die Maustaste gedrückt ist, bleibt die Liste stehen. Sonst ginge der Klick ins Leere.
+        AddHandler(PointerPressedEvent, (_, _) => _held = true, Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+        AddHandler(PointerReleasedEvent, (_, _) => Release(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+        AddHandler(PointerCaptureLostEvent, (_, _) => Release(), Avalonia.Interactivity.RoutingStrategies.Tunnel | Avalonia.Interactivity.RoutingStrategies.Bubble, true);
+        _model.CollectionChanged += Refresh;
         _model.AreasChanged += ShowAreas;
         ShowAreas();
         _model.PropertyChanged += OnModelChanged;
         _model.PlayerChanged += ShowRunning;
         ShowRunning();
-        Closed += (_, _) => { _model.PlayerChanged -= ShowRunning; _model.AreasChanged -= ShowAreas; _model.CollectionChanged -= Fill; _model.PropertyChanged -= OnModelChanged; };
+        Closed += (_, _) => { _model.PlayerChanged -= ShowRunning; _model.AreasChanged -= ShowAreas; _model.CollectionChanged -= Refresh; _model.PropertyChanged -= OnModelChanged; };
         Opened += (_, _) =>
         {
             // Wie breit die Knöpfe sind, hängt von der Sprache ab.
@@ -340,7 +344,7 @@ public sealed class CollectionWindow : Window
     /// <summary>Die markierten Zeilen in der Reihenfolge der Liste.</summary>
     private List<Entry> ListSelection()
     {
-        var chosen = _list.SelectedItems?.OfType<Entry>().ToHashSet() ?? [];
+        var chosen = _list.Chosen().OfType<Entry>().ToHashSet();
         return (_list.ItemsSource as IEnumerable<Entry> ?? []).Where(chosen.Contains).ToList();
     }
 
@@ -367,6 +371,20 @@ public sealed class CollectionWindow : Window
         var items = chosen.Select(e => e.Item).DistinctBy(i => i.RecordPath, StringComparer.OrdinalIgnoreCase).ToList();
         var tracks = chosen[0].Track == null ? null : chosen.Select(e => (e.Item.RecordPath, e.Track!.Number)).ToHashSet();
         await new EditWindow(_model, items, tracks).ShowDialog(this);
+    }
+
+    /// <summary>Die Sammlung hat sich geändert, etwa weil das Programm sie beim Start noch durchsucht.</summary>
+    private void Refresh()
+    {
+        if (_held) _late = true;
+        else Fill();
+    }
+
+    private void Release()
+    {
+        _held = false;
+        // Erst wenn der Klick selbst verarbeitet ist.
+        if (_late) Avalonia.Threading.Dispatcher.UIThread.Post(() => { if (!_late || _held) return; _late = false; Fill(); });
     }
 
     private void Fill()
@@ -422,9 +440,9 @@ public sealed class CollectionWindow : Window
             count = shown.Count == collection.Items.Count ? all : T($"{shown.Count} von {all}");
         }
         _list.ItemsSource = shown;
-        foreach (var e in shown.Where(e => selected.Contains((e.Item.RecordPath, e.Track?.Number)))) _list.SelectedItems!.Add(e);
+        _list.Choose(shown.Where(e => selected.Contains((e.Item.RecordPath, e.Track?.Number))));
         // Beim Öffnen und nach einer Suche ist gleich ein Album zu sehen.
-        if (_view.SelectedIndex == 0 && _list.SelectedItems!.Count == 0 && shown.Count > 0) _list.SelectedIndex = 0;
+        if (_view.SelectedIndex == 0 && _list.Selection.Count == 0 && shown.Count > 0) _list.SelectedIndex = 0;
         _summary.Text = collection.Items.Count == 0 ? T($"In der Sammlung ist noch keine CD: {_model.Settings.EffectiveCollectionFolder}") : count + (collection.Offline ? T(". Der Ordner der Sammlung ist nicht erreichbar, das ist der letzte bekannte Stand.") : "") + (check > 0 && shown.Count > 0 ? $". {Checks[check].Advice}" : "");
         _all.IsEnabled = shown.Count > 0;
     }

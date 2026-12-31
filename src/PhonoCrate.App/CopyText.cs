@@ -14,7 +14,7 @@ public static class CopyText
     {
         async Task CopyAsync()
         {
-            if (list.SelectedItems is { Count: > 0 } items && TopLevel.GetTopLevel(list)?.Clipboard is { } clipboard) await clipboard.SetTextAsync(Texts.Plain(string.Join(Environment.NewLine, items.OfType<object>().Select(text))));
+            if (list.Chosen() is { Count: > 0 } items && TopLevel.GetTopLevel(list)?.Clipboard is { } clipboard) await clipboard.SetTextAsync(Texts.Plain(string.Join(Environment.NewLine, items.Select(text))));
         }
         var copy = new MenuItem { Header = T("Zeile kopieren") };
         copy.Click += async (_, _) => await CopyAsync();

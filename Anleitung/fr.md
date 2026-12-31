@@ -1,4 +1,4 @@
-# PhonoCrate 0.33.0
+# PhonoCrate 0.33.1
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 

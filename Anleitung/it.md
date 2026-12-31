@@ -1,4 +1,4 @@
-# PhonoCrate 0.33.0
+# PhonoCrate 0.33.1
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
