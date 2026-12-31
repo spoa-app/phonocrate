@@ -1,4 +1,4 @@
-# PhonoCrate 0.35.1
+# PhonoCrate 0.36.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -81,7 +81,7 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 
 **Chercher une pochette :** si la pochette manque, **Chercher une pochette** et **Choisir une image du PC** apparaissent à côté de l'album choisi. La recherche montre des pochettes trouvées sur Internet pour l'artiste et l'album, aussi de différentes éditions. Si elle ne trouve rien, raccourcis le titre. L'image choisie va dans le dossier et dans les fichiers de musique, tout le reste ne change pas. Si aucune ne convient, **Chercher des images sur Google** ouvre ton navigateur avec l'artiste et l'album. Fais-y un clic droit sur l'image, choisis « Copier l'image » et clique dans le programme sur **Coller une image** ou appuie sur Ctrl+V. Tu peux aussi glisser dans la fenêtre l'image du navigateur ou un fichier image. Les images trouvées sur le web peuvent être protégées par le droit d'auteur.
 
-**Unifier les noms :** si un artiste apparaît dans la collection tantôt comme « AC-DC », tantôt comme « ACDC », le programme le signale à côté de l'album. Le bouton montre les orthographes avec le nombre d'albums. Choisis la bonne ou saisis-en une autre, par exemple « AC/DC ». Un aperçu montre ensuite chaque modification, rien n'est écrit avant. Les fichiers et dossiers gardent leur nom, sauf si tu coches **Renommer fichiers et dossiers selon le modèle**. Tous les cas se trouvent sous **Autres actions**.
+**Unifier les noms :** si un artiste, un album ou un titre apparaît dans la collection sous différentes orthographes, comme « AC-DC » et « ACDC », le bouton **Orthographes** au-dessus de la liste indique le nombre de propositions. Tu y vois les orthographes avec la pochette et le nombre d'albums. Un clic fixe la bonne, ou tu en saisis une autre, par exemple « AC/DC ». En cas de doute, c'est la pochette qui compte. **Vérifier sur Internet** interroge MusicBrainz et Wikidata. Le programme unifie ensuite tous les albums en arrière-plan, et l'orthographe vaut aussi pour les nouveaux CD et la musique importée. Sous **Fixées**, tu la modifies ou la supprimes et tu annules les modifications. La fréquence de recherche de nouvelles différences se règle sous Réglages, Données, à **Vérifier les orthographes**, y compris « Jamais ». De lui-même, le programme ne change que ce que tu as fixé. Les fichiers et dossiers gardent leur nom, sauf si tu coches **Renommer fichiers et dossiers selon le modèle**.
 
 **Dossier :** le dossier où se trouvent les fichiers est indiqué avec l'album choisi. Un clic l'ouvre.
 
@@ -306,7 +306,7 @@ Les DVD bonus ne sont pas comptés. Si le numéro du CD manque dans les données
 
 ## D'où viennent les données
 
-- MusicBrainz pour les titres, Cover Art Archive pour les pochettes : activés, gratuits, sans compte.
+- MusicBrainz pour les titres, Cover Art Archive pour les pochettes : activés, gratuits, sans compte. Wikidata uniquement quand tu vérifies une orthographe.
 - GnuDB, le successeur de freedb : interrogé quand MusicBrainz n'est pas sûr. Le service exige une adresse e-mail. Saisis-la dans Réglages, Données, sinon il est ignoré.
 - Base de données CUETools pour comparer les sommes de contrôle : activée, sans compte. Seule la table des matières du CD est transmise.
 

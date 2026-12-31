@@ -1,4 +1,4 @@
-# PhonoCrate 0.35.1
+# PhonoCrate 0.36.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -81,7 +81,7 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 
 **Find cover:** If the cover is missing, **Find cover** and **Choose picture from PC** appear next to the selected album. The search shows covers from the Internet for the artist and album, including different editions. If it finds nothing, shorten the title. The chosen picture goes into the folder and the music files, everything else stays as it is. If none fits, **Search images on Google** opens your browser with the artist and album. Right-click the image there, choose “Copy image” and click **Paste image** in the program or press Ctrl+V. You can also drag the image from the browser, or an image file, into the window. Images from the web may be protected by copyright.
 
-**Unify spellings:** If an artist appears in the collection sometimes as “AC-DC” and sometimes as “ACDC”, the program points this out next to the album. The button there shows the spellings with the number of albums. Choose the right one or type another, for example “AC/DC”. A preview then shows every change; nothing is written before that. Files and folders keep their names unless you tick **Rename files and folders by the pattern**. You find all cases at once under **More actions**.
+**Unify spellings:** If an artist, album or title appears in the collection in different spellings, such as “AC-DC” and “ACDC”, the button **Spellings** above the list shows the number of suggestions. There you see the spellings with the cover and the number of albums. One click sets the right one, or you type another, for example “AC/DC”. When in doubt, go by the cover. **Look it up online** asks MusicBrainz and Wikidata. The program then unifies all albums in the background, and the spelling also applies to new CDs and imported music. Under **Set** you change or delete it and undo the changes. How often the program looks for new differences is set under Settings, Track data, at **Check spellings**, including “Never”. On its own it only changes what you have set. Files and folders keep their names unless you tick **Rename files and folders by the pattern**.
 
 **Folder:** The folder that holds the files is shown with the selected album. A click opens it.
 
@@ -306,7 +306,7 @@ Bonus DVDs are not counted. If the CD number is missing in the track data, enter
 
 ## Where the data comes from
 
-- MusicBrainz for track data, Cover Art Archive for covers: turned on, free, no account needed.
+- MusicBrainz for track data, Cover Art Archive for covers: turned on, free, no account needed. Wikidata only when you look up a spelling.
 - GnuDB, the successor to freedb: asked when MusicBrainz is not certain. The service requires an e-mail address. Enter it under Settings, Track data, otherwise it is skipped.
 - CUETools database for comparing checksums: turned on, no account needed. Only the table of contents of the CD is sent.
 

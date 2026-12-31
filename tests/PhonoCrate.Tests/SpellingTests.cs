@@ -1,0 +1,159 @@
+using PhonoCrate.Core;
+
+namespace PhonoCrate.Tests;
+
+public sealed class SpellingTests : IDisposable
+{
+    private readonly string _dir = Directory.CreateTempSubdirectory("phonocrate-schreibweise").FullName;
+    public void Dispose() => Directory.Delete(_dir, true);
+    private string BookPath => Path.Combine(_dir, "..", Path.GetFileName(_dir) + "-schreibweisen.json");
+    private SpellingBook Book() => new(BookPath);
+
+    private CollectionItem Album(string artist, string title, int disc = 1, params string[] tracks)
+    {
+        var record = new AlbumRecord
+        {
+            MusicBrainzDiscId = Guid.NewGuid().ToString(), LeadOut = 90000,
+            Tracks = [.. Enumerable.Range(1, Math.Max(1, tracks.Length)).Select(n => new RecordedTrack { Number = n, Offset = 150 + n * 9000 })],
+            Album = new() { Artist = artist, Title = title, Year = "2002", DiscNumber = disc, DiscCount = 2, Tracks = [.. tracks.Select((t, n) => new TrackInfo { Number = n + 1, Title = t, Artist = artist })] },
+        };
+        var folder = Directory.CreateDirectory(Path.Combine(_dir, Guid.NewGuid().ToString("N"))).FullName;
+        record.Save(Path.Combine(folder, "cd-info.json"));
+        return CollectionItem.Read(Path.Combine(folder, "cd-info.json"))!;
+    }
+
+    private List<SpellingProposal> Find() => SpellingProposal.Find(Collection.Scan(_dir).Items);
+
+    [Theory]
+    [InlineData("Don't Stop", "DONT STOP", true)]
+    [InlineData("Rock & Roll", "Rock and Roll", true)]
+    [InlineData("Song", "Song (Live)", false)]
+    [InlineData("Song", "Song (Remastered)", false)]
+    [InlineData("Teil 1", "Teil 2", false)]
+    [InlineData("1, 2", "12", false)]
+    [InlineData("C", "C#", false)]
+    [InlineData("A", "A+", false)]
+    [InlineData("Hits", "Hits (Deluxe Edition)", false)]
+    public void GleicheTitel(string a, string b, bool same) => Assert.Equal(same, SpellingBook.TitleKey(a) == SpellingBook.TitleKey(b));
+
+    [Fact]
+    public void ZweiCdsEinesAlbumsMitVerschiedenenTiteln()
+    {
+        Album("Aerosmith", "O, Yeah! Ultimate Aerosmith Hits", 2, "Eins");
+        Album("Aerosmith", "Oh Yeah! Ultimate Aerosmith Hits", 1, "Zwei");
+        Album("Aerosmith", "Live!", 1, "Drei");
+        var p = Assert.Single(Find());
+        Assert.Equal((SpellingKind.Album, "Aerosmith", 2), (p.Kind, p.Artist, p.Names.Count));
+        var book = Book();
+        Assert.False(book.Settled(p));
+        book.Set(p, "O, Yeah! Ultimate Aerosmith Hits");
+        // Gilt auch nach einem Neustart und für ein neues Album, das noch einmal anders heißt.
+        book = Book();
+        Assert.True(book.Settled(p));
+        var fresh = new AlbumInfo { Artist = "AEROSMITH", Title = "oh yeah ultimate aerosmith hits" };
+        Assert.Equal("O, Yeah! Ultimate Aerosmith Hits", book.Apply(fresh).Album.Title);
+        // Bei einer anderen Band bleibt derselbe Titel unberührt.
+        var other = new AlbumInfo { Artist = "Queen", Title = "Oh Yeah! Ultimate Aerosmith Hits" };
+        Assert.Same(other, book.Apply(other).Album);
+    }
+
+    [Fact]
+    public void KünstlerWerdenAuchBeiTitelnAngeglichenUndLassenSichZurücknehmen()
+    {
+        var one = Album("AC-DC", "Power", 1, "Thunderstruck");
+        Album("ACDC", "Live", 1, "Thunder Struck", "Hells Bells");
+        var found = Find();
+        Assert.Equal([SpellingKind.Artist, SpellingKind.Track], found.Select(p => p.Kind));
+        var book = Book();
+        var artist = book.Set(found[0], "AC/DC");
+        var title = book.Set(found[1], "Thunderstruck");
+        var (album, changes) = book.Apply(one.Album);
+        Assert.Equal(("AC/DC", "AC/DC", "Thunderstruck"), (album.Artist, album.Tracks[0].Artist, album.Tracks[0].Title));
+        Assert.Equal([SpellingField.Artist, SpellingField.TrackArtist], changes.Select(c => c.Field));
+        Assert.Empty(book.Apply(album).Changes);
+        Assert.Equal("AC-DC", one.Album.Artist);
+
+        book.Log(one.RecordPath, changes);
+        book.Moved(one.RecordPath, "/neu/cd-info.json");
+        Assert.Equal((1, 0), (book.Changed(artist), book.Changed(title)));
+        // Später noch einmal anders festgelegt.
+        book.Change(artist, "Ac/Dc");
+        var again = book.Apply(album);
+        book.Log("/neu/cd-info.json", again.Changes);
+        Assert.Equal("Thunderstruck", book.Apply(new() { Artist = "ACDC", Title = "x", Tracks = [new() { Number = 1, Title = "THUNDERSTRUCK" }] }).Album.Tracks[0].Title);
+        book.Remove(artist, true);
+        book = Book();
+        Assert.True(book.Restoring("/neu/cd-info.json"));
+        var back = book.Restored("/neu/cd-info.json", again.Album)!;
+        Assert.Equal(("AC-DC", "AC-DC"), (back.Artist, back.Tracks[0].Artist));
+        // Was inzwischen von Hand geändert wurde, bleibt.
+        Assert.Null(book.Restored("/neu/cd-info.json", new() { Artist = "Anders", Title = "Power", Tracks = [new() { Number = 1, Title = "x", Artist = "Anders" }] }));
+        book.RestoreDone("/neu/cd-info.json");
+        Assert.False(Book().Restoring("/neu/cd-info.json"));
+        Assert.Equal("Thunderstruck", Assert.Single(Book().Rules).Name);
+    }
+
+    [Fact]
+    public void SoLassenGiltBisEtwasNeuesDazukommt()
+    {
+        Album("Sting", "Eins", 1, "a");
+        Album("STING", "Zwei", 1, "b");
+        var book = Book();
+        book.Set(Assert.Single(Find()), null);
+        Assert.True(book.Settled(Assert.Single(Find())));
+        Assert.Empty(book.Apply(new() { Artist = "STING", Title = "x" }).Changes);
+        Album("sting", "Drei", 1, "c");
+        var p = Assert.Single(Find());
+        Assert.False(book.Settled(p));
+        book.Set(p, "Sting");
+        Assert.True(book.Settled(p));
+        Assert.Equal("Sting", Assert.Single(book.Rules).Name);
+    }
+
+    [Fact]
+    public void EineBeschädigteDateiWirdBeiseitegelegt()
+    {
+        File.WriteAllText(BookPath, "{ kaputt");
+        Assert.Empty(Book().Rules);
+        Assert.True(File.Exists(BookPath + ".defekt"));
+    }
+
+    [Fact]
+    public void DerRhythmusBestimmtDiePrüfung()
+    {
+        var now = new DateTime(2026, 12, 31);
+        Assert.True(new Settings().SpellingCheckDue(now));
+        Assert.False(new Settings { SpellingRhythm = SpellingRhythm.Off }.SpellingCheckDue(now));
+        foreach (var (rhythm, days) in new[] { (SpellingRhythm.Daily, 1), (SpellingRhythm.Weekly, 7), (SpellingRhythm.Monthly, 31) })
+        {
+            Assert.False(new Settings { SpellingRhythm = rhythm, LastSpellingCheck = now.AddDays(-days * 0.9) }.SpellingCheckDue(now));
+            Assert.True(new Settings { SpellingRhythm = rhythm, LastSpellingCheck = now.AddDays(-days) }.SpellingCheckDue(now));
+        }
+    }
+
+    [Fact]
+    public async Task NachsehenNimmtNurPassendeNamenUndSchicktKeineMailAnWikidata()
+    {
+        Album("Aerosmith", "O, Yeah! Ultimate Aerosmith Hits", 2, "Eins");
+        Album("Aerosmith", "Oh Yeah! Ultimate Aerosmith Hits", 1, "Zwei");
+        var server = new Answers();
+        var online = new OnlineData(OnlineData.CreateClient(server), () => new Settings { ContactEmail = "a@example.com" });
+        var problems = new List<string>();
+        var found = await online.FindSpellingsAsync(Assert.Single(Find()), problems);
+        Assert.Empty(problems);
+        Assert.Equal([("MusicBrainz", "O, Yeah! Ultimate Aerosmith Hits"), ("Wikidata", "O, Yeah! Ultimate Aerosmith Hits")], found);
+        Assert.All(server.Seen, r => Assert.Equal(r.Host != "www.wikidata.org", r.Agent.Contains("a@example.com")));
+    }
+
+    private sealed class Answers : HttpMessageHandler
+    {
+        public List<(string Host, string Agent)> Seen { get; } = [];
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage r, CancellationToken ct)
+        {
+            Seen.Add((r.RequestUri!.Host, string.Join(" ", r.Headers.GetValues("User-Agent"))));
+            return Task.FromResult(new HttpResponseMessage { Content = new StringContent(r.RequestUri.Host == "www.wikidata.org"
+                ? """{"query":{"pages":{"1":{"index":2,"entityterms":{"label":["O, Yeah! Ultimate Aerosmith Hits"]}},"2":{"index":1,"entityterms":{"label":["Aerosmith"]}},"3":{"index":3}}}}"""
+                : """{"release-groups":[{"title":"Big Ones"},{"title":"O, Yeah! Ultimate Aerosmith Hits"}]}""") });
+        }
+    }
+}

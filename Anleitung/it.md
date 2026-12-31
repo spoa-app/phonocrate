@@ -1,4 +1,4 @@
-# PhonoCrate 0.35.1
+# PhonoCrate 0.36.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -81,7 +81,7 @@ Se la cartella della raccolta non è raggiungibile, per esempio perché il NAS �
 
 **Cerca copertina:** se manca la copertina, accanto all'album scelto compaiono **Cerca copertina** e **Scegli immagine dal PC**. La ricerca mostra copertine da Internet per l'artista e l'album, anche di edizioni diverse. Se non trova nulla, accorcia il titolo. L'immagine scelta va nella cartella e nei file musicali, tutto il resto non cambia. Se nessuna va bene, **Cerca immagini su Google** apre il browser con artista e album. Lì fai clic destro sull'immagine, scegli «Copia immagine» e fai clic nel programma su **Incolla immagine** oppure premi Ctrl+V. Puoi anche trascinare nella finestra l'immagine dal browser o un file immagine. Le immagini della rete possono essere protette dal diritto d'autore.
 
-**Unifica le grafie:** se un artista compare nella raccolta a volte come «AC-DC» e a volte come «ACDC», il programma lo segnala accanto all'album. Il pulsante mostra le grafie con il numero di album. Scegli quella giusta o scrivine un'altra, per esempio «AC/DC». Poi un'anteprima mostra ogni modifica; prima non viene scritto nulla. File e cartelle mantengono il nome, a meno che tu non spunti **Rinomina file e cartelle secondo lo schema**. Tutti i casi insieme sono in **Altre azioni**.
+**Unifica le grafie:** se un artista, un album o un titolo compare nella raccolta con grafie diverse, come «AC-DC» e «ACDC», il pulsante **Grafie** sopra l'elenco mostra il numero di proposte. Lì vedi le grafie con la copertina e il numero di album. Un clic fissa quella giusta, oppure ne scrivi un'altra, per esempio «AC/DC». Nel dubbio vale ciò che c'è scritto sulla copertina. **Controlla su internet** chiede a MusicBrainz e Wikidata. Poi il programma unifica tutti gli album in background, e la grafia vale anche per i nuovi CD e la musica importata. In **Fissate** la modifichi o la elimini e annulli le modifiche. Ogni quanto il programma cerca nuove differenze si imposta in Impostazioni, Dati dei titoli, alla voce **Controlla le grafie**, anche «Mai». Da solo cambia soltanto ciò che hai fissato. File e cartelle mantengono il nome, a meno che tu non spunti **Rinomina file e cartelle secondo lo schema**.
 
 **Cartella:** accanto all'album scelto c'è la cartella in cui si trovano i file. Un clic la apre.
 
@@ -306,7 +306,7 @@ I DVD bonus non contano. Se nei dati manca il numero del CD, scrivilo nella fine
 
 ## Da dove vengono i dati
 
-- MusicBrainz per i dati dei titoli, Cover Art Archive per le copertine: attivi, gratuiti, senza registrazione.
+- MusicBrainz per i dati dei titoli, Cover Art Archive per le copertine: attivi, gratuiti, senza registrazione. Wikidata solo quando controlli una grafia.
 - GnuDB, il successore di freedb: viene consultato quando MusicBrainz non è sicuro. Il servizio richiede un indirizzo e-mail. Scrivilo in Impostazioni, Dati dei titoli, altrimenti viene saltato.
 - Database CUETools per confrontare i checksum: attivo, senza registrazione. Viene trasmesso solo l'indice del CD.
 

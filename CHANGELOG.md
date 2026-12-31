@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.36.0 (31.12.2026)
+
+- Neu: Schreibweisen von Künstlern, Alben und Titeln lassen sich festlegen. Der Knopf „Schreibweisen“ in der Sammlung zeigt Unterschiede mit Cover, etwa „O, Yeah!“ und „Oh Yeah!“ bei zwei CDs desselben Albums. Ein Klick legt die richtige fest, das Programm gleicht dann alle Alben im Hintergrund an.
+- Neu: Festgelegte Schreibweisen gelten auch für neue CDs und beim Übernehmen alter Musik. Du kannst sie ändern, löschen und die Änderungen zurücknehmen.
+- Neu: Das Programm sucht regelmäßig nach neuen Unterschieden. Den Abstand stellst du unter Einstellungen, Titeldaten, ein, auch „Nie“. Von selbst ändert es nur, was du festgelegt hast.
+- Neu: „Im Internet nachsehen“ fragt MusicBrainz und Wikidata, wie ein Name geschrieben wird, nur auf Klick.
+
 ## 0.35.1 (31.12.2026)
 
 Diese Version schützt deine Musik besser. Bitte aktualisiere.

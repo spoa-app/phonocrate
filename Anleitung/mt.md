@@ -1,4 +1,4 @@
-# PhonoCrate 0.35.1
+# PhonoCrate 0.36.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -81,7 +81,7 @@ Jekk il-fowlder tal-kollezzjoni ma jistax jintlaħaq, pereżempju għax in-NAS m
 
 **Fittex qoxra:** Jekk il-qoxra tkun nieqsa, ħdejn l-album magħżul jidhru **Fittex qoxra** u **Agħżel stampa mill-PC**. It-tiftix juri qxur mill-Internet għall-artist u l-album, anke ta' edizzjonijiet differenti. Jekk ma jsib xejn, qassar it-titlu. L-istampa magħżula tmur fil-fowlder u fil-fajls tal-mużika, il-bqija jibqa' kif inhu. Jekk l-ebda waħda ma tkun tajba, **Fittex stampi fuq Google** jiftaħ il-browser tiegħek bl-artist u l-album. Hemm ikklikkja bil-lemin fuq l-istampa, agħżel “Ikkopja l-istampa” u kklikkja fil-programm fuq **Waħħal stampa** jew agħfas Ctrl+V. Tista' wkoll tkaxkar l-istampa mill-browser, jew fajl ta' stampa, fit-tieqa. Stampi mill-web jistgħu jkunu protetti bid-drittijiet tal-awtur.
 
-**Għaqqad il-kitbiet:** Jekk artist jidher fil-kollezzjoni xi drabi bħala “AC-DC” u xi drabi bħala “ACDC”, il-programm jinnota dan ħdejn l-album. Il-buttuna turi l-kitbiet bin-numru ta' albums. Agħżel dik it-tajba jew ikteb oħra, pereżempju “AC/DC”. Imbagħad previżjoni turi kull bidla; qabel ma jinkiteb xejn. Il-fajls u l-fowlders iżommu isimhom, sakemm ma timmarkax **Semmi mill-ġdid il-fajls u l-fowlders skont il-mudell**. Il-każijiet kollha f'daqqa ssibhom taħt **Aktar azzjonijiet**.
+**Għaqqad il-kitbiet:** Jekk artist, album jew titlu jidher fil-kollezzjoni b'kitbiet differenti, bħal “AC-DC” u “ACDC”, il-buttuna **Kitbiet tal-isem** fuq il-lista turi n-numru ta' suġġerimenti. Hemm tara l-kitbiet bil-qoxra u n-numru ta' albums. Klikk waħda tistabbilixxi dik it-tajba, jew tikteb oħra, pereżempju “AC/DC”. F'każ ta' dubju jgħodd dak li hemm fuq il-qoxra. **Fittex fuq l-internet** jistaqsi lil MusicBrainz u Wikidata. Imbagħad il-programm jgħaqqad l-albums kollha fl-isfond, u l-kitba tgħodd ukoll għal CDs ġodda u mużika meħuda. Taħt **Stabbiliti** tibdilha jew tħassarha u treġġa' lura l-bidliet. Kemm-il darba l-programm ifittex differenzi ġodda tissettjah taħt Issettjar, Dejta, f'**Iċċekkja l-kitbiet**, anke “Qatt”. Waħdu jibdel biss dak li stabbilixxejt int. Il-fajls u l-fowlders iżommu isimhom, sakemm ma timmarkax **Semmi mill-ġdid il-fajls u l-fowlders skont il-mudell**.
 
 **Fowlder:** Mal-album magħżul jidher il-fowlder fejn jinsabu l-fajls. Klikk tiftħu.
 
@@ -306,7 +306,7 @@ DVDs bonus ma jingħaddux. Jekk in-numru tas-CD ikun nieqes mid-dejta, iktbu fit
 
 ## Minn fejn tiġi d-dejta
 
-- MusicBrainz għad-dejta tat-traċċi, Cover Art Archive għall-qxur: mixgħulin, bla ħlas, mingħajr kont.
+- MusicBrainz għad-dejta tat-traċċi, Cover Art Archive għall-qxur: mixgħulin, bla ħlas, mingħajr kont. Wikidata biss meta tfittex kitba.
 - GnuDB, is-suċċessur ta' freedb: jiġi mfittex meta MusicBrainz ma jkunx ċert. Is-servizz jitlob indirizz tal-imejl. Iktbu taħt Issettjar, Dejta, inkella jinqabeż.
 - Id-database ta' CUETools biex jitqabblu ċ-checksums: mixgħula, mingħajr kont. Jintbagħat biss l-indiċi tas-CD.
 

@@ -194,6 +194,7 @@ public partial class SettingsWindow : Window
     {
         LanguageBox.SelectedIndex = Texts.Languages.ToList().FindIndex(l => l.Code == _settings.Language) + 1;
         Rhythm.SelectedIndex = (int)_settings.BackupRhythm;
+        Spelling.SelectedIndex = (int)_settings.SpellingRhythm;
         LastBackupText.Text = _settings.LastBackup is { } last ? T($"Letzte vollständige Sicherung: {last:dd.MM.yyyy, HH:mm} Uhr.") : T("Es ist noch keine vollständige Sicherung bekannt.");
         Mp3.SelectedIndex = (int)_settings.Mp3Mode;
         Bitrate.SelectedItem = _settings.Mp3Bitrate;
@@ -352,6 +353,7 @@ public partial class SettingsWindow : Window
             return;
         }
         _settings.BackupRhythm = (BackupRhythm)Rhythm.SelectedIndex;
+        _settings.SpellingRhythm = (SpellingRhythm)Spelling.SelectedIndex;
         _settings.Language = LanguageBox.SelectedIndex > 0 ? Texts.Languages[LanguageBox.SelectedIndex - 1].Code : "";
         try { if (AutostartBox.IsChecked == true != Autostart.Enabled) Autostart.Set(AutostartBox.IsChecked == true); }
         catch (Exception x) when (x is IOException or UnauthorizedAccessException or System.Security.SecurityException) { Problem.Text = T($"Autostart nicht geändert: {x.Message}"); return; }

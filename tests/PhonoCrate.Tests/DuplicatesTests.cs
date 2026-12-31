@@ -194,7 +194,7 @@ public class DuplicatesTests
     public void SchreibweisenDesselbenKünstlers(string a, string b, bool same) => Assert.Equal(same, Spellings.Key(a) == Spellings.Key(b));
 
     [Fact]
-    public void AndereSchreibweiseWirdGefundenUndAngeglichen()
+    public void AndereSchreibweiseWirdGefunden()
     {
         var one = Album("AC-DC/Live", "AC-DC", "Live!", ".flac", 0, Two);
         Album("ACDC/Live", "ACDC", "Live", ".flac", 0, Two);
@@ -203,13 +203,9 @@ public class DuplicatesTests
         // Auch beim Vergleich der Doppelten ist es dasselbe Album.
         Assert.Equal(2, Assert.Single(Find()).Copies.Count);
         var items = Collection.Scan(Root).Items;
-        var group = Assert.Single(Spellings.Find(items));
-        Assert.Equal([new("ACDC", 2, 0), new Spelling("AC-DC", 1, 0)], group.Names);
-        Assert.Equal(["ACDC", "ACDC", "AC-DC"], items.Where(i => i.OtherSpellings != null).Select(i => i.Album.Artist).OrderByDescending(a => a, StringComparer.Ordinal));
-        Assert.Empty(Spellings.Apply(items, new Dictionary<string, string>()));
-        var changes = Spellings.Apply(items, new Dictionary<string, string> { ["ACDC"] = "ACDC", ["AC-DC"] = "ACDC" });
-        Assert.Equal((one, "ACDC"), (Assert.Single(changes).Item.Folder, changes[0].New.Artist));
-        Assert.Equal(3, Spellings.Apply(items, new Dictionary<string, string> { ["ACDC"] = "AC/DC", ["AC-DC"] = "AC/DC" }).Count);
+        var found = Assert.Single(SpellingProposal.Find(items), p => p.Kind == SpellingKind.Artist);
+        Assert.Equal([("ACDC", 2), ("AC-DC", 1)], found.Names.Select(n => (n.Name, n.Albums)));
+        Assert.Equal(one, Assert.Single(found.Names[1].Items).Folder);
     }
 
     [Fact]

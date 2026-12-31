@@ -10,6 +10,8 @@ public enum ReadMode { Fast, Secure }
 /// <summary>Reihenfolge der Alben in der Sammlung.</summary>
 public enum AlbumOrder { Artist, Title, Year }
 
+public enum SpellingRhythm { Off, Daily, Weekly, Monthly }
+
 /// <summary>Alle Einstellungen. Wird als lesbare JSON-Datei gespeichert.</summary>
 public sealed class Settings
 {
@@ -108,6 +110,17 @@ public sealed class Settings
     public string PlayerFolder { get; set; } = "";
 
     public AlbumOrder AlbumOrder { get; set; }
+
+    // Schreibweisen
+    /// <summary>So oft wird die Sammlung geprüft.</summary>
+    public SpellingRhythm SpellingRhythm { get; set; } = SpellingRhythm.Weekly;
+    public DateTime? LastSpellingCheck { get; set; }
+    public bool SpellingCheckDue(DateTime now) => SpellingRhythm != SpellingRhythm.Off && (LastSpellingCheck is not { } last || last > now || now >= SpellingRhythm switch
+    {
+        SpellingRhythm.Daily => last.AddDays(1), SpellingRhythm.Weekly => last.AddDays(7), _ => last.AddMonths(1),
+    });
+    /// <summary>Beim Angleichen auch Dateien und Ordner nach dem Muster umbenennen.</summary>
+    public bool SpellingRename { get; set; }
 
     // Doppelte in der Sammlung
     /// <summary>Auch Lieder als doppelt zeigen, die auf mehreren Alben liegen, etwa auf einem Best-of.</summary>
@@ -286,6 +299,7 @@ public sealed class Settings
         Mp3VbrQuality = Math.Clamp(Mp3VbrQuality, 0, 9);
         Mp3Bitrate = Encoder.Bitrates.MinBy(b => Math.Abs(b - Mp3Bitrate));
         Id3Version = Id3Version == 4 ? 4 : 3;
+        if (!Enum.IsDefined(SpellingRhythm)) SpellingRhythm = SpellingRhythm.Weekly;
         if (!Enum.IsDefined(AlbumOrder)) AlbumOrder = AlbumOrder.Artist;
         CoverSize = CoverSize is 0 or 250 or 500 or 1200 ? CoverSize : 1200;
         BackupFromHour = Math.Clamp(BackupFromHour, 0, 23);

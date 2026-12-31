@@ -1,4 +1,4 @@
-# PhonoCrate 0.35.1
+# PhonoCrate 0.36.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -81,7 +81,7 @@ Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt d
 
 **Cover suchen:** Fehlt das Cover, stehen neben dem gewählten Album **Cover suchen** und **Bild vom PC wählen**. Die Suche zeigt Cover aus dem Internet zu Künstler und Album, auch von verschiedenen Ausgaben. Findet sie nichts, kürze den Titel. Das gewählte Bild kommt in den Ordner und in die Musikdateien, alles andere bleibt, wie es ist. Passt keines, öffnet **Bei Google Bilder suchen** deinen Browser mit Künstler und Album. Klick dort mit der rechten Maustaste auf das Bild, wähl „Bild kopieren“ und klick im Programm auf **Bild einfügen** oder drück Strg+V. Du kannst das Bild auch aus dem Browser oder als Datei ins Fenster ziehen. Bilder aus dem Netz können urheberrechtlich geschützt sein.
 
-**Schreibweisen angleichen:** Steht ein Künstler mal als „AC-DC“ und mal als „ACDC“ in der Sammlung, weist das Programm am Album darauf hin. Der Knopf daneben zeigt die Schreibweisen mit der Zahl der Alben. Du wählst die richtige oder tippst eine andere ein, zum Beispiel „AC/DC“. Danach zeigt eine Vorschau jede Änderung, vorher wird nichts geschrieben. Dateien und Ordner behalten ihre Namen, außer du setzt den Haken bei **Dateien und Ordner nach dem Muster umbenennen**. Alle Fälle auf einmal findest du unter **Weitere Aktionen**.
+**Schreibweisen angleichen:** Steht ein Künstler, Album oder Titel in verschiedenen Schreibweisen in der Sammlung, etwa „AC-DC“ und „ACDC“, zeigt der Knopf **Schreibweisen** über der Liste die Zahl der Vorschläge. Darin siehst du die Schreibweisen mit Cover und der Zahl der Alben. Ein Klick legt die richtige fest, oder du tippst eine andere ein, zum Beispiel „AC/DC“. Im Zweifel gilt, was auf dem Cover steht. **Im Internet nachsehen** fragt MusicBrainz und Wikidata. Das Programm gleicht dann alle Alben im Hintergrund an, und die Festlegung gilt auch für neue CDs und übernommene Musik. Unter **Festgelegt** änderst oder löschst du sie und nimmst die Änderungen zurück. Wie oft das Programm nach neuen Unterschieden sucht, stellst du unter Einstellungen, Titeldaten, bei **Schreibweisen prüfen** ein, auch „Nie“. Von selbst ändert es nur, was du festgelegt hast. Dateien und Ordner behalten ihre Namen, außer du setzt den Haken bei **Dateien und Ordner nach dem Muster umbenennen**.
 
 **Ordner:** Beim gewählten Album steht der Ordner, in dem die Dateien liegen. Ein Klick darauf öffnet ihn.
 
@@ -306,7 +306,7 @@ Bonus-DVDs zählen nicht mit. Fehlt die CD-Nummer in den Titeldaten, trag sie im
 
 ## Woher die Daten kommen
 
-- MusicBrainz für Titeldaten, Cover Art Archive für Cover: eingeschaltet, kostenlos, ohne Anmeldung.
+- MusicBrainz für Titeldaten, Cover Art Archive für Cover: eingeschaltet, kostenlos, ohne Anmeldung. Wikidata nur, wenn du nach einer Schreibweise fragst.
 - GnuDB, der Nachfolger von freedb: wird gefragt, wenn MusicBrainz unsicher ist. Der Dienst verlangt eine E-Mail-Adresse. Trag sie unter Einstellungen, Titeldaten, ein, sonst wird er übersprungen.
 - CUETools-Datenbank für den Vergleich der Prüfsummen: eingeschaltet, ohne Anmeldung. Übertragen wird nur das Inhaltsverzeichnis der CD.
 

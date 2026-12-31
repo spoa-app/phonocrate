@@ -17,8 +17,8 @@ public sealed class CollectionItem
     public IReadOnlySet<int> DuplicateTracks { get; internal set; } = Empty;
     internal static readonly IReadOnlySet<int> Empty = new HashSet<int>();
     public bool Duplicate => DuplicateAlbum || DuplicateTracks.Count > 0;
-    /// <summary>Wie ein Künstler dieses Albums anderswo in der Sammlung geschrieben ist. Null, wenn alles einheitlich ist.</summary>
-    public SpellingGroup? OtherSpellings { get; internal set; }
+    /// <summary>Künstler, Album und Titel, die auch anders geschrieben vorkommen und über die noch nicht entschieden ist.</summary>
+    public IReadOnlyList<SpellingProposal> OpenSpellings { get; set; } = [];
     /// <summary>Weitere Titel derselben CD im selben Ordner, die getrennt gespeichert sind.</summary>
     public IReadOnlyList<CollectionItem> OtherParts { get; internal set; } = [];
     /// <summary>Andere CDs dieses Albums, deren Albumtitel etwas anders geschrieben ist.</summary>
@@ -246,7 +246,6 @@ public sealed class Collection
 
     private void MarkDuplicates()
     {
-        Spellings.Mark(_items);
         AlbumSets.Mark(_items);
         foreach (var i in _items) (i.DuplicateAlbum, i.DuplicateTracks) = (false, CollectionItem.Empty);
         var albums = Duplicates.Albums(_items);
