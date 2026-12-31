@@ -222,8 +222,8 @@ public static partial class SourceCleanup
         var from = Marshal.StringToHGlobalUni(path + "\0");
         try
         {
-            // FO_DELETE mit Papierkorb, ohne Fenster und Rückfragen.
-            var o = new FileOperation { Function = 3, From = from, Flags = 0x0040 | 0x0010 | 0x0004 | 0x0400 };
+            // FO_DELETE mit Papierkorb, ohne Fenster. Passt eine Datei nicht hinein, fragt Windows vor dem endgültigen Löschen.
+            var o = new FileOperation { Function = 3, From = from, Flags = 0x0040 | 0x0010 | 0x0004 | 0x0400 | 0x4000 };
             return SHFileOperationW(ref o) == 0 && o.Aborted == 0 && !File.Exists(path);
         }
         finally { Marshal.FreeHGlobal(from); }

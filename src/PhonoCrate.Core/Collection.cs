@@ -66,7 +66,8 @@ public sealed class CollectionItem
                     ? true : HasEmbeddedCover(record.Tracks.SelectMany(t => t.Files).Where(present.Contains).Select(f => Path.Combine(Path.GetDirectoryName(recordPath)!, f)).FirstOrDefault()),
             };
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
+        // Was auch immer an einem Album nicht stimmt, darf die übrigen nicht verdecken.
+        catch (Exception) { return null; }
     }
 
     /// <summary>Gibt es den Titel verlustfrei, kommt es auf die Fassung daneben nicht an.</summary>
@@ -81,11 +82,7 @@ public sealed class CollectionItem
     private static bool? HasEmbeddedCover(string? file)
     {
         if (file == null) return false;
-        try
-        {
-            using var tags = TagLib.File.Create(file, "taglib/" + Path.GetExtension(file).TrimStart('.').ToLowerInvariant(), TagLib.ReadStyle.None);
-            return tags.Tag.Pictures.Length > 0;
-        }
+        try { return Tagger.Read(file, TagLib.ReadStyle.None, f => f.Tag.Pictures.Length > 0); }
         catch (Exception e) when (e is TagLib.CorruptFileException or TagLib.UnsupportedFormatException) { return false; }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
     }
@@ -101,8 +98,7 @@ public static class CoverFiles
     private static byte[]? Embedded(CollectionItem item)
     {
         if (item.Record.Tracks.SelectMany(t => t.Files).Select(f => Path.Combine(item.Folder, f)).FirstOrDefault(File.Exists) is not { } music) return null;
-        using var tags = TagLib.File.Create(music, "taglib/" + Path.GetExtension(music).TrimStart('.').ToLowerInvariant(), TagLib.ReadStyle.None);
-        return tags.Tag.Pictures.FirstOrDefault()?.Data.Data;
+        return Tagger.Read(music, TagLib.ReadStyle.None, f => f.Tag.Pictures.FirstOrDefault()?.Data.Data);
     }
 
     /// <summary>Das Bild eines Albums: aus dem Ordner, sonst aus der Musik. Null, wenn es keines gibt oder der Ordner nicht erreichbar ist.</summary>
@@ -148,6 +144,8 @@ public sealed class Collection
     private readonly CollectionDatabase _database;
     /// <summary>Der Zielordner war nicht erreichbar, gezeigt wird der letzte bekannte Stand.</summary>
     public bool Offline { get; }
+    /// <summary>Alben, deren Angaben beim letzten Durchsuchen beschädigt oder gesperrt waren.</summary>
+    public IReadOnlyList<string> Unreadable { get; private init; } = [];
 
     private Collection(List<CollectionItem> items, string root, CollectionDatabase database, bool offline)
     {
@@ -174,15 +172,17 @@ public sealed class Collection
             var found = Directory.EnumerateFiles(root, "cd-info*.json", options).AsParallel().Select(path =>
             {
                 var stamp = Stamp(path);
-                return known.TryGetValue(path, out var k) && k.Stamp == stamp ? (Stamp: stamp, k.Item, New: false) : (Stamp: stamp, Item: CollectionItem.Read(path), New: true);
-            }).Where(f => f.Item != null).ToList();
+                return known.TryGetValue(path, out var k) && k.Stamp == stamp ? (Path: path, Stamp: stamp, k.Item, New: false) : (Path: path, Stamp: stamp, Item: CollectionItem.Read(path), New: true);
+            }).ToList();
+            var unreadable = found.Where(f => f.Item == null).Select(f => f.Path).Order(StringComparer.CurrentCultureIgnoreCase).ToList();
+            found.RemoveAll(f => f.Item == null);
             var paths = found.Select(f => f.Item!.RecordPath).ToHashSet(StringComparer.OrdinalIgnoreCase);
             // Ein wackeliges Netzlaufwerk liefert manchmal nur einen Teil. Ein Album gilt erst als gelöscht, wenn seine Datei fehlt, der Ordner der Sammlung aber da ist.
             var missing = known.Keys.Where(p => !paths.Contains(p)).ToList();
             var gone = missing.Where(p => !File.Exists(p)).ToList();
             if (gone.Count > 0 && !Directory.Exists(root)) return Last();
             database.Save(root, found.Where(f => f.New).Select(f => (f.Stamp, f.Item!)), gone);
-            return new([.. found.Select(f => f.Item!), .. missing.Except(gone).Select(p => known[p].Item)], root, database, false);
+            return new([.. found.Select(f => f.Item!), .. missing.Except(gone).Select(p => known[p].Item)], root, database, false) { Unreadable = unreadable };
         }
         // Zum Beispiel ein Netzlaufwerk, das mitten im Durchsuchen verschwindet.
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or AggregateException) { return Last(); }

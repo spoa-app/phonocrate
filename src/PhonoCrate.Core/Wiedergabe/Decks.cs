@@ -240,7 +240,7 @@ public sealed class Decks : IDisposable
             wave.Complete = true;
         }
         catch (OperationCanceledException) { }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or DllNotFoundException)
+        catch (Exception e)
         {
             // Ist das Stück schon geladen, fehlen nur Tempo und Wellenform.
             lock (_gate) if (!ct.IsCancellationRequested) (d.Problem, d.Loading, d.Reading) = (e.Message, false, false);

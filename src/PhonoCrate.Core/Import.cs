@@ -237,10 +237,11 @@ public sealed partial class Importer(OnlineData online, Settings settings)
     internal static bool IsBelow(string path, string root) =>
         (Path.GetFullPath(path) + Path.DirectorySeparatorChar).StartsWith(root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
-    private static ImportTrack ReadTrack(string path)
+    private static ImportTrack ReadTrack(string path) => Tagger.Read(path, TagLib.ReadStyle.Average, file => ReadTrack(path, file));
+
+    private static ImportTrack ReadTrack(string path, TagLib.File file)
     {
         var extension = Path.GetExtension(path).ToLowerInvariant();
-        using var file = TagLib.File.Create(path, "taglib/" + extension[1..], TagLib.ReadStyle.Average);
         var tag = file.Tag;
         var properties = file.Properties ?? throw new IOException(T("Die Datei enthält keine lesbare Musik."));
         static string Clean(string? s, Regex? unknown = null) => (s ?? "").Replace('\0', ' ').Trim() is var x && unknown?.IsMatch(x) == true ? "" : x;
@@ -942,8 +943,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
     {
         try { (Converter ?? throw new IOException(T("Zum Umwandeln fehlt ffmpeg."))).Convert(t.Path, to, t.Bits is 0 ? 16 : t.Bits, settings, ct); }
         catch (System.ComponentModel.Win32Exception e) { throw new IOException(T($"ffmpeg lässt sich nicht starten: {e.Message}"), e); }
-        using var made = TagLib.File.Create(to, "taglib/" + t.TargetExtension[1..], TagLib.ReadStyle.Average);
-        var difference = Math.Abs((made.Properties.Duration - t.Length).TotalSeconds);
+        var difference = Math.Abs((Tagger.Read(to, TagLib.ReadStyle.Average, f => f.Properties.Duration, t.TargetExtension) - t.Length).TotalSeconds);
         if (difference > 2 + t.Length.TotalSeconds * 0.02) throw new IOException(T($"Nach dem Umwandeln von {Path.GetFileName(t.Path)} stimmt die Länge nicht."));
     }
 
@@ -994,8 +994,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
                        ?? (images.Count == 1 ? images[0] : null);
             if (file != null && OnlineData.ToCover(File.ReadAllBytes(file), T("alter Ordner")) is { } found) return found;
             if (a.Tracks.FirstOrDefault(t => t.HasPicture) is not { } track) return null;
-            using var tags = TagLib.File.Create(track.Path, "taglib/" + track.Extension[1..], TagLib.ReadStyle.None);
-            return tags.Tag.Pictures.FirstOrDefault() is { } p ? OnlineData.ToCover(p.Data.Data, T("alte Datei")) : null;
+            return Tagger.Read(track.Path, TagLib.ReadStyle.None, f => f.Tag.Pictures.FirstOrDefault() is { } p ? OnlineData.ToCover(p.Data.Data, T("alte Datei")) : null);
         }, ct);
         if (local != null || !settings.DownloadCover || a.Album.IsUnknown || (a.Album.ReleaseId == null && a.Album.ReleaseGroupId == null)) return local;
         return await online.FindCoverAsync(a.Album, new List<string>(), ct);

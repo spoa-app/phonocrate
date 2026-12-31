@@ -113,7 +113,7 @@ public sealed class LoudnessStore(string file)
     public void Add(string path, Loudness value, Beat? beat = null)
     {
         var info = new FileInfo(path);
-        if (!info.Exists) return;
+        if (!info.Exists || !double.IsFinite(value.Lufs) || !double.IsFinite(value.Peak)) return;
         lock (_lock)
         {
             Entries()[path] = new(info.Length, info.LastWriteTimeUtc.Ticks, Math.Round(value.Lufs, 2), Math.Round(value.Peak, 4), beat);
@@ -133,7 +133,7 @@ public sealed class LoudnessStore(string file)
                 _unsaved = 0;
             }
             // Dann wird beim nächsten Mal neu gemessen.
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException) { }
         }
     }
 }

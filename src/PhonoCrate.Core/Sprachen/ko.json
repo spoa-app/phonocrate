@@ -1126,6 +1126,8 @@
  "Deck {0}": "데크 {0}",
  "Kommt als Nächstes": "다음 곡",
  "Kommt an {0}. Stelle": "{0}번째로 재생",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "쓰는 동안 {0}의 음악이 바뀔 뻔했습니다. 파일은 그대로 유지됩니다.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0}은(는) 다른 폴더로 연결되는 링크입니다. 그곳에서는 아무것도 변경되지 않습니다.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "현재 버전 {0}. 새 버전은 Microsoft Store를 통해 제공됩니다.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "설정을 열 때 새 ffmpeg 찾기",
  "Autostart in den Windows-Einstellungen ändern": "Windows 설정에서 자동 시작 변경"

@@ -1126,6 +1126,8 @@
  "Deck {0}": "डेक {0}",
  "Kommt als Nächstes": "इसके बाद",
  "Kommt an {0}. Stelle": "क्रम में स्थान {0} पर",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "लिखते समय {0} का संगीत बदल जाता। फ़ाइल जैसी थी वैसी ही रहती है।",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} किसी दूसरे फ़ोल्डर का लिंक है। वहाँ कुछ नहीं बदला जाता।",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "आपका संस्करण {0} है। नए संस्करण Microsoft Store से आते हैं।",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "सेटिंग खोलने पर नया ffmpeg खोजें",
  "Autostart in den Windows-Einstellungen ändern": "स्वतः शुरू होना Windows सेटिंग में बदलें"

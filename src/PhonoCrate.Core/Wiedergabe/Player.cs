@@ -298,7 +298,7 @@ public sealed class Player : IDisposable
         {
             _wake.WaitOne(100);
             try { Turn(); }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException or OperationCanceledException) { }
+            catch (Exception) { }
         }
     }
 
@@ -381,7 +381,7 @@ public sealed class Player : IDisposable
             while (!voice.Ready && !voice.Failed) { ct.ThrowIfCancellationRequested(); Thread.Sleep(5); }
         }
         catch (OperationCanceledException) { voice?.Dispose(); return; }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or DllNotFoundException) { problem = e.Message; }
+        catch (Exception e) { problem = e.Message; }
         lock (_gate)
         {
             if (voice is { Failed: true }) { problem = voice.Problem; _gone.Add(voice); voice = null; }
@@ -524,7 +524,7 @@ public sealed class Player : IDisposable
                 _wake.Set();
             }
             catch (OperationCanceledException) { return; }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or DllNotFoundException) { item.Unmeasurable = true; }
+            catch (Exception) { item.Unmeasurable = true; }
         }
     }
 

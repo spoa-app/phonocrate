@@ -4,11 +4,26 @@ namespace PhonoCrate.Core;
 
 public static class Tagger
 {
+    /// <summary>Liest eine Musikdatei. Was TagLib an einer beschädigten Datei stört, kommt immer als CorruptFileException an.</summary>
+    /// <param name="extension">Bestimmt das Format, ohne Angabe die Endung der Datei.</param>
+    public static T Read<T>(string path, ReadStyle style, Func<TagLib.File, T> read, string? extension = null)
+    {
+        try
+        {
+            using var file = TagLib.File.Create(path, "taglib/" + (extension ?? Path.GetExtension(path)).TrimStart('.').ToLowerInvariant(), style);
+            return read(file);
+        }
+        catch (Exception e) when (e is not (IOException or UnauthorizedAccessException or CorruptFileException or UnsupportedFormatException)) { throw new CorruptFileException(e.Message, e); }
+    }
+
+    /// <summary>Wie Write für Dateien, die schon in der Sammlung liegen: Das Original bleibt heil, bis die neue Fassung geprüft daneben liegt.</summary>
+    public static void Update(string path, AlbumInfo album, TrackInfo track, Cover? cover, Settings s, Toc? toc, bool newComposer = false) =>
+        SafeFile.EditMusic(path, copy => Write(copy, Path.GetExtension(path).ToLowerInvariant(), album, track, cover, s, toc, newComposer));
+
     /// <param name="newComposer">Auch vorhandene Komponisten ersetzen, die je Titel verschieden sein können.</param>
     /// <param name="extension">Bestimmt das Format, denn path kann noch auf eine Zwischendatei zeigen.</param>
-    public static void Write(string path, string extension, AlbumInfo album, TrackInfo track, Cover? cover, Settings s, Toc? toc, bool newComposer = false)
+    public static void Write(string path, string extension, AlbumInfo album, TrackInfo track, Cover? cover, Settings s, Toc? toc, bool newComposer = false) => Read(path, ReadStyle.None, file =>
     {
-        using var file = TagLib.File.Create(path, "taglib/" + extension.TrimStart('.'), ReadStyle.None);
         if (extension == ".mp3")
         {
             var id3 = (TagLib.Id3v2.Tag)file.GetTag(TagTypes.Id3v2, true);
@@ -34,7 +49,8 @@ public static class Tagger
         if (cover != null && s.EmbedCover)
             tag.Pictures = [new Picture(new ByteVector(cover.Data)) { Type = PictureType.FrontCover, MimeType = cover.MimeType, Description = "" }];
         file.Save();
-    }
+        return true;
+    }, extension);
 
     private const string Vendor = "com.apple.iTunes";
 

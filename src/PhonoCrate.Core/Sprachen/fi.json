@@ -1126,6 +1126,8 @@
  "Deck {0}": "Dekki {0}",
  "Kommt als Nächstes": "Seuraavaksi",
  "Kommt an {0}. Stelle": "Tulossa sijalla {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Tiedoston {0} musiikki olisi muuttunut kirjoitettaessa. Tiedosto pysyy ennallaan.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} on linkki toiseen kansioon. Siellä ei muuteta mitään.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sinulla on versio {0}. Uudet versiot tulevat Microsoft Storen kautta.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Etsi uudempi ffmpeg, kun asetukset avataan",
  "Autostart in den Windows-Einstellungen ändern": "Muuta automaattista käynnistystä Windowsin asetuksissa"

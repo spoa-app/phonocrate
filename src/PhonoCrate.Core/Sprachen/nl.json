@@ -1126,6 +1126,8 @@
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Hierna",
  "Kommt an {0}. Stelle": "Komt op plaats {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "De muziek in {0} zou bij het schrijven veranderd zijn. Het bestand blijft zoals het was.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} is een koppeling naar een andere map. Daar wordt niets gewijzigd.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Je hebt versie {0}. Nieuwe versies komen via de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Bij het openen van de instellingen naar een nieuwere ffmpeg zoeken",
  "Autostart in den Windows-Einstellungen ändern": "Automatisch starten wijzigen in de Windows-instellingen"

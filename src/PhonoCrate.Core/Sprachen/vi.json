@@ -1126,6 +1126,8 @@
  "Deck {0}": "Bàn {0}",
  "Kommt als Nächstes": "Tiếp theo",
  "Kommt an {0}. Stelle": "Phát ở vị trí thứ {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Nhạc trong {0} sẽ bị thay đổi khi ghi. Tệp vẫn giữ nguyên như cũ.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} là liên kết đến một thư mục khác. Không có gì bị thay đổi ở đó.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Bạn đang dùng phiên bản {0}. Phiên bản mới đến qua Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Tìm ffmpeg mới hơn khi mở cài đặt",
  "Autostart in den Windows-Einstellungen ändern": "Đổi tự khởi động trong Cài đặt Windows"

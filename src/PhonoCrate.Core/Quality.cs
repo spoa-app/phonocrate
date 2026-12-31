@@ -58,11 +58,9 @@ public sealed record Quality(string Format, bool Lossless, int Bitrate, int Samp
         try
         {
             if (extension == ".flac" && FlacInfo.Read(path) is { } f) return new("FLAC", true, 0, f.SampleRate, f.Bits, f.Channels, confirmed);
-            using var file = TagLib.File.Create(path, "taglib/" + extension[1..], TagLib.ReadStyle.Average);
-            return file.Properties is { } p ? From(extension, p, confirmed) : null;
+            return Tagger.Read(path, TagLib.ReadStyle.Average, file => file.Properties is { } p ? From(extension, p, confirmed) : null);
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException
-                                      or ArgumentException or IndexOutOfRangeException or OverflowException or NullReferenceException) { return null; }
+        catch (Exception) { return null; }
     }
 
     internal static Quality From(string extension, TagLib.Properties p, bool confirmed = false)

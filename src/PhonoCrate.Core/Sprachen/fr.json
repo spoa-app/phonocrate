@@ -1126,6 +1126,8 @@
  "Deck {0}": "Platine {0}",
  "Kommt als Nächstes": "À suivre",
  "Kommt an {0}. Stelle": "Vient en position {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "La musique de {0} aurait été modifiée lors de l'écriture. Le fichier reste tel qu'il était.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} est un lien vers un autre dossier. Rien n'y est modifié.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tu as la version {0}. Les nouvelles versions arrivent par le Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chercher un ffmpeg plus récent à l’ouverture des paramètres",
  "Autostart in den Windows-Einstellungen ändern": "Modifier le démarrage automatique dans les paramètres Windows"

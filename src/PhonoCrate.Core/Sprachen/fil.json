@@ -1126,6 +1126,8 @@
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Susunod",
  "Kommt an {0}. Stelle": "Susunod sa ika-{0} puwesto",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Magbabago sana ang musika sa {0} habang isinusulat. Mananatili ang file kung ano ito dati.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "Ang {0} ay link sa ibang folder. Walang babaguhin doon.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Bersyon {0} ang gamit mo. Dumarating ang mga bagong bersyon sa Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Maghanap ng mas bagong ffmpeg kapag binuksan ang mga setting",
  "Autostart in den Windows-Einstellungen ändern": "Baguhin ang awtomatikong pagsisimula sa Windows Settings"

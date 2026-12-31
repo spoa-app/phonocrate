@@ -1126,6 +1126,8 @@
  "Deck {0}": "Дек {0}",
  "Kommt als Nächstes": "Следващ по ред",
  "Kommt an {0}. Stelle": "Наред на позиция {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Музиката в {0} щеше да се промени при записа. Файлът остава, какъвто беше.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} е връзка към друга папка. Там нищо не се променя.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Имаш версия {0}. Новите версии идват през Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Търсене на по-нов ffmpeg при отваряне на настройките",
  "Autostart in den Windows-Einstellungen ändern": "Промяна на автоматичното стартиране в настройките на Windows"

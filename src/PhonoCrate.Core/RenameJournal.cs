@@ -11,13 +11,37 @@ public sealed class RenameJournal(string file)
     public sealed record Step(string From, string To);
     private sealed record Entry(string RecordPath, List<Step> Moves, Dictionary<string, string> Texts);
 
+    private readonly Lock _busy = new();
+
+    /// <summary>Liegt noch etwas Unterbrochenes, dessen Laufwerk fehlt?</summary>
+    public bool Waiting => File.Exists(file);
+
+    internal T Guard<T>(string recordPath, IEnumerable<Retagger.FileMove> moves, Func<T> move)
+    {
+        lock (_busy)
+        {
+            Begin(recordPath, moves);
+            try
+            {
+                var result = move();
+                Done();
+                return result;
+            }
+            catch
+            {
+                // Gelingt das jetzt nicht, etwa weil das Laufwerk weg ist, wird es später nachgeholt.
+                try { Restore(); } catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
+                throw;
+            }
+        }
+    }
+
     public void Begin(string recordPath, IEnumerable<Retagger.FileMove> moves)
     {
         // Angaben und Listen im Ordner werden neu geschrieben oder gelöscht, deshalb ihr alter Inhalt.
         var texts = Directory.GetFiles(Path.GetDirectoryName(recordPath)!, "*.m3u8").Append(recordPath).ToDictionary(f => f, File.ReadAllText);
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(file))!);
-        File.WriteAllText(file + ".neu", JsonSerializer.Serialize(new Entry(recordPath, [.. moves.Select(m => new Step(m.From, m.To))], texts)));
-        File.Move(file + ".neu", file, true);
+        SafeFile.Write(file, JsonSerializer.Serialize(new Entry(recordPath, [.. moves.Select(m => new Step(m.From, m.To))], texts)));
     }
 
     internal void Done() => File.Delete(file);
@@ -25,6 +49,14 @@ public sealed class RenameJournal(string file)
     /// <summary>Bringt ein unterbrochenes Umbenennen in Ordnung. Ohne Unterbrechung oder solange das Laufwerk fehlt, geschieht nichts.</summary>
     /// <returns>Die cd-info.json des betroffenen Albums, sonst null.</returns>
     public string? Restore()
+    {
+        // Was gerade läuft, ist nicht unterbrochen.
+        if (!_busy.TryEnter()) return null;
+        try { return RestoreNow(); }
+        finally { _busy.Exit(); }
+    }
+
+    private string? RestoreNow()
     {
         if (!File.Exists(file)) return null;
         Entry? e;

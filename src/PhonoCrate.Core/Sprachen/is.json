@@ -1126,6 +1126,8 @@
  "Deck {0}": "Spilari {0}",
  "Kommt als Nächstes": "Næst á dagskrá",
  "Kommt an {0}. Stelle": "Kemur númer {0} í röðinni",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Tónlistin í {0} hefði breyst við skrifunina. Skráin helst eins og hún var.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} er tengill í aðra möppu. Þar er engu breytt.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Þú ert með útgáfu {0}. Nýjar útgáfur koma úr Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Leita að nýrra ffmpeg þegar stillingar eru opnaðar",
  "Autostart in den Windows-Einstellungen ändern": "Breyta sjálfræsingu í stillingum Windows"

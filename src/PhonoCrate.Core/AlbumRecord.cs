@@ -87,15 +87,31 @@ public sealed class AlbumRecord
     /// <summary>Erst daneben schreiben: Bricht das Netzlaufwerk dabei ab, bleibt die bisherige Datei ganz.</summary>
     public void Save(string path)
     {
-        var temp = path + ".teil";
-        File.WriteAllText(temp, ToJson());
-        File.Move(temp, path, true);
+        SafeFile.Write(path, ToJson());
     }
     public string ToJson() => JsonSerializer.Serialize(this, Json);
 
     public static AlbumRecord Load(string path) => Parse(File.ReadAllText(path));
     public static AlbumRecord Parse(string json) =>
-        JsonSerializer.Deserialize<AlbumRecord>(json, Json) is { Tracks.Count: > 0 } r ? r : throw new JsonException(T("Datei ist leer."));
+        JsonSerializer.Deserialize<AlbumRecord>(json, Json) is { Tracks.Count: > 0 } r ? r.Complete() : throw new JsonException(T("Datei ist leer."));
+
+    /// <summary>Eine unvollständige oder fremde Datei darf später nirgends stören: Was fehlt, ist leer, und Dateinamen zeigen nur in den eigenen Ordner.</summary>
+    private AlbumRecord Complete()
+    {
+        Album ??= new();
+        (MusicBrainzDiscId, FreedbId, ImportedFrom) = (MusicBrainzDiscId ?? "", FreedbId ?? "", ImportedFrom ?? "");
+        (Album.Artist, Album.Title, Album.Year, Album.Genre, Album.Source, Album.Description) = (Album.Artist ?? "", Album.Title ?? "", Album.Year ?? "", Album.Genre ?? "", Album.Source ?? "", Album.Description ?? "");
+        Album.Tracks = [.. (Album.Tracks ?? []).Where(t => t != null)];
+        foreach (var t in Album.Tracks) (t.Title, t.Artist) = (t.Title ?? "", t.Artist ?? "");
+        Tracks = [.. Tracks.Where(t => t != null)];
+        if (Tracks.Count == 0) throw new JsonException(T("Datei ist leer."));
+        foreach (var t in Tracks)
+        {
+            t.Checksum ??= "";
+            t.Files = [.. (t.Files ?? []).Where(f => f != null).Select(f => f[(f.LastIndexOfAny(['/', '\\']) + 1)..]).Where(f => f is not ("" or "." or "..") && f.IndexOf(':') != 1)];
+        }
+        return this;
+    }
 
     public static string[] FindIn(string folder) => Directory.GetFiles(folder, "cd-info*.json").Order().ToArray();
 }
@@ -167,36 +183,24 @@ public static class Retagger
     }
 
     /// <param name="rename">Dateien und Ordner nach dem Muster benennen, sonst nur die Tags schreiben.</param>
-    /// <param name="onlyNames">Nur umbenennen, die Musikdateien selbst bleiben Byte für Byte gleich. Wird es unterbrochen, stellt das Protokoll den alten Stand her.</param>
+    /// <param name="journal">Wird das Umbenennen unterbrochen, stellt dieses Protokoll den alten Stand her.</param>
+    /// <param name="onlyNames">Nur umbenennen, die Musikdateien selbst bleiben Byte für Byte gleich.</param>
     /// <returns>Die cd-info.json des Albums, bei getrennten Ordnern je Format mehrere.</returns>
-    public static IReadOnlyList<string> Write(string recordPath, AlbumInfo album, Cover? cover, Settings settings, bool rename = true, RenameJournal? onlyNames = null)
+    public static IReadOnlyList<string> Write(string recordPath, AlbumInfo album, Cover? cover, Settings settings, bool rename = true, RenameJournal? journal = null, bool onlyNames = false)
     {
         var record = AlbumRecord.Load(recordPath);
         var toc = record.Toc;
         var moves = Plan(recordPath, record, album, settings, rename);
         // Fehlt gerade das Laufwerk, dürfen die Angaben zu den Dateien nicht verloren gehen.
-        if (onlyNames != null && moves.Count < record.Tracks.Sum(t => t.Files.Count)) throw new IOException(T("Es fehlen Musikdateien"));
+        if (onlyNames && moves.Count < record.Tracks.Sum(t => t.Files.Count)) throw new IOException(T("Es fehlen Musikdateien"));
         // Ist eine Datei gesperrt, soll das auffallen, bevor die ersten geändert sind.
         foreach (var m in moves) File.Open(m.From, FileMode.Open, FileAccess.ReadWrite, FileShare.Read).Dispose();
-        if (onlyNames != null)
-        {
-            onlyNames.Begin(recordPath, moves);
-            try
-            {
-                var written = Move(recordPath, record, album, cover, settings, moves);
-                onlyNames.Done();
-                return written;
-            }
-            catch
-            {
-                // Gelingt das jetzt nicht, etwa weil das Laufwerk weg ist, wird es später nachgeholt.
-                try { onlyNames.Restore(); } catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
-                throw;
-            }
-        }
-        foreach (var m in moves)
-            Tagger.Write(m.From, Path.GetExtension(m.From).ToLowerInvariant(), album, album.Tracks.First(x => x.Number == m.Track.Number), cover, settings, record.Approximate ? null : toc, (record.Album.Composer ?? "") != (album.Composer ?? ""));
-        return Move(recordPath, record, album, cover, settings, moves);
+        if (!onlyNames)
+            foreach (var m in moves)
+                Tagger.Update(m.From, album, album.Tracks.First(x => x.Number == m.Track.Number), cover, settings, record.Approximate ? null : toc, (record.Album.Composer ?? "") != (album.Composer ?? ""));
+        return journal != null && moves.Any(m => m.From != m.To) ? journal.Guard(recordPath, moves, Rest) : Rest();
+
+        List<string> Rest() => Move(recordPath, record, album, cover, settings, moves);
     }
 
     internal static string Parked(string to) => $"{to}.umbenennen";
@@ -241,7 +245,7 @@ public static class Retagger
     {
         foreach (var name in settings.CoverFileNames)
         {
-            File.WriteAllBytes(Path.Combine(folder, name + cover.Extension), cover.Data);
+            SafeFile.Write(Path.Combine(folder, name + cover.Extension), cover.Data);
             // Das bisherige Bild in einem anderen Format würde sonst weiter angezeigt.
             foreach (var other in new[] { ".jpg", ".png", ".gif" }.Where(e => e != cover.Extension)) File.Delete(Path.Combine(folder, name + other));
         }

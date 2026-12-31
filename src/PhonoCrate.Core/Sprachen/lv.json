@@ -1126,6 +1126,8 @@
  "Deck {0}": "Deks {0}",
  "Kommt als Nächstes": "Skanēs nākamais",
  "Kommt an {0}. Stelle": "Skanēs {0}. vietā",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Rakstīšanas laikā būtu mainījusies mūzika failā {0}. Fails paliek tāds, kāds bija.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} ir saite uz citu mapi. Tur nekas netiek mainīts.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tev ir versija {0}. Jaunas versijas nāk caur Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Atverot iestatījumus, meklēt jaunāku ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Mainīt automātisko palaišanu Windows iestatījumos"

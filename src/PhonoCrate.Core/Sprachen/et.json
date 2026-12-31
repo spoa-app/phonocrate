@@ -1126,6 +1126,8 @@
  "Deck {0}": "Dekk {0}",
  "Kommt als Nächstes": "Järgmisena",
  "Kommt an {0}. Stelle": "Tuleb järjekorras {0}. kohal",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Failis {0} olev muusika oleks kirjutamisel muutunud. Fail jääb selliseks, nagu see oli.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} on link teise kausta. Seal ei muudeta midagi.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sul on versioon {0}. Uued versioonid tulevad Microsoft Store'i kaudu.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Otsi seadete avamisel uuemat ffmpegi",
  "Autostart in den Windows-Einstellungen ändern": "Muuda automaatkäivitust Windowsi seadetes"

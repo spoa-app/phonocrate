@@ -1126,6 +1126,8 @@
  "Deck {0}": "Piatto {0}",
  "Kommt als Nächstes": "Prossimo brano",
  "Kommt an {0}. Stelle": "In arrivo alla posizione {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "La musica in {0} sarebbe cambiata durante la scrittura. Il file resta com'era.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} è un collegamento a un'altra cartella. Lì non viene modificato nulla.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Hai la versione {0}. Le nuove versioni arrivano tramite Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cerca un ffmpeg più recente all'apertura delle impostazioni",
  "Autostart in den Windows-Einstellungen ändern": "Cambia l'avvio automatico nelle impostazioni di Windows"

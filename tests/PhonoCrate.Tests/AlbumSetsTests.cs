@@ -167,13 +167,13 @@ public sealed class AlbumSetsTests : IDisposable
 
         // Ein Fehler mittendrin nimmt das Album gleich zurück.
         Directory.CreateDirectory(moves[2].To);
-        Assert.ThrowsAny<IOException>(() => Retagger.Write(item.RecordPath, album, null, each, true, journal));
+        Assert.ThrowsAny<IOException>(() => Retagger.Write(item.RecordPath, album, null, each, true, journal, true));
         Directory.Delete(moves[2].To);
         Directory.Delete(Path.GetDirectoryName(moves[2].To)!);
         Assert.Equal(before, Everything());
 
         // Und ohne Störung bleibt die Musik Byte für Byte gleich, auch die Zeit der Dateien. Beide CDs haben danach das Cover.
-        foreach (var (i, a) in Changes()) Retagger.Write(i.RecordPath, a, null, each, true, journal);
+        foreach (var (i, a) in Changes()) Retagger.Write(i.RecordPath, a, null, each, true, journal, true);
         Assert.False(File.Exists(log));
         Assert.Null(journal.Restore());
         var after = Everything();
@@ -190,7 +190,7 @@ public sealed class AlbumSetsTests : IDisposable
         var gone = Collection.Scan(Root).Items[0];
         var text = File.ReadAllText(gone.RecordPath);
         File.Delete(Directory.GetFiles(gone.Folder, "*.mp3")[0]);
-        Assert.Throws<IOException>(() => Retagger.Write(gone.RecordPath, gone.Album, null, new Settings { TargetFolder = Root }, true, journal));
+        Assert.Throws<IOException>(() => Retagger.Write(gone.RecordPath, gone.Album, null, new Settings { TargetFolder = Root }, true, journal, true));
         Assert.Equal(text, File.ReadAllText(gone.RecordPath));
     }
 

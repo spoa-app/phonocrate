@@ -39,7 +39,7 @@ public sealed class Backup(string source, string target, bool player = false)
     public const string DefaultName = "Musik-Sicherung";
     // Keine Konstante, damit T() Texte mit diesem Namen übersetzen kann.
     public static readonly string OldFolder = "Alte Fassungen";
-    private const string PartSuffix = ".cdripper-teil";
+    private const string PartSuffix = SafeFile.PartSuffix;
     private static readonly string[] Skipped = ["@eaDir", "#recycle", "$RECYCLE.BIN", "Thumbs.db", "desktop.ini"];
 
     private sealed record Entry(long Size, DateTime Modified, string Sha256);
@@ -59,6 +59,17 @@ public sealed class Backup(string source, string target, bool player = false)
 
     /// <summary>Sicherungen aus der Zeit als „CD-Ripper“ behalten ihre Datei.</summary>
     private static string? ManifestIn(string folder) => new[] { ManifestName, OldManifestName }.Select(n => Path.Combine(folder, n)).FirstOrDefault(File.Exists);
+    private static bool IsInside(string path) => !path.Contains(':') && !path.Contains('\\') && path.Split('/').All(p => p.Trim(' ', '.') != "");
+
+    /// <summary>Der Platz einer Datei am Ziel, bevor dort etwas geändert wird. Eine Verknüpfung könnte auf einen anderen Datenträger führen.</summary>
+    private string ToChange(string path)
+    {
+        var full = At(_target, path);
+        for (var d = Path.GetDirectoryName(full); d != null && d.Length > _target.Length; d = Path.GetDirectoryName(d))
+            if (new DirectoryInfo(d) is { Exists: true, LinkTarget: not null }) throw new IOException(T($"{d} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert."));
+        return full;
+    }
+
     private static bool IsBackup(string folder) => ManifestIn(folder) != null;
     private string At(string root, string path) => Path.Combine(root, path.Replace('/', Path.DirectorySeparatorChar));
 
@@ -211,7 +222,7 @@ public sealed class Backup(string source, string target, bool player = false)
 
     private void Copy(string path, string old, Manifest known, Action<long> report, CancellationToken ct)
     {
-        var (from, to) = (new FileInfo(SourceOf(path)), At(_target, path));
+        var (from, to) = (new FileInfo(SourceOf(path)), ToChange(path));
         var (size, modified) = (from.Length, from.LastWriteTimeUtc);
         Directory.CreateDirectory(Path.GetDirectoryName(to)!);
         var part = to + PartSuffix;
@@ -242,7 +253,7 @@ public sealed class Backup(string source, string target, bool player = false)
     /// <summary>Benennt die Kopie um, wenn der Inhalt nachweislich derselbe ist.</summary>
     private bool Rename(BackupStep step, Manifest known, CancellationToken ct)
     {
-        var (from, to) = (At(_target, step.From), At(_target, step.Path));
+        var (from, to) = (ToChange(step.From), ToChange(step.Path));
         if (!known.Files.TryGetValue(step.From, out var entry) || !File.Exists(from) || File.Exists(to) || Hash(SourceOf(step.Path), new byte[1 << 20], null, ct) != entry.Sha256) return false;
         Directory.CreateDirectory(Path.GetDirectoryName(to)!);
         File.Move(from, to);
@@ -257,11 +268,12 @@ public sealed class Backup(string source, string target, bool player = false)
         if (!Directory.Exists(_source)) throw new IOException(T("Die Sammlung ist nicht erreichbar."));
         // Auf dem Player kann auch eine Datei entfallen, die es in der Sammlung noch gibt, etwa das MP3 zu einem neuen FLAC.
         if (!player && File.Exists(At(_source, path))) return;
-        if (File.Exists(At(_target, path)))
-            if (player) File.Delete(At(_target, path));
+        var there = ToChange(path);
+        if (File.Exists(there))
+            if (player) File.Delete(there);
             else MoveAside(path, old);
         known.Files.Remove(path);
-        RemoveEmpty(At(_target, path));
+        RemoveEmpty(there);
     }
 
     private void RemoveEmpty(string file)
@@ -292,7 +304,7 @@ public sealed class Backup(string source, string target, bool player = false)
     {
         var to = At(old, path);
         Directory.CreateDirectory(Path.GetDirectoryName(to)!);
-        File.Move(At(_target, path), to);
+        File.Move(ToChange(path), to);
     }
 
     /// <summary>Unlesbare Ordner lösen einen Fehler aus. Würden sie übergangen, sähen ihre Dateien wie gelöscht aus.</summary>
@@ -336,8 +348,11 @@ public sealed class Backup(string source, string target, bool player = false)
         try
         {
             var m = JsonSerializer.Deserialize<Manifest>(File.ReadAllText(ManifestPath), Json) ?? new();
-            m.Files = new(m.Files, StringComparer.OrdinalIgnoreCase);
-            m.Source = Folders.Current(m.Source);
+            // Das Verzeichnis liegt auf einem fremden Datenträger. Es gilt nur für Dateien, die auch dort liegen.
+            var files = new Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
+            foreach (var (path, entry) in m.Files ?? []) if (entry != null && IsInside(path)) files.TryAdd(path, entry with { Sha256 = entry.Sha256 ?? "" });
+            m.Files = files;
+            m.Source = Folders.Current(m.Source ?? "");
             return m;
         }
         // Unlesbar: Das nächste Sichern vergleicht dann alle Inhalte und legt das Verzeichnis neu an.

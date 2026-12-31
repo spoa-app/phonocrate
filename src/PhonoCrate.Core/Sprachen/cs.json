@@ -1126,6 +1126,8 @@
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Na řadě jako další",
  "Kommt an {0}. Stelle": "Na řadě jako {0}.",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Hudba v souboru {0} by se při zápisu změnila. Soubor zůstává, jaký byl.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} je odkaz na jinou složku. Tam se nic nemění.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Máš verzi {0}. Nové verze přicházejí přes Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Při otevření nastavení hledat novější ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Změnit automatické spouštění v nastavení Windows"

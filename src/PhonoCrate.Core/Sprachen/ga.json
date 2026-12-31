@@ -1126,6 +1126,8 @@
  "Deck {0}": "Deic {0}",
  "Kommt als Nächstes": "Le teacht ina dhiaidh seo",
  "Kommt an {0}. Stelle": "Le teacht in ionad {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "D'athrófaí an ceol in {0} agus é á scríobh. Fanann an comhad mar a bhí sé.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "Is nasc le fillteán eile é {0}. Ní athraítear aon rud ansin.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tá leagan {0} agat. Tagann leaganacha nua tríd an Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cuardaigh ffmpeg níos nuaí nuair a osclaítear na socruithe",
  "Autostart in den Windows-Einstellungen ändern": "Athraigh an tosú uathoibríoch i socruithe Windows"

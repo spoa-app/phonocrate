@@ -1126,6 +1126,8 @@
  "Deck {0}": "Ντεκ {0}",
  "Kommt als Nächstes": "Ακολουθεί αμέσως",
  "Kommt an {0}. Stelle": "Έρχεται στη θέση {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Η μουσική στο {0} θα άλλαζε κατά την εγγραφή. Το αρχείο μένει όπως ήταν.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "Το {0} είναι σύνδεσμος προς άλλον φάκελο. Εκεί δεν αλλάζει τίποτα.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Έχεις την έκδοση {0}. Οι νέες εκδόσεις έρχονται μέσω του Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Αναζήτηση νεότερου ffmpeg στο άνοιγμα των ρυθμίσεων",
  "Autostart in den Windows-Einstellungen ändern": "Αλλαγή αυτόματης εκκίνησης στις ρυθμίσεις των Windows"

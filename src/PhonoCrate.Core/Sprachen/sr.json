@@ -1126,6 +1126,8 @@
  "Deck {0}": "Дек {0}",
  "Kommt als Nächstes": "Следећи на реду",
  "Kommt an {0}. Stelle": "На реду као {0}.",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Музика у датотеци {0} би се променила при упису. Датотека остаје каква је била.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} је веза ка другој фасцикли. Тамо се ништа не мења.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Имаш верзију {0}. Нове верзије стижу преко Microsoft Store-а.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "При отварању подешавања потражи новији ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Промени аутоматско покретање у подешавањима Windows-а"

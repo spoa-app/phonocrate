@@ -1126,6 +1126,8 @@
  "Deck {0}": "דק {0}",
  "Kommt als Nächstes": "הבא בתור",
  "Kommt an {0}. Stelle": "יושמע במקום {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "המוזיקה בקובץ {0} הייתה משתנה בזמן הכתיבה. הקובץ נשאר כפי שהיה.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} הוא קישור לתיקייה אחרת. שום דבר לא משתנה שם.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "מותקנת אצלכם גרסה {0}. גרסאות חדשות מגיעות דרך Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "לחפש ffmpeg חדש יותר בעת פתיחת ההגדרות",
  "Autostart in den Windows-Einstellungen ändern": "שינוי ההפעלה האוטומטית בהגדרות Windows"

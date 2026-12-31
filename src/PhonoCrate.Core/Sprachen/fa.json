@@ -1126,6 +1126,8 @@
  "Deck {0}": "دک {0}",
  "Kommt als Nächstes": "بعدی در صف",
  "Kommt an {0}. Stelle": "در جایگاه {0} پخش می‌شود",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "موسیقی داخل {0} هنگام نوشتن تغییر می‌کرد. فایل همان‌طور که بود باقی می‌ماند.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} پیوندی به پوشه‌ای دیگر است. آنجا چیزی تغییر نمی‌کند.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "نسخهٔ شما {0} است. نسخه‌های تازه از راه Microsoft Store می‌آیند.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "جست‌وجوی ffmpeg تازه‌تر هنگام باز کردن تنظیمات",
  "Autostart in den Windows-Einstellungen ändern": "تغییر شروع خودکار در تنظیمات ویندوز"

@@ -1,5 +1,16 @@
 # Änderungen an PhonoCrate
 
+## 0.35.1 (31.12.2026)
+
+Diese Version schützt deine Musik besser. Bitte aktualisiere.
+
+- Behoben: Beim Ändern von Titeldaten und Covern bleibt die Musikdatei jetzt in jedem Fall heil, auch wenn die Platte voll ist, das Netzlaufwerk verschwindet oder das Programm dabei endet. Das Programm schreibt eine Kopie, prüft die Musik darin und ersetzt erst dann das Original. Auf Netzlaufwerken dauert das etwas länger als bisher.
+- Behoben: Ist die Platte beim Lesen einer CD voll, gilt eine unvollständige MP3 nicht mehr als fertig. Reicht der Platz nicht, sagt das Programm es vor dem Lesen.
+- Behoben: Eine beschädigte Datei blendet nicht mehr die ganze Sammlung aus. Beim Abspielen und in den DJ-Decks wird sie übersprungen, das Programm läuft weiter.
+- Behoben: Bricht das Umbenennen beim Bearbeiten eines Albums ab, stellt das Programm die alten Namen wieder her.
+- Geändert: „Auf Player übertragen“ und die Sicherung ändern und löschen nur Dateien im gewählten Zielordner.
+- Geändert: Passt eine Datei nicht in den Papierkorb, fragt Windows, bevor sie endgültig gelöscht wird.
+
 ## 0.35.0 (31.12.2026)
 
 - Behoben: Hing das Speichern der Einstellungen, etwa an einem Virenscanner, fror das ganze Fenster ein, zum Beispiel nach dem Spulen. Jetzt wartet das Fenster höchstens kurz, die Musik und alle Knöpfe gehen weiter, und eine Meldung sagt, dass das Laufwerk nicht antwortet.

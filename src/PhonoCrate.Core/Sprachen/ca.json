@@ -1126,6 +1126,8 @@
  "Deck {0}": "Plat {0}",
  "Kommt als Nächstes": "A continuació",
  "Kommt an {0}. Stelle": "Sonarà a la posició {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "La música de {0} hauria canviat en escriure-la. El fitxer es queda com estava.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} és un enllaç a una altra carpeta. Allà no es canvia res.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tens la versió {0}. Les versions noves arriben a través de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cerca un ffmpeg més nou en obrir la configuració",
  "Autostart in den Windows-Einstellungen ändern": "Canvia l'inici automàtic a la configuració de Windows"

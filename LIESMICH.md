@@ -1,4 +1,4 @@
-# PhonoCrate 0.35.0
+# PhonoCrate 0.35.1
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
