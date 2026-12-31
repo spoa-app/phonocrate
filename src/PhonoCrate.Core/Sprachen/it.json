@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Prende tempo e battuta dall’altro piatto. L’altezza del suono non cambia.",
  "Deck {0}": "Piatto {0}",
  "Kommt als Nächstes": "Prossimo brano",
- "Kommt an {0}. Stelle": "In arrivo alla posizione {0}"
+ "Kommt an {0}. Stelle": "In arrivo alla posizione {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "La musica in {0} sarebbe cambiata durante la scrittura. Il file resta com'era.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} è un collegamento a un'altra cartella. Lì non viene modificato nulla."
 }

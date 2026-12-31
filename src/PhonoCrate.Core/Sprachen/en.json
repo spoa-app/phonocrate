@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Takes over tempo and beat from the other deck. The pitch stays the same.",
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Up next",
- "Kommt an {0}. Stelle": "Coming up at position {0}"
+ "Kommt an {0}. Stelle": "Coming up at position {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "The music in {0} would have changed while writing. The file stays as it was.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} is a link to another folder. Nothing is changed there."
 }

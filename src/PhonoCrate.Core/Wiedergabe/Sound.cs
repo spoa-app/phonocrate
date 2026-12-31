@@ -16,6 +16,8 @@ public interface ISound : IDisposable
 public static class Sound
 {
     public const int Rate = 44100;
+    /// <summary>Beschädigte Dateien enthalten mitunter Werte, die keine Zahlen oder viel zu groß sind. Sie würden alles stören, was danach gerechnet wird.</summary>
+    public static float Valid(float value) => Math.Abs(value) <= 16 ? value : 0;
     /// <summary>Das liest libsndfile selbst, alles andere geht über ffmpeg.</summary>
     private static readonly string[] Direct = [".flac", ".mp3", ".ogg", ".opus", ".wav", ".aif", ".aiff", ".aifc"];
 
@@ -168,7 +170,7 @@ internal sealed unsafe partial class FileSound : ISound
                 for (var c = _channels > 5 ? 4 : _channels == 4 ? 2 : 3; c < _channels; c++) if (c % 2 == 0) left += 0.7f * _raw[from + c]; else right += 0.7f * _raw[from + c];
                 (left, right) = (left * 0.5f, right * 0.5f);
             }
-            (target[2 * i], target[2 * i + 1]) = (left, right);
+            (target[2 * i], target[2 * i + 1]) = (Sound.Valid(left), Sound.Valid(right));
         }
         return n;
     }
@@ -341,7 +343,7 @@ internal sealed class FfmpegSound : ISound
     public FfmpegSound(string ffmpeg, string path)
     {
         (_ffmpeg, _path) = (ffmpeg, path);
-        try { using var tags = TagLib.File.Create(path); Length = (long)(tags.Properties.Duration.TotalSeconds * Sound.Rate); }
+        try { Length = Tagger.Read(path, TagLib.ReadStyle.Average, f => (long)(f.Properties.Duration.TotalSeconds * Sound.Rate)); }
         catch (Exception e) when (e is TagLib.CorruptFileException or TagLib.UnsupportedFormatException or IOException or UnauthorizedAccessException) { }
         Start(0);
     }
@@ -371,6 +373,7 @@ internal sealed class FfmpegSound : ISound
         }
         _any = true;
         MemoryMarshal.Cast<byte, float>(_bytes.AsSpan(0, n * 8)).CopyTo(target);
+        for (var i = 0; i < n * 2; i++) target[i] = Sound.Valid(target[i]);
         return n;
     }
 

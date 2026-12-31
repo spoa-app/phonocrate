@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "לוקח את הטמפו והקצב מהדק השני. גובה הצליל לא משתנה.",
  "Deck {0}": "דק {0}",
  "Kommt als Nächstes": "הבא בתור",
- "Kommt an {0}. Stelle": "יושמע במקום {0}"
+ "Kommt an {0}. Stelle": "יושמע במקום {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "המוזיקה בקובץ {0} הייתה משתנה בזמן הכתיבה. הקובץ נשאר כפי שהיה.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} הוא קישור לתיקייה אחרת. שום דבר לא משתנה שם."
 }

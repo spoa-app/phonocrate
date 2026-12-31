@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Kukunin ang tempo at beat ng kabilang deck. Hindi magbabago ang tono.",
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Susunod",
- "Kommt an {0}. Stelle": "Susunod sa ika-{0} puwesto"
+ "Kommt an {0}. Stelle": "Susunod sa ika-{0} puwesto",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Magbabago sana ang musika sa {0} habang isinusulat. Mananatili ang file kung ano ito dati.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "Ang {0} ay link sa ibang folder. Walang babaguhin doon."
 }

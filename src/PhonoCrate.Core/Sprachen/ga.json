@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Glacann sé luas agus buille ón deic eile. Ní athraíonn airde an tuin.",
  "Deck {0}": "Deic {0}",
  "Kommt als Nächstes": "Le teacht ina dhiaidh seo",
- "Kommt an {0}. Stelle": "Le teacht in ionad {0}"
+ "Kommt an {0}. Stelle": "Le teacht in ionad {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "D'athrófaí an ceol in {0} agus é á scríobh. Fanann an comhad mar a bhí sé.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "Is nasc le fillteán eile é {0}. Ní athraítear aon rud ansin."
 }

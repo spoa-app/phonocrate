@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "يأخذ السرعة والإيقاع من المشغل الآخر. لا تتغير طبقة الصوت.",
  "Deck {0}": "المشغل {0}",
  "Kommt als Nächstes": "التالي مباشرة",
- "Kommt an {0}. Stelle": "يأتي في الموضع {0}"
+ "Kommt an {0}. Stelle": "يأتي في الموضع {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "كانت الموسيقى في {0} ستتغير أثناء الكتابة. يبقى الملف كما كان.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} اختصار إلى مجلد آخر. لن يتغير شيء هناك."
 }

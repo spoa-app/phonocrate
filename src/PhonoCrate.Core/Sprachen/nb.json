@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Overtar tempo og takt fra det andre decket. Tonehøyden endres ikke.",
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Kommer som neste",
- "Kommt an {0}. Stelle": "Kommer som nummer {0}"
+ "Kommt an {0}. Stelle": "Kommer som nummer {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Musikken i {0} ville ha blitt endret under skrivingen. Filen forblir slik den var.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} er en lenke til en annen mappe. Der endres ingenting."
 }

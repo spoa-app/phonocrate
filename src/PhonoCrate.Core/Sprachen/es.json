@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Toma el tempo y el compás del otro plato. El tono no cambia.",
  "Deck {0}": "Plato {0}",
  "Kommt als Nächstes": "Suena a continuación",
- "Kommt an {0}. Stelle": "Sonará en la posición {0}"
+ "Kommt an {0}. Stelle": "Sonará en la posición {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "La música de {0} habría cambiado al escribir. El archivo se queda como estaba.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} es un enlace a otra carpeta. Allí no se cambia nada."
 }

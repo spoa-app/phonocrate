@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Preia tempoul și ritmul de la celălalt deck. Înălțimea sunetului nu se schimbă.",
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Urmează imediat",
- "Kommt an {0}. Stelle": "Urmează pe poziția {0}"
+ "Kommt an {0}. Stelle": "Urmează pe poziția {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Muzica din {0} s-ar fi schimbat la scriere. Fișierul rămâne așa cum era.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} este o legătură către alt dosar. Acolo nu se schimbă nimic."
 }

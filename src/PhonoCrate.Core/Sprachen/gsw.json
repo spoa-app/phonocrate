@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Übernimmt Tempo und Takt vom andere Deck. D Tonhöchi blibt gliich.",
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Chunnt als Nöchschts",
- "Kommt an {0}. Stelle": "Chunnt a {0}. Stell"
+ "Kommt an {0}. Stelle": "Chunnt a {0}. Stell",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "D Musig i {0} hetti sich bim Schriibe veränderet. D Datei bliibt, wie si gsi isch.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} isch e Verchnüpfig zumene andere Ordner. Det wird nüüt gänderet."
 }

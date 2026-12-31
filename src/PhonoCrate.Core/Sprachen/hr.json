@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Preuzima tempo i takt s drugog decka. Visina tona ostaje ista.",
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Sljedeći na redu",
- "Kommt an {0}. Stelle": "Na redu kao {0}."
+ "Kommt an {0}. Stelle": "Na redu kao {0}.",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Glazba u datoteci {0} promijenila bi se pri zapisivanju. Datoteka ostaje kakva je bila.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} je poveznica na drugu mapu. Ondje se ništa ne mijenja."
 }

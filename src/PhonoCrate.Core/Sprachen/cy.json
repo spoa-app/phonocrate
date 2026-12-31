@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Yn cymryd tempo a churiad y dec arall. Nid yw’r traw yn newid.",
  "Deck {0}": "Dec {0}",
  "Kommt als Nächstes": "Nesaf",
- "Kommt an {0}. Stelle": "Yn dod yn safle {0}"
+ "Kommt an {0}. Stelle": "Yn dod yn safle {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Byddai'r gerddoriaeth yn {0} wedi newid wrth ysgrifennu. Mae'r ffeil yn aros fel yr oedd.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "Dolen i ffolder arall yw {0}. Does dim yn cael ei newid yno."
 }

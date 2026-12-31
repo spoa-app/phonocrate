@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Ottaa tempon ja tahdin toisesta dekistä. Sävelkorkeus ei muutu.",
  "Deck {0}": "Dekki {0}",
  "Kommt als Nächstes": "Seuraavaksi",
- "Kommt an {0}. Stelle": "Tulossa sijalla {0}"
+ "Kommt an {0}. Stelle": "Tulossa sijalla {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Tiedoston {0} musiikki olisi muuttunut kirjoitettaessa. Tiedosto pysyy ennallaan.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} on linkki toiseen kansioon. Siellä ei muuteta mitään."
 }

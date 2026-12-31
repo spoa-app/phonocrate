@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Переймає темп і такт з іншої деки. Висота звуку не змінюється.",
  "Deck {0}": "Дека {0}",
  "Kommt als Nächstes": "Наступна в черзі",
- "Kommt an {0}. Stelle": "У черзі на позиції {0}"
+ "Kommt an {0}. Stelle": "У черзі на позиції {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Музика у файлі {0} змінилася б під час запису. Файл залишається таким, яким був.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} — посилання на іншу папку. Там нічого не змінюється."
 }

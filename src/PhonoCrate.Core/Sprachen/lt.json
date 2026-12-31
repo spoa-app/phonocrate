@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Perima tempą ir taktą iš kito deko. Garso aukštis nesikeičia.",
  "Deck {0}": "Dekas {0}",
  "Kommt als Nächstes": "Skambės kitas",
- "Kommt an {0}. Stelle": "Skambės {0}-as eilėje"
+ "Kommt an {0}. Stelle": "Skambės {0}-as eilėje",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Rašant būtų pasikeitusi {0} muzika. Failas lieka toks, koks buvo.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} yra nuoroda į kitą aplanką. Ten niekas nekeičiama."
 }

@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Lấy nhịp độ và nhịp của bàn kia. Cao độ không đổi.",
  "Deck {0}": "Bàn {0}",
  "Kommt als Nächstes": "Tiếp theo",
- "Kommt an {0}. Stelle": "Phát ở vị trí thứ {0}"
+ "Kommt an {0}. Stelle": "Phát ở vị trí thứ {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Nhạc trong {0} sẽ bị thay đổi khi ghi. Tệp vẫn giữ nguyên như cũ.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} là liên kết đến một thư mục khác. Không có gì bị thay đổi ở đó."
 }

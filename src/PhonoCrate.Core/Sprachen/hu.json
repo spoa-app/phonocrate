@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Átveszi a másik deck tempóját és ütemét. A hangmagasság nem változik.",
  "Deck {0}": "{0} deck",
  "Kommt als Nächstes": "Ez következik",
- "Kommt an {0}. Stelle": "Sorra kerül: {0}. helyen"
+ "Kommt an {0}. Stelle": "Sorra kerül: {0}. helyen",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "A(z) {0} fájlban lévő zene íráskor megváltozott volna. A fájl olyan marad, amilyen volt.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "A(z) {0} egy másik mappára mutató hivatkozás. Ott semmi sem változik."
 }

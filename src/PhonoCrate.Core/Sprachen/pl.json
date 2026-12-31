@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Przejmuje tempo i takt z drugiego decku. Wysokość dźwięku się nie zmienia.",
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Następny w kolejce",
- "Kommt an {0}. Stelle": "W kolejce na pozycji {0}"
+ "Kommt an {0}. Stelle": "W kolejce na pozycji {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Muzyka w pliku {0} zmieniłaby się podczas zapisu. Plik pozostaje taki, jaki był.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} to łącze do innego folderu. Tam nic nie jest zmieniane."
 }

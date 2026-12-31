@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Tekur hraða og takt frá hinum spilaranum. Tónhæðin breytist ekki.",
  "Deck {0}": "Spilari {0}",
  "Kommt als Nächstes": "Næst á dagskrá",
- "Kommt an {0}. Stelle": "Kemur númer {0} í röðinni"
+ "Kommt an {0}. Stelle": "Kemur númer {0} í röðinni",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Tónlistin í {0} hefði breyst við skrifunina. Skráin helst eins og hún var.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} er tengill í aðra möppu. Þar er engu breytt."
 }

@@ -75,12 +75,11 @@ public static partial class TrackCompare
         var (listed, seconds) = (title != null || number > 0, 0.0);
         try
         {
-            using var file = TagLib.File.Create(path, "taglib/" + Path.GetExtension(path).ToLowerInvariant()[1..], TagLib.ReadStyle.Average);
-            seconds = file.Properties?.Duration.TotalSeconds ?? 0;
-            if (!listed) (number, title) = ((int)file.Tag.Track, file.Tag.Title);
+            var found = Tagger.Read(path, TagLib.ReadStyle.Average, f => (Seconds: f.Properties?.Duration.TotalSeconds ?? 0, Number: (int)f.Tag.Track, f.Tag.Title));
+            seconds = found.Seconds;
+            if (!listed) (number, title) = (found.Number, found.Title);
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException
-                                      or ArgumentException or IndexOutOfRangeException or OverflowException or NullReferenceException) { }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException) { }
         return new(number, title is { Length: > 0 } ? title : Path.GetFileNameWithoutExtension(path), seconds, Quality.Read(path, confirmed), listed);
     }
 

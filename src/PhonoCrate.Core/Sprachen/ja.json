@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "もう一方のデッキのテンポと拍に合わせます。音の高さは変わりません。",
  "Deck {0}": "デッキ {0}",
  "Kommt als Nächstes": "次に再生",
- "Kommt an {0}. Stelle": "{0} 番目に再生"
+ "Kommt an {0}. Stelle": "{0} 番目に再生",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "書き込み時に {0} の音楽が変わってしまうところでした。ファイルは元のままです。",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} は別のフォルダーへのリンクです。そこでは何も変更されません。"
 }

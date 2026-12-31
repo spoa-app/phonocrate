@@ -174,6 +174,11 @@ public sealed class MainModel : Observable
         if (root != Settings.EffectiveCollectionFolder || rips != Settings.EffectiveTargetFolder) return;
         found.CountSongs = Settings.DuplicateSongs;
         (Collection, Ripped) = (found, ripped);
+        if (found.Unreadable.Count > 0)
+        {
+            var which = string.Join(", ", found.Unreadable.Take(3)) + (found.Unreadable.Count > 3 ? " …" : "");
+            Hint(T($"Album nicht lesbar: {which}"));
+        }
         if (found.Offline) Hint(T($"Der Ordner der Sammlung ist nicht erreichbar: {root}. Es gilt der letzte bekannte Stand."));
         else if (_databaseProblem != "") Hint(_databaseProblem);
         CollectionChanged?.Invoke();
@@ -1128,7 +1133,7 @@ public sealed class MainModel : Observable
                 paths.Add(c.Item.RecordPath);
                 try
                 {
-                    var written = await Task.Run(() => Retagger.Write(c.Item.RecordPath, c.New, cover, settings, rename));
+                    var written = await Task.Run(() => Retagger.Write(c.Item.RecordPath, c.New, cover, settings, rename, _journal.Waiting ? null : _journal));
                     paths.AddRange(written);
                     log.AddRange(TagEdit.Changes(c.Item.Album, c.New).Select(f => (c.Item.Folder, f.Field, f.Old, f.New)));
                     Follow(c.Item, written);
@@ -1193,7 +1198,7 @@ public sealed class MainModel : Observable
                 {
                     try
                     {
-                        var written = await Task.Run(() => Retagger.Write(item.RecordPath, album, null, settings, true, _journal));
+                        var written = await Task.Run(() => Retagger.Write(item.RecordPath, album, null, settings, true, _journal, true));
                         if (Follow(item, written) is { Count: > 0 } moved) await WithPlaylistsAsync(p => p.Renamed(moved));
                         if (Path.GetDirectoryName(written[^1]) is { } now && now != item.Folder) log.Add((item.Folder, T("Ordner"), item.Folder, now));
                         UpdateRework(() => Rework.AfterRetag(item.RecordPath, written[^1], item.Record.Toc, album));
@@ -1286,7 +1291,7 @@ public sealed class MainModel : Observable
             {
                 var track = item.Album.Tracks.First(t => t.Number == number);
                 foreach (var file in item.Record.Tracks.Where(t => t.Number == number).SelectMany(t => t.Files).Select(f => Path.Combine(item.Folder, Path.GetFileName(f))).Where(File.Exists))
-                    Tagger.Write(file, Path.GetExtension(file).ToLowerInvariant(), item.Album, track, cover, settings, null);
+                    Tagger.Update(file, item.Album, track, cover, settings, null);
             });
             await UpdateCollectionAsync(item.RecordPath);
             return "";

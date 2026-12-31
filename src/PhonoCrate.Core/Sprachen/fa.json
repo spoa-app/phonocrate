@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "سرعت و ضرب را از دک دیگر می‌گیرد. زیر و بمی صدا تغییر نمی‌کند.",
  "Deck {0}": "دک {0}",
  "Kommt als Nächstes": "بعدی در صف",
- "Kommt an {0}. Stelle": "در جایگاه {0} پخش می‌شود"
+ "Kommt an {0}. Stelle": "در جایگاه {0} پخش می‌شود",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "موسیقی داخل {0} هنگام نوشتن تغییر می‌کرد. فایل همان‌طور که بود باقی می‌ماند.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} پیوندی به پوشه‌ای دیگر است. آنجا چیزی تغییر نمی‌کند."
 }

@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Παίρνει τέμπο και ρυθμό από το άλλο ντεκ. Το τονικό ύψος δεν αλλάζει.",
  "Deck {0}": "Ντεκ {0}",
  "Kommt als Nächstes": "Ακολουθεί αμέσως",
- "Kommt an {0}. Stelle": "Έρχεται στη θέση {0}"
+ "Kommt an {0}. Stelle": "Έρχεται στη θέση {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Η μουσική στο {0} θα άλλαζε κατά την εγγραφή. Το αρχείο μένει όπως ήταν.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "Το {0} είναι σύνδεσμος προς άλλον φάκελο. Εκεί δεν αλλάζει τίποτα."
 }

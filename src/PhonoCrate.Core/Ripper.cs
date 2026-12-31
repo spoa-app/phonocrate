@@ -59,6 +59,10 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
                     continue;
                 }
 
+                // Lieber vorher sagen als nach dem Lesen. FLAC braucht meist etwas mehr als die Hälfte.
+                var size = (double)toc.SectorsOf(t) * SectorBytes;
+                var needed = open.Sum(j => j.Flac ? size * 0.6 : settings.Mp3Mode == Mp3Mode.Cbr ? size * settings.Mp3Bitrate / 1411.2 : size * 0.1);
+                if (Importer.FreeSpace(root) is { } free && free < needed) throw new IOException(T($"Auf dem Ziel sind nur {free / 1e9:0.0} GB frei, gebraucht werden {needed / 1e9:0.0} GB."));
                 int badBlocks;
                 using (var pcm = new FileStream(pcmFile, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 1 << 16, FileOptions.DeleteOnClose))
                 {

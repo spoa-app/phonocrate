@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Merr tempon dhe ritmin e dekut tjetër. Lartësia e tonit nuk ndryshon.",
  "Deck {0}": "Deku {0}",
  "Kommt als Nächstes": "Vjen tani pas kësaj",
- "Kommt an {0}. Stelle": "Vjen në vendin {0}"
+ "Kommt an {0}. Stelle": "Vjen në vendin {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Muzika në {0} do të kishte ndryshuar gjatë shkrimit. Skedari mbetet siç ishte.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} është një lidhje te një dosje tjetër. Atje nuk ndryshohet asgjë."
 }

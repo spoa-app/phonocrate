@@ -10,8 +10,11 @@ public sealed unsafe partial class Encoder : IDisposable
     private const int Flac = 0x170000 | 0x0002, Mp3 = 0x230000 | 0x0082;
     private const int ModeWrite = 0x20, SetCompression = 0x1301, SetBitrateMode = 0x1305, GetBitrateMode = 0x1304;
     private nint _file;
+    private readonly string _path;
+    private readonly bool _mp3;
+    private long _frames;
 
-    private Encoder(nint file) => _file = file;
+    private Encoder(nint file, string path, bool mp3) => (_file, _path, _mp3) = (file, path, mp3);
 
     public static Encoder CreateFlac(string path, int compression)
     {
@@ -35,7 +38,8 @@ public sealed unsafe partial class Encoder : IDisposable
     public void Write(ReadOnlySpan<byte> pcm)
     {
         fixed (byte* p = pcm)
-            if (sf_writef_short(_file, (short*)p, pcm.Length / 4) != pcm.Length / 4) throw Failure();
+            if (sf_writef_short(_file, (short*)p, pcm.Length / 4) != pcm.Length / 4 || sf_error(_file) != 0) throw Failure();
+        _frames += pcm.Length / 4;
     }
 
     /// <summary>Schreibt die Datei zu Ende. Ohne diesen Aufruf ist sie unvollständig.</summary>
@@ -43,7 +47,27 @@ public sealed unsafe partial class Encoder : IDisposable
     {
         var file = _file;
         _file = 0;
-        if (file != 0 && sf_close(file) != 0) throw new IOException(T("Die Audiodatei konnte nicht abgeschlossen werden."));
+        if (file == 0) return;
+        var failed = sf_error(file) != 0;
+        // Eine volle Platte meldet libsndfile bei MP3 nicht zuverlässig, deshalb wird nachgezählt.
+        if (sf_close(file) != 0 || failed || _mp3 && !IsWholeMp3(_path, _frames)) throw new IOException(T("Die Audiodatei konnte nicht abgeschlossen werden."));
+    }
+
+    /// <summary>Endet die Datei mit einem ganzen Block, und ist sie lang genug?</summary>
+    public static bool IsWholeMp3(string path, long samples)
+    {
+        ReadOnlySpan<int> rates = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
+        using var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite, 1 << 16);
+        Span<byte> h = stackalloc byte[4];
+        long blocks = 0, at = 0;
+        for (; at < f.Length; blocks++)
+        {
+            f.Position = at;
+            // MPEG 1, Layer III, 44,1 kHz
+            if (f.ReadAtLeast(h, 4, false) < 4 || h[0] != 0xFF || (h[1] & 0xFE) != 0xFA || (h[2] & 0x0C) != 0 || rates[h[2] >> 4] == 0) return false;
+            at += 144_000 * rates[h[2] >> 4] / 44100 + (h[2] >> 1 & 1);
+        }
+        return at == f.Length && blocks * 1152 >= samples;
     }
 
     public void Dispose() { if (_file != 0) sf_close(_file); _file = 0; }
@@ -57,7 +81,7 @@ public sealed unsafe partial class Encoder : IDisposable
     {
         var info = new Info { SampleRate = 44100, Channels = 2, Format = format };
         var f = OperatingSystem.IsWindows() ? sf_wchar_open(path, ModeWrite, &info) : sf_open(path, ModeWrite, &info);
-        return f != 0 ? new Encoder(f) : throw new IOException(T($"Datei kann nicht geschrieben werden: {path} ({Message(0)})"));
+        return f != 0 ? new Encoder(f, path, format == Mp3) : throw new IOException(T($"Datei kann nicht geschrieben werden: {path} ({Message(0)})"));
     }
 
     private IOException Failure() => new(T($"Fehler beim Schreiben der Audiodatei: {Message(_file)}"));
@@ -71,6 +95,7 @@ public sealed unsafe partial class Encoder : IDisposable
     [LibraryImport("sndfile")] private static partial long sf_writef_short(nint file, short* data, long frames);
     [LibraryImport("sndfile")] private static partial int sf_command(nint file, int command, void* data, int size);
     [LibraryImport("sndfile")] private static partial int sf_close(nint file);
+    [LibraryImport("sndfile")] private static partial int sf_error(nint file);
     [LibraryImport("sndfile")] private static partial nint sf_strerror(nint file);
 }
 

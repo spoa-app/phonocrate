@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "दूसरे डेक की गति और ताल अपनाता है। सुर की ऊँचाई नहीं बदलती।",
  "Deck {0}": "डेक {0}",
  "Kommt als Nächstes": "इसके बाद",
- "Kommt an {0}. Stelle": "क्रम में स्थान {0} पर"
+ "Kommt an {0}. Stelle": "क्रम में स्थान {0} पर",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "लिखते समय {0} का संगीत बदल जाता। फ़ाइल जैसी थी वैसी ही रहती है।",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} किसी दूसरे फ़ोल्डर का लिंक है। वहाँ कुछ नहीं बदला जाता।"
 }

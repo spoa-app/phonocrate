@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "跟随另一个唱盘的速度和节拍。音高不变。",
  "Deck {0}": "唱盘 {0}",
  "Kommt als Nächstes": "下一首",
- "Kommt an {0}. Stelle": "排在第 {0} 位"
+ "Kommt an {0}. Stelle": "排在第 {0} 位",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "写入时 {0} 中的音乐会发生变化。文件保持原样。",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} 是指向另一个文件夹的链接。那里不会进行任何更改。"
 }

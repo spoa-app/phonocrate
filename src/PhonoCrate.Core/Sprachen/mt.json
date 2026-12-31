@@ -1125,5 +1125,7 @@
  "Übernimmt Tempo und Takt vom anderen Deck. Die Tonhöhe bleibt.": "Jieħu t-tempo u r-ritmu mid-deck l-ieħor. L-għoli tal-ħoss ma jinbidilx.",
  "Deck {0}": "Deck {0}",
  "Kommt als Nächstes": "Li jmiss",
- "Kommt an {0}. Stelle": "Jiġi fil-pożizzjoni {0}"
+ "Kommt an {0}. Stelle": "Jiġi fil-pożizzjoni {0}",
+ "Die Musik in {0} hätte sich beim Schreiben verändert. Die Datei bleibt, wie sie war.": "Il-mużika f'{0} kienet tinbidel waqt il-kitba. Il-fajl jibqa' kif kien.",
+ "{0} ist eine Verknüpfung zu einem anderen Ordner. Dort wird nichts geändert.": "{0} hija link għal folder ieħor. Hemmhekk ma jinbidel xejn."
 }
