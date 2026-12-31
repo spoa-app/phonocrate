@@ -396,7 +396,6 @@
  "Anzahl der CDs": "מספר התקליטורים בסך הכול",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" בכמה תקליטורים, אחרת ריק",
  "FLAC oder MP3": "FLAC או MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} אינו נגיש או שתשובתו אינה מובנת: {1}",
  "CD {0} von {1}": "תקליטור {0} מתוך {1}",
  "Titellängen passen": "אורכי הרצועות מתאימים",
  "Titellängen weichen ab": "אורכי הרצועות שונים",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "\"{0}\" נקבע ונשאר כך. אפשר לשנות זאת באוסף תחת \"צורות כתיב\".",
  "Schreibweisen: {0}": "צורות כתיב: {0}",
  "Das Bild ist zu groß.": "התמונה גדולה מדי.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "הקובץ הזה נמצא בשרת לא מוכר ולכן אינו נפתח."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "הקובץ הזה נמצא בשרת לא מוכר ולכן אינו נפתח.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "השירות {0} עמוס כרגע. נא לנסות שוב בעוד כמה דקות.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "השירות {0} אינו מגיב. נא לבדוק את החיבור לאינטרנט או לנסות שוב מאוחר יותר.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "התקבלה תשובה לא צפויה מ-{0}. נא לנסות שוב מאוחר יותר."
 }

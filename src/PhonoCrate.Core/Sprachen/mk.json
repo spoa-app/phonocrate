@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Вкупно CD-а",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" кај повеќе CD-а, инаку празно",
  "FLAC oder MP3": "FLAC или MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} не е достапно или одговорот е неразбирлив: {1}",
  "CD {0} von {1}": "CD {0} од {1}",
  "Titellängen passen": "Траењата на нумерите се совпаѓаат",
  "Titellängen weichen ab": "Траењата на нумерите се разликуваат",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}“ е утврдено и останува така. Можеш да го промениш во збирката под „Начини на пишување“.",
  "Schreibweisen: {0}": "Начини на пишување: {0}",
  "Das Bild ist zu groß.": "Сликата е преголема.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Оваа датотека е на непознат сервер и затоа не се отвора."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Оваа датотека е на непознат сервер и затоа не се отвора.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} е моментално преоптоварен. Обиди се повторно за неколку минути.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} не одговара. Провери ја интернет-врската или обиди се подоцна.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} одговори неочекувано. Обиди се повторно подоцна."
 }

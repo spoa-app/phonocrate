@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Unzuel vun den CDen",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" bei méi CDen, soss eidel",
  "FLAC oder MP3": "FLAC oder MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} net z'erreechen oder Äntwert onverständlech: {1}",
  "CD {0} von {1}": "CD {0} vun {1}",
  "Titellängen passen": "D'Längte vun den Titele passen",
  "Titellängen weichen ab": "D'Längte vun den Titele weichen of",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}“ ass festgeluecht a bleift esou. Ännere kanns de dat an der Sammlung ënner „Schreifweisen“.",
  "Schreibweisen: {0}": "Schreifweisen: {0}",
  "Das Bild ist zu groß.": "D'Bild ass ze grouss.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Dës Datei läit op engem frieme Server a gëtt dofir net opgemaach."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Dës Datei läit op engem frieme Server a gëtt dofir net opgemaach.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} ass grad iwwerlaascht. Probéier et w.e.g. an e puer Minutten nach eng Kéier.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} äntwert net. Kuck w.e.g. d'Internetverbindung no oder probéier et méi spéit nach eng Kéier.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} huet onerwaart geäntwert. Probéier et w.e.g. méi spéit nach eng Kéier."
 }

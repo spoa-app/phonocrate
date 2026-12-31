@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Liczba płyt CD w zestawie",
  "\"CD 1\" bei mehreren CDs, sonst leer": "„CD 1” przy kilku płytach CD, w innym razie puste",
  "FLAC oder MP3": "FLAC albo MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} jest nieosiągalny albo odpowiedź jest niezrozumiała: {1}",
  "CD {0} von {1}": "CD {0} z {1}",
  "Titellängen passen": "długości utworów się zgadzają",
  "Titellängen weichen ab": "długości utworów się różnią",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}” jest ustalone i tak zostaje. Możesz to zmienić w kolekcji pod „Pisownia”.",
  "Schreibweisen: {0}": "Pisownia: {0}",
  "Das Bild ist zu groß.": "Obraz jest za duży.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Ten plik leży na obcym serwerze, dlatego nie zostanie otwarty."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Ten plik leży na obcym serwerze, dlatego nie zostanie otwarty.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Usługa {0} jest teraz przeciążona. Spróbuj ponownie za kilka minut.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Usługa {0} nie odpowiada. Sprawdź połączenie z internetem albo spróbuj później.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Usługa {0} odpowiedziała nieoczekiwanie. Spróbuj ponownie później."
 }

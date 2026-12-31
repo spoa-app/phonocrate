@@ -396,7 +396,6 @@
  "Anzahl der CDs": "عدد الأقراص",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" عند تعدد الأقراص، وإلا فهو فارغ",
  "FLAC oder MP3": "FLAC أو MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} غير متاح أو رده غير مفهوم: {1}",
  "CD {0} von {1}": "القرص {0} من {1}",
  "Titellängen passen": "مدد المقاطع متطابقة",
  "Titellängen weichen ab": "مدد المقاطع مختلفة",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» مثبّت ويبقى كذلك. يمكنك تغييره في المجموعة ضمن «طرق الكتابة».",
  "Schreibweisen: {0}": "طرق الكتابة: {0}",
  "Das Bild ist zu groß.": "الصورة كبيرة جدًا.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "هذا الملف موجود على خادم غريب، لذلك لا يُفتح."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "هذا الملف موجود على خادم غريب، لذلك لا يُفتح.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} مزدحم حاليًا. يُرجى المحاولة مرة أخرى بعد بضع دقائق.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} لا يستجيب. يُرجى فحص الاتصال بالإنترنت أو المحاولة لاحقًا.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "وصل رد غير متوقع من {0}. يُرجى المحاولة لاحقًا."
 }

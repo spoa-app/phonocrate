@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Πλήθος CD του σετ",
  "\"CD 1\" bei mehreren CDs, sonst leer": "«CD 1» με πολλά CD, αλλιώς κενό",
  "FLAC oder MP3": "FLAC ή MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "Το {0} δεν είναι προσβάσιμο ή η απάντηση δεν είναι κατανοητή: {1}",
  "CD {0} von {1}": "CD {0} από {1}",
  "Titellängen passen": "οι διάρκειες ταιριάζουν",
  "Titellängen weichen ab": "οι διάρκειες διαφέρουν",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "Το «{0}» έχει οριστεί και μένει έτσι. Μπορείς να το αλλάξεις στη συλλογή στο «Γραφές».",
  "Schreibweisen: {0}": "Γραφές: {0}",
  "Das Bild ist zu groß.": "Η εικόνα είναι πολύ μεγάλη.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Αυτό το αρχείο βρίσκεται σε άγνωστο διακομιστή και γι' αυτό δεν ανοίγει."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Αυτό το αρχείο βρίσκεται σε άγνωστο διακομιστή και γι' αυτό δεν ανοίγει.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Η υπηρεσία {0} είναι υπερφορτωμένη αυτή τη στιγμή. Δοκίμασε ξανά σε λίγα λεπτά.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Η υπηρεσία {0} δεν απαντά. Έλεγξε τη σύνδεση στο διαδίκτυο ή δοκίμασε ξανά αργότερα.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Η υπηρεσία {0} απάντησε απρόσμενα. Δοκίμασε ξανά αργότερα."
 }

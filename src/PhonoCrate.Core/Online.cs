@@ -16,9 +16,11 @@ public sealed record CoverHit(string Kind, string Id, string Text, byte[] Previe
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.36.1";
+    public static readonly string Version = "0.36.2";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
+    private static DateTime _musicBrainzPause = DateTime.MinValue;
+    private static readonly TimeSpan LongestPause = TimeSpan.FromSeconds(30);
 
     public static HttpClient CreateClient(HttpMessageHandler? handler = null) =>
         new(handler ?? new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All, ConnectTimeout = TimeSpan.FromSeconds(10) })
@@ -116,20 +118,17 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
             await Try("MusicBrainz", async () =>
             {
                 var (path, list, field) = p.Kind switch { SpellingKind.Artist => ("artist", "artists", "name"), SpellingKind.Album => ("release-group", "release-groups", "title"), _ => ("recording", "recordings", "title") };
-                var answers = new List<string>();
-                foreach (var name in names)
+                // Alle Schreibweisen in einer Anfrage: Zu viele hintereinander bremst MusicBrainz aus.
+                string Any(string by) => $"({string.Join(" OR ", names.Select(n => $"{by}:({Escape(n)})"))})";
+                var query = p.Kind switch
                 {
-                    var query = p.Kind switch
-                    {
-                        SpellingKind.Artist => $"artist:({Escape(name)})",
-                        SpellingKind.Album => $"artist:({Escape(p.Artist)}) AND releasegroup:({Escape(name)})",
-                        _ => $"artist:({Escape(p.Artist)}) AND recording:({Escape(name)})",
-                    };
-                    if (await MusicBrainzCallAsync(s, $"{s.MusicBrainzServer.TrimEnd('/')}/ws/2/{path}?query={Uri.EscapeDataString(query)}&limit=25&fmt=json", ct) is not { } json) continue;
-                    using var doc = JsonDocument.Parse(json);
-                    answers.AddRange(Items(doc.RootElement, list).Select(e => Str(e, field)));
-                }
-                Take("MusicBrainz", answers);
+                    SpellingKind.Artist => Any("artist"),
+                    SpellingKind.Album => $"artist:({Escape(p.Artist)}) AND {Any("releasegroup")}",
+                    _ => $"artist:({Escape(p.Artist)}) AND {Any("recording")}",
+                };
+                if (await MusicBrainzCallAsync(s, $"{s.MusicBrainzServer.TrimEnd('/')}/ws/2/{path}?query={Uri.EscapeDataString(query)}&limit=100&fmt=json", ct) is not { } json) return;
+                using var doc = JsonDocument.Parse(json);
+                Take("MusicBrainz", Items(doc.RootElement, list).Select(e => Str(e, field)));
             }, problems, ct);
         await Try("Wikidata", async () =>
         {
@@ -279,9 +278,24 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         catch (Exception e) when (e is HttpRequestException or OperationCanceledException or JsonException or FormatException
                                       or InvalidOperationException or KeyNotFoundException or IOException)
         {
-            var text = T($"{service} nicht erreichbar oder Antwort unverständlich: {e.Message}");
+            var text = e switch
+            {
+                HttpRequestException { StatusCode: { } code } when Busy(code) => T($"{service} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal."),
+                HttpRequestException { StatusCode: { } code } => T($"{service} hat unerwartet geantwortet. Bitte versuch es später noch einmal.") + $" ({(int)code})",
+                HttpRequestException or OperationCanceledException or IOException => T($"{service} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal."),
+                _ => T($"{service} hat unerwartet geantwortet. Bitte versuch es später noch einmal."),
+            };
             if (!problems.Contains(text)) problems.Add(text);
         }
+    }
+
+    /// <summary>Der Dienst ist überlastet oder bremst zu viele Anfragen, auch solche anderer Leute.</summary>
+    private static bool Busy(HttpStatusCode code) => code is HttpStatusCode.TooManyRequests or HttpStatusCode.ServiceUnavailable or HttpStatusCode.BadGateway or HttpStatusCode.GatewayTimeout;
+
+    /// <summary>Die Antwort eines Dienstes, der gerade nicht liefert, mit der gewünschten Wartezeit.</summary>
+    private sealed class ServiceException(HttpStatusCode code, TimeSpan? wait) : HttpRequestException($"HTTP {(int)code}", null, code)
+    {
+        public TimeSpan? Wait => wait;
     }
 
     // ---- MusicBrainz ----
@@ -302,12 +316,18 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
             for (var attempt = 0; ; attempt++)
             {
                 // MusicBrainz erlaubt höchstens eine Anfrage pro Sekunde.
-                var wait = _lastMusicBrainzCall.AddSeconds(1.1 + attempt * 2) - DateTime.UtcNow;
-                if (wait > TimeSpan.Zero) await Task.Delay(wait, ct);
+                var next = _lastMusicBrainzCall.AddSeconds(attempt == 0 ? 1.1 : 1 << attempt);
+                if (_musicBrainzPause > next) next = _musicBrainzPause;
+                if (next - DateTime.UtcNow is var wait && wait > TimeSpan.Zero) await Task.Delay(wait, ct);
                 _lastMusicBrainzCall = DateTime.UtcNow;
                 try { return await GetAsync(s, url, ct); }
                 // Überlastung und abgerissene Verbindungen kommen vor und sind meist nach Sekunden vorbei.
-                catch (HttpRequestException e) when (attempt < 4 && (e.StatusCode is null or HttpStatusCode.ServiceUnavailable or HttpStatusCode.BadGateway or HttpStatusCode.GatewayTimeout)) { }
+                catch (HttpRequestException e) when (e.StatusCode is not { } code || Busy(code))
+                {
+                    // Die gewünschte Pause gilt für alle Anfragen, auch für die nächste nach einem Abbruch.
+                    if (e is ServiceException { Wait: { } pause }) _musicBrainzPause = DateTime.UtcNow + (pause < LongestPause ? pause : LongestPause);
+                    if (attempt >= (e.StatusCode is null ? 2 : 4)) throw;
+                }
                 catch (OperationCanceledException) when (attempt < 2 && !ct.IsCancellationRequested) { }
             }
         }
@@ -506,7 +526,15 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 
     private async Task<Cover?> ImageAsync(Settings s, string url, string source, CancellationToken ct)
     {
-        var data = await GetAsync(s, url, ct);
+        byte[]? data;
+        try { data = await GetAsync(s, url, ct); }
+        catch (ServiceException e) when (Busy(e.StatusCode!.Value))
+        {
+            // Einmal nachfragen genügt, ein Cover lässt sich später noch holen.
+            var wait = e.Wait is { } w && w > TimeSpan.Zero ? w : TimeSpan.FromSeconds(2);
+            await Task.Delay(wait < LongestPause ? wait : LongestPause, ct);
+            data = await GetAsync(s, url, ct);
+        }
         return data == null ? null : ToCover(data, source);
     }
 
@@ -524,7 +552,11 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         request.Headers.TryAddWithoutValidation("User-Agent", $"PhonoCrate/{Version}{contact}");
         using var response = await http.SendAsync(request, ct);
         if (response.StatusCode == HttpStatusCode.NotFound) return null;
-        response.EnsureSuccessStatusCode();
+        if (!response.IsSuccessStatusCode)
+        {
+            var after = response.Headers.RetryAfter;
+            throw new ServiceException(response.StatusCode, after?.Delta ?? after?.Date - DateTimeOffset.UtcNow);
+        }
         return await response.Content.ReadAsByteArrayAsync(ct);
     }
 }

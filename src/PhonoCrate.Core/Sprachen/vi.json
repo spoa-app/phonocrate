@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Tổng số CD",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" nếu có nhiều CD, nếu không thì trống",
  "FLAC oder MP3": "FLAC hoặc MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0}: không có kết nối hoặc câu trả lời không hiểu được: {1}",
  "CD {0} von {1}": "CD {0} trên {1}",
  "Titellängen passen": "Thời lượng bài khớp",
  "Titellängen weichen ab": "Thời lượng bài khác nhau",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” đã được cố định và giữ nguyên. Bạn có thể đổi trong bộ sưu tập, mục “Cách viết”.",
  "Schreibweisen: {0}": "Cách viết: {0}",
  "Das Bild ist zu groß.": "Ảnh quá lớn.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tệp này nằm trên một máy chủ lạ nên không được mở."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tệp này nằm trên một máy chủ lạ nên không được mở.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} hiện đang quá tải. Hãy thử lại sau vài phút.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} không phản hồi. Hãy kiểm tra kết nối Internet hoặc thử lại sau.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} trả lời không như mong đợi. Hãy thử lại sau."
 }

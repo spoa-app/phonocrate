@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Nifer y CDs",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" gyda sawl CD, fel arall yn wag",
  "FLAC oder MP3": "FLAC neu MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "Methu cyrraedd {0} neu ateb annealladwy: {1}",
  "CD {0} von {1}": "CD {0} o {1}",
  "Titellängen passen": "Mae hyd y traciau'n cyfateb",
  "Titellängen weichen ab": "Mae hyd y traciau'n wahanol",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "Mae “{0}” wedi'i bennu ac yn aros felly. Gelli di newid hyn yn y casgliad o dan “Sillafiadau”.",
  "Schreibweisen: {0}": "Sillafiadau: {0}",
  "Das Bild ist zu groß.": "Mae'r llun yn rhy fawr.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Mae'r ffeil hon ar weinydd dieithr, felly nid yw'n cael ei hagor."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Mae'r ffeil hon ar weinydd dieithr, felly nid yw'n cael ei hagor.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Mae {0} yn rhy brysur ar hyn o bryd. Rho gynnig arall arni ymhen ychydig funudau.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Nid yw {0} yn ateb. Gwiria'r cysylltiad rhyngrwyd neu rho gynnig arall arni yn nes ymlaen.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Cafwyd ateb annisgwyl gan {0}. Rho gynnig arall arni yn nes ymlaen."
 }

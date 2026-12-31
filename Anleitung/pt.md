@@ -1,4 +1,4 @@
-# PhonoCrate 0.36.1
+# PhonoCrate 0.36.2
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 

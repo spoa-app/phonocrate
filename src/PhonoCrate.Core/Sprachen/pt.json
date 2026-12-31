@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Número de CD do conjunto",
  "\"CD 1\" bei mehreren CDs, sonst leer": "«CD 1» com vários CD, senão vazio",
  "FLAC oder MP3": "FLAC ou MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} não está acessível ou a resposta não se entende: {1}",
  "CD {0} von {1}": "CD {0} de {1}",
  "Titellängen passen": "durações das faixas coincidem",
  "Titellängen weichen ab": "durações das faixas diferem",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» está fixado e fica assim. Podes alterar isso na coleção, em «Grafias».",
  "Schreibweisen: {0}": "Grafias: {0}",
  "Das Bild ist zu groß.": "A imagem é demasiado grande.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Este ficheiro está num servidor desconhecido e por isso não é aberto."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Este ficheiro está num servidor desconhecido e por isso não é aberto.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} está sobrecarregado neste momento. Tenta novamente dentro de alguns minutos.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} não responde. Verifica a ligação à Internet ou tenta mais tarde.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} respondeu de forma inesperada. Tenta novamente mais tarde."
 }

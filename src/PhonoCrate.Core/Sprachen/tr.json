@@ -396,7 +396,6 @@
  "Anzahl der CDs": "CD sayısı",
  "\"CD 1\" bei mehreren CDs, sonst leer": "Birden çok CD’de “CD 1”, yoksa boş",
  "FLAC oder MP3": "FLAC ya da MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} adresine ulaşılamıyor ya da yanıt anlaşılmıyor: {1}",
  "CD {0} von {1}": "CD {0} / {1}",
  "Titellängen passen": "parça süreleri uyuyor",
  "Titellängen weichen ab": "parça süreleri farklı",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” belirlendi ve böyle kalıyor. Bunu koleksiyonda “Yazımlar” altında değiştirebilirsin.",
  "Schreibweisen: {0}": "Yazımlar: {0}",
  "Das Bild ist zu groß.": "Resim çok büyük.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Bu dosya yabancı bir sunucuda, bu yüzden açılmıyor."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Bu dosya yabancı bir sunucuda, bu yüzden açılmıyor.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} şu anda aşırı yoğun. Lütfen birkaç dakika sonra tekrar dene.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} yanıt vermiyor. Lütfen internet bağlantısını kontrol et veya daha sonra tekrar dene.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} beklenmedik bir yanıt verdi. Lütfen daha sonra tekrar dene."
 }

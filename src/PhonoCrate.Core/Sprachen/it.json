@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Numero di CD del set",
  "\"CD 1\" bei mehreren CDs, sonst leer": "«CD 1» con più CD, altrimenti vuoto",
  "FLAC oder MP3": "FLAC o MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} non è raggiungibile o la risposta non è comprensibile: {1}",
  "CD {0} von {1}": "CD {0} di {1}",
  "Titellängen passen": "durate delle tracce corrispondenti",
  "Titellängen weichen ab": "durate delle tracce diverse",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» è fissato e resta così. Puoi cambiarlo nella raccolta, in «Grafie».",
  "Schreibweisen: {0}": "Grafie: {0}",
  "Das Bild ist zu groß.": "L'immagine è troppo grande.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Questo file si trova su un server sconosciuto e perciò non viene aperto."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Questo file si trova su un server sconosciuto e perciò non viene aperto.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} è sovraccarico in questo momento. Riprova tra qualche minuto.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} non risponde. Controlla la connessione a Internet o riprova più tardi.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} ha risposto in modo inatteso. Riprova più tardi."
 }

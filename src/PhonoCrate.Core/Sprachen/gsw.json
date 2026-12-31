@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Aazahl CDs",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" bi mehrere CDs, suscht läär",
  "FLAC oder MP3": "FLAC oder MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} nöd erreichbar oder Antwort nöd verständlich: {1}",
  "CD {0} von {1}": "CD {0} vo {1}",
  "Titellängen passen": "Titellängene passed",
  "Titellängen weichen ab": "Titellängene passed nöd",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» isch feschtgleit und bliibt so. Ändere chasch das i de Sammlig under «Schriibwiise».",
  "Schreibweisen: {0}": "Schriibwiise: {0}",
  "Das Bild ist zu groß.": "S Bild isch z gross.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Die Datei liit uf eme frömde Server und wird drum nöd ufgmacht."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Die Datei liit uf eme frömde Server und wird drum nöd ufgmacht.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} isch grad überlaschtet. Probier's bitte i es paar Minute nomal.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} git kei Antwort. Lueg bitte d Internetverbindig aa oder probier's spöter nomal.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} hät unerwartet gantwortet. Probier's bitte spöter nomal."
 }

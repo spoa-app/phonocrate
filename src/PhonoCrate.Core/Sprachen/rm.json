@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Dumber da CDs",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" tar plirs CDs, uschiglio vid",
  "FLAC oder MP3": "FLAC u MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} betg cuntanschibel u resposta nunchapibla: {1}",
  "CD {0} von {1}": "CD {0} da {1}",
  "Titellängen passen": "Las duradas dals titels constattan",
  "Titellängen weichen ab": "Las duradas dals titels divergeschan",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» è fixà e resta uschia. Ti pos midar quai en la collecziun sut «Modas da scriver».",
  "Schreibweisen: {0}": "Modas da scriver: {0}",
  "Das Bild ist zu groß.": "Il maletg è memia grond.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Questa datoteca è sin in server nunenconuschent e na vegn perquai betg averta."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Questa datoteca è sin in server nunenconuschent e na vegn perquai betg averta.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} è actualmain surchargià. Emprova anc ina giada en intginas minutas.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} na respunda betg. Controllescha la connexiun a l'internet u emprova pli tard anc ina giada.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} ha respundì en moda nunspetgada. Emprova pli tard anc ina giada."
 }

@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Antall CD-er",
  "\"CD 1\" bei mehreren CDs, sonst leer": "«CD 1» ved flere CD-er, ellers tomt",
  "FLAC oder MP3": "FLAC eller MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} er ikke tilgjengelig, eller svaret er ikke forståelig: {1}",
  "CD {0} von {1}": "CD {0} av {1}",
  "Titellängen passen": "sporlengdene stemmer",
  "Titellängen weichen ab": "sporlengdene avviker",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» er fastsatt og forblir slik. Du kan endre det i samlingen under «Skrivemåter».",
  "Schreibweisen: {0}": "Skrivemåter: {0}",
  "Das Bild ist zu groß.": "Bildet er for stort.",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Denne filen ligger på en fremmed server og blir derfor ikke åpnet."
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Denne filen ligger på en fremmed server og blir derfor ikke åpnet.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} er overbelastet akkurat nå. Prøv igjen om noen minutter.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} svarer ikke. Sjekk internettforbindelsen eller prøv igjen senere.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} svarte uventet. Prøv igjen senere."
 }

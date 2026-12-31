@@ -396,7 +396,6 @@
  "Anzahl der CDs": "CD の枚数",
  "\"CD 1\" bei mehreren CDs, sonst leer": "複数の CD では「CD 1」、それ以外は空",
  "FLAC oder MP3": "FLAC または MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} に接続できないか、応答を理解できません: {1}",
  "CD {0} von {1}": "CD {0} / {1}",
  "Titellängen passen": "曲の長さが一致",
  "Titellängen weichen ab": "曲の長さが違います",
@@ -1153,5 +1152,8 @@
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "「{0}」は決定済みのため、そのままになります。コレクションの「表記」で変更できます。",
  "Schreibweisen: {0}": "表記: {0}",
  "Das Bild ist zu groß.": "画像が大きすぎます。",
- "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "このファイルは不明なサーバーにあるため、開きません。"
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "このファイルは不明なサーバーにあるため、開きません。",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} は現在混み合っています。数分後にもう一度お試しください。",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} から応答がありません。インターネット接続を確認するか、後でもう一度お試しください。",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} から予期しない応答がありました。後でもう一度お試しください。"
 }
