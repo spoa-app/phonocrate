@@ -23,7 +23,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
     /// <summary>Startet die Oberfläche in der Demo mit einer gespeicherten CD.</summary>
     public sealed class Stage : IDisposable
     {
-        public HeadlessUnitTestSession Session { get; } = HeadlessUnitTestSession.StartNew(typeof(Stage));
+        public HeadlessUnitTestSession Session { get; } = HeadlessUnitTestSession.StartNew(typeof(Stage), AvaloniaTestIsolationLevel.PerAssembly);
         public string Folder { get; } = Directory.CreateTempSubdirectory("phonocrate-").FullName;
         public MainWindow? Main { get; set; }
 
@@ -221,6 +221,16 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Check("Warteschlange", queue);
             model.Player.AutoDj = false;
             queue.Close();
+            var decks = Create(typeof(DeckWindow), model);
+            decks.Show();
+            decks.Activate();
+            decks.GetVisualDescendants().OfType<ListBox>().First().SelectedIndex = 0;
+            await Check("DJ-Decks, leer", decks);
+            var mixer = model.OpenDecks();
+            for (var i = 0; i < 2; i++) mixer.Load(i, model.Player.Items[i]);
+            for (var i = 0; i < 200 && (mixer[0].Reading || mixer[1].Reading); i++) await Task.Delay(50);
+            await Check("DJ-Decks", decks);
+            decks.Close();
             model.Player.Clear();
             await Open("Warteschlange, leer", Create(typeof(QueueWindow), model));
             await Open("Sammlung", new CollectionWindow(model));
@@ -378,6 +388,126 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         return true;
     }, CancellationToken.None);
 
+    /// <summary>Zwei Titel auf die Decks, abspielen, angleichen, überblenden. Der Player und die Decks lösen sich dabei ab.</summary>
+    [Fact]
+    public Task ZweiDecks() => _stage.Session.Dispatch(async () =>
+    {
+        var model = (MainModel)(await StartAsync()).DataContext!;
+        var player = model.Player;
+        static T Field<T>(object o, string name) => (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(o)!;
+        static async Task Until(Func<bool> done) { for (var i = 0; i < 200 && !done(); i++) await Task.Delay(50); Assert.True(done()); }
+        var before = model.Settings.Clone();
+        player.Play(model.PlayItems(model.Collection!.Items[0]));
+        await Until(() => player.State.Position > 0.2);
+
+        var window = (Window)Activator.CreateInstance(typeof(DeckWindow), BindingFlags.Instance | BindingFlags.NonPublic, null, [model], null)!;
+        window.Show();
+        window.Activate();
+        await Task.Delay(100);
+        var decks = model.OpenDecks();
+        void Press(string name) { var b = window.GetVisualDescendants().OfType<Button>().Single(b => Name(b) == name); Assert.True(b.IsEffectivelyEnabled, name); b.Command?.Execute(null); b.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent)); }
+        var list = Field<ListBox>(window, "_list");
+        Assert.Equal(4, list.ItemCount);
+        list.SelectedIndex = 1;
+        await Task.Delay(100);
+        Press("Auf Deck A legen");
+        // Aus der Liste auf Deck B ziehen
+        var from = list.ContainerFromIndex(2)!.TranslatePoint(new Point(30, 8), window)!.Value;
+        var to = window.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == "Deck B").TranslatePoint(new Point(5, 5), window)!.Value;
+        window.MouseDown(from, MouseButton.Left);
+        window.MouseMove(from + new Point(0, 10), RawInputModifiers.LeftMouseButton);
+        window.MouseMove(to, RawInputModifiers.LeftMouseButton);
+        window.MouseUp(to, MouseButton.Left);
+        Assert.Equal((player.Items[1], player.Items[2]), (decks[0].Item, decks[1].Item));
+        await Until(() => decks[0] is { Reading: false, Loading: false } && decks[1] is { Reading: false, Loading: false });
+        await Task.Delay(100);
+
+        Assert.True(player.State.Playing);
+        Press("Deck A: Abspielen");
+        Assert.False(player.State.Playing);
+        await Until(() => decks[0].Position > 0.3);
+        Press("Hinüberblenden");
+        await Until(() => decks.Cross > 0.05);
+        Assert.True(decks[1].Playing);
+        if (Environment.GetEnvironmentVariable("PHONOCRATE_BILDER") is { } folder) { AvaloniaHeadlessPlatform.ForceRenderTimerTick(); window.CaptureRenderedFrame()!.Save(Path.Combine(folder, "decks.png")); }
+
+        // Der Player löst die Decks ab.
+        player.PlayPause();
+        await Until(() => !decks.Playing);
+        player.PlayPause();
+
+        // Ohne DJ-Modus verschwindet alles davon, der Player bleibt.
+        var collection = new CollectionWindow(model);
+        collection.Show();
+        await Task.Delay(100);
+        var bar = collection.GetVisualDescendants().OfType<PlayerBar>().Single();
+        int Shown() => new[] { (Control)Field<Button>(bar, "_decks"), Field<Avalonia.Controls.Primitives.ToggleButton>(bar, "_dj") }.Count(c => c.IsEffectivelyVisible);
+        Assert.Equal(2, Shown());
+        player.AutoDj = true;
+        var without = model.Settings.Clone();
+        without.DjMode = false;
+        model.Apply(without);
+        await Task.Delay(100);
+        Assert.Equal((0, false, false), (Shown(), window.IsVisible, player.AutoDj));
+        Assert.True(bar.IsVisible);
+        model.Apply(before);
+        collection.Close();
+        player.Clear();
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Ändert sich im Hintergrund etwas an der Warteschlange, bleibt die Tastatur auf dem Stück, auf dem sie steht.</summary>
+    [Fact]
+    public Task DieTastaturBleibtInDerWarteschlangeStehen() => _stage.Session.Dispatch(async () =>
+    {
+        var model = (MainModel)(await StartAsync()).DataContext!;
+        model.Player.Add([.. model.PlayItems(model.Collection!.Items[0])]);
+        var window = (Window)Activator.CreateInstance(typeof(QueueWindow), BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public, null, [model], null)!;
+        window.Show();
+        window.Activate();
+        await Task.Delay(100);
+        var list = window.GetVisualDescendants().OfType<ListBox>().First();
+        Assert.True(list.ContainerFromIndex(2)!.Focus(NavigationMethod.Tab));
+        model.Player.Remove([model.Player.Items[1]]);
+        for (var i = 0; i < 100 && list.ItemCount > 3; i++) await Task.Delay(20);
+        Assert.Same(list.ContainerFromIndex(1), window.FocusManager!.GetFocusedElement());
+        window.Close();
+        model.Player.Clear();
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Windows gibt das Schreiben der Einstellungen nie zurück, wie es ein Virenscanner auslösen kann. Springen, Lautstärke und Stopp gehen weiter.</summary>
+    [Fact]
+    public Task EinHängendesLaufwerkHältDasFensterNichtAuf() => _stage.Session.Dispatch(async () =>
+    {
+        var model = (MainModel)(await StartAsync()).DataContext!;
+        var player = model.Player;
+        using var release = new ManualResetEventSlim();
+        Settings.Before = _ => release.Wait();
+        try
+        {
+            player.Play(model.PlayItems(model.Collection!.Items[0]));
+            for (var i = 0; i < 100 && player.State.Position < 0.2; i++) await Task.Delay(50);
+            var (longest, last) = (0L, Environment.TickCount64);
+            for (var i = 0; i < 40; i++)
+            {
+                if (i % 5 == 0) { player.Seek(i % 3 * 0.5); player.Volume = 50 + i; model.SavePlayer(); }
+                if (i % 25 == 24) ErrorLog.Write("Probe");
+                await Task.Delay(100);
+                (longest, last) = (Math.Max(longest, Environment.TickCount64 - last), Environment.TickCount64);
+            }
+            Assert.InRange(longest, 0, 1000);
+            // Auch wer beim Klick auf das Ergebnis wartet, bekommt nach kurzer Zeit eine Antwort.
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            Assert.Contains("Das Laufwerk antwortet nicht.", model.Change(s => s.DuplicateSongs = s.DuplicateSongs));
+            Assert.InRange(clock.ElapsedMilliseconds, 0, 5000);
+        }
+        finally { Settings.Before = null; release.Set(); player.Clear(); }
+        await Task.Delay(200);
+        Assert.Equal("", model.Change(_ => { }));
+        return true;
+    }, CancellationToken.None);
+
     /// <summary>Ein Doppelklick auf einen Titel des gezeigten Albums spielt ab dort. Die Leiste steht nur in einem Fenster.</summary>
     [Fact]
     public Task AlbumMitTiteln() => _stage.Session.Dispatch(async () =>
@@ -397,7 +527,29 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         for (var i = 0; i < 100 && model.Player.State.Position < 0.2; i++) await Task.Delay(50);
         Assert.Equal((4, model.Player.Items[2]), (model.Player.Items.Length, model.Player.State.Current));
         await Task.Delay(300);
-        Assert.Equal(2, window.GetVisualDescendants().OfType<PathIcon>().Count(p => p.IsEffectivelyVisible && Name(p) == "Läuft gerade"));
+        // Das laufende Stück und das eine danach tragen Farbe und Zeichen.
+        Dictionary<string, string> Badges(Window w) => w.GetVisualDescendants().OfType<UpNext.Mark>().Where(m => m.IsEffectivelyVisible).GroupBy(m => ((TextBlock)m.Child!).Text!).ToDictionary(g => g.Key, g => Name(g.First())!);
+        Assert.Equal(new() { ["▶"] = "Läuft gerade", ["+1"] = "Kommt als Nächstes" }, Badges(window));
+        model.Player.Play(model.Player.Items);
+        for (var i = 0; i < 100 && Badges(window).Count < 4; i++) await Task.Delay(50);
+        Assert.Equal(new() { ["▶"] = "Läuft gerade", ["+1"] = "Kommt als Nächstes", ["+2"] = "Kommt an 2. Stelle", ["+3"] = "Kommt an 3. Stelle" }, Badges(window));
+        if (Environment.GetEnvironmentVariable("PHONOCRATE_BILDER") is { } folder)
+        {
+            var queue = (Window)Activator.CreateInstance(typeof(QueueWindow), BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public, null, [model], null)!;
+            queue.Show();
+            await Task.Delay(300);
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            window.CaptureRenderedFrame()!.Save(Path.Combine(folder, "naechste.png"));
+            queue.CaptureRenderedFrame()!.Save(Path.Combine(folder, "warteschlange.png"));
+            queue.Close();
+        }
+        Field<ComboBox>(window, "_view").SelectedIndex = 1;
+        for (var i = 0; i < 100 && Badges(window).Count < 4; i++) await Task.Delay(50);
+        Assert.Equal(4, Badges(window).Count);
+        if (Environment.GetEnvironmentVariable("PHONOCRATE_BILDER") is { } place) { AvaloniaHeadlessPlatform.ForceRenderTimerTick(); window.CaptureRenderedFrame()!.Save(Path.Combine(place, "einzeln.png")); }
+        Field<ComboBox>(window, "_view").SelectedIndex = 0;
+        await Task.Delay(200);
+        view.Tracks.SelectedIndex = 2;
 
         // Mit einem markierten Titel gelten die Knöpfe für ihn, nach einem Klick auf das Album wieder für alle.
         void Enqueue() { model.Player.Clear(); Field<Button>(window, "_queue").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent)); }
@@ -623,7 +775,8 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         await ClickRow(0, RawInputModifiers.Control);
         await ClickRow(2, RawInputModifiers.Control);
         Assert.Equal(3, list.SelectedItems!.Count);
-        Assert.Contains("Live", Field<TextBlock>(view, "_facts").Text);
+        Assert.Equal(list.SelectedItems.Cast<object>().Sum(e => Of(e).Album.Title == "Live" ? 8 : Of(e).TrackCount), view.All.Count);
+        Assert.Contains(view.All, t => t.Heading == $"{first.Album.Artist} – Live, CD 2");
         Shot(window, "mehrere.png");
         await ClickRow(2, shake: 9);
         Assert.Equal([list.Items[2]], list.SelectedItems.Cast<object>());
@@ -714,8 +867,11 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         Assert.Contains(covers.GetVisualDescendants().OfType<TextBox>(), t => t.Text == first.Album.Tracks[1].Title);
         covers.Close();
         window.Close();
-        foreach (var folder in paths.Skip(6).Append(root).Where(Directory.Exists)) Directory.Delete(folder, true);
+        var left = model.Collection.Items.Where(i => i.Album.Title != first.Album.Title).Select(i => i.Folder);
+        foreach (var folder in left.Append(root).ToList().Where(Directory.Exists)) Directory.Delete(folder, true);
         await model.Collection.UpdateAsync([.. model.Collection.Items.Select(i => i.RecordPath)]);
+        // Was hier übrig bliebe, brächte spätere Tests durcheinander.
+        Assert.Equal([first.Album.Title], model.Collection.Items.Select(i => i.Album.Title));
         return true;
     }, CancellationToken.None);
 
@@ -840,7 +996,9 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         var changed = Field<Settings>(window, "_settings");
         Assert.Equal("Messtöne", changed.AreaList[^2].Id);
         model.Apply(changed);
-        Assert.Equal("Messtöne", model.Collection!.Items[0].Album.Area.Id);
+        Assert.Equal(Texts.T("Einstellungen gespeichert."), model.Status);
+        CollectionItem Signals() => model.Collection!.Items.Single(i => i.Album.Title.Contains("Testsignale"));
+        Assert.Equal("Messtöne", Signals().Album.Area.Id);
         var kinds = collection.GetVisualDescendants().OfType<ComboBox>().First(c => c.ItemCount == 8);
         kinds.SelectedIndex = 6;
         Assert.Equal("Messtöne", kinds.SelectedItem);
@@ -858,11 +1016,11 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         await Task.Delay(200);
         Click(window.GetVisualDescendants().OfType<Button>().Single(b => b.IsDefault));
         model.Apply(Field<Settings>(window, "_settings"));
-        Assert.Equal(Area.Effects, model.Collection.Items[0].Album.Area);
+        Assert.Equal(Area.Effects, Signals().Album.Area);
 
         // Ohne den Bereich zählt das Album wieder zur Musik, die Auswahl springt zurück.
         model.Apply(before);
-        Assert.Equal(Area.Music, model.Collection.Items[0].Album.Area);
+        Assert.Equal(Area.Music, Signals().Album.Area);
         Assert.Equal(0, kinds.SelectedIndex);
         collection.Close();
         return true;

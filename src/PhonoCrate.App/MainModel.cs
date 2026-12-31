@@ -109,7 +109,7 @@ public sealed class MainModel : Observable
             Dispatcher.UIThread.Post(() =>
             {
                 if (Change(s => s.DatabaseCurrent = Folders.Same(opened.Folder, SettingsFolder) ? "" : opened.Folder) is { Length: > 0 } problem) { ErrorLog.Write(problem); return; }
-                try { File.Delete(leftover); }
+                try { Patience.Run(leftover, () => File.Delete(leftover)); }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException) { ErrorLog.Write(e); }
             });
         return opened.Database;
@@ -265,6 +265,11 @@ public sealed class MainModel : Observable
     // ---- Wiedergabe ----
 
     private Player? _player;
+    private Decks? _decks;
+    private LoudnessStore? _loudness;
+    private LoudnessStore Loudnesses => _loudness ??= new(Path.Combine(SettingsFolder, "lautheit.json"));
+    private ISound OpenSound(PlayItem i, CancellationToken ct) => Sound.Open(i.Path, () => FfmpegTool.Find(Settings.FfmpegPath), ct);
+    private static ISoundOutput NewOutput() => OperatingSystem.IsWindows() ? new WaveOutput() : new SilentOutput();
     private DispatcherTimer? _playerSave;
     /// <summary>Warteschlange, laufendes Stück oder Zustand haben sich geändert.</summary>
     public event Action? PlayerChanged;
@@ -275,10 +280,30 @@ public sealed class MainModel : Observable
         {
             if (_player != null) return _player;
             // Beim Öffnen gelten immer die neuesten Einstellungen.
-            _player = new(Settings.Player, (i, ct) => Sound.Open(i.Path, () => FfmpegTool.Find(Settings.FfmpegPath), ct), OperatingSystem.IsWindows() ? new WaveOutput() : new SilentOutput(), new LoudnessStore(Path.Combine(SettingsFolder, "lautheit.json")));
-            _player.Changed += () => Dispatcher.UIThread.Post(() => PlayerChanged?.Invoke());
+            _player = new(Settings.Player, OpenSound, NewOutput(), Loudnesses);
+            if (!Settings.DjMode) _player.AutoDj = false;
+            _player.Changed += () => Dispatcher.UIThread.Post(() =>
+            {
+                // Player und Decks lösen sich ab, statt durcheinander zu spielen.
+                if (_decks != null && _player.State.Playing) _decks.Pause();
+                PlayerChanged?.Invoke();
+            });
             return _player;
         }
+    }
+
+    public Decks OpenDecks()
+    {
+        if (_decks != null) return _decks;
+        _decks = new(OpenSound, NewOutput(), Loudnesses) { Volume = Player.Volume };
+        _decks.Started += Player.Pause;
+        return _decks;
+    }
+
+    public void CloseDecks()
+    {
+        _decks?.Dispose();
+        _decks = null;
     }
 
     /// <summary>Hängt an die Warteschlange an. Steht die Wiedergabe noch ganz am Anfang, beginnt sie nicht von selbst.</summary>
@@ -308,16 +333,21 @@ public sealed class MainModel : Observable
         _playerSave.Start();
     }
 
-    private void StorePlayer()
+    /// <param name="wait">Beim Beenden muss es fertig sein.</param>
+    private async void StorePlayer(bool wait = false)
     {
         _playerSave?.Stop();
         var p = Player;
-        if (Change(s => s.Player = new() { Volume = p.Volume, FadeSeconds = p.FadeSeconds, SameLoudness = p.SameLoudness, Shuffle = p.Shuffle, Repeat = p.Repeat, AutoDj = p.AutoDj }) is { Length: > 0 } problem) Status = problem;
+        Settings.Player = new() { Volume = p.Volume, FadeSeconds = p.FadeSeconds, SameLoudness = p.SameLoudness, Shuffle = p.Shuffle, Repeat = p.Repeat, AutoDj = p.AutoDj };
+        var save = Settings.Snapshot(Program.SettingsPath);
+        try { if (wait) save(); else await Task.Run(save); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Status = T($"Einstellung nicht gespeichert: {e.Message}"); }
     }
 
     public void ClosePlayer()
     {
-        if (_playerSave is { IsEnabled: true }) StorePlayer();
+        if (_playerSave is { IsEnabled: true }) StorePlayer(true);
+        CloseDecks();
         _player?.Dispose();
     }
 
@@ -1329,6 +1359,8 @@ public sealed class MainModel : Observable
             Settings = s;
             UseAreas();
             _autoBackup?.Reset();
+            if (!s.DjMode && _player != null) _player.AutoDj = false;
+            PlayerChanged?.Invoke();
             if (moved) RescanCollection();
             Changed(nameof(BatchMode));
             Status = T("Einstellungen gespeichert.");

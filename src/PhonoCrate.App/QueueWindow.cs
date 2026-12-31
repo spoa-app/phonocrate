@@ -28,6 +28,7 @@ public sealed class QueueWindow : Window
     private readonly CheckBox _dj = new() { Content = new TextBlock { Text = T("Auto-DJ: passendes Tempo suchen und im Takt mischen"), TextWrapping = TextWrapping.Wrap } };
     private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
     private PlayItem? _current;
+    private Dictionary<PlayItem, int> _places = [];
 
     private static QueueWindow? _open;
 
@@ -62,9 +63,13 @@ public sealed class QueueWindow : Window
         _list.ItemTemplate = new FuncDataTemplate<PlayItem>((i, _) =>
         {
             if (i == null) return null;
-            var line = new TextBlock { Text = (i == _current ? "▶ " : "") + Line(i), TextTrimming = TextTrimming.CharacterEllipsis, FontWeight = i == _current ? FontWeight.Bold : FontWeight.Normal };
+            var line = new TextBlock { Text = Line(i), TextTrimming = TextTrimming.CharacterEllipsis, FontWeight = i == _current ? FontWeight.Bold : FontWeight.Normal };
             ToolTip.SetTip(line, i.Album != "" ? $"{i.Name}\n{i.Album}" : i.Name);
-            return line;
+            Grid.SetColumn(line, 1);
+            var badge = new UpNext.Mark();
+            var row = new Border { Padding = new Thickness(4, 2), CornerRadius = new CornerRadius(4), Child = new Grid { ColumnDefinitions = new ColumnDefinitions("30,*"), Children = { badge, line } } };
+            badge.Show(row, _places.TryGetValue(i, out var place) ? place : null);
+            return row;
         });
         CopyText.Enable(_list, o => o is PlayItem i ? i.Name : "");
         _list.SelectionChanged += (_, _) => UpdateButtons();
@@ -139,17 +144,28 @@ public sealed class QueueWindow : Window
         var items = _player.Items;
         var state = _player.State;
         // Nur neu aufbauen, wenn sich wirklich etwas geändert hat, sonst verliert die Liste ihre Stelle.
-        var print = string.Join('|', items.Select(i => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(i) + i.Problem + i.Beat?.Bpm)) + state.Current?.GetHashCode() + _player.AutoDj;
+        var places = UpNext.Places(_player, i => i);
+        var print = string.Join('|', places.Select(p => $"{p.Value}{System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(p.Key)}")) + string.Join('|', items.Select(i => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(i) + i.Problem + i.Beat?.Bpm)) + state.Current?.GetHashCode() + _player.AutoDj;
         _dj.IsChecked = _player.AutoDj;
+        _dj.IsVisible = _model.Settings.DjMode;
         if (print != _shown)
         {
             _shown = print;
+            _places = places;
             var chosen = Selection();
             var moved = _current != state.Current;
             _current = state.Current;
             var offset = _list.Scroll?.Offset;
+            // Wer mit der Tastatur auf einem Stück steht, bleibt dort.
+            var here = (FocusManager?.GetFocusedElement() as ListBoxItem)?.DataContext as PlayItem;
             _list.ItemsSource = items;
             _list.Choose(items.Where(chosen.Contains));
+            if (here != null && items.Contains(here))
+            {
+                _list.UpdateLayout();
+                _list.ScrollIntoView(here);
+                (_list.ContainerFromItem(here) ?? _list).Focus();
+            }
             if (moved && _current != null) _list.ScrollIntoView(_current); else if (offset is { } o) Avalonia.Threading.Dispatcher.UIThread.Post(() => { if (_list.Scroll is { } s) s.Offset = o; });
         }
         _status.Text = items.Length == 0 ? T("Die Warteschlange ist leer. Zieh aus der Sammlung Alben oder Titel hierher, oder markier sie dort und klick auf „Zur Warteschlange“.")

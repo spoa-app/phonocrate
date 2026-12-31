@@ -84,8 +84,16 @@ public static class Look
             _own["HintOpacity"] = 0.75;
             // Zart genug für normalen Text darauf, im hellen und im dunklen Design.
             _own["GoodBrush"] = new SolidColorBrush(Color.FromArgb(52, 40, 170, 80));
+            // Läuft, kommt als Nächstes, danach und als Drittes.
+            foreach (var (variant, strong) in new[] { (ThemeVariant.Light, 1.0), (ThemeVariant.Dark, 0.5) })
+            {
+                var colors = new ResourceDictionary();
+                foreach (var (name, alpha, color) in new[] { ("Running", 110, Color.FromRgb(40, 180, 80)), ("Next1", 110, Color.FromRgb(255, 235, 80)), ("Next2", 150, Color.FromRgb(245, 190, 30)), ("Next3", 110, Color.FromRgb(255, 140, 50)) })
+                    colors[name + "Brush"] = new SolidColorBrush(Color.FromArgb((byte)(alpha * strong), color.R, color.G, color.B));
+                _own.ThemeDictionaries[variant] = colors;
+            }
             foreach (var (variant, text) in new[] { (ThemeVariant.Light, Color.FromRgb(90, 90, 90)), (ThemeVariant.Dark, Color.FromRgb(175, 175, 175)) })
-                _own.ThemeDictionaries[variant] = Fill(new ResourceDictionary(), ["TextControlPlaceholderForeground", "ComboBoxPlaceHolderForeground"], text);
+                Fill((ResourceDictionary)_own.ThemeDictionaries[variant], ["TextControlPlaceholderForeground", "ComboBoxPlaceHolderForeground"], text);
             while (Ratio(accent, Colors.White) < 5) accent = Mix(accent, Colors.Black, 0.05);
             // Regler und Markierungen, im dunklen Design etwas heller.
             palettes[ThemeVariant.Light] = new ColorPaletteResources { Accent = accent };
@@ -120,7 +128,7 @@ public static class Look
             ChromeBlackHigh = c.Window, ChromeBlackMedium = c.Window, ChromeBlackMediumLow = c.Window, ChromeBlackLow = c.Window,
         };
         _own!["HintOpacity"] = 1.0;
-        _own["GoodBrush"] = Brushes.Transparent;
+        foreach (var name in new[] { "Good", "Running", "Next1", "Next2", "Next3" }) _own[name + "Brush"] = Brushes.Transparent;
         Fill(_own, ["TextControlPlaceholderForeground", "ComboBoxPlaceHolderForeground"], c.Text);
         _own["ButtonBorderThemeThickness"] = _own["ToggleButtonBorderThemeThickness"] = new Thickness(1);
         Pair(["Button", "AccentButton", "ToggleButton"], c.Button, c.ButtonText, c.ButtonText);

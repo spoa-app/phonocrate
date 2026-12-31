@@ -25,13 +25,7 @@ public static class Startup
     {
         if (_mainThread == 0 || !OperatingSystem.IsWindows() || GetCurrentThreadId() == _mainThread) _step = name;
         if (Program.DemoMode) return;
-        try
-        {
-            Directory.CreateDirectory(Folder);
-            if (File.Exists(LogPath) && new FileInfo(LogPath).Length > 200_000) File.Move(LogPath, LogPath + ".alt", true);
-            File.AppendAllText(LogPath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}  {OnlineData.Version}  Prozess {Environment.ProcessId}  {Clock.ElapsedMilliseconds,6} ms  {name}{Environment.NewLine}");
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        ErrorLog.Append(LogPath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}  {OnlineData.Version}  Prozess {Environment.ProcessId}  {Clock.ElapsedMilliseconds,6} ms  {name}{Environment.NewLine}", 200_000);
     }
 
     /// <summary>Das Fenster ist da.</summary>

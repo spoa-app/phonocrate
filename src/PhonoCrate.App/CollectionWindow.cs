@@ -79,6 +79,7 @@ public sealed class CollectionWindow : Window
     private readonly Grid _split;
     private bool _filling, _held, _late;
     private string? _running;
+    private Dictionary<string, int> _places = [];
 
     /// <summary>Eine Zeile: ein Album oder ein einzelner Titel daraus.</summary>
     /// <param name="Discs">Alle CDs des Albums, Item ist die erste. Bei einem Titel nur seine CD.</param>
@@ -123,7 +124,7 @@ public sealed class CollectionWindow : Window
         _list.KeyDown += (_, e) => { if (e.Key != Avalonia.Input.Key.Tab) _album.Tracks.UnselectAll(); };
         _album.Unselect += () => { if (_list.SelectedIndex is >= 0 and var first) { _list.Choose([_list.Items[first]!]); _list.ScrollIntoView(first); } };
         _album.Tracks.SelectionChanged += (_, _) => UpdateButtons();
-        _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : item.Track is { } t ? TrackRow(item.Item, t) : new AlbumLine(item.Discs, _pictures, AlbumRow(item.Discs, _model.Settings.AlbumOrder), _running));
+        _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : item.Track is { } t ? new TrackLine(TrackRow(item.Item, t), _model.PlayItems(item.Item, t.Number).FirstOrDefault()?.Path, _places) : new AlbumLine(item.Discs, _pictures, AlbumRow(item.Discs, _model.Settings.AlbumOrder), _running));
         CopyText.Enable(_list, o => o is Entry e ? Text(e) : "");
         CopyText.Enable(_album.Tracks, o => o is AlbumTrack t ? Text(ToEntry(t)) : "");
         static string Text(Entry e) => e is { Item: var i, Track: var t }
@@ -276,7 +277,9 @@ public sealed class CollectionWindow : Window
     private void ShowRunning()
     {
         var path = _model.Player.State.Current?.Path;
-        _album.Mark(path);
+        _places = UpNext.Places(_model.Player, i => i.Path, StringComparer.OrdinalIgnoreCase);
+        _album.Mark(_places);
+        foreach (var line in _list.GetVisualDescendants().OfType<TrackLine>()) line.Mark(_places);
         var folder = path == null ? null : Path.GetDirectoryName(path);
         if (folder == _running) return;
         _running = folder;
@@ -470,6 +473,24 @@ public sealed class CollectionWindow : Window
     private static int? Year(TextBox box) => box.Text is { Length: 4 } t && int.TryParse(t, out var year) ? year : null;
 
     private static int Shown(CollectionItem i, TrackHit t) => i.Album.Tracks.FirstOrDefault(x => x.Number == t.Number)?.ShownNumber ?? t.Number;
+
+    /// <summary>Ein Titel in der Ansicht „Einzelne Titel“, mit Farbe und Zeichen, wenn er läuft oder bald kommt.</summary>
+    private sealed class TrackLine : Border
+    {
+        private readonly string? _path;
+        private readonly UpNext.Mark _sign = new() { Margin = new Thickness(8, 0, 4, 0) };
+
+        public TrackLine(Control text, string? path, Dictionary<string, int> places)
+        {
+            _path = path;
+            Grid.SetColumn(_sign, 1);
+            (CornerRadius, Padding, Margin) = (new CornerRadius(4), new Thickness(6, 4), new Thickness(-6, -4));
+            Child = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { text, _sign } };
+            Mark(places);
+        }
+
+        public void Mark(Dictionary<string, int> places) => _sign.Show(this, _path != null && places.TryGetValue(_path, out var place) ? place : null);
+    }
 
     private static StackPanel TrackRow(CollectionItem i, TrackHit t)
     {

@@ -16,6 +16,7 @@ public sealed class TempoStretch
     private double _aim, _rate;
     private long _place, _hold;
     private int _ready;
+    private double _jump;
 
     /// <param name="hold">So lange bleibt das Tempo, danach gleitet es über <paramref name="glide"/> Frames zum eigenen zurück.</param>
     public TempoStretch(long at, double rate, long hold, long glide)
@@ -30,7 +31,13 @@ public sealed class TempoStretch
     public long Place => Math.Max(0, _place);
     public double Rate => _rate;
     /// <summary>Wieder beim eigenen Tempo, und alles Berechnete ist ausgegeben.</summary>
-    public bool Done => _rate == 1 && _ready == Hop;
+    public bool Done => _rate == 1 && _ready == Hop && _jump == 0;
+    /// <summary>Diese Stelle ist gerade zu hören, ohne die kleinen Versätze der einzelnen Abschnitte.</summary>
+    public double Now => Math.Max(0, _aim + _ready * _rate + _jump);
+    /// <summary>Hält ab jetzt dieses Tempo.</summary>
+    public void Steer(double rate) => (_rate, _hold) = (rate, long.MaxValue);
+    /// <summary>Springt beim nächsten Abschnitt weiter, ohne dass es knackt.</summary>
+    public void Jump(double frames) => _jump += frames;
 
     /// <param name="read">Kopiert Frames ab einer Stelle. Liefert falsch, wenn sie noch nicht da sind.</param>
     /// <returns>Frames, die fertig sind. Weniger als verlangt, wenn Musik fehlt.</returns>
@@ -40,7 +47,7 @@ public sealed class TempoStretch
         var frames = target.Length / 2;
         while (done < frames)
         {
-            if (_ready == Hop && (_rate == 1 || !Prepare(read))) break;
+            if (_ready == Hop && (_rate == 1 && _jump == 0 || !Prepare(read))) break;
             var n = Math.Min(frames - done, Hop - _ready);
             _out.AsSpan(_ready * 2, n * 2).CopyTo(target[(done * 2)..]);
             _ready += n;
@@ -51,7 +58,7 @@ public sealed class TempoStretch
 
     private bool Prepare(Func<long, float[], bool> read)
     {
-        var aim = _aim + Hop * _rate;
+        var aim = _aim + Hop * _rate + _jump;
         // Ganz am Anfang der Datei gibt es davor nichts zu suchen.
         var from = Math.Max(0, (long)Math.Round(aim) - Search);
         if (!read(_place + Hop, _old) || !read(from, _new)) return false;
@@ -82,7 +89,7 @@ public sealed class TempoStretch
             _out[2 * i] = _old[2 * i] * (1 - w) + _new[2 * (at + i)] * w;
             _out[2 * i + 1] = _old[2 * i + 1] * (1 - w) + _new[2 * (at + i) + 1] * w;
         }
-        (_place, _aim, _ready) = (from + at, aim, 0);
+        (_place, _aim, _ready, _jump) = (from + at, aim, 0, 0);
         if (_hold > 0) _hold -= Hop;
         else
         {
