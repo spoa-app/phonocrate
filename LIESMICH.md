@@ -1,4 +1,4 @@
-# PhonoCrate 0.34.0
+# PhonoCrate 0.35.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -56,7 +56,7 @@ Kann das Programm nicht schreiben, etwa weil die Festplatte voll ist, bleibt die
 
 ## Sammlung
 
-Links stehen die Alben, rechts das gewählte Album mit Cover und Titeln, in schmalen Fenstern darunter. Die Knöpfe unten gelten für die markierten Alben oder, wenn du rechts Titel markierst, nur für diese. Alles, was die ganze Sammlung betrifft, steht unter **Weitere Aktionen**: Alte Musik übernehmen, Auf Player übertragen, Doppelte vergleichen, Cover ergänzen, Liste exportieren. Über der Liste wählst du die Reihenfolge: **Nach Interpret**, **Nach Albumtitel** oder **Nach Jahr**.
+Links stehen die Alben, rechts das gewählte Album mit Cover und Titeln, in schmalen Fenstern darunter. Sind mehrere Alben markiert, stehen rechts die Titel aller markierten Alben untereinander. Die Knöpfe unten gelten für die markierten Alben oder, wenn du rechts Titel markierst, nur für diese. Alles, was die ganze Sammlung betrifft, steht unter **Weitere Aktionen**: Alte Musik übernehmen, Auf Player übertragen, Doppelte vergleichen, Cover ergänzen, Liste exportieren. Über der Liste wählst du die Reihenfolge: **Nach Interpret**, **Nach Albumtitel** oder **Nach Jahr**.
 
 Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet auch Wortteile in Titel, Künstler, Album, Genre und Jahr. Mehrere Wörter grenzen weiter ein, Akzente spielen keine Rolle. Zusätzlich kannst du Jahre von bis angeben und zwischen **Alben** und **Einzelne Titel** umschalten. Die Auswahl **Alle CDs** unter der Suche zeigt, wo etwas fehlt und bei wie vielen CDs. Wähle einen Punkt, dann siehst du nur diese, **Alle markieren** und **Bearbeiten** ändert sie auf einmal:
 
@@ -136,7 +136,10 @@ In der **Sammlung** markierst du Alben oder Titel und klickst auf **Abspielen**.
 
 - **Warteschlange:** Der Knopf mit den Linien in der Leiste öffnet sie. Zieh Alben oder Titel mit der Maus hinein und ordne sie dort um, oder nimm die Knöpfe und die Alt-Taste mit den Pfeiltasten.
 - **Überblenden:** In der Warteschlange stellst du bis zu 12 Sekunden ein. Ausgeschaltet folgen die Stücke ohne Pause aufeinander, richtig für Live-Alben und Klassik.
+- **Was als Nächstes kommt:** In der Sammlung und in der Warteschlange ist das laufende Stück grün und trägt ein ▶. Das nächste ist hellgelb (+1), das übernächste dunkler gelb (+2), das dritte hellorange (+3). Auch der Auto-DJ legt die nächsten drei vorab fest, sobald er ihr Tempo kennt. Verschiebst du etwas, ändert sich die Reihenfolge sofort.
 - **Auto-DJ:** Der Knopf mit dem Kopfhörer in der Leiste schaltet ihn ein. Er nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, gleicht das Tempo bis zu 8 % an, ohne die Tonhöhe zu ändern, und mischt beide im Takt. Danach läuft das Stück wieder in seinem eigenen Tempo. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo oder ist kein klarer Takt zu hören, blendet er einfach über. Das Tempo ermittelt er beim ersten Mal im Hintergrund, das dauert je Stück einige Sekunden. Die Musikdateien ändert er nicht, nur die Reihenfolge der Warteschlange.
+- **Zwei Decks:** Der Knopf mit den zwei Platten in der Leiste öffnet sie, zum Selbermischen. Zieh Titel aus der Sammlung oder der Warteschlange auf Deck A und Deck B. Beim ersten Laden ermittelt das Programm Tempo, Takt und Wellenform. Oben laufen beide Wellenformen übereinander: Blau ist der Bass, grau der Rest, durchgehende Linien zeigen den Anfang jedes Takts, kurze Striche die übrigen Schläge. **Im Takt** übernimmt Tempo und Takt vom anderen Deck, die Tonhöhe bleibt. Von Hand änderst du das Tempo um bis zu 16 %, ein Doppelklick auf den Regler stellt es zurück. Mit dem Überblendregler wechselst du zwischen den Decks, **Hinüberblenden** erledigt das in 8 Sekunden. Die Decks und der normale Player spielen nie gleichzeitig. Schließt du das Fenster, hört die Musik auf. Vorhören über einen Kopfhörer gibt es nicht.
+- **Ohne DJ-Modus:** Willst du weder Auto-DJ noch Decks sehen, nimm in den Einstellungen unter **Ausgabe** den Haken bei **DJ-Modus anzeigen** weg.
 - **Gleiche Lautstärke für alle Stücke:** Das Programm misst jedes Stück beim ersten Hören und merkt sich das Ergebnis neben den Einstellungen. Die Musikdateien ändert es nicht. Ein Album am Stück behält seine leisen und lauten Stellen.
 - **Formate:** FLAC, MP3, OGG, Opus, WAV und AIFF spielt das Programm selbst. Für M4A, M4B, WMA und andere braucht es ffmpeg.
 

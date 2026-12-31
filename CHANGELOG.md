@@ -1,5 +1,13 @@
 # Änderungen an PhonoCrate
 
+## 0.35.0 (31.12.2026)
+
+- Behoben: Hing das Speichern der Einstellungen, etwa an einem Virenscanner, fror das ganze Fenster ein, zum Beispiel nach dem Spulen. Jetzt wartet das Fenster höchstens kurz, die Musik und alle Knöpfe gehen weiter, und eine Meldung sagt, dass das Laufwerk nicht antwortet.
+- Neu: Du siehst, was als Nächstes kommt. In der Sammlung und in der Warteschlange ist das laufende Stück grün, die nächsten drei sind hellgelb, dunkler gelb und hellorange, dazu ▶, +1, +2 und +3. Auch der Auto-DJ legt die nächsten drei vorab fest.
+- Neu: Sind mehrere Alben markiert, stehen rechts die Titel aller markierten Alben.
+- Neu: Zwei DJ-Decks zum Selbermischen, mit eigenem Tempo und eigener Lautstärke, Überblendregler und Wellenform mit Taktlinien. „Im Takt“ gleicht Tempo und Takt an das andere Deck an, ohne die Tonhöhe zu ändern. „Hinüberblenden“ wechselt in 8 Sekunden. Du öffnest sie über den Knopf mit den zwei Platten in der Leiste.
+- Neu: Unter Einstellungen, Ausgabe, blendest du den ganzen DJ-Modus aus. Der normale Player bleibt.
+
 ## 0.34.0 (31.12.2026)
 
 - Neu: Alben mit mehreren CDs stehen in der Sammlung als ein Album, darin sind die CDs getrennt.

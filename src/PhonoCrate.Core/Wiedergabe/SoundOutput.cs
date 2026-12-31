@@ -10,6 +10,8 @@ public interface ISoundOutput
     /// <summary>Beginnt oder läuft weiter. Meldet Schwierigkeiten mit dem Tongerät als Text, leer heißt: Es läuft wieder.</summary>
     void Start(Render render, Action<string> problem);
     void Stop();
+    /// <summary>So viele Sekunden nach dem Berechnen ist das Ende eines Abschnitts zu hören.</summary>
+    double Delay => 0;
 }
 
 /// <summary>Verbraucht den Ton im richtigen Tempo, ohne ihn auszugeben. Für die Demo und Rechner ohne Windows.</summary>
@@ -53,6 +55,7 @@ public sealed unsafe partial class WaveOutput : ISoundOutput
     }
 
     public void Stop() => _stop = true;
+    public double Delay => Buffers * Frames / (double)Sound.Rate;
 
     private void Run(Render render, Action<string> problem)
     {

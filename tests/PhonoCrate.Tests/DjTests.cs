@@ -10,6 +10,7 @@ public sealed class DjTests
         private long _at;
         public long Length => (long)(seconds * Sound.Rate);
         public double Beat => 60 / bpm;
+        public Drums Again() => new(bpm, seconds, lead, pitch, quietEnd, chords);
         public int Read(Span<float> target)
         {
             var n = (int)Math.Min(target.Length / 2, Length - _at);
@@ -61,6 +62,150 @@ public sealed class DjTests
         // Der Einsatz liegt auf dem ersten Schlag eines Takts, auf 12 Millisekunden genau.
         Assert.True(Off(beat.First - 0.73, 240 / bpm) < 0.012, beat.ToString());
         Assert.True(Off(beat.Last - 0.73, 240 / bpm) < 0.012, beat.ToString());
+    }
+
+    /// <summary>Ein Schlagzeuger, der unterwegs schneller und wieder langsamer wird.</summary>
+    private sealed class Human(double seconds) : ISound
+    {
+        private static double Place(double t) => 2 * t + 1.2 * (1 - Math.Cos(2 * Math.PI * t / 60));
+        private long _at;
+        private double _since = 9;
+        public long Length => (long)(seconds * Sound.Rate);
+        public static double Off(double t) { var p = Place(t); return (p - Math.Round(p)) / 2; }
+        public int Read(Span<float> target)
+        {
+            var n = (int)Math.Min(target.Length / 2, Length - _at);
+            for (var i = 0; i < n; i++, _at++)
+            {
+                var t = (double)_at / Sound.Rate;
+                _since = Math.Floor(Place(t)) > Math.Floor(Place(t - 1.0 / Sound.Rate)) ? 0 : _since + 1.0 / Sound.Rate;
+                target[2 * i] = target[2 * i + 1] = (float)(Math.Sin(2 * Math.PI * 55 * _since) * Math.Exp(-_since * 14) * 0.6 + Math.Sin(2 * Math.PI * 2000 * _since) * Math.Exp(-_since * 60) * 0.2);
+            }
+            return n;
+        }
+        public void Seek(long frame) => _at = frame;
+        public void Dispose() { }
+    }
+
+    [Fact]
+    public void FolgtJedemSchlagAuchWennDasTempoSchwankt()
+    {
+        var finder = new BeatFinder();
+        var buffer = new float[8192];
+        var sound = new Human(120);
+        while (sound.Read(buffer) is > 0 and var n) finder.Add(buffer.AsSpan(0, 2 * n));
+        var beats = finder.Track(finder.Finish())!;
+        Assert.True(beats.Beats.Count is >= 232 and <= 242, finder.Finish() + " " + string.Join(" ", beats.Beats.Select(t => $"{Human.Off(t):0.000}")));
+        Assert.True(beats.Beats.Skip(2).SkipLast(2).Max(t => Math.Abs(Human.Off(t))) < 0.02, string.Join(' ', beats.Beats.Select(t => $"{Human.Off(t):0.000}")));
+    }
+
+    private static Decks Load(ISound left, ISound right, out PlayItem[] items)
+    {
+        var all = items = [new("links", "", "links", "", 60), new("rechts", "", "rechts", "", 60)];
+        static ISound Copy(ISound s) => s is Drums d ? d.Again() : new Hum(60);
+        var decks = new Decks((i, _) => Copy(i == all[0] ? left : right), new Silence());
+        for (var i = 0; i < 2; i++) decks.Load(i, all[i]);
+        for (var i = 0; i < 1000 && (decks[0].Loading || decks[0].Reading || decks[1].Loading || decks[1].Reading); i++) Thread.Sleep(20);
+        Assert.Equal("", decks[0].Problem + decks[1].Problem);
+        return decks;
+    }
+
+    private sealed class Silence : ISoundOutput { public void Start(Render render, Action<string> problem) { } public void Stop() { } }
+
+    /// <summary>Rechnet Musik aus und wartet dabei auf den Vorrat, wie es sonst das Tongerät tut.</summary>
+    private static float[] Play(Decks decks, double seconds)
+    {
+        var result = new List<float>();
+        var part = new float[Sound.Rate / 25 * 2];
+        for (var t = 0.0; t < seconds; t += 0.04) { decks.Render(part); result.AddRange(part); Thread.Sleep(1); }
+        return [.. result];
+    }
+
+    [Theory]
+    [InlineData(120, 127, 4)]
+    [InlineData(126, 118, 4)]
+    [InlineData(80, 164, 1)]
+    public void ZweiDecksLaufenImTakt(double left, double right, int bars)
+    {
+        using var decks = Load(new Drums(left, 60, 0.5), new Drums(right, 60, 0.73), out _);
+        // Beide stehen auf dem ersten Schlag bereit.
+        Assert.InRange(Off(decks[0].Position - 0.5, 240 / left), 0, 0.012);
+        decks.PlayPause(0);
+        Play(decks, 3.3);
+        decks.SetSync(1, true);
+        decks.PlayPause(1);
+        decks.Cross = 0.5;
+        Play(decks, 4);
+        Assert.False(decks[1].TooFar);
+        for (var i = 0; i < 20; i++)
+        {
+            Play(decks, 0.3);
+            var (a, b) = ((decks[0].Position - 0.5) * left / 60, (decks[1].Position - 0.73) * right / 60);
+            var fold = left == 80 ? 2 : 1;
+            // Eins auf Eins, auf 15 Millisekunden genau
+            Assert.InRange(Off(a * fold - b, bars) * 60 / right, 0, 0.015);
+        }
+        Assert.Equal(decks[0].Bpm * (left == 80 ? 2 : 1), decks[1].Bpm, 0.5);
+        // Wer am Tempo dreht, führt wieder selbst.
+        decks.SetRate(1, 1.1);
+        Assert.False(decks[1].InTime);
+        var before = decks[1].Position;
+        Play(decks, 4);
+        Assert.InRange(decks[1].Position - before, 4.3, 4.5);
+    }
+
+    [Fact]
+    public void ZuWeitEntferntesTempoBleibtWieEsIst()
+    {
+        using var decks = Load(new Drums(100, 40), new Drums(140, 40), out _);
+        decks.SetSync(1, true);
+        Assert.True(decks[1].TooFar);
+        Assert.Equal(1, decks[1].Rate);
+    }
+
+    [Fact]
+    public void ÜberblendreglerUndHinüberblenden()
+    {
+        using var decks = Load(new Hum(60), new Hum(60), out var items);
+        static double Loud(float[] x) => Math.Sqrt(x.Average(v => v * v));
+        decks.PlayPause(0);
+        Play(decks, 0.5);
+        var one = Loud(Play(decks, 3));
+        decks.Cross = 1;
+        Play(decks, 0.1);
+        Assert.Equal(0, Loud(Play(decks, 0.5)));
+        decks.Cross = 0;
+        decks.Load(0, items[1]);
+        Assert.Equal(items[0], decks[0].Item);
+
+        // Startet das andere Deck und bleibt unterwegs gleich laut.
+        decks.Glide(4);
+        Assert.True(decks[1].Playing && decks.Gliding);
+        Play(decks, 1);
+        Assert.InRange(Loud(Play(decks, 2)) / one, 0.6, 1.5);
+        Play(decks, 1.5);
+        Assert.Equal((1.0, false), (decks.Cross, decks.Gliding));
+        decks.Pause();
+        Play(decks, 0.1);
+        Assert.Equal(0, Loud(Play(decks, 0.2)));
+        Assert.InRange(decks[1].Position, 4, 5);
+    }
+
+    [Fact]
+    public void AmEndeBleibtDasDeckStehen()
+    {
+        using var decks = Load(new Drums(120, 20), new Drums(120, 20), out _);
+        Assert.True(decks[0].Wave is { Complete: true, Count: >= 2990 and <= 3001 });
+        Assert.InRange(Math.Max(decks[0].Wave!.Max(0, 3000).Low, decks[0].Wave!.Max(0, 3000).High), 1, 1);
+        decks.Seek(0, 18);
+        decks.SetRate(0, 0.9);
+        decks.PlayPause(0);
+        Play(decks, 3);
+        Assert.False(decks[0].Playing);
+        Assert.InRange(decks[0].Position, 19.95, 20.01);
+        decks.PlayPause(0);
+        Play(decks, 0.5);
+        Assert.InRange(decks[0].Position, 0.5, 3);
     }
 
     [Fact]
@@ -139,6 +284,16 @@ public sealed class DjTests
         new(new() { Volume = 100, AutoDj = true, SameLoudness = false }, (i, _) => sounds[i.Title](), new Manual(), store);
 
     private static void Wait(Func<bool> until) { for (var i = 0; i < 3000 && !until(); i++) Thread.Sleep(10); Assert.True(until()); }
+
+    /// <summary>Jedes Stück passt zu dem davor, nicht nur das erste zum laufenden.</summary>
+    [Fact]
+    public void PlantDreiStückeVoraus()
+    {
+        using var player = Create(new() { ["a"] = () => new Drums(110, 60), ["d"] = () => new Drums(131, 60), ["c"] = () => new Drums(124, 60), ["b"] = () => new Drums(117, 60), ["x"] = () => new Drums(80, 60) });
+        player.Play([Item("a"), Item("x"), Item("d"), Item("c"), Item("b")]);
+        Wait(() => player.Items.All(i => i.Beat != null));
+        Wait(() => string.Concat(player.Upcoming(3).Select(i => i.Title)) == "bcd");
+    }
 
     [Fact]
     public void NimmtAlsNächstesWasZumTempoPasst()

@@ -26,6 +26,29 @@ public sealed record Beat(double Bpm, double Clarity, double First, double First
     public static bool Fits(Beat? now, Beat? next) => now is { Steady: true } && next is { Steady: true } && Math.Abs(Ratio(now, next) - 1) <= MostChange;
 }
 
+/// <summary>Alle Schläge eines Stücks in Sekunden, gezählt so, dass jeder Takt bei einem Vielfachen von vier beginnt.</summary>
+public sealed class BeatTrack(double[] beats, int firstBar)
+{
+    public IReadOnlyList<double> Beats => beats;
+    public bool IsBar(int index) => (index - firstBar) % 4 == 0;
+
+    /// <summary>Erster Schlag ab dieser Stelle.</summary>
+    public int After(double time) { var i = Array.BinarySearch(beats, time); return i < 0 ? ~i : i; }
+    private int Before(double time) => Math.Clamp(After(time) - 1, 0, beats.Length - 2);
+
+    /// <summary>Wie viele Schläge bis hierhin vergangen sind, mit Bruchteil. Vor dem ersten und nach dem letzten geht das Tempo gleichmäßig weiter.</summary>
+    public double Count(double time) { var i = Before(time); return i - firstBar + (time - beats[i]) / (beats[i + 1] - beats[i]); }
+    public double Time(double count) { count += firstBar; var i = Math.Clamp((int)Math.Floor(count), 0, beats.Length - 2); return beats[i] + (count - i) * (beats[i + 1] - beats[i]); }
+
+    /// <summary>Tempo an dieser Stelle, über 16 Schläge gemittelt.</summary>
+    public double Bpm(double time)
+    {
+        var i = Before(time);
+        var (a, b) = (Math.Max(0, i - 8), Math.Min(beats.Length - 1, i + 8));
+        return 60 * (b - a) / (beats[b] - beats[a]);
+    }
+}
+
 /// <summary>Hört mit, während ein Stück gelesen wird, und findet danach Tempo und Takt.</summary>
 public sealed class BeatFinder
 {
@@ -156,6 +179,86 @@ public sealed class BeatFinder
         return new(Math.Round(bpm = (firstBpm + lastBpm) / 2, 2), Math.Round(Math.Clamp(clarity, 0, 1), 3), Math.Max(0, Time(first)), firstBpm, Time(last), lastBpm, start, end);
     }
 
+    private const int PaceStep = (int)(3 * PerSecond);
+
+    /// <summary>Der Abstand der Schläge im Verlauf des Stücks, alle drei Sekunden.</summary>
+    private static double[] Pace(float[] hits, int from, int to, double bpm)
+    {
+        const int choices = 61, reach = (int)(6 * PerSecond);
+        var gaps = Enumerable.Range(0, choices).Select(c => PerSecond * 60 / (bpm * (0.85 + c * 0.005))).ToArray();
+        var steps = Math.Max(1, (to - from) / PaceStep + 1);
+        var (total, back) = (new double[steps, choices], new int[steps, choices]);
+        for (var s = 0; s < steps; s++)
+        {
+            var (a, b) = (Math.Max(from, from + s * PaceStep - reach), Math.Min(to, from + s * PaceStep + reach));
+            // Wie gut die Musik um diese Stelle zu sich selbst passt, wenn sie um ein bis vier Schläge verschoben ist.
+            var same = new double[(int)(gaps[0] * 4) + 3];
+            for (var lag = (int)gaps[^1] - 1; lag < same.Length; lag++) for (var i = a; i + lag < b; i++) same[lag] += hits[i] * hits[i + lag];
+            double all = 1e-9;
+            for (var i = a; i < b; i++) all += hits[i] * hits[i];
+            for (var c = 0; c < choices; c++)
+            {
+                double fit = 0;
+                for (var n = 1; n <= 4; n++) { var lag = gaps[c] * n; var i = (int)lag; fit += same[i] + (same[i + 1] - same[i]) * (lag - i); }
+                (total[s, c], back[s, c]) = (double.MinValue, c);
+                // Ein Tempo wechselt selten sprunghaft.
+                for (var p = 0; p < choices; p++) if ((s == 0 ? 0 : total[s - 1, p]) - Math.Abs(p - c) * 0.02 is var value && value > total[s, c]) (total[s, c], back[s, c]) = (value, p);
+                total[s, c] += fit / 4 / all;
+            }
+        }
+        var result = new double[steps];
+        var at = Enumerable.Range(0, choices).MaxBy(c => total[steps - 1, c]);
+        for (var s = steps - 1; s >= 0; at = back[s, at], s--) result[s] = gaps[at];
+        return result;
+    }
+
+    /// <summary>Jeder einzelne Schlag des Stücks. Folgt auch Musikern, die unterwegs schneller oder langsamer werden.</summary>
+    /// <param name="beat">Das Ergebnis von <see cref="Finish"/>.</param>
+    public BeatTrack? Track(Beat beat)
+    {
+        if (!beat.Steady) return null;
+        static double Frame(double time) => (time * Sound.Rate - Hop + Size / 2.0) / Hop;
+        var (from, to) = (Math.Max(0, (int)Frame(beat.Start)), Math.Min(_hits.Count, (int)Frame(beat.End)));
+        var hits = Sharpen(_hits, 4);
+        var soft = new float[hits.Length];
+        for (var i = 2; i < hits.Length - 2; i++) soft[i] = (hits[i - 2] + 3 * hits[i - 1] + 4 * hits[i] + 3 * hits[i + 1] + hits[i + 2]) / 12;
+        // Die beste Kette von Schlägen: Jeder soll einen Einsatz treffen und im erwarteten Abstand auf den vorigen folgen.
+        var (sum, before) = (new double[hits.Length], new int[hits.Length]);
+        const double strict = 200;
+        var pace = Pace(soft, from, to, beat.Bpm);
+        for (var i = from; i < to; i++)
+        {
+            var step = Math.Min((double)(i - from) / PaceStep, pace.Length - 1.001);
+            var gap = pace.Length == 1 ? pace[0] : pace[(int)step] + (pace[(int)step + 1] - pace[(int)step]) * (step - (int)step);
+            double best = 0;
+            before[i] = -1;
+            for (var j = Math.Max(from, i - (int)(gap * 1.25)); j <= i - gap * 0.8; j++)
+            {
+                var off = Math.Log2((i - j) / gap);
+                if (sum[j] - strict * off * off is var value && value > best) (best, before[i]) = (value, j);
+            }
+            sum[i] = best + soft[i];
+        }
+        var found = new List<double>();
+        var end = from;
+        for (var i = Math.Max(from, to - (int)(PerSecond * 1.5)); i < to; i++) if (sum[i] > sum[end]) end = i;
+        for (var i = end; i >= 0; i = before[i]) { found.Add((i * Hop + Hop - Size / 2.0) / Sound.Rate); if (i == from) break; }
+        found.Reverse();
+        if (found.Count < 8) return null;
+        // Ein Bild dauert 6 Millisekunden. Eine Gerade durch die Nachbarn macht es genauer.
+        var beats = new double[found.Count];
+        for (var i = 0; i < beats.Length; i++)
+        {
+            var (a, b) = (Math.Max(0, i - 6), Math.Min(beats.Length - 1, i + 6));
+            double n = b - a + 1, middle = (a + b) / 2.0, mean = 0, up = 0, square = 0;
+            for (var k = a; k <= b; k++) mean += found[k] / n;
+            for (var k = a; k <= b; k++) { up += (k - middle) * (found[k] - mean); square += (k - middle) * (k - middle); }
+            beats[i] = mean + up / square * (i - middle);
+        }
+        var first = Enumerable.Range(0, beats.Length).MinBy(i => Math.Abs(beats[i] - beat.First));
+        return new(beats, first % 4);
+    }
+
     /// <summary>Zieht die Umgebung ab, damit laute Stellen nicht mehr zählen als leise.</summary>
     private static float[] Sharpen(List<float> raw, float most)
     {
@@ -206,13 +309,14 @@ public sealed class BeatFinder
 }
 
 /// <summary>Gibt alles weiter, was gelesen wird. So genügt einmal lesen für Lautheit und Takt.</summary>
-internal sealed class Tap(ISound sound, BeatFinder listener) : ISound
+internal sealed class Tap(ISound sound, BeatFinder listener, Waveform? wave = null) : ISound
 {
     public long Length => sound.Length;
     public int Read(Span<float> target)
     {
         var n = sound.Read(target);
         listener.Add(target[..(2 * n)]);
+        wave?.Add(target[..(2 * n)]);
         return n;
     }
     public void Seek(long frame) => sound.Seek(frame);

@@ -36,6 +36,7 @@
           <Grid a:Help.Text="{d:T 'Damit öffnet PhonoCrate die Ordner deiner Musik. Leer heißt: Windows Explorer.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateimanager'}" Classes="label" />
             <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseFileManager" />
               <TextBox Text="{Binding FileManager}" PlaceholderText="Windows Explorer" /></DockPanel></Grid>
+          <CheckBox a:Help.Text="{d:T 'Auto-DJ und zwei Decks zum Selbermischen, zu finden in der Leiste des Players. Ohne Häkchen verschwinden sie, der normale Player bleibt.'}" Content="{d:T 'DJ-Modus anzeigen'}" IsChecked="{Binding DjMode}" />
           <CheckBox a:Help.Text="{d:T 'FLAC klingt genau wie die CD und eignet sich als Archiv. Eine CD braucht etwa 300 MB.'}" Content="{d:T 'FLAC schreiben (verlustfrei)'}" IsChecked="{Binding WriteFlac}" />
           <Grid a:Help.Text="{d:T 'Der Klang ist immer gleich. 8 macht die kleinsten Dateien und dauert am längsten, 0 ist am schnellsten und braucht mehr Platz. 5 ist ein guter Mittelweg.'}" Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteFlac}"><TextBlock Text="{d:T 'FLAC-Kompression (0 bis 8)'}" Classes="label" /><NumericUpDown Value="{Binding FlacCompression}" Minimum="0" Maximum="8" /></Grid>
           <CheckBox a:Help.Text="{d:T 'MP3 läuft auf fast jedem Gerät, auch im Auto, und braucht wenig Platz. Dafür geht ein kleiner Teil des Klangs verloren.'}" Content="{d:T 'MP3 schreiben'}" IsChecked="{Binding WriteMp3}" />

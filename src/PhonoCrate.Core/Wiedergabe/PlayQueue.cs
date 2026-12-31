@@ -74,18 +74,19 @@ public sealed class PlayQueue(Random? random = null)
     }
 
     /// <summary>Was der Auto-DJ als Nächstes nehmen darf. Bei „alles wiederholen“ geht es am Ende mit dem weiter, was am längsten her ist.</summary>
-    public List<PlayItem> Choices()
+    /// <param name="behind">Nur was hinter diesem Stück kommt, ohne Angabe hinter dem laufenden.</param>
+    public List<PlayItem> Choices(PlayItem? behind = null)
     {
         if (Current == null) return [];
-        var after = _items.Skip(_items.IndexOf(Current) + 1).Where(i => i.Problem == "").ToList();
-        return after.Count > 0 || Repeat != RepeatMode.All ? after : [.. _items.Where(i => i != Current && i.Problem == "").Take(Math.Max(1, _items.Count / 2))];
+        var after = _items.Skip(_items.IndexOf(behind ?? Current) + 1).Where(i => i.Problem == "").ToList();
+        return after.Count > 0 || Repeat != RepeatMode.All || behind != null ? after : [.. _items.Where(i => i != Current && i.Problem == "").Take(Math.Max(1, _items.Count / 2))];
     }
 
-    /// <summary>Stellt ein Stück direkt hinter das laufende.</summary>
-    public void Bring(PlayItem item)
+    /// <summary>Stellt ein Stück direkt hinter ein anderes.</summary>
+    public void Bring(PlayItem item, PlayItem behind)
     {
-        if (Current == null || item == Current || !_items.Remove(item)) return;
-        _items.Insert(_items.IndexOf(Current) + 1, item);
+        if (item == behind || !_items.Contains(behind) || !_items.Remove(item)) return;
+        _items.Insert(_items.IndexOf(behind) + 1, item);
         if (!Shuffle) _original = [.. _items];
     }
 
@@ -115,6 +116,14 @@ public sealed class PlayQueue(Random? random = null)
         var after = _items.Skip(_items.IndexOf(Current) + 1);
         if (Repeat != RepeatMode.Off) after = after.Concat(_items);
         return after.FirstOrDefault(i => i.Problem == "");
+    }
+
+    /// <summary>Die nächsten Stücke in der Reihenfolge, in der sie kommen.</summary>
+    public List<PlayItem> Upcoming(int count)
+    {
+        if (Current == null || Repeat == RepeatMode.One) return [];
+        var at = _items.IndexOf(Current);
+        return [.. _items.Skip(at + 1).Concat(Repeat == RepeatMode.All ? _items.Take(at) : []).Where(i => i.Problem == "").Take(count)];
     }
 
     public PlayItem? Previous()

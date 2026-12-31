@@ -183,6 +183,34 @@ public class SettingsTests
         var l = Settings.Load(path);
         foreach (var p in typeof(Settings).GetProperties().Where(p => p.SetMethod is { IsPublic: true })) Assert.Equal(p.GetValue(s), p.GetValue(l));
     }
+
+    /// <summary>Windows gibt einen Schreibaufruf nie zurück. Das hält weder den Aufrufer noch spätere Stände auf.</summary>
+    [Fact]
+    public void EinHängenderSchreibaufrufHältNichtsAuf()
+    {
+        var folder = Directory.CreateTempSubdirectory().FullName;
+        var path = Path.Combine(folder, "e.json");
+        using var release = new ManualResetEventSlim();
+        var before = 0;
+        Settings.Before = temp => { if (temp == path + ".neu") { Interlocked.Increment(ref before); release.Wait(); } };
+        try
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            Assert.Throws<IOException>(() => new Settings { Mp3Bitrate = 192 }.Save(path));
+            Assert.InRange(clock.ElapsedMilliseconds, 1500, 6000);
+            clock.Restart();
+            new Settings { Mp3Bitrate = 256 }.Save(path);
+            Assert.InRange(clock.ElapsedMilliseconds, 0, 1500);
+            // Kommt der alte Aufruf doch noch zurück, gewinnt trotzdem der neuere Stand.
+            release.Set();
+            for (var i = 0; i < 200 && Directory.GetFiles(folder).Length > 1; i++) Thread.Sleep(10);
+            Assert.Equal(256, Settings.Load(path).Mp3Bitrate);
+            new Settings { Mp3Bitrate = 320 }.Save(path);
+            Assert.Equal((320, 2), (Settings.Load(path).Mp3Bitrate, before));
+            Assert.Equal([path], Directory.GetFiles(folder));
+        }
+        finally { Settings.Before = null; release.Set(); Directory.Delete(folder, true); }
+    }
 }
 
 public class WatcherTests

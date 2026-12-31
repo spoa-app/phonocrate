@@ -1,4 +1,4 @@
-# PhonoCrate 0.34.0
+# PhonoCrate 0.35.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -56,7 +56,7 @@ Jekk il-programm ma jistax jikteb, pereżempju għax id-diska mimlija, is-CD jib
 
 ## Kollezzjoni
 
-L-albums qegħdin fuq ix-xellug, u l-album magħżul bil-qoxra u t-traċċi tiegħu fuq il-lemin, jew taħt fi twieqi dojoq. Il-buttuni t'isfel jgħoddu għall-albums magħżula jew, jekk tagħżel traċċi fuq il-lemin, għal dawk biss. Dak kollu li jikkonċerna l-kollezzjoni kollha qiegħed taħt **Aktar azzjonijiet**: Importa mużika antika, Ittrasferixxi għall-plejer, Qabbel id-doppji, Żid il-qxur neqsin, Esporta l-lista. Fuq il-lista tagħżel l-ordni: **Skont l-artist**, **Skont it-titlu tal-album** jew **Skont is-sena**.
+L-albums qegħdin fuq ix-xellug, u l-album magħżul bil-qoxra u t-traċċi tiegħu fuq il-lemin, jew taħt fi twieqi dojoq. Jekk tagħżel aktar minn album wieħed, fuq il-lemin jidhru t-traċċi tal-albums kollha magħżula, wieħed taħt l-ieħor. Il-buttuni t'isfel jgħoddu għall-albums magħżula jew, jekk tagħżel traċċi fuq il-lemin, għal dawk biss. Dak kollu li jikkonċerna l-kollezzjoni kollha qiegħed taħt **Aktar azzjonijiet**: Importa mużika antika, Ittrasferixxi għall-plejer, Qabbel id-doppji, Żid il-qxur neqsin, Esporta l-lista. Fuq il-lista tagħżel l-ordni: **Skont l-artist**, **Skont it-titlu tal-album** jew **Skont is-sena**.
 
 Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfittxija ssib ukoll partijiet minn kliem fit-titlu, l-artist, l-album, il-ġeneru u s-sena. Aktar kliem idejqu t-tfittxija, l-aċċenti ma jgħoddux. Tista' wkoll tillimita s-snin u taqleb bejn **Albums** u **Traċċi waħidhom**. Il-lista **Is-CDs kollha** taħt it-tfittxija turi x'hemm nieqes u f'kemm CDs. Agħżel waħda biex tara dawk biss, u b'**Agħżel kollox** u **Editja** tibdilhom f'daqqa:
 
@@ -136,7 +136,10 @@ Fil-**Kollezzjoni** agħżel albums jew traċċi u kklikkja fuq **Daqq**. Taħde
 
 - **Kju:** tiftaħha l-buttuna bil-linji fl-istrixxa. Iġbed fiha albums jew traċċi bil-maws u ibdel l-ordni hemm, jew uża l-buttuni u t-tasta Alt mal-vleġeġ.
 - **Taħlit bejn it-traċċi:** issettja sa 12-il sekonda fil-kju. Meta jkun mitfi, it-traċċi jindaqqu wara xulxin bla waqfa, kif jixraq għal albums live u mużika klassika.
+- **X'jiġi wara:** fil-kollezzjoni u fil-kju, it-traċċa li qed tindaqq hija ħadra u għandha ▶. Dik li jmiss hija safra ċara (+1), ta' warajha safra aktar skura (+2), u t-tielet waħda oranġjo ċar (+3). Anke l-Auto-DJ jagħżel it-tlieta li jmiss minn qabel, hekk kif ikun jaf it-tempo tagħhom. Jekk iċċaqlaq xi ħaġa, l-ordni tinbidel mill-ewwel.
 - **Auto-DJ:** il-buttuna bil-headphones fil-barra tixgħelu. Jagħżel mill-kju t-traċċa li t-tempo tagħha jaqbel l-aktar, jaġġusta t-tempo sa 8% mingħajr ma jbiddel it-ton, u jħallat it-tnejn mar-ritmu. Wara, it-traċċa terġa' lura għat-tempo tagħha. Dak li ċċaqlaq int jibqa' f'postu. Jekk l-ebda tempo ma jaqbel jew ma jkunx hemm ritmu ċar, isir taħlit sempliċi bejn it-traċċi. L-ewwel darba jsib it-tempo fl-isfond, u dan jieħu ftit sekondi għal kull traċċa. Ma jbiddilx il-fajls tal-mużika tiegħek, iżda biss l-ordni tal-kju.
+- **Żewġ decks:** il-buttuna biż-żewġ diski fil-barra tiftaħhom, biex tħallat int stess. Kaxkar traċċi mill-kollezzjoni jew mill-kju fuq deck A u deck B. Meta traċċa titgħabba l-ewwel darba, il-programm isib it-tempo, ir-ritmu u l-forma tal-mewġa. Fuq, iż-żewġ forom jimxu waħda fuq l-oħra: il-blu huwa l-bass, il-griż il-bqija, linji sħaħ juru l-bidu ta' kull miżura, sinjali qosra t-taħbitiet l-oħra. **Fit-tempo** jieħu t-tempo u r-ritmu mid-deck l-ieħor, l-għoli tal-ħoss ma jinbidilx. Bl-idejn tista' tbiddel it-tempo sa 16 %, klikk doppja fuq il-kontroll treġġgħu lura. Bil-kontroll tat-tranżizzjoni taqleb bejn id-decks, **Għaddi għall-ieħor** jagħmilha fi 8 sekondi. Id-decks u l-plejer normali qatt ma jdoqqu flimkien. Jekk tagħlaq it-tieqa, il-mużika tieqaf. M'hemmx smigħ minn qabel bil-headphones.
+- **Mingħajr il-modalità DJ:** jekk ma tridx tara la Auto-DJ u lanqas decks, neħħi l-marka minn **Uri l-modalità DJ** fl-issettjar, taħt **Output**.
 - **L-istess volum għat-traċċi kollha:** il-programm ikejjel kull traċċa l-ewwel darba li tismagħha u jżomm ir-riżultat ħdejn is-settings. Ma jibdilx il-fajls tal-mużika. Album li jindaqq bl-ordni jżomm il-partijiet baxxi u għoljin tiegħu.
 - **Formati:** il-programm idoqq waħdu FLAC, MP3, OGG, Opus, WAV u AIFF. Għal M4A, M4B, WMA u oħrajn jeħtieġ ffmpeg.
 

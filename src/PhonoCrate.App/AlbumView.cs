@@ -51,22 +51,23 @@ internal sealed class AlbumLine : Grid
 /// <summary>Das gewählte Album: großes Cover, Angaben und seine Titel.</summary>
 public sealed class AlbumView : DockPanel
 {
-    private sealed class Line : Grid
+    private sealed class Line : Border
     {
         private readonly AlbumTrack _track;
         private readonly TextBlock _number, _title;
-        private readonly PathIcon _sign = Running.Sign();
+        private readonly UpNext.Mark _sign = new();
 
-        public Line(AlbumTrack track, string? running)
+        public Line(AlbumTrack track, IReadOnlyDictionary<string, int> places)
         {
             _track = track;
             var (item, t, play, heading) = track;
-            (ColumnDefinitions, RowDefinitions) = (new ColumnDefinitions("30,*,Auto"), new RowDefinitions("Auto,Auto"));
+            var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("30,*,Auto"), RowDefinitions = new RowDefinitions("Auto,Auto") };
+            Child = grid;
             if (heading != "")
             {
-                var head = new TextBlock { Text = heading, FontWeight = FontWeight.SemiBold, Margin = new Thickness(6, 0, 0, 10) };
-                SetColumnSpan(head, 3);
-                Children.Add(head);
+                var head = new TextBlock { Text = heading, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6, 0, 0, 10) };
+                Grid.SetColumnSpan(head, 3);
+                grid.Children.Add(head);
             }
             _number = new TextBlock { Text = $"{t.ShownNumber}", HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
             (_sign.HorizontalAlignment, _sign.Margin) = (HorizontalAlignment.Right, new Thickness(0, 0, 8, 0));
@@ -77,19 +78,26 @@ public sealed class AlbumView : DockPanel
             if (play == null) middle.Children.Add(Small(T("Datei fehlt")));
             else if (item.BadTracks.Contains(t.Number)) middle.Children.Add(Small(T($"Titel {t.ShownNumber} unsicher gelesen")));
             var time = new TextBlock { Text = play is { Seconds: > 0 } ? PlayerBar.Time(play.Seconds) : "", Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-            SetColumn(middle, 1);
-            SetColumn(time, 2);
-            foreach (var c in new Control[] { _number, _sign, middle, time }) { SetRow(c, 1); Children.Add(c); }
+            Grid.SetColumn(middle, 1);
+            Grid.SetColumn(time, 2);
+            Grid.SetRow(_box, 1);
+            Grid.SetColumnSpan(_box, 3);
+            grid.Children.Add(_box);
+            foreach (var c in new Control[] { _number, _sign, middle, time }) { Grid.SetRow(c, 1); grid.Children.Add(c); }
             ToolTip.SetTip(this, item.Qualities?.GetValueOrDefault(t.Number) is { } q ? $"{_title.Text}\n{T($"Qualität: {q.Description}")}" : _title.Text);
-            Mark(running);
+            Mark(places);
         }
+
+        /// <summary>Trägt die Farbe, ohne die Überschrift der CD darüber.</summary>
+        private readonly Border _box = new() { CornerRadius = new CornerRadius(4), Margin = new Thickness(0, -4) };
 
         private static TextBlock Small(string text) => new() { Text = text, Classes = { "hint" }, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis };
 
-        public void Mark(string? path)
+        public void Mark(IReadOnlyDictionary<string, int> places)
         {
-            var on = _track.Play != null && string.Equals(path, _track.Play.Path, StringComparison.OrdinalIgnoreCase);
-            (_sign.IsVisible, _number.IsVisible, _title.FontWeight) = (on, !on, on ? FontWeight.SemiBold : FontWeight.Normal);
+            int? place = _track.Play != null && places.TryGetValue(_track.Play.Path, out var there) ? there : null;
+            _sign.Show(_box, place);
+            (_number.IsVisible, _title.FontWeight) = (place == null, place == 0 ? FontWeight.SemiBold : FontWeight.Normal);
         }
     }
 
@@ -119,7 +127,7 @@ public sealed class AlbumView : DockPanel
     private IReadOnlyList<CollectionItem> _discs = [];
     private CollectionItem? First => _discs.Count > 0 ? _discs[0] : null;
     private bool Loose => First is { } i && Importer.IsLoose(i.Album.Title);
-    private string? _running;
+    private Dictionary<string, int> _places = [];
 
     public ListBox Tracks { get; } = new() { SelectionMode = SelectionMode.Multiple };
     public IReadOnlyList<AlbumTrack> All { get; private set; } = [];
@@ -161,7 +169,7 @@ public sealed class AlbumView : DockPanel
         Grid.SetColumn(text, 1);
         _head = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Margin = new Thickness(0, 0, 0, 8), Children = { _picture, text } };
         SetDock(_head, Dock.Top);
-        Tracks.ItemTemplate = new FuncDataTemplate<AlbumTrack>((t, _) => t == null ? null : new Line(t, _running));
+        Tracks.ItemTemplate = new FuncDataTemplate<AlbumTrack>((t, _) => t == null ? null : new Line(t, _places));
         Zugang.Benenne(Tracks, T("Titel des Albums"));
         Children.AddRange([_head, Tracks]);
         Small = false;
@@ -279,16 +287,17 @@ public sealed class AlbumView : DockPanel
         _head.IsVisible = chosen.Count > 0;
         if (item == null)
         {
-            _discs = [];
+            var many = chosen.SelectMany(d => d).ToList();
+            if (many.Count > 0 && many.SequenceEqual(_many)) return;
+            (_discs, _many) = ([], many);
             _title.Text = chosen.Count > 0 ? T($"{chosen.Count} Alben markiert") : "";
             Say("");
             foreach (var b in _actions.Children) b.IsVisible = b == _unselect;
-            // Welche Alben es sind, kann außerhalb des sichtbaren Teils der Liste liegen.
-            var names = string.Join("\n", chosen.Take(12).Select(d => $"{d[0].Album.Artist} – {d[0].Album.Title}")) + (chosen.Count > 12 ? "\n…" : "");
-            (_actions.IsVisible, _artist.Text, _facts.Text, _hints.IsVisible, _picture.IsVisible, Tracks.IsVisible, _folder.IsVisible) = (chosen.Count > 0, chosen.Count > 0 ? T("Klick ein Album an, um nur dieses zu sehen. Die Knöpfe unten gelten für alle markierten.") : "", names, false, false, false, false);
-            Tracks.ItemsSource = All = [];
+            (_actions.IsVisible, _artist.Text, _facts.Text, _hints.IsVisible, _picture.IsVisible, Tracks.IsVisible, _folder.IsVisible) = (chosen.Count > 0, chosen.Count > 0 ? T("Klick ein Album an, um nur dieses zu sehen. Die Knöpfe unten gelten für alle markierten.") : "", "", false, false, many.Count > 0, false);
+            Tracks.ItemsSource = All = [.. chosen.SelectMany(d => Lines(d, $"{d[0].Album.Artist} – {d[0].Album.Title}"))];
             return;
         }
+        _many = [];
         _unselect.IsVisible = false;
         ShowHints(discs);
         if (discs.SequenceEqual(_discs)) return;
@@ -308,8 +317,14 @@ public sealed class AlbumView : DockPanel
         Zugang.Benenne(_folder, $"{T("Ordner öffnen")}: {folder}");
         ToolTip.SetTip(_folder, $"{T("Ordner öffnen")}: {Texts.Isolate(folder)}");
         ToolTip.SetTip(_head, CollectionWindow.QualityTip(discs));
-        Tracks.ItemsSource = All = [.. discs.SelectMany(i => i.Album.Tracks.OrderBy(t => t.ShownNumber).Select((t, n) => new AlbumTrack(i, t, _model.PlayItems(i, t.Number).FirstOrDefault(), n == 0 && discs.Count > 1 ? $"CD {i.Album.DiscNumber}" : "")))];
+        Tracks.ItemsSource = All = [.. Lines(discs, "")];
     }
+
+    private List<CollectionItem> _many = [];
+
+    /// <param name="name">Überschrift, wenn mehrere Alben untereinanderstehen.</param>
+    private IEnumerable<AlbumTrack> Lines(IReadOnlyList<CollectionItem> discs, string name) => discs.SelectMany(i => i.Album.Tracks.OrderBy(t => t.ShownNumber).Select((t, n) => new AlbumTrack(i, t, _model.PlayItems(i, t.Number).FirstOrDefault(),
+        n > 0 ? "" : string.Join(", ", new[] { name, discs.Count > 1 ? $"CD {i.Album.DiscNumber}" : "" }.Where(x => x != "")))));
 
     /// <summary>Was an einem Album auffällt, kann sich ändern, ohne dass es selbst neu eingelesen wird.</summary>
     private void ShowHints(IReadOnlyList<CollectionItem> discs)
@@ -327,10 +342,11 @@ public sealed class AlbumView : DockPanel
         _renumber.IsVisible = AlbumSets.Numbered(discs, _model.Settings.ForCollection()).Count > 0;
     }
 
-    public void Mark(string? path)
+    /// <param name="places">Pfade des laufenden und der nächsten Stücke.</param>
+    public void Mark(Dictionary<string, int> places)
     {
-        if (path == _running) return;
-        _running = path;
-        foreach (var line in Tracks.GetVisualDescendants().OfType<Line>()) line.Mark(path);
+        if (places.Count == _places.Count && places.All(p => _places.TryGetValue(p.Key, out var place) && place == p.Value)) return;
+        _places = places;
+        foreach (var line in Tracks.GetVisualDescendants().OfType<Line>()) line.Mark(places);
     }
 }

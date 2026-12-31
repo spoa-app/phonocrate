@@ -43,6 +43,8 @@ public sealed class Settings
     public string CompilationFilePattern { get; set; } = "{cdnr} - {kuenstler} - {titel}";
     /// <summary>Alben mit mehreren CDs: ein Unterordner je CD mit 01, 02 statt eines Ordners mit 101, 201.</summary>
     public bool DiscFolders { get; set; }
+    /// <summary>Zeigt Auto-DJ und Decks. Der normale Player bleibt immer.</summary>
+    public bool DjMode { get; set; } = true;
     /// <summary>Die Bereiche neben der Musik in ihrer Reihenfolge, auf Wunsch mit eigenen Ordnern und Namen.</summary>
     public List<AreaSettings> AreaList { get; set; } = [];
     /// <summary>Bis 0.27.0 standen hier die Ordner der Bereiche.</summary>
@@ -236,13 +238,43 @@ public sealed class Settings
         UseGnuDb = true;
     }
 
-    public void Save(string path)
+    private static readonly Lock Replacing = new();
+    private static readonly Dictionary<string, long> Written = [];
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> InUse = new();
+    private static long _drawn;
+    /// <summary>Nur für Tests: steht vor jedem Schreiben und darf hängen.</summary>
+    public static Action<string>? Before;
+
+    public void Save(string path) => Snapshot(path)();
+
+    /// <summary>Hält den jetzigen Stand fest und liefert das Schreiben dazu, das auch in einem anderen Faden laufen darf. Ein älterer Stand überschreibt nie einen neueren.</summary>
+    public Action Snapshot(string path)
     {
         Normalize();
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-        var temp = path + ".neu";
-        File.WriteAllText(temp, JsonSerializer.Serialize(this, Json));
-        File.Move(temp, path, true);
+        var (text, number) = (JsonSerializer.Serialize(this, Json), Interlocked.Increment(ref _drawn));
+        return () =>
+        {
+            // Hängt schon ein Schreibversuch an seiner Datei, bekommt der nächste eine andere.
+            var temp = new[] { ".neu", ".neu2", ".neu3" }.Select(end => path + end).FirstOrDefault(p => InUse.TryAdd(p, true)) ?? throw new IOException(T("Das Laufwerk antwortet nicht."));
+            Patience.Run(temp, () =>
+            {
+                try
+                {
+                    Before?.Invoke(temp);
+                    Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+                    File.WriteAllText(temp, text);
+                    if (!Replacing.TryEnter(1500)) throw new IOException(T("Das Laufwerk antwortet nicht."));
+                    try
+                    {
+                        if (number < Written.GetValueOrDefault(path)) { File.Delete(temp); return; }
+                        File.Move(temp, path, true);
+                        Written[path] = number;
+                    }
+                    finally { Replacing.Exit(); }
+                }
+                finally { InUse.TryRemove(temp, out _); }
+            });
+        };
     }
 
     public Settings Clone() => JsonSerializer.Deserialize<Settings>(JsonSerializer.Serialize(this, Json), Json)!;

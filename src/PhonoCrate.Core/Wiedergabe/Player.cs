@@ -96,6 +96,8 @@ public sealed class Player : IDisposable
     private bool Dj => _dj && _queue.Repeat != RepeatMode.One;
     public bool Shuffle { get { lock (_gate) return _queue.Shuffle; } set => Edit(() => _queue.SetShuffle(value)); }
     public RepeatMode Repeat { get { lock (_gate) return _queue.Repeat; } set => Edit(() => _queue.Repeat = value); }
+    /// <summary>Was als Nächstes kommt.</summary>
+    public List<PlayItem> Upcoming(int count) { lock (_gate) return _queue.Upcoming(count); }
     public PlayItem[] Items { get { lock (_gate) return [.. _queue.Items]; } }
 
     public PlayerState State
@@ -158,6 +160,8 @@ public sealed class Player : IDisposable
         Jump(_finished ? _queue.Items[0] : now);
     });
 
+    public void Pause() => Edit(() => _playing = false);
+
     public void Next() => Edit(() => { if (_queue.Next(true) is { } n) Go(n); });
 
     /// <summary>In den ersten Sekunden zum vorigen Stück, danach zum Anfang des laufenden.</summary>
@@ -206,16 +210,25 @@ public sealed class Player : IDisposable
 
     // ---- Auto-DJ ----
 
-    /// <summary>Stellt das Stück nach vorn, das am besten passt. Solange noch gemessen wird, kann sich das ändern.</summary>
+    /// <summary>So viele Stücke stehen beim Auto-DJ im Voraus fest, damit man sieht, was kommt.</summary>
+    private const int Planned = 3;
+
+    /// <summary>Stellt die Stücke nach vorn, die am besten aufeinander passen. Solange noch gemessen wird, kann sich das ändern.</summary>
     private void Pick()
     {
-        if (!Dj || _next != null || _wanted != null || _queue.Current is not { Beat: { } now } current) return;
-        var choices = _queue.Choices();
-        if (choices.Count < 2 || _placed.Contains(choices[0])) return;
-        var best = choices.Select((item, n) => (item, Cost: Misfit(now, current, item) + Math.Min(n, 200) * 0.002)).MinBy(c => c.Cost).item;
-        if (best == _queue.Next()) return;
-        _queue.Bring(best);
-        _changed = true;
+        if (!Dj || _wanted != null || _queue.Current is not { } from) return;
+        for (var n = 0; n < Planned && from.Beat is { } now; n++)
+        {
+            var current = from;
+            var choices = _queue.Choices(n == 0 ? null : from);
+            if (choices.Count == 0) return;
+            var best = choices[0];
+            // Was schon bereitsteht oder von Hand gesetzt ist, bleibt.
+            if (choices.Count > 1 && !(n == 0 && _next != null) && !_placed.Contains(best))
+                best = choices.Select((item, at) => (item, Cost: Misfit(now, current, item) + Math.Min(at, 200) * 0.002)).MinBy(c => c.Cost).item;
+            if (best != choices[0]) { _queue.Bring(best, from); _changed = true; }
+            from = best;
+        }
     }
 
     /// <summary>0 passt genau. Dieselbe Band zweimal hintereinander ist zweite Wahl.</summary>
@@ -529,6 +542,7 @@ public sealed class Player : IDisposable
         }
         _wake.Set();
         _measure.Set();
-        _store?.Save();
+        // Beim Beenden darf eine hängende Datei nicht aufhalten.
+        if (_store != null) try { Patience.Run("Lautheit", _store.Save); } catch (IOException) { }
     }
 }

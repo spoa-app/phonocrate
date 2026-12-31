@@ -82,6 +82,22 @@ internal sealed class Voice : IDisposable
     /// <summary>Gleicht das Tempo an und geht danach langsam zum eigenen zurück.</summary>
     public void Follow(double rate, long hold, long glide) { lock (_lock) if (_seek < 0 && Math.Abs(rate - 1) > 0.0005) _stretch = new(_read, rate, hold, glide); }
 
+    private double _held = 1;
+    /// <summary>Bleibt bei diesem Tempo, auch nach einem Sprung.</summary>
+    public void Hold(double rate) { lock (_lock) { _held = rate; if (rate != 1) _stretch ??= new(_read, rate, long.MaxValue, 1); _stretch?.Steer(rate); } }
+    /// <summary>Lässt ein kurzes Stück aus, ohne Knacken. Nur so weit, wie der Vorrat reicht.</summary>
+    public bool Skip(double frames)
+    {
+        lock (_lock)
+        {
+            if (_seek >= 0 || _written - _read < frames + Sound.Rate / 4) return false;
+            (_stretch ??= new(_read, _held, long.MaxValue, 1)).Jump(frames);
+            return true;
+        }
+    }
+    /// <summary>Genaue Stelle in Frames, auch bei geändertem Tempo.</summary>
+    public double Exact { get { lock (_lock) return _seek >= 0 ? _seek : _first + (_stretch?.Now ?? _read); } }
+
     /// <summary>In der Mitte der Blende wechselt der Bass vom alten zum neuen Stück.</summary>
     public void SwapBass(bool take, long fade)
     {
@@ -132,6 +148,7 @@ internal sealed class Voice : IDisposable
         {
             if (_seek >= 0) return 0;
             var bent = 0;
+            if (_held != 1) _stretch ??= new(_read, _held, long.MaxValue, 1);
             if (_stretch is { } stretch)
             {
                 bent = stretch.Read(_part.AsSpan(0, frames * 2), Copy);

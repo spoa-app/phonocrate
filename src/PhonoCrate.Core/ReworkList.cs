@@ -101,10 +101,14 @@ public sealed class ReworkList
 
     private void Save()
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(_path))!);
-        var temp = _path + ".neu";
-        File.WriteAllText(temp, JsonSerializer.Serialize(_entries, Json));
-        File.Move(temp, _path, true);
+        var text = JsonSerializer.Serialize(_entries, Json);
+        Patience.Run(_path, () =>
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(_path))!);
+            var temp = _path + ".neu";
+            File.WriteAllText(temp, text);
+            File.Move(temp, _path, true);
+        });
     }
 
     private static bool Same(string a, string b) => a.Equals(b, StringComparison.OrdinalIgnoreCase);

@@ -1,4 +1,4 @@
-# PhonoCrate 0.34.0
+# PhonoCrate 0.35.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -56,7 +56,7 @@ If the program cannot write, for example because the disk is full, the CD stays 
 
 ## Collection
 
-The albums are on the left, the chosen album with its cover and tracks is on the right, or below in narrow windows. The buttons at the bottom apply to the selected albums or, if you select tracks on the right, only to those. Everything that concerns the whole collection is under **More actions**: Import old music, Transfer to player, Compare duplicates, Add missing covers, Export list. Above the list you choose the order: **By artist**, **By album title** or **By year**.
+The albums are on the left, the chosen album with its cover and tracks is on the right, or below in narrow windows. If several albums are selected, the tracks of all of them are listed on the right, one album below the other. The buttons at the bottom apply to the selected albums or, if you select tracks on the right, only to those. Everything that concerns the whole collection is under **More actions**: Import old music, Transfer to player, Compare duplicates, Add missing covers, Export list. Above the list you choose the order: **By artist**, **By album title** or **By year**.
 
 The **Collection** button shows all CDs in the collection folder. The search also finds parts of words in title, artist, album, genre and year. Several words narrow it down further, accents do not matter. You can also set a range of years and switch between **Albums** and **Single tracks**. The **All CDs** list below the search shows what is missing and on how many CDs. Choose an entry to see only those, **Select all** and **Edit** changes them in one go:
 
@@ -136,7 +136,10 @@ In the **Collection**, select albums or tracks and click **Play**. A double clic
 
 - **Queue:** The button with the lines in the bar opens it. Drag albums or tracks into it with the mouse and rearrange them there, or use the buttons and the Alt key with the arrow keys.
 - **Crossfade:** Set up to 12 seconds in the queue. When it is off, tracks follow without a gap, which is right for live albums and classical music.
+- **What comes next:** In the collection and in the queue, the current track is green and carries a ▶. The next one is light yellow (+1), the one after that darker yellow (+2), the third light orange (+3). Auto-DJ also picks the next three in advance as soon as it knows their tempo. If you move something, the order changes at once.
 - **Auto-DJ:** The headphones button in the bar turns it on. It picks the track from the queue whose tempo fits best, adjusts the tempo by up to 8% without changing the pitch, and mixes both on the beat. After that the track returns to its own tempo. Anything you move yourself stays where it is. If no tempo fits or there is no clear beat, it simply crossfades. The first time, it works out the tempo in the background, which takes a few seconds per track. It does not change your music files, only the order of the queue.
+- **Two decks:** The button with the two records in the bar opens them, for mixing yourself. Drag tracks from the collection or the queue onto deck A and deck B. When a track is first loaded, the program works out tempo, beat and waveform. At the top, both waveforms run one above the other: blue is the bass, grey the rest, full lines mark the start of each bar, short ticks the other beats. **In sync** takes over tempo and beat from the other deck, the pitch stays the same. By hand you can change the tempo by up to 16%, a double-click on the slider resets it. The crossfader moves between the decks, **Fade across** does it in 8 seconds. The decks and the normal player never play at the same time. Closing the window stops the music. There is no headphone cueing.
+- **Without DJ mode:** If you want to see neither Auto-DJ nor decks, clear **Show DJ mode** in the settings under **Output**.
 - **Same loudness for all tracks:** The program measures each track the first time you listen and stores the result next to the settings. It does not change the music files. An album played in order keeps its quiet and loud passages.
 - **Formats:** The program plays FLAC, MP3, OGG, Opus, WAV and AIFF by itself. For M4A, M4B, WMA and others it needs ffmpeg.
 

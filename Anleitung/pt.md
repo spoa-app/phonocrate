@@ -1,4 +1,4 @@
-# PhonoCrate 0.34.0
+# PhonoCrate 0.35.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -56,7 +56,7 @@ Se o programa não conseguir escrever, por exemplo porque o disco está cheio, o
 
 ## Coleção
 
-Os álbuns estão à esquerda; o álbum escolhido, com a capa e as faixas, está à direita, ou por baixo em janelas estreitas. Os botões em baixo aplicam-se aos álbuns marcados ou, se marcares faixas à direita, só a essas. Tudo o que diz respeito à coleção inteira está em **Mais ações**: Importar música antiga, Transferir para o leitor, Comparar duplicados, Acrescentar capas em falta, Exportar lista. Por cima da lista escolhes a ordem: **Por artista**, **Por título do álbum** ou **Por ano**.
+Os álbuns estão à esquerda; o álbum escolhido, com a capa e as faixas, está à direita, ou por baixo em janelas estreitas. Se estiverem marcados vários álbuns, as faixas de todos aparecem à direita, um álbum por baixo do outro. Os botões em baixo aplicam-se aos álbuns marcados ou, se marcares faixas à direita, só a essas. Tudo o que diz respeito à coleção inteira está em **Mais ações**: Importar música antiga, Transferir para o leitor, Comparar duplicados, Acrescentar capas em falta, Exportar lista. Por cima da lista escolhes a ordem: **Por artista**, **Por título do álbum** ou **Por ano**.
 
 O botão **Coleção** mostra todos os CD da pasta da coleção. A pesquisa também encontra partes de palavras em título, artista, álbum, género e ano. Várias palavras restringem mais o resultado, os acentos não contam. Também podes limitar os anos e alternar entre **Álbuns** e **Faixas individuais**. A lista **Todos os CD** por baixo da pesquisa mostra o que falta e em quantos CD. Escolhe uma entrada para veres só esses; com **Selecionar tudo** e **Editar** mudas todos de uma vez:
 
@@ -136,7 +136,10 @@ Na **Coleção**, marca álbuns ou faixas e clica em **Reproduzir**. Um duplo cl
 
 - **Fila de espera:** o botão com as linhas na barra abre-a. Arrasta para lá álbuns ou faixas com o rato e muda a ordem, ou usa os botões e a tecla Alt com as setas.
 - **Transição:** define até 12 segundos na fila. Desligada, as faixas seguem-se sem pausa, o ideal para álbuns ao vivo e música clássica.
+- **O que vem a seguir:** na coleção e na fila, a faixa atual está a verde e tem um ▶. A seguinte é amarelo-claro (+1), a que vem depois amarelo mais escuro (+2) e a terceira laranja-claro (+3). O Auto-DJ também define as três seguintes com antecedência, assim que conhece o tempo delas. Se mudares algo de sítio, a ordem muda logo.
 - **Auto-DJ:** o botão com os auscultadores na barra liga-o. Escolhe da fila a faixa cujo andamento melhor se ajusta, ajusta o andamento até 8 % sem mudar a altura do som e mistura as duas no compasso. Depois, a faixa volta ao seu próprio andamento. O que moves tu fica no seu lugar. Se nenhum andamento servir ou não houver um ritmo claro, faz uma transição simples. Da primeira vez determina o andamento em segundo plano, alguns segundos por faixa. Não altera os teus ficheiros de música, só a ordem da fila.
+- **Dois pratos:** o botão com os dois discos na barra abre-os, para misturares tu mesmo. Arrasta faixas da coleção ou da fila para o prato A e o prato B. Ao carregar uma faixa pela primeira vez, o programa determina tempo, compasso e forma de onda. Em cima correm as duas formas de onda, uma sobre a outra: azul é o baixo, cinzento o resto, as linhas inteiras marcam o início de cada compasso e os traços curtos as outras batidas. **No compasso** assume o tempo e o compasso do outro prato, o tom não muda. À mão mudas o tempo até 16 %, um duplo clique no controlo repõe-no. Com o controlo de transição passas de um prato para o outro, **Passar para o outro** faz isso em 8 segundos. Os pratos e o leitor normal nunca tocam ao mesmo tempo. Se fechares a janela, a música para. Não há pré-escuta com auscultadores.
+- **Sem modo DJ:** se não quiseres ver nem Auto-DJ nem pratos, tira o visto de **Mostrar o modo DJ** nas definições, em **Saída**.
 - **Mesmo volume para todas as faixas:** o programa mede cada faixa na primeira audição e guarda o resultado junto das definições. Não altera os ficheiros de música. Um álbum reproduzido por ordem mantém as suas passagens suaves e fortes.
 - **Formatos:** o programa reproduz sozinho FLAC, MP3, OGG, Opus, WAV e AIFF. Para M4A, M4B, WMA e outros precisa do ffmpeg.
 

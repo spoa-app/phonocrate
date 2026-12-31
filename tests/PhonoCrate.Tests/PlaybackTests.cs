@@ -165,6 +165,26 @@ public sealed class PlaybackTests : IDisposable
     }
 
     [Fact]
+    public void DieNächstenStückeStehenVorabFest()
+    {
+        var q = new PlayQueue();
+        var items = "abcde".Select(c => new PlayItem($"/{c}", "", $"{c}")).ToArray();
+        q.Replace(items, items[2]);
+        string Next() => string.Concat(q.Upcoming(3).Select(i => i.Title));
+        Assert.Equal("de", Next());
+        q.Repeat = RepeatMode.All;
+        Assert.Equal("dea", Next());
+        q.Repeat = RepeatMode.One;
+        Assert.Equal("", Next());
+        q.Repeat = RepeatMode.Off;
+        q.Select(items[0]);
+        q.Bring(items[3], items[0]);
+        Assert.Equal("dbc", Next());
+        q.SetShuffle(true);
+        Assert.Equal(q.Items.Skip(1).Take(3), q.Upcoming(3));
+    }
+
+    [Fact]
     public void WarteschlangeOrdnenUndMischen()
     {
         var q = new PlayQueue(new Random(1));
