@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Ander spelwyse",
  "So lassen": "Los so",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Kies eers ten minste een spelwyse.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Voeg jou musiekvouers bo by en klik dan op “Skep voorskou”. Daarna sien jy hier wat oorgeneem word, en begin jy dit met “Kopieer”."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Voeg jou musiekvouers bo by en klik dan op “Skep voorskou”. Daarna sien jy hier wat oorgeneem word, en begin jy dit met “Kopieer”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: soek die regte tempo en meng op die maat",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Kies uit die waglys as volgende die snit waarvan die tempo die beste pas en meng dit op die maat in. Wat jy self skuif, bly op sy plek. As geen tempo pas nie, vloei die snitte eenvoudig oor. Die lêers bly onveranderd.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Die Auto-DJ bepaal nou die tempo van die volgende snitte.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

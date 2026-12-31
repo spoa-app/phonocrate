@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Shkrim tjetër",
  "So lassen": "Lëre kështu",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Zgjidh më parë të paktën një shkrim.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Shto lart dosjet e tua të muzikës dhe kliko te “Krijo pamjen paraprake”. Pastaj sheh këtu se çfarë do të merret dhe e nis me “Kopjo”."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Shto lart dosjet e tua të muzikës dhe kliko te “Krijo pamjen paraprake”. Pastaj sheh këtu se çfarë do të merret dhe e nis me “Kopjo”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: gjej tempon e duhur dhe miks sipas ritmit",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Merr nga radha këngën tjetër me tempon që përshtatet më mirë dhe e miks sipas ritmit. Çfarë zhvendos vetë mbetet në vendin e vet. Nëse asnjë tempo nuk përshtatet, bën një shkrirje të thjeshtë. Skedarët mbeten të pandryshuar.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ po përcakton tempon e këngëve të ardhshme.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

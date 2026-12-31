@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "其他写法",
  "So lassen": "保持不变",
  "Wähl zuerst mindestens eine Schreibweise aus.": "请先至少选择一种写法。",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "请在上方添加音乐文件夹，然后点击“创建预览”。之后这里会显示将要导入的内容，再用“复制”开始。"
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "请在上方添加音乐文件夹，然后点击“创建预览”。之后这里会显示将要导入的内容，再用“复制”开始。",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ：寻找合适的速度并按节拍混音",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "从播放队列中选出速度最合适的曲目作为下一首，并按节拍混入。您自己移动的曲目会留在原位。如果没有合适的速度，则使用普通的交叉淡化。文件保持不变。",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ 正在测定接下来曲目的速度。",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

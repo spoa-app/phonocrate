@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Drugi način pisanja",
  "So lassen": "Ostavi tako",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Najprije odaberi barem jedan način pisanja.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Gore dodaj svoje mape s glazbom i klikni „Izradi pregled”. Zatim ovdje vidiš što će se preuzeti i to pokrećeš s „Kopiraj”."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Gore dodaj svoje mape s glazbom i klikni „Izradi pregled”. Zatim ovdje vidiš što će se preuzeti i to pokrećeš s „Kopiraj”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: traži odgovarajući tempo i miksaj u ritmu",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Iz reda uzima kao sljedeću pjesmu čiji tempo najbolje odgovara i umiksa je u ritmu. Što sam premjestiš, ostaje na svome mjestu. Ako nijedan tempo ne odgovara, samo se pretapa. Datoteke ostaju nepromijenjene.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ upravo određuje tempo sljedećih pjesama.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

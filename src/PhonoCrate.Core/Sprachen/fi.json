@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Muu kirjoitusasu",
  "So lassen": "Jätä ennalleen",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Valitse ensin ainakin yksi kirjoitusasu.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Lisää ylhäällä musiikkikansiosi ja napsauta sitten ”Luo esikatselu”. Sen jälkeen näet tässä, mitä otetaan mukaan, ja käynnistät sen painikkeella ”Kopioi”."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Lisää ylhäällä musiikkikansiosi ja napsauta sitten ”Luo esikatselu”. Sen jälkeen näet tässä, mitä otetaan mukaan, ja käynnistät sen painikkeella ”Kopioi”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: etsi sopiva tempo ja miksaa tahdissa",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Valitsee jonosta seuraavaksi kappaleen, jonka tempo sopii parhaiten, ja miksaa sen mukaan tahdissa. Itse siirtämäsi kappaleet pysyvät paikoillaan. Jos mikään tempo ei sovi, tehdään tavallinen ristihäivytys. Tiedostot pysyvät ennallaan.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ selvittää seuraavien kappaleiden tempoa.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

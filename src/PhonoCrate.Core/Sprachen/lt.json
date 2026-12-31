@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Kita rašyba",
  "So lassen": "Palikti taip",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Pirmiausia pasirink bent vieną rašybą.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Viršuje pridėk savo muzikos aplankus ir spustelėk „Kurti peržiūrą“. Tada čia matysi, kas bus perimta, ir pradėsi mygtuku „Kopijuoti“."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Viršuje pridėk savo muzikos aplankus ir spustelėk „Kurti peržiūrą“. Tada čia matysi, kas bus perimta, ir pradėsi mygtuku „Kopijuoti“.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: rasti tinkamą tempą ir miksuoti į taktą",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Iš eilės kaip kitą ima dainą, kurios tempas tinka geriausiai, ir įmiksuoja ją į taktą. Ką perkeli pats, lieka savo vietoje. Jei joks tempas netinka, daromas paprastas perėjimas. Failai nekeičiami.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ dabar nustato kitų dainų tempą.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

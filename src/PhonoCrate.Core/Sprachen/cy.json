@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Sillafiad arall",
  "So lassen": "Gadael fel y mae",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Dewis o leiaf un sillafiad yn gyntaf.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Ychwanega dy ffolderi cerddoriaeth uchod, yna clicia ar “Creu rhagolwg”. Wedyn fe weli di yma beth fydd yn cael ei gymryd, ac fe'i cychwynni â “Copïo”."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Ychwanega dy ffolderi cerddoriaeth uchod, yna clicia ar “Creu rhagolwg”. Wedyn fe weli di yma beth fydd yn cael ei gymryd, ac fe'i cychwynni â “Copïo”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: dod o hyd i'r tempo addas a chymysgu ar y curiad",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Yn dewis o'r ciw y trac nesaf â'r tempo sy'n gweddu orau ac yn ei gymysgu ar y curiad. Mae'r hyn rwyt ti'n ei symud yn aros yn ei le. Os nad oes tempo addas, mae'n trawsbylu yn unig. Nid yw'r ffeiliau'n newid.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Mae Auto-DJ wrthi'n canfod tempo'r traciau nesaf.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

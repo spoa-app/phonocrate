@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Anderi Schriibwiis",
  "So lassen": "So laa",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Wähl zersch mindeschtens ei Schriibwiis uus.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Tue obe dini Musigordner dezue und klick dänn uf «Vorschau mache». Nachher gsehsch da, was übernoh wird, und startisch es mit «Kopiere»."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Tue obe dini Musigordner dezue und klick dänn uf «Vorschau mache». Nachher gsehsch da, was übernoh wird, und startisch es mit «Kopiere».",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: passends Tempo sueche und im Takt mische",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Nimmt als Nächschts das Stuck us de Warteschlange, wo s Tempo am beschte passt, und mischt s im Takt ine. Was du sälber verschiebsch, bliibt a sim Platz. Passt kes Tempo, tuet er eifach überblände. D Dateie bliibed unveränderet.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "De Auto-DJ findt grad s Tempo vo de nächschte Stuck use.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

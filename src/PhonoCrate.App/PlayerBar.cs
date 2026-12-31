@@ -20,6 +20,7 @@ public sealed class PlayerBar : UserControl
         ShuffleShape = "M2,6 H7.5 L10.6,9.9 L9.3,11.5 L6.5,8 H2 Z M2,16 H6.5 L14.5,6 H17 V3 L22,7 L17,11 V8 H15.5 L7.5,18 H2 Z M12,14.9 L13.3,13.3 L15.5,16 H17 V13 L22,17 L17,21 V18 H14.5 Z",
         RepeatShape = "M3,11 V5.5 H16 V2 L22,6.5 L16,11 V7.5 H5 V11 Z M21,13 V18.5 H8 V22 L2,17.5 L8,13 V16.5 H19 V13 Z", OneShape = " M10.4,9.2 L12.2,8.6 H13.2 V15.4 H11.6 V10.5 L10.4,10.9 Z",
         QueueShape = "M2,4 H22 V6 H2 Z M2,10 H22 V12 H2 Z M2,16 H12 V18 H2 Z M15,14 L22,18 L15,22 Z",
+        DjShape = "M12,3 C6.5,3 2,7.5 2,13 V20 H8 V12 H4.1 C4.6,8 7.9,5 12,5 C16.1,5 19.4,8 19.9,12 H16 V20 H22 V13 C22,7.5 17.5,3 12,3 Z",
         SpeakerShape = "M2,9 H6.5 L12,4 V20 L6.5,15 H2 Z M15,8.2 L16.4,6.8 C19.3,9.7 19.3,14.3 16.4,17.2 L15,15.8 C17.1,13.7 17.1,10.3 15,8.2 Z";
 
     private readonly MainModel _model;
@@ -35,6 +36,7 @@ public sealed class PlayerBar : UserControl
     private readonly Slider _position = new() { VerticalAlignment = VerticalAlignment.Center, SmallChange = 5, LargeChange = 30 };
     private readonly ToggleButton _shuffle = Icon(new ToggleButton(), ShuffleShape, T("Zufall"));
     private readonly ToggleButton _repeat = Icon(new ToggleButton(), RepeatShape, T("Wiederholen: aus"));
+    private readonly ToggleButton _dj = Icon(new ToggleButton(), DjShape, T("Auto-DJ"));
     private readonly Slider _volume = new() { Maximum = 100, SmallChange = 5, LargeChange = 10, Width = 90 };
     private readonly Button _queue = Icon(new Button(), QueueShape, T("Warteschlange"));
     private readonly DispatcherTimer _timer;
@@ -53,6 +55,7 @@ public sealed class PlayerBar : UserControl
         _next.Click += (_, _) => _player.Next();
         _shuffle.Click += (_, _) => { _player.Shuffle = _shuffle.IsChecked == true; _model.SavePlayer(); };
         _repeat.Click += (_, _) => { _player.Repeat = (RepeatMode)(((int)_player.Repeat + 1) % 3); _model.SavePlayer(); Show(); };
+        _dj.Click += (_, _) => { _player.AutoDj = _dj.IsChecked == true; _model.SavePlayer(); };
         _queue.Click += (_, _) => QueueWindow.Open(_model, (Window)TopLevel.GetTopLevel(this)!);
         _volume.ValueChanged += (_, _) => { if (_showing) return; _player.Volume = (int)Math.Round(_volume.Value); _model.SavePlayer(); };
         _position.ValueChanged += (_, _) => { if (!_showing && !_dragging) _player.Seek(_position.Value); else if (_dragging) _now.Text = Time(_position.Value); };
@@ -73,7 +76,7 @@ public sealed class PlayerBar : UserControl
         var middle = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { _title, line, _problem } };
         Grid.SetColumn(middle, 1);
         var speaker = new PathIcon { Data = Geometry.Parse(SpeakerShape), Width = 18, Height = 18, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, VerticalAlignment = VerticalAlignment.Center, FlowDirection = FlowDirection.LeftToRight, Children = { _shuffle, _repeat, _queue, speaker, _volume } };
+        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, VerticalAlignment = VerticalAlignment.Center, FlowDirection = FlowDirection.LeftToRight, Children = { _shuffle, _repeat, _dj, _queue, speaker, _volume } };
         Grid.SetColumn(right, 2);
         var border = new Border
         {
@@ -160,6 +163,7 @@ public sealed class PlayerBar : UserControl
             (_now.Text, _total.Text) = (Time(s.Position), Time(s.Length));
         }
         _shuffle.IsChecked = _player.Shuffle;
+        _dj.IsChecked = _player.AutoDj;
         var repeat = _player.Repeat;
         _repeat.IsChecked = repeat != RepeatMode.Off;
         if (!Equals(_repeat.Tag, repeat)) (_repeat.Tag, ((PathIcon)_repeat.Content!).Data) = (repeat, Geometry.Parse(repeat == RepeatMode.One ? RepeatShape + OneShape : RepeatShape));

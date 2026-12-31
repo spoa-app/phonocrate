@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Otra grafía",
  "So lassen": "Dejar así",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Elige primero al menos una grafía.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Añade arriba tus carpetas de música y haz clic en «Crear vista previa». Después verás aquí qué se incorpora y lo inicias con «Copiar»."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Añade arriba tus carpetas de música y haz clic en «Crear vista previa». Después verás aquí qué se incorpora y lo inicias con «Copiar».",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: buscar el tempo adecuado y mezclar al compás",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Elige de la cola la siguiente pista cuyo tempo encaja mejor y la mezcla al compás. Lo que mueves tú se queda en su sitio. Si ningún tempo encaja, hace un fundido normal. Los archivos no cambian.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ está calculando el tempo de las próximas pistas.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

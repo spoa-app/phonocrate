@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Iný spôsob písania",
  "So lassen": "Nechať tak",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Najprv vyber aspoň jeden spôsob písania.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Hore pridaj svoje priečinky s hudbou a potom klikni na „Vytvoriť ukážku“. Potom tu uvidíš, čo sa prevezme, a spustíš to tlačidlom „Kopírovať“."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Hore pridaj svoje priečinky s hudbou a potom klikni na „Vytvoriť ukážku“. Potom tu uvidíš, čo sa prevezme, a spustíš to tlačidlom „Kopírovať“.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: hľadať vhodné tempo a mixovať do rytmu",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Vyberie z frontu ako ďalšiu skladbu s najvhodnejším tempom a primixuje ju do rytmu. Čo presunieš ručne, zostane na svojom mieste. Ak sa žiadne tempo nehodí, skladby sa iba prelínajú. Súbory zostanú nezmenené.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ práve zisťuje tempo ďalších skladieb.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

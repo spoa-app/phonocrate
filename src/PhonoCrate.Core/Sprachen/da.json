@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Anden stavemåde",
  "So lassen": "Lad være",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Vælg først mindst én stavemåde.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Tilføj dine musikmapper øverst, og klik så på »Lav forhåndsvisning«. Derefter ser du her, hvad der overtages, og starter det med »Kopiér«."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Tilføj dine musikmapper øverst, og klik så på »Lav forhåndsvisning«. Derefter ser du her, hvad der overtages, og starter det med »Kopiér«.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: find passende tempo og miks i takt",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Tager det næste nummer fra køen, hvis tempo passer bedst, og mikser det ind i takt. Det, du selv flytter, bliver på sin plads. Passer intet tempo, bruges en almindelig overtoning. Filerne forbliver uændrede.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ er ved at finde tempoet i de næste numre.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

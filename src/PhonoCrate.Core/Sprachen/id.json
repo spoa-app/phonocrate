@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Ejaan lain",
  "So lassen": "Biarkan",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Pilih dulu setidaknya satu ejaan.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Tambahkan folder musikmu di atas, lalu klik “Buat pratinjau”. Setelah itu di sini terlihat apa yang akan diambil, dan kamu memulainya dengan “Salin”."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Tambahkan folder musikmu di atas, lalu klik “Buat pratinjau”. Setelah itu di sini terlihat apa yang akan diambil, dan kamu memulainya dengan “Salin”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: cari tempo yang cocok dan mix sesuai ketukan",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Memilih dari antrean lagu berikutnya yang temponya paling cocok dan mencampurnya sesuai ketukan. Yang kamu pindahkan sendiri tetap di tempatnya. Jika tidak ada tempo yang cocok, dipakai transisi halus biasa. File tidak diubah.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ sedang menentukan tempo lagu-lagu berikutnya.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

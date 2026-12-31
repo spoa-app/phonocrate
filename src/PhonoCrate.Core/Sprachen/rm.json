@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Autra moda da scriver",
  "So lassen": "Laschar uschia",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Tscherna l'emprim almain ina moda da scriver.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Agiunta sura tes ordinaturs da musica e clicca lura sin «Crear la prevista». Lura vesas ti qua tge che vegn surpiglià, e cumenzas cun «Copiar»."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Agiunta sura tes ordinaturs da musica e clicca lura sin «Crear la prevista». Lura vesas ti qua tge che vegn surpiglià, e cumenzas cun «Copiar».",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: tschertgar il tempo adattà e maschadar en il tact",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Tscherna or da la colonna il proxim titel cun il tempo che va il meglier e maschaida el en il tact. Quai che ti spostas sez resta a ses lieu. Sche nagin tempo na va, vegn mo surdà. Las datotecas restan senza midada.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "L'Auto-DJ eruescha gist il tempo dals proxims titels.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

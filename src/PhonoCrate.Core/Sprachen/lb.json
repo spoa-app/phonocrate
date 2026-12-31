@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Aner Schreifweis",
  "So lassen": "Esou loossen",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Wiel fir d'éischt op d'mannst eng Schreifweis aus.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Setz uewen deng Museksdossieren derbäi a klick dann op „Virschau maachen“. Duerno gesäis du hei, wat iwwerholl gëtt, an s du starts et mat „Kopéieren“."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Setz uewen deng Museksdossieren derbäi a klick dann op „Virschau maachen“. Duerno gesäis du hei, wat iwwerholl gëtt, an s du starts et mat „Kopéieren“.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: passenden Tempo sichen an am Takt mixen",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Hëlt als Nächst den Titel aus der Waardeschlaang, deem säin Tempo am beschte passt, a mixt en am Takt eran. Wat s du selwer verréckels, bleift op senger Plaz. Passt keen Tempo, gëtt einfach iwwergeblent. D'Fichieren bleiwen onverännert.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Den Auto-DJ stellt grad den Tempo vun den nächsten Titele fest.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

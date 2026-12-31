@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Cita rakstība",
  "So lassen": "Atstāt tā",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Vispirms izvēlies vismaz vienu rakstību.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Augšā pievieno savas mūzikas mapes un noklikšķini uz “Izveidot priekšskatījumu”. Pēc tam šeit redzēsi, kas tiks pārņemts, un sāksi to ar “Kopēt”."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Augšā pievieno savas mūzikas mapes un noklikšķini uz “Izveidot priekšskatījumu”. Pēc tam šeit redzēsi, kas tiks pārņemts, un sāksi to ar “Kopēt”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: atrast piemērotu tempu un miksēt ritmā",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "No rindas kā nākamo ņem dziesmu, kuras temps der vislabāk, un iemiksē to ritmā. Tas, ko pārvieto pats, paliek savā vietā. Ja neviens temps neder, notiek vienkārša pludināšana. Faili netiek mainīti.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ pašlaik nosaka nākamo dziesmu tempu.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

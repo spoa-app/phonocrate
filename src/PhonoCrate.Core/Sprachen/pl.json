@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Inna pisownia",
  "So lassen": "Zostaw tak",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Najpierw wybierz co najmniej jedną pisownię.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Dodaj u góry swoje foldery z muzyką i kliknij „Utwórz podgląd”. Potem zobaczysz tutaj, co zostanie przejęte, i uruchomisz to przyciskiem „Kopiuj”."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Dodaj u góry swoje foldery z muzyką i kliknij „Utwórz podgląd”. Potem zobaczysz tutaj, co zostanie przejęte, i uruchomisz to przyciskiem „Kopiuj”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: dobiera tempo i miksuje w rytmie",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Wybiera z kolejki następny utwór o najlepiej pasującym tempie i wmiksowuje go w rytmie. To, co przesuniesz samodzielnie, zostaje na swoim miejscu. Jeśli żadne tempo nie pasuje, następuje zwykłe przenikanie. Pliki pozostają bez zmian.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ ustala właśnie tempo następnych utworów.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

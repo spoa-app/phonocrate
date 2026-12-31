@@ -84,7 +84,7 @@ public sealed record Loudness(double Lufs, double Peak)
 /// <summary>Merkt sich gemessene Lautheiten neben den Einstellungen. Die Musikdateien bleiben unverändert.</summary>
 public sealed class LoudnessStore(string file)
 {
-    private sealed record Entry(long Size, long Changed, double Lufs, double Peak);
+    private sealed record Entry(long Size, long Changed, double Lufs, double Peak, Beat? Beat = null);
     private readonly Lock _lock = new();
     private Dictionary<string, Entry>? _entries;
     private int _unsaved;
@@ -97,22 +97,26 @@ public sealed class LoudnessStore(string file)
         return _entries = new(_entries ?? [], StringComparer.OrdinalIgnoreCase);
     }
 
-    public Loudness? Find(string path)
+    public Loudness? Find(string path) => Look(path) is { } e ? new(e.Lufs, e.Peak) : null;
+    /// <summary>Null, wenn der Takt noch nicht gesucht wurde.</summary>
+    public Beat? FindBeat(string path) => Look(path)?.Beat;
+
+    private Entry? Look(string path)
     {
         lock (_lock)
             if (!Entries().ContainsKey(path)) return null;
         var info = new FileInfo(path);
         lock (_lock)
-            return info.Exists && Entries().GetValueOrDefault(path) is { } e && (e.Size, e.Changed) == (info.Length, info.LastWriteTimeUtc.Ticks) ? new(e.Lufs, e.Peak) : null;
+            return info.Exists && Entries().GetValueOrDefault(path) is { } e && (e.Size, e.Changed) == (info.Length, info.LastWriteTimeUtc.Ticks) ? e : null;
     }
 
-    public void Add(string path, Loudness value)
+    public void Add(string path, Loudness value, Beat? beat = null)
     {
         var info = new FileInfo(path);
         if (!info.Exists) return;
         lock (_lock)
         {
-            Entries()[path] = new(info.Length, info.LastWriteTimeUtc.Ticks, Math.Round(value.Lufs, 2), Math.Round(value.Peak, 4));
+            Entries()[path] = new(info.Length, info.LastWriteTimeUtc.Ticks, Math.Round(value.Lufs, 2), Math.Round(value.Peak, 4), beat);
             if (++_unsaved >= 20) Save();
         }
     }

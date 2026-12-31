@@ -217,7 +217,9 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             queue.Activate();
             queue.GetVisualDescendants().OfType<ListBox>().First().SelectAll();
             queue.GetVisualDescendants().OfType<Slider>().First().Value = 5;
+            model.Player.AutoDj = true;
             await Check("Warteschlange", queue);
+            model.Player.AutoDj = false;
             queue.Close();
             model.Player.Clear();
             await Open("Warteschlange, leer", Create(typeof(QueueWindow), model));

@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.1
+# PhonoCrate 0.33.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -130,6 +130,7 @@ In the **Collection**, select albums or tracks and click **Play**. A double clic
 
 - **Queue:** The button with the lines in the bar opens it. Drag albums or tracks into it with the mouse and rearrange them there, or use the buttons and the Alt key with the arrow keys.
 - **Crossfade:** Set up to 12 seconds in the queue. When it is off, tracks follow without a gap, which is right for live albums and classical music.
+- **Auto-DJ:** The headphones button in the bar turns it on. It picks the track from the queue whose tempo fits best, adjusts the tempo by up to 8% without changing the pitch, and mixes both on the beat. After that the track returns to its own tempo. Anything you move yourself stays where it is. If no tempo fits or there is no clear beat, it simply crossfades. The first time, it works out the tempo in the background, which takes a few seconds per track. It does not change your music files, only the order of the queue.
 - **Same loudness for all tracks:** The program measures each track the first time you listen and stores the result next to the settings. It does not change the music files. An album played in order keeps its quiet and loud passages.
 - **Formats:** The program plays FLAC, MP3, OGG, Opus, WAV and AIFF by itself. For M4A, M4B, WMA and others it needs ffmpeg.
 

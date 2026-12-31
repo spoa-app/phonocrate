@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Інше написання",
  "So lassen": "Залишити так",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Спочатку вибери хоча б одне написання.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Додай угорі свої папки з музикою й натисни «Створити перегляд». Потім тут побачиш, що буде перенесено, і почнеш це кнопкою «Копіювати»."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Додай угорі свої папки з музикою й натисни «Створити перегляд». Потім тут побачиш, що буде перенесено, і почнеш це кнопкою «Копіювати».",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: підбирати темп і зводити в такт",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Бере з черги наступною композицію з найбільш відповідним темпом і зводить її в такт. Те, що ти переміщуєш вручну, лишається на місці. Якщо жоден темп не підходить, виконується звичайний плавний перехід. Файли не змінюються.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ визначає темп наступних композицій.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

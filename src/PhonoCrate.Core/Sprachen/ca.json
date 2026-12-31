@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Una altra grafia",
  "So lassen": "Deixa-ho així",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Primer tria almenys una grafia.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Afegeix a dalt les teves carpetes de música i fes clic a «Crea la vista prèvia». Després veuràs aquí què s'incorpora i ho inicies amb «Copia»."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Afegeix a dalt les teves carpetes de música i fes clic a «Crea la vista prèvia». Després veuràs aquí què s'incorpora i ho inicies amb «Copia».",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: busca el tempo adequat i mescla al compàs",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Tria de la cua la pista següent amb el tempo que encaixa millor i la mescla al compàs. El que mous tu mateix es queda al seu lloc. Si cap tempo no encaixa, fa una fosa encadenada normal. Els fitxers no canvien.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "L'Auto-DJ està determinant el tempo de les pistes següents.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

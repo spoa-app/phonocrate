@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "दूसरी वर्तनी",
  "So lassen": "ऐसे ही रहने दें",
  "Wähl zuerst mindestens eine Schreibweise aus.": "पहले कम से कम एक वर्तनी चुनें।",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "ऊपर अपने संगीत फ़ोल्डर जोड़ें और “पूर्वावलोकन बनाएँ” पर क्लिक करें। फिर यहाँ दिखेगा कि क्या लिया जाएगा, और आप “कॉपी करें” से शुरू करेंगे।"
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "ऊपर अपने संगीत फ़ोल्डर जोड़ें और “पूर्वावलोकन बनाएँ” पर क्लिक करें। फिर यहाँ दिखेगा कि क्या लिया जाएगा, और आप “कॉपी करें” से शुरू करेंगे।",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: मेल खाता टेम्पो खोजें और ताल पर मिक्स करें",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "कतार से अगला वह ट्रैक चुनता है जिसका टेम्पो सबसे अच्छा मेल खाता है और उसे ताल पर मिक्स करता है। जिसे आप खुद खिसकाते हैं, वह अपनी जगह रहता है। कोई टेम्पो मेल न खाए तो साधारण क्रॉसफ़ेड होता है। फ़ाइलें नहीं बदलतीं।",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ अभी अगले ट्रैकों का टेम्पो पता कर रहा है।",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

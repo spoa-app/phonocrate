@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.1
+# PhonoCrate 0.33.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -130,6 +130,7 @@ In der **Sammlung** markierst du Alben oder Titel und klickst auf **Abspielen**.
 
 - **Warteschlange:** Der Knopf mit den Linien in der Leiste öffnet sie. Zieh Alben oder Titel mit der Maus hinein und ordne sie dort um, oder nimm die Knöpfe und die Alt-Taste mit den Pfeiltasten.
 - **Überblenden:** In der Warteschlange stellst du bis zu 12 Sekunden ein. Ausgeschaltet folgen die Stücke ohne Pause aufeinander, richtig für Live-Alben und Klassik.
+- **Auto-DJ:** Der Knopf mit dem Kopfhörer in der Leiste schaltet ihn ein. Er nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, gleicht das Tempo bis zu 8 % an, ohne die Tonhöhe zu ändern, und mischt beide im Takt. Danach läuft das Stück wieder in seinem eigenen Tempo. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo oder ist kein klarer Takt zu hören, blendet er einfach über. Das Tempo ermittelt er beim ersten Mal im Hintergrund, das dauert je Stück einige Sekunden. Die Musikdateien ändert er nicht, nur die Reihenfolge der Warteschlange.
 - **Gleiche Lautstärke für alle Stücke:** Das Programm misst jedes Stück beim ersten Hören und merkt sich das Ergebnis neben den Einstellungen. Die Musikdateien ändert es nicht. Ein Album am Stück behält seine leisen und lauten Stellen.
 - **Formate:** FLAC, MP3, OGG, Opus, WAV und AIFF spielt das Programm selbst. Für M4A, M4B, WMA und andere braucht es ffmpeg.
 

@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "כתיב אחר",
  "So lassen": "להשאיר כך",
  "Wähl zuerst mindestens eine Schreibweise aus.": "בחרו קודם לפחות כתיב אחד.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "הוסיפו למעלה את תיקיות המוזיקה ולחצו על «יצירת תצוגה מקדימה». אחר כך תראו כאן מה יועבר, ותתחילו עם «העתקה»."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "הוסיפו למעלה את תיקיות המוזיקה ולחצו על «יצירת תצוגה מקדימה». אחר כך תראו כאן מה יועבר, ותתחילו עם «העתקה».",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: חיפוש קצב מתאים ומיקס לפי הפעימה",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "בוחר מהתור את הקטע הבא שהקצב שלו מתאים ביותר ומשלב אותו לפי הפעימה. מה שמזיזים ידנית נשאר במקומו. אם שום קצב לא מתאים, מתבצע מעבר הדרגתי רגיל. הקבצים נשארים ללא שינוי.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ מזהה כעת את הקצב של הקטעים הבאים.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

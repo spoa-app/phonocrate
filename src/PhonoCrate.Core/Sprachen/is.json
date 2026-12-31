@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Annar ritháttur",
  "So lassen": "Láta óbreytt",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Veldu fyrst að minnsta kosti einn rithátt.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Bættu við tónlistarmöppunum þínum efst og smelltu svo á „Búa til forskoðun“. Þá sérðu hér hvað verður tekið með og ræsir það með „Afrita“."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Bættu við tónlistarmöppunum þínum efst og smelltu svo á „Búa til forskoðun“. Þá sérðu hér hvað verður tekið með og ræsir það með „Afrita“.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: finna hæfilegan takt og blanda í takti",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Velur næst úr biðröðinni lagið þar sem hraðinn passar best og blandar því inn í takti. Það sem þú færir til helst á sínum stað. Ef enginn hraði passar er notuð venjuleg víxldeyfing. Skrárnar breytast ekki.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ er að finna hraða næstu laga.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "كتابة أخرى",
  "So lassen": "إبقاؤه كما هو",
  "Wähl zuerst mindestens eine Schreibweise aus.": "اختر أولًا كتابة واحدة على الأقل.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "أضف مجلدات الموسيقى في الأعلى ثم انقر على «إنشاء معاينة». بعدها ترى هنا ما سيُضاف، وتبدأ ذلك بالزر «نسخ»."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "أضف مجلدات الموسيقى في الأعلى ثم انقر على «إنشاء معاينة». بعدها ترى هنا ما سيُضاف، وتبدأ ذلك بالزر «نسخ».",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: البحث عن السرعة المناسبة والمزج على الإيقاع",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "يختار من قائمة الانتظار المقطع التالي الذي تناسب سرعته أكثر من غيره ويمزجه على الإيقاع. ما تنقله بنفسك يبقى في مكانه. إذا لم تناسب أي سرعة، يكتفي بالتلاشي المتداخل. تبقى الملفات دون تغيير.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "يحدد Auto-DJ الآن سرعة المقاطع التالية.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

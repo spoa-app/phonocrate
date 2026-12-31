@@ -15,6 +15,8 @@ public sealed class PlayItem(string path, string artist, string title, string al
     public string Problem { get; internal set; } = "";
     /// <summary>Null, solange nicht gemessen.</summary>
     internal Loudness? Loudness { get; set; }
+    /// <summary>Null, solange nicht gesucht.</summary>
+    public Beat? Beat { get; internal set; }
     internal bool Unmeasurable { get; set; }
 }
 
@@ -67,6 +69,22 @@ public sealed class PlayQueue(Random? random = null)
         var at = _items.Take(before).Count(i => !chosen.Contains(i));
         _items.RemoveAll(chosen.Contains);
         _items.InsertRange(at, moving);
+        if (!Shuffle) _original = [.. _items];
+    }
+
+    /// <summary>Was der Auto-DJ als Nächstes nehmen darf. Bei „alles wiederholen“ geht es am Ende mit dem weiter, was am längsten her ist.</summary>
+    public List<PlayItem> Choices()
+    {
+        if (Current == null) return [];
+        var after = _items.Skip(_items.IndexOf(Current) + 1).Where(i => i.Problem == "").ToList();
+        return after.Count > 0 || Repeat != RepeatMode.All ? after : [.. _items.Where(i => i != Current && i.Problem == "").Take(Math.Max(1, _items.Count / 2))];
+    }
+
+    /// <summary>Stellt ein Stück direkt hinter das laufende.</summary>
+    public void Bring(PlayItem item)
+    {
+        if (Current == null || item == Current || !_items.Remove(item)) return;
+        _items.Insert(_items.IndexOf(Current) + 1, item);
         if (!Shuffle) _original = [.. _items];
     }
 

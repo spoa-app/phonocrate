@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Kitba oħra",
  "So lassen": "Ħallih kif inhu",
  "Wähl zuerst mindestens eine Schreibweise aus.": "L-ewwel agħżel mill-inqas kitba waħda.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Żid il-fowlders tal-mużika tiegħek hawn fuq u kklikkja fuq “Oħloq previżjoni”. Imbagħad tara hawn x'se jittieħed, u tibdih b'“Ikkopja”."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Żid il-fowlders tal-mużika tiegħek hawn fuq u kklikkja fuq “Oħloq previżjoni”. Imbagħad tara hawn x'se jittieħed, u tibdih b'“Ikkopja”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: sib it-tempo li jaqbel u ħallat mar-ritmu",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Jagħżel mill-kju t-traċċa li jmiss li t-tempo tagħha jaqbel l-aktar u jħallatha mar-ritmu. Dak li ċċaqlaq int jibqa' f'postu. Jekk l-ebda tempo ma jaqbel, isir taħlit sempliċi bejn it-traċċi. Il-fajls jibqgħu kif inhuma.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "L-Auto-DJ qed isib it-tempo tat-traċċi li jmiss.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

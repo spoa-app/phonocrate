@@ -310,7 +310,7 @@ public sealed class MainModel : Observable
     {
         _playerSave?.Stop();
         var p = Player;
-        if (Change(s => s.Player = new() { Volume = p.Volume, FadeSeconds = p.FadeSeconds, SameLoudness = p.SameLoudness, Shuffle = p.Shuffle, Repeat = p.Repeat }) is { Length: > 0 } problem) Status = problem;
+        if (Change(s => s.Player = new() { Volume = p.Volume, FadeSeconds = p.FadeSeconds, SameLoudness = p.SameLoudness, Shuffle = p.Shuffle, Repeat = p.Repeat, AutoDj = p.AutoDj }) is { Length: > 0 } problem) Status = problem;
     }
 
     public void ClosePlayer()

@@ -25,6 +25,7 @@ public sealed class QueueWindow : Window
     private readonly TextBlock _fadeText = new() { TextWrapping = TextWrapping.Wrap };
     private readonly Slider _fade = new() { Maximum = PlayerSettings.LongestFade, TickFrequency = 1, IsSnapToTickEnabled = true, SmallChange = 1, LargeChange = 3, Width = 240, HorizontalAlignment = HorizontalAlignment.Left };
     private readonly CheckBox _same = new() { Content = T("Gleiche Lautstärke für alle Stücke") };
+    private readonly CheckBox _dj = new() { Content = new TextBlock { Text = T("Auto-DJ: passendes Tempo suchen und im Takt mischen"), TextWrapping = TextWrapping.Wrap } };
     private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
     private PlayItem? _current;
 
@@ -83,6 +84,10 @@ public sealed class QueueWindow : Window
         _fade.ValueChanged += (_, _) => { _player.FadeSeconds = (int)Math.Round(_fade.Value); _model.SavePlayer(); ShowFade(); };
         _same.IsChecked = _player.SameLoudness;
         _same.IsCheckedChanged += (_, _) => { _player.SameLoudness = _same.IsChecked == true; _model.SavePlayer(); };
+        _dj.IsChecked = _player.AutoDj;
+        _dj.IsCheckedChanged += (_, _) => { if (_player.AutoDj == (_dj.IsChecked == true)) return; _player.AutoDj = _dj.IsChecked == true; _model.SavePlayer(); };
+        Zugang.Benenne(_dj, T("Auto-DJ: passendes Tempo suchen und im Takt mischen"));
+        ToolTip.SetTip(_dj, T("Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert."));
         ToolTip.SetTip(_same, T("Misst jedes Stück beim ersten Hören und gleicht die Lautstärke nur bei der Wiedergabe an. Die Dateien bleiben unverändert. Ein Album am Stück behält seine leisen und lauten Stellen."));
         ToolTip.SetTip(_up, T("Auch mit der Alt-Taste und den Pfeiltasten"));
         ToolTip.SetTip(_down, T("Auch mit der Alt-Taste und den Pfeiltasten"));
@@ -108,7 +113,7 @@ public sealed class QueueWindow : Window
 
         var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _clear, _remove, _up, _down, _play } };
         var fade = new StackPanel { Children = { _fadeText, _fade } };
-        var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 12, 0, 0), Children = { _status, buttons, fade, _same } };
+        var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 12, 0, 0), Children = { _status, buttons, _dj, fade, _same } };
         DockPanel.SetDock(bottom, Dock.Bottom);
         Content = new DockPanel { Margin = new Thickness(16), Children = { bottom, area } };
         Zugang.Reihenfolge(area, bottom);
@@ -118,7 +123,7 @@ public sealed class QueueWindow : Window
         Fill();
     }
 
-    private static string Line(PlayItem i) => $"{i.Name}{(i.Seconds > 0 ? $"  {PlayerBar.Time(i.Seconds)}" : "")}{(i.Problem != "" ? $"  ({i.Problem})" : "")}";
+    private string Line(PlayItem i) => $"{i.Name}{(i.Seconds > 0 ? $"  {PlayerBar.Time(i.Seconds)}" : "")}{(_player.AutoDj && i.Beat is { Steady: true } b ? $"  {T($"{Math.Round(b.Bpm)} BPM")}" : "")}{(i.Problem != "" ? $"  ({i.Problem})" : "")}";
 
     private void ShowFade()
     {
@@ -134,7 +139,8 @@ public sealed class QueueWindow : Window
         var items = _player.Items;
         var state = _player.State;
         // Nur neu aufbauen, wenn sich wirklich etwas geändert hat, sonst verliert die Liste ihre Stelle.
-        var print = string.Join('|', items.Select(i => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(i) + i.Problem)) + state.Current?.GetHashCode();
+        var print = string.Join('|', items.Select(i => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(i) + i.Problem + i.Beat?.Bpm)) + state.Current?.GetHashCode() + _player.AutoDj;
+        _dj.IsChecked = _player.AutoDj;
         if (print != _shown)
         {
             _shown = print;
@@ -147,7 +153,7 @@ public sealed class QueueWindow : Window
             if (moved && _current != null) _list.ScrollIntoView(_current); else if (offset is { } o) Avalonia.Threading.Dispatcher.UIThread.Post(() => { if (_list.Scroll is { } s) s.Offset = o; });
         }
         _status.Text = items.Length == 0 ? T("Die Warteschlange ist leer. Zieh aus der Sammlung Alben oder Titel hierher, oder markier sie dort und klick auf „Zur Warteschlange“.")
-            : (items.Length == 1 ? T("1 Titel") : T($"{items.Length} Titel")) + $", {PlayerBar.Time(items.Sum(i => (double)i.Seconds))}";
+            : (items.Length == 1 ? T("1 Titel") : T($"{items.Length} Titel")) + $", {PlayerBar.Time(items.Sum(i => (double)i.Seconds))}" + (_player.Listening ? "\n" + T("Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.") : "");
         UpdateButtons();
     }
 

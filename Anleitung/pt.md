@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.1
+# PhonoCrate 0.33.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -130,6 +130,7 @@ Na **Coleção**, marca álbuns ou faixas e clica em **Reproduzir**. Um duplo cl
 
 - **Fila de espera:** o botão com as linhas na barra abre-a. Arrasta para lá álbuns ou faixas com o rato e muda a ordem, ou usa os botões e a tecla Alt com as setas.
 - **Transição:** define até 12 segundos na fila. Desligada, as faixas seguem-se sem pausa, o ideal para álbuns ao vivo e música clássica.
+- **Auto-DJ:** o botão com os auscultadores na barra liga-o. Escolhe da fila a faixa cujo andamento melhor se ajusta, ajusta o andamento até 8 % sem mudar a altura do som e mistura as duas no compasso. Depois, a faixa volta ao seu próprio andamento. O que moves tu fica no seu lugar. Se nenhum andamento servir ou não houver um ritmo claro, faz uma transição simples. Da primeira vez determina o andamento em segundo plano, alguns segundos por faixa. Não altera os teus ficheiros de música, só a ordem da fila.
 - **Mesmo volume para todas as faixas:** o programa mede cada faixa na primeira audição e guarda o resultado junto das definições. Não altera os ficheiros de música. Um álbum reproduzido por ordem mantém as suas passagens suaves e fortes.
 - **Formatos:** o programa reproduz sozinho FLAC, MP3, OGG, Opus, WAV e AIFF. Para M4A, M4B, WMA e outros precisa do ffmpeg.
 

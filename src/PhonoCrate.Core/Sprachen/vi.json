@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Cách viết khác",
  "So lassen": "Giữ nguyên",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Trước tiên hãy chọn ít nhất một cách viết.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Thêm các thư mục nhạc ở trên rồi nhấn “Tạo bản xem trước”. Sau đó bạn sẽ thấy ở đây những gì được nhập, và bắt đầu bằng “Sao chép”."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Thêm các thư mục nhạc ở trên rồi nhấn “Tạo bản xem trước”. Sau đó bạn sẽ thấy ở đây những gì được nhập, và bắt đầu bằng “Sao chép”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: tìm nhịp độ phù hợp và phối đúng nhịp",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Chọn từ hàng chờ bài tiếp theo có nhịp độ hợp nhất và phối vào đúng nhịp. Bài bạn tự di chuyển sẽ giữ nguyên vị trí. Nếu không có nhịp độ nào hợp, chỉ chuyển bài êm như thường. Tệp không bị thay đổi.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ đang xác định nhịp độ của các bài tiếp theo.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }

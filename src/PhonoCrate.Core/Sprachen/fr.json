@@ -1037,5 +1037,10 @@
  "Andere Schreibweise": "Autre orthographe",
  "So lassen": "Laisser tel quel",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Choisis d'abord au moins une orthographe.",
- "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Ajoute tes dossiers de musique en haut, puis clique sur « Créer l'aperçu ». Tu verras ensuite ici ce qui sera repris, et tu le lances avec « Copier »."
+ "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Ajoute tes dossiers de musique en haut, puis clique sur « Créer l'aperçu ». Tu verras ensuite ici ce qui sera repris, et tu le lances avec « Copier ».",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ : trouver un tempo adapté et mixer en rythme",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Choisit dans la file d’attente le titre dont le tempo convient le mieux et le mixe en rythme. Ce que tu déplaces toi-même reste à sa place. Si aucun tempo ne convient, il fait un simple fondu enchaîné. Les fichiers restent inchangés.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "L’Auto-DJ détermine le tempo des prochains titres.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM"
 }
