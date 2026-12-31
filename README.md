@@ -29,7 +29,7 @@ For moving boxes full of CDs there is **batch mode**: insert one after the other
 - **Import old music folders:** files are copied, renamed and checked for duplicates. The originals stay, unless you have them deleted after a verified copy
 - **Sort out duplicates:** see versions side by side with their quality and decide what stays; one version is always kept, and deleting asks first, also on network drives
 - **Classical, film music, audiobooks, nature sounds and sound effects** are recognised and can have folders of their own; you can add areas yourself, with keywords for recognition
-- **Listen to your music:** play albums, tracks and playlists, with a queue, crossfade and even volume, without changing the files
+- **Listen to your music:** play albums, tracks and playlists, with a queue, crossfade and even volume, without changing the files; the Auto-DJ picks the track with the best matching tempo and mixes on the beat
 - **Lists and playlists:** export the collection as PDF or Excel table, build playlists by hand or by rules
 - **Back up to another drive,** by hand or on a schedule, and every copy is read back
 - **Transfer to a player** with its own storage, such as the Bluesound Vault
