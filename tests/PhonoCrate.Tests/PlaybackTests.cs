@@ -55,6 +55,17 @@ public sealed class PlaybackTests : IDisposable
         return all;
     }
 
+    /// <summary>Umbenannte Dateien stehen mit neuem Pfad in der Warteschlange, und ein früherer Fehler gilt nicht mehr.</summary>
+    [Fact]
+    public void WarteschlangeZiehtBeimUmbenennenMit()
+    {
+        var player = Create([]);
+        player.Add([Item("a"), Item("b")]);
+        player.Renamed(new Dictionary<string, string> { ["/musik/b/b.flac"] = "/musik/neu/b.flac" });
+        Assert.Equal(["/musik/a/a.flac", "/musik/neu/b.flac"], player.Items.Select(i => i.Path));
+        player.Dispose();
+    }
+
     private static void Wait(Func<bool> until) { for (var i = 0; i < 500 && !until(); i++) Thread.Sleep(10); Assert.True(until()); }
 
     [Fact]

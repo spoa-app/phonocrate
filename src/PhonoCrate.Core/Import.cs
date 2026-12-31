@@ -229,7 +229,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
                 if (AllArea is { } area) known.Album.OwnArea = area;
                 plan.Albums.Add(known);
             }
-            foreach (var group in Split(rest)) plan.Albums.Add(FromTags(folder.Key, group, AllArea));
+            plan.Albums.AddRange(Rejoin([.. Split(rest).Select(g => FromTags(folder.Key, g, AllArea))]));
         }
         SetDiscCounts(plan.Albums);
     }
@@ -342,6 +342,21 @@ public sealed partial class Importer(OnlineData online, Settings settings)
                 foreach (var a in byFormat.Count > 1 ? byFormat : byArtist.All(Numbered) ? byArtist : [list]) yield return a;
             }
         }
+    }
+
+    /// <summary>Fehlt nur manchen Dateien ein Tag, etwa der Künstler des Albums, zerfiele die CD in Teile. Gleicher Name und keine doppelte Nummer heißt: ein Album.</summary>
+    private List<ImportAlbum> Rejoin(List<ImportAlbum> albums)
+    {
+        foreach (var g in albums.Where(a => a is { Renumbered: false, Album: { Artist: not "", Title: not "" } }).GroupBy(a => (a.Name, a.Lossless)).Where(g => g.Count() > 1).ToList())
+        {
+            var tracks = g.SelectMany(a => a.Tracks).ToList();
+            if (!Numbered(tracks)) continue;
+            var whole = FromTags(g.First().Folder, tracks, AllArea);
+            if (whole.Name != g.Key.Name) continue;
+            albums[albums.IndexOf(g.First())] = whole;
+            albums.RemoveAll(g.Skip(1).Contains);
+        }
+        return albums;
     }
 
     /// <summary>„Teil 2“ kommt vor „Teil 10“.</summary>

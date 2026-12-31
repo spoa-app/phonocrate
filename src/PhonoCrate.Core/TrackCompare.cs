@@ -13,12 +13,33 @@ public sealed record TrackRowCompare(IReadOnlyList<FolderTrack?> Copies)
     public bool OtherTitle => Known(c => c.Title != "").Select(c => TrackCompare.Key(c.Title)).Distinct().Count() > 1;
     public bool Differs => Missing || OtherLength || OtherTitle;
 
+    /// <summary>Die Fassung, die hier die anderen schlägt: nur dort vorhanden, klar besser im Klang oder als einzige richtig benannt. Null, wenn sie gleich gut sind.</summary>
+    public (int Copy, BestReason Reason)? Best
+    {
+        get
+        {
+            var there = Copies.Select((t, n) => (Track: t, Copy: n)).Where(c => c.Track != null).ToList();
+            if (there.Count == 1) return Copies.Count > 1 ? (there[0].Copy, BestReason.Only) : null;
+            bool Better(FolderTrack a, FolderTrack b) => a.Quality is { } x && (b.Quality is not { } y || x.IsClearlyBetterThan(y));
+            foreach (var c in there) if (there.All(o => o == c || Better(c.Track!, o.Track!))) return (c.Copy, BestReason.Quality);
+            // Bei unentschiedener Qualität entscheidet der Name. „Track 03“ sagt nichts.
+            if (there.Any(a => there.Any(b => Better(a.Track!, b.Track!)))) return null;
+            return there.Where(c => !TrackCompare.IsNameless(c.Track!.Title)).ToList() is [var named] ? (named.Copy, BestReason.Name) : null;
+        }
+    }
+
     private List<FolderTrack> Known(Func<FolderTrack, bool> where) => [.. Copies.OfType<FolderTrack>().Where(where)];
 }
 
+public enum BestReason { Only, Quality, Name }
+
 /// <summary>Stellt die Titel mehrerer Fassungen eines Albums nebeneinander. Grundlage sind die Dateien im Ordner.</summary>
-public static class TrackCompare
+public static partial class TrackCompare
 {
+    [System.Text.RegularExpressions.GeneratedRegex(@"^\s*(\d+\W*)?((titel|track|audio ?track|spur|unknown|unbekannt)[\s_-]*\d*)?\s*$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex Nameless();
+    internal static bool IsNameless(string title) => Nameless().IsMatch(title);
+
     /// <summary>So viele Sekunden Unterschied machen verschiedene Pressungen und Umwandlungen aus.</summary>
     internal const double Tolerance = 3;
 

@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:l="using:PhonoCrate.App" xmlns:d="using:DvdSicherung.Oberflaeche" xmlns:c="using:PhonoCrate.Core"
         x:Class="PhonoCrate.App.MainWindow" x:DataType="l:MainModel"
-        Title="{Binding WindowTitle}" Icon="/Assets/cd.ico" Width="960" Height="750" MinWidth="800" MinHeight="530">
+        Title="{Binding WindowTitle}" Icon="/Assets/cd.ico" Width="1150" Height="900" MinWidth="800" MinHeight="530">
   <DockPanel x:Name="Root">
   <Border x:Name="CloseQuestion" DockPanel.Dock="Top" IsVisible="False" Padding="16,12" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
     <DockPanel>
@@ -41,7 +41,7 @@
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
         <Button Content="{d:T 'Sammlung'}" Classes="accent" Click="OpenCollection" ToolTip.Tip="{d:T 'Alle gespeicherten CDs ansehen und durchsuchen'}" />
         <Button Content="{d:T 'Ordner öffnen'}" Click="OpenFolder" />
-        <Button Content="{d:T 'Neu taggen'}" Click="OpenRecord" IsEnabled="{Binding CanEdit}" ToolTip.Tip="{d:T 'Gespeichertes Album öffnen, neu suchen und taggen'}" />
+        <Button Content="{d:T 'Neu taggen'}" Click="OpenRecord" IsEnabled="{Binding CanChange}" ToolTip.Tip="{d:T 'Gespeichertes Album öffnen, neu suchen und taggen'}" />
         <Button Content="{d:T 'CD einlesen'}" Click="ReadAgain" IsEnabled="{Binding CanRead}" />
         <Button Content="{d:T 'Auswerfen'}" Click="Eject" IsEnabled="{Binding CanEdit}" />
         <Button Content="{d:T 'Abbrechen'}" Click="Cancel" IsVisible="{Binding Busy}" />
@@ -64,11 +64,11 @@
       <DockPanel Grid.Column="1" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
       <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,0,0,8">
         <CheckBox Content="{d:T 'Stapelbetrieb'}" IsChecked="{Binding BatchMode}" ToolTip.Tip="{d:T 'Jede CD ohne Rückfrage lesen und auswerfen'}" />
-        <Button Grid.Column="1" Content="{Binding ReworkText}" Click="OpenRework" IsVisible="{Binding HasRework}" IsEnabled="{Binding CanEdit}" Margin="12,0,0,0"
+        <Button Grid.Column="1" Content="{Binding ReworkText}" Click="OpenRework" IsVisible="{Binding HasRework}" IsEnabled="{Binding CanChange}" Margin="12,0,0,0"
                 ToolTip.Tip="{d:T 'CDs, bei denen Titeldaten fehlen oder Titel unsicher sind'}" />
         <TextBlock Grid.Column="2" Text="{d:T 'Nummerierung'}" Classes="label" Margin="12,0,8,0" />
         <ComboBox Grid.Column="3" AutomationProperties.Name="{d:T 'Nummerierung'}" Width="190" SelectedIndex="{Binding NumberingIndex}" IsEnabled="{Binding CanEdit}"
-                  ToolTip.Tip="{d:T 'Automatisch: 101, 201 nur bei Alben mit mehreren CDs'}">
+                  ToolTip.Tip="{d:T 'Automatisch: bei mehreren CDs so, wie in den Einstellungen unter „Dateinamen“ gewählt'}">
           <ComboBoxItem Content="{d:T 'Automatisch'}" /><ComboBoxItem Content="{d:T 'Immer 01, 02, 03'}" /><ComboBoxItem Content="{d:T 'Immer 101, 102, 201'}" />
         </ComboBox>
       </Grid>
@@ -150,7 +150,7 @@
   </TabItem>
   </TabControl>
   <!-- Gilt für beide Reiter und steht deshalb in deren Zeile, ganz außen. -->
-  <Button x:Name="SettingsButton" Click="OpenSettings" IsEnabled="{Binding CanEdit}" Width="40" Height="36" Padding="0" Margin="0,6,16,0" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" AutomationProperties.Name="{d:T 'Einstellungen'}" ToolTip.Tip="{d:T 'Einstellungen'}">
+  <Button x:Name="SettingsButton" Click="OpenSettings" IsEnabled="{Binding CanChange}" Width="40" Height="36" Padding="0" Margin="0,6,16,0" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" AutomationProperties.Name="{d:T 'Einstellungen'}" ToolTip.Tip="{d:T 'Einstellungen'}">
     <!-- Zahnrad mit acht Zähnen, eigene Zeichnung -->
     <PathIcon Width="18" Height="18" Data="F0 M20.16,10.00 L23.47,10.27 L23.47,13.73 L20.16,14.00 L19.18,16.36 L21.34,18.88 L18.88,21.34 L16.36,19.18 L14.00,20.16 L13.73,23.47 L10.27,23.47 L10.00,20.16 L7.64,19.18 L5.12,21.34 L2.66,18.88 L4.82,16.36 L3.84,14.00 L0.53,13.73 L0.53,10.27 L3.84,10.00 L4.82,7.64 L2.66,5.12 L5.12,2.66 L7.64,4.82 L10.00,3.84 L10.27,0.53 L13.73,0.53 L14.00,3.84 L16.36,4.82 L18.88,2.66 L21.34,5.12 L19.18,7.64 Z M8.2,12 A3.8,3.8 0 1 0 15.8,12 A3.8,3.8 0 1 0 8.2,12 Z" />
   </Button>

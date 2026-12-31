@@ -241,6 +241,13 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             covers.GetVisualDescendants().OfType<ListBox>().Single().SelectedIndex = 0;
             await Check("Cover suchen", covers);
             covers.Close();
+            await Open("Cover suchen, Lied", new CoverWindow(model, items[0].Album, items[0].Album.Tracks[0]));
+            var picture = new PictureWindow("Die Demoband Testsignale", Demo.CoverImage);
+            picture.Show();
+            picture.Activate();
+            await Task.Delay(300);
+            await Check("Cover groß", picture);
+            picture.Close();
             await Open("Export", new ExportWindow(items, items));
             // Eine zweite Fassung der Demo-CD, damit es etwas zu vergleichen gibt.
             var twin = Path.Combine(_stage.Folder, "Musik", "Doppelt");
@@ -527,6 +534,188 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         window.Close();
         Directory.Delete(twin, true);
         await model.Collection.UpdateAsync([record]);
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Zwei CDs stehen als ein Album in der Liste, Teile einer CD werden wieder eine, und Einzeltitel bekommen ihr Cover je Lied.</summary>
+    [Fact]
+    public Task DoppelCdTeileUndEinzeltitel() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await StartAsync();
+        var model = (MainModel)main.DataContext!;
+        static T Field<T>(object o, string name) => (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(o)!;
+        static void Click(Button b) { Assert.True(b.IsEffectivelyVisible && b.IsEffectivelyEnabled, Name(b)); b.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent)); }
+        static async Task Until(Func<bool> done) { for (var i = 0; i < 100 && !done(); i++) await Task.Delay(50); Assert.True(done()); }
+        void Shot(Window w, string name) { if (Environment.GetEnvironmentVariable("PHONOCRATE_BILDER") is { } folder) { AvaloniaHeadlessPlatform.ForceRenderTimerTick(); w.CaptureRenderedFrame()!.Save(Path.Combine(folder, name)); } }
+
+        var first = model.Collection!.Items[0];
+        var root = Path.Combine(_stage.Folder, "Musik", "Neu");
+        string Copy(string name, Action<AlbumRecord> change, string json = "cd-info.json")
+        {
+            var folder = Directory.CreateDirectory(Path.Combine(root, name)).FullName;
+            foreach (var f in Directory.GetFiles(first.Folder).Where(f => !f.EndsWith(".json"))) File.Copy(f, Path.Combine(folder, Path.GetFileName(f)), true);
+            var record = AlbumRecord.Load(first.RecordPath);
+            change(record);
+            var path = Path.Combine(folder, json);
+            record.Save(path);
+            return path;
+        }
+        static Action<AlbumRecord> Disc(string title, int number, params int[] tracks) => r =>
+        {
+            (r.Album.Title, r.Album.DiscNumber, r.Album.DiscCount) = (title, number, 2);
+            if (r.Tracks.FirstOrDefault(t => t.Number == tracks.LastOrDefault() + 1) is { } next && tracks.Length > 0) r.LeadOut = next.Offset;
+            else r.LeadOut += number * 75;
+            r.Tracks.RemoveAll(t => tracks.Length > 0 && !tracks.Contains(t.Number));
+            r.Album.Tracks.RemoveAll(t => tracks.Length > 0 && !tracks.Contains(t.Number));
+            (r.MusicBrainzDiscId, r.FreedbId) = (r.Toc.MusicBrainzId, r.Toc.FreedbId);
+        };
+        string[] paths = [Copy("Live/CD 1", Disc("Live", 1)), Copy("Live/CD 2", Disc("Live", 2)),
+            Copy("Teile", Disc("Oh Yeah! Hits", 2, 1, 2)), Copy("Teile", Disc("Oh Yeah! Hits", 2, 3, 4), "cd-info-b.json"), Copy("Erste", Disc("O, Yeah! Hits", 1)),
+            Copy("Einzeltitel", r => r.Album.Title = "Einzeltitel")];
+        await model.Collection.UpdateAsync(paths);
+        main.Show();
+        typeof(MainWindow).GetMethod("OpenCollection", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(main, [null, null]);
+        var window = Field<CollectionWindow>(main, "_collection");
+        await Task.Delay(300);
+        var (list, view) = (Field<ListBox>(window, "_list"), Field<AlbumView>(window, "_album"));
+        static CollectionItem Of(object? e) => (CollectionItem)e!.GetType().GetProperty("Item")!.GetValue(e)!;
+        void Choose(string title) => list.SelectedItem = list.Items.First(e => Of(e).Album.Title == title);
+
+        Assert.Single(list.Items, e => Of(e).Album.Title == "Live");
+        Choose("Live");
+        await Until(() => view.All.Count == 8);
+        await Task.Delay(300);
+        Assert.Equal(["CD 1", "", "", "", "CD 2", "", "", ""], view.All.Select(t => t.Heading));
+        Shot(window, "doppelcd.png");
+        // Abspielen nimmt beide CDs in der richtigen Reihenfolge.
+        model.Player.Clear();
+        Click(Field<Button>(window, "_queue"));
+        Assert.Equal(view.All.Select(t => t.Play!.Path), model.Player.Items.Select(i => i.Path));
+        model.Player.Clear();
+
+        Click(Field<Button>(view, "_picture"));
+        await Until(() => window.OwnedWindows.OfType<PictureWindow>().Any());
+        var picture = window.OwnedWindows.OfType<PictureWindow>().Single();
+        await Until(() => Field<Image>(picture, "_image").Source != null);
+        await Task.Delay(200);
+        Shot(picture, "gross.png");
+        Assert.Contains("AC%2FDC%20Live", PictureWindow.AlbumSearch("AC/DC Live").AbsoluteUri);
+        picture.Close();
+
+        // Klicks gelten je einem Album, auch wenn die Liste dazwischen neu aufgebaut wird. Mehrere markierte stehen rechts mit Namen.
+        async Task ClickRow(int index, RawInputModifiers keys = RawInputModifiers.None, int shake = 0)
+        {
+            var row = list.ContainerFromIndex(index)!;
+            var at = row.TranslatePoint(new Point(80, 20), window)!.Value;
+            window.MouseDown(at, MouseButton.Left, keys);
+            if (shake != 0) window.MouseMove(at + new Point(shake, 0), keys | RawInputModifiers.LeftMouseButton);
+            window.MouseUp(at + new Point(shake, 0), MouseButton.Left, keys);
+            await Task.Delay(100);
+        }
+        void Refill() => ((Action)typeof(MainModel).GetField("CollectionChanged", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!)();
+        foreach (var index in new[] { 0, 2, 1 })
+        {
+            await ClickRow(index);
+            Refill();
+            await Task.Delay(100);
+            Assert.Equal([list.Items[index]], list.SelectedItems!.Cast<object>());
+        }
+        await ClickRow(0, RawInputModifiers.Control);
+        await ClickRow(2, RawInputModifiers.Control);
+        Assert.Equal(3, list.SelectedItems!.Count);
+        Assert.Contains("Live", Field<TextBlock>(view, "_facts").Text);
+        Shot(window, "mehrere.png");
+        await ClickRow(2, shake: 9);
+        Assert.Equal([list.Items[2]], list.SelectedItems.Cast<object>());
+        list.SelectAll();
+        await Task.Delay(100);
+        Click(Field<Button>(view, "_unselect"));
+        Assert.Single(list.SelectedItems);
+
+        // CD 1 und 2 nach 101 und 201 benennen, erst nach einer Vorschau.
+        Choose("Live");
+        await Until(() => Field<Button>(view, "_renumber").IsVisible);
+        Click(Field<Button>(view, "_renumber"));
+        await Until(() => window.OwnedWindows.OfType<EditWindow>().Any());
+        var edit = window.OwnedWindows.OfType<EditWindow>().Single();
+        await Until(() => Field<object?>(edit, "_changes") != null);
+        await Task.Delay(200);
+        Shot(edit, "nummern.png");
+        Assert.True(File.Exists(paths[0]) && File.Exists(paths[1]));
+        Click(Field<Button>(edit, "_next"));
+        await Until(() => model.CanEdit && !Field<Button>(view, "_renumber").IsVisible);
+        Assert.Equal(["101", "102", "103", "104", "201", "202", "203", "204"], view.All.Select(t => Path.GetFileName(t.Play!.Path)[..3]));
+        foreach (var folder in view.All.Select(t => t.Item.Folder).Distinct()) paths = [.. paths, folder];
+
+        // Umgeschaltet: erst fragen, dann Vorschau, dann im Hintergrund umbenennen. Wiedergabelisten und Warteschlange ziehen mit.
+        var song = view.All[5].Play!.Path;
+        await model.WithPlaylistsAsync(p => { p.Save(new Playlist { Name = "Probe", Entries = [p.Entry(view.All[5].Item, view.All[5].Track.Number)!] }); return true; });
+        Click(Field<Button>(window, "_queue"));
+        model.Settings.DiscFolders = true;
+        var asking = MainWindow.RenumberAsync(model, window, true);
+        await Until(() => window.OwnedWindows.OfType<AskWindow>().Any());
+        var offer = window.OwnedWindows.OfType<AskWindow>().Single();
+        await Task.Delay(200);
+        Shot(offer, "angleichen.png");
+        Click(offer.GetVisualDescendants().OfType<Button>().First(b => Name(b) == Texts.T("Vorschau")));
+        await Until(() => window.OwnedWindows.OfType<EditWindow>().Any());
+        edit = window.OwnedWindows.OfType<EditWindow>().Single();
+        await Until(() => Field<object?>(edit, "_changes") != null);
+        await Task.Delay(200);
+        Shot(edit, "angleichen-vorschau.png");
+        Assert.True(File.Exists(song));
+        Click(Field<Button>(edit, "_next"));
+        await asking;
+        await Until(() => !model.Renaming);
+        Assert.False(File.Exists(song));
+        Assert.Contains(model.Player.Items, i => i.Path.EndsWith(Path.Combine("CD 2", "02" + Path.GetFileName(song)[3..])) && File.Exists(i.Path));
+        Assert.Contains("/CD 2/02", (await model.WithPlaylistsAsync(p => p.Load())).Single(l => l.Name == "Probe").Entries[0].Path);
+        await Task.Delay(200);
+        Shot(main, "angleichen-fertig.png");
+        Assert.Empty(await model.FindUnnumberedAsync());
+        // Gleich abgebrochen bleibt alles, wie es ist, und geht später weiter.
+        model.Settings.DiscFolders = false;
+        var back = await model.FindUnnumberedAsync();
+        Assert.Equal("", await model.StartRenamingAsync(back));
+        Assert.NotEqual("", await model.StartRenamingAsync(back));
+        model.CancelBackup();
+        await Until(() => !model.Renaming);
+        if ((await model.FindUnnumberedAsync()) is { Count: > 0 } rest) Assert.Equal("", await model.StartRenamingAsync(rest));
+        await Until(() => !model.Renaming && File.Exists(song));
+        model.Player.Clear();
+        await model.WithPlaylistsAsync(p => { foreach (var l in p.Load().Where(l => l.Name == "Probe")) p.Delete(l); return true; });
+        model.HideBackupText();
+
+        Choose("Oh Yeah! Hits");
+        await Until(() => Field<Button>(view, "_join").IsVisible && Field<Button>(view, "_titles").IsVisible);
+        Assert.False(Field<Button>(view, "_compare").IsVisible);
+        await Task.Delay(200);
+        Shot(window, "teile.png");
+        Click(Field<Button>(view, "_join"));
+        await Until(() => window.OwnedWindows.OfType<AskWindow>().Any());
+        var ask = window.OwnedWindows.OfType<AskWindow>().Single();
+        await Task.Delay(200);
+        Shot(ask, "frage.png");
+        Click(ask.GetVisualDescendants().OfType<Button>().First(b => Name(b) == Texts.T("Zusammenführen")));
+        await Until(() => model.CanEdit && !File.Exists(paths[3]) && !Field<Button>(view, "_join").IsVisible);
+        Assert.Equal([1, 2, 3, 4], model.Collection.Items.Single(i => i.Album.Title == "Oh Yeah! Hits").Album.Tracks.Select(t => t.Number));
+
+        Choose("Einzeltitel");
+        await Until(() => Field<Button>(view, "_search").IsVisible);
+        view.Tracks.SelectedIndex = 1;
+        await Task.Delay(200);
+        Shot(window, "einzeltitel.png");
+        Click(Field<Button>(view, "_search"));
+        await Until(() => window.OwnedWindows.OfType<CoverWindow>().Any());
+        var covers = window.OwnedWindows.OfType<CoverWindow>().Single();
+        await Until(() => Field<ListBox>(covers, "_list").ItemCount > 0);
+        await Task.Delay(200);
+        Shot(covers, "liedcover.png");
+        Assert.Contains(covers.GetVisualDescendants().OfType<TextBox>(), t => t.Text == first.Album.Tracks[1].Title);
+        covers.Close();
+        window.Close();
+        foreach (var folder in paths.Skip(6).Append(root).Where(Directory.Exists)) Directory.Delete(folder, true);
+        await model.Collection.UpdateAsync([.. model.Collection.Items.Select(i => i.RecordPath)]);
         return true;
     }, CancellationToken.None);
 

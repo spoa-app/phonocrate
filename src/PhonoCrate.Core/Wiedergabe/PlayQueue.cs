@@ -5,7 +5,8 @@ public enum RepeatMode { Off, All, One }
 /// <summary>Ein Platz in der Warteschlange. Dasselbe Stück kann mehrfach darin stehen, deshalb zählt das Objekt und nicht der Inhalt.</summary>
 public sealed class PlayItem(string path, string artist, string title, string album = "", int seconds = 0)
 {
-    public string Path { get; } = path;
+    /// <summary>Ändert sich, wenn das Programm die Datei umbenennt.</summary>
+    public string Path { get; internal set; } = path;
     public string Artist => artist;
     public string Title => title;
     public string Album => album;

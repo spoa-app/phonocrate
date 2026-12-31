@@ -23,7 +23,9 @@ public static class Sound
     /// <param name="ct">Bricht auch das Warten auf ein getrenntes Netzlaufwerk ab.</param>
     public static ISound Open(string path, Func<string?> ffmpeg, CancellationToken ct = default)
     {
-        if (!File.Exists(path)) throw new FileNotFoundException(T("Datei fehlt"));
+        if (!File.Exists(path))
+            // Abgezogene Festplatte oder NAS nicht verbunden: Dann ist nicht die Datei das Problem.
+            throw new FileNotFoundException(Path.GetPathRoot(path) is { Length: > 0 } drive && !Directory.Exists(drive) ? T($"Laufwerk {drive} ist nicht erreichbar") : T("Datei fehlt"));
         IOException? problem = null;
         if (Direct.Contains(Path.GetExtension(path).ToLowerInvariant()))
             try { return Resampled.IfNeeded(new FileSound(path, ct)); }

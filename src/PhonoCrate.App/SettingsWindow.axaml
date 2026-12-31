@@ -1,9 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:c="using:PhonoCrate.Core" xmlns:d="using:DvdSicherung.Oberflaeche" x:Class="PhonoCrate.App.SettingsWindow" x:DataType="c:Settings"
-        Title="{d:T 'Einstellungen'}" Icon="/Assets/cd.ico" Width="900" Height="640" MinWidth="600" MinHeight="420" WindowStartupLocation="CenterOwner">
+        xmlns:c="using:PhonoCrate.Core" xmlns:d="using:DvdSicherung.Oberflaeche" xmlns:a="using:PhonoCrate.App" x:Class="PhonoCrate.App.SettingsWindow" x:DataType="c:Settings"
+        Title="{d:T 'Einstellungen'}" Icon="/Assets/cd.ico" Width="900" Height="770" MinWidth="600" MinHeight="420" WindowStartupLocation="CenterOwner">
   <Window.Styles>
     <Style Selector="TabItem"><Setter Property="FontSize" Value="16" /></Style>
-    <Style Selector="StackPanel.page"><Setter Property="Spacing" Value="12" /><Setter Property="Margin" Value="4,12,20,12" /></Style>
+    <Style Selector="StackPanel.page"><Setter Property="Spacing" Value="8" /><Setter Property="Margin" Value="4,12,20,12" /></Style>
     <Style Selector="Grid.row > ComboBox, Grid.row > TextBox, Grid.row > NumericUpDown, Grid.row > DockPanel"><Setter Property="Grid.Column" Value="1" /></Style>
     <Style Selector="Grid.row > ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch" /></Style>
     <Style Selector="NumericUpDown"><Setter Property="FormatString" Value="0" /></Style>
@@ -27,36 +27,36 @@
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Gerippte CDs speichern in'}" Classes="label" />
             <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseFolder" />
               <TextBox x:Name="TargetBox" Text="{Binding TargetFolder}" /></DockPanel></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Sammlung liegt in'}" Classes="label" />
+          <Grid a:Help.Text="{d:T 'Mit einem eigenen Ordner für die Sammlung, zum Beispiel auf dem NAS, bringst du gerippte CDs im Fenster „Sammlung“ mit einem Klick dorthin.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Sammlung liegt in'}" Classes="label" />
             <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseCollection" />
               <TextBox Text="{Binding CollectionFolder}" PlaceholderText="{d:T 'Derselbe Ordner'}" /></DockPanel></Grid>
-          <TextBlock Classes="hint" Text="{d:T 'Mit einem eigenen Ordner für die Sammlung, zum Beispiel auf dem NAS, bringst du gerippte CDs im Fenster „Sammlung“ mit einem Klick dorthin.'}" />
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Datenbank der Sammlung in'}" Classes="label" />
+          <Grid a:Help.Text="{d:T 'Eine vorhandene Datenbank zieht mit um, dafür startet das Programm neu. Am besten liegt sie auf einer Festplatte in diesem PC.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Datenbank der Sammlung in'}" Classes="label" />
             <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseDatabase" />
               <TextBox x:Name="DatabaseBox" Text="{Binding DatabaseFolder}" /></DockPanel></Grid>
-          <TextBlock Classes="hint" Text="{d:T 'Eine vorhandene Datenbank zieht mit um, dafür startet das Programm neu. Am besten liegt sie auf einer Festplatte in diesem PC.'}" />
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateimanager'}" Classes="label" />
+          <Grid a:Help.Text="{d:T 'Damit öffnet PhonoCrate die Ordner deiner Musik. Leer heißt: Windows Explorer.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateimanager'}" Classes="label" />
             <DockPanel><Button DockPanel.Dock="Right" Content="{d:T 'Wählen'}" Margin="8,0,0,0" Click="ChooseFileManager" />
               <TextBox Text="{Binding FileManager}" PlaceholderText="Windows Explorer" /></DockPanel></Grid>
-          <CheckBox Content="{d:T 'FLAC schreiben (verlustfrei)'}" IsChecked="{Binding WriteFlac}" />
-          <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteFlac}"><TextBlock Text="{d:T 'FLAC-Kompression (0 bis 8)'}" Classes="label" /><NumericUpDown Value="{Binding FlacCompression}" Minimum="0" Maximum="8" /></Grid>
-          <CheckBox Content="{d:T 'MP3 schreiben'}" IsChecked="{Binding WriteMp3}" />
-          <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'MP3-Qualität'}" Classes="label" />
+          <CheckBox a:Help.Text="{d:T 'FLAC klingt genau wie die CD und eignet sich als Archiv. Eine CD braucht etwa 300 MB.'}" Content="{d:T 'FLAC schreiben (verlustfrei)'}" IsChecked="{Binding WriteFlac}" />
+          <Grid a:Help.Text="{d:T 'Der Klang ist immer gleich. 8 macht die kleinsten Dateien und dauert am längsten, 0 ist am schnellsten und braucht mehr Platz. 5 ist ein guter Mittelweg.'}" Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteFlac}"><TextBlock Text="{d:T 'FLAC-Kompression (0 bis 8)'}" Classes="label" /><NumericUpDown Value="{Binding FlacCompression}" Minimum="0" Maximum="8" /></Grid>
+          <CheckBox a:Help.Text="{d:T 'MP3 läuft auf fast jedem Gerät, auch im Auto, und braucht wenig Platz. Dafür geht ein kleiner Teil des Klangs verloren.'}" Content="{d:T 'MP3 schreiben'}" IsChecked="{Binding WriteMp3}" />
+          <Grid a:Help.Text="{d:T 'Variabel braucht nur so viel Platz, wie die Musik gerade verlangt. Fest ist berechenbarer und hilft bei sehr alten Geräten.'}" Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'MP3-Qualität'}" Classes="label" />
             <ComboBox x:Name="Mp3"><ComboBoxItem Content="{d:T 'Variable Bitrate'}" /><ComboBoxItem Content="{d:T 'Feste Bitrate'}" /></ComboBox></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'Variabel: 0 (beste) bis 9'}" Classes="label" /><NumericUpDown Value="{Binding Mp3VbrQuality}" Minimum="0" Maximum="9" /></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'Fest: kBit pro Sekunde'}" Classes="label" /><ComboBox x:Name="Bitrate" /></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Datei schon vorhanden'}" Classes="label" />
+          <Grid a:Help.Text="{d:T '0 klingt am besten und braucht am meisten Platz, 9 macht die kleinsten Dateien. Empfohlen ist 0 bis 2.'}" Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'Variabel: 0 (beste) bis 9'}" Classes="label" /><NumericUpDown Value="{Binding Mp3VbrQuality}" Minimum="0" Maximum="9" /></Grid>
+          <Grid a:Help.Text="{d:T 'Mehr klingt besser und braucht mehr Platz. 320 ist das Höchste, 192 reicht für unterwegs.'}" Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'Fest: kBit pro Sekunde'}" Classes="label" /><ComboBox x:Name="Bitrate" /></Grid>
+          <Grid a:Help.Text="{d:T 'Überspringen lässt die alte Datei stehen, Überschreiben ersetzt sie. Mit Nummer bleiben beide.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Datei schon vorhanden'}" Classes="label" />
             <ComboBox x:Name="Existing"><ComboBoxItem Content="{d:T 'Überspringen'}" /><ComboBoxItem Content="{d:T 'Überschreiben'}" /><ComboBoxItem Content="{d:T 'Neue Datei mit Nummer'}" /></ComboBox></Grid>
-          <CheckBox Content="{d:T 'Playlist (M3U8) anlegen'}" IsChecked="{Binding WritePlaylist}" />
-          <CheckBox Content="{d:T 'Protokoll im Albumordner anlegen'}" IsChecked="{Binding WriteLog}" />
+          <CheckBox a:Help.Text="{d:T 'Eine kleine Liste im Albumordner. Damit spielen viele Player das ganze Album in der richtigen Reihenfolge.'}" Content="{d:T 'Playlist (M3U8) anlegen'}" IsChecked="{Binding WritePlaylist}" />
+          <CheckBox a:Help.Text="{d:T 'Eine Textdatei mit dem Ergebnis je Titel, zum Beispiel ob es Lesefehler gab.'}" Content="{d:T 'Protokoll im Albumordner anlegen'}" IsChecked="{Binding WriteLog}" />
         </StackPanel></ScrollViewer>
       </TabItem>
       <TabItem Header="{d:T 'Dateinamen'}">
         <ScrollViewer><StackPanel Classes="page">
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Ordner'}" Classes="label" /><TextBox x:Name="FolderPattern" Text="{Binding FolderPattern}" /></Grid>
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateiname'}" Classes="label" /><TextBox x:Name="FilePattern" Text="{Binding FilePattern}" /></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateiname bei Samplern'}" Classes="label" /><TextBox x:Name="CompilationPattern" Text="{Binding CompilationFilePattern}" /></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Ersatz für verbotene Zeichen'}" Classes="label" /><TextBox x:Name="Replacement" Text="{Binding InvalidCharReplacement}" /></Grid>
+          <Grid a:Help.Text="{d:T 'Gilt für neue Alben. Für vorhandene fragt das Programm nach dem Übernehmen.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Alben mit mehreren CDs'}" Classes="label" />
+            <ComboBox x:Name="Discs"><ComboBoxItem Content="{d:T 'Alles in einem Ordner: 101, 102, 201, 202'}" /><ComboBoxItem Content="{d:T 'Ein Ordner je CD: CD 1, CD 2, Titel ab 01'}" /></ComboBox></Grid>
+          <Grid a:Help.Text="{d:T 'Sampler sind CDs mit verschiedenen Künstlern. Hier gehört der Künstler in den Dateinamen.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateiname bei Samplern'}" Classes="label" /><TextBox x:Name="CompilationPattern" Text="{Binding CompilationFilePattern}" /></Grid>
+          <Grid a:Help.Text="{d:T 'Windows erlaubt Zeichen wie Fragezeichen und Doppelpunkt nicht in Dateinamen. Dort steht dann dieses Zeichen.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Ersatz für verbotene Zeichen'}" Classes="label" /><TextBox x:Name="Replacement" Text="{Binding InvalidCharReplacement}" /></Grid>
           <CheckBox x:Name="Spaces" Content="{d:T 'Leerzeichen durch Unterstriche ersetzen'}" IsChecked="{Binding ReplaceSpaces}" />
           <TextBlock Text="{d:T 'Vorschau'}" FontWeight="SemiBold" />
           <TextBlock Classes="hint" Text="{d:T 'Die fertige Nummer ist {cdnr}: 01, 02 und bei mehreren CDs 101, 201. {nr} muss nicht zusätzlich dahinter.'}" />
@@ -86,14 +86,13 @@
       </TabItem>
       <TabItem Header="{d:T 'Titeldaten'}">
         <ScrollViewer><StackPanel Classes="page">
-          <CheckBox Content="{d:T 'MusicBrainz abfragen'}" IsChecked="{Binding UseMusicBrainz}" />
+          <CheckBox a:Help.Text="{d:T 'Eine freie Datenbank im Internet. Von dort kommen Künstler, Album und Titel.'}" Content="{d:T 'MusicBrainz abfragen'}" IsChecked="{Binding UseMusicBrainz}" />
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'MusicBrainz-Server'}" Classes="label" /><TextBox Text="{Binding MusicBrainzServer}" /></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Bevorzugtes Land'}" Classes="label" /><TextBox Text="{Binding PreferredCountry}" MaxLength="2" /></Grid>
+          <Grid a:Help.Text="{d:T 'Zwei Buchstaben, etwa DE. Gibt es ein Album in mehreren Ausgaben, nimmt das Programm zuerst die aus diesem Land.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Bevorzugtes Land'}" Classes="label" /><TextBox Text="{Binding PreferredCountry}" MaxLength="2" /></Grid>
           <CheckBox Content="{d:T 'freedb-Nachfolger GnuDB fragen, wenn MusicBrainz unsicher ist (braucht E-Mail-Adresse)'}" IsChecked="{Binding UseGnuDb}" />
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'GnuDB-Server'}" Classes="label" /><TextBox Text="{Binding GnuDbServer}" /></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'E-Mail-Adresse für die Dienste'}" Classes="label" /><TextBox Text="{Binding ContactEmail}" /></Grid>
-          <TextBlock Classes="hint" Text="{d:T 'Wenn du eine Adresse einträgst, geht sie bei jeder Abfrage an MusicBrainz, das Cover Art Archive und die anderen eingeschalteten Dienste. MusicBrainz bittet darum, GnuDB verlangt sie.'}" />
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'MP3-Tags'}" Classes="label" />
+          <Grid a:Help.Text="{d:T 'Wenn du eine Adresse einträgst, geht sie bei jeder Abfrage an MusicBrainz, das Cover Art Archive und die anderen eingeschalteten Dienste. MusicBrainz bittet darum, GnuDB verlangt sie.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'E-Mail-Adresse für die Dienste'}" Classes="label" /><TextBox Text="{Binding ContactEmail}" /></Grid>
+          <Grid a:Help.Text="{d:T 'Tags sind die Angaben in der Datei, etwa Titel und Künstler. ID3v2.3 verstehen auch ältere Geräte.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'MP3-Tags'}" Classes="label" />
             <ComboBox x:Name="Id3"><ComboBoxItem Content="{d:T 'ID3v2.3 (läuft überall)'}" /><ComboBoxItem Content="{d:T 'ID3v2.4'}" /></ComboBox></Grid>
         </StackPanel></ScrollViewer>
       </TabItem>
@@ -101,9 +100,9 @@
         <ScrollViewer><StackPanel Classes="page">
           <CheckBox Content="{d:T 'Cover automatisch herunterladen'}" IsChecked="{Binding DownloadCover}" />
           <CheckBox Content="{d:T 'Als Datei im Albumordner speichern'}" IsChecked="{Binding SaveCoverFile}" />
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateinamen, mit Komma getrennt'}" Classes="label" /><TextBox Text="{Binding CoverFileName}" /></Grid>
-          <CheckBox Content="{d:T 'In die Musikdateien einbetten'}" IsChecked="{Binding EmbedCover}" />
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Größe'}" Classes="label" />
+          <Grid a:Help.Text="{d:T 'Viele Player suchen nach cover.jpg oder folder.jpg. Mit beiden Namen wird das Bild fast überall gefunden.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Dateinamen, mit Komma getrennt'}" Classes="label" /><TextBox Text="{Binding CoverFileName}" /></Grid>
+          <CheckBox a:Help.Text="{d:T 'Dann zeigen auch Handys und Autoradios das Cover. Jede Datei wird um die Größe des Bildes größer.'}" Content="{d:T 'In die Musikdateien einbetten'}" IsChecked="{Binding EmbedCover}" />
+          <Grid a:Help.Text="{d:T '1200 Pixel sind auch auf großen Bildschirmen scharf. Kleinere Bilder sparen Platz.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Größe'}" Classes="label" />
             <ComboBox x:Name="Size"><ComboBoxItem Content="{d:T '250 Pixel'}" /><ComboBoxItem Content="{d:T '500 Pixel'}" /><ComboBoxItem Content="{d:T '1200 Pixel'}" /><ComboBoxItem Content="{d:T 'Original'}" /></ComboBox></Grid>
           <CheckBox Content="{d:T 'Kleinere Fassung nehmen, wenn das Bild über 600 KB hat (für Bluesound)'}" IsChecked="{Binding LimitCoverFile}" />
         </StackPanel></ScrollViewer>
@@ -113,17 +112,16 @@
           <CheckBox Content="{d:T 'Eingelegte CDs automatisch erkennen'}" IsChecked="{Binding WatchDrives}" />
           <CheckBox Content="{d:T 'Sofort speichern, wenn die Titeldaten sicher sind'}" IsChecked="{Binding AutoStart}" />
           <CheckBox Content="{d:T 'Unsichere und unbekannte CDs ohne Nachfrage speichern (zum späteren Taggen)'}" IsChecked="{Binding AutoSaveUnknown}" IsEnabled="{Binding AutoStart}" />
-          <CheckBox Content="{d:T 'Prüfsummen mit den Kopien anderer vergleichen (CUETools-Datenbank)'}" IsChecked="{Binding CompareChecksums}" />
+          <CheckBox a:Help.Text="{d:T 'Stimmt das Ergebnis mit dem anderer Leute überein, ist die Kopie so gut wie sicher fehlerfrei.'}" Content="{d:T 'Prüfsummen mit den Kopien anderer vergleichen (CUETools-Datenbank)'}" IsChecked="{Binding CompareChecksums}" />
           <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding CompareChecksums}"><TextBlock Text="{d:T 'Prüfsummen-Server'}" Classes="label" /><TextBox Text="{Binding ChecksumServer}" /></Grid>
           <CheckBox Content="{d:T 'Danach auswerfen'}" IsChecked="{Binding EjectWhenDone}" />
           <CheckBox Content="{d:T 'Ton bei Rückfragen und am Ende'}" IsChecked="{Binding PlaySound}" />
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Laufwerk, leer für alle'}" Classes="label" /><TextBox Text="{Binding Drive}" PlaceholderText="D:" /></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Lesemodus'}" Classes="label" />
+          <Grid a:Help.Text="{d:T 'Sicher dauert länger, findet aber Lesefehler, die du sonst erst beim Hören bemerkst.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Lesemodus'}" Classes="label" />
             <ComboBox x:Name="Mode"><ComboBoxItem Content="{d:T 'Schnell (einmal lesen)'}" /><ComboBoxItem Content="{d:T 'Sicher (zweimal lesen und vergleichen)'}" /></ComboBox></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Versuche bei Lesefehlern'}" Classes="label" /><NumericUpDown Value="{Binding ReadRetries}" Minimum="1" Maximum="100" /></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Geschwindigkeit, 0 für höchste'}" Classes="label" /><NumericUpDown Value="{Binding ReadSpeed}" Minimum="0" Maximum="72" /></Grid>
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Lesekorrektur in Samples'}" Classes="label" /><NumericUpDown Value="{Binding ReadOffsetSamples}" Minimum="-5880" Maximum="5880" /></Grid>
-          <TextBlock Classes="hint" Text="{d:T 'Die Lesekorrektur gleicht aus, dass jedes Laufwerksmodell um einige Samples versetzt liest. Bei 0 ist der Versatz unhörbar klein.'}" />
+          <Grid a:Help.Text="{d:T 'So oft liest das Laufwerk eine schwierige Stelle erneut. Mehr hilft bei Kratzern, dauert aber länger.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Versuche bei Lesefehlern'}" Classes="label" /><NumericUpDown Value="{Binding ReadRetries}" Minimum="1" Maximum="100" /></Grid>
+          <Grid a:Help.Text="{d:T 'Langsamer ist leiser und hilft oft bei zerkratzten CDs. Probier dafür 4 oder 8.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Geschwindigkeit, 0 für höchste'}" Classes="label" /><NumericUpDown Value="{Binding ReadSpeed}" Minimum="0" Maximum="72" /></Grid>
+          <Grid a:Help.Text="{d:T 'Die Lesekorrektur gleicht aus, dass jedes Laufwerksmodell um einige Samples versetzt liest. Bei 0 ist der Versatz unhörbar klein.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Lesekorrektur in Samples'}" Classes="label" /><NumericUpDown Value="{Binding ReadOffsetSamples}" Minimum="-5880" Maximum="5880" /></Grid>
         </StackPanel></ScrollViewer>
       </TabItem>
       <TabItem Header="{d:T 'Sicherung'}">
@@ -189,7 +187,7 @@
           <TextBlock Text="{d:T 'DVDs'}" FontWeight="SemiBold" />
           <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Der Reiter „DVD“ im Hauptfenster macht aus Film-DVDs MP4-Dateien und aus Daten-DVDs ISO-Dateien. Kopiergeschützte DVDs werden erkannt, aber nicht gesichert. Im Stapelbetrieb für CDs bleiben DVDs liegen.'}" />
           <TextBlock Text="{d:T 'Nummerierung'}" FontWeight="SemiBold" />
-          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Automatisch heißt: 01, 02 bei einer CD, 101, 201 bei mehreren. Der Umschalter oben im Hauptfenster gilt, bis du ihn änderst oder das Programm beendest.'}" />
+          <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'Automatisch heißt: 01, 02 bei einer CD. Bei mehreren gilt, was in den Einstellungen unter „Dateinamen“ steht. Der Umschalter oben im Hauptfenster gilt, bis du ihn änderst oder das Programm beendest.'}" />
           <TextBlock Text="{d:T 'Neu taggen und Kopie prüfen'}" FontWeight="SemiBold" />
           <SelectableTextBlock TextWrapping="Wrap" Text="{d:T '„Neu taggen“ öffnet einen Albumordner ohne CD. „Tags schreiben“ aktualisiert Tags und Dateinamen, „Kopie prüfen“ vergleicht die FLAC-Dateien mit den Kopien anderer Leute.'}" />
           <TextBlock Text="{d:T 'Woher die Daten kommen'}" FontWeight="SemiBold" />

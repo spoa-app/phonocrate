@@ -154,6 +154,8 @@ public sealed class MainModel : Observable
             (PhonoCrate.Core.Collection.Scan(root, database), separate ? PhonoCrate.Core.Collection.Scan(rips, database) : null);
         var search = Task.Run(() =>
         {
+            // Nur beim ersten Durchsuchen kann noch ein Album halb umbenannt sein, danach räumt der laufende Vorgang selbst auf.
+            if (!Renaming) try { _journal.Restore(); } catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { ErrorLog.Write(e); }
             var database = _database;
             try { return Search(database.Value); }
             // Zum Beispiel ein Laufwerk, das mittendrin verschwindet: ohne die Datei weiterarbeiten.
@@ -463,9 +465,11 @@ public sealed class MainModel : Observable
     public bool Busy
     {
         get => _busy;
-        private set { Set(ref _busy, value); Changed(nameof(CanEdit)); Changed(nameof(HasDisc)); Changed(nameof(CanRead)); }
+        private set { Set(ref _busy, value); Changed(nameof(CanEdit)); Changed(nameof(CanChange)); Changed(nameof(HasDisc)); Changed(nameof(CanRead)); }
     }
     public bool CanEdit => !_busy;
+    /// <summary>Dürfen sich Alben der Sammlung ändern? Beim Umbenennen im Hintergrund nicht, eine CD lesen geht dann trotzdem.</summary>
+    public bool CanChange => !_busy && !Renaming;
     /// <summary>Wird gerade eine DVD gelesen? Dann bleibt das Laufwerk in Ruhe.</summary>
     public Func<bool> DriveInUse { get; set; } = () => false;
     /// <summary>Wird aus dem Hintergrund abgefragt.</summary>
@@ -828,7 +832,7 @@ public sealed class MainModel : Observable
     /// <summary>Vergleicht ein gespeichertes Album mit den Kopien anderer Leute.</summary>
     public async Task CheckStoredAsync()
     {
-        if (_recordPath == null || Busy) return;
+        if (_recordPath == null || !CanChange) return;
         var path = _recordPath;
         try
         {
@@ -983,6 +987,7 @@ public sealed class MainModel : Observable
             ReleaseId = _selected?.ReleaseId, ReleaseGroupId = _selected?.ReleaseGroupId, Numbering = _storedNumbering ?? (Numbering)NumberingIndex, Source = _selected?.Source ?? T("von Hand eingetragen"),
             Tracks = Tracks.Select(t => new TrackInfo { Number = t.Number, OwnNumber = t.OwnNumber, Title = t.Title.Trim(), Artist = t.Artist.Trim(), RecordingId = t.RecordingId }).ToList(),
         };
+        if (_recordPath != null && Renaming) { Status = T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal."); return; }
         if (_recordPath != null) { await RetagAsync(_recordPath, album); return; }
         if (_drive == null) return;
         Busy = true;
@@ -1096,6 +1101,7 @@ public sealed class MainModel : Observable
                     var written = await Task.Run(() => Retagger.Write(c.Item.RecordPath, c.New, cover, settings, rename));
                     paths.AddRange(written);
                     log.AddRange(TagEdit.Changes(c.Item.Album, c.New).Select(f => (c.Item.Folder, f.Field, f.Old, f.New)));
+                    Follow(c.Item, written);
                     if (Path.GetDirectoryName(written[^1]) is { } now && now != c.Item.Folder) log.Add((c.Item.Folder, T("Ordner"), c.Item.Folder, now));
                     if (cover != null) log.Add((c.Item.Folder, T("Cover"), "", T("ersetzt")));
                     if (UpdateRework(() => Rework.AfterRetag(c.Item.RecordPath, written[^1], c.Item.Record.Toc, c.New)) is { Length: > 0 } problem) Status = problem.Trim();
@@ -1109,6 +1115,154 @@ public sealed class MainModel : Observable
         }
         finally { Busy = false; }
         return problems;
+    }
+
+    // ---- Nummerierung in der ganzen Sammlung angleichen ----
+
+    private readonly RenameJournal _journal = new(Path.Combine(SettingsFolder, "umbenennen.json"));
+    private bool _renaming;
+    /// <summary>Läuft im Hintergrund, in derselben Zeile wie das Sichern und nie gleichzeitig damit.</summary>
+    public bool Renaming { get => _renaming; private set { _renaming = value; Changed(nameof(CanChange)); } }
+
+    /// <summary>Alben mit mehreren CDs, die noch anders benannt sind als eingestellt.</summary>
+    public async Task<List<List<AlbumChange>>> FindUnnumberedAsync()
+    {
+        if ((await GetCollectionAsync()) is not { Offline: false } collection) return [];
+        var (items, settings) = (collection.Items.ToList(), Settings.ForCollection());
+        return await Task.Run(() => AlbumSets.Discs(items).Select(d => AlbumSets.Numbered(d, settings).Select(c => new AlbumChange(c.Item, c.Album)).ToList()).Where(c => c.Count > 0).ToList());
+    }
+
+    /// <summary>Benennt die Alben im Hintergrund um. Musik hören und CDs einlesen geht weiter.</summary>
+    /// <returns>Warum es nicht losgehen kann, sonst leer.</returns>
+    public async Task<string> StartRenamingAsync(IReadOnlyList<IReadOnlyList<AlbumChange>> albums)
+    {
+        if (!CanChange || Collection is not { Offline: false } || !await ClaimBackupAsync()) return T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal.");
+        Renaming = true;
+        _backupRun = RenameAsync([.. albums.Select(a => a.Select(c => c.Item.RecordPath).ToHashSet(StringComparer.OrdinalIgnoreCase))]);
+        return "";
+    }
+
+    private async Task RenameAsync(List<HashSet<string>> albums)
+    {
+        using var stop = _backupStop = new CancellationTokenSource();
+        var (settings, done, problems, log) = (Settings.ForCollection(), 0, new List<string>(), new List<(string, string, string, string)>());
+        var root = settings.EffectiveTargetFolder;
+        var end = "";
+        try
+        {
+            if (await Task.Run(_journal.Restore) is { } restored) await UpdateCollectionAsync(restored);
+            for (var n = 0; n < albums.Count && end == ""; n++)
+            {
+                // Abgebrochen wird nur zwischen zwei Alben, damit keine CD eines Albums anders heißt als die übrigen.
+                if (stop.IsCancellationRequested) { end = T("Umbenennen abgebrochen. Fertige Alben bleiben so, die übrigen sind unverändert."); break; }
+                // Seit der Vorschau kann sich etwas geändert haben.
+                var discs = Collection!.Items.Where(i => albums[n].Contains(i.RecordPath)).OrderBy(i => i.Album.DiscNumber).ToList();
+                if (discs.Count == 0) continue;
+                (BackupRunning, BackupNeedsLook, BackupText) = (true, false, T($"Dateien werden umbenannt, {n * 100 / albums.Count} %: {discs[0].Album.Artist} – {discs[0].Album.Title}"));
+                foreach (var (item, album) in await Task.Run(() => AlbumSets.Numbered(discs, settings)))
+                {
+                    try
+                    {
+                        var written = await Task.Run(() => Retagger.Write(item.RecordPath, album, null, settings, true, _journal));
+                        if (Follow(item, written) is { Count: > 0 } moved) await WithPlaylistsAsync(p => p.Renamed(moved));
+                        if (Path.GetDirectoryName(written[^1]) is { } now && now != item.Folder) log.Add((item.Folder, T("Ordner"), item.Folder, now));
+                        UpdateRework(() => Rework.AfterRetag(item.RecordPath, written[^1], item.Record.Toc, album));
+                        await UpdateCollectionAsync([.. written.Append(item.RecordPath).Distinct(StringComparer.OrdinalIgnoreCase)]);
+                        // Das Hauptfenster würde sonst unter dem alten Pfad weiterarbeiten.
+                        if (!Busy && item.RecordPath.Equals(_recordPath, StringComparison.OrdinalIgnoreCase)) { Clear(); Status = IdleText(); }
+                        done++;
+                    }
+                    catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
+                    {
+                        problems.Add($"{album.Artist} – {album.Title}, CD {album.DiscNumber}: {e.Message}");
+                        ErrorLog.Write(e);
+                        // Ohne Laufwerk scheitert auch alles Weitere.
+                        if (await Task.Run(() => Folders.Reachable(root) && Directory.Exists(root))) break;
+                        end = T("Die Sammlung ist nicht mehr erreichbar. Das Umbenennen wurde angehalten. Sobald sie wieder da ist, geht es in der Sammlung über „Weitere Aktionen“ weiter.");
+                        break;
+                    }
+                }
+            }
+            if (log.Count > 0 && Directory.Exists(root)) await Task.Run(() => TagEdit.WriteLog(root, log));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { ErrorLog.Write(e); problems.Add(e.Message); }
+        finally
+        {
+            (_backupStop, _backupInUse, Renaming) = (null, false, false);
+            BackupRunning = false;
+            BackupText = (end != "" ? end + " " : "") + T($"Umbenannte CDs: {done}.") + (problems.Count > 0 ? " " + T($"Nicht möglich: {problems.Count}, zum Beispiel {problems[0]}") : "");
+        }
+    }
+
+    /// <summary>Wohin Alben zuletzt umgezogen sind, von einer cd-info.json zur neuen. Damit bleibt in der Sammlung dasselbe Album markiert.</summary>
+    public Dictionary<string, string> Moved { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Was in der Warteschlange steht, soll nach dem Umbenennen nicht fehlen.</summary>
+    /// <returns>Alle umgezogenen Musikdateien, alt zu neu.</returns>
+    private Dictionary<string, string> Follow(CollectionItem before, IReadOnlyList<string> written)
+    {
+        if (written[^1] != before.RecordPath) Moved[before.RecordPath] = written[^1];
+        var moved = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        static Dictionary<(int, string), string> Files(AlbumRecord r, string folder) => r.Tracks.SelectMany(t => t.Files.Select(f => (Key: (t.Number, Path.GetExtension(f).ToLowerInvariant()), Path: Path.GetFullPath(Path.Combine(folder, Path.GetFileName(f)))))).DistinctBy(f => f.Key).ToDictionary(f => f.Key, f => f.Path);
+        try
+        {
+            var old = Files(before.Record, before.Folder);
+            foreach (var path in written)
+                foreach (var (key, file) in Files(AlbumRecord.Load(path), Path.GetDirectoryName(path)!))
+                    if (old.TryGetValue(key, out var was) && was != file) moved[was] = file;
+            if (moved.Count > 0) _player?.Renamed(moved);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException) { }
+        return moved;
+    }
+
+    /// <summary>Legt getrennt gespeicherte Teile einer CD zusammen und schreibt einheitliche Tags. Dateien und Ordner behalten ihre Namen.</summary>
+    /// <returns>Was nicht ging, sonst leer.</returns>
+    public async Task<string> JoinAsync(IReadOnlyList<CollectionItem> parts)
+    {
+        Busy = true;
+        var settings = Settings.ForCollection();
+        try
+        {
+            var path = await Task.Run(() => AlbumSets.Join([.. parts.Select(p => p.RecordPath)]));
+            foreach (var p in parts.Where(p => p.RecordPath != path)) Moved[p.RecordPath] = path;
+            var problem = "";
+            try
+            {
+                await Task.Run(() =>
+                {
+                    Retagger.Write(path, AlbumRecord.Load(path).Album, null, settings, false);
+                    TagEdit.WriteLog(settings.EffectiveTargetFolder, parts.Skip(1).Select(p => (p.Folder, T("Zusammenführen"), Path.GetFileName(p.RecordPath), Path.GetFileName(path))));
+                });
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException) { problem = e.Message; }
+            await UpdateCollectionAsync([.. parts.Select(p => p.RecordPath)]);
+            if (_recordPath != null && parts.Any(p => p.RecordPath.Equals(_recordPath, StringComparison.OrdinalIgnoreCase))) { Clear(); Status = IdleText(); }
+            return problem;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException) { return e.Message; }
+        finally { Busy = false; }
+    }
+
+    /// <summary>Schreibt das Cover nur in ein Lied, für Einzeltitel, die nichts Gemeinsames haben.</summary>
+    /// <returns>Was nicht ging, sonst leer.</returns>
+    public async Task<string> SetSongCoverAsync(CollectionItem item, int number, Cover cover)
+    {
+        Busy = true;
+        var settings = Settings.ForCollection();
+        try
+        {
+            await Task.Run(() =>
+            {
+                var track = item.Album.Tracks.First(t => t.Number == number);
+                foreach (var file in item.Record.Tracks.Where(t => t.Number == number).SelectMany(t => t.Files).Select(f => Path.Combine(item.Folder, Path.GetFileName(f))).Where(File.Exists))
+                    Tagger.Write(file, Path.GetExtension(file).ToLowerInvariant(), item.Album, track, cover, settings, null);
+            });
+            await UpdateCollectionAsync(item.RecordPath);
+            return "";
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException) { return e.Message; }
+        finally { Busy = false; }
     }
 
     /// <summary>Stellt um, ob ein Lied auf zwei Alben als doppelt gilt, auch für die Prüfung in der Sammlung.</summary>

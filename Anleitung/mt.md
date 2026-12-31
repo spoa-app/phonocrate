@@ -1,4 +1,4 @@
-# PhonoCrate 0.33.1
+# PhonoCrate 0.34.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -85,6 +85,12 @@ Jekk il-fowlder tal-kollezzjoni ma jistax jintlaħaq, pereżempju għax in-NAS m
 
 **Fowlder:** Mal-album magħżul jidher il-fowlder fejn jinsabu l-fajls. Klikk tiftħu.
 
+**L-albums b'diversi CDs** jidhru fil-lista bħala album wieħed, bis-CDs separati fuq il-lemin. Jekk il-fajls għandhom ismijiet differenti mill-issettjar, buttuna ħdejn l-album tibdilhom, wara previżjoni. Għall-kollezzjoni kollha uża **Qabbel in-numri** taħt **Aktar azzjonijiet**. Il-bdil isir fl-isfond, u tista' tkompli tisma' l-mużika u taqra CDs. Tista' twaqqfu: l-albums lesti jibqgħu hekk, l-oħrajn ma jinbidlux. Jekk id-drajv jisparixxi f'nofs ix-xogħol, il-programm iġib lura l-album li kien beda meta jerġa' jinfetaħ. Il-playlists jimxu miegħu.
+
+**CDs maqsuma:** jekk it-traċċi ta' CD qegħdin fil-kollezzjoni bħala żewġ albums, pereżempju 1 sa 14 u 15 sa 17, **Għaqqad** jerġa' jagħmilhom wieħed. Jekk is-CDs ta' album għandhom titli ftit differenti, **Għaqqad it-titli tal-album** iġibhom l-istess.
+
+**Qoxra kbira:** klikk fuq il-qoxra turiha kbira, b'link biex tfittex l-album fuq l-internet. Għal traċċi waħidhom, **Fittex qoxra** jgħodd għal kanzunetta waħda.
+
 **Żid il-qxur neqsin:** Il-qoxra tiġi ssejvjata f'kull fowlder ta' album bħala `cover.jpg` u `folder.jpg`, għax il-plejers ifittxu ismijiet differenti. Il-buttuna żżid il-fajls neqsin fl-albums qodma u ma tibdilx dawk li hemm. L-ismijiet tagħżilhom taħt Issettjar, Qxur. Jekk stampa mniżżla tkun akbar minn 600 KB, il-programm jieħu waħdu l-verżjoni iżgħar.
 
 **CDs doppji:** Jekk iddaħħal CD li diġà huwa ssejvjat kompletament, tisma' ħoss ta' twissija u l-programm jgħidlek fejn jinsab. Ma jerġax jinqara. Jekk trid taqrah xorta waħda, agħżel “Ikteb fuqu” għal “Jekk il-fajl diġà jeżisti” fl-issettjar.
@@ -96,7 +102,7 @@ Jekk il-fowlder tal-kollezzjoni ma jistax jintlaħaq, pereżempju għax in-NAS m
 - **Mexxi:** Il-verżjoni tmur f'fowlder li tagħżel int barra mill-kollezzjoni.
 - **Tħassir:** Il-fajls imorru fir-Recycle Bin. Fuq USB sticks jintilfu għal dejjem. Fuq drives tan-netwerk jistgħu jintilfu għal dejjem, sakemm in-NAS ma jkollux Recycle Bin tiegħu.
 
-**Verżjonijiet:** Jekk album ikun issejvjat aktar minn darba, **Qabbel il-verżjonijiet** ħdejh jiftaħ il-verżjonijiet tiegħu biss. **Aċċetta r-rakkomandazzjoni** iżomm il-verżjoni rakkomandata u jimmarka l-oħrajn biex jiġu rranġati: imorru fir-Recycle Bin, jew jitmexxew fejn ma jkunx hemm. **Irranġa** biss iwettaq dan, wara li jistaqsik. Taħt hemm it-traċċi tal-verżjonijiet ħdejn xulxin, kif jinsabu tassew fil-fowlders, bit-tul u l-kwalità. Id-differenzi u t-traċċi neqsin huma b'tipa grassa. Fil-lista tad-doppji kollha, turihom **Qabbel it-traċċi**.
+**Verżjonijiet:** Jekk album ikun issejvjat aktar minn darba, **Qabbel il-verżjonijiet** ħdejh jiftaħ il-verżjonijiet tiegħu biss. **Aċċetta r-rakkomandazzjoni** iżomm il-verżjoni rakkomandata u jimmarka l-oħrajn biex jiġu rranġati: imorru fir-Recycle Bin, jew jitmexxew fejn ma jkunx hemm. **Irranġa** biss iwettaq dan, wara li jistaqsik. Taħt hemm it-traċċi tal-verżjonijiet ħdejn xulxin, kif jinsabu tassew fil-fowlders, bit-tul u l-kwalità. Id-differenzi u t-traċċi neqsin huma b'tipa grassa. Fil-lista tad-doppji kollha, turihom **Qabbel it-traċċi**. Dak li jaqbel l-aħjar huwa aħdar ċar u għandu marka.
 
 Kanzunetta li tinsab f'album u f'best-of ma tgħoddx bħala doppja. Biex tara wkoll kanzunetti bħal dawn, immarka **Uri wkoll kanzunetti li jinsabu f'aktar minn album wieħed, pereżempju f'best-of**. Jekk tħassar waħda, dak l-album ma jibqax komplut; il-programm iwissik. Dak li sar jinkiteb taħt `PhonoCrate-Protokolle`.
 
@@ -232,7 +238,7 @@ Iżomm aġġornata kopja tal-kollezzjoni kollha fuq diska oħra. Issibu fit-tieq
 2. Il-programm iqabbel u juri x'inhu ġdid, x'inbidel u x'sparixxa.
 3. **Agħmel backup issa** jittrasferixxi dawn il-fajls biss u jerġa' jaqra kull kopja biex jivverifikaha.
 
-Ma jitħassar xejn: fajls mibdula u li sparixxew imorru fil-fowlder `Alte Fassungen` tal-backup, skont id-data. Tista' tbattlu bl-idejn meta jonqos l-ispazju.
+Ma jitħassar xejn: fajls mibdula u li sparixxew imorru fil-fowlder `Alte Fassungen` tal-backup, skont id-data. Tista' tbattlu bl-idejn meta jonqos l-ispazju. Jekk tibdel biss l-ismijiet tal-fajls, il-programm ibiddel ukoll l-ismijiet tal-kopji minflok jerġa' jittrasferihom.
 
 Backup ikkanċellat ikompli minn hemm id-darba li jmiss. Jekk il-kollezzjoni ma tistax tintlaħaq jew tkun vojta, ma jiġri xejn. Jekk ikun hemm għadd kbir ta' fajls neqsin, il-programm iwissik qabel il-backup.
 
@@ -273,7 +279,7 @@ B'**Erġa' ttaggja** tagħżel fowlder ta' album. Il-programm jerġa' jfittex, a
 
 ## Issettjar
 
-Kollox jinsab fit-tieqa **Issettjar**. L-issettjar jiġi ssejvjat f'`%APPDATA%\PhonoCrate\einstellungen.json`. Jekk ħdejn l-EXE jkun hemm `einstellungen.json`, jgħodd dak.
+Kollox jinsab fit-tieqa **Issettjar**. L-issettjar jiġi ssejvjat f'`%APPDATA%\PhonoCrate\einstellungen.json`. Jekk ħdejn l-EXE jkun hemm `einstellungen.json`, jgħodd dak. Klikk fuq il-punt interrogattiv ħdejn issettjar tispjegah fil-qosor.
 
 Kodiċijiet għall-fowlders u l-ismijiet tal-fajls:
 
@@ -291,7 +297,7 @@ Kodiċijiet għall-fowlders u l-ismijiet tal-fajls:
 
 Slash tifred il-fowlders. Għal fowlder separat għal kull format, uża pereżempju `{format}/{albumkuenstler}/{album} ({jahr})`.
 
-Albums b'diversi CDs jinsabu f'fowlder wieħed, u `{cdnr}` ipoġġi n-numru tas-CD quddiem: 101, 102, 201, 202. Albums b'CD wieħed iżommu 01, 02. `{nr}` diġà jinsab f'`{cdnr}`. Bis-selettur **Numri** fuq fit-tieqa prinċipali tagħżel 01 jew 101 bl-idejn, anke qabel ma ddaħħal is-CD. Jgħodd sakemm tibdlu jew tagħlaq il-programm. Jekk tippreferi sottofowlders “CD 1” u “CD 2”, żid `/{cdordner}` mal-fowlder u uża `{nr}` fl-isem tal-fajl.
+Taħt **Ismijiet**, **Albums b’iktar minn CD waħda**, tagħżel jekk is-CDs kollha jkunux f'fowlder wieħed jew kull wieħed f'tiegħu. F'fowlder wieħed, `{cdnr}` ipoġġi n-numru tas-CD quddiem: 101, 102, 201, 202. B'fowlders “CD 1” u “CD 2”, kull CD jibda minn 01. Meta tibdel, il-programm jistaqsi jekk għandux jadatta l-albums eżistenti. Albums b'CD wieħed iżommu 01, 02. `{nr}` diġà jinsab f'`{cdnr}`. Bis-selettur **Numri** fuq fit-tieqa prinċipali tagħżel 01 jew 101 bl-idejn, anke qabel ma ddaħħal is-CD. Jgħodd sakemm tibdlu jew tagħlaq il-programm.
 
 DVDs bonus ma jingħaddux. Jekk in-numru tas-CD ikun nieqes mid-dejta, iktbu fit-tieqa prinċipali.
 

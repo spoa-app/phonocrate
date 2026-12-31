@@ -38,6 +38,7 @@ public static class Dragging
     {
         Point? pressed = null;
         List<object>? before = null;
+        object? one = null;
         DragLoad? carried = null;
         DropPlace? place = null;
 
@@ -54,7 +55,7 @@ public static class Dragging
             if (!e.GetCurrentPoint(list).Properties.IsLeftButtonPressed || (e.Source as Visual)?.FindAncestorOfType<ListBoxItem>(true) is not { } row) return;
             pressed = e.GetPosition(list);
             // Der Klick auf eine von mehreren markierten Zeilen hebt die übrigen auf. Zum Ziehen gelten sie weiter.
-            if (e.KeyModifiers == KeyModifiers.None && row.IsSelected && list.Chosen() is { Count: > 1 } several) before = several;
+            if (e.KeyModifiers == KeyModifiers.None && row.IsSelected && list.Chosen() is { Count: > 1 } several) (before, one) = (several, row.Content);
         }, RoutingStrategies.Tunnel, true);
         list.AddHandler(InputElement.PointerMovedEvent, (_, e) =>
         {
@@ -77,7 +78,10 @@ public static class Dragging
         list.AddHandler(InputElement.PointerReleasedEvent, (_, e) =>
         {
             var (what, target) = (carried, carried == null ? (null, default) : Find(list, e.GetPosition(list), carried));
+            var back = target.Place == null && before != null ? one : null;
             End();
+            // Nirgends abgelegt: Dann war es ein Klick mit unruhiger Hand, und nur diese Zeile gilt.
+            if (back != null) list.Choose([back]);
             if (what != null) target.Place?.Drop(what, target.Point);
         }, RoutingStrategies.Tunnel, true);
         list.AddHandler(InputElement.PointerCaptureLostEvent, (_, _) => End(), RoutingStrategies.Tunnel | RoutingStrategies.Bubble, true);

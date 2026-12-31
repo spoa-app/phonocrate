@@ -42,7 +42,7 @@ public static class Duplicates
         var sets = new Sets<CollectionItem>(items);
         foreach (var group in items.Where(i => i.Record.MusicBrainzDiscId != "").GroupBy(i => i.Record.MusicBrainzDiscId)
                      .Concat(items.Where(i => !i.Album.IsUnknown && !Importer.IsLoose(i.Album.Title)).GroupBy(i => $"{Spellings.Key(i.Album.Artist)}\n{ImportAlbum.Key(CollectionDatabase.Fold(i.Album.Title))}\n{i.Album.DiscNumber}")))
-            sets.Join([.. group], (a, b) => a.Formats.Overlaps(b.Formats));
+            sets.Join([.. group], (a, b) => a.Formats.Overlaps(b.Formats) && !AlbumSets.AreParts(a, b));
         return sets.Groups();
     }
 

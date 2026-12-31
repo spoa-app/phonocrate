@@ -170,7 +170,7 @@ public sealed class BackupWindow : Window
         int Count(BackupAction a) => p.Steps.Count(s => s.Action == a);
         var last = p.Last is { } l ? T($" Zuletzt vollständig übertragen am {l:dd.MM.yyyy} um {l:HH:mm}.") : "";
         if (p.Steps.Count == 0) return T($"Alles auf dem neuesten Stand, {p.Unchanged} Dateien.{last}");
-        return T($"Neu: {Count(BackupAction.New)}, geändert: {Count(BackupAction.Changed)}, entfallen: {Count(BackupAction.Removed)}, zu kopieren: {(p.BytesToCopy < 1e9 ? T($"{p.BytesToCopy / 1e6:0} MB") : T($"{p.BytesToCopy / 1e9:0.0} GB"))}.{last}");
+        return T($"Neu: {Count(BackupAction.New)}, geändert: {Count(BackupAction.Changed)}, entfallen: {Count(BackupAction.Removed)}, zu kopieren: {(p.BytesToCopy < 1e9 ? T($"{p.BytesToCopy / 1e6:0} MB") : T($"{p.BytesToCopy / 1e9:0.0} GB"))}.{(Count(BackupAction.Renamed) is > 0 and var renamed ? T($" Umbenannt: {renamed}.") : "")}{last}");
     }
 
     private Task RunAsync() => WorkAsync(T("Die Übertragung beginnt …"), false, async (progress, ct) =>
@@ -210,6 +210,7 @@ public sealed class BackupWindow : Window
         var text = s.Error != "" ? s.Error : s.Action switch
         {
             BackupAction.New => T("neu"),
+            BackupAction.Renamed => T("umbenannt"),
             BackupAction.Changed => _player ? T("geändert, wird ersetzt") : T("geändert, die alte Fassung bleibt erhalten"),
             _ => _player ? T("entfallen, die Kopie wird vom Player entfernt") : T($"nicht mehr in der Sammlung, kommt in den Ordner „{Backup.OldFolder}“"),
         };

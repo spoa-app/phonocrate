@@ -24,6 +24,8 @@ public partial class SettingsWindow : Window
         DataContext = settings;
         InitializeComponent();
         Zugang.Beschrifte(this);
+        Help.AddButtons(this);
+        Look.Size(this, Width, Height);
         TargetBox.PlaceholderText = new Settings().EffectiveTargetFolder;
         DatabaseBox.PlaceholderText = Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath));
         _databaseFolder = settings.DatabaseFolder;
@@ -37,6 +39,7 @@ public partial class SettingsWindow : Window
         PlaceholderText.Text = string.Join('\n', NameTemplate.Placeholders.Select(p => $"{{{p.Name}}}  {p.Meaning}"));
         foreach (var box in new[] { FolderPattern, FilePattern, CompilationPattern, Replacement }) box.TextChanged += (_, _) => ShowPreview();
         Spaces.IsCheckedChanged += (_, _) => ShowPreview();
+        Discs.SelectionChanged += (_, _) => ShowPreview();
         Rhythm.SelectionChanged += (_, _) => HourRow.IsVisible = Rhythm.SelectedIndex > (int)BackupRhythm.OnConnect;
         AreaBox.SelectionChanged += (_, _) => ShowArea();
         ShowChoices();
@@ -198,6 +201,7 @@ public partial class SettingsWindow : Window
         Id3.SelectedIndex = _settings.Id3Version - 3;
         Size.SelectedIndex = Array.IndexOf(Sizes, _settings.CoverSize);
         Mode.SelectedIndex = (int)_settings.ReadMode;
+        Discs.SelectedIndex = _settings.DiscFolders ? 1 : 0;
         ShowAreas();
         ShowPreview();
     }
@@ -357,6 +361,7 @@ public partial class SettingsWindow : Window
         _settings.Id3Version = Id3.SelectedIndex + 3;
         _settings.CoverSize = Sizes[Size.SelectedIndex];
         _settings.ReadMode = (ReadMode)Mode.SelectedIndex;
+        _settings.DiscFolders = Discs.SelectedIndex == 1;
         Close(_settings);
     }
 
@@ -367,7 +372,7 @@ public partial class SettingsWindow : Window
         var s = new Settings
         {
             FolderPattern = FolderPattern.Text ?? "", FilePattern = FilePattern.Text ?? "", CompilationFilePattern = CompilationPattern.Text ?? "",
-            InvalidCharReplacement = Replacement.Text ?? "", ReplaceSpaces = Spaces.IsChecked == true,
+            InvalidCharReplacement = Replacement.Text ?? "", ReplaceSpaces = Spaces.IsChecked == true, DiscFolders = Discs.SelectedIndex == 1,
             AreaList = [.. _areas.Select(a => a.Area)],
         };
         var normal = new AlbumInfo

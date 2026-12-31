@@ -41,6 +41,8 @@ public sealed class Settings
     public string FolderPattern { get; set; } = "{albumkuenstler}/{album} ({jahr})";
     public string FilePattern { get; set; } = "{cdnr} - {titel}";
     public string CompilationFilePattern { get; set; } = "{cdnr} - {kuenstler} - {titel}";
+    /// <summary>Alben mit mehreren CDs: ein Unterordner je CD mit 01, 02 statt eines Ordners mit 101, 201.</summary>
+    public bool DiscFolders { get; set; }
     /// <summary>Die Bereiche neben der Musik in ihrer Reihenfolge, auf Wunsch mit eigenen Ordnern und Namen.</summary>
     public List<AreaSettings> AreaList { get; set; } = [];
     /// <summary>Bis 0.27.0 standen hier die Ordner der Bereiche.</summary>

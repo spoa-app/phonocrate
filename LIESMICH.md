@@ -1,4 +1,4 @@
-# PhonoCrate 0.33.1
+# PhonoCrate 0.34.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -85,6 +85,12 @@ Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt d
 
 **Ordner:** Beim gewählten Album steht der Ordner, in dem die Dateien liegen. Ein Klick darauf öffnet ihn.
 
+**Alben mit mehreren CDs** stehen in der Liste als ein Album, rechts sind die CDs getrennt. Heißen die Dateien anders als eingestellt, benennt ein Knopf am Album sie um, nach einer Vorschau. Für die ganze Sammlung geht das mit **Nummerierung angleichen** unter **Weitere Aktionen**. Das Umbenennen läuft im Hintergrund, Musik hören und CDs einlesen geht weiter. Du kannst es abbrechen: Fertige Alben bleiben so, die übrigen sind unverändert. Verschwindet mittendrin das Laufwerk, stellt das Programm das angefangene Album beim nächsten Start wieder her. Wiedergabelisten ziehen mit.
+
+**Geteilte CDs:** Liegen die Titel einer CD als zwei Alben in der Sammlung, etwa 1 bis 14 und 15 bis 17, macht **Zusammenführen** daraus wieder eines. Heißen die CDs eines Albums leicht verschieden, gleicht **Albumtitel angleichen** sie an.
+
+**Großes Cover:** Ein Klick auf das Cover zeigt es groß, mit einem Link zur Suche nach dem Album im Internet. Bei Einzeltiteln gilt **Cover suchen** für ein Lied.
+
 **Cover ergänzen:** Das Cover liegt in jedem Albumordner als `cover.jpg` und `folder.jpg`, weil Player unterschiedliche Namen suchen. Der Knopf ergänzt fehlende Dateien bei älteren Alben und ändert keine vorhandenen. Die Namen stellst du unter Einstellungen, Cover, ein. Ist ein heruntergeladenes Bild größer als 600 KB, nimmt das Programm von selbst die kleinere Fassung.
 
 **Doppelte CDs:** Legst du eine CD ein, die schon vollständig gespeichert ist, kommt ein Warnton, und das Programm sagt dir, wo sie liegt. Sie wird nicht noch einmal gelesen. Willst du sie trotzdem neu einlesen, stell in den Einstellungen „Datei schon vorhanden“ auf „Überschreiben“.
@@ -96,7 +102,7 @@ Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt d
 - **Verschieben:** Die Fassung kommt in einen Ordner deiner Wahl außerhalb der Sammlung.
 - **Löschen:** Die Dateien kommen in den Papierkorb. Auf USB-Sticks sind sie endgültig weg. Auf Netzlaufwerken sind sie möglicherweise endgültig weg, außer das NAS hat einen eigenen Papierkorb.
 
-**Fassungen:** Steht bei einem Album „Mehrfach vorhanden“, öffnet **Fassungen vergleichen** daneben nur dessen Fassungen. **Empfehlung übernehmen** behält die empfohlene Fassung und wählt die anderen zum Aufräumen aus: Sie kommen in den Papierkorb, oder sie ziehen um, wo es keinen gibt. Erst **Aufräumen** führt es aus, nach einer Rückfrage. Darunter stehen die Titel der Fassungen nebeneinander, so wie sie wirklich in den Ordnern liegen, mit Länge und Qualität. Unterschiede und fehlende Titel sind fett. In der Liste aller Doppelten zeigt sie **Titel vergleichen**.
+**Fassungen:** Steht bei einem Album „Mehrfach vorhanden“, öffnet **Fassungen vergleichen** daneben nur dessen Fassungen. **Empfehlung übernehmen** behält die empfohlene Fassung und wählt die anderen zum Aufräumen aus: Sie kommen in den Papierkorb, oder sie ziehen um, wo es keinen gibt. Erst **Aufräumen** führt es aus, nach einer Rückfrage. Darunter stehen die Titel der Fassungen nebeneinander, so wie sie wirklich in den Ordnern liegen, mit Länge und Qualität. Unterschiede und fehlende Titel sind fett. In der Liste aller Doppelten zeigt sie **Titel vergleichen**. Was am besten passt, ist leicht grün und trägt einen Haken.
 
 Ein Lied, das auf einem Album und auf einem Best-of liegt, gilt nicht als doppelt. Willst du auch solche Lieder sehen, setz den Haken bei **Auch Lieder zeigen, die auf mehreren Alben liegen, etwa auf einem Best-of**. Löschst du dort eines, ist das Album danach nicht mehr vollständig; das Programm weist darauf hin. Was geschehen ist, steht unter `PhonoCrate-Protokolle`.
 
@@ -232,7 +238,7 @@ Hält eine Kopie der ganzen Sammlung auf einer anderen Festplatte aktuell. Du fi
 2. Das Programm vergleicht und zeigt, was neu, geändert oder entfallen ist.
 3. **Jetzt sichern** überträgt nur diese Dateien und liest jede Kopie zur Kontrolle zurück.
 
-Gelöscht wird nichts: Ersetzte und entfallene Dateien kommen in der Sicherung in den Ordner `Alte Fassungen`, nach Datum sortiert. Den kannst du von Hand leeren, wenn der Platz knapp wird.
+Gelöscht wird nichts: Ersetzte und entfallene Dateien kommen in der Sicherung in den Ordner `Alte Fassungen`, nach Datum sortiert. Den kannst du von Hand leeren, wenn der Platz knapp wird. Benennst du Dateien nur um, benennt das Programm auch die Kopien um, statt sie noch einmal zu übertragen.
 
 Eine abgebrochene Sicherung macht beim nächsten Mal dort weiter. Ist die Sammlung nicht erreichbar oder leer, passiert nichts. Fehlen auffällig viele Dateien, warnt das Programm vor dem Sichern.
 
@@ -273,7 +279,7 @@ Mit **Neu taggen** wählst du einen Albumordner. Das Programm sucht erneut, auch
 
 ## Einstellungen
 
-Alle Einstellungen stehen im Fenster **Einstellungen**. Gespeichert werden sie in `%APPDATA%\PhonoCrate\einstellungen.json`. Liegt eine `einstellungen.json` neben der EXE, gilt stattdessen diese.
+Alle Einstellungen stehen im Fenster **Einstellungen**. Gespeichert werden sie in `%APPDATA%\PhonoCrate\einstellungen.json`. Liegt eine `einstellungen.json` neben der EXE, gilt stattdessen diese. Ein Klick auf das Fragezeichen neben einer Einstellung erklärt sie kurz.
 
 Platzhalter für Ordner und Dateinamen:
 
@@ -291,7 +297,7 @@ Platzhalter für Ordner und Dateinamen:
 
 Ein Schrägstrich trennt Ordner. Für getrennte Ordner je Format zum Beispiel `{format}/{albumkuenstler}/{album} ({jahr})`.
 
-Bei Alben mit mehreren CDs liegt alles in einem Ordner, und `{cdnr}` stellt die CD-Nummer voran: 101, 102, 201, 202. Alben mit einer CD behalten 01, 02. `{nr}` ist in `{cdnr}` schon enthalten. Mit dem Umschalter **Nummerierung** oben im Hauptfenster legst du 01 oder 101 von Hand fest, auch vor dem Einlegen. Er gilt, bis du ihn änderst oder das Programm beendest. Wer lieber Unterordner „CD 1“ und „CD 2“ hat, hängt `/{cdordner}` an den Ordner an und nimmt `{nr}` im Dateinamen.
+Unter **Dateinamen**, **Alben mit mehreren CDs**, wählst du, ob alle CDs in einem Ordner liegen oder jede in einem eigenen. In einem Ordner stellt `{cdnr}` die CD-Nummer voran: 101, 102, 201, 202. Mit eigenen Ordnern „CD 1“ und „CD 2“ beginnt jede CD bei 01. Schaltest du um, fragt das Programm, ob es vorhandene Alben anpassen soll. Alben mit einer CD behalten 01, 02. `{nr}` ist in `{cdnr}` schon enthalten. Mit dem Umschalter **Nummerierung** oben im Hauptfenster legst du 01 oder 101 von Hand fest, auch vor dem Einlegen. Er gilt, bis du ihn änderst oder das Programm beendest.
 
 Bonus-DVDs zählen nicht mit. Fehlt die CD-Nummer in den Titeldaten, trag sie im Hauptfenster bei „CD … von …“ ein.
 

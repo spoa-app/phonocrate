@@ -49,6 +49,26 @@ public class BackupTests
     }
 
     [Fact]
+    public void UmbenanntesWirdNichtNeuKopiert()
+    {
+        for (var i = 1; i <= 30; i++) Write($"A/{100 + i}.flac", $"Lied {i:00}");
+        RunOnce();
+        Directory.CreateDirectory(Path.Combine(Source, "A/CD 1"));
+        for (var i = 1; i <= 30; i++) File.Move(Path.Combine(Source, $"A/{100 + i}.flac"), Path.Combine(Source, $"A/CD 1/{i:00}.flac"));
+        // Gleich groß und gleich alt, aber anderer Inhalt.
+        var time = File.GetLastWriteTimeUtc(Path.Combine(Source, "A/CD 1/30.flac"));
+        File.WriteAllText(Path.Combine(Source, "A/CD 1/30.flac"), "Lied XX");
+        File.SetLastWriteTimeUtc(Path.Combine(Source, "A/CD 1/30.flac"), time);
+        var plan = RunOnce();
+        // Kein Hinweis auf 30 fehlende Dateien, denn es fehlt keine.
+        Assert.Equal((30, 30, 0L, ""), (plan.Steps.Count, plan.Steps.Count(s => s.Action == BackupAction.Renamed), plan.BytesToCopy, plan.Warning));
+        Assert.Equal(["A/130.flac"], Old());
+        for (var i = 1; i <= 30; i++) Assert.Equal(File.ReadAllText(Path.Combine(Source, $"A/CD 1/{i:00}.flac")), File.ReadAllText(Path.Combine(Target, $"A/CD 1/{i:00}.flac")));
+        Assert.Empty(Create().Scan().Steps);
+        Assert.Empty(Create().Verify().Bad);
+    }
+
+    [Fact]
     public void SicherungAusDerZeitAlsCdRipperLäuftWeiter()
     {
         Write("a/1.flac", "1111");

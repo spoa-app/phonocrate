@@ -11,7 +11,8 @@ namespace PhonoCrate.App;
 
 /// <summary>Ein Titel des gezeigten Albums.</summary>
 /// <param name="Play">Null, wenn die Datei fehlt.</param>
-public sealed record AlbumTrack(CollectionItem Item, TrackInfo Track, PlayItem? Play);
+/// <param name="Heading">Steht über dem ersten Titel jeder CD, wenn das Album mehrere hat.</param>
+public sealed record AlbumTrack(CollectionItem Item, TrackInfo Track, PlayItem? Play, string Heading = "");
 
 /// <summary>Zeichen für das laufende Stück, steht an Stelle von etwas anderem.</summary>
 internal static class Running
@@ -29,22 +30,22 @@ internal static class Running
 /// <summary>Zeile in der Liste der Alben: kleines Cover, Name, und ob daraus gerade etwas läuft.</summary>
 internal sealed class AlbumLine : Grid
 {
-    private readonly string _folder;
+    private readonly HashSet<string> _folders;
     private readonly PathIcon _sign = Running.Sign();
 
-    public AlbumLine(CollectionItem item, Covers covers, Control text, string? running)
+    public AlbumLine(IReadOnlyList<CollectionItem> discs, Covers covers, Control text, string? running)
     {
-        _folder = Path.GetFullPath(item.Folder);
+        _folders = discs.Select(i => Path.GetFullPath(i.Folder)).ToHashSet(StringComparer.OrdinalIgnoreCase);
         (ColumnDefinitions, ColumnSpacing) = (new ColumnDefinitions("Auto,*,Auto"), 12);
         var cover = new CoverBox(covers, Covers.Small) { Edge = 44 };
-        cover.Show(item);
+        cover.Show(discs.FirstOrDefault(i => i.HasCover == true) ?? discs[0]);
         SetColumn(text, 1);
         SetColumn(_sign, 2);
         Children.AddRange([cover, text, _sign]);
         Mark(running);
     }
 
-    public void Mark(string? folder) => _sign.IsVisible = string.Equals(folder, _folder, StringComparison.OrdinalIgnoreCase);
+    public void Mark(string? folder) => _sign.IsVisible = folder != null && _folders.Contains(folder);
 }
 
 /// <summary>Das gewählte Album: großes Cover, Angaben und seine Titel.</summary>
@@ -59,8 +60,14 @@ public sealed class AlbumView : DockPanel
         public Line(AlbumTrack track, string? running)
         {
             _track = track;
-            var (item, t, play) = track;
-            ColumnDefinitions = new ColumnDefinitions("30,*,Auto");
+            var (item, t, play, heading) = track;
+            (ColumnDefinitions, RowDefinitions) = (new ColumnDefinitions("30,*,Auto"), new RowDefinitions("Auto,Auto"));
+            if (heading != "")
+            {
+                var head = new TextBlock { Text = heading, FontWeight = FontWeight.SemiBold, Margin = new Thickness(6, 0, 0, 10) };
+                SetColumnSpan(head, 3);
+                Children.Add(head);
+            }
             _number = new TextBlock { Text = $"{t.ShownNumber}", HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
             (_sign.HorizontalAlignment, _sign.Margin) = (HorizontalAlignment.Right, new Thickness(0, 0, 8, 0));
             _title = new TextBlock { Text = t.Title != "" ? t.Title : T($"Titel {t.ShownNumber:00}"), TextTrimming = TextTrimming.CharacterEllipsis };
@@ -72,7 +79,7 @@ public sealed class AlbumView : DockPanel
             var time = new TextBlock { Text = play is { Seconds: > 0 } ? PlayerBar.Time(play.Seconds) : "", Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
             SetColumn(middle, 1);
             SetColumn(time, 2);
-            Children.AddRange([_number, _sign, middle, time]);
+            foreach (var c in new Control[] { _number, _sign, middle, time }) { SetRow(c, 1); Children.Add(c); }
             ToolTip.SetTip(this, item.Qualities?.GetValueOrDefault(t.Number) is { } q ? $"{_title.Text}\n{T($"Qualität: {q.Description}")}" : _title.Text);
             Mark(running);
         }
@@ -99,10 +106,19 @@ public sealed class AlbumView : DockPanel
     private readonly Button _file = new() { Content = T("Bild vom PC wählen") };
     private readonly Button _compare = new() { Content = T("Fassungen vergleichen") };
     private readonly Button _spelling = new() { Content = T("Schreibweisen angleichen") };
+    private readonly Button _join = new() { Content = T("Zusammenführen") };
+    private readonly Button _renumber = new();
+    private readonly Button _unselect = new() { Content = T("Auswahl aufheben"), IsVisible = false };
+    private readonly Button _titles = new() { Content = T("Albumtitel angleichen") };
+    /// <summary>Das Cover lässt sich anklicken und erscheint dann groß.</summary>
+    private readonly Button _picture;
     private readonly SelectableTextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
     private readonly WrapPanel _actions;
     private readonly Grid _head;
-    private CollectionItem? _item;
+    /// <summary>Alle CDs des gezeigten Albums, meist eine.</summary>
+    private IReadOnlyList<CollectionItem> _discs = [];
+    private CollectionItem? First => _discs.Count > 0 ? _discs[0] : null;
+    private bool Loose => First is { } i && Importer.IsLoose(i.Album.Title);
     private string? _running;
 
     public ListBox Tracks { get; } = new() { SelectionMode = SelectionMode.Multiple };
@@ -113,25 +129,37 @@ public sealed class AlbumView : DockPanel
     {
         _model = model;
         _cover = new CoverBox(covers, Covers.Large) { VerticalAlignment = VerticalAlignment.Top };
-        _actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 4, 0, 0), Children = { _search, _file, _compare, _spelling } };
-        _folder = new Button { Content = _path, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0, 2), MinHeight = 24, HorizontalAlignment = HorizontalAlignment.Left, Cursor = new(Avalonia.Input.StandardCursorType.Hand) };
-        _folder.Click += (_, _) => { if (_item != null) _model.ShowFolder(_item.Folder); };
-        _spelling.Click += (_, _) => { if (_item != null) SpellingWindow.Open(_model, (Window)Window.Owner!, _item.OtherSpellings?.Key); };
-        _search.Click += async (_, _) => { if (_item is { } i) await SetCoverAsync(i, await new CoverWindow(_model, i.Album).ShowDialog<Cover?>(Window)); };
-        _file.Click += async (_, _) =>
+        _actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 4, 0, 0), Children = { _search, _file, _unselect, _join, _titles, _renumber, _compare, _spelling } };
+        _picture = new Button { Content = _cover, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Top, Cursor = new(Avalonia.Input.StandardCursorType.Hand) };
+        _picture.Click += (_, _) => ShowPicture();
+        Zugang.Benenne(_picture, T("Cover groß anzeigen"));
+        ToolTip.SetTip(_picture, T("Cover groß anzeigen"));
+        _join.Click += async (_, _) => await JoinAsync();
+        _titles.Click += (_, _) => ChooseTitle();
+        _renumber.Click += (_, _) =>
         {
-            if (_item is not { } i) return;
+            if (!_model.CanChange) return;
+            var changes = AlbumSets.Numbered(_discs, _model.Settings.ForCollection()).Select(c => new MainModel.AlbumChange(c.Item, c.Album)).ToList();
+            if (changes.Count > 0) _ = new EditWindow(_model, changes, true).ShowDialog(Window);
+        };
+        _unselect.Click += (_, _) => Unselect?.Invoke();
+        _folder = new Button { Content = _path, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0, 2), MinHeight = 24, HorizontalAlignment = HorizontalAlignment.Left, Cursor = new(Avalonia.Input.StandardCursorType.Hand) };
+        _folder.Click += (_, _) => { if (_discs.Count > 0) _model.ShowFolder(Folder()); };
+        _spelling.Click += (_, _) => { if (_discs.FirstOrDefault(i => i.OtherSpellings != null) is { } i) SpellingWindow.Open(_model, (Window)Window.Owner!, i.OtherSpellings!.Key); };
+        _search.Click += (_, _) => ForSong(_search, async (discs, song) => await SetCoverAsync(discs, song, await new CoverWindow(_model, discs[0].Album, song).ShowDialog<Cover?>(Window)));
+        _file.Click += (_, _) => ForSong(_file, async (discs, song) =>
+        {
             var (cover, problem) = await CoverFile.ChooseAsync(Window);
             if (problem != "") Say(problem);
-            await SetCoverAsync(i, cover);
-        };
-        _compare.Click += (_, _) => { if (_item != null) DuplicateWindow.Open(_model, (Window)Window.Owner!, _item); };
-        _cover.PictureKnown += known => (_search.IsVisible, _file.IsVisible) = (!known, !known);
+            await SetCoverAsync(discs, song, cover);
+        });
+        _compare.Click += (_, _) => { if (_discs.FirstOrDefault(i => i.Duplicate) is { } i) DuplicateWindow.Open(_model, (Window)Window.Owner!, i); };
+        _cover.PictureKnown += known => { _picture.IsEnabled = known; ShowCoverButtons(!known); };
         Zugang.Meldung(_status);
         Say("");
         var text = new StackPanel { Spacing = 4, Children = { _title, _artist, _facts, _folder, _hints, _actions, _status } };
         Grid.SetColumn(text, 1);
-        _head = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Margin = new Thickness(0, 0, 0, 8), Children = { _cover, text } };
+        _head = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Margin = new Thickness(0, 0, 0, 8), Children = { _picture, text } };
         SetDock(_head, Dock.Top);
         Tracks.ItemTemplate = new FuncDataTemplate<AlbumTrack>((t, _) => t == null ? null : new Line(t, _running));
         Zugang.Benenne(Tracks, T("Titel des Albums"));
@@ -139,66 +167,164 @@ public sealed class AlbumView : DockPanel
         Small = false;
     }
 
+    /// <summary>Nur noch das erste der markierten Alben zeigen.</summary>
+    public event Action? Unselect;
+
     private Window Window => (Window)TopLevel.GetTopLevel(this)!;
 
     private void Say(string text) => (_status.Text, _status.IsVisible) = (text, text != "");
 
     /// <summary>Schreibt nur das Cover. Tags, Dateinamen und Ordner bleiben, wie sie sind.</summary>
-    private async Task SetCoverAsync(CollectionItem item, Cover? cover)
+    /// <param name="song">Bei Einzeltiteln nur dieses Lied.</param>
+    private async Task SetCoverAsync(IReadOnlyList<CollectionItem> discs, TrackInfo? song, Cover? cover)
     {
         if (cover == null) return;
-        if (!_model.CanEdit) { Say(T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal.")); return; }
+        if (!_model.CanChange) { Say(T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal.")); return; }
         Say(T("Das Cover wird geladen …"));
-        var problems = await _model.EditAsync([new(item, item.Album)], cover, false, new Progress<int>());
+        if (song != null)
+        {
+            var problem = await _model.SetSongCoverAsync(discs[0], song.Number, cover);
+            Say(problem != "" ? problem : T($"Das Cover gehört jetzt zu „{song.Title}“."));
+            return;
+        }
+        var problems = await _model.EditAsync([.. discs.Select(i => new MainModel.AlbumChange(i, i.Album))], cover, false, new Progress<int>());
         // Gelang es, zeigt die Ansicht schon das neu eingelesene Album mit Bild.
         Say(problems.FirstOrDefault() ?? "");
     }
 
+    /// <summary>Einzeltitel haben kein gemeinsames Cover. Gilt es keinem markierten Lied, wählt man eines aus.</summary>
+    private void ForSong(Button from, Func<IReadOnlyList<CollectionItem>, TrackInfo?, Task> action)
+    {
+        if (First is not { } item) return;
+        var discs = _discs;
+        if (!Loose) { _ = action(discs, null); return; }
+        var songs = Selected is { Count: 1 } one ? [one[0].Track] : All.Select(t => t.Track).ToList();
+        if (songs.Count == 0) return;
+        if (songs.Count == 1) { _ = action(discs, songs[0]); return; }
+        ShowMenu(from, songs.Select(s => (s.Title, (Action)(() => _ = action(discs, s)))));
+    }
+
+    internal static void ShowMenu(Button from, IEnumerable<(string Text, Action Run)> choices)
+    {
+        var menu = new MenuFlyout();
+        foreach (var (text, run) in choices)
+        {
+            // Ein Unterstrich im Namen ist kein Zugriffskürzel.
+            var item = new MenuItem { Header = new TextBlock { Text = text } };
+            Zugang.Benenne(item, text);
+            item.Click += (_, _) => run();
+            menu.Items.Add(item);
+        }
+        menu.ShowAt(from);
+    }
+
+    /// <summary>Bei Einzeltiteln braucht jedes Lied sein eigenes Cover, deshalb bleiben die Knöpfe dort immer da.</summary>
+    private void ShowCoverButtons(bool missing) => _search.IsVisible = _file.IsVisible = missing || Loose;
+
+    private void ShowPicture()
+    {
+        if (_discs.FirstOrDefault(i => i.HasCover == true) is not { } item) { if (First is not { } first) return; item = first; }
+        // Bei Einzeltiteln stammt das Bild vom ersten Lied, danach geht auch die Suche.
+        var what = Loose && All.Count > 0 ? $"{(All[0].Track.Artist != "" ? All[0].Track.Artist : item.Album.Artist)} {All[0].Track.Title}" : $"{item.Album.Artist} {item.Album.Title}";
+        var settings = _model.Settings;
+        _ = new PictureWindow(what, () => CoverFiles.Load(item, settings)).ShowDialog(Window);
+    }
+
+    /// <summary>Liegen die CDs in eigenen Ordnern nebeneinander, ist es der Ordner darüber.</summary>
+    private string Folder()
+    {
+        var folders = _discs.Select(i => i.Folder).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        return folders.Count > 1 && folders.Select(f => Path.GetDirectoryName(f) ?? "").Distinct(StringComparer.OrdinalIgnoreCase).ToList() is [{ Length: > 0 } above] ? above : folders[0];
+    }
+
+    private async Task JoinAsync()
+    {
+        if (_discs.FirstOrDefault(i => i.OtherParts.Count > 0) is not { } item) return;
+        if (!_model.CanChange) { Say(T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal.")); return; }
+        CollectionItem[] parts = [item, .. item.OtherParts];
+        var text = $"{Duplicates.NameOf(item)}\n{Parts(parts)}\n\n" + T("Diese Teile gehören zu derselben CD. Das Programm macht daraus wieder ein Album und schreibt einheitliche Tags. Dateien und Ordner behalten ihre Namen.");
+        if (!await new AskWindow(T("Zusammenführen") + "?", text, T("Zusammenführen"), T("Abbrechen")).ShowDialog<bool>(Window) || !_model.CanChange) return;
+        var problem = await _model.JoinAsync(parts);
+        Say(problem);
+    }
+
+    /// <summary>Zum Beispiel „Titel 1–14, 15–17“.</summary>
+    private static string Parts(IEnumerable<CollectionItem> parts) => $"{T("Titel")} " + string.Join(", ", parts.Where(p => p.Album.Tracks.Count > 0)
+        .Select(p => (From: p.Album.Tracks.Min(t => t.ShownNumber), To: p.Album.Tracks.Max(t => t.ShownNumber))).Order().Select(p => p.From == p.To ? $"{p.From}" : $"{p.From}–{p.To}"));
+
+    /// <summary>Welche der Schreibweisen gilt, entscheidet die Person. Danach kommt die Vorschau.</summary>
+    private void ChooseTitle()
+    {
+        if (_discs.FirstOrDefault(i => i.OtherTitles.Count > 0) is not { } item || !_model.CanChange) return;
+        List<CollectionItem> all = [.. _discs.Concat(item.OtherTitles).Distinct().OrderBy(i => i.Album.DiscNumber)];
+        ShowMenu(_titles, all.Select(i => i.Album.Title).Distinct().Select(title => (title, (Action)(() =>
+        {
+            var edit = new TagEdit { Title = title };
+            var changes = all.Where(i => i.Album.Title != title).Select(i => new MainModel.AlbumChange(i, edit.Apply(i.Album, new Dictionary<int, (string, string)>()))).ToList();
+            _ = new EditWindow(_model, changes, true).ShowDialog(Window);
+        }))));
+    }
+
     /// <summary>Nur bei erreichbarer Sammlung und ohne laufenden Vorgang.</summary>
-    public bool CanChange { set => _search.IsEnabled = _file.IsEnabled = value; }
+    public bool CanChange { set => _search.IsEnabled = _file.IsEnabled = _join.IsEnabled = _titles.IsEnabled = _renumber.IsEnabled = value; }
 
     /// <summary>Unter der Liste der Alben ist weniger Platz.</summary>
     public bool Small { set => _cover.Edge = value ? 72 : 150; }
 
-    public void Show(IReadOnlyList<CollectionItem> chosen)
+    /// <param name="chosen">Je Album seine CDs.</param>
+    public void Show(IReadOnlyList<IReadOnlyList<CollectionItem>> chosen)
     {
-        var item = chosen.Count == 1 ? chosen[0] : null;
+        var discs = chosen.Count == 1 ? chosen[0] : [];
+        var item = discs.Count > 0 ? discs[0] : null;
         _head.IsVisible = chosen.Count > 0;
         if (item == null)
         {
-            _item = null;
-            _title.Text = chosen.Count > 0 ? T($"{chosen.Count} CDs") : "";
+            _discs = [];
+            _title.Text = chosen.Count > 0 ? T($"{chosen.Count} Alben markiert") : "";
             Say("");
-            (_actions.IsVisible, _artist.Text, _facts.Text, _hints.IsVisible, _cover.IsVisible, Tracks.IsVisible, _folder.IsVisible) = (false, "", "", false, false, false, false);
+            foreach (var b in _actions.Children) b.IsVisible = b == _unselect;
+            // Welche Alben es sind, kann außerhalb des sichtbaren Teils der Liste liegen.
+            var names = string.Join("\n", chosen.Take(12).Select(d => $"{d[0].Album.Artist} – {d[0].Album.Title}")) + (chosen.Count > 12 ? "\n…" : "");
+            (_actions.IsVisible, _artist.Text, _facts.Text, _hints.IsVisible, _picture.IsVisible, Tracks.IsVisible, _folder.IsVisible) = (chosen.Count > 0, chosen.Count > 0 ? T("Klick ein Album an, um nur dieses zu sehen. Die Knöpfe unten gelten für alle markierten.") : "", names, false, false, false, false);
             Tracks.ItemsSource = All = [];
             return;
         }
-        ShowHints(item);
-        if (item == _item) return;
-        if (_item?.RecordPath != item.RecordPath) Say("");
-        _item = item;
-        (_search.IsVisible, _file.IsVisible) = (item.LacksCover, item.LacksCover);
+        _unselect.IsVisible = false;
+        ShowHints(discs);
+        if (discs.SequenceEqual(_discs)) return;
+        if (First?.RecordPath != item.RecordPath) Say("");
+        _discs = discs;
+        ShowCoverButtons(discs.Any(i => i.LacksCover));
         _actions.IsVisible = true;
-        (_cover.IsVisible, Tracks.IsVisible) = (true, true);
+        _picture.IsEnabled = discs.Any(i => i.HasCover != false);
+        (_picture.IsVisible, Tracks.IsVisible) = (true, true);
         var a = item.Album;
-        _cover.Show(item);
+        _cover.Show(discs.FirstOrDefault(i => i.HasCover == true) ?? item);
         _title.Text = a.Title;
-        _artist.Text = $"{a.Artist}{(a.Year != "" ? $" ({a.Year})" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber} von {a.DiscCount}") : "")}";
-        _facts.Text = CollectionWindow.Facts(item) + (item.Quality is { } q ? $"\n{T($"Qualität: {q.Description}")}" : "");
-        (_path.Text, _folder.IsVisible) = (item.Folder, true);
-        Zugang.Benenne(_folder, $"{T("Ordner öffnen")}: {item.Folder}");
-        ToolTip.SetTip(_folder, $"{T("Ordner öffnen")}: {Texts.Isolate(item.Folder)}");
-        ToolTip.SetTip(_head, CollectionWindow.QualityTip(item));
-        Tracks.ItemsSource = All = [.. a.Tracks.OrderBy(t => t.ShownNumber).Select(t => new AlbumTrack(item, t, _model.PlayItems(item, t.Number).FirstOrDefault()))];
+        _artist.Text = $"{a.Artist}{(a.Year != "" ? $" ({a.Year})" : "")}{CollectionWindow.DiscText(discs)}";
+        _facts.Text = CollectionWindow.Facts(discs) + (Quality.OfAlbum(discs.SelectMany(i => i.Qualities?.Values ?? [])) is { } q ? $"\n{T($"Qualität: {q.Description}")}" : "");
+        var folder = Folder();
+        (_path.Text, _folder.IsVisible) = (folder, true);
+        Zugang.Benenne(_folder, $"{T("Ordner öffnen")}: {folder}");
+        ToolTip.SetTip(_folder, $"{T("Ordner öffnen")}: {Texts.Isolate(folder)}");
+        ToolTip.SetTip(_head, CollectionWindow.QualityTip(discs));
+        Tracks.ItemsSource = All = [.. discs.SelectMany(i => i.Album.Tracks.OrderBy(t => t.ShownNumber).Select((t, n) => new AlbumTrack(i, t, _model.PlayItems(i, t.Number).FirstOrDefault(), n == 0 && discs.Count > 1 ? $"CD {i.Album.DiscNumber}" : "")))];
     }
 
     /// <summary>Was an einem Album auffällt, kann sich ändern, ohne dass es selbst neu eingelesen wird.</summary>
-    private void ShowHints(CollectionItem item)
+    private void ShowHints(IReadOnlyList<CollectionItem> discs)
     {
-        var hints = CollectionWindow.Hints(item);
+        var hints = CollectionWindow.Hints(discs);
+        if (discs.FirstOrDefault(i => i.OtherTitles.Count > 0) is { } similar) hints.Add(T($"Gehört wohl zusammen: „{similar.OtherTitles[0].Album.Title}“, CD {similar.OtherTitles[0].Album.DiscNumber}"));
+        var item = discs.FirstOrDefault(i => i.OtherSpellings != null) ?? discs[0];
         if (item.OtherSpellings?.Names.Select(n => n.Name).Where(n => n != item.Album.Artist.Trim()).ToList() is { Count: > 0 } others) hints.Add(T($"Auch geschrieben: {string.Join(", ", others)}"));
         (_hints.Text, _hints.IsVisible) = (string.Join(". ", hints) + ".", hints.Count > 0);
-        (_compare.IsVisible, _spelling.IsVisible) = (item.Duplicate, item.OtherSpellings != null);
+        (_compare.IsVisible, _spelling.IsVisible) = (discs.Any(i => i.Duplicate), item.OtherSpellings != null);
+        (_join.IsVisible, _titles.IsVisible) = (discs.Any(i => i.OtherParts.Count > 0), discs.Any(i => i.OtherTitles.Count > 0));
+        var apart = _model.Settings.DiscFolders;
+        Zugang.Benenne(_renumber, (string)(_renumber.Content = apart ? T("Nach CDs in Ordner aufteilen") : T("Dateien nach 101, 201 benennen")));
+        ToolTip.SetTip(_renumber, apart ? T("Jede CD bekommt einen eigenen Ordner, darin beginnen die Titel bei 01. Vorher siehst du eine Vorschau.") : T("Alle CDs liegen danach in einem Ordner: 101 von CD 1, 201 von CD 2. Vorher siehst du eine Vorschau."));
+        _renumber.IsVisible = AlbumSets.Numbered(discs, _model.Settings.ForCollection()).Count > 0;
     }
 
     public void Mark(string? path)

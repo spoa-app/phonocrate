@@ -1,4 +1,4 @@
-# PhonoCrate 0.33.1
+# PhonoCrate 0.34.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -85,6 +85,12 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 
 **Dossier :** le dossier où se trouvent les fichiers est indiqué avec l'album choisi. Un clic l'ouvre.
 
+**Les albums de plusieurs CD** figurent dans la liste comme un seul album, les CD sont séparés à droite. Si les fichiers ne sont pas nommés selon le réglage, un bouton près de l'album les renomme, après un aperçu. Pour toute la collection, utilise **Harmoniser la numérotation** sous **Autres actions**. Le renommage se fait en arrière-plan, tu peux continuer à écouter de la musique et à lire des CD. Tu peux l'annuler : les albums terminés restent ainsi, les autres sont inchangés. Si le lecteur disparaît en cours de route, le programme rétablit l'album commencé au prochain démarrage. Les listes de lecture suivent.
+
+**CD coupés en deux :** si les titres d'un CD forment deux albums dans la collection, par exemple 1 à 14 et 15 à 17, **Réunir** en refait un seul. Si les CD d'un album ont des titres légèrement différents, **Unifier les titres d’album** les uniformise.
+
+**Grande pochette :** un clic sur la pochette l'affiche en grand, avec un lien pour chercher l'album sur internet. Pour les titres isolés, **Chercher une pochette** vaut pour une chanson.
+
 **Compléter les pochettes :** la pochette est enregistrée dans chaque dossier d'album sous `cover.jpg` et `folder.jpg`, car les lecteurs cherchent des noms différents. Le bouton ajoute les fichiers manquants aux anciens albums et ne modifie pas ceux qui existent. Tu choisis les noms dans Réglages, Pochettes. Si une image téléchargée dépasse 600 Ko, le programme prend de lui-même la version plus petite.
 
 **CD en double :** si tu insères un CD déjà entièrement enregistré, tu entends un son d'avertissement et le programme indique où il se trouve. Il n'est pas relu. Pour le relire quand même, règle « Fichier déjà présent » sur « Remplacer » dans les réglages.
@@ -96,7 +102,7 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 - **Déplacer :** la version va dans un dossier de ton choix en dehors de la collection.
 - **Supprimer :** les fichiers vont dans la corbeille. Sur les clés USB, ils sont perdus définitivement. Sur les lecteurs réseau, ils peuvent être perdus définitivement, sauf si le NAS a sa propre corbeille.
 
-**Versions :** si un album est présent plusieurs fois, **Comparer les versions** à côté ouvre seulement ses versions. **Suivre le conseil** garde la version conseillée et marque les autres à ranger : elles vont dans la corbeille, ou sont déplacées là où il n'y en a pas. Seul **Ranger** l'exécute, après une question. En dessous, les titres des versions sont côte à côte, tels qu'ils se trouvent vraiment dans les dossiers, avec durée et qualité. Les différences et les titres manquants sont en gras. Dans la liste de tous les doublons, **Comparer les titres** les affiche.
+**Versions :** si un album est présent plusieurs fois, **Comparer les versions** à côté ouvre seulement ses versions. **Suivre le conseil** garde la version conseillée et marque les autres à ranger : elles vont dans la corbeille, ou sont déplacées là où il n'y en a pas. Seul **Ranger** l'exécute, après une question. En dessous, les titres des versions sont côte à côte, tels qu'ils se trouvent vraiment dans les dossiers, avec durée et qualité. Les différences et les titres manquants sont en gras. Dans la liste de tous les doublons, **Comparer les titres** les affiche. Ce qui convient le mieux apparaît en vert clair avec une coche.
 
 Une chanson présente sur un album et sur un best of ne compte pas comme doublon. Pour voir aussi ces chansons, coche **Montrer aussi les chansons présentes sur plusieurs albums, par exemple sur un best of**. Si tu en supprimes une, l'album n'est plus complet ; le programme le signale. Ce qui a été fait est noté sous `PhonoCrate-Protokolle`.
 
@@ -232,7 +238,7 @@ Tient à jour une copie de toute la collection sur un autre disque. Tu la trouve
 2. Le programme compare et montre ce qui est nouveau, modifié ou disparu.
 3. **Sauvegarder** ne transfère que ces fichiers et relit chaque copie pour la vérifier.
 
-Rien n'est supprimé : les fichiers remplacés ou disparus vont dans le dossier `Alte Fassungen` de la sauvegarde, classés par date. Tu peux le vider à la main si la place manque.
+Rien n'est supprimé : les fichiers remplacés ou disparus vont dans le dossier `Alte Fassungen` de la sauvegarde, classés par date. Tu peux le vider à la main si la place manque. Si tu ne fais que renommer des fichiers, le programme renomme aussi les copies au lieu de les transférer à nouveau.
 
 Une sauvegarde annulée reprend au même endroit la fois suivante. Si la collection est inaccessible ou vide, il ne se passe rien. S'il manque un nombre frappant de fichiers, le programme avertit avant de sauvegarder.
 
@@ -273,7 +279,7 @@ Avec **Retaguer**, tu choisis un dossier d'album. Le programme cherche de nouvea
 
 ## Réglages
 
-Tout se règle dans la fenêtre **Réglages**. Les réglages sont enregistrés dans `%APPDATA%\PhonoCrate\einstellungen.json`. S'il y a un `einstellungen.json` à côté de l'EXE, c'est celui-ci qui compte.
+Tout se règle dans la fenêtre **Réglages**. Les réglages sont enregistrés dans `%APPDATA%\PhonoCrate\einstellungen.json`. S'il y a un `einstellungen.json` à côté de l'EXE, c'est celui-ci qui compte. Un clic sur le point d'interrogation à côté d'un réglage l'explique brièvement.
 
 Paramètres pour les dossiers et les noms de fichiers :
 
@@ -291,7 +297,7 @@ Paramètres pour les dossiers et les noms de fichiers :
 
 Une barre oblique sépare les dossiers. Pour un dossier par format, utilise par exemple `{format}/{albumkuenstler}/{album} ({jahr})`.
 
-Les albums de plusieurs CD se trouvent dans un même dossier, et `{cdnr}` place le numéro du CD devant : 101, 102, 201, 202. Les albums d'un seul CD gardent 01, 02. `{nr}` est déjà compris dans `{cdnr}`. Avec le sélecteur **Numérotation** en haut de la fenêtre principale, tu choisis 01 ou 101 à la main, même avant d'insérer le CD. Il vaut jusqu'à ce que tu le changes ou que tu fermes le programme. Si tu préfères des sous-dossiers « CD 1 » et « CD 2 », ajoute `/{cdordner}` au dossier et utilise `{nr}` dans le nom du fichier.
+Sous **Noms de fichiers**, **Albums de plusieurs CD**, tu choisis si tous les CD partagent un dossier ou si chacun a le sien. Dans un seul dossier, `{cdnr}` place le numéro du CD devant : 101, 102, 201, 202. Avec des dossiers « CD 1 » et « CD 2 », chaque CD commence à 01. Quand tu changes, le programme demande s'il doit adapter les albums existants. Les albums d'un seul CD gardent 01, 02. `{nr}` est déjà compris dans `{cdnr}`. Avec le sélecteur **Numérotation** en haut de la fenêtre principale, tu choisis 01 ou 101 à la main, même avant d'insérer le CD. Il vaut jusqu'à ce que tu le changes ou que tu fermes le programme.
 
 Les DVD bonus ne sont pas comptés. Si le numéro du CD manque dans les données, saisis-le dans la fenêtre principale, à « CD … sur … ».
 

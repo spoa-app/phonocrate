@@ -152,6 +152,22 @@ public sealed class Playlists(string root)
         return lists;
     }
 
+    /// <summary>Zieht Einträge nach, deren Dateien gerade umbenannt wurden.</summary>
+    /// <param name="files">Volle Pfade, alt zu neu.</param>
+    public bool Renamed(IReadOnlyDictionary<string, string> files)
+    {
+        string Short(string path) => Path.GetRelativePath(root, path).Replace(Path.DirectorySeparatorChar, '/');
+        var moved = files.ToDictionary(f => Short(f.Key), f => Short(f.Value), StringComparer.OrdinalIgnoreCase);
+        var any = false;
+        foreach (var p in Load().Where(p => p.Entries.Any(e => moved.ContainsKey(e.Path))))
+        {
+            p.Entries = [.. p.Entries.Select(e => moved.TryGetValue(e.Path, out var now) ? e with { Path = now } : e)];
+            Save(p);
+            any = true;
+        }
+        return any;
+    }
+
     /// <summary>Ob es die Datei zu diesem Eintrag in der Sammlung gibt.</summary>
     public static HashSet<string> Known(Collection collection) =>
         collection.Items.SelectMany(i => i.Record.Tracks.SelectMany(t => t.Files.Where(f => i.Formats.Contains(Path.GetExtension(f).ToLowerInvariant())).Select(f => Path.Combine(i.Folder, f))))

@@ -1,5 +1,17 @@
 # Änderungen an PhonoCrate
 
+## 0.34.0 (31.12.2026)
+
+- Neu: Alben mit mehreren CDs stehen in der Sammlung als ein Album, darin sind die CDs getrennt.
+- Neu: Unter Einstellungen, Dateinamen, wählst du für solche Alben einen gemeinsamen Ordner mit 101, 201 oder einen Ordner je CD mit 01. Beim Umschalten fragt das Programm, ob es vorhandene Alben umbenennen soll. Du siehst vorher eine Vorschau, danach läuft es im Hintergrund und lässt sich abbrechen. Wiedergabelisten ziehen mit, und ein unterbrochenes Album wird wiederhergestellt.
+- Neu: Ist eine CD in mehreren Teilen gespeichert, etwa Titel 1 bis 14 und 15 bis 17, macht „Zusammenführen“ daraus wieder ein Album. Leicht verschiedene Albumtitel lassen sich angleichen.
+- Neu: Im Vergleich der Doppelten sind die besten Fassungen leicht grün und tragen einen Haken.
+- Neu: Ein Klick auf das Cover zeigt es groß, mit einem Link zur Suche im Internet. Bei Einzeltiteln sucht „Cover suchen“ nach dem Lied.
+- Neu: Fragezeichen in den Einstellungen erklären kurz, was eine Einstellung bewirkt.
+- Neu: Umbenannte Dateien werden in der Sicherung und auf dem Player ebenfalls umbenannt, statt noch einmal kopiert zu werden.
+- Geändert: Hauptfenster, Sammlung und Einstellungen öffnen sich größer. „Cover suchen“ zeigt einen Fortschrittsbalken. Sind mehrere Alben markiert, steht rechts, welche.
+- Behoben: Teile einer CD mit verschiedenen Titeln galten als doppelt. Nach dem Umbenennen fehlten Titel in der Warteschlange. Ist das Laufwerk weg, steht das jetzt dort statt nur „Datei fehlt“.
+
 ## 0.33.1 (31.12.2026)
 
 - Behoben: In der Sammlung zeigte ein angeklicktes Album manchmal nur „2 CDs“ oder „3 CDs“ statt seiner Titel, und das blieb so bis zum Neustart. Es passierte, wenn sich die Sammlung genau während eines Klicks aktualisierte.

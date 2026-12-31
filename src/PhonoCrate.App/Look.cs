@@ -82,6 +82,8 @@ public static class Look
         {
             app.RequestedThemeVariant = ThemeVariant.Default;
             _own["HintOpacity"] = 0.75;
+            // Zart genug für normalen Text darauf, im hellen und im dunklen Design.
+            _own["GoodBrush"] = new SolidColorBrush(Color.FromArgb(52, 40, 170, 80));
             foreach (var (variant, text) in new[] { (ThemeVariant.Light, Color.FromRgb(90, 90, 90)), (ThemeVariant.Dark, Color.FromRgb(175, 175, 175)) })
                 _own.ThemeDictionaries[variant] = Fill(new ResourceDictionary(), ["TextControlPlaceholderForeground", "ComboBoxPlaceHolderForeground"], text);
             while (Ratio(accent, Colors.White) < 5) accent = Mix(accent, Colors.Black, 0.05);
@@ -100,6 +102,9 @@ public static class Look
         if (_borders != null) app.Styles.Add(_borders);
     }
 
+    /// <summary>Leichtes Grün für die beste Wahl. Was es bedeutet, steht immer auch als Text dabei, Kontrastdesigns behalten ihre Farben.</summary>
+    public static void Good(Border box) => box.Bind(Border.BackgroundProperty, box.GetResourceObservable("GoodBrush"));
+
     private static void UseContrast(Application app, IDictionary<ThemeVariant, ColorPaletteResources> palettes, Contrast c)
     {
         var variant = Light(c.Window) > 0.5 ? ThemeVariant.Light : ThemeVariant.Dark;
@@ -115,6 +120,7 @@ public static class Look
             ChromeBlackHigh = c.Window, ChromeBlackMedium = c.Window, ChromeBlackMediumLow = c.Window, ChromeBlackLow = c.Window,
         };
         _own!["HintOpacity"] = 1.0;
+        _own["GoodBrush"] = Brushes.Transparent;
         Fill(_own, ["TextControlPlaceholderForeground", "ComboBoxPlaceHolderForeground"], c.Text);
         _own["ButtonBorderThemeThickness"] = _own["ToggleButtonBorderThemeThickness"] = new Thickness(1);
         Pair(["Button", "AccentButton", "ToggleButton"], c.Button, c.ButtonText, c.ButtonText);
@@ -176,6 +182,15 @@ public static class Look
     {
         static Color Get(int index) => GetSysColor(index) is var c ? Color.FromRgb((byte)c, (byte)(c >> 8), (byte)(c >> 16)) : default;
         return new(Get(5), Get(8), Get(13), Get(14), Get(15), Get(18), Get(17));
+    }
+
+    /// <summary>Die Größe beim Öffnen, auf kleinen Bildschirmen so, dass alles darauf passt.</summary>
+    public static void Size(Window window, double width, double height)
+    {
+        var screen = window.Screens.Primary ?? window.Screens.All.FirstOrDefault();
+        var space = screen is { } s ? s.WorkingArea.Size.ToSize(s.Scaling) : new Size(width, height) / 0.9;
+        window.Width = Math.Max(window.MinWidth, Math.Min(width, space.Width * 0.95));
+        window.Height = Math.Max(window.MinHeight, Math.Min(height, space.Height * 0.9));
     }
 
     /// <summary>Vergrößert den Inhalt wie in Windows eingestellt. Passt er nicht mehr auf den Bildschirm, lässt er sich rollen.</summary>

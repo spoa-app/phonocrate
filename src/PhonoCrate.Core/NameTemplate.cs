@@ -34,13 +34,17 @@ public static partial class NameTemplate
     }
 
     private static string BuildFolder(Settings s, AlbumInfo album, TrackInfo track, string format) =>
-        Render(s.PlaceOf(album)?.Folder ?? s.FolderPattern, s, album, track, format);
+        (s.PlaceOf(album)?.Folder ?? s.FolderPattern) is var pattern && Render(pattern, s, album, track, format) is var folder
+            && s.DiscFolders && album.DiscCount > 1 && album.Numbering != Numbering.WithDisc && !pattern.Contains("{cd}", StringComparison.OrdinalIgnoreCase) && !pattern.Contains("{cdordner}", StringComparison.OrdinalIgnoreCase)
+            ? Path.Combine(folder, Clean($"CD {album.DiscNumber}", s)) : folder;
 
     private static string Render(string pattern, Settings s, AlbumInfo a, TrackInfo t, string format)
     {
+        // „Automatisch“ richtet sich bei mehreren CDs nach den Einstellungen.
+        var numbering = a.Numbering == Numbering.Auto && s.DiscFolders ? Numbering.Plain : a.Numbering;
         // Wer {cdnr}{nr} schreibt, meint 101 und nicht 10101.
         pattern = pattern.Replace("{cdnr}{nr}", "{cdnr}", StringComparison.OrdinalIgnoreCase);
-        if (a.Numbering == Numbering.Plain) pattern = pattern.Replace("{cd}{nr}", "{nr}", StringComparison.OrdinalIgnoreCase);
+        if (numbering == Numbering.Plain) pattern = pattern.Replace("{cd}{nr}", "{nr}", StringComparison.OrdinalIgnoreCase);
         var plain = t.ShownNumber.ToString("00");
         var withDisc = $"{a.DiscNumber}{plain}";
         // Der Umschalter soll auch bei Mustern wirken, die nur {nr} enthalten.
@@ -53,8 +57,8 @@ public static partial class NameTemplate
                 hadPlaceholder = true;
                 return m.Groups[1].Value.ToLowerInvariant() switch
                 {
-                    "cdnr" => a.Numbering == Numbering.WithDisc || (a.Numbering == Numbering.Auto && a.DiscCount > 1) ? withDisc : plain,
-                    "nr" => a.Numbering == Numbering.WithDisc && !hasDisc ? withDisc : plain,
+                    "cdnr" => numbering == Numbering.WithDisc || (numbering == Numbering.Auto && a.DiscCount > 1) ? withDisc : plain,
+                    "nr" => numbering == Numbering.WithDisc && !hasDisc ? withDisc : plain,
                     "titel" => t.Title,
                     "kuenstler" => t.Artist != "" ? t.Artist : a.Artist,
                     "albumkuenstler" => a.Artist,
@@ -64,7 +68,7 @@ public static partial class NameTemplate
                     "genre" => a.Genre,
                     "cd" => a.DiscNumber.ToString(),
                     "cds" => a.DiscCount.ToString(),
-                    "cdordner" => a.Numbering != Numbering.WithDisc && a.DiscCount > 1 ? $"CD {a.DiscNumber}" : "",
+                    "cdordner" => numbering != Numbering.WithDisc && a.DiscCount > 1 ? $"CD {a.DiscNumber}" : "",
                     "format" => format,
                     _ => m.Value,
                 };

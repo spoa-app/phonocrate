@@ -56,6 +56,8 @@ public sealed class EditWindow : Window
     private bool _busy, _saved;
     /// <summary>Die Änderungen stehen schon fest, es gibt kein Zurück zu den Eingaben.</summary>
     private readonly bool _preset;
+    /// <summary>Übernimmt das Schreiben im Hintergrund, sonst schreibt das Fenster selbst.</summary>
+    private readonly Func<Task<string>>? _start;
 
     /// <param name="tracks">Nur diese Titel, sonst ganze Alben.</param>
     public EditWindow(MainModel model, List<CollectionItem> items, HashSet<(string Path, int Number)>? tracks = null)
@@ -168,9 +170,10 @@ public sealed class EditWindow : Window
     }
 
     /// <summary>Zeigt für fertige Änderungen gleich die Vorschau.</summary>
-    public EditWindow(MainModel model, IReadOnlyList<MainModel.AlbumChange> changes, bool rename) : this(model, [.. changes.Select(c => c.Item)])
+    public EditWindow(MainModel model, IReadOnlyList<MainModel.AlbumChange> changes, bool rename, Func<Task<string>>? start = null) : this(model, [.. changes.Select(c => c.Item)])
     {
-        (_preset, _rename.IsChecked, _editor.IsVisible, _next.IsEnabled) = (true, rename, false, false);
+        (_preset, _rename.IsChecked, _editor.IsVisible, _next.IsEnabled, _start) = (true, rename, false, false, start);
+        if (start != null) (Title, _status.Text) = (T("Nummerierung angleichen"), T("Die Vorschau wird erstellt …"));
         Opened += async (_, _) =>
         {
             var (text, touched) = await Task.Run(() => Describe([.. changes], false, rename));
@@ -294,6 +297,9 @@ public sealed class EditWindow : Window
         (_editor.IsVisible, _previewPage.IsVisible, _back.IsVisible) = (changes == null, changes != null, changes != null && !_preset);
         _next.Content = changes == null ? T("Vorschau") : changes.Count == 1 ? T("1 Album speichern") : T($"{changes.Count} Alben speichern");
         _status.Text = changes == null ? "" : T("Noch ist nichts geändert.");
+        if (_start == null || changes == null) return;
+        _next.Content = T("Umbenennen");
+        _status.Text += " " + T("Das Umbenennen läuft danach im Hintergrund. Du kannst weiter Musik hören und CDs einlesen.");
     }
 
     /// <summary>Text der Vorschau und die Alben, bei denen sich etwas ändert.</summary>
@@ -323,7 +329,14 @@ public sealed class EditWindow : Window
     private async Task SaveAsync()
     {
         if (_changes is not { } changes) return;
-        if (!_model.CanEdit) { _status.Text = T("Gerade wird eine CD gelesen. Speichere, sobald sie fertig ist."); return; }
+        if (!_model.CanChange) { _status.Text = T("Gerade wird eine CD gelesen. Speichere, sobald sie fertig ist."); return; }
+        if (_start != null)
+        {
+            _next.IsEnabled = false;
+            if (await _start() is { Length: > 0 } problem) (_status.Text, _next.IsEnabled) = (problem, true);
+            else Close();
+            return;
+        }
         _busy = true;
         _back.IsEnabled = _next.IsEnabled = false;
         _bar.IsVisible = true;
