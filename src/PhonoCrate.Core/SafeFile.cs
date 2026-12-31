@@ -38,17 +38,23 @@ public static class SafeFile
         var part = path + PartSuffix;
         try
         {
-            using (var f = new FileStream(part, FileMode.Create, FileAccess.Write, FileShare.None))
-            {
-                f.Write(data);
-                f.Flush(true);
-            }
+            Flush(part, data);
             Replace(part, path);
         }
         finally { Remove(part); }
     }
 
     public static void Write(string path, string text) => Write(path, new System.Text.UTF8Encoding(false).GetBytes(text));
+
+    /// <summary>Kommt erst zurück, wenn alles auf der Platte ist und nicht nur im Speicher.</summary>
+    private static void Flush(string path, byte[] data)
+    {
+        using var f = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None);
+        f.Write(data);
+        f.Flush(true);
+    }
+
+    internal static void Flush(string path, string text) => Flush(path, new System.Text.UTF8Encoding(false).GetBytes(text));
 
     private static void Replace(string part, string path)
     {

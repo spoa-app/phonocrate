@@ -62,8 +62,7 @@ public static partial class FfmpegTool
         static string Special(Environment.SpecialFolder f) => Environment.GetFolderPath(f);
         var local = Special(Environment.SpecialFolder.LocalApplicationData);
         yield return Path.Combine(local, "Microsoft", "WinGet", "Links", FileName);
-        yield return @"C:\ffmpeg\bin\ffmpeg.exe";
-        yield return @"C:\ffmpeg\ffmpeg.exe";
+        // Ordner direkt unter C:\ fehlen hier mit Absicht: Dort können andere Konten auf diesem PC Programme ablegen.
         yield return Path.Combine(Special(Environment.SpecialFolder.CommonApplicationData), "chocolatey", "bin", FileName);
         yield return Path.Combine(Special(Environment.SpecialFolder.UserProfile), "scoop", "shims", FileName);
         var options = new EnumerationOptions { RecurseSubdirectories = true, MaxRecursionDepth = 3, IgnoreInaccessible = true };

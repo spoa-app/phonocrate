@@ -1,4 +1,4 @@
-# PhonoCrate 0.36.0
+# PhonoCrate 0.36.1
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -188,7 +188,7 @@ Mill-verżjoni 0.15.0 il-fowlders ukoll jisimhom PhonoCrate. Meta jinfetaħ l-ew
 
 Il-programm bla ħlas ffmpeg jikkonverti formati qodma tal-mużika u films fuq DVD. M'hemmx bżonnu biex testratta CDs. Mhuwiex parti mill-pakkett:
 
-- Jekk diġà hemm ffmpeg xieraq fuq il-PC, il-programm isibu u jużah. Ifittex ħdejn `PhonoCrate.exe`, fil-path ta' Windows, f'winget, Chocolatey u Scoop, taħt `C:\ffmpeg` u fil-fowlders tal-programmi. Verżjonijiet imnaqqsa mingħajr il-formati meħtieġa jiġu injorati.
+- Jekk diġà hemm ffmpeg xieraq fuq il-PC, il-programm isibu u jużah. Ifittex ħdejn `PhonoCrate.exe`, fil-path ta' Windows, f'winget, Chocolatey u Scoop u fil-fowlders tal-programmi. Verżjonijiet imnaqqsa mingħajr il-formati meħtieġa jiġu injorati.
 - Inkella klikk waħda tniżżlu (39 MB, ftit aktar minn 100 MB wara li jinħareġ): fejn ikun nieqes, jew taħt Issettjar, **Aġġornamenti**. Is-sors huwa l-pakkett [imageio-ffmpeg](https://pypi.org/project/imageio-ffmpeg/) bil-verżjoni għal Windows ta' [gyan.dev](https://www.gyan.dev/ffmpeg/builds/). Iċ-checksum u l-bidu jiġu vverifikati qabel ma jieħu post verżjoni eqdem. Wara jinsab f'`%LOCALAPPDATA%\PhonoCrate\ffmpeg`.
 - Taħt **Aġġornamenti** tara l-verżjoni, fejn jinsab u jekk hemmx verżjoni aktar ġdida ta' ffmpeg imniżżel. Il-programm ma jibdilx ffmpeg installat xi mkien ieħor.
 

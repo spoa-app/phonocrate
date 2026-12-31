@@ -192,6 +192,7 @@ public static class Duplicates
         var (failed, touched, log) = (new List<string>(), new List<string>(), new List<string[]>());
         var (moved, deleted, done) = (0, 0, 0);
         var blocked = WithoutSurvivor(groups);
+        var readable = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var c in chosen)
         {
             if (ct.IsCancellationRequested) break;
@@ -207,6 +208,8 @@ public static class Duplicates
                     foreach (var kept in Survivors(g, chosen))
                     {
                         if (kept.Files.Count == 0 || !kept.Files.All(File.Exists)) throw new IOException(T($"Die andere Fassung fehlt: {kept.Item.Folder}"));
+                        // Da sein genügt nicht, sie muss sich auch lesen lassen.
+                        foreach (var f in kept.Files.Where(f => !readable.Contains(f))) { Sound.Check(f); readable.Add(f); }
                         if (c.Files.Count > 0 && kept.Files.Any(f => Path.GetFileName(f).Equals(Path.GetFileName(c.Files[0]), StringComparison.OrdinalIgnoreCase) && SourceCleanup.SameFile(c.Files[0], f)))
                             throw new IOException(T($"Beide Ordner führen zu denselben Dateien: {kept.Item.Folder}"));
                     }
@@ -218,7 +221,7 @@ public static class Duplicates
                 if (c.Action == DuplicateAction.Move) moved++; else deleted++;
             }
             catch (OperationCanceledException) { break; }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException) { failed.Add($"{name}: {e.Message}"); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException) { failed.Add($"{name}: {e.Message}"); }
         }
         if (log.Count > 0)
             try

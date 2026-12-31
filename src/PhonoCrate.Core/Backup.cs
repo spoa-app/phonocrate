@@ -359,10 +359,5 @@ public sealed class Backup(string source, string target, bool player = false)
         catch (JsonException) { return new() { Files = new(StringComparer.OrdinalIgnoreCase) }; }
     }
 
-    private void Save(Manifest m)
-    {
-        var temp = ManifestPath + PartSuffix;
-        File.WriteAllText(temp, JsonSerializer.Serialize(m, Json));
-        File.Move(temp, ManifestPath, true);
-    }
+    private void Save(Manifest m) => SafeFile.Write(ManifestPath, JsonSerializer.Serialize(m, Json));
 }

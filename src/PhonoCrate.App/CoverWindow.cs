@@ -129,7 +129,7 @@ public sealed class CoverWindow : Window
             if (await read() is not { } cover) { _status.Text = nothing; return; }
             _work.Cancel();
             _bar.IsVisible = false;
-            var picture = new Bitmap(new MemoryStream(cover.Data));
+            var picture = Pictures.Decode(cover.Data);
             _hits.Insert(0, new(new("", "", T($"Eingefügtes Bild, {picture.PixelSize.Width} × {picture.PixelSize.Height}"), []), picture, cover));
             _list.SelectedIndex = 0;
             _list.ScrollIntoView(0);
@@ -170,7 +170,7 @@ public sealed class CoverWindow : Window
             var problem = await _model.FindCoversAsync(artist, title, known, hit =>
             {
                 if (work.IsCancellationRequested) return;
-                try { _hits.Add(new(hit, new Bitmap(new MemoryStream(hit.Preview)))); }
+                try { _hits.Add(new(hit, Pictures.Decode(hit.Preview))); }
                 catch (Exception e) when (e is ArgumentException or InvalidOperationException) { }
             }, work.Token);
             if (work.IsCancellationRequested) return;

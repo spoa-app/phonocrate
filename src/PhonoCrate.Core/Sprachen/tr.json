@@ -1152,6 +1152,8 @@
  "Ändern": "Değiştir",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” belirlendi ve böyle kalıyor. Bunu koleksiyonda “Yazımlar” altında değiştirebilirsin.",
  "Schreibweisen: {0}": "Yazımlar: {0}",
+ "Das Bild ist zu groß.": "Resim çok büyük.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Bu dosya yabancı bir sunucuda, bu yüzden açılmıyor.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sende sürüm {0} var. Yeni sürümler Microsoft Store üzerinden gelir.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Ayarlar açılınca daha yeni ffmpeg ara",
  "Autostart in den Windows-Einstellungen ändern": "Otomatik başlatmayı Windows ayarlarında değiştir"

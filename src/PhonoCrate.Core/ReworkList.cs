@@ -105,9 +105,7 @@ public sealed class ReworkList
         Patience.Run(_path, () =>
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(_path))!);
-            var temp = _path + ".neu";
-            File.WriteAllText(temp, text);
-            File.Move(temp, _path, true);
+            SafeFile.Write(_path, text);
         });
     }
 

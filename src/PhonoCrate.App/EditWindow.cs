@@ -219,19 +219,21 @@ public sealed class EditWindow : Window
         return grid;
     }
 
-    private void ShowCover()
+    private async void ShowCover()
     {
         _picture.Source = null;
         _pictureText.Text = "";
-        try
-        {
-            if (_cover != null) { _picture.Source = new Bitmap(new MemoryStream(_cover.Data)); return; }
-            if (!_search.IsVisible) { _pictureText.Text = T("Jedes Album behält sein Cover"); return; }
-            if (CoverFiles.Find(_items[0].Folder, _settings) is { } file) _picture.Source = new Bitmap(new MemoryStream(File.ReadAllBytes(file)));
-            else _pictureText.Text = T("Kein Cover");
-        }
+        var (cover, folder) = (_cover, _items[0].Folder);
+        if (cover == null && !_search.IsVisible) { _pictureText.Text = T("Jedes Album behält sein Cover"); return; }
+        Bitmap? picture = null;
+        // Im Hintergrund, denn ein hängendes Netzlaufwerk soll das Fenster nicht aufhalten.
+        try { picture = await Task.Run(() => (cover?.Data ?? (CoverFiles.Find(folder, _settings) is { } file ? File.ReadAllBytes(file) : null)) is { } data ? Pictures.Decode(data) : null); }
         // Ein beschädigtes Bild soll das Bearbeiten nicht verhindern.
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException) { _pictureText.Text = T("Kein Cover"); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException) { }
+        // Inzwischen kann ein anderes Bild gewählt sein.
+        if (cover != _cover) return;
+        _picture.Source = picture;
+        if (picture == null) _pictureText.Text = T("Kein Cover");
     }
 
     private async Task ChooseCoverAsync()

@@ -1152,6 +1152,8 @@
  "Ändern": "Baguhin",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "Nakatakda ang “{0}” at mananatiling ganoon. Mababago mo ito sa koleksiyon sa “Mga baybay”.",
  "Schreibweisen: {0}": "Mga baybay: {0}",
+ "Das Bild ist zu groß.": "Masyadong malaki ang larawan.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Nasa hindi kilalang server ang file na ito kaya hindi ito binubuksan.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Bersyon {0} ang gamit mo. Dumarating ang mga bagong bersyon sa Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Maghanap ng mas bagong ffmpeg kapag binuksan ang mga setting",
  "Autostart in den Windows-Einstellungen ändern": "Baguhin ang awtomatikong pagsisimula sa Windows Settings"

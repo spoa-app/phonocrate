@@ -1152,6 +1152,8 @@
  "Ändern": "Ubah",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” sudah ditetapkan dan tetap begitu. Kamu bisa mengubahnya di koleksi pada “Ejaan”.",
  "Schreibweisen: {0}": "Ejaan: {0}",
+ "Das Bild ist zu groß.": "Gambar terlalu besar.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Berkas ini ada di server asing, jadi tidak dibuka.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Versi terpasang {0}. Versi baru datang lewat Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cari ffmpeg yang lebih baru saat pengaturan dibuka",
  "Autostart in den Windows-Einstellungen ändern": "Ubah mulai otomatis di Pengaturan Windows"

@@ -1152,6 +1152,8 @@
  "Ändern": "Alterar",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» está fixado e fica assim. Podes alterar isso na coleção, em «Grafias».",
  "Schreibweisen: {0}": "Grafias: {0}",
+ "Das Bild ist zu groß.": "A imagem é demasiado grande.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Este ficheiro está num servidor desconhecido e por isso não é aberto.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tens a versão {0}. As novas versões chegam pela Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Procurar um ffmpeg mais recente ao abrir as definições",
  "Autostart in den Windows-Einstellungen ändern": "Alterar o arranque automático nas definições do Windows"

@@ -1152,6 +1152,8 @@
  "Ändern": "Змінити",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» закріплено й залишається таким. Змінити це можна в колекції, розділ «Написання».",
  "Schreibweisen: {0}": "Написання: {0}",
+ "Das Bild ist zu groß.": "Зображення завелике.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Цей файл лежить на чужому сервері, тому не відкривається.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "У тебе версія {0}. Нові версії надходять через Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Шукати новіший ffmpeg під час відкриття налаштувань",
  "Autostart in den Windows-Einstellungen ändern": "Змінити автозапуск у параметрах Windows"

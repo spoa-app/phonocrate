@@ -11,6 +11,8 @@ namespace PhonoCrate.App;
 public sealed class ReworkWindow : Window
 {
     private readonly ReworkList _list;
+    /// <summary>Welche Ordner gerade erreichbar sind. Bis das Laufwerk geantwortet hat, fehlen sie hier.</summary>
+    private readonly Dictionary<ReworkEntry, bool> _there = [];
     private readonly StackPanel _rows = new() { Spacing = 12, Margin = new Thickness(0, 0, 16, 0) };
 
     public ReworkWindow(ReworkList list)
@@ -25,6 +27,12 @@ public sealed class ReworkWindow : Window
         KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Escape) Close(); };
         Content = new ScrollViewer { Margin = new Thickness(16), Content = _rows };
         Fill();
+        Opened += async (_, _) =>
+        {
+            var entries = _list.Entries.ToList();
+            foreach (var (entry, there) in await Task.Run(() => entries.Select(e => (e, e.Exists)).ToList())) _there[entry] = there;
+            Fill();
+        };
     }
 
     private void Fill()
@@ -37,7 +45,8 @@ public sealed class ReworkWindow : Window
     private Grid Row(ReworkEntry entry)
     {
         var todo = new List<string>();
-        if (!entry.Exists) todo.Add(T("Der Ordner ist nicht mehr da oder gerade nicht erreichbar."));
+        var there = _there.TryGetValue(entry, out var known) ? known : (bool?)null;
+        if (there == false) todo.Add(T("Der Ordner ist nicht mehr da oder gerade nicht erreichbar."));
         else
         {
             if (entry.MissingData) todo.Add(T("Künstler und Titel fehlen. Du brauchst die CD dafür nicht."));
@@ -55,7 +64,7 @@ public sealed class ReworkWindow : Window
                 new SelectableTextBlock { Text = Path.GetDirectoryName(entry.RecordPath), Classes = { "hint" } },
             },
         };
-        var open = new Button { Content = T("Titeldaten ergänzen"), IsVisible = entry is { MissingData: true, Exists: true }, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
+        var open = new Button { Content = T("Titeldaten ergänzen"), IsVisible = entry.MissingData && there != false, IsEnabled = there == true, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
         open.Click += (_, _) => Close(entry.RecordPath);
         var remove = new Button { Content = T("Von der Liste nehmen"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
         ToolTip.SetTip(remove, T("Die Musikdateien bleiben erhalten"));

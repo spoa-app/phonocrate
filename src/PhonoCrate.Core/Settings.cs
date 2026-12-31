@@ -275,7 +275,7 @@ public sealed class Settings
                 {
                     Before?.Invoke(temp);
                     Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-                    File.WriteAllText(temp, text);
+                    SafeFile.Flush(temp, text);
                     if (!Replacing.TryEnter(1500)) throw new IOException(T("Das Laufwerk antwortet nicht."));
                     try
                     {

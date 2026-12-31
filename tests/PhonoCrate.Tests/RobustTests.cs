@@ -180,4 +180,118 @@ public sealed class RobustTests : IDisposable
             Assert.False(File.Exists(Path.Combine(target, "alt.mp3")));
         }
     }
+
+    [Fact]
+    public void EinHängendesLaufwerkHältDenPlayerNichtAuf()
+    {
+        using var hang = new ManualResetEvent(false);
+        PlayItem[] items = [new("/nas/a.flac", "Wer", "a", "", 1), new("/usb/b.flac", "Wer", "b", "", 1)];
+        using var player = new Player(new() { SameLoudness = false }, (i, _) => { if (i == items[0]) hang.WaitOne(20_000); return new Odd(0.1f); }, new Silence());
+        player.Play(items);
+        Thread.Sleep(300);
+        Assert.Equal(0, player.State.Position);
+        player.Start(items[1]);
+        var buffer = new float[2048];
+        for (var i = 0; i < 300 && player.State.Position == 0; i++) { Thread.Sleep(10); player.Render(buffer); }
+        Assert.True(player.State.Position > 0);
+        Assert.Equal(items[1], player.State.Current);
+        // Meldet sich das Laufwerk doch noch, bleibt es beim gewählten Stück.
+        hang.Set();
+        Thread.Sleep(300);
+        Assert.Equal((items[1], ""), (player.State.Current, items[0].Problem));
+    }
+
+    [Fact]
+    public async Task EinUnterbrochenesErsetzenWirdZurückgenommen()
+    {
+        await RipAsync("Eins");
+        var item = Assert.Single(Collection.Scan(_dir).Items);
+        var file = Path.Combine(_dir, "umbenennen.json");
+        var (old, other) = (Files("*.flac")[0], Files("*.mp3")[0]);
+        var (away, awayOther, added) = (Path.Combine(_dir, "Ersetzt", "a.flac"), Path.Combine(_dir, "Ersetzt", "b.mp3"), Path.ChangeExtension(other, ".neu.flac"));
+        Directory.CreateDirectory(Path.GetDirectoryName(away)!);
+        var (text, music) = (File.ReadAllText(item.RecordPath), File.ReadAllBytes(old));
+        void Interrupt() => File.WriteAllText(file, System.Text.Json.JsonSerializer.Serialize(new
+        {
+            item.RecordPath, Moves = new[] { new { From = old, To = away }, new { From = other, To = awayOther } },
+            Texts = new Dictionary<string, string> { [item.RecordPath] = text }, Fresh = new[] { old, added },
+        }));
+        // Noch vor dem ersten Schritt: Die bisherigen Dateien dürfen nicht als neue gelten.
+        Interrupt();
+        Assert.Equal(item.RecordPath, new RenameJournal(file).Restore());
+        Assert.Equal(music, File.ReadAllBytes(old));
+        // Mittendrin: eine Datei beiseite, ihr Ersatz schon da, die zweite noch nicht angefasst.
+        Interrupt();
+        File.Move(old, away);
+        File.WriteAllText(old, "neu");
+        File.WriteAllText(added, "neu");
+        Assert.Equal(item.RecordPath, new RenameJournal(file).Restore());
+        Assert.Equal(music, File.ReadAllBytes(old));
+        Assert.True(File.Exists(other) && !File.Exists(added) && !File.Exists(away));
+        // Die neue cd-info.json steht schon: Dann bleibt alles, wie es ist.
+        Interrupt();
+        File.Move(old, away);
+        File.WriteAllText(old, "neu");
+        File.WriteAllText(item.RecordPath, text + " ");
+        Assert.Null(new RenameJournal(file).Restore());
+        Assert.Equal("neu", File.ReadAllText(old));
+        Assert.False(File.Exists(file));
+    }
+
+    [Fact]
+    public async Task NurBekannteFormateWerdenSelbstGelesen()
+    {
+        await RipAsync("Eins");
+        Assert.All(Files("*.flac").Concat(Files("*.mp3")), f => Assert.True(PlainAudio.Is(f)));
+        static byte[] Wave(ushort tag, ushort sub = 0)
+        {
+            var b = new List<byte>();
+            b.AddRange("RIFF"u8.ToArray()); b.AddRange(BitConverter.GetBytes(4 + 8 + 40 + 8 + 400)); b.AddRange("WAVEfmt "u8.ToArray()); b.AddRange(BitConverter.GetBytes(40));
+            b.AddRange(BitConverter.GetBytes(tag)); b.AddRange(BitConverter.GetBytes((ushort)2)); b.AddRange(BitConverter.GetBytes(44100)); b.AddRange(BitConverter.GetBytes(176400)); b.AddRange(BitConverter.GetBytes((ushort)4)); b.AddRange(BitConverter.GetBytes((ushort)16));
+            b.AddRange(BitConverter.GetBytes((ushort)22)); b.AddRange(BitConverter.GetBytes((ushort)16)); b.AddRange(BitConverter.GetBytes(3)); b.AddRange(BitConverter.GetBytes(sub)); b.AddRange([0, 0, 0, 0, 16, 0, 128, 0, 0, 170, 0, 56, 155, 113]);
+            b.AddRange("data"u8.ToArray()); b.AddRange(BitConverter.GetBytes(400)); b.AddRange(new byte[400]);
+            return [.. b];
+        }
+        var file = Path.Combine(_dir, "x.wav");
+        foreach (var (data, plain) in new[] { (Wave(1), true), (Wave(0xFFFE, 1), true), (Wave(0x11), false), (Wave(0xFFFE, 2), false), ([.. "MATLAB 5.0 MAT-file"u8, .. new byte[200]], false), ([], false) })
+        {
+            File.WriteAllBytes(file, data);
+            Assert.Equal(plain, PlainAudio.Is(file));
+            if (plain) { using var sound = Sound.Open(file, () => null); Assert.Equal(100, sound.Read(new float[400])); }
+            else Assert.Throws<IOException>(() => Sound.Open(file, () => null));
+        }
+        // Komprimiertes WAV liest nur ffmpeg, für den Vergleich genügen dann die Angaben zur Länge.
+        File.WriteAllBytes(file, Wave(0x11));
+        Sound.Check(file);
+        File.WriteAllBytes(file, [1, 2, 3]);
+        Assert.ThrowsAny<Exception>(() => Sound.Check(file));
+    }
+
+    [Fact]
+    public async Task UnlesbareFassungZähltNicht()
+    {
+        await RipAsync("Eins");
+        var file = Files("*.flac")[0];
+        foreach (var f in Files("*.flac").Concat(Files("*.mp3"))) Sound.Check(f);
+        using (var f = File.OpenWrite(file)) f.SetLength(f.Length / 2);
+        Assert.Throws<IOException>(() => Sound.Check(file));
+    }
+
+    [Theory]
+    [InlineData(@"\\fremd\x\a.mp3", true)]
+    [InlineData("//fremd/x/a.mp3", true)]
+    [InlineData(@"\\?\UNC\fremd\x\a.mp3", true)]
+    [InlineData(@"\\NAS\anders\a.mp3", false)]
+    [InlineData(@"\\?\UNC\nas\musik\a.mp3", false)]
+    [InlineData(@"U:\a.mp3", false)]
+    [InlineData("/home/a.mp3", false)]
+    public void FremdeServerWerdenErkannt(string path, bool foreign) => Assert.Equal(foreign, Folders.IsForeignServer(path, @"\\nas\musik", @"D:\Musik"));
+
+    [Fact]
+    public void KeinTextWirdZurFormel()
+    {
+        var file = Path.Combine(_dir, "x.csv");
+        Csv.Write(file, [["=1+1", "+1", "-1", "@SUM(1)", "AC/DC", ""]]);
+        Assert.Equal("'=1+1;'+1;'-1;'@SUM(1);AC/DC;", File.ReadAllLines(file)[0]);
+    }
 }

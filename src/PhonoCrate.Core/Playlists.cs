@@ -89,9 +89,7 @@ public sealed class Playlists(string root)
         for (var n = 2; !file.Equals(p.File, StringComparison.OrdinalIgnoreCase) && System.IO.File.Exists(file); n++) file = Path.Combine(Folder, $"{stem} ({n}){Extension}");
         var text = Render(p);
         if (file == p.File && System.IO.File.Exists(file) && System.IO.File.ReadAllText(file) == text) return;
-        var temp = file + ".neu";
-        System.IO.File.WriteAllText(temp, text);
-        System.IO.File.Move(temp, file, true);
+        SafeFile.Write(file, text);
         if (p.File != "" && !file.Equals(p.File, StringComparison.OrdinalIgnoreCase)) System.IO.File.Delete(p.File);
         p.File = file;
     }

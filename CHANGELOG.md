@@ -1,5 +1,18 @@
 # Änderungen an PhonoCrate
 
+## 0.36.1 (31.12.2026)
+
+Diese Version macht das Programm sicherer und robuster.
+
+- Behoben: Antwortet ein Laufwerk nicht, etwa das NAS, spielt der Player Stücke von anderen Laufwerken trotzdem. Auch „Bearbeiten“, „Nacharbeiten“, „Liste speichern“ und das Einlegen einer CD warten nicht mehr darauf.
+- Behoben: Wird das Ersetzen einzelner Titel beim Übernehmen unterbrochen, etwa durch einen Stromausfall, stellt das Programm den alten Stand wieder her.
+- Behoben: Beim Überschreiben einer DVD-Kopie verschwindet die alte erst, wenn die neue an ihrem Platz ist.
+- Geändert: „Doppelte vergleichen“ prüft vor dem Löschen und Verschieben, ob sich die behaltene Fassung lesen lässt.
+- Geändert: Einstellungen, Listen und Albumangaben überstehen einen Stromausfall besser.
+- Geändert: Dateien von fremden Servern in Wiedergabelisten, ungewöhnliche Audioformate und übergroße Bilder werden vorsichtiger behandelt. Komprimierte WAV- und AIFF-Dateien spielt das Programm über ffmpeg.
+- Geändert: In Listen für Excel werden Texte, die wie eine Formel beginnen, immer als Text gespeichert.
+- Geändert: Das Programm sucht ffmpeg nicht mehr von selbst in „C:\ffmpeg“. Liegt es dort, wähl es einmal in den Einstellungen aus.
+
 ## 0.36.0 (31.12.2026)
 
 - Neu: Schreibweisen von Künstlern, Alben und Titeln lassen sich festlegen. Der Knopf „Schreibweisen“ in der Sammlung zeigt Unterschiede mit Cover, etwa „O, Yeah!“ und „Oh Yeah!“ bei zwei CDs desselben Albums. Ein Klick legt die richtige fest, das Programm gleicht dann alle Alben im Hintergrund an.

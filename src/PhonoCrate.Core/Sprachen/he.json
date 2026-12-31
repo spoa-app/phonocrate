@@ -1152,6 +1152,8 @@
  "Ändern": "שינוי",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "\"{0}\" נקבע ונשאר כך. אפשר לשנות זאת באוסף תחת \"צורות כתיב\".",
  "Schreibweisen: {0}": "צורות כתיב: {0}",
+ "Das Bild ist zu groß.": "התמונה גדולה מדי.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "הקובץ הזה נמצא בשרת לא מוכר ולכן אינו נפתח.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "מותקנת אצלכם גרסה {0}. גרסאות חדשות מגיעות דרך Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "לחפש ffmpeg חדש יותר בעת פתיחת ההגדרות",
  "Autostart in den Windows-Einstellungen ändern": "שינוי ההפעלה האוטומטית בהגדרות Windows"

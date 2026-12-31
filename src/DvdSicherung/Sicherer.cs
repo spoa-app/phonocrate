@@ -290,8 +290,12 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
                 }
                 catch (IOException e) { throw new SicherungsFehler(T($"\"{datei.Pfad}\" lässt sich nicht kopieren: {e.Message}"), e); }
             }
-            Loesche(ziel);
-            Directory.Move(teil, ziel);
+            // Die bisherige Kopie verschwindet erst, wenn die neue an ihrem Platz ist.
+            var alt = ziel + ".alt";
+            if (Path.Exists(ziel)) { Loesche(alt); Umbenennen(ziel, alt); }
+            try { Directory.Move(teil, ziel); }
+            catch { if (Path.Exists(alt) && !Path.Exists(ziel)) Umbenennen(alt, ziel); throw; }
+            Loesche(alt);
             _pfade.Add(ziel);
         }
         finally { Loesche(teil); }
@@ -418,11 +422,9 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
         }
     }
 
-    private static void SchreibeVerlauf(string pfad, List<Eintrag> verlauf)
-    {
-        File.WriteAllText(pfad + ".teil", JsonSerializer.Serialize(verlauf));
-        File.Move(pfad + ".teil", pfad, overwrite: true);
-    }
+    private static void SchreibeVerlauf(string pfad, List<Eintrag> verlauf) => PhonoCrate.Core.SafeFile.Write(pfad, JsonSerializer.Serialize(verlauf));
+
+    private static void Umbenennen(string von, string nach) { if (Directory.Exists(von)) Directory.Move(von, nach); else File.Move(von, nach); }
 
     private static void Loesche(string pfad)
     {

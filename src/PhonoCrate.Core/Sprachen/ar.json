@@ -1152,6 +1152,8 @@
  "Ändern": "تغيير",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» مثبّت ويبقى كذلك. يمكنك تغييره في المجموعة ضمن «طرق الكتابة».",
  "Schreibweisen: {0}": "طرق الكتابة: {0}",
+ "Das Bild ist zu groß.": "الصورة كبيرة جدًا.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "هذا الملف موجود على خادم غريب، لذلك لا يُفتح.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "لديك الإصدار {0}. تصل الإصدارات الجديدة عبر Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "البحث عن إصدار أحدث من ffmpeg عند فتح الإعدادات",
  "Autostart in den Windows-Einstellungen ändern": "تغيير التشغيل التلقائي في إعدادات Windows"

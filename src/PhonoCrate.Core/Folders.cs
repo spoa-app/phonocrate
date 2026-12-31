@@ -62,6 +62,17 @@ public static class Folders
     public static bool IsNetwork(string folder) => folder.StartsWith(@"\\")
         || OperatingSystem.IsWindows() && folder is [>= 'A' and <= 'Z' or >= 'a' and <= 'z', ':', ..] && new DriveInfo(folder[..1]).DriveType == DriveType.Network;
 
+    /// <summary>Liegt der Pfad auf einem Server, der zu keinem dieser Ordner gehört? Windows meldet sich an einem Server von selbst an, deshalb öffnet das Programm dort nichts, nur weil es in einer Liste steht.</summary>
+    public static bool IsForeignServer(string path, params IEnumerable<string> own) => Server(path) is { } server && !own.Any(o => server.Equals(Server(o), StringComparison.OrdinalIgnoreCase));
+
+    private static string? Server(string path)
+    {
+        path = path.Replace('/', '\\');
+        if (!path.StartsWith(@"\\")) return null;
+        if (path.StartsWith(@"\\?\UNC\", StringComparison.OrdinalIgnoreCase) || path.StartsWith(@"\\.\UNC\", StringComparison.OrdinalIgnoreCase)) path = @"\\" + path[8..];
+        return path[2..].Split('\\')[0];
+    }
+
     public static bool Same(string a, string b) =>
         Path.TrimEndingDirectorySeparator(Path.GetFullPath(a)).Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(b)), StringComparison.OrdinalIgnoreCase);
 

@@ -1152,6 +1152,8 @@
  "Ändern": "Ibdel",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” hu stabbilit u jibqa' hekk. Tista' tibdlu fil-kollezzjoni taħt “Kitbiet tal-isem”.",
  "Schreibweisen: {0}": "Kitbiet tal-isem: {0}",
+ "Das Bild ist zu groß.": "L-istampa hija kbira wisq.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Dan il-fajl jinsab fuq server mhux magħruf u għalhekk ma jinfetaħx.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Għandek il-verżjoni {0}. Verżjonijiet ġodda jaslu permezz tal-Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Fittex ffmpeg aktar ġdid meta tiftaħ is-settings",
  "Autostart in den Windows-Einstellungen ändern": "Ibdel il-bidu awtomatiku fis-settings tal-Windows"

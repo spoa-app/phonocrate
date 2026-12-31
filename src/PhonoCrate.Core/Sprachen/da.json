@@ -1152,6 +1152,8 @@
  "Ändern": "Ændr",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "»{0}« er fastlagt og forbliver sådan. Du kan ændre det i samlingen under »Stavemåder«.",
  "Schreibweisen: {0}": "Stavemåder: {0}",
+ "Das Bild ist zu groß.": "Billedet er for stort.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Filen ligger på en fremmed server og bliver derfor ikke åbnet.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du har version {0}. Nye versioner kommer via Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Søg efter en nyere ffmpeg, når indstillingerne åbnes",
  "Autostart in den Windows-Einstellungen ändern": "Skift automatisk start i Windows-indstillingerne"

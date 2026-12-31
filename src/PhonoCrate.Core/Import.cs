@@ -139,6 +139,8 @@ public sealed partial class Importer(OnlineData online, Settings settings)
     private static readonly string[] Images = [".jpg", ".jpeg", ".png", ".gif"];
     /// <summary>Bringt die Angaben eines Albums in die festgelegte Schreibweise.</summary>
     public Func<AlbumInfo, AlbumInfo>? Fix { get; init; }
+    /// <summary>Stellt den alten Stand her, wenn das Ersetzen einzelner Titel unterbrochen wird.</summary>
+    public RenameJournal? Journal { get; init; }
 
     /// <summary>Hierhin kommen in der Sammlung die Dateien, die eine bessere Fassung ersetzt hat, nach Datum.</summary>
     public const string ReplacedFolder = "PhonoCrate-Ersetzt";
@@ -901,34 +903,48 @@ public sealed partial class Importer(OnlineData online, Settings settings)
             var kept = Path.Combine(Root, ReplacedFolder, DateTime.Now.ToString("yyyy-MM-dd"), Path.GetRelativePath(Root, item.Folder));
             var result = new RipResult();
             var renamed = new Dictionary<string, string>();
-            foreach (var (t, old, temp) in ready)
-            {
-                var stem = StemFor(item, replacement.Tracks[t.Number]);
+            var away = new List<RenameJournal.Step>();
+            string Target(ImportTrack t) => Path.Combine(item.Folder, StemFor(item, replacement.Tracks[t.Number]) + t.TargetExtension);
+            foreach (var (t, old, _) in ready)
                 foreach (var name in old.Files.Select(f => Path.GetFileName(f)!).Where(f => File.Exists(Path.Combine(item.Folder, f))))
                 {
-                    var away = Path.Combine(kept, name);
-                    for (var n = 2; File.Exists(away); n++) away = Path.Combine(kept, $"{Path.GetFileNameWithoutExtension(name)} ({n}){Path.GetExtension(name)}");
-                    Directory.CreateDirectory(kept);
-                    MoveBack(Path.Combine(item.Folder, name), away);
-                    renamed[name] = stem + t.TargetExtension;
+                    var to = Path.Combine(kept, name);
+                    for (var n = 2; File.Exists(to) || away.Any(x => x.To.Equals(to, StringComparison.OrdinalIgnoreCase)); n++) to = Path.Combine(kept, $"{Path.GetFileNameWithoutExtension(name)} ({n}){Path.GetExtension(name)}");
+                    away.Add(new(Path.Combine(item.Folder, name), to));
+                    renamed[name] = Path.GetFileName(Target(t));
                 }
-                var target = Path.Combine(item.Folder, stem + t.TargetExtension);
-                File.Move(temp, target);
-                undo.Push(() => File.Delete(target));
-                var before = history?.Tracks.FirstOrDefault(x => x.Number == t.Number);
-                old.Files = [Path.GetFileName(target)];
-                // Prüfsumme und Bestätigung gehörten zu den alten Dateien.
-                (old.Checksum, old.Confirmed, old.Unsure) = (before?.Checksum ?? "", before?.Confirmed ?? 0, before?.Unsure ?? false);
-                result.Tracks.Add(new(old.Number, old.Unsure ? TrackState.Suspicious : TrackState.Done, [target], "", old.Checksum, old.Confirmed));
-            }
-            if (whole) record.ImportedFrom = history != null ? history.ImportedFrom : a.Folder;
-            record.Save(item.RecordPath);
-            undo.Clear();
+            // Liegt dort schon etwas Fremdes, scheitert das Verschieben, und die fremde Datei bleibt.
+            var fresh = ready.Select(r => Target(r.Track)).Where(f => !File.Exists(f) || away.Any(x => x.From.Equals(f, StringComparison.OrdinalIgnoreCase))).ToList();
+            if (Journal is { Waiting: false } journal) journal.Replace(item.RecordPath, away, fresh, Swap); else Swap();
             try { Retagger.UpdatePlaylists(item.Folder, renamed); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
             result.Folders.Add(item.Folder);
             if (!a.Loose) (a.Toc, a.Album, a.Approximate) = (record.Toc, record.Album, record.Approximate);
             return new(a, item.RecordPath, result);
+
+            bool Swap()
+            {
+                foreach (var (from, to) in away)
+                {
+                    Directory.CreateDirectory(kept);
+                    MoveBack(from, to);
+                }
+                foreach (var (t, old, temp) in ready)
+                {
+                    var target = Target(t);
+                    File.Move(temp, target);
+                    undo.Push(() => File.Delete(target));
+                    var before = history?.Tracks.FirstOrDefault(x => x.Number == t.Number);
+                    old.Files = [Path.GetFileName(target)];
+                    // Prüfsumme und Bestätigung gehörten zu den alten Dateien.
+                    (old.Checksum, old.Confirmed, old.Unsure) = (before?.Checksum ?? "", before?.Confirmed ?? 0, before?.Unsure ?? false);
+                    result.Tracks.Add(new(old.Number, old.Unsure ? TrackState.Suspicious : TrackState.Done, [target], "", old.Checksum, old.Confirmed));
+                }
+                if (whole) record.ImportedFrom = history != null ? history.ImportedFrom : a.Folder;
+                record.Save(item.RecordPath);
+                undo.Clear();
+                return true;
+            }
         }
         catch
         {
@@ -1056,7 +1072,7 @@ public static class Csv
     {
         text = Texts.Plain(text);
         // Excel würde einen Titel wie "=1+1" als Formel ausführen.
-        if (text.StartsWith('=')) text = "'" + text;
+        if (text.Length > 0 && text[0] is '=' or '+' or '-' or '@' or '\t' or '\r') text = "'" + text;
         return text.AsSpan().ContainsAny(";\"\r\n") ? $"\"{text.Replace("\"", "\"\"")}\"" : text;
     }
 }

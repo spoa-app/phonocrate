@@ -1152,6 +1152,8 @@
  "Ändern": "Newid",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "Mae “{0}” wedi'i bennu ac yn aros felly. Gelli di newid hyn yn y casgliad o dan “Sillafiadau”.",
  "Schreibweisen: {0}": "Sillafiadau: {0}",
+ "Das Bild ist zu groß.": "Mae'r llun yn rhy fawr.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Mae'r ffeil hon ar weinydd dieithr, felly nid yw'n cael ei hagor.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Mae gen ti fersiwn {0}. Daw fersiynau newydd drwy'r Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chwilio am ffmpeg mwy newydd wrth agor y gosodiadau",
  "Autostart in den Windows-Einstellungen ändern": "Newid y cychwyn awtomatig yng ngosodiadau Windows"

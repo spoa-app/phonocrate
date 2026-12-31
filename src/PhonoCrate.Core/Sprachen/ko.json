@@ -1152,6 +1152,8 @@
  "Ändern": "변경",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "‘{0}’은(는) 정해져 있어 그대로 유지됩니다. 컬렉션의 ‘표기’에서 바꿀 수 있습니다.",
  "Schreibweisen: {0}": "표기: {0}",
+ "Das Bild ist zu groß.": "그림이 너무 큽니다.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "이 파일은 알 수 없는 서버에 있어 열지 않습니다.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "현재 버전 {0}. 새 버전은 Microsoft Store를 통해 제공됩니다.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "설정을 열 때 새 ffmpeg 찾기",
  "Autostart in den Windows-Einstellungen ändern": "Windows 설정에서 자동 시작 변경"
