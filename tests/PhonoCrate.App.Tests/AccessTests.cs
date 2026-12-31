@@ -714,8 +714,11 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         Assert.Contains(covers.GetVisualDescendants().OfType<TextBox>(), t => t.Text == first.Album.Tracks[1].Title);
         covers.Close();
         window.Close();
-        foreach (var folder in paths.Skip(6).Append(root).Where(Directory.Exists)) Directory.Delete(folder, true);
+        var left = model.Collection.Items.Where(i => i.Album.Title != first.Album.Title).Select(i => i.Folder);
+        foreach (var folder in left.Append(root).ToList().Where(Directory.Exists)) Directory.Delete(folder, true);
         await model.Collection.UpdateAsync([.. model.Collection.Items.Select(i => i.RecordPath)]);
+        // Was hier übrig bliebe, brächte spätere Tests durcheinander.
+        Assert.Equal([first.Album.Title], model.Collection.Items.Select(i => i.Album.Title));
         return true;
     }, CancellationToken.None);
 
@@ -840,7 +843,9 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         var changed = Field<Settings>(window, "_settings");
         Assert.Equal("Messtöne", changed.AreaList[^2].Id);
         model.Apply(changed);
-        Assert.Equal("Messtöne", model.Collection!.Items[0].Album.Area.Id);
+        Assert.Equal(Texts.T("Einstellungen gespeichert."), model.Status);
+        CollectionItem Signals() => model.Collection!.Items.Single(i => i.Album.Title.Contains("Testsignale"));
+        Assert.Equal("Messtöne", Signals().Album.Area.Id);
         var kinds = collection.GetVisualDescendants().OfType<ComboBox>().First(c => c.ItemCount == 8);
         kinds.SelectedIndex = 6;
         Assert.Equal("Messtöne", kinds.SelectedItem);
@@ -858,11 +863,11 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         await Task.Delay(200);
         Click(window.GetVisualDescendants().OfType<Button>().Single(b => b.IsDefault));
         model.Apply(Field<Settings>(window, "_settings"));
-        Assert.Equal(Area.Effects, model.Collection.Items[0].Album.Area);
+        Assert.Equal(Area.Effects, Signals().Album.Area);
 
         // Ohne den Bereich zählt das Album wieder zur Musik, die Auswahl springt zurück.
         model.Apply(before);
-        Assert.Equal(Area.Music, model.Collection.Items[0].Album.Area);
+        Assert.Equal(Area.Music, Signals().Album.Area);
         Assert.Equal(0, kinds.SelectedIndex);
         collection.Close();
         return true;
