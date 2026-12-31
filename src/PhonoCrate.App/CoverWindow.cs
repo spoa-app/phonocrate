@@ -35,15 +35,18 @@ public sealed class CoverWindow : Window
     private readonly Button _paste = new() { Content = T("Bild einfügen") };
     private readonly Button _accept = new() { Content = T("Übernehmen"), Classes = { "accent" }, IsEnabled = false };
     private CancellationTokenSource _work = new();
+    private readonly ProgressBar _bar = new() { IsIndeterminate = true, IsVisible = false };
     private bool _loading;
 
-    public CoverWindow(MainModel model, AlbumInfo album)
+    /// <param name="song">Bei Einzeltiteln wird nach diesem Lied gesucht, „Einzeltitel“ ist ja kein Album.</param>
+    public CoverWindow(MainModel model, AlbumInfo album, TrackInfo? song = null)
     {
         (_model, _album) = (model, album);
         Title = T("Cover suchen");
         (Width, Height, MinWidth, MinHeight) = (760, 620, 560, 420);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        (_artist.Text, _title.Text) = album.IsUnknown ? ("", "") : (album.Artist, album.Title);
+        (_artist.Text, _title.Text) = album.IsUnknown ? ("", "") : song != null ? (song.Artist != "" ? song.Artist : album.Artist, song.Title) : (album.Artist, album.Title);
+        var label = song != null ? T("Titel") : T("Album");
 
         _search.Click += async (_, _) => await SearchAsync();
         foreach (var box in new[] { _artist, _title }) box.KeyDown += async (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; await SearchAsync(); } };
@@ -67,6 +70,7 @@ public sealed class CoverWindow : Window
             await Launcher.LaunchUriAsync(GoogleSearch(words));
             // Die eigene Suche soll den Hinweis nicht überschreiben.
             _work.Cancel();
+            _bar.IsVisible = false;
             _status.Text = T("Klick im Browser mit der rechten Maustaste auf das Bild und wähl „Bild kopieren“. Dann klick hier auf „Bild einfügen“.");
         };
         _paste.Click += async (_, _) => await PasteAsync();
@@ -90,16 +94,17 @@ public sealed class CoverWindow : Window
         var top = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*,Auto"), RowDefinitions = new RowDefinitions("Auto,Auto"), ColumnSpacing = 8, RowSpacing = 4, Margin = new Thickness(0, 0, 0, 12) };
         void Put(Control c, int row, int column) { Grid.SetRow(c, row); Grid.SetColumn(c, column); top.Children.Add(c); }
         Put(new TextBlock { Text = T("Künstler") }, 0, 0);
-        Put(new TextBlock { Text = T("Album") }, 0, 1);
+        Put(new TextBlock { Text = label }, 0, 1);
         Put(_artist, 1, 0);
         Put(_title, 1, 1);
         Put(_search, 1, 2);
         Zugang.Benenne(_artist, T("Künstler"));
-        Zugang.Benenne(_title, T("Album"));
+        Zugang.Benenne(_title, label);
+        Zugang.Benenne(_bar, T("Fortschritt"));
         Zugang.Benenne(_list, T("Cover"));
         Zugang.Meldung(_status);
         var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _google, _paste, _file, _accept, cancel } };
-        var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 12, 0, 0), Children = { _status, buttons } };
+        var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 12, 0, 0), Children = { _bar, _status, buttons } };
         DockPanel.SetDock(top, Dock.Top);
         DockPanel.SetDock(bottom, Dock.Bottom);
         Content = new DockPanel { Margin = new Thickness(16), Children = { top, bottom, _list } };
@@ -123,6 +128,7 @@ public sealed class CoverWindow : Window
         {
             if (await read() is not { } cover) { _status.Text = nothing; return; }
             _work.Cancel();
+            _bar.IsVisible = false;
             var picture = new Bitmap(new MemoryStream(cover.Data));
             _hits.Insert(0, new(new("", "", T($"Eingefügtes Bild, {picture.PixelSize.Width} × {picture.PixelSize.Height}"), []), picture, cover));
             _list.SelectedIndex = 0;
@@ -156,6 +162,7 @@ public sealed class CoverWindow : Window
         _hits.Clear();
         if (artist == "" && title == "") { _status.Text = ""; _artist.Focus(); return; }
         _status.Text = T("Cover wird gesucht …");
+        _bar.IsVisible = true;
         // Die gespeicherte Kennung gilt nur, solange nach diesem Album gesucht wird.
         var known = artist == _album.Artist && title == _album.Title ? _album : null;
         try
@@ -170,6 +177,8 @@ public sealed class CoverWindow : Window
             _status.Text = _hits.Count > 0 ? T($"Gefundene Cover: {_hits.Count}. Wähl eines aus.") : problem != "" ? problem : T("Kein Cover gefunden.");
         }
         catch (OperationCanceledException) { }
+        // Eine neue Suche zeigt ihren eigenen Fortschritt.
+        finally { if (work == _work || _work.IsCancellationRequested) _bar.IsVisible = false; }
     }
 
     private async Task AcceptAsync()
@@ -178,6 +187,7 @@ public sealed class CoverWindow : Window
         if (hit.Own != null) { Close(hit.Own); return; }
         // Die weitere Suche ist damit überflüssig.
         _work.Cancel();
+        _bar.IsVisible = false;
         _work = new CancellationTokenSource();
         (_loading, _accept.IsEnabled) = (true, false);
         _status.Text = T("Das Cover wird geladen …");

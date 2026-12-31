@@ -60,6 +60,7 @@ public sealed class CollectionWindow : Window
     private readonly Button _retag = new() { Content = T("Neu taggen") };
     private readonly MenuItem _covers = new() { Header = T("Cover ergänzen") };
     private readonly MenuItem _spellings = new() { Header = T("Schreibweisen angleichen") };
+    private readonly MenuItem _renumber = new() { Header = T("Nummerierung angleichen") };
     private readonly Button _ripped = new() { IsVisible = false };
     private readonly MenuItem _export = new() { Header = T("Liste exportieren") };
     private readonly Button _playlists = new() { Content = T("Wiedergabelisten") };
@@ -76,20 +77,23 @@ public sealed class CollectionWindow : Window
     /// <summary>Das gewählte Album mit seinen Titeln, rechts neben den Alben oder darunter.</summary>
     private readonly AlbumView _album;
     private readonly Grid _split;
-    private bool _filling;
+    private bool _filling, _held, _late;
     private string? _running;
 
     /// <summary>Eine Zeile: ein Album oder ein einzelner Titel daraus.</summary>
-    private sealed record Entry(CollectionItem Item, TrackHit? Track);
+    /// <param name="Discs">Alle CDs des Albums, Item ist die erste. Bei einem Titel nur seine CD.</param>
+    private sealed record Entry(CollectionItem Item, TrackHit? Track, IReadOnlyList<CollectionItem> Discs)
+    {
+        public Entry(CollectionItem item, TrackHit? track) : this(item, track, [item]) { }
+    }
 
     public CollectionWindow(MainModel model)
     {
         _model = model;
         Title = T("Sammlung");
-        Width = 1040;
-        Height = 700;
         MinWidth = 640;
         MinHeight = 480;
+        Look.Size(this, 1350, 910);
         _pictures = new(() => _model.Settings);
         _album = new(_model, _pictures);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -117,8 +121,9 @@ public sealed class CollectionWindow : Window
         // Was zuletzt angefasst wurde, gilt: ganze Alben links oder einzelne Titel rechts.
         _list.AddHandler(PointerPressedEvent, (_, _) => _album.Tracks.UnselectAll(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
         _list.KeyDown += (_, e) => { if (e.Key != Avalonia.Input.Key.Tab) _album.Tracks.UnselectAll(); };
+        _album.Unselect += () => { if (_list.SelectedIndex is >= 0 and var first) { _list.Choose([_list.Items[first]!]); _list.ScrollIntoView(first); } };
         _album.Tracks.SelectionChanged += (_, _) => UpdateButtons();
-        _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : item.Track is { } t ? TrackRow(item.Item, t) : new AlbumLine(item.Item, _pictures, AlbumRow(item.Item, _model.Settings.AlbumOrder), _running));
+        _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : item.Track is { } t ? TrackRow(item.Item, t) : new AlbumLine(item.Discs, _pictures, AlbumRow(item.Discs, _model.Settings.AlbumOrder), _running));
         CopyText.Enable(_list, o => o is Entry e ? Text(e) : "");
         CopyText.Enable(_album.Tracks, o => o is AlbumTrack t ? Text(ToEntry(t)) : "");
         static string Text(Entry e) => e is { Item: var i, Track: var t }
@@ -134,12 +139,21 @@ public sealed class CollectionWindow : Window
         ToolTip.SetTip(_play, T("Spielt die markierten Alben oder Titel, auch mit Doppelklick. Ein einzelner Titel spielt danach mit der Liste weiter."));
         ToolTip.SetTip(_queue, T("Hängt die markierten Alben oder Titel an die Warteschlange an. Du kannst sie auch mit der Maus nach unten auf die Leiste ziehen."));
         _folder.Click += (_, _) => OpenFolder();
+        _renumber.Click += async (_, _) => { if (_model.CanChange) await MainWindow.RenumberAsync(_model, this, false); };
         _spellings.Click += (_, _) => SpellingWindow.Open(_model, (Window)Owner!);
         _retag.Click += async (_, _) =>
         {
-            if (Selection().FirstOrDefault() is not { Item: var item } || !_model.CanEdit) return;
-            (Owner as Window)?.Activate();
-            await _model.OpenRecordAsync(item.RecordPath);
+            var discs = Selection().Select(e => e.Item).Distinct().ToList();
+            if (discs.Count == 0 || !_model.CanChange) return;
+            // Das Hauptfenster zeigt immer eine CD.
+            if (discs.Count > 1) AlbumView.ShowMenu(_retag, discs.Select(i => ($"CD {i.Album.DiscNumber}", (Action)(() => _ = Open(i)))));
+            else await Open(discs[0]);
+
+            async Task Open(CollectionItem item)
+            {
+                (Owner as Window)?.Activate();
+                await _model.OpenRecordAsync(item.RecordPath);
+            }
         };
         _edit.Click += async (_, _) => await EditAsync();
         ToolTip.SetTip(_edit, T("Tags und Cover ändern, auch für mehrere Alben oder Titel. Mit Strg oder Umschalt wählst du mehrere aus."));
@@ -170,7 +184,7 @@ public sealed class CollectionWindow : Window
         static TextBlock Label(string text) => new() { Text = text, VerticalAlignment = VerticalAlignment.Center };
         var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _kind, _view, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
         Grid.SetColumn(limits, 1);
-        _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, _spellings, new Separator(), _export } };
+        _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, _spellings, _renumber, new Separator(), _export } };
         var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _ripped, _twice, _playlists, _more, _backup } };
         Grid.SetColumn(tools, 1);
         var filters = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _checkBox, _order } };
@@ -204,13 +218,17 @@ public sealed class CollectionWindow : Window
         Content = new DockPanel { Children = { bar, main } };
         Zugang.Reihenfolge(main, bar);
 
-        _model.CollectionChanged += Fill;
+        // Solange die Maustaste gedrückt ist, bleibt die Liste stehen. Sonst ginge der Klick ins Leere.
+        AddHandler(PointerPressedEvent, (_, _) => _held = true, Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+        AddHandler(PointerReleasedEvent, (_, _) => Release(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+        AddHandler(PointerCaptureLostEvent, (_, _) => Release(), Avalonia.Interactivity.RoutingStrategies.Tunnel | Avalonia.Interactivity.RoutingStrategies.Bubble, true);
+        _model.CollectionChanged += Refresh;
         _model.AreasChanged += ShowAreas;
         ShowAreas();
         _model.PropertyChanged += OnModelChanged;
         _model.PlayerChanged += ShowRunning;
         ShowRunning();
-        Closed += (_, _) => { _model.PlayerChanged -= ShowRunning; _model.AreasChanged -= ShowAreas; _model.CollectionChanged -= Fill; _model.PropertyChanged -= OnModelChanged; };
+        Closed += (_, _) => { _model.PlayerChanged -= ShowRunning; _model.AreasChanged -= ShowAreas; _model.CollectionChanged -= Refresh; _model.PropertyChanged -= OnModelChanged; };
         Opened += (_, _) =>
         {
             // Wie breit die Knöpfe sind, hängt von der Sprache ab.
@@ -251,7 +269,7 @@ public sealed class CollectionWindow : Window
     /// <summary>Zeigt das zuerst markierte Album, bei mehreren nur ihre Zahl.</summary>
     private void ShowAlbum()
     {
-        if (_view.SelectedIndex == 0) _album.Show([.. ListSelection().Select(e => e.Item)]);
+        if (_view.SelectedIndex == 0) _album.Show([.. Rows().Select(e => e.Discs)]);
         UpdateButtons();
     }
 
@@ -270,7 +288,7 @@ public sealed class CollectionWindow : Window
     private async Task ExportAsync()
     {
         if (_model.Collection is not { } collection) return;
-        var shown = (_list.ItemsSource as IEnumerable<Entry> ?? []).Select(e => e.Item).DistinctBy(i => i.RecordPath, StringComparer.OrdinalIgnoreCase).ToList();
+        var shown = (_list.ItemsSource as IEnumerable<Entry> ?? []).SelectMany(e => e.Discs).DistinctBy(i => i.RecordPath, StringComparer.OrdinalIgnoreCase).ToList();
         await new ExportWindow([.. collection.Items], shown).ShowDialog(this);
     }
 
@@ -320,27 +338,32 @@ public sealed class CollectionWindow : Window
 
     private void OnModelChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(MainModel.CanEdit)) UpdateButtons();
+        if (e.PropertyName == nameof(MainModel.CanChange)) UpdateButtons();
     }
 
     private void UpdateButtons()
     {
         var chosen = Selection();
         var albums = chosen.Select(e => e.Item).Distinct().Count();
-        _folder.IsEnabled = albums == 1;
-        _retag.IsEnabled = albums == 1 && _model.CanEdit;
+        var one = albums == 1 || _view.SelectedIndex == 0 && _album.Selected.Count == 0 && Rows().Count == 1;
+        _folder.IsEnabled = one;
+        _retag.IsEnabled = one && _model.CanChange;
+        _renumber.IsEnabled = _model.CanChange;
         _enlist.IsEnabled = _play.IsEnabled = _queue.IsEnabled = albums > 0 && _model.Collection is { Offline: false };
-        _album.CanChange = _model.CanEdit && _model.Collection is { Offline: false };
-        _edit.IsEnabled = albums > 0 && _model.CanEdit && _model.Collection is { Offline: false };
+        _album.CanChange = _model.CanChange && _model.Collection is { Offline: false };
+        _edit.IsEnabled = albums > 0 && _model.CanChange && _model.Collection is { Offline: false };
     }
 
     /// <summary>Worauf sich die Knöpfe beziehen: die markierten Titel des gezeigten Albums, sonst die markierten Zeilen der Liste.</summary>
     private List<Entry> Selection() => _album.Selected is { Count: > 0 } tracks && _view.SelectedIndex == 0 ? [.. tracks.Select(ToEntry)] : ListSelection();
 
+    /// <summary>Die markierten Zeilen, Alben aus mehreren CDs einzeln je CD.</summary>
+    private List<Entry> ListSelection() => [.. Rows().SelectMany(e => e.Track != null ? [e] : e.Discs.Select(i => new Entry(i, null)))];
+
     /// <summary>Die markierten Zeilen in der Reihenfolge der Liste.</summary>
-    private List<Entry> ListSelection()
+    private List<Entry> Rows()
     {
-        var chosen = _list.SelectedItems?.OfType<Entry>().ToHashSet() ?? [];
+        var chosen = _list.Chosen().OfType<Entry>().ToHashSet();
         return (_list.ItemsSource as IEnumerable<Entry> ?? []).Where(chosen.Contains).ToList();
     }
 
@@ -363,10 +386,24 @@ public sealed class CollectionWindow : Window
     private async Task EditAsync()
     {
         var chosen = Selection();
-        if (chosen.Count == 0 || !_model.CanEdit) return;
+        if (chosen.Count == 0 || !_model.CanChange) return;
         var items = chosen.Select(e => e.Item).DistinctBy(i => i.RecordPath, StringComparer.OrdinalIgnoreCase).ToList();
         var tracks = chosen[0].Track == null ? null : chosen.Select(e => (e.Item.RecordPath, e.Track!.Number)).ToHashSet();
         await new EditWindow(_model, items, tracks).ShowDialog(this);
+    }
+
+    /// <summary>Die Sammlung hat sich geändert, etwa weil das Programm sie beim Start noch durchsucht.</summary>
+    private void Refresh()
+    {
+        if (_held) _late = true;
+        else Fill();
+    }
+
+    private void Release()
+    {
+        _held = false;
+        // Erst wenn der Klick selbst verarbeitet ist.
+        if (_late) Avalonia.Threading.Dispatcher.UIThread.Post(() => { if (!_late || _held) return; _late = false; Fill(); });
     }
 
     private void Fill()
@@ -389,7 +426,8 @@ public sealed class CollectionWindow : Window
         }
         var waiting = _model.Waiting;
         (_ripped.IsVisible, _ripped.Content) = (waiting > 0, waiting == 1 ? T("1 gerippte CD übernehmen") : T($"{waiting} gerippte CDs übernehmen"));
-        var selected = ListSelection().Select(e => (e.Item.RecordPath, e.Track?.Number)).ToHashSet();
+        var known = collection.Items.Select(i => i.RecordPath).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var selected = ListSelection().Select(e => (known.Contains(e.Item.RecordPath) ? e.Item.RecordPath : _model.Moved.GetValueOrDefault(e.Item.RecordPath, ""), e.Track?.Number)).ToHashSet();
         var query = new SearchQuery(_search.Text ?? "", Year(_from), Year(_to));
         var items = _kind.SelectedIndex <= 0 ? collection.Items : [.. collection.Items.Where(i => i.Album.Area == _areas[_kind.SelectedIndex - 1])];
         var chosen = items.Where(Checks[check].Applies);
@@ -410,21 +448,21 @@ public sealed class CollectionWindow : Window
             var matches = query.IsEmpty ? null : collection.FindAlbums(query);
             var found = chosen.Where(i => matches == null || matches.Contains(i.RecordPath));
             var names = StringComparer.CurrentCultureIgnoreCase;
-            shown = (_model.Settings.AlbumOrder switch
+            shown = [.. AlbumSets.Discs((_model.Settings.AlbumOrder switch
                 {
                     AlbumOrder.Title => found.OrderBy(i => i.Album.Title, names).ThenBy(i => i.Album.Artist, names).ThenBy(i => i.Album.Year),
                     // Alben ohne Jahr stehen am Ende.
                     AlbumOrder.Year => found.OrderBy(i => i.Album.Year == "").ThenBy(i => i.Album.Year).ThenBy(i => i.Album.Artist, names).ThenBy(i => i.Album.Title, names),
                     _ => found.OrderBy(i => i.Album.Artist, names).ThenBy(i => i.Album.Year).ThenBy(i => i.Album.Title, names),
-                }).ThenBy(i => i.Album.DiscNumber)
-                .Select(i => new Entry(i, null)).ToList();
+                }).ThenBy(i => i.Album.DiscNumber).ThenBy(i => i.Album.Tracks.Select(t => t.Number).DefaultIfEmpty().Min())).Select(d => new Entry(d[0], null, d))];
             var all = collection.Items.Count == 1 ? T("1 CD") : T($"{collection.Items.Count} CDs");
-            count = shown.Count == collection.Items.Count ? all : T($"{shown.Count} von {all}");
+            var discs = shown.Sum(e => e.Discs.Count);
+            count = discs == collection.Items.Count ? all : T($"{discs} von {all}");
         }
         _list.ItemsSource = shown;
-        foreach (var e in shown.Where(e => selected.Contains((e.Item.RecordPath, e.Track?.Number)))) _list.SelectedItems!.Add(e);
+        _list.Choose(shown.Where(e => e.Discs.Any(i => selected.Contains((i.RecordPath, e.Track?.Number)))));
         // Beim Öffnen und nach einer Suche ist gleich ein Album zu sehen.
-        if (_view.SelectedIndex == 0 && _list.SelectedItems!.Count == 0 && shown.Count > 0) _list.SelectedIndex = 0;
+        if (_view.SelectedIndex == 0 && _list.Selection.Count == 0 && shown.Count > 0) _list.SelectedIndex = 0;
         _summary.Text = collection.Items.Count == 0 ? T($"In der Sammlung ist noch keine CD: {_model.Settings.EffectiveCollectionFolder}") : count + (collection.Offline ? T(". Der Ordner der Sammlung ist nicht erreichbar, das ist der letzte bekannte Stand.") : "") + (check > 0 && shown.Count > 0 ? $". {Checks[check].Advice}" : "");
         _all.IsEnabled = shown.Count > 0;
     }
@@ -450,12 +488,26 @@ public sealed class CollectionWindow : Window
         return panel;
     }
 
-    internal static string Facts(CollectionItem i)
+    /// <summary>Welche CD es ist oder wie viele das Album hier hat.</summary>
+    internal static string DiscText(IReadOnlyList<CollectionItem> discs) =>
+        discs.Count > 1 ? ", " + T($"{discs.Count} CDs") : discs[0].Album is { DiscCount: > 1 } a ? T($", CD {a.DiscNumber} von {a.DiscCount}") : "";
+
+    internal static string Facts(params IReadOnlyList<CollectionItem> discs)
     {
-        var formats = string.Join(T(" und "), i.Formats.Order().Select(f => f[1..].ToUpperInvariant()));
-        return T($"{i.TrackCount} Titel{(formats != "" ? $", {formats}" : "")}, {(i.Record.ImportedFrom != "" ? T("übernommen") : T("gespeichert"))} am {i.Record.SavedAt:dd.MM.yyyy}")
+        var i = discs[0];
+        var (tracks, confirmed) = (discs.Sum(d => d.TrackCount), discs.Sum(d => d.Confirmed));
+        var formats = string.Join(T(" und "), discs.SelectMany(d => d.Formats).Distinct().Order().Select(f => f[1..].ToUpperInvariant()));
+        return T($"{tracks} Titel{(formats != "" ? $", {formats}" : "")}, {(i.Record.ImportedFrom != "" ? T("übernommen") : T("gespeichert"))} am {i.Record.SavedAt:dd.MM.yyyy}")
                     + (i.Record.Approximate ? "" : ", ")
-                    + (i.Record.Approximate ? "" : i is { Confirmed: 0, Record.ImportedFrom: not "" } ? T("Kopie noch nicht geprüft") : i.Confirmed == i.TrackCount ? T("alle Titel bestätigt") : T($"{i.Confirmed} von {i.TrackCount} Titeln bestätigt"));
+                    + (i.Record.Approximate ? "" : confirmed == 0 && i.Record.ImportedFrom != "" ? T("Kopie noch nicht geprüft") : confirmed == tracks ? T("alle Titel bestätigt") : T($"{confirmed} von {tracks} Titeln bestätigt"));
+    }
+
+    /// <summary>Was an einem Album aus mehreren CDs auffällt. Gilt etwas nur für eine davon, steht ihre Nummer davor.</summary>
+    internal static List<string> Hints(IReadOnlyList<CollectionItem> discs)
+    {
+        if (discs.Count == 1) return Hints(discs[0]);
+        var each = discs.Select(i => (Disc: i.Album.DiscNumber, Hints: Hints(i))).ToList();
+        return [.. each.SelectMany(d => d.Hints.Select(h => each.All(o => o.Hints.Contains(h)) ? h : $"CD {d.Disc}: {h}")).Distinct()];
     }
 
     /// <summary>Was an einem Album auffällt.</summary>
@@ -465,6 +517,7 @@ public sealed class CollectionWindow : Window
         var hints = new List<string>();
         if (i.BadTracks.Count > 0) hints.Add(T($"Titel {string.Join(", ", i.BadTracks)} unsicher gelesen"));
         if (i.Incomplete) hints.Add(T("Es fehlen Musikdateien"));
+        if (i.OtherParts.Count > 0) hints.Add(T("Diese CD ist in mehreren Teilen gespeichert"));
         if (i.DuplicateAlbum) hints.Add(T("Mehrfach vorhanden"));
         if (i.DuplicateTracks.Count > 0) hints.Add(T($"Auch auf anderen Alben: Titel {string.Join(", ", i.DuplicateTracks.Order().Select(n => i.Album.Tracks.FirstOrDefault(t => t.Number == n)?.ShownNumber ?? n))}"));
         if (a.Area != Area.Music) hints.Add(Areas.NameOf(a.Area));
@@ -473,22 +526,25 @@ public sealed class CollectionWindow : Window
     }
 
     /// <summary>Kurz gehalten, alles Weitere steht beim gewählten Album.</summary>
-    private static StackPanel AlbumRow(CollectionItem i, AlbumOrder order)
+    private static StackPanel AlbumRow(IReadOnlyList<CollectionItem> discs, AlbumOrder order)
     {
+        var i = discs[0];
         var a = i.Album;
         var panel = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
         // Fett steht, wonach die Liste geordnet ist.
         var byArtist = order == AlbumOrder.Artist && !a.IsUnknown;
         panel.Children.Add(new TextBlock { Text = byArtist ? a.Artist : a.Title, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
-        var second = $"{(a.IsUnknown ? Facts(i) : byArtist ? a.Title : a.Artist)}{(a.Year != "" ? $", {a.Year}" : "")}{(a.DiscCount > 1 ? T($", CD {a.DiscNumber} von {a.DiscCount}") : "")}";
+        var second = $"{(a.IsUnknown ? Facts(i) : byArtist ? a.Title : a.Artist)}{(a.Year != "" ? $", {a.Year}" : "")}{DiscText(discs)}";
         panel.Children.Add(new TextBlock { Text = second, Classes = { "hint" }, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis });
-        if (Hints(i) is { Count: > 0 } hints) panel.Children.Add(new TextBlock { Text = string.Join(". ", hints) + ".", Classes = { "hint" }, TextWrapping = TextWrapping.Wrap });
-        ToolTip.SetTip(panel, QualityTip(i));
+        if (Hints(discs) is { Count: > 0 } hints) panel.Children.Add(new TextBlock { Text = string.Join(". ", hints) + ".", Classes = { "hint" }, TextWrapping = TextWrapping.Wrap });
+        ToolTip.SetTip(panel, QualityTip(discs));
         return panel;
     }
 
     /// <summary>Format und Qualität, einzeln für jeden Titel, sobald sie sich unterscheiden. Dieselben Angaben stehen in der Ansicht „Einzelne Titel“ auch ohne Maus.</summary>
-    internal static string QualityTip(CollectionItem i)
+    internal static string QualityTip(IReadOnlyList<CollectionItem> discs) => string.Join("\n\n", discs.Select(QualityTip));
+
+    private static string QualityTip(CollectionItem i)
     {
         var lines = new List<string>();
         var tracks = i.Album.Tracks.Where(t => i.Qualities?.ContainsKey(t.Number) == true).Select(t => (Track: t, Text: i.Qualities![t.Number].Description)).ToList();

@@ -1,4 +1,4 @@
-# PhonoCrate 0.33.0
+# PhonoCrate 0.34.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -85,6 +85,12 @@ Se la cartella della raccolta non è raggiungibile, per esempio perché il NAS �
 
 **Cartella:** accanto all'album scelto c'è la cartella in cui si trovano i file. Un clic la apre.
 
+**Gli album con più CD** compaiono nell'elenco come un solo album, con i CD separati a destra. Se i file hanno nomi diversi dall'impostazione, un pulsante accanto all'album li rinomina, dopo un'anteprima. Per tutta la raccolta usa **Uniforma numerazione** in **Altre azioni**. La ridenominazione avviene in background, puoi continuare ad ascoltare musica e a leggere CD. Puoi annullarla: gli album finiti restano così, gli altri sono invariati. Se l'unità sparisce a metà, il programma ripristina l'album iniziato al prossimo avvio. Le playlist si aggiornano.
+
+**CD divisi:** se le tracce di un CD sono nella raccolta come due album, per esempio da 1 a 14 e da 15 a 17, **Unisci** ne rifà uno solo. Se i CD di un album hanno titoli leggermente diversi, **Uniforma i titoli dell’album** li uniforma.
+
+**Copertina grande:** un clic sulla copertina la mostra in grande, con un link per cercare l'album su internet. Per i brani singoli, **Cerca copertina** vale per una canzone.
+
 **Aggiungi copertine mancanti:** la copertina si trova in ogni cartella di album come `cover.jpg` e `folder.jpg`, perché i lettori cercano nomi diversi. Il pulsante aggiunge i file mancanti agli album più vecchi e non cambia quelli esistenti. I nomi si scelgono in Impostazioni, Copertina. Se un'immagine scaricata supera i 600 KB, il programma prende da solo la versione più piccola.
 
 **CD doppi:** se inserisci un CD già salvato per intero, senti un suono di avviso e il programma ti dice dove si trova. Non viene letto di nuovo. Se vuoi rileggerlo comunque, imposta «Il file esiste già» su «Sovrascrivi».
@@ -96,7 +102,7 @@ Se la cartella della raccolta non è raggiungibile, per esempio perché il NAS �
 - **Sposta:** la versione va in una cartella a tua scelta fuori dalla raccolta.
 - **Eliminare:** i file vanno nel cestino. Sulle chiavette USB sono persi per sempre. Sulle unità di rete possono essere persi per sempre, a meno che il NAS abbia un proprio cestino.
 
-**Versioni:** se un album è salvato più volte, **Confronta le versioni** accanto apre solo le sue versioni. **Segui il consiglio** tiene la versione consigliata e segna le altre da riordinare: vanno nel cestino, o vengono spostate dove non c'è. Solo **Riordina** lo esegue, dopo una domanda. Sotto ci sono i brani delle versioni affiancati, così come si trovano davvero nelle cartelle, con durata e qualità. Le differenze e i brani mancanti sono in grassetto. Nell'elenco di tutti i doppioni li mostra **Confronta i brani**.
+**Versioni:** se un album è salvato più volte, **Confronta le versioni** accanto apre solo le sue versioni. **Segui il consiglio** tiene la versione consigliata e segna le altre da riordinare: vanno nel cestino, o vengono spostate dove non c'è. Solo **Riordina** lo esegue, dopo una domanda. Sotto ci sono i brani delle versioni affiancati, così come si trovano davvero nelle cartelle, con durata e qualità. Le differenze e i brani mancanti sono in grassetto. Nell'elenco di tutti i doppioni li mostra **Confronta i brani**. Ciò che si adatta meglio è in verde chiaro e ha un segno di spunta.
 
 Un brano presente in un album e in un best of non conta come doppione. Per vedere anche questi brani, spunta **Mostra anche i brani presenti in più album, per esempio in un best of**. Se ne elimini uno, quell'album non è più completo; il programma lo segnala. Ciò che è stato fatto è annotato in `PhonoCrate-Protokolle`.
 
@@ -232,7 +238,7 @@ Tiene aggiornata una copia di tutta la raccolta su un altro disco. Lo trovi nell
 2. Il programma confronta e mostra che cosa è nuovo, cambiato o sparito.
 3. **Esegui il backup ora** trasferisce solo questi file e rilegge ogni copia per controllo.
 
-Non viene eliminato nulla: i file sostituiti e quelli spariti vanno nella cartella `Alte Fassungen` del backup, ordinati per data. Puoi svuotarla a mano quando lo spazio scarseggia.
+Non viene eliminato nulla: i file sostituiti e quelli spariti vanno nella cartella `Alte Fassungen` del backup, ordinati per data. Puoi svuotarla a mano quando lo spazio scarseggia. Se rinomini soltanto i file, il programma rinomina anche le copie invece di trasferirle di nuovo.
 
 Un backup interrotto riprende la volta successiva dallo stesso punto. Se la raccolta non è raggiungibile o è vuota, non succede nulla. Se mancano molti più file del normale, il programma avvisa prima del backup.
 
@@ -273,7 +279,7 @@ Con **Riscrivi i tag** scegli una cartella di album. Il programma cerca di nuovo
 
 ## Impostazioni
 
-Tutte le impostazioni si trovano nella finestra **Impostazioni**. Vengono salvate in `%APPDATA%\PhonoCrate\einstellungen.json`. Se accanto all'EXE c'è un `einstellungen.json`, vale quello.
+Tutte le impostazioni si trovano nella finestra **Impostazioni**. Vengono salvate in `%APPDATA%\PhonoCrate\einstellungen.json`. Se accanto all'EXE c'è un `einstellungen.json`, vale quello. Un clic sul punto interrogativo accanto a un'impostazione la spiega in breve.
 
 Segnaposto per cartelle e nomi dei file:
 
@@ -291,7 +297,7 @@ Segnaposto per cartelle e nomi dei file:
 
 Una barra separa le cartelle. Per cartelle separate per formato usa per esempio `{format}/{albumkuenstler}/{album} ({jahr})`.
 
-Gli album con più CD stanno in un'unica cartella e `{cdnr}` mette davanti il numero del CD: 101, 102, 201, 202. Gli album con un solo CD mantengono 01, 02. `{nr}` è già compreso in `{cdnr}`. Con il selettore **Numerazione**, in alto nella finestra principale, scegli a mano 01 o 101, anche prima di inserire il CD. Vale finché non lo cambi o chiudi il programma. Se preferisci sottocartelle «CD 1» e «CD 2», aggiungi `/{cdordner}` alla cartella e usa `{nr}` nel nome del file.
+In **Nomi dei file**, **Album con più CD**, scegli se tutti i CD stanno in una cartella o ognuno nella propria. In una cartella `{cdnr}` mette davanti il numero del CD: 101, 102, 201, 202. Con le cartelle «CD 1» e «CD 2» ogni CD comincia da 01. Quando cambi, il programma chiede se adattare gli album esistenti. Gli album con un solo CD mantengono 01, 02. `{nr}` è già compreso in `{cdnr}`. Con il selettore **Numerazione**, in alto nella finestra principale, scegli a mano 01 o 101, anche prima di inserire il CD. Vale finché non lo cambi o chiudi il programma.
 
 I DVD bonus non contano. Se nei dati manca il numero del CD, scrivilo nella finestra principale, in «CD … di …».
 

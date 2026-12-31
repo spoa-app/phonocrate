@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace PhonoCrate.Core;
 
-public enum BackupAction { New, Changed, Removed }
+public enum BackupAction { New, Changed, Removed, Renamed }
 
 public sealed class BackupStep(BackupAction action, string path, long size)
 {
@@ -12,6 +12,8 @@ public sealed class BackupStep(BackupAction action, string path, long size)
     /// <summary>Pfad unterhalb der Sammlung, mit Schrägstrichen.</summary>
     public string Path => path;
     public long Size => size;
+    /// <summary>Unter diesem Pfad liegt dieselbe Datei schon am Ziel, nur mit altem Namen.</summary>
+    public string From { get; init; } = "";
     public string Error { get; set; } = "";
 }
 
@@ -22,7 +24,7 @@ public sealed class BackupPlan
     public DateTime? Last { get; init; }
     /// <summary>Etwas Ungewöhnliches, das man vor dem Sichern lesen sollte.</summary>
     public string Warning { get; init; } = "";
-    public long BytesToCopy => Steps.Where(s => s.Action != BackupAction.Removed).Sum(s => s.Size);
+    public long BytesToCopy => Steps.Where(s => s.Action is BackupAction.New or BackupAction.Changed).Sum(s => s.Size);
 }
 
 /// <summary>
@@ -106,6 +108,14 @@ public sealed class Backup(string source, string target, bool player = false)
         var unchanged = files.Count - steps.Count;
         // Nur was diese Sicherung selbst angelegt hat, gilt als entfallen. Fremde Dateien bleiben unberührt.
         var removed = known.Files.Where(f => !files.ContainsKey(f.Key)).Select(f => new BackupStep(BackupAction.Removed, f.Key, f.Value.Size)).ToList();
+        // Umbenannte Dateien werden am Ziel ebenfalls umbenannt, statt neu kopiert und alt aufgehoben.
+        var gone = removed.Where(r => known.Files[r.Path].Sha256 != "" && copies.TryGetValue(r.Path, out var c) && c.Size == r.Size).ToLookup(r => (r.Size, known.Files[r.Path].Modified, Path.GetExtension(r.Path).ToLowerInvariant()));
+        for (var i = 0; i < steps.Count; i++)
+            if (steps[i] is { Action: BackupAction.New } s && files[s.Path] is var f && gone[(f.Size, f.Modified, Path.GetExtension(s.Path).ToLowerInvariant())].FirstOrDefault(removed.Contains) is { } old)
+            {
+                steps[i] = new(BackupAction.Renamed, s.Path, s.Size) { From = old.Path };
+                removed.Remove(old);
+            }
         steps.AddRange(removed.OrderBy(s => s.Path, StringComparer.CurrentCultureIgnoreCase));
 
         var warnings = new List<string>();
@@ -138,7 +148,7 @@ public sealed class Backup(string source, string target, bool player = false)
                 try
                 {
                     if (step.Action == BackupAction.Removed) Retire(step.Path, old, known);
-                    else Copy(step.Path, old, known, bytes => progress?.Report((step.Path, (before + bytes) / (double)total)), ct);
+                    else if (step.Action != BackupAction.Renamed || !Rename(step, known, ct)) Copy(step.Path, old, known, bytes => progress?.Report((step.Path, (before + bytes) / (double)total)), ct);
                 }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException)
                 {
@@ -148,7 +158,8 @@ public sealed class Backup(string source, string target, bool player = false)
                     if (!File.Exists(ManifestPath)) throw new IOException(T("Das Ziel ist nicht mehr erreichbar. Die Übertragung wurde angehalten."), e);
                     if (Importer.FreeSpace(_target) < 20L << 20) throw new IOException(T("Das Ziel ist voll. Die Übertragung wurde angehalten."), e);
                 }
-                if (step.Action != BackupAction.Removed) done += step.Size;
+                if (step.Action == BackupAction.Renamed && step.Error == "" && known.Files.ContainsKey(step.From)) Retire(step.From, old, known);
+                if (step.Action is BackupAction.New or BackupAction.Changed) done += step.Size;
                 if (Environment.TickCount64 - saved > 30_000) { Save(known); saved = Environment.TickCount64; }
             }
             if (plan.Steps.All(s => s.Error == "")) known.Finished = DateTime.Now;
@@ -228,6 +239,19 @@ public sealed class Backup(string source, string target, bool player = false)
         }
     }
 
+    /// <summary>Benennt die Kopie um, wenn der Inhalt nachweislich derselbe ist.</summary>
+    private bool Rename(BackupStep step, Manifest known, CancellationToken ct)
+    {
+        var (from, to) = (At(_target, step.From), At(_target, step.Path));
+        if (!known.Files.TryGetValue(step.From, out var entry) || !File.Exists(from) || File.Exists(to) || Hash(SourceOf(step.Path), new byte[1 << 20], null, ct) != entry.Sha256) return false;
+        Directory.CreateDirectory(Path.GetDirectoryName(to)!);
+        File.Move(from, to);
+        known.Files.Remove(step.From);
+        known.Files[step.Path] = entry;
+        RemoveEmpty(from);
+        return true;
+    }
+
     private void Retire(string path, string old, Manifest known)
     {
         if (!Directory.Exists(_source)) throw new IOException(T("Die Sammlung ist nicht erreichbar."));
@@ -237,7 +261,12 @@ public sealed class Backup(string source, string target, bool player = false)
             if (player) File.Delete(At(_target, path));
             else MoveAside(path, old);
         known.Files.Remove(path);
-        for (var d = Path.GetDirectoryName(At(_target, path)); d != null && d != _target && Directory.Exists(d) && !Directory.EnumerateFileSystemEntries(d).Any(); d = Path.GetDirectoryName(d)) Directory.Delete(d);
+        RemoveEmpty(At(_target, path));
+    }
+
+    private void RemoveEmpty(string file)
+    {
+        for (var d = Path.GetDirectoryName(file); d != null && d != _target && Directory.Exists(d) && !Directory.EnumerateFileSystemEntries(d).Any(); d = Path.GetDirectoryName(d)) Directory.Delete(d);
     }
 
     /// <summary>Musik, Cover und Wiedergabelisten. Liegt ein Titel als FLAC und MP3 vor, gleich im selben Ordner oder in Ordnern je Format, kommt nur FLAC mit.</summary>

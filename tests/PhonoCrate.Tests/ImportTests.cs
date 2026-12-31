@@ -38,6 +38,17 @@ public class ImportTests
     private static Dictionary<string, string> Hashes(string dir) =>
         Directory.GetFiles(dir, "*", SearchOption.AllDirectories).ToDictionary(f => f, f => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(f))));
 
+    /// <summary>Bei zwei von vier Titeln fehlt der Künstler des Albums. Trotzdem ist es eine CD.</summary>
+    [Fact]
+    public async Task FehlendeTagsZerteilenKeineCd()
+    {
+        var s = New;
+        await OldAlbum("teile", change: x => x.WriteMp3 = false, tag: (t, _) => { if (t.Track > 2) t.AlbumArtists = []; });
+        var album = Assert.Single((await Scan(s, false)).Albums);
+        Assert.Equal([1, 2, 3, 4], album.Tracks.Select(t => t.Number));
+        Assert.Equal(ImportState.Ready, album.State);
+    }
+
     [Fact]
     public async Task AltesAlbumWirdErkanntUndGeprüftKopiert()
     {

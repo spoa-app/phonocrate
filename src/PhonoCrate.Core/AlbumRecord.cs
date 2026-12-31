@@ -167,19 +167,43 @@ public static class Retagger
     }
 
     /// <param name="rename">Dateien und Ordner nach dem Muster benennen, sonst nur die Tags schreiben.</param>
+    /// <param name="onlyNames">Nur umbenennen, die Musikdateien selbst bleiben Byte für Byte gleich. Wird es unterbrochen, stellt das Protokoll den alten Stand her.</param>
     /// <returns>Die cd-info.json des Albums, bei getrennten Ordnern je Format mehrere.</returns>
-    public static IReadOnlyList<string> Write(string recordPath, AlbumInfo album, Cover? cover, Settings settings, bool rename = true)
+    public static IReadOnlyList<string> Write(string recordPath, AlbumInfo album, Cover? cover, Settings settings, bool rename = true, RenameJournal? onlyNames = null)
     {
         var record = AlbumRecord.Load(recordPath);
         var toc = record.Toc;
-        var folder = Path.GetDirectoryName(Path.GetFullPath(recordPath))!;
         var moves = Plan(recordPath, record, album, settings, rename);
+        // Fehlt gerade das Laufwerk, dürfen die Angaben zu den Dateien nicht verloren gehen.
+        if (onlyNames != null && moves.Count < record.Tracks.Sum(t => t.Files.Count)) throw new IOException(T("Es fehlen Musikdateien"));
         // Ist eine Datei gesperrt, soll das auffallen, bevor die ersten geändert sind.
         foreach (var m in moves) File.Open(m.From, FileMode.Open, FileAccess.ReadWrite, FileShare.Read).Dispose();
+        if (onlyNames != null)
+        {
+            onlyNames.Begin(recordPath, moves);
+            try
+            {
+                var written = Move(recordPath, record, album, cover, settings, moves);
+                onlyNames.Done();
+                return written;
+            }
+            catch
+            {
+                // Gelingt das jetzt nicht, etwa weil das Laufwerk weg ist, wird es später nachgeholt.
+                try { onlyNames.Restore(); } catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
+                throw;
+            }
+        }
         foreach (var m in moves)
             Tagger.Write(m.From, Path.GetExtension(m.From).ToLowerInvariant(), album, album.Tracks.First(x => x.Number == m.Track.Number), cover, settings, record.Approximate ? null : toc, (record.Album.Composer ?? "") != (album.Composer ?? ""));
+        return Move(recordPath, record, album, cover, settings, moves);
+    }
 
-        static string Parked(FileMove m) => $"{m.To}.umbenennen";
+    internal static string Parked(string to) => $"{to}.umbenennen";
+
+    private static List<string> Move(string recordPath, AlbumRecord record, AlbumInfo album, Cover? cover, Settings settings, List<FileMove> moves)
+    {
+        var (toc, folder) = (record.Toc, Path.GetDirectoryName(Path.GetFullPath(recordPath))!);
         var waiting = new List<FileMove>();
         var target = folder;
         foreach (var m in moves)
@@ -190,9 +214,9 @@ public static class Retagger
             if (m.From == m.To) continue;
             var blocked = moves.Any(x => x != m && x.From.Equals(m.To, StringComparison.OrdinalIgnoreCase)) && File.Exists(m.To);
             if (blocked) waiting.Add(m);
-            File.Move(m.From, blocked ? Parked(m) : m.To);
+            File.Move(m.From, blocked ? Parked(m.To) : m.To);
         }
-        foreach (var m in waiting) File.Move(Parked(m), m.To);
+        foreach (var m in waiting) File.Move(Parked(m.To), m.To);
 
         var results = moves.GroupBy(m => m.Track).Select(g =>
             new TrackResult(g.Key.Number, g.Key.Unsure ? TrackState.Suspicious : TrackState.Done, g.Select(m => m.To).ToList(), "", g.Key.Checksum, g.Key.Confirmed)).ToList();
@@ -237,7 +261,12 @@ public static class Retagger
     {
         File.Delete(recordPath);
         // Mehrere CDs in einem Ordner: Gemeinsame Dateien bleiben liegen, solange noch eine andere CD hier ist.
-        if (AlbumRecord.FindIn(from).Length > 0) return;
+        if (AlbumRecord.FindIn(from).Length > 0)
+        {
+            foreach (var picture in Directory.GetFiles(from).Where(f => Path.GetExtension(f).ToLowerInvariant() is ".jpg" or ".png" or ".gif"))
+                if (Path.Combine(to, Path.GetFileName(picture)) is var copy && !File.Exists(copy)) File.Copy(picture, copy);
+            return;
+        }
         foreach (var file in Directory.GetFiles(from))
         {
             var isExtra = Path.GetExtension(file).ToLowerInvariant() is ".jpg" or ".png" or ".gif"

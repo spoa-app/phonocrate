@@ -146,7 +146,7 @@ public sealed class PlaylistWindow : Window
 
     private List<PlaylistEntry> Chosen()
     {
-        var chosen = _tracks.SelectedItems?.OfType<PlaylistEntry>().ToHashSet() ?? [];
+        var chosen = _tracks.Chosen().OfType<PlaylistEntry>().ToHashSet();
         return [.. _tracks.Items.OfType<PlaylistEntry>().Where(chosen.Contains)];
     }
 
@@ -200,7 +200,7 @@ public sealed class PlaylistWindow : Window
 
     private void UpdateButtons()
     {
-        var byHand = Current is { Rule: null } && _tracks.SelectedItems is { Count: > 0 };
+        var byHand = Current is { Rule: null } && _tracks.Selection.Count > 0;
         _up.IsEnabled = _down.IsEnabled = _remove.IsEnabled = byHand;
         _play.IsEnabled = _queue.IsEnabled = _outside.IsEnabled = Current is { Entries.Count: > 0, File: not "" };
     }
@@ -223,7 +223,7 @@ public sealed class PlaylistWindow : Window
         });
         await LoadAsync(p.File);
         if (select == null) return;
-        foreach (var e in _tracks.Items.OfType<PlaylistEntry>().Where(select.Contains)) _tracks.SelectedItems!.Add(e);
+        _tracks.Choose(_tracks.Items.OfType<PlaylistEntry>().Where(select.Contains));
         if (_tracks.SelectedItem is { } first) _tracks.ScrollIntoView(first);
         _tracks.Focus();
     });
@@ -285,7 +285,7 @@ public sealed class PlaylistWindow : Window
     private async Task MoveAsync(int by)
     {
         if (Current is not { Rule: null } p) return;
-        var chosen = _tracks.SelectedItems!.OfType<PlaylistEntry>().ToHashSet();
+        var chosen = _tracks.Chosen().OfType<PlaylistEntry>().ToHashSet();
         var order = p.Entries.ToList();
         if (by < 0) { for (var i = 1; i < order.Count; i++) if (chosen.Contains(order[i]) && !chosen.Contains(order[i - 1])) (order[i - 1], order[i]) = (order[i], order[i - 1]); }
         else for (var i = order.Count - 2; i >= 0; i--) if (chosen.Contains(order[i]) && !chosen.Contains(order[i + 1])) (order[i + 1], order[i]) = (order[i], order[i + 1]);
@@ -297,7 +297,7 @@ public sealed class PlaylistWindow : Window
     private async Task RemoveAsync()
     {
         if (Current is not { Rule: null } p) return;
-        var chosen = _tracks.SelectedItems!.OfType<PlaylistEntry>().ToHashSet();
+        var chosen = _tracks.Chosen().OfType<PlaylistEntry>().ToHashSet();
         p.Entries = p.Entries.Where(e => !chosen.Contains(e)).ToList();
         await SaveAsync(p);
     }

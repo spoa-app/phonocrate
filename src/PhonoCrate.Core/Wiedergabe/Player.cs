@@ -142,6 +142,12 @@ public sealed class Player : IDisposable
 
     public void Clear() => Remove(Items);
 
+    /// <summary>Die Musik ist umgezogen, die Warteschlange zieht mit.</summary>
+    public void Renamed(IReadOnlyDictionary<string, string> paths) => Edit(() =>
+    {
+        foreach (var i in _queue.Items) if (paths.TryGetValue(i.Path, out var now)) (i.Path, i.Problem) = (now, "");
+    });
+
     public void Start(PlayItem item) => Edit(() => { if (_queue.Items.Contains(item)) Jump(item); });
 
     public void PlayPause() => Edit(() =>

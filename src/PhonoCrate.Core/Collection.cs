@@ -19,6 +19,10 @@ public sealed class CollectionItem
     public bool Duplicate => DuplicateAlbum || DuplicateTracks.Count > 0;
     /// <summary>Wie ein Künstler dieses Albums anderswo in der Sammlung geschrieben ist. Null, wenn alles einheitlich ist.</summary>
     public SpellingGroup? OtherSpellings { get; internal set; }
+    /// <summary>Weitere Titel derselben CD im selben Ordner, die getrennt gespeichert sind.</summary>
+    public IReadOnlyList<CollectionItem> OtherParts { get; internal set; } = [];
+    /// <summary>Andere CDs dieses Albums, deren Albumtitel etwas anders geschrieben ist.</summary>
+    public IReadOnlyList<CollectionItem> OtherTitles { get; internal set; } = [];
     /// <summary>Liegt ein Bild im Ordner oder steckt eines in der Musik? Null, wenn das noch nicht bekannt ist.</summary>
     public bool? HasCover { get; init; }
     /// <summary>Je Titel die beste vorhandene Datei. Null, wenn das noch nicht bekannt ist.</summary>
@@ -94,18 +98,23 @@ public static class CoverFiles
     public static string? Find(string folder, Settings settings) => settings.CoverFileNames
         .SelectMany(n => new[] { ".jpg", ".png", ".gif" }.Select(e => Path.Combine(folder, n + e))).FirstOrDefault(File.Exists);
 
+    private static byte[]? Embedded(CollectionItem item)
+    {
+        if (item.Record.Tracks.SelectMany(t => t.Files).Select(f => Path.Combine(item.Folder, f)).FirstOrDefault(File.Exists) is not { } music) return null;
+        using var tags = TagLib.File.Create(music, "taglib/" + Path.GetExtension(music).TrimStart('.').ToLowerInvariant(), TagLib.ReadStyle.None);
+        return tags.Tag.Pictures.FirstOrDefault()?.Data.Data;
+    }
+
     /// <summary>Das Bild eines Albums: aus dem Ordner, sonst aus der Musik. Null, wenn es keines gibt oder der Ordner nicht erreichbar ist.</summary>
     public static byte[]? Load(CollectionItem item, Settings settings)
     {
         try
         {
+            // Bei Einzeltiteln hat jedes Lied sein eigenes Bild, das Bild im Ordner passt höchstens zu einem davon.
+            if (Importer.IsLoose(item.Album.Title) && Embedded(item) is { Length: > 0 } own) return own;
             var file = Find(item.Folder, settings) ?? Directory.EnumerateFiles(item.Folder).Order(StringComparer.OrdinalIgnoreCase).FirstOrDefault(f => Path.GetExtension(f).ToLowerInvariant() is ".jpg" or ".jpeg" or ".png" or ".gif");
             if (file != null) return File.ReadAllBytes(file);
-            foreach (var music in item.Record.Tracks.SelectMany(t => t.Files).Select(f => Path.Combine(item.Folder, f)).Where(File.Exists).Take(1))
-            {
-                using var tags = TagLib.File.Create(music, "taglib/" + Path.GetExtension(music).TrimStart('.').ToLowerInvariant(), TagLib.ReadStyle.None);
-                return tags.Tag.Pictures.FirstOrDefault()?.Data.Data;
-            }
+            return Embedded(item);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException) { }
         return null;
@@ -238,6 +247,7 @@ public sealed class Collection
     private void MarkDuplicates()
     {
         Spellings.Mark(_items);
+        AlbumSets.Mark(_items);
         foreach (var i in _items) (i.DuplicateAlbum, i.DuplicateTracks) = (false, CollectionItem.Empty);
         var albums = Duplicates.Albums(_items);
         foreach (var i in albums.SelectMany(g => g)) i.DuplicateAlbum = true;

@@ -16,6 +16,7 @@ public partial class MainWindow : Window
         DataContext = _model;
         Startup.Step("Fensterinhalt laden");
         InitializeComponent();
+        Look.Size(this, Width, Height);
         // Ein Zahnrad allein sagt nicht jedem etwas: Der Hinweis erscheint auch bei der Bedienung mit der Tastatur.
         SettingsButton.GotFocus += (_, e) => { if (e.NavigationMethod is Avalonia.Input.NavigationMethod.Tab or Avalonia.Input.NavigationMethod.Directional) ToolTip.SetIsOpen(SettingsButton, true); };
         SettingsButton.LostFocus += (_, _) => ToolTip.SetIsOpen(SettingsButton, false);
@@ -53,7 +54,7 @@ public partial class MainWindow : Window
             if (_closing) return;
             e.Cancel = true;
             var running = _dvd.Laeuft ? T("Es wird noch eine DVD gesichert.") : _model.Busy ? T("Es wird noch eine CD gelesen oder ein Album bearbeitet.")
-                : _model.BackupRunning ? T("Die Sammlung wird noch gesichert.") : "";
+                : _model.Renaming ? T("Die Dateien der Sammlung werden noch umbenannt.") : _model.BackupRunning ? T("Die Sammlung wird noch gesichert.") : "";
             if (running != "") { (CloseText.Text, CloseQuestion.IsVisible) = (running, true); return; }
             await CloseAsync();
         };
@@ -162,12 +163,14 @@ public partial class MainWindow : Window
         var window = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea);
         var changed = await window.ShowDialog<Settings?>(this);
         var databaseFolder = _model.DatabaseFolder;
+        var renumber = changed != null && changed.DiscFolders != _model.Settings.DiscFolders;
         if (changed != null) _model.Apply(changed);
+        if (renumber) await RenumberAsync(_model, this, true);
         var moving = !Folders.Same(databaseFolder, _model.DatabaseFolder);
         var newLanguage = changed != null && Texts.Find(changed.Language) != Texts.Language;
         if (!window.Restart && !newLanguage && !moving) return;
         // Inzwischen kann eine Disc eingelegt worden sein.
-        if (_model.Busy || _model.BackupRunning || _dvd.Laeuft)
+        if (_model.Busy || _model.BackupRunning || _model.Renaming || _dvd.Laeuft)
         {
             _model.Status = window.Restart ? T("Die neue Version startet, wenn du das Programm das nächste Mal öffnest.")
                 : moving ? T("Die Datenbank zieht um, wenn du das Programm das nächste Mal öffnest.") : T("Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.");
@@ -175,6 +178,20 @@ public partial class MainWindow : Window
         }
         Program.Restart();
         await CloseAsync();
+    }
+
+    /// <summary>Bietet an, vorhandene Alben mit mehreren CDs so zu benennen, wie es eingestellt ist. Ohne Zustimmung bleibt alles, wie es ist.</summary>
+    /// <param name="quiet">Nichts sagen, wenn schon alles stimmt.</param>
+    public static async Task RenumberAsync(MainModel model, Window owner, bool quiet)
+    {
+        var albums = await model.FindUnnumberedAsync();
+        if (albums.Count == 0)
+        {
+            if (!quiet) await new AskWindow(T("Nummerierung angleichen"), model.Collection is { Offline: true } ? T("Das Laufwerk ist nicht erreichbar.") : T("Alle Alben mit mehreren CDs sind schon so benannt, wie es eingestellt ist."), "", T("Schließen")).ShowDialog<bool>(owner);
+            return;
+        }
+        if (await new AskWindow(T("Nummerierung angleichen"), T($"Alben mit mehreren CDs, die noch anders benannt sind: {albums.Count}. Soll das Programm sie umbenennen? Vorher siehst du eine Vorschau."), T("Vorschau"), T("So lassen")).ShowDialog<bool>(owner))
+            await new EditWindow(model, [.. albums.SelectMany(a => a)], true, () => model.StartRenamingAsync(albums)).ShowDialog(owner);
     }
 
     /// <summary>Räumt nach einem Update auf und sieht leise nach, ob es eine neue Version gibt.</summary>

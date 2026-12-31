@@ -142,7 +142,7 @@ public sealed class SpellingWindow : Window
     private async Task PreviewAsync()
     {
         if (_model.Collection is not { } collection) return;
-        if (!_model.CanEdit || collection.Offline) { _status.Text = T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal."); return; }
+        if (!_model.CanChange || collection.Offline) { _status.Text = T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal."); return; }
         var wanted = _groups.Where(g => _chosen.ContainsKey(g.Key)).SelectMany(g => g.Names.Select(n => (Old: n.Name, New: _chosen[g.Key]))).ToDictionary(n => n.Old, n => n.New);
         var changes = Spellings.Apply(collection.Items, wanted);
         if (changes.Count == 0) { _status.Text = T("Wähl zuerst mindestens eine Schreibweise aus."); return; }

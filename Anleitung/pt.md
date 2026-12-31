@@ -1,4 +1,4 @@
-# PhonoCrate 0.33.0
+# PhonoCrate 0.34.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -85,6 +85,12 @@ Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está 
 
 **Pasta:** junto ao álbum escolhido aparece a pasta onde estão os ficheiros. Um clique abre-a.
 
+**Os álbuns com vários CD** aparecem na lista como um só álbum, com os CD separados à direita. Se os ficheiros tiverem nomes diferentes da definição, um botão junto ao álbum muda-os, após uma pré-visualização. Para toda a coleção, usa **Uniformizar numeração** em **Mais ações**. A mudança corre em segundo plano e podes continuar a ouvir música e a ler CD. Podes cancelar: os álbuns prontos ficam assim, os outros não mudam. Se a unidade desaparecer a meio, o programa repõe o álbum começado no próximo arranque. As listas de reprodução acompanham.
+
+**CD divididos:** se as faixas de um CD estiverem na coleção como dois álbuns, por exemplo 1 a 14 e 15 a 17, **Juntar** volta a fazer deles um só. Se os CD de um álbum tiverem títulos ligeiramente diferentes, **Uniformizar títulos do álbum** uniformiza-os.
+
+**Capa grande:** um clique na capa mostra-a em grande, com uma ligação para procurar o álbum na internet. Nas faixas soltas, **Procurar capa** vale para uma música.
+
 **Acrescentar capas em falta:** a capa está em cada pasta de álbum como `cover.jpg` e `folder.jpg`, porque os leitores procuram nomes diferentes. O botão acrescenta os ficheiros em falta aos álbuns mais antigos e não altera os existentes. Os nomes escolhem-se em Definições, Capa. Se uma imagem transferida tiver mais de 600 KB, o programa usa por si a versão mais pequena.
 
 **CD repetidos:** se inserires um CD que já está guardado por completo, ouves um som de aviso e o programa diz-te onde está. Não volta a ser lido. Se mesmo assim o quiseres ler de novo, põe «O ficheiro já existe» em «Substituir» nas definições.
@@ -96,7 +102,7 @@ Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está 
 - **Mover:** a versão vai para uma pasta à tua escolha fora da coleção.
 - **Eliminar:** os ficheiros vão para a reciclagem. Em pens USB perdem-se para sempre. Em unidades de rede podem perder-se para sempre, a não ser que o NAS tenha a sua própria reciclagem.
 
-**Versões:** se um álbum estiver guardado mais do que uma vez, **Comparar versões** ao lado abre só as versões dele. **Aceitar a recomendação** mantém a versão recomendada e marca as outras para arrumar: vão para a reciclagem, ou são movidas onde não a há. Só **Arrumar** o executa, depois de te perguntar. Por baixo estão as faixas das versões lado a lado, tal como estão de facto nas pastas, com duração e qualidade. As diferenças e as faixas em falta estão a negrito. Na lista de todos os duplicados, **Comparar faixas** mostra-as.
+**Versões:** se um álbum estiver guardado mais do que uma vez, **Comparar versões** ao lado abre só as versões dele. **Aceitar a recomendação** mantém a versão recomendada e marca as outras para arrumar: vão para a reciclagem, ou são movidas onde não a há. Só **Arrumar** o executa, depois de te perguntar. Por baixo estão as faixas das versões lado a lado, tal como estão de facto nas pastas, com duração e qualidade. As diferenças e as faixas em falta estão a negrito. Na lista de todos os duplicados, **Comparar faixas** mostra-as. O que melhor se ajusta aparece a verde-claro e com um visto.
 
 Uma canção que está num álbum e num best of não conta como duplicada. Para ver também essas canções, marca **Mostrar também canções que estão em vários álbuns, por exemplo num best of**. Se eliminares uma, esse álbum deixa de estar completo; o programa avisa. O que foi feito fica registado em `PhonoCrate-Protokolle`.
 
@@ -232,7 +238,7 @@ Mantém atualizada uma cópia de toda a coleção noutro disco. Encontras isto n
 2. O programa compara e mostra o que é novo, o que mudou e o que desapareceu.
 3. **Fazer cópia agora** transfere apenas esses ficheiros e volta a ler cada cópia para a verificar.
 
-Nada é apagado: os ficheiros substituídos e os desaparecidos vão para a pasta `Alte Fassungen` da cópia, ordenados por data. Podes esvaziá-la à mão quando faltar espaço.
+Nada é apagado: os ficheiros substituídos e os desaparecidos vão para a pasta `Alte Fassungen` da cópia, ordenados por data. Podes esvaziá-la à mão quando faltar espaço. Se só mudares nomes de ficheiros, o programa muda também os das cópias em vez de as transferir de novo.
 
 Uma cópia cancelada continua no mesmo ponto da próxima vez. Se a coleção não estiver acessível ou estiver vazia, não acontece nada. Se faltarem invulgarmente muitos ficheiros, o programa avisa antes de copiar.
 
@@ -273,7 +279,7 @@ Com **Reescrever etiquetas** escolhes uma pasta de álbum. O programa procura de
 
 ## Definições
 
-Todas as definições estão na janela **Definições**. São guardadas em `%APPDATA%\PhonoCrate\einstellungen.json`. Se houver um `einstellungen.json` junto ao EXE, vale esse.
+Todas as definições estão na janela **Definições**. São guardadas em `%APPDATA%\PhonoCrate\einstellungen.json`. Se houver um `einstellungen.json` junto ao EXE, vale esse. Um clique no ponto de interrogação junto a uma definição explica-a em poucas palavras.
 
 Marcadores para pastas e nomes de ficheiro:
 
@@ -291,7 +297,7 @@ Marcadores para pastas e nomes de ficheiro:
 
 Uma barra separa as pastas. Para pastas separadas por formato, usa por exemplo `{format}/{albumkuenstler}/{album} ({jahr})`.
 
-Os álbuns com vários CD ficam numa só pasta, e `{cdnr}` põe à frente o número do CD: 101, 102, 201, 202. Os álbuns com um CD mantêm 01, 02. `{nr}` já está incluído em `{cdnr}`. Com o seletor **Numeração**, no topo da janela principal, escolhes 01 ou 101 à mão, mesmo antes de inserir o CD. Vale até o mudares ou fechares o programa. Se preferires subpastas «CD 1» e «CD 2», acrescenta `/{cdordner}` à pasta e usa `{nr}` no nome do ficheiro.
+Em **Nomes de ficheiro**, **Álbuns com vários CD**, escolhes se todos os CD ficam numa pasta ou cada um na sua. Numa só pasta, `{cdnr}` põe à frente o número do CD: 101, 102, 201, 202. Com pastas «CD 1» e «CD 2», cada CD começa em 01. Quando mudas, o programa pergunta se deve adaptar os álbuns existentes. Os álbuns com um CD mantêm 01, 02. `{nr}` já está incluído em `{cdnr}`. Com o seletor **Numeração**, no topo da janela principal, escolhes 01 ou 101 à mão, mesmo antes de inserir o CD. Vale até o mudares ou fechares o programa.
 
 Os DVD de bónus não contam. Se faltar o número do CD nos dados, escreve-o na janela principal, em «CD … de …».
 

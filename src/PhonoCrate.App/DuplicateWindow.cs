@@ -105,7 +105,7 @@ public sealed class DuplicateWindow : Window
 
     private void OnModelChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(MainModel.CanEdit) && _work == null && Duplicates.Chosen(_groups).Count > 0) UpdateButtons();
+        if (e.PropertyName == nameof(MainModel.CanChange) && _work == null && Duplicates.Chosen(_groups).Count > 0) UpdateButtons();
     }
 
     private void Reload() { if (_work == null) _ = LoadAsync(); }
@@ -213,21 +213,24 @@ public sealed class DuplicateWindow : Window
             ColumnDefinitions = new ColumnDefinitions(string.Join(',', Enumerable.Repeat("*", g.Copies.Count))), ColumnSpacing = 12, RowSpacing = 4,
             RowDefinitions = new RowDefinitions(string.Join(',', Enumerable.Repeat("Auto", rows.Count + 1))),
         };
-        void Cell(int row, int column, string text, bool strong)
+        void Cell(int row, int column, string text, bool strong, bool best = false)
         {
             var cell = new SelectableTextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontWeight = strong ? FontWeight.SemiBold : FontWeight.Normal };
-            Grid.SetRow(cell, row);
-            Grid.SetColumn(cell, column);
-            grid.Children.Add(cell);
+            var box = new Border { Child = cell, Padding = new Thickness(6, 2), CornerRadius = new CornerRadius(4) };
+            if (best) Look.Good(box);
+            Grid.SetRow(box, row);
+            Grid.SetColumn(box, column);
+            grid.Children.Add(box);
         }
-        for (var c = 0; c < g.Copies.Count; c++) Cell(0, c, $"{T("Ordner")}: {Path.GetFileName(g.Copies[c].Item.Folder)}", true);
+        for (var c = 0; c < g.Copies.Count; c++) Cell(0, c, $"{T("Ordner")}: {Path.GetFileName(g.Copies[c].Item.Folder)}" + (rows.Count(r => r.Best?.Copy == c) is > 0 and var wins ? $"\n✓ {T($"beste Fassung bei {wins} von {rows.Count} Titeln")}" : ""), true);
         for (var n = 0; n < rows.Count; n++)
-            for (var c = 0; c < g.Copies.Count; c++) Cell(n + 1, c, Text(rows[n], rows[n].Copies[c]), rows[n].Differs);
+            for (var c = 0; c < g.Copies.Count; c++) Cell(n + 1, c, Text(rows[n], c), rows[n].Differs, rows[n].Best?.Copy == c);
         panel.Children.Add(grid);
 
         // Der Unterschied steht auch als Wort da, nicht nur an der Schrift.
-        static string Text(TrackRowCompare row, FolderTrack? t)
+        static string Text(TrackRowCompare row, int copy)
         {
+            var t = row.Copies[copy];
             if (t == null) return T("Fehlt hier");
             var length = TimeSpan.FromSeconds(Math.Round(t.Seconds));
             var facts = new List<string>();
@@ -235,7 +238,8 @@ public sealed class DuplicateWindow : Window
             if (t.Quality is { } quality) facts.Add(quality.Facts);
             if (row.OtherTitle) facts.Add(T("anderer Name"));
             if (!t.Listed) facts.Add(T("gehört nicht zum gespeicherten Album"));
-            return $"{(t.Number > 0 ? $"{t.Number}. " : "")}{t.Title}\n{Texts.Isolate(string.Join(", ", facts))}";
+            var best = row.Best is { } b && b.Copy == copy ? $"✓ {b.Reason switch { BestReason.Only => T("nur hier vorhanden"), BestReason.Quality => T("beste Qualität"), _ => T("richtig benannt") }}\n" : "";
+            return best + $"{(t.Number > 0 ? $"{t.Number}. " : "")}{t.Title}\n{Texts.Isolate(string.Join(", ", facts))}";
         }
     }
 
@@ -243,7 +247,7 @@ public sealed class DuplicateWindow : Window
     {
         var folder = Path.GetRelativePath(_model.Settings.EffectiveCollectionFolder, c.Item.Folder);
         var panel = new StackPanel { Spacing = 4 };
-        if (c.Recommended) panel.Children.Add(new TextBlock { Text = T("Empfehlung"), FontWeight = FontWeight.SemiBold });
+        if (c.Recommended) panel.Children.Add(new TextBlock { Text = "✓ " + T("Empfehlung"), FontWeight = FontWeight.SemiBold });
         void Line(string text) => panel.Children.Add(new SelectableTextBlock { Text = text, TextWrapping = TextWrapping.Wrap });
         if (g.IsSong) Line($"{T("Album")}: {Duplicates.NameOf(c.Item)}");
         if (c.Quality is { } quality) Line(T($"Qualität: {quality.Description}"));
@@ -261,7 +265,9 @@ public sealed class DuplicateWindow : Window
         }
         _refresh[c] = () => ((RadioButton)choices.Children[(int)c.Action]).IsChecked = true;
         panel.Children.Add(choices);
-        return new Border { Padding = new Thickness(12), CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(c.Recommended ? 2 : 1), BorderBrush = Brushes.Gray, Child = panel };
+        var card = new Border { Padding = new Thickness(12), CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(c.Recommended ? 2 : 1), BorderBrush = Brushes.Gray, Child = panel };
+        if (c.Recommended) Look.Good(card);
+        return card;
     }
 
     private static string Size(long bytes) => bytes < 1e9 ? T($"{bytes / 1e6:0} MB") : T($"{bytes / 1e9:0.0} GB");
@@ -272,7 +278,7 @@ public sealed class DuplicateWindow : Window
         var (move, delete) = (chosen.Count(c => c.Action == DuplicateAction.Move), chosen.Count(c => c.Action == DuplicateAction.Delete));
         _songs.IsEnabled = _scroll.IsEnabled = _target.IsEnabled = _browse.IsEnabled = _work == null;
         _cancel.IsVisible = _bar.IsVisible = _work != null;
-        _run.IsEnabled = _work == null && chosen.Count > 0 && _model.CanEdit;
+        _run.IsEnabled = _work == null && chosen.Count > 0 && _model.CanChange;
         _everything.IsVisible = _only != null;
         _everything.IsEnabled = _advise.IsEnabled = _work == null;
         _advise.IsVisible = _groups.Count(g => !g.IsSong && g.Copies.Any(c => c.Recommended)) > 1;
@@ -282,7 +288,7 @@ public sealed class DuplicateWindow : Window
         if (_work != null) return;
         _status.Text = result != "" ? result : _groups.Count == 0 ? T("Nichts ist doppelt.")
             : Duplicates.WithoutSurvivor(_groups).FirstOrDefault() is { } none ? $"{none.Name}: {T("Eine Fassung muss bleiben.")}"
-            : chosen.Count > 0 && !_model.CanEdit ? T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal.")
+            : chosen.Count > 0 && !_model.CanChange ? T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal.")
             : chosen.Count > 0 ? T($"Verschieben: {move}, löschen: {delete}, zusammen {Size(chosen.Sum(c => c.Size))}.")
             : T($"Funde: {_groups.Count}. Ausgewählt ist nichts.");
         if (_run.IsEnabled && Duplicates.WithoutSurvivor(_groups).Count > 0) _run.IsEnabled = false;
@@ -313,7 +319,7 @@ public sealed class DuplicateWindow : Window
         if (chosen.Where(c => c.Track != null && !Importer.IsLoose(c.Item.Album.Title)).Select(c => c.Item).Distinct().Count() is > 0 and var torn) question.Add(T($"Alben, denen danach einzelne Lieder fehlen: {torn}"));
         if (!await new AskWindow(T("Aufräumen") + "?", string.Join("\n\n", question), T("Aufräumen"), T("Abbrechen")).ShowDialog<bool>(this)) return;
 
-        if (!_model.CanEdit) { UpdateButtons(); return; }
+        if (!_model.CanChange) { UpdateButtons(); return; }
         _work = new CancellationTokenSource();
         UpdateButtons();
         var progress = new Progress<(string Text, double Fraction)>(p =>

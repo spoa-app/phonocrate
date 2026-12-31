@@ -1,4 +1,4 @@
-# PhonoCrate 0.33.0
+# PhonoCrate 0.34.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -85,6 +85,12 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 
 **Folder:** The folder that holds the files is shown with the selected album. A click opens it.
 
+**Albums with several CDs** appear in the list as one album, with the CDs separated on the right. If the files are named differently from your setting, a button next to the album renames them after a preview. For the whole collection, use **Align numbering** under **More actions**. Renaming runs in the background while you keep listening to music and reading CDs. You can cancel it: finished albums stay that way, the others are unchanged. If the drive disappears halfway, the program restores the album it was working on at the next start. Playlists follow along.
+
+**Split CDs:** If the tracks of one CD are in the collection as two albums, such as 1 to 14 and 15 to 17, **Merge** turns them into one again. If the CDs of an album have slightly different titles, **Unify album titles** makes them match.
+
+**Large cover:** Click the cover to see it large, with a link to search for the album on the internet. For single tracks, **Find cover** applies to one song.
+
 **Add missing covers:** The cover is stored in every album folder as `cover.jpg` and `folder.jpg`, because players look for different names. The button adds missing files to older albums and does not change existing ones. You can set the names under Settings, Cover. If a downloaded image is larger than 600 KB, the program takes the smaller version by itself.
 
 **Duplicate CDs:** If you insert a CD that is already completely saved, you hear a warning sound and the program tells you where it is. It is not read again. If you want to read it again anyway, set “File already exists” to “Overwrite” in the settings.
@@ -96,7 +102,7 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 - **Move:** The version goes to a folder of your choice outside the collection.
 - **Delete:** The files go to the recycle bin. On USB sticks they are gone for good. On network drives they may be gone for good, unless the NAS has its own recycle bin.
 
-**Copies:** If an album is stored more than once, **Compare copies** next to it opens only its copies. **Accept recommendation** keeps the recommended copy and marks the others for tidying up: they go to the recycle bin, or are moved where there is none. Only **Tidy up** carries it out, after asking you. Below, the tracks of the copies are listed side by side as they really are in the folders, with length and quality. Differences and missing tracks are bold. In the list of all duplicates, **Compare tracks** shows them.
+**Copies:** If an album is stored more than once, **Compare copies** next to it opens only its copies. **Accept recommendation** keeps the recommended copy and marks the others for tidying up: they go to the recycle bin, or are moved where there is none. Only **Tidy up** carries it out, after asking you. Below, the tracks of the copies are listed side by side as they really are in the folders, with length and quality. Differences and missing tracks are bold. In the list of all duplicates, **Compare tracks** shows them. What fits best is light green and has a check mark.
 
 A song that is on an album and on a best-of does not count as a duplicate. To see such songs too, tick **Also show songs that are on several albums, for example on a best-of**. If you delete one there, that album is no longer complete; the program points this out. What was done is recorded under `PhonoCrate-Protokolle`.
 
@@ -232,7 +238,7 @@ Keeps a copy of the whole collection up to date on another drive. You will find 
 2. The program compares and shows what is new, changed or removed.
 3. **Back up now** transfers only these files and reads every copy again to verify it.
 
-Nothing is deleted: replaced and removed files go to the folder `Alte Fassungen` in the backup, sorted by date. You can empty it by hand when space runs low.
+Nothing is deleted: replaced and removed files go to the folder `Alte Fassungen` in the backup, sorted by date. You can empty it by hand when space runs low. If you only rename files, the program renames the copies too instead of transferring them again.
 
 A cancelled backup continues there next time. If the collection cannot be reached or is empty, nothing happens. If a striking number of files is missing, the program warns you before backing up.
 
@@ -273,7 +279,7 @@ With **Retag** you choose an album folder. The program searches again, also by a
 
 ## Settings
 
-All settings are in the **Settings** window. They are saved in `%APPDATA%\PhonoCrate\einstellungen.json`. If there is an `einstellungen.json` next to the EXE, that one is used instead.
+All settings are in the **Settings** window. They are saved in `%APPDATA%\PhonoCrate\einstellungen.json`. If there is an `einstellungen.json` next to the EXE, that one is used instead. Click the question mark next to a setting for a short explanation.
 
 Placeholders for folders and file names:
 
@@ -291,7 +297,7 @@ Placeholders for folders and file names:
 
 A slash separates folders. For separate folders per format, use for example `{format}/{albumkuenstler}/{album} ({jahr})`.
 
-Albums with several CDs are kept in one folder, and `{cdnr}` puts the CD number first: 101, 102, 201, 202. Albums with one CD keep 01, 02. `{nr}` is already included in `{cdnr}`. With the **Numbering** switch at the top of the main window you set 01 or 101 by hand, even before inserting the CD. It applies until you change it or close the program. If you prefer subfolders “CD 1” and “CD 2”, add `/{cdordner}` to the folder and use `{nr}` in the file name.
+Under **File names**, **Albums with several CDs**, you choose whether all CDs share one folder or each has its own. In one folder, `{cdnr}` puts the CD number first: 101, 102, 201, 202. With separate folders “CD 1” and “CD 2”, each CD starts at 01. When you switch, the program asks whether to adapt existing albums. Albums with one CD keep 01, 02. `{nr}` is already included in `{cdnr}`. With the **Numbering** switch at the top of the main window you set 01 or 101 by hand, even before inserting the CD. It applies until you change it or close the program.
 
 Bonus DVDs are not counted. If the CD number is missing in the track data, enter it in the main window at “CD … of …”.
 

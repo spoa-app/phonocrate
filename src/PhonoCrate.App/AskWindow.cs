@@ -18,6 +18,7 @@ public sealed class AskWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         var accept = new Button { Content = yes };
         var refuse = new Button { Content = no, IsDefault = true, IsCancel = true };
+        accept.IsVisible = yes != "";
         accept.Click += (_, _) => Close(true);
         refuse.Click += (_, _) => Close(false);
         var message = new SelectableTextBlock { Text = text, TextWrapping = TextWrapping.Wrap };
