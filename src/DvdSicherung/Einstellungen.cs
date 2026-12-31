@@ -76,9 +76,7 @@ public sealed class Einstellungen
     public void Speichern(string pfad)
     {
         Pruefen();
-        var teil = pfad + ".teil";
-        File.WriteAllText(teil, AlsJson() + Environment.NewLine);
-        File.Move(teil, pfad, overwrite: true);
+        PhonoCrate.Core.SafeFile.Write(pfad, AlsJson() + Environment.NewLine);
     }
 
     public Einstellungen Kopie() => JsonSerializer.Deserialize<Einstellungen>(AlsJson(), Json)!;

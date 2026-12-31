@@ -1151,5 +1151,7 @@
  "so bei {0}": "tak w {0}",
  "Ändern": "Zmień",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}” jest ustalone i tak zostaje. Możesz to zmienić w kolekcji pod „Pisownia”.",
- "Schreibweisen: {0}": "Pisownia: {0}"
+ "Schreibweisen: {0}": "Pisownia: {0}",
+ "Das Bild ist zu groß.": "Obraz jest za duży.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Ten plik leży na obcym serwerze, dlatego nie zostanie otwarty."
 }

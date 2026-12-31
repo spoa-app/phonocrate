@@ -1151,5 +1151,7 @@
  "so bei {0}": "így: {0}",
  "Ändern": "Módosítás",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}” rögzítve van, és így marad. A gyűjteményben az „Írásmódok” alatt módosíthatod.",
- "Schreibweisen: {0}": "Írásmódok: {0}"
+ "Schreibweisen: {0}": "Írásmódok: {0}",
+ "Das Bild ist zu groß.": "A kép túl nagy.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Ez a fájl ismeretlen kiszolgálón van, ezért nem nyílik meg."
 }

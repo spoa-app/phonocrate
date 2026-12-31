@@ -1151,5 +1151,7 @@
  "so bei {0}": "έτσι στο {0}",
  "Ändern": "Αλλαγή",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "Το «{0}» έχει οριστεί και μένει έτσι. Μπορείς να το αλλάξεις στη συλλογή στο «Γραφές».",
- "Schreibweisen: {0}": "Γραφές: {0}"
+ "Schreibweisen: {0}": "Γραφές: {0}",
+ "Das Bild ist zu groß.": "Η εικόνα είναι πολύ μεγάλη.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Αυτό το αρχείο βρίσκεται σε άγνωστο διακομιστή και γι' αυτό δεν ανοίγει."
 }

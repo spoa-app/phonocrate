@@ -1151,5 +1151,7 @@
  "so bei {0}": "näin: {0}",
  "Ändern": "Muuta",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "”{0}” on määritetty ja pysyy niin. Voit muuttaa sitä kokoelmassa kohdassa ”Kirjoitusasut”.",
- "Schreibweisen: {0}": "Kirjoitusasut: {0}"
+ "Schreibweisen: {0}": "Kirjoitusasut: {0}",
+ "Das Bild ist zu groß.": "Kuva on liian suuri.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tämä tiedosto on vieraalla palvelimella, joten sitä ei avata."
 }

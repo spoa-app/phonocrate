@@ -1151,5 +1151,7 @@
  "so bei {0}": "begini di {0}",
  "Ändern": "Ubah",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” sudah ditetapkan dan tetap begitu. Kamu bisa mengubahnya di koleksi pada “Ejaan”.",
- "Schreibweisen: {0}": "Ejaan: {0}"
+ "Schreibweisen: {0}": "Ejaan: {0}",
+ "Das Bild ist zu groß.": "Gambar terlalu besar.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Berkas ini ada di server asing, jadi tidak dibuka."
 }

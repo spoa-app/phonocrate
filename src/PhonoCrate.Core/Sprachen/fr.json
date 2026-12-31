@@ -1151,5 +1151,7 @@
  "so bei {0}": "ainsi sur {0}",
  "Ändern": "Modifier",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "« {0} » est fixé et reste ainsi. Tu peux le modifier dans la collection sous « Orthographes ».",
- "Schreibweisen: {0}": "Orthographes : {0}"
+ "Schreibweisen: {0}": "Orthographes : {0}",
+ "Das Bild ist zu groß.": "L'image est trop grande.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Ce fichier se trouve sur un serveur inconnu et n'est donc pas ouvert."
 }

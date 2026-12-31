@@ -1151,5 +1151,7 @@
  "so bei {0}": "tā {0}",
  "Ändern": "Mainīt",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}“ ir noteikts un paliek tā. To vari mainīt kolekcijā sadaļā „Rakstība“.",
- "Schreibweisen: {0}": "Rakstība: {0}"
+ "Schreibweisen: {0}": "Rakstība: {0}",
+ "Das Bild ist zu groß.": "Attēls ir pārāk liels.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Šis fails atrodas svešā serverī, tāpēc netiek atvērts."
 }

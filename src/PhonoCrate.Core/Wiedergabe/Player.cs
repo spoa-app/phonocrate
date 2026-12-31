@@ -44,7 +44,7 @@ public sealed class Player : IDisposable
     private Voice? _main, _next;
     /// <summary>Dieses Stück soll laufen, ist aber noch nicht offen.</summary>
     private PlayItem? _wanted;
-    private CancellationTokenSource? _opening;
+    private Opening? _opening;
     private bool _playing, _changed, _finished;
     private int _failures;
     private float _master, _volume, _limit = 1;
@@ -194,14 +194,34 @@ public sealed class Player : IDisposable
     {
         _queue.Select(item);
         _wanted = item;
+        // Wird es ohnehin gerade geöffnet, genügt das.
+        if (_opening is { } running) if (running.Item == item && running.Path == item.Path) running.Prepare = false; else Forget();
+    }
+
+    /// <summary>Ein Stück, das gerade in einem eigenen Faden aufgeht. Hängt sein Laufwerk, hängt nur dieser Faden.</summary>
+    private sealed class Opening(PlayItem item, bool prepare, CancellationToken closing)
+    {
+        private readonly CancellationTokenSource _stop = CancellationTokenSource.CreateLinkedTokenSource(closing);
+        public PlayItem Item => item;
+        public string Path { get; } = item.Path;
+        /// <summary>Das Stück ist erst als Nächstes an der Reihe.</summary>
+        public bool Prepare { get; set; } = prepare;
+        public CancellationToken Token => _stop.Token;
+        public void Cancel() => _stop.Cancel();
+        public void Close() => _stop.Dispose();
+    }
+
+    private void Forget()
+    {
         _opening?.Cancel();
+        _opening = null;
     }
 
     /// <summary>Beendet das laufende Stück, die Warteschlange bleibt.</summary>
     private void Halt()
     {
         (_playing, _wanted) = (false, null);
-        _opening?.Cancel();
+        Forget();
         if (_main != null) _gone.Add(_main);
         _gone.AddRange(_fading);
         _fading.Clear();
@@ -305,6 +325,7 @@ public sealed class Player : IDisposable
     private void Turn()
     {
         PlayItem? item;
+        Opening? open = null;
         bool prepare, start, stop;
         List<Voice> gone;
         lock (_gate)
@@ -331,14 +352,14 @@ public sealed class Player : IDisposable
             (start, stop) = (_playing, _quietSince != 0 && Environment.TickCount64 - _quietSince > 1000);
             gone = [.. _gone];
             _gone.Clear();
-            if (item != null) { _opening?.Dispose(); _opening = CancellationTokenSource.CreateLinkedTokenSource(_closing.Token); }
+            if (item != null && (_opening == null || _opening.Item != item || _opening.Path != item.Path)) { Forget(); open = _opening = new(item, prepare, _closing.Token); }
         }
         foreach (var v in gone) v.Dispose();
         if (start) _output.Start(Render, p => { lock (_gate) (_deviceProblem, _changed) = (p, true); _wake.Set(); });
         // Ein offenes Tongerät hielte den Rechner wach.
         else if (stop) _output.Stop();
         Tell();
-        if (item != null) Open(item, prepare, _opening!.Token);
+        if (open != null) new Thread(() => Open(open)) { IsBackground = true, Name = "Musik öffnen" }.Start();
     }
 
     /// <summary>So viel vom Ende lässt der Auto-DJ weg.</summary>
@@ -363,8 +384,9 @@ public sealed class Player : IDisposable
         _failures++;
     }
 
-    private void Open(PlayItem item, bool prepare, CancellationToken ct)
+    private void Open(Opening opening)
     {
+        var (item, ct) = (opening.Item, opening.Token);
         Voice? voice = null;
         var problem = "";
         try
@@ -375,17 +397,26 @@ public sealed class Player : IDisposable
             Recall(item);
             voice = new(item, _open(item, ct));
             bool cue;
-            lock (_gate) cue = prepare && Dj;
+            lock (_gate) cue = opening.Prepare && Dj;
             if (cue && item.Beat is { } beat) voice.Cue((long)((beat.Steady ? beat.First : beat.Start) * Sound.Rate));
             // Erst loslegen, wenn etwas da ist. Sonst stockt der Anfang.
             while (!voice.Ready && !voice.Failed) { ct.ThrowIfCancellationRequested(); Thread.Sleep(5); }
         }
-        catch (OperationCanceledException) { voice?.Dispose(); return; }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) 
+        {
+            voice?.Dispose();
+            lock (_gate) if (_opening != opening) opening.Close();
+            return;
+        }
         catch (Exception e) { problem = e.Message; }
         lock (_gate)
         {
+            // Inzwischen ist etwas anderes an der Reihe.
+            if (_opening != opening) { if (voice != null) _gone.Add(voice); opening.Close(); return; }
+            _opening = null;
+            opening.Close();
+            var prepare = opening.Prepare;
             if (voice is { Failed: true }) { problem = voice.Problem; _gone.Add(voice); voice = null; }
-            if (ct.IsCancellationRequested) { if (voice != null) _gone.Add(voice); return; }
             if (voice == null)
             {
                 Blame(item, problem);

@@ -1151,5 +1151,7 @@
  "so bei {0}": "{0} の表記",
  "Ändern": "変更",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "「{0}」は決定済みのため、そのままになります。コレクションの「表記」で変更できます。",
- "Schreibweisen: {0}": "表記: {0}"
+ "Schreibweisen: {0}": "表記: {0}",
+ "Das Bild ist zu groß.": "画像が大きすぎます。",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "このファイルは不明なサーバーにあるため、開きません。"
 }

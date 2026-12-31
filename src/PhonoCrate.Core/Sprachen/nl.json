@@ -1151,5 +1151,7 @@
  "so bei {0}": "zo bij {0}",
  "Ändern": "Wijzigen",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "‘{0}’ is vastgelegd en blijft zo. Je kunt dit wijzigen in de verzameling onder ‘Schrijfwijzen’.",
- "Schreibweisen: {0}": "Schrijfwijzen: {0}"
+ "Schreibweisen: {0}": "Schrijfwijzen: {0}",
+ "Das Bild ist zu groß.": "De afbeelding is te groot.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Dit bestand staat op een onbekende server en wordt daarom niet geopend."
 }

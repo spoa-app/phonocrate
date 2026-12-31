@@ -1151,5 +1151,7 @@
  "so bei {0}": "{0} böyle yazıyor",
  "Ändern": "Değiştir",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” belirlendi ve böyle kalıyor. Bunu koleksiyonda “Yazımlar” altında değiştirebilirsin.",
- "Schreibweisen: {0}": "Yazımlar: {0}"
+ "Schreibweisen: {0}": "Yazımlar: {0}",
+ "Das Bild ist zu groß.": "Resim çok büyük.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Bu dosya yabancı bir sunucuda, bu yüzden açılmıyor."
 }

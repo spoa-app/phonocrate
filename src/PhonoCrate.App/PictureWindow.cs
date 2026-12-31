@@ -39,7 +39,7 @@ public sealed class PictureWindow : Window
         {
             // Das Laufwerk kann langsam sein, das Fenster steht trotzdem sofort da.
             Bitmap? picture = null;
-            try { picture = await Task.Run(() => load() is { Length: > 0 } data ? new Bitmap(new MemoryStream(data)) : null); }
+            try { picture = await Task.Run(() => load() is { Length: > 0 } data ? Pictures.Decode(data) : null); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException) { }
             _image.Source = picture;
             _status.Text = picture == null ? T("Kein Cover") : $"{picture.PixelSize.Width} × {picture.PixelSize.Height}";

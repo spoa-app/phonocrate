@@ -21,6 +21,21 @@ public static class Sound
     /// <summary>Das liest libsndfile selbst, alles andere geht über ffmpeg.</summary>
     private static readonly string[] Direct = [".flac", ".mp3", ".ogg", ".opus", ".wav", ".aif", ".aiff", ".aifc"];
 
+    /// <summary>Wirft eine IOException, wenn sich eine Datei nicht lesen lässt. Bei FLAC fällt auch ein fehlendes Ende auf.</summary>
+    public static void Check(string path)
+    {
+        var ending = Path.GetExtension(path).ToLowerInvariant();
+        if (!Direct.Contains(ending) || ending is ".wav" or ".aif" or ".aiff" or ".aifc" or ".mp3" && !PlainAudio.Is(path))
+        {
+            if (Tagger.Read(path, TagLib.ReadStyle.Average, f => f.Properties?.Duration.TotalSeconds ?? 0) <= 0) throw new IOException(T($"Datei nicht lesbar: {path}"));
+            return;
+        }
+        using var sound = new FileSound(path, default);
+        // Bei MP3 ist die Länge mitunter nur geschätzt.
+        if (sound.Length > 0 && path.EndsWith(".flac", StringComparison.OrdinalIgnoreCase)) sound.Seek(Math.Max(0, sound.Length - 4096));
+        if (sound.Read(new float[4096]) == 0) throw new IOException(T($"Datei nicht lesbar: {path}"));
+    }
+
     /// <param name="ffmpeg">Pfad oder null. Wird nur gefragt, wenn es ohne ffmpeg nicht geht.</param>
     /// <param name="ct">Bricht auch das Warten auf ein getrenntes Netzlaufwerk ab.</param>
     public static ISound Open(string path, Func<string?> ffmpeg, CancellationToken ct = default)
@@ -136,11 +151,13 @@ internal sealed unsafe partial class FileSound : ISound
     public FileSound(string path, CancellationToken ct)
     {
         _file = new(path);
+        // Nur das Öffnen lässt sich abbrechen. Danach gehört die Datei dem laufenden Stück.
+        using var cancel = ct.Register(_file.Stop);
+        try { if (!PlainAudio.Is(_file.Length, _file.Read)) throw new IOException(T("Dieses Format spielt PhonoCrate nur mit ffmpeg ab. Du richtest es in den Einstellungen unter „Updates“ ein.")); }
+        catch { _file.Dispose(); throw; }
         _self = GCHandle.Alloc(this);
         var access = new Access { Length = &GetLength, Seek = &SeekTo, Read = &ReadBytes, Write = &WriteBytes, Tell = &Tell };
         var info = new Info();
-        // Nur das Öffnen lässt sich abbrechen. Danach gehört die Datei dem laufenden Stück.
-        using var cancel = ct.Register(_file.Stop);
         _handle = sf_open_virtual(&access, 0x10, &info, GCHandle.ToIntPtr(_self));
         if (_handle == 0 || info.Channels is < 1 or > 8 || info.SampleRate is < 4000 or > 768000)
         {

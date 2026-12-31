@@ -1151,5 +1151,7 @@
  "so bei {0}": "тако на {0}",
  "Ändern": "Промени",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}“ је утврђено и остаје тако. То можеш променити у збирци под „Начини писања“.",
- "Schreibweisen: {0}": "Начини писања: {0}"
+ "Schreibweisen: {0}": "Начини писања: {0}",
+ "Das Bild ist zu groß.": "Слика је превелика.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Ова датотека је на непознатом серверу и зато се не отвара."
 }

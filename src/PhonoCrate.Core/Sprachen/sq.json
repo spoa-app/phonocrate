@@ -1151,5 +1151,7 @@
  "so bei {0}": "kështu te {0}",
  "Ändern": "Ndrysho",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” është caktuar dhe mbetet kështu. Mund ta ndryshosh në koleksion te “Shkrimet e emrit”.",
- "Schreibweisen: {0}": "Shkrimet e emrit: {0}"
+ "Schreibweisen: {0}": "Shkrimet e emrit: {0}",
+ "Das Bild ist zu groß.": "Figura është shumë e madhe.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Kjo skedë ndodhet në një server të panjohur, prandaj nuk hapet."
 }

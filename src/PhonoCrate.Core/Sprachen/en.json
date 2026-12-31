@@ -1151,5 +1151,7 @@
  "so bei {0}": "as on {0}",
  "Ändern": "Change",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” is set and stays that way. You can change this in the collection under “Spellings”.",
- "Schreibweisen: {0}": "Spellings: {0}"
+ "Schreibweisen: {0}": "Spellings: {0}",
+ "Das Bild ist zu groß.": "The picture is too large.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "This file is on an unknown server, so it is not opened."
 }

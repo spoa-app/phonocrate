@@ -1151,5 +1151,7 @@
  "so bei {0}": "{0} 표기",
  "Ändern": "변경",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "‘{0}’은(는) 정해져 있어 그대로 유지됩니다. 컬렉션의 ‘표기’에서 바꿀 수 있습니다.",
- "Schreibweisen: {0}": "표기: {0}"
+ "Schreibweisen: {0}": "표기: {0}",
+ "Das Bild ist zu groß.": "그림이 너무 큽니다.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "이 파일은 알 수 없는 서버에 있어 열지 않습니다."
 }

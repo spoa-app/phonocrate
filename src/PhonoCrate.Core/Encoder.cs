@@ -109,6 +109,7 @@ public static unsafe partial class FlacReader
 
     public static void Read(string path, Block block)
     {
+        if (!PlainAudio.Is(path)) throw new IOException(T($"Datei nicht lesbar: {path}"));
         var info = new Info();
         var file = OperatingSystem.IsWindows() ? sf_wchar_open(path, 0x10, &info) : sf_open(path, 0x10, &info);
         if (file == 0) throw new IOException(T($"Datei nicht lesbar: {path}"));

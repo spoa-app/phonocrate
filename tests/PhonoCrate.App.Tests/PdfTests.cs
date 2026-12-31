@@ -24,4 +24,20 @@ public partial class AccessTests
         Assert.True(System.Text.Encoding.Latin1.GetString(bytes).Split("/Type /Page\n").Length > 3);
         return true;
     }, CancellationToken.None);
+
+    [Fact]
+    public void EinRiesigesBildWirdNichtGeöffnet()
+    {
+        byte[] Picture(int width, int height)
+        {
+            using var b = new SkiaSharp.SKBitmap(width, height, SkiaSharp.SKColorType.Gray8, SkiaSharp.SKAlphaType.Opaque);
+            using var png = b.Encode(SkiaSharp.SKEncodedImageFormat.Png, 100);
+            return png.ToArray();
+        }
+        Assert.True(Pictures.Fits(Picture(3000, 3000)) && Pictures.Fits([1, 2, 3]));
+        var big = Picture(12000, 9000);
+        Assert.False(Pictures.Fits(big));
+        Assert.Null(CoverFile.Read(big));
+        Assert.Throws<ArgumentException>(() => Pictures.Decode(big));
+    }
 }

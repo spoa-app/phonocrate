@@ -1151,5 +1151,7 @@
  "so bei {0}": "mar seo ar {0}",
  "Ändern": "Athraigh",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "Tá “{0}” socraithe agus fanann sé mar sin. Is féidir leat é a athrú sa bhailiúchán faoi “Litrithe”.",
- "Schreibweisen: {0}": "Litrithe: {0}"
+ "Schreibweisen: {0}": "Litrithe: {0}",
+ "Das Bild ist zu groß.": "Tá an pictiúr rómhór.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tá an comhad seo ar fhreastalaí anaithnid, mar sin ní osclaítear é."
 }

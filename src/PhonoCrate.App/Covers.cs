@@ -51,7 +51,7 @@ public sealed class Covers(Func<Settings> settings)
             // Schon weitergeblättert.
             if (wish.Cancelled) continue;
             Bitmap? picture = null;
-            try { if (CoverFiles.Load(wish.Item, settings()) is { Length: > 0 } data) picture = Bitmap.DecodeToWidth(new MemoryStream(data), wish.Width); }
+            try { if (CoverFiles.Load(wish.Item, settings()) is { Length: > 0 } data) picture = Pictures.Decode(data, wish.Width); }
             catch (Exception e) { if (e is OutOfMemoryException) ErrorLog.Write(e); }
             if (wish.Width == Small)
                 lock (_lock)

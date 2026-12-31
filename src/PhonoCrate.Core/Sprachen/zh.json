@@ -1151,5 +1151,7 @@
  "so bei {0}": "{0} 的写法",
  "Ändern": "更改",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}”已确定并保持不变。您可以在收藏的“写法”中更改。",
- "Schreibweisen: {0}": "写法：{0}"
+ "Schreibweisen: {0}": "写法：{0}",
+ "Das Bild ist zu groß.": "图片太大。",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "此文件位于陌生的服务器上，因此不会打开。"
 }

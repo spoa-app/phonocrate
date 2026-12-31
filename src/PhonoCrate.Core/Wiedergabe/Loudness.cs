@@ -128,8 +128,7 @@ public sealed class LoudnessStore(string file)
             if (_unsaved == 0) return;
             try
             {
-                File.WriteAllText(file + ".neu", JsonSerializer.Serialize(_entries));
-                File.Move(file + ".neu", file, true);
+                SafeFile.Write(file, JsonSerializer.Serialize(_entries));
                 _unsaved = 0;
             }
             // Dann wird beim nächsten Mal neu gemessen.

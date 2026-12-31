@@ -1151,5 +1151,7 @@
  "so bei {0}": "així a {0}",
  "Ändern": "Canvia",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» està fixat i es queda així. Ho pots canviar a la col·lecció, a «Grafies».",
- "Schreibweisen: {0}": "Grafies: {0}"
+ "Schreibweisen: {0}": "Grafies: {0}",
+ "Das Bild ist zu groß.": "La imatge és massa gran.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Aquest fitxer és en un servidor desconegut i per això no s'obre."
 }

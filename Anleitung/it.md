@@ -1,4 +1,4 @@
-# PhonoCrate 0.36.0
+# PhonoCrate 0.36.1
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -188,7 +188,7 @@ Dalla versione 0.15.0 anche le cartelle si chiamano PhonoCrate. Al primo avvio `
 
 Il programma gratuito ffmpeg converte vecchi formati musicali e film in DVD. Per estrarre i CD non serve. Non fa parte del pacchetto:
 
-- Se sul PC c'è già un ffmpeg adatto, il programma lo trova e lo usa. Cerca accanto a `PhonoCrate.exe`, nel percorso di ricerca di Windows, in winget, Chocolatey e Scoop, in `C:\ffmpeg` e nelle cartelle dei programmi. Le versioni ridotte senza i formati necessari vengono ignorate.
+- Se sul PC c'è già un ffmpeg adatto, il programma lo trova e lo usa. Cerca accanto a `PhonoCrate.exe`, nel percorso di ricerca di Windows, in winget, Chocolatey e Scoop e nelle cartelle dei programmi. Le versioni ridotte senza i formati necessari vengono ignorate.
 - Altrimenti lo scarichi con un clic (39 MB, poco più di 100 MB una volta estratto): dove manca, oppure in Impostazioni, **Aggiornamenti**. La fonte è il pacchetto [imageio-ffmpeg](https://pypi.org/project/imageio-ffmpeg/) con la versione per Windows di [gyan.dev](https://www.gyan.dev/ffmpeg/builds/). Checksum e avvio vengono controllati prima di sostituire una versione più vecchia. Poi si trova in `%LOCALAPPDATA%\PhonoCrate\ffmpeg`.
 - In **Aggiornamenti** vedi versione e posizione, e se dell'ffmpeg scaricato ne esiste una più recente. Il programma non cambia un ffmpeg installato altrove.
 

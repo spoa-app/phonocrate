@@ -1151,5 +1151,7 @@
  "so bei {0}": "ganito sa {0}",
  "Ändern": "Baguhin",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "Nakatakda ang “{0}” at mananatiling ganoon. Mababago mo ito sa koleksiyon sa “Mga baybay”.",
- "Schreibweisen: {0}": "Mga baybay: {0}"
+ "Schreibweisen: {0}": "Mga baybay: {0}",
+ "Das Bild ist zu groß.": "Masyadong malaki ang larawan.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Nasa hindi kilalang server ang file na ito kaya hindi ito binubuksan."
 }

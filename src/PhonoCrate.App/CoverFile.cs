@@ -38,11 +38,12 @@ public static partial class CoverFile
             if (ToJpeg(data) is not { } jpeg) return null;
             data = jpeg;
         }
-        return OnlineData.ToCover(data, T("eigene Datei"));
+        return Pictures.Fits(data) ? OnlineData.ToCover(data, T("eigene Datei")) : null;
     }
 
     private static byte[]? ToJpeg(byte[] data)
     {
+        if (!Pictures.Fits(data)) return null;
         using var picture = SKBitmap.Decode(data);
         if (picture == null) return null;
         // JPG kennt keine Durchsichtigkeit, sie würde sonst schwarz.

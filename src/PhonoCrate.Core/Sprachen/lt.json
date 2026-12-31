@@ -1151,5 +1151,7 @@
  "so bei {0}": "taip {0}",
  "Ändern": "Keisti",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}“ nustatyta ir lieka taip. Pakeisti gali kolekcijoje, skiltyje „Rašyba“.",
- "Schreibweisen: {0}": "Rašyba: {0}"
+ "Schreibweisen: {0}": "Rašyba: {0}",
+ "Das Bild ist zu groß.": "Paveikslėlis per didelis.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Šis failas yra nežinomame serveryje, todėl neatidaromas."
 }

@@ -1151,5 +1151,7 @@
  "so bei {0}": "{0} पर ऐसे",
  "Ändern": "बदलें",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” तय है और ऐसे ही रहेगा। इसे संग्रह में “वर्तनियाँ” के अंतर्गत बदल सकते हैं।",
- "Schreibweisen: {0}": "वर्तनियाँ: {0}"
+ "Schreibweisen: {0}": "वर्तनियाँ: {0}",
+ "Das Bild ist zu groß.": "चित्र बहुत बड़ा है।",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "यह फ़ाइल किसी अनजान सर्वर पर है, इसलिए इसे नहीं खोला जाता।"
 }

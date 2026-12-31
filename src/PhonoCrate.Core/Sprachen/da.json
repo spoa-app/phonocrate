@@ -1151,5 +1151,7 @@
  "so bei {0}": "sådan hos {0}",
  "Ändern": "Ændr",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "»{0}« er fastlagt og forbliver sådan. Du kan ændre det i samlingen under »Stavemåder«.",
- "Schreibweisen: {0}": "Stavemåder: {0}"
+ "Schreibweisen: {0}": "Stavemåder: {0}",
+ "Das Bild ist zu groß.": "Billedet er for stort.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Filen ligger på en fremmed server og bliver derfor ikke åbnet."
 }

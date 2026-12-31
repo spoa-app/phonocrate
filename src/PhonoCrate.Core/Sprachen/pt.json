@@ -1151,5 +1151,7 @@
  "so bei {0}": "assim em {0}",
  "Ändern": "Alterar",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» está fixado e fica assim. Podes alterar isso na coleção, em «Grafias».",
- "Schreibweisen: {0}": "Grafias: {0}"
+ "Schreibweisen: {0}": "Grafias: {0}",
+ "Das Bild ist zu groß.": "A imagem é demasiado grande.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Este ficheiro está num servidor desconhecido e por isso não é aberto."
 }

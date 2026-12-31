@@ -1151,5 +1151,7 @@
  "so bei {0}": "așa pe {0}",
  "Ändern": "Modifică",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}” este stabilit și rămâne așa. Poți schimba asta în colecție la „Scrieri”.",
- "Schreibweisen: {0}": "Scrieri: {0}"
+ "Schreibweisen: {0}": "Scrieri: {0}",
+ "Das Bild ist zu groß.": "Imaginea este prea mare.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Acest fișier se află pe un server necunoscut și de aceea nu este deschis."
 }

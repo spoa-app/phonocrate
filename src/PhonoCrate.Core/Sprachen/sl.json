@@ -1151,5 +1151,7 @@
  "so bei {0}": "tako na {0}",
  "Ändern": "Spremeni",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "»{0}« je določeno in ostane tako. To lahko spremeniš v zbirki pod »Zapisi imen«.",
- "Schreibweisen: {0}": "Zapisi imen: {0}"
+ "Schreibweisen: {0}": "Zapisi imen: {0}",
+ "Das Bild ist zu groß.": "Slika je prevelika.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Ta datoteka je na neznanem strežniku, zato se ne odpre."
 }

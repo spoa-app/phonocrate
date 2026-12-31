@@ -353,8 +353,8 @@ public sealed class ImportWindow : Window
         if (!await new AskWindow(T("Quelle löschen?"), question, T("Löschen"), T("Behalten")).ShowDialog<bool>(this)) { _status.Text = $"{done} {T("In der Quelle wurde nichts gelöscht.")}"; return; }
         _status.Text = T("Die alten Dateien werden gelöscht …");
         var settings = _model.Settings.Clone();
-        await Task.Run(() => SourceCleanup.Delete(check, settings, ct), CancellationToken.None);
-        _status.Text = $"{done} {T($"In der Quelle gelöscht: {check.Files.Count(f => !File.Exists(f.Path))} von {check.Files.Count} Dateien.")}{notes}";
+        var gone = await Task.Run(() => { SourceCleanup.Delete(check, settings, ct); return check.Files.Count(f => !File.Exists(f.Path)); }, CancellationToken.None);
+        _status.Text = $"{done} {T($"In der Quelle gelöscht: {gone} von {check.Files.Count} Dateien.")}{notes}";
     }
 
     private async Task SaveAsync()
@@ -363,7 +363,7 @@ public sealed class ImportWindow : Window
         var choice = await this.SpeichernAsync(new FilePickerSaveOptions { Title = T("Liste speichern"), SuggestedFileName = T("Alte Musik.csv"), DefaultExtension = "csv" });
         if (choice.Problem != "") _status.Text = choice.Problem;
         if (choice.Pfad is not { } path) return;
-        try { Importer.SaveList(plan, path); _status.Text = T($"Gespeichert: {path}"); }
+        try { await Task.Run(() => Importer.SaveList(plan, path)); _status.Text = T($"Gespeichert: {path}"); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _status.Text = T($"Liste nicht gespeichert: {e.Message}"); }
     }
 

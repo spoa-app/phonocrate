@@ -275,7 +275,9 @@ public sealed class MainModel : Observable
     private Decks? _decks;
     private LoudnessStore? _loudness;
     private LoudnessStore Loudnesses => _loudness ??= new(Path.Combine(SettingsFolder, "lautheit.json"));
-    private ISound OpenSound(PlayItem i, CancellationToken ct) => Sound.Open(i.Path, () => FfmpegTool.Find(Settings.FfmpegPath), ct);
+    private ISound OpenSound(PlayItem i, CancellationToken ct) => Folders.IsForeignServer(i.Path, Settings.EffectiveCollectionFolder, Settings.EffectiveTargetFolder)
+        ? throw new IOException(T("Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet."))
+        : Sound.Open(i.Path, () => FfmpegTool.Find(Settings.FfmpegPath), ct);
     private static ISoundOutput NewOutput() => OperatingSystem.IsWindows() ? new WaveOutput() : new SilentOutput();
     private DispatcherTimer? _playerSave;
     /// <summary>Warteschlange, laufendes Stück oder Zustand haben sich geändert.</summary>
@@ -358,7 +360,7 @@ public sealed class MainModel : Observable
         _player?.Dispose();
     }
 
-    public Importer CreateImporter(Area? area) => new(_online, Settings.ForCollection()) { AllArea = area, Fix = a => Book.Apply(a).Album };
+    public Importer CreateImporter(Area? area) => new(_online, Settings.ForCollection()) { AllArea = area, Fix = a => Book.Apply(a).Album, Journal = _journal };
 
     /// <summary>Ein altes Album ist kopiert. Ohne Titeldaten kommt es auf die Liste zum Nacharbeiten.</summary>
     public void OnImported(Importer.Copied c)
@@ -716,10 +718,16 @@ public sealed class MainModel : Observable
     private async void OnInserted(IDiscDrive drive, Toc toc)
     {
         if (_toc != null || Busy) return;
-        var entry = Rework.Find(toc.MusicBrainzId);
+        ReworkEntry? entry = null;
         AlbumRecord? record = null;
-        try { if (entry != null) record = AlbumRecord.Load(entry.RecordPath); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
+        // Antwortet das Laufwerk der Sammlung nicht, wird die CD trotzdem gelesen.
+        var search = Task.Run(() =>
+        {
+            try { return Rework.Find(toc.MusicBrainzId) is { } e ? (e, AlbumRecord.Load(e.RecordPath)) : default((ReworkEntry, AlbumRecord)?); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
+        });
+        if (await Task.WhenAny(search, Task.Delay(60_000)) == search && await search is { } found) (entry, record) = found;
+        if (_toc != null || Busy) return;
         if (record == null)
         {
             if (Collection == null) Status = T("CD erkannt. Die Sammlung wird durchsucht …");
@@ -1002,7 +1010,7 @@ public sealed class MainModel : Observable
     {
         try
         {
-            CoverImage = new Bitmap(new MemoryStream(cover.Data));
+            CoverImage = Pictures.Decode(cover.Data);
             _cover = cover;
         }
         catch (Exception e) { Status = T($"Das Cover ist kein lesbares Bild: {e.Message}"); }
@@ -1046,9 +1054,9 @@ public sealed class MainModel : Observable
         {
             var settings = Settings.Clone();
             // Steht die CD auf der Liste zum Nacharbeiten, werden nur ihre unsicheren Titel ersetzt.
-            var redo = Rework.BadTracksOf(_toc.MusicBrainzId);
+            var (redo, places) = await Task.Run(() => (Rework.BadTracksOf(_toc.MusicBrainzId), Rework.RecordsOf(_toc.MusicBrainzId)));
             if (redo.Count > 0) settings.ExistingFiles = ExistingFiles.Skip;
-            var result = await new Ripper(_drive, _toc, settings).RunAsync(album, numbers, _cover, progress, _ripping.Token, await _checksums, redo, redo.Count > 0 ? Rework.RecordsOf(_toc.MusicBrainzId) : []);
+            var result = await new Ripper(_drive, _toc, settings).RunAsync(album, numbers, _cover, progress, _ripping.Token, await _checksums, redo, redo.Count > 0 ? places : []);
             var listProblem = UpdateRework(() => Rework.AfterRip(_toc, album, result));
             _spellingWanted = true;
             _ = UpdateCollectionAsync(result.Folders.Select(f => AlbumRecord.PathFor(f, _toc)).ToArray());

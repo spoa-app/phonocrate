@@ -1151,5 +1151,7 @@
  "so bei {0}": "theo {0}",
  "Ändern": "Thay đổi",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "“{0}” đã được cố định và giữ nguyên. Bạn có thể đổi trong bộ sưu tập, mục “Cách viết”.",
- "Schreibweisen: {0}": "Cách viết: {0}"
+ "Schreibweisen: {0}": "Cách viết: {0}",
+ "Das Bild ist zu groß.": "Ảnh quá lớn.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tệp này nằm trên một máy chủ lạ nên không được mở."
 }

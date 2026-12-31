@@ -1151,5 +1151,7 @@
  "so bei {0}": "در {0} همین‌طور",
  "Ändern": "تغییر",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» تعیین شده و همین‌طور می‌ماند. می‌توانید آن را در مجموعه زیر «شکل‌های نوشتن» تغییر دهید.",
- "Schreibweisen: {0}": "شکل‌های نوشتن: {0}"
+ "Schreibweisen: {0}": "شکل‌های نوشتن: {0}",
+ "Das Bild ist zu groß.": "تصویر بیش از حد بزرگ است.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "این فایل روی یک سرور ناشناس است و به همین دلیل باز نمی‌شود."
 }

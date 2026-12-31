@@ -9,18 +9,26 @@ namespace PhonoCrate.Core;
 public sealed class RenameJournal(string file)
 {
     public sealed record Step(string From, string To);
-    private sealed record Entry(string RecordPath, List<Step> Moves, Dictionary<string, string> Texts);
+    private sealed record Entry(string RecordPath, List<Step> Moves, Dictionary<string, string> Texts, List<string>? Fresh = null);
 
     private readonly Lock _busy = new();
 
     /// <summary>Liegt noch etwas Unterbrochenes, dessen Laufwerk fehlt?</summary>
     public bool Waiting => File.Exists(file);
 
-    internal T Guard<T>(string recordPath, IEnumerable<Retagger.FileMove> moves, Func<T> move)
+    internal T Guard<T>(string recordPath, IEnumerable<Retagger.FileMove> moves, Func<T> move) => Guard(() => Begin(recordPath, moves), move);
+
+    /// <summary>Tauscht einzelne Dateien eines Albums. Als fertig gilt es, sobald die neue cd-info.json steht.</summary>
+    /// <param name="away">Wohin die bisherigen Dateien kommen.</param>
+    /// <param name="fresh">Die neuen Dateien. Es sind Kopien, beim Zurücknehmen dürfen sie weg.</param>
+    internal T Replace<T>(string recordPath, List<Step> away, List<string> fresh, Func<T> replace) =>
+        Guard(() => Write(new(recordPath, away, new() { [recordPath] = File.ReadAllText(recordPath) }, fresh)), replace);
+
+    private T Guard<T>(Action begin, Func<T> move)
     {
         lock (_busy)
         {
-            Begin(recordPath, moves);
+            begin();
             try
             {
                 var result = move();
@@ -40,8 +48,13 @@ public sealed class RenameJournal(string file)
     {
         // Angaben und Listen im Ordner werden neu geschrieben oder gelöscht, deshalb ihr alter Inhalt.
         var texts = Directory.GetFiles(Path.GetDirectoryName(recordPath)!, "*.m3u8").Append(recordPath).ToDictionary(f => f, File.ReadAllText);
+        Write(new(recordPath, [.. moves.Select(m => new Step(m.From, m.To))], texts));
+    }
+
+    private void Write(Entry entry)
+    {
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(file))!);
-        SafeFile.Write(file, JsonSerializer.Serialize(new Entry(recordPath, [.. moves.Select(m => new Step(m.From, m.To))], texts)));
+        SafeFile.Write(file, JsonSerializer.Serialize(entry));
     }
 
     internal void Done() => File.Delete(file);
@@ -62,8 +75,9 @@ public sealed class RenameJournal(string file)
         Entry? e;
         try { e = JsonSerializer.Deserialize<Entry>(File.ReadAllText(file)); }
         catch (JsonException) { e = null; }
-        if (e == null || e.Moves.Count == 0) { Done(); return null; }
+        if (e == null || e.Moves.Count == 0 && e.Fresh == null) { Done(); return null; }
         var home = Path.GetDirectoryName(e.RecordPath)!;
+        if (e.Fresh is { } fresh) return Directory.Exists(home) ? TakeBack(e, fresh) : null;
         // Fehlt das Laufwerk, gibt es weder den alten noch den neuen Ordner.
         var folders = e.Moves.Select(m => Path.GetDirectoryName(m.To)!).Distinct(StringComparer.OrdinalIgnoreCase).Where(Directory.Exists).ToList();
         if (folders.Count == 0 && !Directory.Exists(home)) return null;
@@ -89,7 +103,18 @@ public sealed class RenameJournal(string file)
                     else if (File.ReadAllBytes(extra).AsSpan().SequenceEqual(File.ReadAllBytes(back))) File.Delete(extra);
             for (var d = f; d != null && !Directory.EnumerateFileSystemEntries(d).Any(); d = Path.GetDirectoryName(d)) Directory.Delete(d);
         }
-        foreach (var (path, text) in e.Texts) if (!File.Exists(path) || File.ReadAllText(path) != text) File.WriteAllText(path, text);
+        foreach (var (path, text) in e.Texts) if (!File.Exists(path) || File.ReadAllText(path) != text) SafeFile.Write(path, text);
+        Done();
+        return e.RecordPath;
+    }
+
+    private string? TakeBack(Entry e, List<string> fresh)
+    {
+        if (File.Exists(e.RecordPath) && File.ReadAllText(e.RecordPath) != e.Texts[e.RecordPath]) { Done(); return null; }
+        // Trägt eine Datei den Namen einer bisherigen, ist sie erst dann die neue, wenn die bisherige beiseite liegt.
+        foreach (var f in fresh) if (e.Moves.Where(m => m.From.Equals(f, StringComparison.OrdinalIgnoreCase)).All(m => File.Exists(m.To))) File.Delete(f);
+        foreach (var m in e.Moves) if (!File.Exists(m.From) && File.Exists(m.To)) File.Move(m.To, m.From);
+        if (!File.Exists(e.RecordPath)) SafeFile.Write(e.RecordPath, e.Texts[e.RecordPath]);
         Done();
         return e.RecordPath;
     }

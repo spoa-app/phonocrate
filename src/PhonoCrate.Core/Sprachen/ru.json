@@ -1151,5 +1151,7 @@
  "so bei {0}": "так в {0}",
  "Ändern": "Изменить",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» закреплено и остаётся таким. Изменить это можно в коллекции, раздел «Написания».",
- "Schreibweisen: {0}": "Написания: {0}"
+ "Schreibweisen: {0}": "Написания: {0}",
+ "Das Bild ist zu groß.": "Изображение слишком большое.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Этот файл находится на чужом сервере, поэтому он не открывается."
 }

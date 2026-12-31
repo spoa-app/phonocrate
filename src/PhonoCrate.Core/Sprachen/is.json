@@ -1151,5 +1151,7 @@
  "so bei {0}": "svona á {0}",
  "Ändern": "Breyta",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}“ er ákveðið og helst þannig. Þú getur breytt því í safninu undir „Ritháttur“.",
- "Schreibweisen: {0}": "Ritháttur: {0}"
+ "Schreibweisen: {0}": "Ritháttur: {0}",
+ "Das Bild ist zu groß.": "Myndin er of stór.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Þessi skrá er á ókunnum netþjóni og er því ekki opnuð."
 }

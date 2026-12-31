@@ -1151,5 +1151,7 @@
  "so bei {0}": "takto na {0}",
  "Ändern": "Změnit",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}“ je určeno a zůstane tak. Změnit to můžeš ve sbírce pod „Způsoby psaní“.",
- "Schreibweisen: {0}": "Způsoby psaní: {0}"
+ "Schreibweisen: {0}": "Způsoby psaní: {0}",
+ "Das Bild ist zu groß.": "Obrázek je příliš velký.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tento soubor leží na cizím serveru, a proto se neotevře."
 }

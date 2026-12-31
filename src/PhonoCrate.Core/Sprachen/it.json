@@ -1151,5 +1151,7 @@
  "so bei {0}": "così su {0}",
  "Ändern": "Modifica",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "«{0}» è fissato e resta così. Puoi cambiarlo nella raccolta, in «Grafie».",
- "Schreibweisen: {0}": "Grafie: {0}"
+ "Schreibweisen: {0}": "Grafie: {0}",
+ "Das Bild ist zu groß.": "L'immagine è troppo grande.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Questo file si trova su un server sconosciuto e perciò non viene aperto."
 }

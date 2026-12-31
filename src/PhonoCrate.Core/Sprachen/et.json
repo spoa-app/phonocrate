@@ -1151,5 +1151,7 @@
  "so bei {0}": "nii: {0}",
  "Ändern": "Muuda",
  "„{0}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“.": "„{0}“ on määratud ja jääb nii. Saad seda muuta kogus jaotises „Kirjaviisid“.",
- "Schreibweisen: {0}": "Kirjaviisid: {0}"
+ "Schreibweisen: {0}": "Kirjaviisid: {0}",
+ "Das Bild ist zu groß.": "Pilt on liiga suur.",
+ "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "See fail asub võõras serveris ja seepärast seda ei avata."
 }
