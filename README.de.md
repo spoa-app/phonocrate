@@ -27,7 +27,7 @@ Für ganze Umzugskartons gibt es den **Stapelbetrieb**: CD um CD einlegen, ohne 
 - **Alte Musikordner übernehmen:** Dateien werden kopiert, benannt und auf Doppelte geprüft. Die Originale bleiben, außer du lässt sie nach geprüftem Kopieren löschen
 - **Doppelte aufräumen:** Fassungen mit ihrer Qualität nebeneinander sehen und entscheiden, was bleibt; eine bleibt immer, und vor dem Löschen fragt das Programm nach, auch auf Netzlaufwerken
 - **Klassik, Filmmusik, Hörbücher, Naturgeräusche und Effekte** werden erkannt und bekommen auf Wunsch eigene Ordner; eigene Bereiche legst du mit Stichwörtern für die Erkennung selbst an
-- **Musik hören:** Alben, Titel und Wiedergabelisten abspielen, mit Warteschlange, Überblenden und gleicher Lautstärke, ohne die Dateien zu ändern
+- **Musik hören:** Alben, Titel und Wiedergabelisten abspielen, mit Warteschlange, Überblenden und gleicher Lautstärke, ohne die Dateien zu ändern; der Auto-DJ wählt das Stück mit dem passenden Tempo und mischt im Takt
 - **Listen und Wiedergabelisten:** Sammlung als PDF oder Excel-Tabelle speichern, Wiedergabelisten von Hand oder nach Regeln zusammenstellen
 - **Auf eine andere Festplatte sichern,** von Hand oder nach Plan, und jede Kopie wird nachgelesen
 - **Auf einen Player übertragen,** der eigenen Speicher hat, etwa den Bluesound Vault
