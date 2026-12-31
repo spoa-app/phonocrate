@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Quantitat de CD",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" si hi ha diversos CD, si no buit",
  "FLAC oder MP3": "FLAC o MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "No es pot accedir a {0} o la resposta no s'entén: {1}",
  "CD {0} von {1}": "CD {0} de {1}",
  "Titellängen passen": "Les durades de les pistes coincideixen",
  "Titellängen weichen ab": "Les durades de les pistes difereixen",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Grafies: {0}",
  "Das Bild ist zu groß.": "La imatge és massa gran.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Aquest fitxer és en un servidor desconegut i per això no s'obre.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} està sobrecarregat ara mateix. Torna-ho a provar d'aquí a uns minuts.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} no respon. Comprova la connexió a Internet o torna-ho a provar més tard.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} ha respost de manera inesperada. Torna-ho a provar més tard.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tens la versió {0}. Les versions noves arriben a través de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cerca un ffmpeg més nou en obrir la configuració",
  "Autostart in den Windows-Einstellungen ändern": "Canvia l'inici automàtic a la configuració de Windows"

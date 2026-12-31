@@ -396,7 +396,6 @@
  "Anzahl der CDs": "CD 数量",
  "\"CD 1\" bei mehreren CDs, sonst leer": "多张 CD 时为 \"CD 1\"，否则为空",
  "FLAC oder MP3": "FLAC 或 MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "无法访问 {0} 或无法理解其响应：{1}",
  "CD {0} von {1}": "CD {0} / {1}",
  "Titellängen passen": "曲目时长相符",
  "Titellängen weichen ab": "曲目时长不同",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "写法：{0}",
  "Das Bild ist zu groß.": "图片太大。",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "此文件位于陌生的服务器上，因此不会打开。",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} 目前过载。请过几分钟再试。",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} 没有响应。请检查网络连接或稍后再试。",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} 返回了意外的响应。请稍后再试。",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "你的版本是 {0}。新版本通过 Microsoft Store 提供。",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "打开设置时查找更新的 ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "在 Windows 设置中更改自动启动"

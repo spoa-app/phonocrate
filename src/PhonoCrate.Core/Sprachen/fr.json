@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Nombre de CD",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" pour les coffrets de plusieurs CD, sinon vide",
  "FLAC oder MP3": "FLAC ou MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} est inaccessible ou sa réponse est incompréhensible : {1}",
  "CD {0} von {1}": "CD {0} sur {1}",
  "Titellängen passen": "durées concordantes",
  "Titellängen weichen ab": "durées différentes",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Orthographes : {0}",
  "Das Bild ist zu groß.": "L'image est trop grande.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Ce fichier se trouve sur un serveur inconnu et n'est donc pas ouvert.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} est surchargé en ce moment. Réessaie dans quelques minutes.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} ne répond pas. Vérifie la connexion Internet ou réessaie plus tard.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} a donné une réponse inattendue. Réessaie plus tard.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tu as la version {0}. Les nouvelles versions arrivent par le Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chercher un ffmpeg plus récent à l’ouverture des paramètres",
  "Autostart in den Windows-Einstellungen ändern": "Modifier le démarrage automatique dans les paramètres Windows"

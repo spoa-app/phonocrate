@@ -142,6 +142,7 @@ public sealed class SpellingTests : IDisposable
         var found = await online.FindSpellingsAsync(Assert.Single(Find()), problems);
         Assert.Empty(problems);
         Assert.Equal([("MusicBrainz", "O, Yeah! Ultimate Aerosmith Hits"), ("Wikidata", "O, Yeah! Ultimate Aerosmith Hits")], found);
+        Assert.Single(server.Seen, r => r.Host == "musicbrainz.org");
         Assert.All(server.Seen, r => Assert.Equal(r.Host != "www.wikidata.org", r.Agent.Contains("a@example.com")));
     }
 

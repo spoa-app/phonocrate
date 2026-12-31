@@ -323,7 +323,40 @@ public class OnlineTests
         var problems = new List<string>();
         var albums = await Online(new Fake(_ => throw new HttpRequestException("kein Netz"))).FindAlbumsAsync(Demo.Toc, problems);
         Assert.Empty(albums);
-        Assert.Contains("kein Netz", Assert.Single(problems));
+        Assert.StartsWith("MusicBrainz antwortet nicht.", Assert.Single(problems));
+    }
+
+    /// <summary>Bittet der Dienst um eine Pause, hält das Programm sie ein, auch bei der nächsten Suche.</summary>
+    [Fact]
+    public async Task GewünschtePauseWirdEingehalten()
+    {
+        var times = new List<DateTime>();
+        var busy = new Busy(() => { times.Add(DateTime.UtcNow); return times.Count == 1 ? 4 : null; });
+        var problems = new List<string>();
+        await Online(busy).FindAlbumsAsync(Demo.Toc, problems);
+        Assert.Empty(problems);
+        Assert.InRange((times[1] - times[0]).TotalSeconds, 3.9, 12);
+    }
+
+    [Fact]
+    public async Task ÜberlastungWirdVerständlichGemeldet()
+    {
+        var problems = new List<string>();
+        var spelling = new SpellingProposal(SpellingKind.Artist, "", "", ["abba"], [new("Abba", 1, 1, []), new("ABBA", 1, 1, [])]);
+        await Online(new Busy(() => 0), new Settings { UseMusicBrainz = false }).FindSpellingsAsync(spelling, problems);
+        Assert.Equal("Wikidata ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.", Assert.Single(problems));
+    }
+
+    /// <summary>Antwortet mit 503 und der genannten Wartezeit in Sekunden, bei null normal.</summary>
+    private sealed class Busy(Func<int?> next) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage r, CancellationToken ct)
+        {
+            if (next() is not { } wait) return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Demo.MusicBrainzAnswer()) });
+            var answer = new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
+            answer.Headers.RetryAfter = new(TimeSpan.FromSeconds(wait));
+            return Task.FromResult(answer);
+        }
     }
 
     [Fact]

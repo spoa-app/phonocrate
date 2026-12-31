@@ -396,7 +396,6 @@
  "Anzahl der CDs": "تعداد سی‌دی‌ها",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" برای چند سی‌دی، وگرنه خالی",
  "FLAC oder MP3": "FLAC یا MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0}: بدون اتصال یا پاسخ نامفهوم: {1}",
  "CD {0} von {1}": "سی‌دی {0} از {1}",
  "Titellängen passen": "مدت قطعه‌ها یکی است",
  "Titellängen weichen ab": "مدت قطعه‌ها فرق دارد",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "شکل‌های نوشتن: {0}",
  "Das Bild ist zu groß.": "تصویر بیش از حد بزرگ است.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "این فایل روی یک سرور ناشناس است و به همین دلیل باز نمی‌شود.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} در حال حاضر بیش از حد شلوغ است. لطفاً چند دقیقه دیگر دوباره امتحان کنید.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} پاسخ نمی‌دهد. لطفاً اتصال اینترنت را بررسی کنید یا بعداً دوباره امتحان کنید.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} پاسخی غیرمنتظره داد. لطفاً بعداً دوباره امتحان کنید.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "نسخهٔ شما {0} است. نسخه‌های تازه از راه Microsoft Store می‌آیند.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "جست‌وجوی ffmpeg تازه‌تر هنگام باز کردن تنظیمات",
  "Autostart in den Windows-Einstellungen ändern": "تغییر شروع خودکار در تنظیمات ویندوز"

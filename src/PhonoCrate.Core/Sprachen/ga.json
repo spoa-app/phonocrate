@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Líon na CDanna sa tacar",
  "\"CD 1\" bei mehreren CDs, sonst leer": "“CD 1” nuair atá roinnt CDanna ann, folamh murach sin",
  "FLAC oder MP3": "FLAC nó MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "Níl teacht ar {0} nó ní féidir an freagra a thuiscint: {1}",
  "CD {0} von {1}": "CD {0} as {1}",
  "Titellängen passen": "tá fad na rianta mar an gcéanna",
  "Titellängen weichen ab": "tá fad na rianta éagsúil",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Litrithe: {0}",
  "Das Bild ist zu groß.": "Tá an pictiúr rómhór.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tá an comhad seo ar fhreastalaí anaithnid, mar sin ní osclaítear é.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Tá {0} róghnóthach faoi láthair. Bain triail eile as i gceann cúpla nóiméad.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Níl {0} ag freagairt. Seiceáil an nasc idirlín nó bain triail eile as ar ball.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Tháinig freagra gan choinne ó {0}. Bain triail eile as ar ball.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tá leagan {0} agat. Tagann leaganacha nua tríd an Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cuardaigh ffmpeg níos nuaí nuair a osclaítear na socruithe",
  "Autostart in den Windows-Einstellungen ändern": "Athraigh an tosú uathoibríoch i socruithe Windows"

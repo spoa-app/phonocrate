@@ -396,7 +396,6 @@
  "Anzahl der CDs": "कुल CD",
  "\"CD 1\" bei mehreren CDs, sonst leer": "कई CD होने पर \"CD 1\", वरना खाली",
  "FLAC oder MP3": "FLAC या MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} उपलब्ध नहीं है या उत्तर समझ में नहीं आया: {1}",
  "CD {0} von {1}": "CD {0} / {1}",
  "Titellängen passen": "ट्रैक की अवधि मेल खाती है",
  "Titellängen weichen ab": "ट्रैक की अवधि अलग है",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "वर्तनियाँ: {0}",
  "Das Bild ist zu groß.": "चित्र बहुत बड़ा है।",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "यह फ़ाइल किसी अनजान सर्वर पर है, इसलिए इसे नहीं खोला जाता।",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} पर अभी बहुत अधिक भार है। कृपया कुछ मिनट बाद फिर कोशिश करें।",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} जवाब नहीं दे रहा है। कृपया इंटरनेट कनेक्शन जाँचें या बाद में फिर कोशिश करें।",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} से अनपेक्षित जवाब मिला। कृपया बाद में फिर कोशिश करें।",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "आपका संस्करण {0} है। नए संस्करण Microsoft Store से आते हैं।",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "सेटिंग खोलने पर नया ffmpeg खोजें",
  "Autostart in den Windows-Einstellungen ändern": "स्वतः शुरू होना Windows सेटिंग में बदलें"

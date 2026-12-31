@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Nifer y CDs",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" gyda sawl CD, fel arall yn wag",
  "FLAC oder MP3": "FLAC neu MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "Methu cyrraedd {0} neu ateb annealladwy: {1}",
  "CD {0} von {1}": "CD {0} o {1}",
  "Titellängen passen": "Mae hyd y traciau'n cyfateb",
  "Titellängen weichen ab": "Mae hyd y traciau'n wahanol",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Sillafiadau: {0}",
  "Das Bild ist zu groß.": "Mae'r llun yn rhy fawr.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Mae'r ffeil hon ar weinydd dieithr, felly nid yw'n cael ei hagor.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Mae {0} yn rhy brysur ar hyn o bryd. Rho gynnig arall arni ymhen ychydig funudau.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Nid yw {0} yn ateb. Gwiria'r cysylltiad rhyngrwyd neu rho gynnig arall arni yn nes ymlaen.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Cafwyd ateb annisgwyl gan {0}. Rho gynnig arall arni yn nes ymlaen.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Mae gen ti fersiwn {0}. Daw fersiynau newydd drwy'r Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chwilio am ffmpeg mwy newydd wrth agor y gosodiadau",
  "Autostart in den Windows-Einstellungen ändern": "Newid y cychwyn awtomatig yng ngosodiadau Windows"

@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Укупно CD-ова",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" код више CD-ова, иначе празно",
  "FLAC oder MP3": "FLAC или MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} није доступан или је одговор неразумљив: {1}",
  "CD {0} von {1}": "CD {0} од {1}",
  "Titellängen passen": "Трајања нумера се слажу",
  "Titellängen weichen ab": "Трајања нумера се разликују",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Начини писања: {0}",
  "Das Bild ist zu groß.": "Слика је превелика.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Ова датотека је на непознатом серверу и зато се не отвара.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} је тренутно преоптерећен. Покушај поново за неколико минута.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} не одговара. Провери интернет везу или покушај касније.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} је неочекивано одговорио. Покушај поново касније.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Имаш верзију {0}. Нове верзије стижу преко Microsoft Store-а.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "При отварању подешавања потражи новији ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Промени аутоматско покретање у подешавањима Windows-а"

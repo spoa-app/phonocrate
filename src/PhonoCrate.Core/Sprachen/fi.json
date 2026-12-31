@@ -396,7 +396,6 @@
  "Anzahl der CDs": "CD-levyjen määrä sarjassa",
  "\"CD 1\" bei mehreren CDs, sonst leer": "”CD 1” usean CD:n albumeissa, muuten tyhjä",
  "FLAC oder MP3": "FLAC tai MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} ei vastaa tai vastausta ei ymmärretä: {1}",
  "CD {0} von {1}": "CD {0}/{1}",
  "Titellängen passen": "kappaleiden kestot täsmäävät",
  "Titellängen weichen ab": "kappaleiden kestot poikkeavat",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Kirjoitusasut: {0}",
  "Das Bild ist zu groß.": "Kuva on liian suuri.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tämä tiedosto on vieraalla palvelimella, joten sitä ei avata.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} on juuri nyt ylikuormittunut. Yritä uudelleen muutaman minuutin kuluttua.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} ei vastaa. Tarkista internetyhteys tai yritä myöhemmin uudelleen.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} vastasi odottamattomasti. Yritä myöhemmin uudelleen.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sinulla on versio {0}. Uudet versiot tulevat Microsoft Storen kautta.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Etsi uudempi ffmpeg, kun asetukset avataan",
  "Autostart in den Windows-Einstellungen ändern": "Muuta automaattista käynnistystä Windowsin asetuksissa"

@@ -396,7 +396,6 @@
  "Anzahl der CDs": "CD-de arv komplektis",
  "\"CD 1\" bei mehreren CDs, sonst leer": "„CD 1“ mitme CD puhul, muidu tühi",
  "FLAC oder MP3": "FLAC või MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} pole kättesaadav või vastus pole arusaadav: {1}",
  "CD {0} von {1}": "CD {0}/{1}",
  "Titellängen passen": "lugude kestused klapivad",
  "Titellängen weichen ab": "lugude kestused erinevad",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Kirjaviisid: {0}",
  "Das Bild ist zu groß.": "Pilt on liiga suur.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "See fail asub võõras serveris ja seepärast seda ei avata.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} on praegu üle koormatud. Proovi mõne minuti pärast uuesti.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} ei vasta. Kontrolli internetiühendust või proovi hiljem uuesti.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} vastas ootamatult. Proovi hiljem uuesti.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sul on versioon {0}. Uued versioonid tulevad Microsoft Store'i kaudu.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Otsi seadete avamisel uuemat ffmpegi",
  "Autostart in den Windows-Einstellungen ändern": "Muuda automaatkäivitust Windowsi seadetes"

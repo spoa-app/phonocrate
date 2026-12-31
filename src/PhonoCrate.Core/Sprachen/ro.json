@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Numărul de CD-uri din set",
  "\"CD 1\" bei mehreren CDs, sonst leer": "„CD 1” la mai multe CD-uri, altfel gol",
  "FLAC oder MP3": "FLAC sau MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} nu este accesibil sau răspunsul este de neînțeles: {1}",
  "CD {0} von {1}": "CD {0} din {1}",
  "Titellängen passen": "duratele pieselor se potrivesc",
  "Titellängen weichen ab": "duratele pieselor diferă",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Scrieri: {0}",
  "Das Bild ist zu groß.": "Imaginea este prea mare.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Acest fișier se află pe un server necunoscut și de aceea nu este deschis.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} este supraîncărcat acum. Încearcă din nou peste câteva minute.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} nu răspunde. Verifică conexiunea la internet sau încearcă mai târziu.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} a răspuns neașteptat. Încearcă din nou mai târziu.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Ai versiunea {0}. Versiunile noi vin prin Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Caută un ffmpeg mai nou la deschiderea setărilor",
  "Autostart in den Windows-Einstellungen ändern": "Schimbă pornirea automată în setările Windows"

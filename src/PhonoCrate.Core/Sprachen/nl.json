@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Aantal cd's in de set",
  "\"CD 1\" bei mehreren CDs, sonst leer": "‘CD 1’ bij meerdere cd's, anders leeg",
  "FLAC oder MP3": "FLAC of MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} is niet bereikbaar of het antwoord is onbegrijpelijk: {1}",
  "CD {0} von {1}": "Cd {0} van {1}",
  "Titellängen passen": "speelduren komen overeen",
  "Titellängen weichen ab": "speelduren wijken af",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Schrijfwijzen: {0}",
  "Das Bild ist zu groß.": "De afbeelding is te groot.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Dit bestand staat op een onbekende server en wordt daarom niet geopend.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} is op dit moment overbelast. Probeer het over een paar minuten opnieuw.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} reageert niet. Controleer de internetverbinding of probeer het later opnieuw.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} gaf een onverwacht antwoord. Probeer het later opnieuw.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Je hebt versie {0}. Nieuwe versies komen via de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Bij het openen van de instellingen naar een nieuwere ffmpeg zoeken",
  "Autostart in den Windows-Einstellungen ändern": "Automatisch starten wijzigen in de Windows-instellingen"

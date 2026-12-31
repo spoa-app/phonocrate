@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Fjöldi diska",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" við fleiri diska, annars autt",
  "FLAC oder MP3": "FLAC eða MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} næst ekki eða svar óskiljanlegt: {1}",
  "CD {0} von {1}": "Diskur {0} af {1}",
  "Titellängen passen": "Lengd laga passar",
  "Titellängen weichen ab": "Lengd laga víkur frá",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Ritháttur: {0}",
  "Das Bild ist zu groß.": "Myndin er of stór.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Þessi skrá er á ókunnum netþjóni og er því ekki opnuð.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Of mikið álag er á {0} núna. Reyndu aftur eftir nokkrar mínútur.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} svarar ekki. Athugaðu nettenginguna eða reyndu aftur síðar.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Óvænt svar barst frá {0}. Reyndu aftur síðar.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Þú ert með útgáfu {0}. Nýjar útgáfur koma úr Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Leita að nýrra ffmpeg þegar stillingar eru opnaðar",
  "Autostart in den Windows-Einstellungen ändern": "Breyta sjálfræsingu í stillingum Windows"

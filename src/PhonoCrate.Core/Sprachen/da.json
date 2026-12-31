@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Antal cd'er i sættet",
  "\"CD 1\" bei mehreren CDs, sonst leer": "“CD 1” ved flere cd'er, ellers tomt",
  "FLAC oder MP3": "FLAC eller MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} kan ikke nås, eller svaret er uforståeligt: {1}",
  "CD {0} von {1}": "Cd {0} af {1}",
  "Titellängen passen": "numrenes længder passer",
  "Titellängen weichen ab": "numrenes længder afviger",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Stavemåder: {0}",
  "Das Bild ist zu groß.": "Billedet er for stort.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Filen ligger på en fremmed server og bliver derfor ikke åbnet.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} er overbelastet lige nu. Prøv igen om et par minutter.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} svarer ikke. Tjek internetforbindelsen, eller prøv igen senere.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} svarede uventet. Prøv igen senere.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du har version {0}. Nye versioner kommer via Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Søg efter en nyere ffmpeg, når indstillingerne åbnes",
  "Autostart in den Windows-Einstellungen ändern": "Skift automatisk start i Windows-indstillingerne"

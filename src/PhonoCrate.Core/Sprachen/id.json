@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Jumlah CD",
  "\"CD 1\" bei mehreren CDs, sonst leer": "\"CD 1\" untuk beberapa CD, selain itu kosong",
  "FLAC oder MP3": "FLAC atau MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0}: tidak ada koneksi atau jawaban tidak dipahami: {1}",
  "CD {0} von {1}": "CD {0} dari {1}",
  "Titellängen passen": "Durasi lagu cocok",
  "Titellängen weichen ab": "Durasi lagu berbeda",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Ejaan: {0}",
  "Das Bild ist zu groß.": "Gambar terlalu besar.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Berkas ini ada di server asing, jadi tidak dibuka.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} sedang kelebihan beban. Coba lagi beberapa menit lagi.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} tidak merespons. Periksa koneksi internet atau coba lagi nanti.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} memberi jawaban tak terduga. Coba lagi nanti.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Versi terpasang {0}. Versi baru datang lewat Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cari ffmpeg yang lebih baru saat pengaturan dibuka",
  "Autostart in den Windows-Einstellungen ändern": "Ubah mulai otomatis di Pengaturan Windows"

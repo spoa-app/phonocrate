@@ -396,7 +396,6 @@
  "Anzahl der CDs": "Antal cd-skivor i setet",
  "\"CD 1\" bei mehreren CDs, sonst leer": "”CD 1” vid flera cd-skivor, annars tomt",
  "FLAC oder MP3": "FLAC eller MP3",
- "{0} nicht erreichbar oder Antwort unverständlich: {1}": "{0} går inte att nå eller så är svaret obegripligt: {1}",
  "CD {0} von {1}": "Cd {0} av {1}",
  "Titellängen passen": "spårlängderna stämmer",
  "Titellängen weichen ab": "spårlängderna avviker",
@@ -1154,6 +1153,9 @@
  "Schreibweisen: {0}": "Stavningar: {0}",
  "Das Bild ist zu groß.": "Bilden är för stor.",
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Filen ligger på en främmande server och öppnas därför inte.",
+ "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} är överbelastat just nu. Försök igen om några minuter.",
+ "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} svarar inte. Kontrollera internetanslutningen eller försök igen senare.",
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} svarade oväntat. Försök igen senare.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du har version {0}. Nya versioner kommer via Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Sök efter en nyare ffmpeg när inställningarna öppnas",
  "Autostart in den Windows-Einstellungen ändern": "Ändra automatisk start i Windows-inställningarna"

@@ -1,5 +1,11 @@
 # Änderungen an PhonoCrate
 
+## 0.36.2 (31.12.2026)
+
+- Geändert: Ist MusicBrainz oder ein anderer Dienst überlastet, wartet das Programm so lange, wie der Dienst es wünscht, und fragt dann noch einmal.
+- Geändert: „Im Internet nachsehen“ bei den Schreibweisen braucht bei MusicBrainz nur noch eine Anfrage statt bis zu vier.
+- Behoben: Klappt eine Abfrage nicht, steht jetzt verständlich da, ob der Dienst überlastet ist oder nicht antwortet.
+
 ## 0.36.1 (31.12.2026)
 
 Diese Version macht das Programm sicherer und robuster.
