@@ -526,6 +526,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         names.Close();
         window.Close();
         Directory.Delete(twin, true);
+        await model.Collection.UpdateAsync([record]);
         return true;
     }, CancellationToken.None);
 
@@ -573,6 +574,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         }
         window.Close();
         Directory.Delete(root, true);
+        await model.Collection.UpdateAsync(paths);
         return true;
     }, CancellationToken.None);
 
