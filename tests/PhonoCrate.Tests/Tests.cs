@@ -203,9 +203,9 @@ public class SettingsTests
             Assert.InRange(clock.ElapsedMilliseconds, 0, 1500);
             // Kommt der alte Aufruf doch noch zurück, gewinnt trotzdem der neuere Stand.
             release.Set();
-            for (var i = 0; i < 200 && Directory.GetFiles(folder).Length > 1; i++) Thread.Sleep(10);
             Assert.Equal(256, Settings.Load(path).Mp3Bitrate);
-            new Settings { Mp3Bitrate = 320 }.Save(path);
+            // Sobald er fertig ist, wird seine Zwischendatei wieder benutzt.
+            for (var i = 0; i < 500 && before < 2; i++) { Thread.Sleep(10); new Settings { Mp3Bitrate = 320 }.Save(path); }
             Assert.Equal((320, 2), (Settings.Load(path).Mp3Bitrate, before));
             Assert.Equal([path], Directory.GetFiles(folder));
         }
