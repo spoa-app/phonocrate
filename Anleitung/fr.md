@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.1
+# PhonoCrate 0.33.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -130,6 +130,7 @@ Dans la **Collection**, sélectionne des albums ou des titres et clique sur **Li
 
 - **File d’attente :** le bouton avec les lignes dans la barre l'ouvre. Glisses-y des albums ou des titres avec la souris et change leur ordre, ou utilise les boutons et la touche Alt avec les flèches.
 - **Fondu enchaîné :** règle jusqu'à 12 secondes dans la file d'attente. Désactivé, les titres se suivent sans pause, ce qui convient aux albums live et au classique.
+- **Auto-DJ :** le bouton avec le casque dans la barre l'active. Il choisit dans la file d'attente le titre dont le tempo convient le mieux, ajuste le tempo jusqu'à 8 % sans changer la hauteur du son et mixe les deux en rythme. Ensuite, le titre retrouve son propre tempo. Ce que tu déplaces toi-même reste à sa place. Si aucun tempo ne convient ou si le rythme n'est pas net, il fait un simple fondu enchaîné. La première fois, il détermine le tempo en arrière-plan, quelques secondes par titre. Il ne modifie pas tes fichiers de musique, seulement l'ordre de la file d'attente.
 - **Même volume pour tous les titres :** le programme mesure chaque titre à la première écoute et garde le résultat à côté des réglages. Il ne modifie pas les fichiers de musique. Un album lu dans l'ordre garde ses passages doux et forts.
 - **Formats :** le programme lit lui-même FLAC, MP3, OGG, Opus, WAV et AIFF. Pour M4A, M4B, WMA et d'autres, il lui faut ffmpeg.
 

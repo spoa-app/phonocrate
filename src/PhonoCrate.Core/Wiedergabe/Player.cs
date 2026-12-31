@@ -11,6 +11,8 @@ public sealed record PlayerSettings
     public bool SameLoudness { get; set; } = true;
     public bool Shuffle { get; set; }
     public RepeatMode Repeat { get; set; }
+    /// <summary>Sucht das nächste Stück nach dem Tempo aus und mischt im Takt.</summary>
+    public bool AutoDj { get; set; }
 
     public void Normalize()
     {
@@ -47,7 +49,13 @@ public sealed class Player : IDisposable
     private int _failures;
     private float _master, _volume, _limit = 1;
     private int _fadeSeconds;
-    private bool _same;
+    private bool _same, _dj;
+    /// <summary>Diese Stücke hat jemand selbst an ihre Stelle gesetzt, dort bleiben sie.</summary>
+    private readonly HashSet<PlayItem> _placed = [];
+    /// <summary>So viele Schläge lang laufen beim Auto-DJ beide Stücke.</summary>
+    private const int MixBeats = 16;
+    /// <summary>Blende des Auto-DJ, wenn das Tempo nicht passt und niemand eine eingestellt hat.</summary>
+    private const int PlainFade = 6;
     private string _problem = "", _deviceProblem = "";
     private long _quietSince;
 
@@ -60,6 +68,7 @@ public sealed class Player : IDisposable
         _queue.SetShuffle(settings.Shuffle);
         _queue.Repeat = settings.Repeat;
         (Volume, FadeSeconds, SameLoudness) = (settings.Volume, settings.FadeSeconds, settings.SameLoudness);
+        _dj = settings.AutoDj;
         new Thread(Direct) { IsBackground = true, Name = "Wiedergabe" }.Start();
         new Thread(MeasureAll) { IsBackground = true, Name = "Lautheit messen", Priority = ThreadPriority.BelowNormal }.Start();
     }
@@ -70,6 +79,21 @@ public sealed class Player : IDisposable
     public int Volume { get; set { field = Math.Clamp(value, 0, 100); _volume = field * field / 10000f; } }
     public int FadeSeconds { get => _fadeSeconds; set => _fadeSeconds = Math.Clamp(value, 0, PlayerSettings.LongestFade); }
     public bool SameLoudness { get => _same; set { lock (_gate) { _same = value; Level(); } _measure.Set(); } }
+    /// <summary>Wählt das nächste Stück nach dem Tempo aus und mischt es im Takt hinein.</summary>
+    public bool AutoDj { get { lock (_gate) return _dj; } set => Edit(() =>
+    {
+        if (_dj == value) return;
+        _dj = value;
+        _placed.Clear();
+        // Das schon Vorbereitete steht an der falschen Stelle oder ist das falsche Stück.
+        if (_next != null && _wanted == null) { _gone.Add(_next); _next = null; }
+    }); }
+    /// <summary>Der Auto-DJ kennt das Tempo der nächsten Stücke noch nicht alle.</summary>
+    public bool Listening { get { lock (_gate) return Dj && _playing && _queue.Current is { } now && _queue.Choices().Take(Ahead).Prepend(now).Any(i => i is { Beat: null, Unmeasurable: false, Problem: "" }); } }
+    /// <summary>So viele Stücke hört sich der Auto-DJ im Voraus an.</summary>
+    private const int Ahead = 25;
+    /// <summary>Ein einzelnes Stück in Dauerschleife braucht keinen DJ.</summary>
+    private bool Dj => _dj && _queue.Repeat != RepeatMode.One;
     public bool Shuffle { get { lock (_gate) return _queue.Shuffle; } set => Edit(() => _queue.SetShuffle(value)); }
     public RepeatMode Repeat { get { lock (_gate) return _queue.Repeat; } set => Edit(() => _queue.Repeat = value); }
     public PlayItem[] Items { get { lock (_gate) return [.. _queue.Items]; } }
@@ -89,7 +113,7 @@ public sealed class Player : IDisposable
 
     private void Edit(Action change)
     {
-        lock (_gate) { change(); _changed = true; Level(); }
+        lock (_gate) { change(); Pick(); _changed = true; Level(); }
         _wake.Set();
         _measure.Set();
     }
@@ -97,13 +121,15 @@ public sealed class Player : IDisposable
     /// <summary>Ersetzt die Warteschlange und spielt sofort.</summary>
     public void Play(IEnumerable<PlayItem> items, PlayItem? start = null) => Edit(() =>
     {
+        _placed.Clear();
         _queue.Replace(items, start);
         if (_queue.Current is { } first) Jump(first); else Halt();
     });
 
     /// <summary>Hängt an oder fügt ein. Läuft nichts, bleibt es dabei.</summary>
-    public void Add(IEnumerable<PlayItem> items, int? at = null) => Edit(() => _queue.Add(items, at));
-    public void Move(IReadOnlyCollection<PlayItem> items, int before) => Edit(() => _queue.Move(items, before));
+    public void Add(IEnumerable<PlayItem> items, int? at = null)
+        => Edit(() => { var fresh = items.ToList(); if (at != null) _placed.UnionWith(fresh); _queue.Add(fresh, at); });
+    public void Move(IReadOnlyCollection<PlayItem> items, int before) => Edit(() => { _placed.UnionWith(items); _queue.Move(items, before); });
 
     public void Remove(IReadOnlyCollection<PlayItem> items) => Edit(() =>
     {
@@ -172,6 +198,79 @@ public sealed class Player : IDisposable
         _main = null;
     }
 
+    // ---- Auto-DJ ----
+
+    /// <summary>Stellt das Stück nach vorn, das am besten passt. Solange noch gemessen wird, kann sich das ändern.</summary>
+    private void Pick()
+    {
+        if (!Dj || _next != null || _wanted != null || _queue.Current is not { Beat: { } now } current) return;
+        var choices = _queue.Choices();
+        if (choices.Count < 2 || _placed.Contains(choices[0])) return;
+        var best = choices.Select((item, n) => (item, Cost: Misfit(now, current, item) + Math.Min(n, 200) * 0.002)).MinBy(c => c.Cost).item;
+        if (best == _queue.Next()) return;
+        _queue.Bring(best);
+        _changed = true;
+    }
+
+    /// <summary>0 passt genau. Dieselbe Band zweimal hintereinander ist zweite Wahl.</summary>
+    private static double Misfit(Beat now, PlayItem current, PlayItem item)
+    {
+        var again = item.Artist != "" && item.Artist.Equals(current.Artist, StringComparison.CurrentCultureIgnoreCase) ? 0.5 : 0;
+        if (item.Beat is not { } next) return 3 + again;
+        if (!now.Steady || !next.Steady) return 2 + again;
+        var off = Math.Abs(Math.Log2(Beat.Ratio(now, next)));
+        return (Beat.Fits(now, next) ? off * 10 : 1.5 + off) + again;
+    }
+
+    /// <summary>Wo und wie das bereitstehende Stück beginnt.</summary>
+    /// <param name="Wait">Frames bis dahin.</param>
+    /// <param name="Rate">0 heißt: einfach überblenden.</param>
+    private readonly record struct Mixing(long Wait, long Fade, double Rate);
+
+    private Mixing? Plan()
+    {
+        if (!Dj || !_playing || _wanted != null || _main is not { } main || _next is not { Ready: true } next || main.Remaining == long.MaxValue) return null;
+        var (now, then) = (main.Item.Beat, next.Item.Beat);
+        double at = main.Position, length = main.Length;
+        var end = now is { End: > 0 } ? Math.Min(length, now.End * Sound.Rate) : length;
+        var half = Math.Min(length, next.Length) / 2;
+        // Gerade erst hineingemischt: Bis das Tempo wieder das eigene ist, lässt sich nicht danach rechnen.
+        if (next.Cued && main.Rate == 1 && Beat.Fits(now, then))
+        {
+            var beat = 60 / now!.LastBpm * Sound.Rate;
+            // Bei langsamen Stücken genügt die Hälfte, sonst zieht es sich.
+            var fade = beat * (now.LastBpm < 90 ? MixBeats / 2 : MixBeats);
+            if (fade <= half)
+            {
+                // Am Anfang eines Takts. Ist der verpasst, weil jemand gesprungen ist, dann am nächsten.
+                var (grid, bar) = (now.Last * Sound.Rate, beat * 4);
+                var start = grid + Math.Floor((end - fade - grid) / bar) * bar;
+                if (start < at - 64) start = grid + Math.Ceiling((at - 64 - grid) / bar) * bar;
+                fade = Math.Min(fade, length - start);
+                if (fade >= 2 * beat) return new((long)Math.Max(0, Math.Round(start - at)), (long)fade, Beat.Ratio(now, then!));
+            }
+        }
+        var plain = Math.Min((_fadeSeconds > 0 ? _fadeSeconds : PlainFade) * (double)Sound.Rate, half);
+        var from = Math.Max(at, end - plain);
+        plain = Math.Min(plain, length - from);
+        return plain < Sound.Rate / 4 ? null : new((long)(from - at), (long)plain, 0);
+    }
+
+    private void Mix(Mixing m)
+    {
+        var (old, fresh) = (_main!, _next!);
+        old.FadeOut(m.Fade);
+        fresh.FadeIn(m.Fade);
+        if (m.Rate > 0)
+        {
+            old.SwapBass(false, m.Fade);
+            fresh.SwapBass(true, m.Fade);
+            fresh.Follow(m.Rate, m.Fade, 12 * Sound.Rate);
+        }
+        _fading.Add(old);
+        Promote();
+    }
+
     // ---- Regie: öffnen, vorbereiten, aufräumen ----
 
     private void Direct()
@@ -207,7 +306,7 @@ public sealed class Player : IDisposable
             if (_playing && _wanted == null && _main == null && _next != null) { _queue.Select(_next.Item); Begin(_next); _next = null; }
             item = _wanted;
             prepare = false;
-            if (item == null && _playing && _next == null && _failures < 3 && _main != null && _main.Remaining < (_fadeSeconds + 25L) * Sound.Rate) (item, prepare) = (_queue.Next(), true);
+            if (item == null && _playing && _next == null && _failures < 3 && _main != null && _main.Remaining - Tail() < (Dj ? 45L : _fadeSeconds + 25L) * Sound.Rate) (item, prepare) = (_queue.Next(), true);
             else if (item != null && _next != null) { Begin(_next); (_next, item) = (null, null); }
             _quietSince = _playing || _master > 0 ? 0 : _quietSince == 0 ? Environment.TickCount64 : _quietSince;
             (start, stop) = (_playing, _quietSince != 0 && Environment.TickCount64 - _quietSince > 1000);
@@ -221,6 +320,16 @@ public sealed class Player : IDisposable
         else if (stop) _output.Stop();
         Tell();
         if (item != null) Open(item, prepare, _opening!.Token);
+    }
+
+    /// <summary>So viel vom Ende lässt der Auto-DJ weg.</summary>
+    private long Tail() => Dj && _main!.Item.Beat is { End: > 0 } b ? Math.Max(0, _main.Length - (long)(b.End * Sound.Rate)) : 0;
+
+    /// <summary>Holt, was schon früher gemessen wurde.</summary>
+    private void Recall(PlayItem item)
+    {
+        item.Loudness ??= _store?.Find(item.Path);
+        item.Beat ??= _store?.FindBeat(item.Path);
     }
 
     private void Tell()
@@ -243,8 +352,12 @@ public sealed class Player : IDisposable
         {
             List<PlayItem> run;
             lock (_gate) run = _same ? _queue.AlbumRun(item) : [];
-            foreach (var i in run.Where(i => i.Loudness == null)) i.Loudness = _store?.Find(i.Path);
+            foreach (var i in run.Where(i => i.Loudness == null)) Recall(i);
+            Recall(item);
             voice = new(item, _open(item, ct));
+            bool cue;
+            lock (_gate) cue = prepare && Dj;
+            if (cue && item.Beat is { } beat) voice.Cue((long)((beat.Steady ? beat.First : beat.Start) * Sound.Rate));
             // Erst loslegen, wenn etwas da ist. Sonst stockt der Anfang.
             while (!voice.Ready && !voice.Failed) { ct.ThrowIfCancellationRequested(); Thread.Sleep(5); }
         }
@@ -286,7 +399,14 @@ public sealed class Player : IDisposable
     {
         target.Clear();
         lock (_gate)
-            for (var at = 0; at < target.Length; at += Block * 2) RenderBlock(target[at..Math.Min(target.Length, at + Block * 2)]);
+            for (var at = 0; at < target.Length;)
+            {
+                var frames = Math.Min(Block, (target.Length - at) / 2);
+                // Der Einsatz kommt auf das Sample genau, deshalb endet der Block davor.
+                if (Plan() is { } mix) if (mix.Wait == 0) Mix(mix); else frames = (int)Math.Min(frames, mix.Wait);
+                RenderBlock(target.Slice(at, frames * 2));
+                at += frames * 2;
+            }
     }
 
     private void RenderBlock(Span<float> block)
@@ -294,7 +414,7 @@ public sealed class Player : IDisposable
         var goal = _playing ? _volume : 0;
         if (!_playing && _master == 0) return;
         var frames = block.Length / 2;
-        if (_playing && _fadeSeconds > 0 && _wanted == null && _main != null && _next is { Ready: true })
+        if (_playing && _fadeSeconds > 0 && !Dj && _wanted == null && _main != null && _next is { Ready: true })
         {
             // Kurze Stücke blenden höchstens über ihre halbe Länge, sonst wären sie nie allein zu hören.
             var fade = Math.Min((long)_fadeSeconds * Sound.Rate, Math.Min(_main.Length, _next.Length) / 2);
@@ -336,6 +456,7 @@ public sealed class Player : IDisposable
         _next = null;
         _queue.Select(_main!.Item);
         (_changed, _failures) = (true, 0);
+        Pick();
         Level();
         _wake.Set();
         _measure.Set();
@@ -346,7 +467,8 @@ public sealed class Player : IDisposable
     private void Level()
     {
         foreach (var v in new[] { _main, _next })
-            if (v != null) v.TargetLevel = _same ? Loudness.GainFor(_queue.AlbumRun(v.Item).Where(i => i.Loudness != null).Select(i => (i.Loudness!, (double)Math.Max(1, i.Seconds)))) : 1;
+            // Der Auto-DJ stellt die Stücke um, da zählt jedes für sich.
+            if (v != null) v.TargetLevel = _same || Dj ? Loudness.GainFor((Dj ? [v.Item] : _queue.AlbumRun(v.Item)).Where(i => i.Loudness != null).Select(i => (i.Loudness!, (double)Math.Max(1, i.Seconds)))) : 1;
     }
 
     private void MeasureAll()
@@ -355,24 +477,32 @@ public sealed class Player : IDisposable
         {
             PlayItem? item = null;
             lock (_gate)
-                if (_same && _playing && _queue.Current is { } now)
+                if ((_same || Dj) && _playing && _queue.Current is { } now)
                 {
                     // Zuerst, was läuft und gleich kommt, dann der Rest des Albums und die nächsten Stücke.
                     var at = _queue.Items.ToList().IndexOf(now);
                     IEnumerable<PlayItem?> order = [now, _queue.Next(), .. _queue.AlbumRun(now), .. _queue.Items.Skip(at).Take(5)];
-                    item = order.FirstOrDefault(i => i is { Loudness: null, Unmeasurable: false, Problem: "" });
+                    if (Dj) order = order.Concat(_queue.Choices().Take(Ahead));
+                    item = order.FirstOrDefault(i => i is { Unmeasurable: false, Problem: "" } && (i.Loudness == null || Dj && i.Beat == null));
                 }
             if (item == null) { _measure.WaitOne(5000); continue; }
             try
             {
-                var value = _store?.Find(item.Path);
-                if (value == null)
+                Recall(item);
+                bool dj;
+                lock (_gate) dj = Dj;
+                if (item.Loudness == null || dj && item.Beat == null)
                 {
-                    using var sound = _open(item, _closing.Token);
-                    value = Loudness.Measure(sound, _closing.Token);
-                    _store?.Add(item.Path, value);
+                    var finder = new BeatFinder();
+                    using var sound = dj ? new Tap(_open(item, _closing.Token), finder) : _open(item, _closing.Token);
+                    var value = Loudness.Measure(sound, _closing.Token);
+                    // Hörbücher und lange Mitschnitte sind hier noch nicht zu Ende.
+                    var beat = dj ? finder.Finish(sound.Read(new float[2]) == 0) : null;
+                    _store?.Add(item.Path, value, beat);
+                    lock (_gate) (item.Loudness, item.Beat) = (value, beat);
                 }
-                lock (_gate) { item.Loudness = value; Level(); }
+                lock (_gate) { Pick(); Level(); _changed = true; }
+                _wake.Set();
             }
             catch (OperationCanceledException) { return; }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or DllNotFoundException) { item.Unmeasurable = true; }

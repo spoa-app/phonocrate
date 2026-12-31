@@ -1038,6 +1038,11 @@
  "So lassen": "Böyle bırak",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Önce en az bir yazım seç.",
  "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Yukarıda müzik klasörlerini ekle ve “Önizleme oluştur” düğmesine tıkla. Sonra burada nelerin alınacağını görür, “Kopyala” ile başlatırsın.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: uygun tempoyu bul ve ritme göre karıştır",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Sıradan, temposu en iyi uyan parçayı sonraki parça olarak alır ve ritme göre karıştırır. Kendi taşıdıkların yerinde kalır. Hiçbir tempo uymazsa normal geçiş yapılır. Dosyalar değişmez.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ şu anda sonraki parçaların temposunu belirliyor.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sende sürüm {0} var. Yeni sürümler Microsoft Store üzerinden gelir.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Ayarlar açılınca daha yeni ffmpeg ara",
  "Autostart in den Windows-Einstellungen ändern": "Otomatik başlatmayı Windows ayarlarında değiştir"

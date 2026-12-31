@@ -1038,6 +1038,11 @@
  "So lassen": "Leave as is",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Choose at least one spelling first.",
  "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Add your music folders above, then click “Create preview”. You will then see here what will be imported, and you start it with “Copy”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: find a matching tempo and mix on the beat",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Picks the track from the queue whose tempo fits best and mixes it in on the beat. Anything you move yourself stays where it is. If no tempo fits, it simply crossfades. The files stay unchanged.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ is working out the tempo of the next tracks.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "You have version {0}. New versions come through the Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Look for a newer ffmpeg when opening the settings",
  "Autostart in den Windows-Einstellungen ändern": "Change autostart in Windows Settings"

@@ -1038,6 +1038,11 @@
  "So lassen": "Lascia così",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Scegli prima almeno una grafia.",
  "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Aggiungi in alto le tue cartelle musicali e fai clic su «Crea anteprima». Poi vedi qui che cosa viene ripreso e lo avvii con «Copia».",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: cerca il tempo adatto e mixa a ritmo",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Sceglie dalla coda la prossima traccia con il tempo più adatto e la mixa a ritmo. Ciò che sposti tu resta al suo posto. Se nessun tempo è adatto, fa una semplice dissolvenza. I file restano invariati.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ sta determinando il tempo delle prossime tracce.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Hai la versione {0}. Le nuove versioni arrivano tramite Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cerca un ffmpeg più recente all'apertura delle impostazioni",
  "Autostart in den Windows-Einstellungen ändern": "Cambia l'avvio automatico nelle impostazioni di Windows"

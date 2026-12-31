@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.1
+# PhonoCrate 0.33.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -130,6 +130,7 @@ Fil-**Kollezzjoni** agħżel albums jew traċċi u kklikkja fuq **Daqq**. Taħde
 
 - **Kju:** tiftaħha l-buttuna bil-linji fl-istrixxa. Iġbed fiha albums jew traċċi bil-maws u ibdel l-ordni hemm, jew uża l-buttuni u t-tasta Alt mal-vleġeġ.
 - **Taħlit bejn it-traċċi:** issettja sa 12-il sekonda fil-kju. Meta jkun mitfi, it-traċċi jindaqqu wara xulxin bla waqfa, kif jixraq għal albums live u mużika klassika.
+- **Auto-DJ:** il-buttuna bil-headphones fil-barra tixgħelu. Jagħżel mill-kju t-traċċa li t-tempo tagħha jaqbel l-aktar, jaġġusta t-tempo sa 8% mingħajr ma jbiddel it-ton, u jħallat it-tnejn mar-ritmu. Wara, it-traċċa terġa' lura għat-tempo tagħha. Dak li ċċaqlaq int jibqa' f'postu. Jekk l-ebda tempo ma jaqbel jew ma jkunx hemm ritmu ċar, isir taħlit sempliċi bejn it-traċċi. L-ewwel darba jsib it-tempo fl-isfond, u dan jieħu ftit sekondi għal kull traċċa. Ma jbiddilx il-fajls tal-mużika tiegħek, iżda biss l-ordni tal-kju.
 - **L-istess volum għat-traċċi kollha:** il-programm ikejjel kull traċċa l-ewwel darba li tismagħha u jżomm ir-riżultat ħdejn is-settings. Ma jibdilx il-fajls tal-mużika. Album li jindaqq bl-ordni jżomm il-partijiet baxxi u għoljin tiegħu.
 - **Formati:** il-programm idoqq waħdu FLAC, MP3, OGG, Opus, WAV u AIFF. Għal M4A, M4B, WMA u oħrajn jeħtieġ ffmpeg.
 

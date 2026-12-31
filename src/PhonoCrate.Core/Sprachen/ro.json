@@ -1038,6 +1038,11 @@
  "So lassen": "Lasă așa",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Alege mai întâi cel puțin o scriere.",
  "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Adaugă sus dosarele tale cu muzică și apasă pe „Creează previzualizarea”. Apoi vezi aici ce va fi preluat și pornești cu „Copiază”.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: caută tempoul potrivit și mixează pe ritm",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Alege din coadă următoarea piesă al cărei tempo se potrivește cel mai bine și o mixează pe ritm. Ce muți tu rămâne la locul său. Dacă niciun tempo nu se potrivește, face o tranziție simplă. Fișierele rămân neschimbate.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ determină acum tempoul pieselor următoare.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Ai versiunea {0}. Versiunile noi vin prin Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Caută un ffmpeg mai nou la deschiderea setărilor",
  "Autostart in den Windows-Einstellungen ändern": "Schimbă pornirea automată în setările Windows"

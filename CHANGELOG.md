@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.33.0 (31.12.2026)
+
+- Neu: Auto-DJ. Der Knopf mit dem Kopfhörer in der Abspielleiste schaltet ihn ein. Er sucht aus der Warteschlange das Stück mit dem passendsten Tempo, gleicht das Tempo an, ohne die Tonhöhe zu ändern, und mischt beide im Takt. Passt nichts, blendet er normal über. Was du selbst verschiebst, bleibt an seinem Platz.
+- Neu: Bei eingeschaltetem Auto-DJ steht in der Warteschlange das Tempo der Stücke in BPM. Es wird im Hintergrund ermittelt und neben den Einstellungen gemerkt, die Musikdateien bleiben unverändert.
+
 ## 0.32.1 (30.12.2026)
 
 - Geändert: Das Zahnrad für die Einstellungen steht im Hauptfenster oben rechts in der Zeile mit CD und DVD, und zwar bei beiden Reitern.

@@ -1,4 +1,4 @@
-# PhonoCrate 0.32.1
+# PhonoCrate 0.33.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -130,6 +130,7 @@ Nella **Raccolta** seleziona album o tracce e fai clic su **Riproduci**. Va bene
 
 - **Coda:** la apre il pulsante con le linee nella barra. Trascinaci album o tracce con il mouse e cambiane l'ordine, oppure usa i pulsanti e il tasto Alt con le frecce.
 - **Dissolvenza:** imposta fino a 12 secondi nella coda. Se è disattivata, le tracce si susseguono senza pausa, come serve per gli album dal vivo e la musica classica.
+- **Auto-DJ:** si attiva con il pulsante delle cuffie nella barra. Sceglie dalla coda la traccia con il tempo più adatto, regola il tempo fino all'8 % senza cambiare l'intonazione e mixa le due a ritmo. Poi la traccia torna al proprio tempo. Ciò che sposti tu resta al suo posto. Se nessun tempo è adatto o il ritmo non è chiaro, fa una semplice dissolvenza. La prima volta determina il tempo in background, pochi secondi per traccia. Non modifica i file musicali, solo l'ordine della coda.
 - **Stesso volume per tutte le tracce:** il programma misura ogni traccia al primo ascolto e salva il risultato accanto alle impostazioni. Non modifica i file musicali. Un album riprodotto in ordine conserva i passaggi piano e forte.
 - **Formati:** il programma riproduce da solo FLAC, MP3, OGG, Opus, WAV e AIFF. Per M4A, M4B, WMA e altri serve ffmpeg.
 

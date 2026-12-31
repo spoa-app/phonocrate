@@ -1038,6 +1038,11 @@
  "So lassen": "Pusti tako",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Najprej izberi vsaj en zapis.",
  "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Zgoraj dodaj svoje mape z glasbo in klikni »Ustvari predogled«. Nato tukaj vidiš, kaj bo prevzeto, in to zaženeš z »Kopiraj«.",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: poišči primeren tempo in miksaj v ritmu",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Iz čakalne vrste vzame naslednjo skladbo, katere tempo se najbolje ujema, in jo vmiksa v ritmu. Kar premakneš ročno, ostane na svojem mestu. Če se noben tempo ne ujema, sledi navadno prelivanje. Datoteke ostanejo nespremenjene.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Auto-DJ pravkar določa tempo naslednjih skladb.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Imaš različico {0}. Nove različice prihajajo prek trgovine Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Ob odpiranju nastavitev poišči novejši ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Spremeni samodejni zagon v nastavitvah sistema Windows"

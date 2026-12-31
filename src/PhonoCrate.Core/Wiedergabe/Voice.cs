@@ -14,6 +14,12 @@ internal sealed class Voice : IDisposable
     private float[] _part = [];
     private double _fade = 1, _fadeStep;
     private float _level = -1;
+    private TempoStretch? _stretch;
+    /// <summary>Anteil der Bässe. Zwei Bassläufe zugleich klingen matschig, deshalb gehört der Bass immer nur einem Stück.</summary>
+    private double _bass = 1, _bassStep;
+    private long _bassWait;
+    private bool _split;
+    private double _l1, _l2, _r1, _r2;
 
     public PlayItem Item { get; }
     /// <summary>Verstärkung für gleiche Lautstärke. Ändert sie sich beim Hören, gleitet die Lautstärke dorthin.</summary>
@@ -67,6 +73,33 @@ internal sealed class Voice : IDisposable
         finally { _sound.Dispose(); }
     }
 
+    /// <summary>Beim Auto-DJ steht das Stück schon auf seinem ersten Schlag bereit.</summary>
+    public bool Cued { get; private set; }
+    public void Cue(long frame) { Seek(frame); Cued = true; }
+    /// <summary>Wie schnell das Stück gerade läuft, 1 ist sein eigenes Tempo.</summary>
+    public double Rate { get { lock (_lock) return _stretch?.Rate ?? 1; } }
+
+    /// <summary>Gleicht das Tempo an und geht danach langsam zum eigenen zurück.</summary>
+    public void Follow(double rate, long hold, long glide) { lock (_lock) if (_seek < 0 && Math.Abs(rate - 1) > 0.0005) _stretch = new(_read, rate, hold, glide); }
+
+    /// <summary>In der Mitte der Blende wechselt der Bass vom alten zum neuen Stück.</summary>
+    public void SwapBass(bool take, long fade)
+    {
+        (_split, _bass, _bassStep) = (true, take ? 0 : 1, (take ? 1 : -1) / (fade / 16.0));
+        _bassWait = fade / 2 - fade / 32;
+    }
+
+    private bool Copy(long from, float[] to)
+    {
+        var frames = to.Length / 2;
+        if (from + frames > _written) return false;
+        var at = (int)(from % Capacity);
+        var one = Math.Min(frames, Capacity - at);
+        _store.AsSpan(at * 2, one * 2).CopyTo(to);
+        _store.AsSpan(0, (frames - one) * 2).CopyTo(to.AsSpan(one * 2));
+        return true;
+    }
+
     /// <summary>Gelesene Frames seit dem Anfang des Stücks.</summary>
     public long Position { get { lock (_lock) return _seek >= 0 ? _seek : _first + _read; } }
     public long Length { get { lock (_lock) return Math.Max(_finished ? _first + _written : _sound.Length > 0 ? _sound.Length : (long)Item.Seconds * Sound.Rate, _first + _written); } }
@@ -80,7 +113,8 @@ internal sealed class Voice : IDisposable
 
     public void Seek(long frame)
     {
-        lock (_lock) _seek = Math.Max(0, frame);
+        lock (_lock) (_seek, _stretch, Cued) = (Math.Max(0, frame), null, false);
+        _split = false;
         FadeIn(Sound.Rate / 100);
         _wake.Release();
     }
@@ -97,12 +131,25 @@ internal sealed class Voice : IDisposable
         lock (_lock)
         {
             if (_seek >= 0) return 0;
-            frames = (int)Math.Min(frames, _written - _read);
-            var at = (int)(_read % Capacity);
-            var one = Math.Min(frames, Capacity - at);
-            _store.AsSpan(at * 2, one * 2).CopyTo(_part);
-            _store.AsSpan(0, (frames - one) * 2).CopyTo(_part.AsSpan(one * 2));
-            _read += frames;
+            var bent = 0;
+            if (_stretch is { } stretch)
+            {
+                bent = stretch.Read(_part.AsSpan(0, frames * 2), Copy);
+                _read = Math.Max(_read, Math.Min(stretch.Place, _written));
+                // Beim eigenen Tempo angekommen oder am Ende der Datei: Ab hier geht es unverändert weiter.
+                if (stretch.Done || bent < frames && _finished) (_read, _stretch) = (Math.Min(stretch.Next, _written), null);
+            }
+            if (_stretch != null) frames = bent;
+            else
+            {
+                var plain = (int)Math.Min(frames - bent, _written - _read);
+                var at = (int)(_read % Capacity);
+                var one = Math.Min(plain, Capacity - at);
+                _store.AsSpan(at * 2, one * 2).CopyTo(_part.AsSpan(bent * 2));
+                _store.AsSpan(0, (plain - one) * 2).CopyTo(_part.AsSpan((bent + one) * 2));
+                _read += plain;
+                frames = bent + plain;
+            }
         }
         if (_wake.CurrentCount == 0) _wake.Release();
         if (_level < 0) _level = TargetLevel;
@@ -119,8 +166,20 @@ internal sealed class Voice : IDisposable
                 // Gleiche Leistung: In der Mitte sind beide Stücke 3 dB leiser, zusammen bleibt es gleich laut.
                 gain *= (float)Math.Sin(_fade * Math.PI / 2);
             }
-            target[2 * i] += _part[2 * i] * gain;
-            target[2 * i + 1] += _part[2 * i + 1] * gain;
+            var (left, right) = (_part[2 * i], _part[2 * i + 1]);
+            if (_split)
+            {
+                // Unterhalb von etwa 180 Hz
+                const double soft = 0.0253;
+                _l1 += (left - _l1) * soft; _l2 += (_l1 - _l2) * soft;
+                _r1 += (right - _r1) * soft; _r2 += (_r1 - _r2) * soft;
+                if (_bassWait > 0) _bassWait--; else _bass = Math.Clamp(_bass + _bassStep, 0, 1);
+                left -= (float)(_l2 * (1 - _bass));
+                right -= (float)(_r2 * (1 - _bass));
+                if (_bassStep > 0 && _bass >= 1) _split = false;
+            }
+            target[2 * i] += left * gain;
+            target[2 * i + 1] += right * gain;
         }
         return frames;
     }

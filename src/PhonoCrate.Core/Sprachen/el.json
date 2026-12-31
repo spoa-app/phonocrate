@@ -1038,6 +1038,11 @@
  "So lassen": "Να μείνει έτσι",
  "Wähl zuerst mindestens eine Schreibweise aus.": "Διάλεξε πρώτα τουλάχιστον μία γραφή.",
  "Füge oben deine Musikordner hinzu und klick dann auf „Vorschau erstellen“. Danach siehst du hier, was übernommen wird, und startest es mit „Kopieren“.": "Πρόσθεσε πάνω τους φακέλους μουσικής σου και κάνε κλικ στο «Δημιουργία προεπισκόπησης». Μετά βλέπεις εδώ τι θα μεταφερθεί και το ξεκινάς με «Αντιγραφή».",
+ "Auto-DJ: passendes Tempo suchen und im Takt mischen": "Auto-DJ: βρίσκει το κατάλληλο τέμπο και μιξάρει στον ρυθμό",
+ "Nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, und mischt es im Takt hinein. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo, blendet er einfach über. Die Dateien bleiben unverändert.": "Επιλέγει από την ουρά ως επόμενο το κομμάτι με το πιο ταιριαστό τέμπο και το μιξάρει στον ρυθμό. Ό,τι μετακινείς εσύ μένει στη θέση του. Αν δεν ταιριάζει κανένα τέμπο, γίνεται απλή σταδιακή μετάβαση. Τα αρχεία μένουν αμετάβλητα.",
+ "Der Auto-DJ ermittelt gerade das Tempo der nächsten Stücke.": "Το Auto-DJ υπολογίζει τώρα το τέμπο των επόμενων κομματιών.",
+ "Auto-DJ": "Auto-DJ",
+ "{0} BPM": "{0} BPM",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Έχεις την έκδοση {0}. Οι νέες εκδόσεις έρχονται μέσω του Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Αναζήτηση νεότερου ffmpeg στο άνοιγμα των ρυθμίσεων",
  "Autostart in den Windows-Einstellungen ändern": "Αλλαγή αυτόματης εκκίνησης στις ρυθμίσεις των Windows"
