@@ -93,6 +93,8 @@
           <CheckBox Content="{d:T 'freedb-Nachfolger GnuDB fragen, wenn MusicBrainz unsicher ist (braucht E-Mail-Adresse)'}" IsChecked="{Binding UseGnuDb}" />
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'GnuDB-Server'}" Classes="label" /><TextBox Text="{Binding GnuDbServer}" /></Grid>
           <Grid a:Help.Text="{d:T 'Wenn du eine Adresse einträgst, geht sie bei jeder Abfrage an MusicBrainz, das Cover Art Archive und die anderen eingeschalteten Dienste. MusicBrainz bittet darum, GnuDB verlangt sie.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'E-Mail-Adresse für die Dienste'}" Classes="label" /><TextBox Text="{Binding ContactEmail}" /></Grid>
+          <Grid a:Help.Text="{d:T 'Das Programm gleicht festgelegte Schreibweisen an und meldet neue Unterschiede. Von selbst ändert es nur, was du festgelegt hast.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Schreibweisen prüfen'}" Classes="label" />
+            <ComboBox x:Name="Spelling"><ComboBoxItem Content="{d:T 'Aus'}" /><ComboBoxItem Content="{d:T 'Täglich'}" /><ComboBoxItem Content="{d:T 'Wöchentlich'}" /><ComboBoxItem Content="{d:T 'Monatlich'}" /></ComboBox></Grid>
           <Grid a:Help.Text="{d:T 'Tags sind die Angaben in der Datei, etwa Titel und Künstler. ID3v2.3 verstehen auch ältere Geräte.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'MP3-Tags'}" Classes="label" />
             <ComboBox x:Name="Id3"><ComboBoxItem Content="{d:T 'ID3v2.3 (läuft überall)'}" /><ComboBoxItem Content="{d:T 'ID3v2.4'}" /></ComboBox></Grid>
         </StackPanel></ScrollViewer>

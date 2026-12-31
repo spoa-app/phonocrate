@@ -16,7 +16,7 @@ public sealed record CoverHit(string Kind, string Id, string Text, byte[] Previe
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.35.1";
+    public static readonly string Version = "0.36.0";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
 
@@ -98,6 +98,65 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         }, problems, ct);
         return place;
     }
+
+    /// <summary>Wie schreiben andere diesen Namen? Nur auf Knopfdruck, übertragen werden Künstler und Name.</summary>
+    /// <returns>Je Dienst höchstens eine Schreibweise, die zu den vorhandenen passt.</returns>
+    public async Task<List<(string Source, string Name)>> FindSpellingsAsync(SpellingProposal p, ICollection<string> problems, CancellationToken ct = default)
+    {
+        var s = settings();
+        // Jede vorhandene Schreibweise suchen: Zu „Oh“ findet eine Suche kein „O“.
+        var names = p.Names.Select(n => n.Name).Take(4).ToList();
+        var result = new List<(string, string)>();
+        // Die häufigste passende Schreibweise, bei Gleichstand die am weitesten oben.
+        void Take(string source, IEnumerable<string> answers)
+        {
+            if (answers.Where(n => Fits(p, n)).GroupBy(n => n).OrderByDescending(g => g.Count()).FirstOrDefault() is { } best) result.Add((source, best.Key));
+        }
+        if (s.UseMusicBrainz)
+            await Try("MusicBrainz", async () =>
+            {
+                var (path, list, field) = p.Kind switch { SpellingKind.Artist => ("artist", "artists", "name"), SpellingKind.Album => ("release-group", "release-groups", "title"), _ => ("recording", "recordings", "title") };
+                var answers = new List<string>();
+                foreach (var name in names)
+                {
+                    var query = p.Kind switch
+                    {
+                        SpellingKind.Artist => $"artist:({Escape(name)})",
+                        SpellingKind.Album => $"artist:({Escape(p.Artist)}) AND releasegroup:({Escape(name)})",
+                        _ => $"artist:({Escape(p.Artist)}) AND recording:({Escape(name)})",
+                    };
+                    if (await MusicBrainzCallAsync(s, $"{s.MusicBrainzServer.TrimEnd('/')}/ws/2/{path}?query={Uri.EscapeDataString(query)}&limit=25&fmt=json", ct) is not { } json) continue;
+                    using var doc = JsonDocument.Parse(json);
+                    answers.AddRange(Items(doc.RootElement, list).Select(e => Str(e, field)));
+                }
+                Take("MusicBrainz", answers);
+            }, problems, ct);
+        await Try("Wikidata", async () =>
+        {
+            var answers = new List<string>();
+            foreach (var name in names)
+            {
+                var search = p.Kind == SpellingKind.Artist ? name : $"{name} {p.Artist}";
+                var url = $"{Wikidata}/w/api.php?action=query&generator=search&gsrsearch={Uri.EscapeDataString(search)}&gsrlimit=20&prop=entityterms&wbetterms=label&wbetlanguage=en&format=json";
+                if (await GetAsync(s, url, ct, false) is { } json) answers.AddRange(ParseWikidata(json));
+            }
+            Take("Wikidata", answers);
+        }, problems, ct);
+        return result;
+    }
+
+    private const string Wikidata = "https://www.wikidata.org";
+
+    internal static List<string> ParseWikidata(byte[] json)
+    {
+        using var doc = JsonDocument.Parse(json);
+        if (!doc.RootElement.TryGetProperty("query", out var query) || !query.TryGetProperty("pages", out var pages) || pages.ValueKind != JsonValueKind.Object) return [];
+        return [.. pages.EnumerateObject().Select(p => p.Value).OrderBy(p => p.TryGetProperty("index", out var i) && i.ValueKind == JsonValueKind.Number ? i.GetInt32() : int.MaxValue)
+            .SelectMany(p => p.TryGetProperty("entityterms", out var terms) && terms.TryGetProperty("label", out var labels) && labels.ValueKind == JsonValueKind.Array ? labels.EnumerateArray().Select(l => l.GetString() ?? "").ToArray() : [])];
+    }
+
+    /// <summary>Gemeint ist derselbe Name, höchstens anders geschrieben.</summary>
+    private static bool Fits(SpellingProposal p, string name) => p.Keys.Contains(p.Kind == SpellingKind.Artist ? Spellings.Key(name) : SpellingBook.TitleKey(name));
 
     internal static (int Number, int Disc)? ParsePlace(byte[] json, string title, string album, TimeSpan length)
     {
@@ -458,10 +517,10 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         : d.AsSpan().StartsWith("GIF8"u8) ? new(d, "image/gif", ".gif", source)
         : null;
 
-    private async Task<byte[]?> GetAsync(Settings s, string url, CancellationToken ct)
+    private async Task<byte[]?> GetAsync(Settings s, string url, CancellationToken ct, bool mail = true)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
-        var contact = s.ContactEmail.Contains('@') ? $" ( {s.ContactEmail.Trim()} )" : $" ( {AppUpdate.ProjectUrl} )";
+        var contact = mail && s.ContactEmail.Contains('@') ? $" ( {s.ContactEmail.Trim()} )" : $" ( {AppUpdate.ProjectUrl} )";
         request.Headers.TryAddWithoutValidation("User-Agent", $"PhonoCrate/{Version}{contact}");
         using var response = await http.SendAsync(request, ct);
         if (response.StatusCode == HttpStatusCode.NotFound) return null;

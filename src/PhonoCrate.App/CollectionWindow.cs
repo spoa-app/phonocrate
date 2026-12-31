@@ -34,7 +34,7 @@ public sealed class CollectionWindow : Window
         (T("Unsicher gelesen"), T("Mindestens ein Titel ließ sich nicht sicher lesen. Reinige die CD und leg sie noch einmal ein."), i => i.BadTracks.Count > 0),
         (T("Mit Verlust"), T("Diese Alben gibt es nur als MP3 oder in einem ähnlichen Format. Hast du die CD noch, bekommst du durch neues Einlesen das Original."), i => i.IsLossy),
         (T("Schwache Qualität"), T("Mindestens ein Titel ist so stark komprimiert, dass man es hören kann. Hier lohnt sich neues Einlesen zuerst."), i => i.IsWeak),
-        (T("Schreibweisen"), T("Derselbe Künstler steht in verschiedenen Schreibweisen in der Sammlung. Wähl ein Album aus und klick rechts daneben auf „Schreibweisen angleichen“."), i => i.OtherSpellings != null),
+        (T("Schreibweisen"), T("Künstler, Album oder Titel stehen in verschiedenen Schreibweisen in der Sammlung. Wähl ein Album aus und klick rechts daneben auf „Schreibweisen angleichen“."), i => i.OpenSpellings.Count > 0),
     ];
     /// <summary>Ein Punkt der Auswahl mit der Zahl seiner Funde, die sich laufend ändert.</summary>
     private sealed class CheckLine(string name) : System.ComponentModel.INotifyPropertyChanged
@@ -59,7 +59,7 @@ public sealed class CollectionWindow : Window
     private readonly Button _edit = new() { Content = T("Bearbeiten") };
     private readonly Button _retag = new() { Content = T("Neu taggen") };
     private readonly MenuItem _covers = new() { Header = T("Cover ergänzen") };
-    private readonly MenuItem _spellings = new() { Header = T("Schreibweisen angleichen") };
+    private readonly Button _spellings = new();
     private readonly MenuItem _renumber = new() { Header = T("Nummerierung angleichen") };
     private readonly Button _ripped = new() { IsVisible = false };
     private readonly MenuItem _export = new() { Header = T("Liste exportieren") };
@@ -185,8 +185,8 @@ public sealed class CollectionWindow : Window
         static TextBlock Label(string text) => new() { Text = text, VerticalAlignment = VerticalAlignment.Center };
         var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _kind, _view, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
         Grid.SetColumn(limits, 1);
-        _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, _spellings, _renumber, new Separator(), _export } };
-        var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _ripped, _twice, _playlists, _more, _backup } };
+        _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, _renumber, new Separator(), _export } };
+        var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _ripped, _twice, _spellings, _playlists, _more, _backup } };
         Grid.SetColumn(tools, 1);
         var filters = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _checkBox, _order } };
         var top = new StackPanel
@@ -224,12 +224,14 @@ public sealed class CollectionWindow : Window
         AddHandler(PointerReleasedEvent, (_, _) => Release(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
         AddHandler(PointerCaptureLostEvent, (_, _) => Release(), Avalonia.Interactivity.RoutingStrategies.Tunnel | Avalonia.Interactivity.RoutingStrategies.Bubble, true);
         _model.CollectionChanged += Refresh;
+        _model.SpellingsChanged += ShowSpellings;
+        ShowSpellings();
         _model.AreasChanged += ShowAreas;
         ShowAreas();
         _model.PropertyChanged += OnModelChanged;
         _model.PlayerChanged += ShowRunning;
         ShowRunning();
-        Closed += (_, _) => { _model.PlayerChanged -= ShowRunning; _model.AreasChanged -= ShowAreas; _model.CollectionChanged -= Refresh; _model.PropertyChanged -= OnModelChanged; };
+        Closed += (_, _) => { _model.PlayerChanged -= ShowRunning; _model.AreasChanged -= ShowAreas; _model.SpellingsChanged -= ShowSpellings; _model.CollectionChanged -= Refresh; _model.PropertyChanged -= OnModelChanged; };
         Opened += (_, _) =>
         {
             // Wie breit die Knöpfe sind, hängt von der Sprache ab.
@@ -272,6 +274,14 @@ public sealed class CollectionWindow : Window
     {
         if (_view.SelectedIndex == 0) _album.Show([.. Rows().Select(e => e.Discs)]);
         UpdateButtons();
+    }
+
+    /// <summary>Die Zahl der offenen Vorschläge. Der Knopf bleibt immer da, denn dort steht auch, was festgelegt ist.</summary>
+    private void ShowSpellings()
+    {
+        var text = _model.OpenSpellings is { Count: > 0 } open ? T($"Schreibweisen: {open.Count}") : T("Schreibweisen");
+        if (text != _spellings.Content as string) Zugang.Benenne(_spellings, (string)(_spellings.Content = text));
+        if (_list.ItemsSource != null) Refresh();
     }
 
     private void ShowRunning()

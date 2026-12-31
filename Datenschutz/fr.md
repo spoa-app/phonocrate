@@ -5,6 +5,7 @@ PhonoCrate ne collecte aucune donnée d'utilisation et n'affiche pas de publicit
 Pour les fonctions suivantes, PhonoCrate interroge des services tiers. Comme pour toute connexion Internet, ils voient ton adresse IP.
 
 - MusicBrainz : identifiant et table des matières du CD, ou termes de recherche comme l'artiste et le titre, pour trouver les données et la pochette de l'album.
+- Wikidata : artiste et nom d'un album ou d'un titre, uniquement quand tu cliques sur « Vérifier sur Internet ».
 - GnuDB : identifiant et table des matières du CD et ton adresse e-mail, pour trouver les données de l'album. Sans adresse saisie, GnuDB n'est pas interrogé.
 - Cover Art Archive (Internet Archive) : identifiant de l'album, pour charger la pochette.
 - Google : seulement si tu cliques sur « Chercher des images sur Google ». Ton navigateur s'ouvre alors avec l'artiste et le titre de l'album comme recherche. Si tu glisses une image du navigateur dans le programme, il la charge au besoin depuis son site web.

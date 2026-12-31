@@ -183,6 +183,7 @@ public sealed class MainModel : Observable
         else if (_databaseProblem != "") Hint(_databaseProblem);
         CollectionChanged?.Invoke();
         _ = RefreshPlaylistsAsync();
+        _ = RefreshSpellingsAsync();
     }
 
     /// <summary>Ein Hinweis, der nichts Wichtigeres verdrängt.</summary>
@@ -200,6 +201,7 @@ public sealed class MainModel : Observable
             if ((group.Key ? Collection : Ripped) is { } c) await c.UpdateAsync(group);
         CollectionChanged?.Invoke();
         _ = RefreshPlaylistsAsync(TimeSpan.FromSeconds(3));
+        _ = RefreshSpellingsAsync();
     }
 
     // ---- Wiedergabelisten ----
@@ -356,13 +358,14 @@ public sealed class MainModel : Observable
         _player?.Dispose();
     }
 
-    public Importer CreateImporter(Area? area) => new(_online, Settings.ForCollection()) { AllArea = area };
+    public Importer CreateImporter(Area? area) => new(_online, Settings.ForCollection()) { AllArea = area, Fix = a => Book.Apply(a).Album };
 
     /// <summary>Ein altes Album ist kopiert. Ohne Titeldaten kommt es auf die Liste zum Nacharbeiten.</summary>
     public void OnImported(Importer.Copied c)
     {
         var problem = c.Album is { Loose: true, Replaces: not null } ? "" : UpdateRework(() => Rework.AfterRip(c.Album.Toc, c.Album.Album, c.Result));
         if (problem != "") Status = problem.Trim();
+        _spellingWanted = true;
         _ = UpdateCollectionAsync(c.Album.Replaces != null ? [c.RecordPath] : c.Result.Folders.Select(f => AlbumRecord.PathFor(f, c.Album.Toc)).ToArray());
     }
 
@@ -594,7 +597,7 @@ public sealed class MainModel : Observable
     public void StartAutoBackup()
     {
         _autoBackup = new AutoBackup(() => Settings);
-        _backupTimer = new DispatcherTimer(TimeSpan.FromSeconds(20), DispatcherPriority.Background, (_, _) => { if (_backupRun.IsCompleted) _backupRun = AutoBackupAsync(); });
+        _backupTimer = new DispatcherTimer(TimeSpan.FromSeconds(20), DispatcherPriority.Background, (_, _) => { if (_backupRun.IsCompleted) _backupRun = SpellingsWaiting ? AlignSpellingsAsync() : AutoBackupAsync(); });
         _backupTimer.Start();
     }
 
@@ -895,6 +898,7 @@ public sealed class MainModel : Observable
     private void ShowResults(List<string> problems, List<AlbumInfo> found)
     {
         Albums.Clear();
+        found = [.. found.Select(a => Book.Apply(a).Album)];
         foreach (var a in found) Albums.Add(a);
         Changed(nameof(HasChoice));
         if (found.Count == 0) ShowEmpty();
@@ -1022,6 +1026,7 @@ public sealed class MainModel : Observable
             ReleaseId = _selected?.ReleaseId, ReleaseGroupId = _selected?.ReleaseGroupId, Numbering = _storedNumbering ?? (Numbering)NumberingIndex, Source = _selected?.Source ?? T("von Hand eingetragen"),
             Tracks = Tracks.Select(t => new TrackInfo { Number = t.Number, OwnNumber = t.OwnNumber, Title = t.Title.Trim(), Artist = t.Artist.Trim(), RecordingId = t.RecordingId }).ToList(),
         };
+        album = Book.Apply(album).Album;
         if (_recordPath != null && Renaming) { Status = T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal."); return; }
         if (_recordPath != null) { await RetagAsync(_recordPath, album); return; }
         if (_drive == null) return;
@@ -1045,6 +1050,7 @@ public sealed class MainModel : Observable
             if (redo.Count > 0) settings.ExistingFiles = ExistingFiles.Skip;
             var result = await new Ripper(_drive, _toc, settings).RunAsync(album, numbers, _cover, progress, _ripping.Token, await _checksums, redo, redo.Count > 0 ? Rework.RecordsOf(_toc.MusicBrainzId) : []);
             var listProblem = UpdateRework(() => Rework.AfterRip(_toc, album, result));
+            _spellingWanted = true;
             _ = UpdateCollectionAsync(result.Folders.Select(f => AlbumRecord.PathFor(f, _toc)).ToArray());
             LastFolder = result.Folders.FirstOrDefault() ?? "";
             Changed(nameof(LastFolder));
@@ -1124,11 +1130,15 @@ public sealed class MainModel : Observable
         Busy = true;
         var (problems, paths, log) = (new List<string>(), new List<string>(), new List<(string, string, string, string)>());
         var settings = Settings.ForCollection();
+        var kept = "";
         try
         {
             for (var i = 0; i < changes.Count; i++)
             {
-                var c = changes[i];
+                var (fixedAlbum, rules) = Book.Apply(changes[i].New);
+                var c = changes[i] with { New = fixedAlbum };
+                // Was gerade eingegeben wurde, widerspricht einer Festlegung.
+                if (rules.FirstOrDefault(r => TagEdit.Changes(c.Item.Album, changes[i].New).Any(x => x.New == r.Old)) is { } rule) kept = rule.New;
                 progress.Report(i);
                 paths.Add(c.Item.RecordPath);
                 try
@@ -1149,6 +1159,7 @@ public sealed class MainModel : Observable
             if (_recordPath != null && paths.Contains(_recordPath, StringComparer.OrdinalIgnoreCase)) { Clear(); Status = IdleText(); }
         }
         finally { Busy = false; }
+        if (kept != "" && !BackupRunning) (BackupNeedsLook, BackupText) = (false, T($"„{kept}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“."));
         return problems;
     }
 
@@ -1229,6 +1240,157 @@ public sealed class MainModel : Observable
         }
     }
 
+    // ---- Schreibweisen ----
+
+    private readonly Lazy<SpellingBook> _book = new(() => new(Path.Combine(SettingsFolder, "schreibweisen.json")));
+    /// <summary>Wird beim Durchsuchen im Hintergrund zum ersten Mal gelesen.</summary>
+    public SpellingBook Book => _book.Value;
+    /// <summary>Unterschiede, über die noch nicht entschieden ist. Null, solange noch gesucht wird.</summary>
+    public IReadOnlyList<SpellingProposal>? OpenSpellings { get; private set; }
+    public event Action? SpellingsChanged;
+    private int _spellingRound;
+    private bool _spellingWanted, _aligning;
+    /// <summary>Was schon gemeldet oder beim Start vorgefunden wurde.</summary>
+    private HashSet<string>? _knownSpellings;
+
+    public async Task RefreshSpellingsAsync()
+    {
+        if (Collection is not { } collection) return;
+        var round = ++_spellingRound;
+        var items = collection.Items.ToList();
+        var (open, work) = await Task.Run(() => (SpellingProposal.Find(items).Where(p => !Book.Settled(p)).ToList(), items.Any(Aligns)));
+        if (round != _spellingRound || collection != Collection) return;
+        var byItem = open.SelectMany(p => p.Items.Select(i => (i, p))).ToLookup(x => x.i, x => x.p);
+        foreach (var i in items) i.OpenSpellings = [.. byItem[i]];
+        OpenSpellings = open;
+        var fresh = _knownSpellings == null ? 0 : open.Count(p => !_knownSpellings.Contains(p.Id));
+        (_knownSpellings ??= []).UnionWith(open.Select(p => p.Id));
+        if (fresh > 0 && Settings.SpellingRhythm != SpellingRhythm.Off && !BackupRunning && BackupText == "") TellSpellings();
+        SpellingsChanged?.Invoke();
+        // Nach dem Lesen oder Übernehmen neuer Alben. In der ganzen Sammlung prüft sonst der eingestellte Rhythmus.
+        if (work && _spellingWanted) Align();
+    }
+
+    private bool Aligns(CollectionItem i) => Book.Restoring(i.RecordPath) || Book.Apply(i.Album).Changes.Count > 0;
+
+    private void TellSpellings()
+    {
+        if (OpenSpellings is { Count: > 0 } open) (BackupNeedsLook, BackupText) = (false, T($"Verschiedene Schreibweisen gefunden: {open.Count}. Du findest sie in der Sammlung unter „Schreibweisen“."));
+    }
+
+    /// <summary>Legt fest, wie es geschrieben wird, oder ohne Namen, dass es verschieden bleibt. Danach werden die Alben im Hintergrund angeglichen.</summary>
+    /// <returns>Was nicht ging, sonst leer.</returns>
+    public Task<string> DecideSpellingAsync(SpellingProposal p, string? name)
+    {
+        OpenSpellings = [.. (OpenSpellings ?? []).Where(x => x != p)];
+        return ChangeBookAsync(b => b.Set(p, name));
+    }
+
+    public async Task<string> ChangeBookAsync(Action<SpellingBook> change)
+    {
+        var problem = "";
+        try { await Task.Run(() => change(Book)); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { problem = T($"Nicht gespeichert: {e.Message}"); }
+        _spellingWanted = true;
+        await RefreshSpellingsAsync();
+        return problem;
+    }
+
+    /// <summary>Wie andere diesen Namen schreiben.</summary>
+    public async Task<(List<(string Source, string Name)> Found, string Problem)> LookUpSpellingAsync(SpellingProposal p, CancellationToken ct)
+    {
+        var problems = new List<string>();
+        var found = await _online.FindSpellingsAsync(p, problems, ct);
+        return (found, string.Join(" ", problems.Distinct()));
+    }
+
+    public bool Aligning => _aligning;
+    private bool SpellingsWaiting => (_spellingWanted || Settings.SpellingCheckDue(DateTime.Now)) && CanAlign;
+    private bool CanAlign => !_aligning && !_backupInUse && CanChange && Collection is { Offline: false } && OpenSpellings != null;
+
+    private void Align() { if (CanAlign && _backupRun.IsCompleted) _backupRun = AlignSpellingsAsync(); }
+
+    /// <summary>Bringt alle Alben in die festgelegte Schreibweise und nimmt zurück, was zurückgenommen werden soll. Läuft in derselben Zeile wie das Sichern und nie gleichzeitig damit.</summary>
+    private async Task AlignSpellingsAsync()
+    {
+        if (!CanAlign) return;
+        (_aligning, _backupInUse, Renaming, _spellingWanted) = (true, true, true, false);
+        using var stop = _backupStop = new CancellationTokenSource();
+        var (due, settings, problems, log) = (Settings.SpellingCheckDue(DateTime.Now), Settings.ForCollection(), new List<string>(), new List<(string, string, string, string)>());
+        var (root, changed, tries, end) = (settings.EffectiveTargetFolder, new HashSet<string>(StringComparer.OrdinalIgnoreCase), new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase), "");
+        try
+        {
+            if (await Task.Run(_journal.Restore) is { } restored) await UpdateCollectionAsync(restored);
+            // Während es läuft, kann weiter entschieden werden. Deshalb von vorn, bis nichts mehr zu tun ist.
+            while (end == "")
+            {
+                var items = Collection!.Items.Where(i => tries.GetValueOrDefault(i.RecordPath) < 3).ToList();
+                var open = await Task.Run(() => items.Where(Aligns).ToList());
+                if (open.Count == 0) break;
+                for (var n = 0; n < open.Count && end == ""; n++)
+                {
+                    if (stop.IsCancellationRequested) { end = T("Angleichen abgebrochen. Fertige Alben bleiben so, die übrigen sind unverändert."); break; }
+                    var item = open[n];
+                    tries[item.RecordPath] = tries.GetValueOrDefault(item.RecordPath) + 1;
+                    var name = $"{item.Album.Artist} – {item.Album.Title}";
+                    (BackupRunning, BackupNeedsLook, BackupText) = (true, false, T($"Schreibweisen werden angeglichen, {n * 100 / open.Count} %: {name}"));
+                    try
+                    {
+                        var (path, moved) = await AlignAsync(item, settings, log);
+                        if (path == "") continue;
+                        if (moved.Count > 0) await WithPlaylistsAsync(p => p.Renamed(moved));
+                        changed.Add(path);
+                    }
+                    catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException)
+                    {
+                        // Heute nicht noch einmal versuchen.
+                        tries[item.RecordPath] = 3;
+                        problems.Add($"{name}: {e.Message}");
+                        ErrorLog.Write(e);
+                        if (await Task.Run(() => Folders.Reachable(root) && Directory.Exists(root))) continue;
+                        end = T("Die Sammlung ist nicht mehr erreichbar. Das Angleichen wurde angehalten und geht später weiter.");
+                        _spellingWanted = true;
+                    }
+                }
+            }
+            if (log.Count > 0 && Directory.Exists(root)) await Task.Run(() => TagEdit.WriteLog(root, log));
+            if (due && end == "") Change(s => s.LastSpellingCheck = DateTime.Now);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { ErrorLog.Write(e); problems.Add(e.Message); }
+        finally
+        {
+            (_aligning, _backupStop, _backupInUse, Renaming, BackupRunning) = (false, null, false, false, false);
+            if (changed.Count > 0 || problems.Count > 0 || end != "")
+                BackupText = (end != "" ? end + " " : "") + T($"Schreibweisen angeglichen, geänderte Alben: {changed.Count}.") + (problems.Count > 0 ? " " + T($"Nicht möglich: {problems.Count}, zum Beispiel {problems[0]}") : "");
+            else if (due) TellSpellings();
+        }
+    }
+
+    /// <returns>Wo das Album jetzt liegt, leer ohne Änderung, und umbenannte Dateien.</returns>
+    private async Task<(string Path, Dictionary<string, string> Moved)> AlignAsync(CollectionItem item, Settings settings, List<(string, string, string, string)> log)
+    {
+        var back = Book.Restoring(item.RecordPath);
+        var (album, changes) = back ? (Book.Restored(item.RecordPath, item.Album), []) : Book.Apply(item.Album);
+        if (album == null || !back && changes.Count == 0)
+        {
+            await Task.Run(() => Book.RestoreDone(item.RecordPath));
+            return ("", []);
+        }
+        var written = await Task.Run(() => Retagger.Write(item.RecordPath, album, null, settings, Settings.SpellingRename, _journal.Waiting ? null : _journal));
+        var (moved, now) = (Follow(item, written), written[^1]);
+        await Task.Run(() =>
+        {
+            Book.Moved(item.RecordPath, now);
+            if (back) Book.RestoreDone(now); else Book.Log(now, changes);
+        });
+        log.AddRange(TagEdit.Changes(item.Album, album).Select(f => (item.Folder, f.Field, f.Old, f.New)));
+        if (Path.GetDirectoryName(now) is { } folder && folder != item.Folder) log.Add((item.Folder, T("Ordner"), item.Folder, folder));
+        UpdateRework(() => Rework.AfterRetag(item.RecordPath, now, item.Record.Toc, album));
+        await UpdateCollectionAsync([.. written.Append(item.RecordPath).Distinct(StringComparer.OrdinalIgnoreCase)]);
+        if (!Busy && item.RecordPath.Equals(_recordPath, StringComparison.OrdinalIgnoreCase)) { Clear(); Status = IdleText(); }
+        return (now, moved);
+    }
+
     /// <summary>Wohin Alben zuletzt umgezogen sind, von einer cd-info.json zur neuen. Damit bleibt in der Sammlung dasselbe Album markiert.</summary>
     public Dictionary<string, string> Moved { get; } = new(StringComparer.OrdinalIgnoreCase);
 
@@ -1236,7 +1398,11 @@ public sealed class MainModel : Observable
     /// <returns>Alle umgezogenen Musikdateien, alt zu neu.</returns>
     private Dictionary<string, string> Follow(CollectionItem before, IReadOnlyList<string> written)
     {
-        if (written[^1] != before.RecordPath) Moved[before.RecordPath] = written[^1];
+        if (written[^1] != before.RecordPath)
+        {
+            Moved[before.RecordPath] = written[^1];
+            _ = Task.Run(() => { try { Book.Moved(before.RecordPath, written[^1]); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { ErrorLog.Write(e); } });
+        }
         var moved = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         static Dictionary<(int, string), string> Files(AlbumRecord r, string folder) => r.Tracks.SelectMany(t => t.Files.Select(f => (Key: (t.Number, Path.GetExtension(f).ToLowerInvariant()), Path: Path.GetFullPath(Path.Combine(folder, Path.GetFileName(f)))))).DistinctBy(f => f.Key).ToDictionary(f => f.Key, f => f.Path);
         try

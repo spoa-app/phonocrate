@@ -137,6 +137,9 @@ public sealed class ImportPlan
 public sealed partial class Importer(OnlineData online, Settings settings)
 {
     private static readonly string[] Images = [".jpg", ".jpeg", ".png", ".gif"];
+    /// <summary>Bringt die Angaben eines Albums in die festgelegte Schreibweise.</summary>
+    public Func<AlbumInfo, AlbumInfo>? Fix { get; init; }
+
     /// <summary>Hierhin kommen in der Sammlung die Dateien, die eine bessere Fassung ersetzt hat, nach Datum.</summary>
     public const string ReplacedFolder = "PhonoCrate-Ersetzt";
     internal const string StagingPrefix = ".cdripper-import-";
@@ -180,6 +183,8 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         await Task.Run(() => ReadAll(sources, plan, progress, ct), ct);
         if (fillOnline) await FillAsync(plan, progress, ct);
         await SortLooseAsync(plan, fillOnline, progress, ct);
+        // Festgelegte Schreibweisen gelten auch für Neues.
+        if (Fix != null) foreach (var a in plan.Albums) a.Album = Fix(a.Album);
         await Task.Run(() => Decide(plan, collection), ct);
         return plan;
     }

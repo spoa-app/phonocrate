@@ -288,11 +288,16 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             renamed.Album.Artist = renamed.Album.Artist.ToUpperInvariant() + "!";
             renamed.Save(twinRecord);
             await model.Collection.UpdateAsync([twinRecord]);
+            await model.RefreshSpellingsAsync();
             var names = Create(typeof(SpellingWindow), model, null!);
             names.Show();
             names.Activate();
-            Assert.NotEmpty(names.GetVisualDescendants().OfType<RadioButton>());
+            Assert.Contains(names.GetVisualDescendants().OfType<Button>(), b => b.Classes.Contains("name"));
             await Check("Schreibweisen", names);
+            await model.DecideSpellingAsync(model.OpenSpellings![0], null);
+            names.GetVisualDescendants().OfType<TabControl>().Single().SelectedIndex = 1;
+            await Check("Festgelegte Schreibweisen", names);
+            foreach (var rule in model.Book.Rules) await model.ChangeBookAsync(b => b.Remove(rule, false));
             names.Close();
             await Open("Vorschau der Schreibweisen", new EditWindow(model, [new(items[0], new TagEdit { Artist = "ACDC" }.Apply(items[0].Album, new Dictionary<int, (string, string)>()))], false));
             Directory.Delete(twin, true);
@@ -659,7 +664,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         other.Album.Artist = first.Album.Artist.ToUpperInvariant() + "!";
         other.Save(record);
         await model.Collection.UpdateAsync([record]);
-        ((Action)typeof(MainModel).GetField("CollectionChanged", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!)();
+        await model.RefreshSpellingsAsync();
         Choose(record);
         await Until(() => Field<Button>(view, "_spelling").IsVisible);
         Assert.True(Field<Button>(view, "_folder").IsVisible);
@@ -668,20 +673,25 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         Click(Field<Button>(view, "_spelling"));
         await Until(() => main.OwnedWindows.OfType<SpellingWindow>().Any());
         var names = main.OwnedWindows.OfType<SpellingWindow>().Single();
-        await Task.Delay(200);
-        names.GetVisualDescendants().OfType<TextBox>().First().Text = "AC/DC";
+        await Task.Delay(300);
+        Button Named(string text) => names.GetVisualDescendants().OfType<Button>().First(b => (Name(b) ?? "").Contains(text) && b.IsEffectivelyVisible);
+        names.GetVisualDescendants().OfType<TextBox>().First(t => t.PlaceholderText == Texts.T("Andere Schreibweise")).Text = "AC/DC";
         await Task.Delay(200);
         Shot(names, "angleichen.png");
-        Click(Field<Button>(names, "_next"));
-        await Until(() => names.OwnedWindows.OfType<EditWindow>().Any());
-        var edit = names.OwnedWindows.OfType<EditWindow>().Single();
-        await Until(() => Field<object?>(edit, "_changes") != null);
-        await Task.Delay(200);
-        Shot(edit, "vorschau.png");
-        Click(Field<Button>(edit, "_next"));
-        await Until(() => model.CanEdit && Spellings.Find(model.Collection.Items).Count == 0);
+        var artists = model.Collection.Items.Select(i => (i.RecordPath, i.Album.Artist)).OrderBy(i => i.RecordPath).ToList();
+        // Ein Klick legt fest, danach gleicht das Programm von selbst an.
+        Click(Named($": {Texts.T("Festlegen")}"));
+        await Until(() => !model.Renaming && model.Collection.Items.Count(i => i.Album.Artist == "AC/DC") >= 2 && model.OpenSpellings!.All(p => p.Kind != SpellingKind.Artist));
         Assert.Contains(model.Collection.Items, i => i.RecordPath == record && i.Album.Artist == "AC/DC");
-        await Until(() => names.OwnedWindows.Count == 0);
+        Assert.All(model.Collection.Items.Where(i => i.Album.Artist == "AC/DC"), i => Assert.All(i.Record.Tracks.SelectMany(t => t.Files).Where(f => f.EndsWith(".flac")), f => Assert.Equal("AC/DC", Tagger.Read(Path.Combine(i.Folder, f), TagLib.ReadStyle.None, t => t.Tag.FirstAlbumArtist))));
+        names.GetVisualDescendants().OfType<TabControl>().Single().SelectedIndex = 1;
+        await Task.Delay(200);
+        Shot(names, "festgelegt.png");
+        // Und wieder zurück.
+        Click(Named(Texts.T("Löschen und Änderungen zurücknehmen")));
+        await Until(() => !model.Renaming && model.Book.Rules.Count == 0 && model.Collection.Items.All(i => i.Album.Artist != "AC/DC"));
+        Assert.Equal(artists, model.Collection.Items.Select(i => (i.RecordPath, i.Album.Artist)).OrderBy(i => i.RecordPath));
+        model.HideBackupText();
         names.Close();
         window.Close();
         Directory.Delete(twin, true);
@@ -840,7 +850,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         model.HideBackupText();
 
         Choose("Oh Yeah! Hits");
-        await Until(() => Field<Button>(view, "_join").IsVisible && Field<Button>(view, "_titles").IsVisible);
+        await Until(() => Field<Button>(view, "_join").IsVisible && Field<Button>(view, "_spelling").IsVisible);
         Assert.False(Field<Button>(view, "_compare").IsVisible);
         await Task.Delay(200);
         Shot(window, "teile.png");

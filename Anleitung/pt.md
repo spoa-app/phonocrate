@@ -1,4 +1,4 @@
-# PhonoCrate 0.35.1
+# PhonoCrate 0.36.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -81,7 +81,7 @@ Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está 
 
 **Procurar capa:** se faltar a capa, ao lado do álbum escolhido aparecem **Procurar capa** e **Escolher imagem do PC**. A procura mostra capas da Internet para o artista e o álbum, também de edições diferentes. Se não encontrar nada, encurta o título. A imagem escolhida vai para a pasta e para os ficheiros de música, tudo o resto fica como está. Se nenhuma servir, **Procurar imagens no Google** abre o teu navegador com o artista e o álbum. Aí, clica com o botão direito na imagem, escolhe «Copiar imagem» e clica no programa em **Colar imagem** ou prime Ctrl+V. Também podes arrastar para a janela a imagem do navegador ou um ficheiro de imagem. As imagens da rede podem estar protegidas por direitos de autor.
 
-**Uniformizar grafias:** se um artista aparecer na coleção ora como «AC-DC», ora como «ACDC», o programa indica-o ao lado do álbum. O botão mostra as grafias com o número de álbuns. Escolhe a certa ou escreve outra, por exemplo «AC/DC». Depois uma pré-visualização mostra cada alteração; antes disso nada é escrito. Os ficheiros e as pastas mantêm o nome, a não ser que marques **Mudar os nomes de ficheiros e pastas segundo o padrão**. Todos os casos juntos estão em **Mais ações**.
+**Uniformizar grafias:** se um artista, álbum ou título aparecer na coleção com grafias diferentes, como «AC-DC» e «ACDC», o botão **Grafias** por cima da lista mostra o número de propostas. Aí vês as grafias com a capa e o número de álbuns. Um clique fixa a certa, ou escreves outra, por exemplo «AC/DC». Em caso de dúvida vale o que está na capa. **Ver na internet** pergunta ao MusicBrainz e ao Wikidata. Depois o programa uniformiza todos os álbuns em segundo plano, e a grafia vale também para CD novos e música importada. Em **Fixadas** alteras ou eliminas a grafia e anulas as alterações. A frequência com que o programa procura novas diferenças define-se em Definições, Dados dos títulos, em **Verificar grafias**, incluindo «Nunca». Por si só, altera apenas o que fixaste. Os ficheiros e as pastas mantêm o nome, a não ser que marques **Mudar os nomes de ficheiros e pastas segundo o padrão**.
 
 **Pasta:** junto ao álbum escolhido aparece a pasta onde estão os ficheiros. Um clique abre-a.
 
@@ -306,7 +306,7 @@ Os DVD de bónus não contam. Se faltar o número do CD nos dados, escreve-o na 
 
 ## De onde vêm os dados
 
-- MusicBrainz para os dados dos títulos, Cover Art Archive para as capas: ativos, gratuitos, sem registo.
+- MusicBrainz para os dados dos títulos, Cover Art Archive para as capas: ativos, gratuitos, sem registo. Wikidata apenas quando consultas uma grafia.
 - GnuDB, o sucessor do freedb: é consultado quando o MusicBrainz não tem a certeza. O serviço exige um endereço de e-mail. Escreve-o em Definições, Dados dos títulos, senão é ignorado.
 - Base de dados CUETools para comparar somas de verificação: ativa, sem registo. Só é transmitido o índice do CD.
 
