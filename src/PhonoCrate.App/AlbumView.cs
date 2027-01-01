@@ -151,7 +151,7 @@ public sealed class AlbumView : DockPanel
         _unselect.Click += (_, _) => Unselect?.Invoke();
         _folder = new Button { Content = _path, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0, 2), MinHeight = 24, HorizontalAlignment = HorizontalAlignment.Left, Cursor = new(Avalonia.Input.StandardCursorType.Hand) };
         _folder.Click += (_, _) => { if (_discs.Count > 0) _model.ShowFolder(Folder()); };
-        _spelling.Click += (_, _) => { if (_discs.SelectMany(i => i.OpenSpellings).OrderBy(p => p.Kind).FirstOrDefault() is { } p) SpellingWindow.Open(_model, (Window)Window.Owner!, p.Id); };
+        _spelling.Click += (_, _) => { if (_discs.SelectMany(i => i.OpenSpellings).OrderBy(p => p.Kind).FirstOrDefault() is { } p) SpellingWindow.Open(_model, ((CollectionWindow)Window).Home, p.Id); };
         _search.Click += (_, _) => ForSong(_search, async (discs, song) => await SetCoverAsync(discs, song, await new CoverWindow(_model, discs[0].Album, song).ShowDialog<Cover?>(Window)));
         _file.Click += (_, _) => ForSong(_file, async (discs, song) =>
         {
@@ -159,7 +159,7 @@ public sealed class AlbumView : DockPanel
             if (problem != "") Say(problem);
             await SetCoverAsync(discs, song, cover);
         });
-        _compare.Click += (_, _) => { if (_discs.FirstOrDefault(i => i.Duplicate) is { } i) DuplicateWindow.Open(_model, (Window)Window.Owner!, i); };
+        _compare.Click += (_, _) => { if (_discs.FirstOrDefault(i => i.Duplicate) is { } i) DuplicateWindow.Open(_model, ((CollectionWindow)Window).Home, i); };
         _cover.PictureKnown += known => { _picture.IsEnabled = known; ShowCoverButtons(!known); };
         Zugang.Meldung(_status);
         Say("");

@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} està sobrecarregat ara mateix. Torna-ho a provar d'aquí a uns minuts.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} no respon. Comprova la connexió a Internet o torna-ho a provar més tard.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} ha respost de manera inesperada. Torna-ho a provar més tard.",
+ "Sammlung als eigenes Fenster": "Col·lecció en una finestra pròpia",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "La col·lecció té llavors el seu propi lloc a la barra de tasques i continua oberta quan minimitzes o tanques la finestra principal. Sense la marca, sempre queda davant de la finestra principal. S'aplica la propera vegada que obris la col·lecció.",
+ "Sammlung beim Start öffnen": "Obre la col·lecció en iniciar",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Pràctic si sobretot escoltes música o cuides la col·lecció. Si el programa s'inicia minimitzat amb Windows, la col·lecció no s'obre.",
+ "Hauptfenster zeigen": "Mostra la finestra principal",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Aquí encara hi ha alguna cosa en marxa. Espera que acabi o cancel·la-la allà.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tens la versió {0}. Les versions noves arriben a través de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cerca un ffmpeg més nou en obrir la configuració",
  "Autostart in den Windows-Einstellungen ändern": "Canvia l'inici automàtic a la configuració de Windows"

@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} este supraîncărcat acum. Încearcă din nou peste câteva minute.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} nu răspunde. Verifică conexiunea la internet sau încearcă mai târziu.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} a răspuns neașteptat. Încearcă din nou mai târziu.",
+ "Sammlung als eigenes Fenster": "Colecția în fereastră proprie",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Colecția are atunci propriul loc în bara de activități și rămâne deschisă când minimizezi sau închizi fereastra principală. Fără bifă stă mereu în fața ferestrei principale. Se aplică de la următoarea deschidere a colecției.",
+ "Sammlung beim Start öffnen": "Deschide colecția la pornire",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Practic dacă mai ales asculți muzică sau îngrijești colecția. Dacă programul pornește minimizat odată cu Windows, colecția nu se deschide.",
+ "Hauptfenster zeigen": "Arată fereastra principală",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Aici încă rulează ceva. Așteaptă să se termine sau anulează acolo.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Ai versiunea {0}. Versiunile noi vin prin Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Caută un ffmpeg mai nou la deschiderea setărilor",
  "Autostart in den Windows-Einstellungen ändern": "Schimbă pornirea automată în setările Windows"

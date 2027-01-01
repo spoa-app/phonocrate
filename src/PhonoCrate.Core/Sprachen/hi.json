@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} पर अभी बहुत अधिक भार है। कृपया कुछ मिनट बाद फिर कोशिश करें।",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} जवाब नहीं दे रहा है। कृपया इंटरनेट कनेक्शन जाँचें या बाद में फिर कोशिश करें।",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} से अनपेक्षित जवाब मिला। कृपया बाद में फिर कोशिश करें।",
+ "Sammlung als eigenes Fenster": "संग्रह अलग विंडो में",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "तब संग्रह की टास्कबार में अपनी जगह होती है और मुख्य विंडो को छोटा या बंद करने पर भी वह खुला रहता है। निशान के बिना वह हमेशा मुख्य विंडो के आगे रहता है। संग्रह को अगली बार खोलने पर लागू होगा।",
+ "Sammlung beim Start öffnen": "शुरू होने पर संग्रह खोलें",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "उपयोगी, अगर आप ज़्यादातर संगीत सुनते हैं या संग्रह सँभालते हैं। अगर प्रोग्राम Windows के साथ छोटा होकर शुरू होता है, तो संग्रह नहीं खुलता।",
+ "Hauptfenster zeigen": "मुख्य विंडो दिखाएँ",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "यहाँ अभी कुछ चल रहा है। पूरा होने तक प्रतीक्षा करें या उसे वहीं रद्द करें।",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "आपका संस्करण {0} है। नए संस्करण Microsoft Store से आते हैं।",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "सेटिंग खोलने पर नया ffmpeg खोजें",
  "Autostart in den Windows-Einstellungen ändern": "स्वतः शुरू होना Windows सेटिंग में बदलें"

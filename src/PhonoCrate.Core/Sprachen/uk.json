@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Сервіс {0} зараз перевантажений. Спробуй ще раз за кілька хвилин.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Сервіс {0} не відповідає. Перевір з'єднання з інтернетом або спробуй пізніше.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Сервіс {0} відповів неочікувано. Спробуй ще раз пізніше.",
+ "Sammlung als eigenes Fenster": "Колекція в окремому вікні",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Тоді колекція має власне місце на панелі завдань і лишається відкритою, коли ти згортаєш або закриваєш головне вікно. Без позначки вона завжди перед головним вікном. Діє з наступного відкриття колекції.",
+ "Sammlung beim Start öffnen": "Відкривати колекцію під час запуску",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Зручно, якщо ти здебільшого слухаєш музику або доглядаєш колекцію. Якщо програма запускається згорнутою разом із Windows, колекція не відкривається.",
+ "Hauptfenster zeigen": "Показати головне вікно",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Тут ще щось виконується. Зачекай, доки завершиться, або скасуй це там.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "У тебе версія {0}. Нові версії надходять через Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Шукати новіший ffmpeg під час відкриття налаштувань",
  "Autostart in den Windows-Einstellungen ändern": "Змінити автозапуск у параметрах Windows"

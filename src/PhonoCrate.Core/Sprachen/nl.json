@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} is op dit moment overbelast. Probeer het over een paar minuten opnieuw.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} reageert niet. Controleer de internetverbinding of probeer het later opnieuw.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} gaf een onverwacht antwoord. Probeer het later opnieuw.",
+ "Sammlung als eigenes Fenster": "Collectie als eigen venster",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "De collectie heeft dan een eigen plek in de taakbalk en blijft open als je het hoofdvenster minimaliseert of sluit. Zonder vinkje ligt ze altijd voor het hoofdvenster. Geldt vanaf de volgende keer dat je de collectie opent.",
+ "Sammlung beim Start öffnen": "Collectie openen bij het starten",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Handig als je vooral muziek luistert of de collectie bijhoudt. Start het programma geminimaliseerd met Windows, dan gaat de collectie niet open.",
+ "Hauptfenster zeigen": "Hoofdvenster tonen",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Hier loopt nog iets. Wacht tot het klaar is of breek het daar af.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Je hebt versie {0}. Nieuwe versies komen via de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Bij het openen van de instellingen naar een nieuwere ffmpeg zoeken",
  "Autostart in den Windows-Einstellungen ändern": "Automatisch starten wijzigen in de Windows-instellingen"

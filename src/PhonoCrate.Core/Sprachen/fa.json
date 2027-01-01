@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} در حال حاضر بیش از حد شلوغ است. لطفاً چند دقیقه دیگر دوباره امتحان کنید.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} پاسخ نمی‌دهد. لطفاً اتصال اینترنت را بررسی کنید یا بعداً دوباره امتحان کنید.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} پاسخی غیرمنتظره داد. لطفاً بعداً دوباره امتحان کنید.",
+ "Sammlung als eigenes Fenster": "مجموعه در پنجرهٔ جداگانه",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "در این صورت مجموعه جای خودش را در نوار وظیفه دارد و وقتی پنجرهٔ اصلی را کوچک کنید یا ببندید باز می‌ماند. بدون این تیک همیشه جلوی پنجرهٔ اصلی است. از دفعهٔ بعد که مجموعه را باز کنید اعمال می‌شود.",
+ "Sammlung beim Start öffnen": "باز کردن مجموعه هنگام شروع",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "کاربردی است اگر بیشتر موسیقی گوش می‌دهید یا به مجموعه رسیدگی می‌کنید. اگر برنامه همراه Windows کوچک‌شده شروع شود، مجموعه باز نمی‌شود.",
+ "Hauptfenster zeigen": "نمایش پنجرهٔ اصلی",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "اینجا هنوز کاری در حال انجام است. صبر کنید تا تمام شود یا همان‌جا لغوش کنید.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "نسخهٔ شما {0} است. نسخه‌های تازه از راه Microsoft Store می‌آیند.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "جست‌وجوی ffmpeg تازه‌تر هنگام باز کردن تنظیمات",
  "Autostart in den Windows-Einstellungen ändern": "تغییر شروع خودکار در تنظیمات ویندوز"

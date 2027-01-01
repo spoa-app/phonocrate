@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} è sovraccarico in questo momento. Riprova tra qualche minuto.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} non risponde. Controlla la connessione a Internet o riprova più tardi.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} ha risposto in modo inatteso. Riprova più tardi.",
+ "Sammlung als eigenes Fenster": "Raccolta in una finestra propria",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "La raccolta ha allora un suo posto nella barra delle applicazioni e resta aperta quando riduci a icona o chiudi la finestra principale. Senza la spunta sta sempre davanti alla finestra principale. Vale dalla prossima apertura della raccolta.",
+ "Sammlung beim Start öffnen": "Apri la raccolta all'avvio",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Pratico se soprattutto ascolti musica o curi la raccolta. Se il programma si avvia ridotto a icona con Windows, la raccolta non si apre.",
+ "Hauptfenster zeigen": "Mostra la finestra principale",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Qui c'è ancora qualcosa in corso. Aspetta che finisca o annullalo lì.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Hai la versione {0}. Le nuove versioni arrivano tramite Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cerca un ffmpeg più recente all'apertura delle impostazioni",
  "Autostart in den Windows-Einstellungen ändern": "Cambia l'avvio automatico nelle impostazioni di Windows"

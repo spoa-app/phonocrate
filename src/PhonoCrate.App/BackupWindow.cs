@@ -10,8 +10,9 @@ using DvdSicherung.Oberflaeche;
 namespace PhonoCrate.App;
 
 /// <summary>Hält eine geprüfte Kopie der Sammlung auf einer anderen Festplatte oder einem Player aktuell.</summary>
-public sealed class BackupWindow : Window
+public sealed class BackupWindow : Window, IWorking
 {
+    public bool Working => _work != null;
     private readonly MainModel _model;
     private readonly bool _player;
     private readonly TextBox _target = new();

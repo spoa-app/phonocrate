@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} sedang kelebihan beban. Coba lagi beberapa menit lagi.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} tidak merespons. Periksa koneksi internet atau coba lagi nanti.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} memberi jawaban tak terduga. Coba lagi nanti.",
+ "Sammlung als eigenes Fenster": "Koleksi di jendela sendiri",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Koleksi lalu punya tempat sendiri di bilah tugas dan tetap terbuka saat jendela utama diperkecil atau ditutup. Tanpa centang, koleksi selalu berada di depan jendela utama. Berlaku saat koleksi dibuka berikutnya.",
+ "Sammlung beim Start öffnen": "Buka koleksi saat mulai",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktis jika kamu lebih sering mendengarkan musik atau merawat koleksi. Jika program dimulai dalam keadaan kecil bersama Windows, koleksi tidak terbuka.",
+ "Hauptfenster zeigen": "Tampilkan jendela utama",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Masih ada yang berjalan di sini. Tunggu sampai selesai, atau batalkan di sana.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Versi terpasang {0}. Versi baru datang lewat Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cari ffmpeg yang lebih baru saat pengaturan dibuka",
  "Autostart in den Windows-Einstellungen ändern": "Ubah mulai otomatis di Pengaturan Windows"

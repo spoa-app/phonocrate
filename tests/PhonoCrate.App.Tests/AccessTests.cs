@@ -643,8 +643,8 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         Assert.Equal(AlbumOrder.Title, Settings.Load(Program.SettingsPath).AlbumOrder);
 
         Click(Field<Button>(view, "_compare"));
-        await Until(() => main.OwnedWindows.OfType<DuplicateWindow>().Any());
-        var twice = main.OwnedWindows.OfType<DuplicateWindow>().Single();
+        await Until(() => window.OwnedWindows.OfType<DuplicateWindow>().Any());
+        var twice = window.OwnedWindows.OfType<DuplicateWindow>().Single();
         await Until(() => twice.GetVisualDescendants().OfType<RadioButton>().Count() == 6);
         Assert.True(Field<Button>(twice, "_everything").IsVisible);
         var run = Field<Button>(twice, "_run");
@@ -671,8 +671,8 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         await Task.Delay(200);
         Shot(window, "schreibweise.png");
         Click(Field<Button>(view, "_spelling"));
-        await Until(() => main.OwnedWindows.OfType<SpellingWindow>().Any());
-        var names = main.OwnedWindows.OfType<SpellingWindow>().Single();
+        await Until(() => window.OwnedWindows.OfType<SpellingWindow>().Any());
+        var names = window.OwnedWindows.OfType<SpellingWindow>().Single();
         await Task.Delay(300);
         Button Named(string text) => names.GetVisualDescendants().OfType<Button>().First(b => (Name(b) ?? "").Contains(text) && b.IsEffectivelyVisible);
         names.GetVisualDescendants().OfType<TextBox>().First(t => t.PlaceholderText == Texts.T("Andere Schreibweise")).Text = "AC/DC";

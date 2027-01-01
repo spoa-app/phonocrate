@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Η υπηρεσία {0} είναι υπερφορτωμένη αυτή τη στιγμή. Δοκίμασε ξανά σε λίγα λεπτά.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Η υπηρεσία {0} δεν απαντά. Έλεγξε τη σύνδεση στο διαδίκτυο ή δοκίμασε ξανά αργότερα.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Η υπηρεσία {0} απάντησε απρόσμενα. Δοκίμασε ξανά αργότερα.",
+ "Sammlung als eigenes Fenster": "Συλλογή σε δικό της παράθυρο",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Η συλλογή έχει τότε δική της θέση στη γραμμή εργασιών και μένει ανοιχτή όταν ελαχιστοποιείς ή κλείνεις το κύριο παράθυρο. Χωρίς την επιλογή βρίσκεται πάντα μπροστά από το κύριο παράθυρο. Ισχύει από το επόμενο άνοιγμα της συλλογής.",
+ "Sammlung beim Start öffnen": "Άνοιγμα συλλογής κατά την εκκίνηση",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Πρακτικό αν κυρίως ακούς μουσική ή φροντίζεις τη συλλογή. Αν το πρόγραμμα ξεκινά ελαχιστοποιημένο με τα Windows, η συλλογή δεν ανοίγει.",
+ "Hauptfenster zeigen": "Εμφάνιση κύριου παραθύρου",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Κάτι εκτελείται ακόμη εδώ. Περίμενε να τελειώσει ή ακύρωσέ το εκεί.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Έχεις την έκδοση {0}. Οι νέες εκδόσεις έρχονται μέσω του Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Αναζήτηση νεότερου ffmpeg στο άνοιγμα των ρυθμίσεων",
  "Autostart in den Windows-Einstellungen ändern": "Αλλαγή αυτόματης εκκίνησης στις ρυθμίσεις των Windows"

@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Usługa {0} jest teraz przeciążona. Spróbuj ponownie za kilka minut.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Usługa {0} nie odpowiada. Sprawdź połączenie z internetem albo spróbuj później.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Usługa {0} odpowiedziała nieoczekiwanie. Spróbuj ponownie później.",
+ "Sammlung als eigenes Fenster": "Kolekcja w osobnym oknie",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Kolekcja ma wtedy własne miejsce na pasku zadań i pozostaje otwarta, gdy zminimalizujesz lub zamkniesz okno główne. Bez zaznaczenia zawsze jest przed oknem głównym. Obowiązuje od następnego otwarcia kolekcji.",
+ "Sammlung beim Start öffnen": "Otwieraj kolekcję przy starcie",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Wygodne, jeśli głównie słuchasz muzyki lub dbasz o kolekcję. Jeśli program startuje zminimalizowany z Windows, kolekcja się nie otwiera.",
+ "Hauptfenster zeigen": "Pokaż okno główne",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Tu jeszcze coś trwa. Poczekaj, aż się skończy, albo anuluj to tam.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Masz wersję {0}. Nowe wersje pojawiają się w Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Szukaj nowszego ffmpeg przy otwieraniu ustawień",
  "Autostart in den Windows-Einstellungen ändern": "Zmień autostart w ustawieniach systemu Windows"

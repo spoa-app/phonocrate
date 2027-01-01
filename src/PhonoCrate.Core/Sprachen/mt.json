@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} mgħobbi żżejjed bħalissa. Erġa' pprova fi ftit minuti oħra.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} mhux qed jirrispondi. Iċċekkja l-konnessjoni tal-internet jew erġa' pprova aktar tard.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} ta risposta mhux mistennija. Erġa' pprova aktar tard.",
+ "Sammlung als eigenes Fenster": "Kollezzjoni f'tieqa għaliha",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Il-kollezzjoni jkollha postha fit-taskbar u tibqa' miftuħa meta tnaqqas jew tagħlaq it-tieqa prinċipali. Mingħajr is-sinjal tibqa' dejjem quddiem it-tieqa prinċipali. Japplika mid-darba li jmiss li tiftaħ il-kollezzjoni.",
+ "Sammlung beim Start öffnen": "Iftaħ il-kollezzjoni fil-bidu",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Prattiku jekk l-aktar tisma' l-mużika jew tieħu ħsieb il-kollezzjoni. Jekk il-programm jibda mnaqqas ma' Windows, il-kollezzjoni ma tinfetaħx.",
+ "Hauptfenster zeigen": "Uri t-tieqa prinċipali",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Għad hemm xi ħaġa għaddejja hawn. Stenna sakemm tlesti, jew ikkanċellaha hemmhekk.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Għandek il-verżjoni {0}. Verżjonijiet ġodda jaslu permezz tal-Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Fittex ffmpeg aktar ġdid meta tiftaħ is-settings",
  "Autostart in den Windows-Einstellungen ändern": "Ibdel il-bidu awtomatiku fis-settings tal-Windows"

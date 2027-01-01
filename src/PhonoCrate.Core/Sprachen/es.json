@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} está sobrecargado en este momento. Vuelve a intentarlo en unos minutos.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} no responde. Comprueba la conexión a Internet o inténtalo más tarde.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} ha respondido de forma inesperada. Inténtalo más tarde.",
+ "Sammlung als eigenes Fenster": "Colección en su propia ventana",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "La colección tiene entonces su propio sitio en la barra de tareas y sigue abierta cuando minimizas o cierras la ventana principal. Sin la marca, siempre queda delante de la ventana principal. Se aplica la próxima vez que abras la colección.",
+ "Sammlung beim Start öffnen": "Abrir la colección al iniciar",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Práctico si sobre todo escuchas música o cuidas la colección. Si el programa se inicia minimizado con Windows, la colección no se abre.",
+ "Hauptfenster zeigen": "Mostrar la ventana principal",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Aquí todavía hay algo en marcha. Espera a que termine o cancélalo allí.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tienes la versión {0}. Las versiones nuevas llegan por Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Buscar un ffmpeg más reciente al abrir los ajustes",
  "Autostart in den Windows-Einstellungen ändern": "Cambiar el inicio automático en la configuración de Windows"

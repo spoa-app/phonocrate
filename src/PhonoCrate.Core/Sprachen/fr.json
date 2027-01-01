@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} est surchargé en ce moment. Réessaie dans quelques minutes.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} ne répond pas. Vérifie la connexion Internet ou réessaie plus tard.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} a donné une réponse inattendue. Réessaie plus tard.",
+ "Sammlung als eigenes Fenster": "Collection dans sa propre fenêtre",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "La collection a alors sa propre place dans la barre des tâches et reste ouverte quand tu réduis ou fermes la fenêtre principale. Sans la coche, elle reste toujours devant la fenêtre principale. S'applique à la prochaine ouverture de la collection.",
+ "Sammlung beim Start öffnen": "Ouvrir la collection au démarrage",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Pratique si tu écoutes surtout de la musique ou si tu entretiens la collection. Si le programme démarre réduit avec Windows, la collection ne s'ouvre pas.",
+ "Hauptfenster zeigen": "Afficher la fenêtre principale",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Quelque chose est encore en cours ici. Attends la fin ou annule-le là-bas.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tu as la version {0}. Les nouvelles versions arrivent par le Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chercher un ffmpeg plus récent à l’ouverture des paramètres",
  "Autostart in den Windows-Einstellungen ändern": "Modifier le démarrage automatique dans les paramètres Windows"

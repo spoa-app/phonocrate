@@ -9,8 +9,9 @@ using PhonoCrate.Core;
 namespace PhonoCrate.App;
 
 /// <summary>Stellt mehrfach Gespeichertes nebeneinander. Ausgewählt ist nichts, und vor dem Aufräumen fragt das Programm noch einmal.</summary>
-public sealed class DuplicateWindow : Window
+public sealed class DuplicateWindow : Window, IWorking
 {
+    public bool Working => _work != null;
     private const int Page = 30;
     private readonly MainModel _model;
     /// <summary>Nur die Fassungen dieses Albums, null zeigt alle.</summary>

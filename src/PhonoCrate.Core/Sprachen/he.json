@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "השירות {0} עמוס כרגע. נא לנסות שוב בעוד כמה דקות.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "השירות {0} אינו מגיב. נא לבדוק את החיבור לאינטרנט או לנסות שוב מאוחר יותר.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "התקבלה תשובה לא צפויה מ-{0}. נא לנסות שוב מאוחר יותר.",
+ "Sammlung als eigenes Fenster": "האוסף בחלון נפרד",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "לאוסף יש אז מקום משלו בשורת המשימות והוא נשאר פתוח כשהחלון הראשי ממוזער או נסגר. בלי הסימון הוא תמיד נמצא לפני החלון הראשי. יחול בפתיחה הבאה של האוסף.",
+ "Sammlung beim Start öffnen": "פתיחת האוסף בהפעלה",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "נוח למי שבעיקר מאזין למוזיקה או מטפל באוסף. אם התוכנה מופעלת ממוזערת עם Windows, האוסף לא נפתח.",
+ "Hauptfenster zeigen": "הצגת החלון הראשי",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "משהו עדיין פועל כאן. יש להמתין עד שיסתיים או לבטל אותו שם.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "מותקנת אצלכם גרסה {0}. גרסאות חדשות מגיעות דרך Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "לחפש ffmpeg חדש יותר בעת פתיחת ההגדרות",
  "Autostart in den Windows-Einstellungen ändern": "שינוי ההפעלה האוטומטית בהגדרות Windows"

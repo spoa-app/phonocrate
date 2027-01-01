@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} isch grad überlaschtet. Probier's bitte i es paar Minute nomal.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} git kei Antwort. Lueg bitte d Internetverbindig aa oder probier's spöter nomal.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} hät unerwartet gantwortet. Probier's bitte spöter nomal.",
+ "Sammlung als eigenes Fenster": "Sammlig als eigets Fänschter",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "D Sammlig hät dänn en eigene Platz i de Taskliischte und bliibt offe, wänn du s Hauptfänschter minimiersch oder zuemachsch. Ohni Hääggli liit si immer vor em Hauptfänschter. Gilt ab em nöchschte Ufmache vo de Sammlig.",
+ "Sammlung beim Start öffnen": "Sammlig bim Start ufmache",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktisch, wänn du meischtens Musig losisch oder d Sammlig pflägsch. Startet s Programm minimiert mit Windows, gaat d Sammlig nöd uf.",
+ "Hauptfenster zeigen": "Hauptfänschter zeige",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Da lauft no öppis. Wart, bis es fertig isch, oder brich's deet ab.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du häsch d Version {0}. Neui Versione chömed über de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Bim Uftue vo de Iistellige nach eme neuere ffmpeg sueche",
  "Autostart in den Windows-Einstellungen ändern": "Autostart i de Windows-Iistellige ändere"

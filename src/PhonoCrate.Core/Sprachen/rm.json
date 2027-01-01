@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} è actualmain surchargià. Emprova anc ina giada en intginas minutas.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} na respunda betg. Controllescha la connexiun a l'internet u emprova pli tard anc ina giada.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} ha respundì en moda nunspetgada. Emprova pli tard anc ina giada.",
+ "Sammlung als eigenes Fenster": "Collecziun en in'atgna fanestra",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "La collecziun ha lura ses agen plaz en la trav d'incumbensas e resta averta, sche ti minimeschas u serras la fanestra principala. Senza il crutschin stat ella adina davant la fanestra principala. Vala a partir da la proxima avertura da la collecziun.",
+ "Sammlung beim Start öffnen": "Avrir la collecziun a la partenza",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Pratic, sche ti taidlas per il pli musica u tgiras la collecziun. Sch'il program parta minimà cun Windows, na s'avra la collecziun betg.",
+ "Hauptfenster zeigen": "Mussar la fanestra principala",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Qua cuntinuescha anc insatge. Spetga fin ch'i è finì, u interrumpa quai là.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Ti has la versiun {0}. Novas versiuns vegnan sur il Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Tschertgar in ffmpeg pli nov cun avrir ils parameters",
  "Autostart in den Windows-Einstellungen ändern": "Midar l'autostart en ils parameters da Windows"

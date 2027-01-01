@@ -1,4 +1,4 @@
-# PhonoCrate 0.36.2
+# PhonoCrate 0.37.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -57,6 +57,8 @@ Se il programma non riesce a scrivere, per esempio perché il disco è pieno, il
 ## Raccolta
 
 Gli album sono a sinistra; l'album scelto, con copertina e tracce, è a destra, oppure sotto nelle finestre strette. Se sono selezionati più album, a destra compaiono le tracce di tutti, un album sotto l'altro. I pulsanti in basso valgono per gli album selezionati o, se selezioni tracce a destra, solo per quelle. Tutto ciò che riguarda l'intera raccolta si trova in **Altre azioni**: Importa vecchia musica, Trasferisci sul lettore, Confronta i doppioni, Aggiungi copertine mancanti, Esporta elenco. Sopra l'elenco scegli l'ordine: **Per artista**, **Per titolo dell'album** o **Per anno**.
+
+La raccolta è una finestra a sé, con un suo posto nella barra delle applicazioni. Se chiudi la finestra principale, la raccolta resta aperta e la musica continua. **Mostra la finestra principale**, tra le altre azioni, la riporta, e così anche l'inserimento di un CD o DVD. Il programma termina quando entrambe le finestre sono chiuse. Lo cambi nelle impostazioni, prima scheda, con **Raccolta in una finestra propria**. Con **Apri la raccolta all'avvio** è subito presente.
 
 Il pulsante **Raccolta** mostra tutti i CD nella cartella della raccolta. La ricerca trova anche parti di parole in titolo, artista, album, genere e anno. Più parole restringono il risultato, gli accenti non contano. Puoi anche limitare gli anni e passare da **Album** a **Singole tracce**. L'elenco **Tutti i CD** sotto la ricerca mostra che cosa manca e in quanti CD. Scegli una voce per vedere solo quelli; con **Seleziona tutto** e **Modifica** li cambi in una volta:
 

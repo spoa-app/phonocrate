@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Sobrang abala ngayon ang {0}. Subukan ulit pagkalipas ng ilang minuto.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Hindi sumasagot ang {0}. Tingnan ang koneksyon sa internet o subukan ulit mamaya.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Hindi inaasahan ang sagot ng {0}. Subukan ulit mamaya.",
+ "Sammlung als eigenes Fenster": "Koleksyon sa sariling window",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "May sariling puwesto ang koleksyon sa taskbar at nananatiling bukas kapag pinaliit o isinara mo ang pangunahing window. Kung walang tsek, lagi itong nasa harap ng pangunahing window. Magkakabisa sa susunod na pagbukas ng koleksyon.",
+ "Sammlung beim Start öffnen": "Buksan ang koleksyon sa simula",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Maginhawa kung madalas kang nakikinig ng musika o nag-aayos ng koleksyon. Kung nagsimula ang programa nang naka-minimize kasabay ng Windows, hindi bubukas ang koleksyon.",
+ "Hauptfenster zeigen": "Ipakita ang pangunahing window",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "May tumatakbo pa rito. Hintayin itong matapos, o kanselahin ito roon.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Bersyon {0} ang gamit mo. Dumarating ang mga bagong bersyon sa Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Maghanap ng mas bagong ffmpeg kapag binuksan ang mga setting",
  "Autostart in den Windows-Einstellungen ändern": "Baguhin ang awtomatikong pagsisimula sa Windows Settings"

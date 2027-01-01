@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} 目前过载。请过几分钟再试。",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} 没有响应。请检查网络连接或稍后再试。",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} 返回了意外的响应。请稍后再试。",
+ "Sammlung als eigenes Fenster": "收藏使用独立窗口",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "收藏在任务栏上有自己的位置，最小化或关闭主窗口时仍保持打开。不勾选时，它始终位于主窗口前面。下次打开收藏时生效。",
+ "Sammlung beim Start öffnen": "启动时打开收藏",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "如果您主要听音乐或整理收藏，这很方便。如果程序随 Windows 最小化启动，则不会打开收藏。",
+ "Hauptfenster zeigen": "显示主窗口",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "这里还有任务在运行。请等待完成，或在那里取消。",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "你的版本是 {0}。新版本通过 Microsoft Store 提供。",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "打开设置时查找更新的 ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "在 Windows 设置中更改自动启动"

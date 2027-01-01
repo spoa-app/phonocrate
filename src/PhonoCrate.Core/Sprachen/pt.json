@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} está sobrecarregado neste momento. Tenta novamente dentro de alguns minutos.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} não responde. Verifica a ligação à Internet ou tenta mais tarde.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} respondeu de forma inesperada. Tenta novamente mais tarde.",
+ "Sammlung als eigenes Fenster": "Coleção numa janela própria",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "A coleção tem então o seu próprio lugar na barra de tarefas e continua aberta quando minimizas ou fechas a janela principal. Sem o visto, fica sempre à frente da janela principal. Aplica-se da próxima vez que abrires a coleção.",
+ "Sammlung beim Start öffnen": "Abrir a coleção ao iniciar",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Prático se sobretudo ouves música ou cuidas da coleção. Se o programa iniciar minimizado com o Windows, a coleção não abre.",
+ "Hauptfenster zeigen": "Mostrar a janela principal",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Aqui ainda há algo em curso. Espera que termine ou cancela-o lá.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tens a versão {0}. As novas versões chegam pela Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Procurar um ffmpeg mais recente ao abrir as definições",
  "Autostart in den Windows-Einstellungen ändern": "Alterar o arranque automático nas definições do Windows"

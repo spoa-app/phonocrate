@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} pašlaik ir pārslogots. Mēģini vēlreiz pēc dažām minūtēm.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} neatbild. Pārbaudi interneta savienojumu vai mēģini vēlāk.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} atbildēja negaidīti. Mēģini vēlreiz vēlāk.",
+ "Sammlung als eigenes Fenster": "Kolekcija atsevišķā logā",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Tad kolekcijai ir sava vieta uzdevumjoslā, un tā paliek atvērta, kad minimizē vai aizver galveno logu. Bez ķeksīša tā vienmēr ir galvenā loga priekšā. Stāsies spēkā, nākamreiz atverot kolekciju.",
+ "Sammlung beim Start öffnen": "Atvērt kolekciju palaižot",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Ērti, ja galvenokārt klausies mūziku vai kārto kolekciju. Ja programma startē minimizēta kopā ar Windows, kolekcija netiek atvērta.",
+ "Hauptfenster zeigen": "Rādīt galveno logu",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Šeit vēl kaut kas darbojas. Pagaidi, līdz tas beidzas, vai pārtrauc to tur.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tev ir versija {0}. Jaunas versijas nāk caur Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Atverot iestatījumus, meklēt jaunāku ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Mainīt automātisko palaišanu Windows iestatījumos"

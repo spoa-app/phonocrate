@@ -1156,6 +1156,12 @@
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Storitev {0} je trenutno preobremenjena. Poskusi znova čez nekaj minut.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Storitev {0} se ne odziva. Preveri internetno povezavo ali poskusi pozneje.",
  "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Storitev {0} je odgovorila nepričakovano. Poskusi znova pozneje.",
+ "Sammlung als eigenes Fenster": "Zbirka v svojem oknu",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Zbirka ima potem svoje mesto v opravilni vrstici in ostane odprta, ko pomanjšaš ali zapreš glavno okno. Brez kljukice je vedno pred glavnim oknom. Velja od naslednjega odpiranja zbirke.",
+ "Sammlung beim Start öffnen": "Odpri zbirko ob zagonu",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Priročno, če večinoma poslušaš glasbo ali urejaš zbirko. Če se program zažene pomanjšan z Windows, se zbirka ne odpre.",
+ "Hauptfenster zeigen": "Pokaži glavno okno",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Tu še nekaj teče. Počakaj, da se konča, ali pa to tam prekliči.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Imaš različico {0}. Nove različice prihajajo prek trgovine Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Ob odpiranju nastavitev poišči novejši ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Spremeni samodejni zagon v nastavitvah sistema Windows"

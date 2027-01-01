@@ -109,8 +109,12 @@ public sealed class App : Application
             Startup.Step("Hauptfenster anlegen");
             desktop.MainWindow = new MainWindow();
             Startup.Step("Hauptfenster anzeigen");
+            var first = true;
             desktop.MainWindow.Opened += async (_, _) =>
             {
+                // Das Hauptfenster kann zugehen und wiederkommen, solange die Sammlung offen ist.
+                if (!first) return;
+                first = false;
                 Startup.Step("Fenster zeichnen");
                 // Offen ist es erst, wenn das erste Bild fertig ist.
                 await ElementComposition.GetElementVisual(desktop.MainWindow)!.Compositor.RequestCompositionBatchCommitAsync().Rendered;
