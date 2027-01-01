@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Lag {0}: Drifið hefur ekki komist áfram í {1} sekúndur. Diskurinn er illlæsilegur hér.",
  "abgebrochen": "hætt við",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Drifið svarar ekki enn. Opnaðu drifið með hnappinum á því.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Hætt við. Ekkert lag var vistað."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Hætt við. Ekkert lag var vistað.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Sýna síðasta lesna geisladisk þar til nýr er settur í",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Síðasti lesni geisladiskur, ekki lengur í drifinu"
 }

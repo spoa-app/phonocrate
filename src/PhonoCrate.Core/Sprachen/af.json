@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Snit {0}: Die aandrywer kom al {1} sekondes nie verder nie. Die CD is hier moeilik leesbaar.",
  "abgebrochen": "gekanselleer",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Die aandrywer antwoord nog nie. Werp die CD met die knoppie op die aandrywer uit.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Gekanselleer. Geen snit is gestoor nie."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Gekanselleer. Geen snit is gestoor nie.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Wys die laaste geleesde CD totdat 'n nuwe een ingesit word",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Laaste geleesde CD, nie meer in die aandrywer nie"
 }

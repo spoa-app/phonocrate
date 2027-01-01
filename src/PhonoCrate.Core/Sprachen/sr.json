@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Нумера {0}: Уређај већ {1} секунди не напредује. CD се овде тешко чита.",
  "abgebrochen": "прекинуто",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Уређај још не одговара. Избаци CD дугметом на уређају.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Прекинуто. Ниједна нумера није сачувана."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Прекинуто. Ниједна нумера није сачувана.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Приказуј последњи прочитани CD док се не убаци нови",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Последњи прочитани CD, више није у уређају"
 }

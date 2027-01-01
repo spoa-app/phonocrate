@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Traccia {0}: l'unità è ferma da {1} secondi. Il CD è difficile da leggere in questo punto.",
  "abgebrochen": "annullato",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "L'unità non risponde ancora. Espelli il CD con il tasto sull'unità.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Annullato. Nessuna traccia è stata salvata."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Annullato. Nessuna traccia è stata salvata.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Mostra l’ultimo CD letto finché non ne viene inserito uno nuovo",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Ultimo CD letto, non più nell’unità"
 }

@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Traċċa {0}: Id-drajv ilu {1} sekondi ma jimxix 'il quddiem. Is-CD diffiċli jinqara hawn.",
  "abgebrochen": "ikkanċellat",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Id-drajv għadu mhux qed jirrispondi. Oħroġ is-CD bil-buttuna fuq id-drajv.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Ikkanċellat. L-ebda traċċa ma ġiet issejvjata."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Ikkanċellat. L-ebda traċċa ma ġiet issejvjata.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Uri l-aħħar CD moqri sakemm jiddaħħal wieħed ġdid",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "L-aħħar CD moqri, m'għadux fid-drajv"
 }

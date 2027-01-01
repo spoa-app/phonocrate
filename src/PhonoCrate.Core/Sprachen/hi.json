@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "ट्रैक {0}: ड्राइव {1} सेकंड से आगे नहीं बढ़ रही। CD को यहाँ पढ़ना कठिन है।",
  "abgebrochen": "रद्द",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "ड्राइव अभी उत्तर नहीं दे रही। ड्राइव के बटन से CD बाहर निकालें।",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "रद्द किया गया। कोई ट्रैक सहेजा नहीं गया।"
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "रद्द किया गया। कोई ट्रैक सहेजा नहीं गया।",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "नई CD डालने तक पिछली पढ़ी गई CD दिखाएँ",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "पिछली पढ़ी गई CD, अब ड्राइव में नहीं है"
 }

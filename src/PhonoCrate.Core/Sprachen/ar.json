@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "المقطع {0}: لا يتقدم محرك الأقراص منذ {1} ثانية. القراءة صعبة في هذا الموضع.",
  "abgebrochen": "أُلغي",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "محرك الأقراص لا يستجيب بعد. أخرج القرص بالزر الموجود على المحرك.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "أُلغيت العملية. لم يُحفظ أي مقطع."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "أُلغيت العملية. لم يُحفظ أي مقطع.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "عرض آخر قرص تمت قراءته حتى إدخال قرص جديد",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "آخر قرص تمت قراءته، لم يعد في محرك الأقراص"
 }

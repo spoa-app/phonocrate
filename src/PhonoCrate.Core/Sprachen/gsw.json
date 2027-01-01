@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Titel {0}: S Laufwerk chunt sit {1} Sekunde nöd wiiter. D CD isch da schwär läsbar.",
  "abgebrochen": "abbroche",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "S Laufwerk antwortet nonig. Wirf d CD mit de Taschte am Laufwerk us.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Abbroche. Es isch kein Titel gspicheret worde."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Abbroche. Es isch kein Titel gspicheret worde.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Di zletscht gläseni CD aazeige, bis e neui iigleit wird",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Zletscht gläseni CD, nüme im Laufwerk"
 }

@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Kappale {0}: Asema ei ole edennyt {1} sekuntiin. CD on tästä kohdasta vaikealukuinen.",
  "abgebrochen": "peruutettu",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Asema ei vastaa vielä. Poista CD aseman painikkeella.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Peruutettu. Yhtään kappaletta ei tallennettu."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Peruutettu. Yhtään kappaletta ei tallennettu.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Näytä viimeksi luettu CD, kunnes uusi asetetaan",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Viimeksi luettu CD, ei enää asemassa"
 }

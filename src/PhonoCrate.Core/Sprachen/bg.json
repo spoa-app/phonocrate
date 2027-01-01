@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Песен {0}: Устройството не напредва от {1} секунди. Дискът се чете трудно на това място.",
  "abgebrochen": "прекъснато",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Устройството още не отговаря. Извади диска с бутона на устройството.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Прекъснато. Не е запазена нито една песен."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Прекъснато. Не е запазена нито една песен.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Показвай последно прочетения диск, докато се постави нов",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Последно прочетен диск, вече не е в устройството"
 }

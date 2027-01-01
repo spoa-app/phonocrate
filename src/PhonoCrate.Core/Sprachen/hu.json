@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "{0}. szám: A meghajtó {1} másodperce nem halad. A CD itt nehezen olvasható.",
  "abgebrochen": "megszakítva",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "A meghajtó még nem válaszol. Add ki a CD-t a meghajtó gombjával.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Megszakítva. Egyetlen szám sem lett mentve."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Megszakítva. Egyetlen szám sem lett mentve.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Az utoljára beolvasott CD megjelenítése, amíg új nem kerül be",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Utoljára beolvasott CD, már nincs a meghajtóban"
 }

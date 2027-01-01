@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Трек {0}: привод не продвигается уже {1} сек. Диск здесь плохо читается.",
  "abgebrochen": "отменено",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Привод пока не отвечает. Извлеките диск кнопкой на приводе.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Отменено. Ни один трек не сохранён."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Отменено. Ни один трек не сохранён.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Показывать последний прочитанный CD, пока не вставлен новый",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Последний прочитанный CD, его уже нет в дисководе"
 }

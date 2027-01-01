@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Spor {0}: Stasjonen har ikke kommet videre på {1} sekunder. CD-en er vanskelig å lese her.",
  "abgebrochen": "avbrutt",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Stasjonen svarer ikke ennå. Løs ut CD-en med knappen på stasjonen.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Avbrutt. Ingen spor ble lagret."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Avbrutt. Ingen spor ble lagret.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Vis den sist leste CD-en til en ny settes inn",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Sist leste CD, ikke lenger i stasjonen"
 }

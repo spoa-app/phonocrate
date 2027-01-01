@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Trac {0}: Nid yw'r gyriant wedi symud ymlaen ers {1} eiliad. Mae'r CD yn anodd ei ddarllen yma.",
  "abgebrochen": "canslwyd",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Nid yw'r gyriant yn ymateb eto. Taflu'r CD allan â'r botwm ar y gyriant.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Canslwyd. Ni chadwyd unrhyw drac."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Canslwyd. Ni chadwyd unrhyw drac.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Dangos y CD diwethaf a ddarllenwyd nes rhoi un newydd i mewn",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "CD diwethaf a ddarllenwyd, ddim yn y gyriant mwyach"
 }

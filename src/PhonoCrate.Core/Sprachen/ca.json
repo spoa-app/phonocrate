@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Pista {0}: la unitat fa {1} segons que no avança. El CD es llegeix malament en aquest punt.",
  "abgebrochen": "cancel·lat",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "La unitat encara no respon. Expulsa el CD amb el botó de la unitat.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Cancel·lat. No s'ha desat cap pista."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Cancel·lat. No s'ha desat cap pista.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Mostra l'últim CD llegit fins que se n'insereixi un de nou",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Últim CD llegit, ja no és a la unitat"
 }

@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Faixa {0}: a unidade não avança há {1} segundos. O CD é difícil de ler neste ponto.",
  "abgebrochen": "cancelado",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "A unidade ainda não responde. Ejeta o CD com o botão da unidade.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Cancelado. Nenhuma faixa foi guardada."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Cancelado. Nenhuma faixa foi guardada.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Mostrar o último CD lido até ser inserido um novo",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Último CD lido, já não está na unidade"
 }

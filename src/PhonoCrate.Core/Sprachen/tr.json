@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Parça {0}: Sürücü {1} saniyedir ilerlemiyor. CD burada zor okunuyor.",
  "abgebrochen": "iptal edildi",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Sürücü henüz yanıt vermiyor. CD'yi sürücüdeki düğmeyle çıkar.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "İptal edildi. Hiçbir parça kaydedilmedi."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "İptal edildi. Hiçbir parça kaydedilmedi.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Yeni bir CD takılana kadar son okunan CD'yi göster",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Son okunan CD, artık sürücüde değil"
 }

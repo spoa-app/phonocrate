@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Piesa {0}: unitatea nu avansează de {1} secunde. CD-ul se citește greu aici.",
  "abgebrochen": "anulat",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Unitatea încă nu răspunde. Scoate CD-ul cu butonul de pe unitate.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Anulat. Nu a fost salvată nicio piesă."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Anulat. Nu a fost salvată nicio piesă.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Arată ultimul CD citit până la introducerea unuia nou",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Ultimul CD citit, nu mai este în unitate"
 }

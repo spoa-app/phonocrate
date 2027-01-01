@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Bài {0}: Ổ đĩa không tiến triển đã {1} giây. CD khó đọc ở đoạn này.",
  "abgebrochen": "đã hủy",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Ổ đĩa vẫn chưa phản hồi. Hãy đẩy CD ra bằng nút trên ổ đĩa.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Đã hủy. Không có bài nào được lưu."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Đã hủy. Không có bài nào được lưu.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Hiện đĩa CD đọc gần nhất cho đến khi đưa đĩa mới vào",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Đĩa CD đọc gần nhất, không còn trong ổ đĩa"
 }

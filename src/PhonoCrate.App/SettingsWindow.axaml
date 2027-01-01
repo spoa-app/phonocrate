@@ -120,6 +120,7 @@
           <CheckBox a:Help.Text="{d:T 'Stimmt das Ergebnis mit dem anderer Leute überein, ist die Kopie so gut wie sicher fehlerfrei.'}" Content="{d:T 'Prüfsummen mit den Kopien anderer vergleichen (CUETools-Datenbank)'}" IsChecked="{Binding CompareChecksums}" />
           <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding CompareChecksums}"><TextBlock Text="{d:T 'Prüfsummen-Server'}" Classes="label" /><TextBox Text="{Binding ChecksumServer}" /></Grid>
           <CheckBox Content="{d:T 'Danach auswerfen'}" IsChecked="{Binding EjectWhenDone}" />
+          <CheckBox Content="{d:T 'Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird'}" IsChecked="{Binding KeepLastDisc}" />
           <CheckBox Content="{d:T 'Ton bei Rückfragen und am Ende'}" IsChecked="{Binding PlaySound}" />
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Laufwerk, leer für alle'}" Classes="label" /><TextBox Text="{Binding Drive}" PlaceholderText="D:" /></Grid>
           <Grid a:Help.Text="{d:T 'Sicher dauert länger, findet aber Lesefehler, die du sonst erst beim Hören bemerkst.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Lesemodus'}" Classes="label" />

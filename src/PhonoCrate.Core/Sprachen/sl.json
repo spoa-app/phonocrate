@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Skladba {0}: Pogon že {1} sekund ne napreduje. CD je tukaj težko berljiv.",
  "abgebrochen": "preklicano",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Pogon se še ne odziva. Izvrzi CD z gumbom na pogonu.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Preklicano. Nobena skladba ni bila shranjena."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Preklicano. Nobena skladba ni bila shranjena.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Prikazuj zadnji prebrani CD, dokler ni vstavljen nov",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Zadnji prebrani CD, ni več v pogonu"
 }

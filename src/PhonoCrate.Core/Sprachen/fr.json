@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Titre {0} : le lecteur n'avance plus depuis {1} secondes. Le CD est difficile à lire ici.",
  "abgebrochen": "annulé",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Le lecteur ne répond pas encore. Éjecte le CD avec le bouton du lecteur.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Annulé. Aucun titre n'a été enregistré."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Annulé. Aucun titre n'a été enregistré.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Afficher le dernier CD lu jusqu’à l’insertion d’un nouveau",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Dernier CD lu, n’est plus dans le lecteur"
 }

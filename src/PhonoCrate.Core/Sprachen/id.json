@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Judul {0}: Drive tidak maju selama {1} detik. CD sulit dibaca di bagian ini.",
  "abgebrochen": "dibatalkan",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Drive belum menjawab. Keluarkan CD dengan tombol pada drive.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Dibatalkan. Tidak ada judul yang disimpan."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Dibatalkan. Tidak ada judul yang disimpan.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Tampilkan CD terakhir yang dibaca sampai CD baru dimasukkan",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "CD terakhir yang dibaca, sudah tidak ada di drive"
 }

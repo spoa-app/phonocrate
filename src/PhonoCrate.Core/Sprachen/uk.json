@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Композиція {0}: привід не просувається вже {1} с. Диск тут погано читається.",
  "abgebrochen": "скасовано",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Привід ще не відповідає. Висунь диск кнопкою на приводі.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Скасовано. Жодної композиції не збережено."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Скасовано. Жодної композиції не збережено.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Показувати останній прочитаний CD, доки не вставлено новий",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Останній прочитаний CD, його вже немає в дисководі"
 }

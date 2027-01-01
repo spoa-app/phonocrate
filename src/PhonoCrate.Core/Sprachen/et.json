@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Lugu {0}: Seade pole {1} sekundit edasi jõudnud. CD on siin raskesti loetav.",
  "abgebrochen": "katkestatud",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Seade ei vasta veel. Väljasta CD seadme nupust.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Katkestatud. Ühtegi lugu ei salvestatud."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Katkestatud. Ühtegi lugu ei salvestatud.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Näita viimati loetud CD-d, kuni sisestatakse uus",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Viimati loetud CD, pole enam seadmes"
 }

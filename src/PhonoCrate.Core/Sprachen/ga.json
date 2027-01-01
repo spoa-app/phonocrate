@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Rian {0}: Níl an tiomántán ag dul ar aghaidh le {1} soicind. Tá an CD deacair a léamh anseo.",
  "abgebrochen": "cealaithe",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Níl an tiomántán ag freagairt fós. Díchuir an CD leis an gcnaipe ar an tiomántán.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Cealaithe. Níor sábháladh aon rian."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Cealaithe. Níor sábháladh aon rian.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Taispeáin an CD deireanach a léadh go dtí go gcuirtear ceann nua isteach",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "An CD deireanach a léadh, níl sé sa tiomántán a thuilleadh"
 }

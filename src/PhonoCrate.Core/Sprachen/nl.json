@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Nummer {0}: Het station komt al {1} seconden niet verder. De cd is hier slecht leesbaar.",
  "abgebrochen": "geannuleerd",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Het station reageert nog niet. Werp de cd uit met de knop op het station.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Geannuleerd. Er is geen nummer opgeslagen."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Geannuleerd. Er is geen nummer opgeslagen.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Laatst gelezen cd tonen tot er een nieuwe wordt geplaatst",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Laatst gelezen cd, niet meer in het station"
 }

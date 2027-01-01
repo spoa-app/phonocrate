@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Kënga {0}: Njësia nuk ecën përpara prej {1} sekondash. CD-ja lexohet me vështirësi këtu.",
  "abgebrochen": "u anulua",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Njësia ende nuk përgjigjet. Nxirre CD-në me butonin e njësisë.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "U anulua. Asnjë këngë nuk u ruajt."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "U anulua. Asnjë këngë nuk u ruajt.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Shfaq CD-në e fundit të lexuar derisa të futet një e re",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "CD-ja e fundit e lexuar, nuk është më në njësi"
 }

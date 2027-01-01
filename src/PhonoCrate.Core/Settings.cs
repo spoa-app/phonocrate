@@ -150,6 +150,8 @@ public sealed class Settings
     public bool BatchMode { get; set; }
     public bool PlaySound { get; set; } = true;
     public bool EjectWhenDone { get; set; } = true;
+    /// <summary>Die zuletzt gelesene CD bleibt nach dem Auswerfen zu sehen, bis eine neue eingelegt wird.</summary>
+    public bool KeepLastDisc { get; set; } = true;
     public ReadMode ReadMode { get; set; } = ReadMode.Secure;
     public int ReadRetries { get; set; } = 10;
     public int ReadOffsetSamples { get; set; }

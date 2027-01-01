@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Titel {0}: L'unitad na va betg vinavant dapi {1} secundas. Il CD è grev da leger qua.",
  "abgebrochen": "interrut",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "L'unitad na respunda anc betg. Bitta ora il CD cun il buttun vi da l'unitad.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Interrut. Nagin titel n'è vegnì memorisà."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Interrut. Nagin titel n'è vegnì memorisà.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Mussar l'ultim CD legì fin ch'in nov vegn mess en",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Ultim CD legì, betg pli en il lectur"
 }

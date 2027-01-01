@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Titel {0}: D'Lafwierk kënnt zanter {1} Sekonnen net weider. D'CD ass hei schwéier liesbar.",
  "abgebrochen": "ofgebrach",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "D'Lafwierk äntwert nach net. Werf d'CD mat der Tast um Lafwierk aus.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Ofgebrach. Et gouf keen Titel gespäichert."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Ofgebrach. Et gouf keen Titel gespäichert.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Déi lescht geliesen CD weisen, bis eng nei ageluecht gëtt",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Lescht geliesen CD, net méi am Lafwierk"
 }

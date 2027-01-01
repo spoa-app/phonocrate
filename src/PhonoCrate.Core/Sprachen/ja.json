@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "曲 {0}：ドライブが {1} 秒間進んでいません。この部分は読み取りにくくなっています。",
  "abgebrochen": "中止",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "ドライブがまだ応答しません。ドライブのボタンで CD を取り出してください。",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "中止しました。保存された曲はありません。"
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "中止しました。保存された曲はありません。",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "新しい CD を入れるまで、最後に読み取った CD を表示する",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "最後に読み取った CD（ドライブにはもうありません）"
 }

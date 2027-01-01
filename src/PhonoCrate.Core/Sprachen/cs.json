@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Skladba {0}: Jednotka se už {1} sekund nehýbe z místa. CD je tu špatně čitelné.",
  "abgebrochen": "zrušeno",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Jednotka zatím neodpovídá. Vysuň CD tlačítkem na jednotce.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Zrušeno. Žádná skladba nebyla uložena."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Zrušeno. Žádná skladba nebyla uložena.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Zobrazovat naposledy načtené CD, dokud nevložíš nové",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Naposledy načtené CD, už není v mechanice"
 }

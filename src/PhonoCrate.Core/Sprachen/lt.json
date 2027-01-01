@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Daina {0}: įrenginys nepajuda jau {1} sek. Diskas čia sunkiai skaitomas.",
  "abgebrochen": "nutraukta",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Įrenginys dar neatsako. Išstumk diską įrenginio mygtuku.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Nutraukta. Neišsaugota nė viena daina."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Nutraukta. Neišsaugota nė viena daina.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Rodyti paskutinį nuskaitytą CD, kol bus įdėtas naujas",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Paskutinis nuskaitytas CD, įrenginyje jo nebėra"
 }

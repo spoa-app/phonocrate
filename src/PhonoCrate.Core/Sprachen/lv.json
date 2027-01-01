@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Dziesma {0}: diskdzinis jau {1} sekundes netiek uz priekšu. CD šeit ir grūti nolasāms.",
  "abgebrochen": "pārtraukts",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Diskdzinis vēl neatbild. Izstum CD ar diskdziņa pogu.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Pārtraukts. Neviena dziesma nav saglabāta."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Pārtraukts. Neviena dziesma nav saglabāta.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Rādīt pēdējo nolasīto CD, līdz tiek ievietots jauns",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Pēdējais nolasītais CD, vairs nav diskdzinī"
 }

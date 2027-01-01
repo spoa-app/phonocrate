@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Κομμάτι {0}: Η μονάδα δεν προχωρά εδώ και {1} δευτερόλεπτα. Το CD διαβάζεται δύσκολα εδώ.",
  "abgebrochen": "ακυρώθηκε",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Η μονάδα δεν απαντά ακόμη. Βγάλε το CD με το κουμπί της μονάδας.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Ακυρώθηκε. Δεν αποθηκεύτηκε κανένα κομμάτι."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Ακυρώθηκε. Δεν αποθηκεύτηκε κανένα κομμάτι.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Εμφάνιση του τελευταίου CD που διαβάστηκε μέχρι να μπει νέο",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Τελευταίο CD που διαβάστηκε, δεν είναι πια στη μονάδα"
 }

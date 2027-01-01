@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.1
+# PhonoCrate 0.37.2
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -34,7 +34,7 @@ The demo saves real files in the folder for ripped CDs and uses invented track d
 
 ## What happens when you insert a CD
 
-- **Clear match:** The program loads track data and cover, saves everything and ejects the CD. Then you can insert the next one.
+- **Clear match:** The program loads track data and cover, saves everything and ejects the CD. Then you can insert the next one. After ejecting, the last CD read stays on screen with cover, track list and result until you insert a new one. To turn this off: Settings, **Drive**.
 - **No match, or no certain one:** Nothing is saved. The program plays a sound instead. Enter artist and/or album and press Enter. If an album is found that fits in number and length of tracks, the rest runs automatically. Otherwise choose the right edition from the list and click **Save**.
 - **Not found anywhere:** Enter the titles by hand and click **Save**.
 - **Read errors:** The CD stays in the drive, and the affected track is marked in the track list and in the log. The album then appears in the **To complete** list. If the drive is stuck on a track for five minutes in total, reading goes on with the next one. **Eject** also works while reading and cancels it.

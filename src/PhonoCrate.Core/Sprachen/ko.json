@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "{0}번 곡: 드라이브가 {1}초째 진행하지 못하고 있습니다. 이 부분은 읽기 어렵습니다.",
  "abgebrochen": "취소됨",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "드라이브가 아직 응답하지 않습니다. 드라이브의 버튼으로 CD를 꺼내 주세요.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "취소했습니다. 저장된 곡이 없습니다."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "취소했습니다. 저장된 곡이 없습니다.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "새 CD를 넣을 때까지 마지막으로 읽은 CD 표시",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "마지막으로 읽은 CD, 더 이상 드라이브에 없음"
 }

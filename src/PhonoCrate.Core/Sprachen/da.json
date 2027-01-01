@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Nummer {0}: Drevet er ikke kommet videre i {1} sekunder. CD'en er svær at læse her.",
  "abgebrochen": "annulleret",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Drevet svarer ikke endnu. Skub CD'en ud med knappen på drevet.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Annulleret. Ingen numre blev gemt."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Annulleret. Ingen numre blev gemt.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Vis den senest læste cd, indtil en ny sættes i",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Senest læste cd, ikke længere i drevet"
 }

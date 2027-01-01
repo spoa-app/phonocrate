@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Utwór {0}: Napęd od {1} sekund nie posuwa się dalej. Płyta jest tu trudna do odczytania.",
  "abgebrochen": "anulowano",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Napęd jeszcze nie odpowiada. Wysuń płytę przyciskiem na napędzie.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Anulowano. Nie zapisano żadnego utworu."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Anulowano. Nie zapisano żadnego utworu.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Pokazuj ostatnio odczytaną płytę CD do włożenia nowej",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Ostatnio odczytana płyta CD, nie ma jej już w napędzie"
 }

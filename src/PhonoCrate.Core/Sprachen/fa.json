@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "عنوان {0}: درایو {1} ثانیه است که جلو نمی‌رود. سی‌دی در اینجا سخت خوانده می‌شود.",
  "abgebrochen": "لغو شد",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "درایو هنوز پاسخ نمی‌دهد. سی‌دی را با دکمهٔ روی درایو بیرون بیاورید.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "لغو شد. هیچ عنوانی ذخیره نشد."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "لغو شد. هیچ عنوانی ذخیره نشد.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "نمایش آخرین سی‌دی خوانده‌شده تا گذاشتن سی‌دی جدید",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "آخرین سی‌دی خوانده‌شده، دیگر در درایو نیست"
 }

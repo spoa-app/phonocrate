@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Pamagat {0}: {1} segundo nang hindi umuusad ang drive. Mahirap basahin ang CD dito.",
  "abgebrochen": "kinansela",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Hindi pa sumasagot ang drive. Ilabas ang CD gamit ang buton sa drive.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Kinansela. Walang na-save na pamagat."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Kinansela. Walang na-save na pamagat.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Ipakita ang huling nabasang CD hanggang may ipasok na bago",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Huling nabasang CD, wala na sa drive"
 }

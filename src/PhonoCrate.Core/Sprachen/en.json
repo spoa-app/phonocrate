@@ -1167,5 +1167,7 @@
  "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Track {0}: The drive has been stuck for {1} seconds. The CD is hard to read here.",
  "abgebrochen": "canceled",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "The drive is not responding yet. Eject the CD with the button on the drive.",
- "Abgebrochen. Es wurde kein Titel gespeichert.": "Canceled. No track was saved."
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Canceled. No track was saved.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Show the last CD read until a new one is inserted",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Last CD read, no longer in the drive"
 }
