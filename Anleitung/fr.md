@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.2
+# PhonoCrate 0.38.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -276,6 +276,21 @@ Met à jour un lecteur doté de sa propre mémoire, par exemple le Bluesound Vau
 6. **Transférer vers le lecteur**, puis lance « Reindex music collection » dans l'application BluOS.
 
 Tu trouves le Vault dans l'Explorateur sous « Réseau » ou par son adresse IP, par exemple `\\192.168.1.50`. Si Windows demande une identification, connecte-toi en tant qu'invité (Guest). Selon le fabricant, la musique se trouve dans le dossier `Shared` ou `Music`.
+
+## Créer des MP3 à partir de FLAC
+
+Sélectionne des albums ou des titres dans la collection et clique en bas sur **Créer des MP3**. Les fichiers MP3 sont placés avec tags et pochette à côté des fichiers FLAC, qui restent inchangés. La qualité se règle sous **Réglages**, **Sortie**. Ce qui existe déjà en MP3 est ignoré. Les FLAC d’une résolution supérieure à celle d’un CD nécessitent ffmpeg.
+
+## Musique pour clé, carte mémoire, lecteur MP3 ou téléphone
+
+**Vers clé ou téléphone** copie la musique sélectionnée, le résultat de la recherche, une liste de lecture ou toute la collection.
+
+- **Format :** En MP3, tous les appareils la lisent. Les MP3 existants sont copiés, tout le reste est converti. Sinon, les fichiers sont copiés tels quels.
+- **La fois suivante**, le programme ne copie que ce qui est nouveau ou modifié. Il n’efface rien sur la destination et laisse tranquilles les fichiers qui ne viennent pas de lui. Il y note ce qu’il a copié dans `phonocrate-export.json`.
+- **Android :** Si Windows n’affiche pas de lettre de lecteur pour le téléphone, choisis un dossier sur le PC, puis fais-le glisser dans l’Explorateur vers le dossier « Music » du téléphone.
+- **iPhone et iPod :** Ils n’acceptent la musique que par les programmes d’Apple. Copie la musique en MP3 dans un dossier du PC et ajoutes-y ce dossier. iTunes ne connaît pas le FLAC.
+
+Éjecte la clé ou la carte dans Windows avant de la retirer. **Transférer vers le lecteur** est autre chose : cela garde un appareil comme le Bluesound Vault à jour avec toute la collection.
 
 ## Retaguer plus tard
 

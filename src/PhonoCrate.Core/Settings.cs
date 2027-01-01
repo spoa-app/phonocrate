@@ -125,6 +125,12 @@ public sealed class Settings
     /// <summary>Beim Angleichen auch Dateien und Ordner nach dem Muster umbenennen.</summary>
     public bool SpellingRename { get; set; }
 
+    // Auf Stick oder Gerät kopieren
+    /// <summary>Dorthin ging zuletzt Musik für unterwegs.</summary>
+    public string DeviceFolder { get; set; } = "";
+    /// <summary>Alles als MP3, sonst so, wie es in der Sammlung liegt.</summary>
+    public bool DeviceMp3 { get; set; } = true;
+
     // Doppelte in der Sammlung
     /// <summary>Auch Lieder als doppelt zeigen, die auf mehreren Alben liegen, etwa auf einem Best-of.</summary>
     public bool DuplicateSongs { get; set; }

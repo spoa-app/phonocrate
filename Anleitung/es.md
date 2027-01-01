@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.2
+# PhonoCrate 0.38.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -276,6 +276,21 @@ Pone al día un reproductor con memoria propia, por ejemplo el Bluesound Vault, 
 6. **Transferir al reproductor** y después inicia «Reindex music collection» en la aplicación BluOS.
 
 Encuentras el Vault en el Explorador en «Red» o por su dirección IP, por ejemplo `\\192.168.1.50`. Si Windows pide iniciar sesión, entra como invitado (Guest). Según el fabricante, la música está en la carpeta `Shared` o `Music`.
+
+## Crear MP3 a partir de FLAC
+
+Marca álbumes o pistas en la colección y haz clic abajo en **Crear MP3**. Los archivos MP3 se guardan con etiquetas y carátula junto a los FLAC, que no cambian. La calidad se ajusta en **Ajustes**, **Salida**. Lo que ya existe como MP3 se omite. Los FLAC con más resolución que un CD necesitan ffmpeg.
+
+## Música para memoria USB, tarjeta, reproductor MP3 o móvil
+
+**A memoria USB o móvil** copia la música marcada, el resultado de la búsqueda, una lista de reproducción o toda la colección.
+
+- **Formato:** Como MP3 funciona en cualquier aparato. Los MP3 existentes se copian, todo lo demás se convierte. Si no, los archivos se copian tal como están.
+- **La próxima vez** el programa solo copia lo nuevo o modificado. En el destino no borra nada y no toca los archivos que no son suyos. Lo que ha copiado lo anota allí en `phonocrate-export.json`.
+- **Android:** Si Windows no muestra una letra de unidad para el móvil, elige una carpeta del PC y arrástrala después en el Explorador a la carpeta «Music» del móvil.
+- **iPhone y iPod:** Solo aceptan música con los programas de Apple. Copia la música como MP3 a una carpeta del PC y añade allí esa carpeta. iTunes no admite FLAC.
+
+Expulsa la memoria o la tarjeta en Windows antes de quitarla. **Transferir al reproductor** es otra cosa: mantiene un aparato como el Bluesound Vault al día con toda la colección.
 
 ## Reetiquetar más tarde
 

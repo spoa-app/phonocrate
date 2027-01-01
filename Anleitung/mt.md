@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.2
+# PhonoCrate 0.38.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -276,6 +276,21 @@ Iġib plejer bil-memorja tiegħu, pereżempju l-Bluesound Vault, fl-istess stat 
 6. **Ittrasferixxi għall-plejer**, u mbagħad ibda “Reindex music collection” fl-app BluOS.
 
 Issib il-Vault fl-Explorer taħt “Network” jew bl-indirizz IP tiegħu, pereżempju `\\192.168.1.50`. Jekk Windows jitolbok tidħol, idħol bħala Guest. Skont il-manifattur, il-mużika tinsab fil-fowlder `Shared` jew `Music`.
+
+## Oħloq MP3 minn FLAC
+
+Immarka albums jew traċċi fil-kollezzjoni u kklikkja **Oħloq MP3** isfel. Il-fajls MP3 jitpoġġew bit-tags u l-qoxra ħdejn il-fajls FLAC, li jibqgħu l-istess. Il-kwalità tissettjaha minn **Issettjar**, **Output**. Dak li diġà jeżisti bħala MP3 jinqabeż. FLAC b'riżoluzzjoni ogħla minn ta' CD jeħtieġ ffmpeg għal dan.
+
+## Mużika għal stick, kard tal-memorja, plejer MP3 jew mowbajl
+
+**Għal stick jew mowbajl** jikkopja l-mużika mmarkata, ir-riżultat tat-tfittxija, playlist jew il-kollezzjoni kollha.
+
+- **Format:** Bħala MP3 tindaqq fuq kull apparat. L-MP3 eżistenti jiġu kkupjati, il-bqija kollha jiġi kkonvertit. Inkella l-fajls jiġu kkupjati kif inhuma.
+- **Id-darba li jmiss** il-programm jikkopja biss dak li hu ġdid jew mibdul. Fid-destinazzjoni ma jħassar xejn u ma jmissx fajls li mhumiex tiegħu. Dak li kkopja jniżżlu hemm f'`phonocrate-export.json`.
+- **Android:** Jekk Windows ma jurix ittra ta' drajv għall-mowbajl, agħżel fowlder fuq il-PC u mbagħad iġbdu fl-Explorer għal ġol-fowlder “Music” tal-mowbajl.
+- **iPhone u iPod:** Jaċċettaw mużika biss permezz tal-programmi ta' Apple. Ikkopja l-mużika bħala MP3 f'fowlder fuq il-PC u żid dak il-fowlder hemm. iTunes ma jafx bil-FLAC.
+
+Oħroġ l-istick jew il-kard minn Windows qabel ma taqlagħha. **Ittrasferixxi għall-plejer** hija ħaġa oħra: iżżomm apparat bħall-Bluesound Vault aġġornat mal-kollezzjoni kollha.
 
 ## Ittaggjar aktar tard
 

@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.2
+# PhonoCrate 0.38.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -276,6 +276,21 @@ Porta un lettore con memoria propria, per esempio il Bluesound Vault, allo stato
 6. **Trasferisci sul lettore**, poi avvia «Reindex music collection» nell'app BluOS.
 
 Trovi il Vault in Esplora file, in «Rete», o tramite il suo indirizzo IP, per esempio `\\192.168.1.50`. Se Windows chiede di accedere, entra come ospite (Guest). Secondo il produttore la musica si trova nella cartella `Shared` o `Music`.
+
+## Creare MP3 da FLAC
+
+Seleziona album o brani nella raccolta e fai clic in basso su **Crea MP3**. I file MP3 vengono salvati con tag e copertina accanto ai file FLAC, che restano invariati. La qualità si imposta in **Impostazioni**, **Uscita**. Ciò che esiste già come MP3 viene saltato. I FLAC con risoluzione superiore a quella di un CD richiedono ffmpeg.
+
+## Musica per chiavetta, scheda di memoria, lettore MP3 o telefono
+
+**Su chiavetta o telefono** copia la musica selezionata, il risultato della ricerca, una playlist o tutta la raccolta.
+
+- **Formato:** Come MP3 la riproduce ogni dispositivo. Gli MP3 esistenti vengono copiati, tutto il resto viene convertito. Altrimenti i file vengono copiati così come sono.
+- **La volta successiva** il programma copia solo ciò che è nuovo o modificato. Nella destinazione non cancella nulla e non tocca i file che non ha messo lui. Ciò che ha copiato lo annota lì in `phonocrate-export.json`.
+- **Android:** Se Windows non mostra una lettera di unità per il telefono, scegli una cartella sul PC e poi trascinala in Esplora file nella cartella «Music» del telefono.
+- **iPhone e iPod:** Accettano musica solo tramite i programmi di Apple. Copia la musica come MP3 in una cartella del PC e aggiungi lì quella cartella. iTunes non supporta FLAC.
+
+Espelli la chiavetta o la scheda in Windows prima di rimuoverla. **Trasferisci sul lettore** è un’altra cosa: tiene un dispositivo come il Bluesound Vault allineato a tutta la raccolta.
 
 ## Riscrivere i tag più tardi
 

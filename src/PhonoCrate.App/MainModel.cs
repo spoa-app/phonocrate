@@ -1547,6 +1547,27 @@ public sealed class MainModel : Observable
         finally { Busy = false; }
     }
 
+    /// <summary>Legt zu FLAC-Dateien der Sammlung MP3 daneben. So lange lassen sich Alben nicht bearbeiten.</summary>
+    /// <returns>Was nicht ging, oder null, wenn gerade etwas anderes läuft.</returns>
+    public async Task<List<(Mp3Song Song, string Problem)>?> CreateMp3Async(IReadOnlyList<Mp3Song> songs, IProgress<(string, double)> progress, CancellationToken ct)
+    {
+        if (!CanChange || Collection is not { Offline: false } || !await ClaimBackupAsync()) return null;
+        Renaming = true;
+        var changed = new List<string>();
+        try
+        {
+            var maker = new Mp3Maker(Settings.Clone(), FindFfmpeg);
+            return await Task.Run(() => maker.Run(songs, changed.Add, progress, ct), CancellationToken.None);
+        }
+        finally
+        {
+            (_backupInUse, Renaming) = (false, false);
+            if (changed.Count > 0) await UpdateCollectionAsync([.. changed]);
+        }
+    }
+
+    public string? FindFfmpeg() => FfmpegTool.Find(Settings.FfmpegPath);
+
     /// <summary>Stellt um, ob ein Lied auf zwei Alben als doppelt gilt, auch für die Prüfung in der Sammlung.</summary>
     public void CountDuplicateSongs(bool count)
     {

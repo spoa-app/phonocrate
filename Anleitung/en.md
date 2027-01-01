@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.2
+# PhonoCrate 0.38.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -276,6 +276,21 @@ Brings a player with its own storage up to date with the collection, for example
 6. **Transfer to player**, then start “Reindex music collection” in the BluOS app.
 
 You will find the Vault in Explorer under “Network” or by its IP address, for example `\\192.168.1.50`. If Windows asks you to sign in, sign in as Guest. According to the manufacturer, the music is in the folder `Shared` or `Music`.
+
+## Create MP3 from FLAC
+
+Select albums or tracks in the collection and click **Create MP3** at the bottom. The MP3 files are saved with tags and cover next to the FLAC files, which stay unchanged. You set the quality under **Settings**, **Output**. Anything already available as MP3 is skipped. FLAC with a higher resolution than a CD needs ffmpeg for this.
+
+## Music for a stick, memory card, MP3 player or phone
+
+**To stick or phone** copies the selected music, the search result, a playlist or the whole collection.
+
+- **Format:** As MP3 it plays on every device. Existing MP3 files are copied, everything else is converted. Otherwise the files are copied as they are.
+- **Next time** the program only copies what is new or changed. It deletes nothing at the destination and leaves files alone that it did not put there. It keeps a record of what it copied there in `phonocrate-export.json`.
+- **Android:** If Windows shows no drive letter for the phone, choose a folder on the PC and then drag it to the phone's “Music” folder in Explorer.
+- **iPhone and iPod:** They only accept music through Apple's own programs. Copy the music as MP3 to a folder on the PC and add that folder there. iTunes does not support FLAC.
+
+Eject the stick or card in Windows before you remove it. **Transfer to player** is something else: it keeps a device such as the Bluesound Vault in step with the whole collection.
 
 ## Retagging later
 

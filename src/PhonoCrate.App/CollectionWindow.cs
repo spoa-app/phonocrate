@@ -73,6 +73,8 @@ public sealed class CollectionWindow : Window
     private readonly Button _play = new() { Content = T("Abspielen"), Classes = { "accent" } };
     private readonly Button _queue = new() { Content = T("Zur Warteschlange") };
     private readonly Button _folder = new() { Content = T("Ordner öffnen") };
+    private readonly Button _mp3 = new() { Content = T("MP3 erstellen") };
+    private readonly Button _device = new() { Content = T("Auf Stick oder Handy") };
     private readonly Covers _pictures;
     /// <summary>Das gewählte Album mit seinen Titeln, rechts neben den Alben oder darunter.</summary>
     private readonly AlbumView _album;
@@ -160,6 +162,10 @@ public sealed class CollectionWindow : Window
         ToolTip.SetTip(_play, T("Spielt die markierten Alben oder Titel, auch mit Doppelklick. Ein einzelner Titel spielt danach mit der Liste weiter."));
         ToolTip.SetTip(_queue, T("Hängt die markierten Alben oder Titel an die Warteschlange an. Du kannst sie auch mit der Maus nach unten auf die Leiste ziehen."));
         _folder.Click += (_, _) => OpenFolder();
+        _mp3.Click += (_, _) => Mp3Window.Open(_model, Home, Marked());
+        _device.Click += (_, _) => DeviceWindow.Open(_model, Home, Marked(), [.. (_list.ItemsSource as IEnumerable<Entry> ?? []).SelectMany(e => e.Discs.Select(i => (i, e.Track?.Number)))]);
+        ToolTip.SetTip(_mp3, Mp3Window.What);
+        ToolTip.SetTip(_device, T("Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3"));
         _renumber.Click += async (_, _) => { if (_model.CanChange) await MainWindow.RenumberAsync(_model, this, false); };
         _spellings.Click += (_, _) => SpellingWindow.Open(_model, Home);
         _retag.Click += async (_, _) =>
@@ -222,7 +228,7 @@ public sealed class CollectionWindow : Window
             Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _search, limits } }, new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Children = { filters, tools } } },
         };
         // Mit langen Beschriftungen stehen die Knöpfe in zwei Zeilen.
-        var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _play, _queue, _enlist, _edit, _retag, _folder } };
+        var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _play, _queue, _enlist, _edit, _retag, _mp3, _device, _folder } };
         Grid.SetColumn(_all, 1);
         var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 8, 0, 0), Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _summary, _all } }, buttons } };
         _split = new Grid { Children = { _list, _album } };
@@ -387,6 +393,8 @@ public sealed class CollectionWindow : Window
         var albums = chosen.Select(e => e.Item).Distinct().Count();
         var one = albums == 1 || _view.SelectedIndex == 0 && _album.Selected.Count == 0 && Rows().Count == 1;
         _folder.IsEnabled = one;
+        _mp3.IsEnabled = albums > 0 && _model.CanChange && _model.Collection is { Offline: false };
+        _device.IsEnabled = _model.Collection is { Offline: false, Items.Count: > 0 };
         _retag.IsEnabled = one && _model.CanChange;
         _renumber.IsEnabled = _model.CanChange;
         _enlist.IsEnabled = _play.IsEnabled = _queue.IsEnabled = albums > 0 && _model.Collection is { Offline: false };
@@ -407,6 +415,7 @@ public sealed class CollectionWindow : Window
         return (_list.ItemsSource as IEnumerable<Entry> ?? []).Where(chosen.Contains).ToList();
     }
 
+    private List<(CollectionItem Item, int? Number)> Marked() => [.. Selection().Select(e => (e.Item, e.Track?.Number))];
     private List<PlayItem> Chosen() => [.. Selection().SelectMany(e => _model.PlayItems(e.Item, e.Track?.Number))];
 
     private void Play()

@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.2
+# PhonoCrate 0.38.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -276,6 +276,21 @@ Bringt einen Player mit eigenem Speicher auf den Stand der Sammlung, zum Beispie
 6. **Auf Player übertragen**, danach in der BluOS-App „Reindex music collection“ starten.
 
 Den Vault findest du im Explorer unter „Netzwerk“ oder über seine IP-Adresse, zum Beispiel `\\192.168.1.50`. Fragt Windows nach einer Anmeldung, melde dich als Gast (Guest) an. Die Musik liegt laut Hersteller im Ordner `Shared` beziehungsweise `Music`.
+
+## MP3 aus FLAC erstellen
+
+Markier in der Sammlung Alben oder Titel und klick unten auf **MP3 erstellen**. Die MP3-Dateien kommen mit Tags und Cover neben die FLAC-Dateien, die unverändert bleiben. Die Qualität legst du unter **Einstellungen**, **Ausgabe** fest. Was schon als MP3 da ist, wird übersprungen. FLAC in höherer Auflösung als auf einer CD braucht dafür ffmpeg.
+
+## Musik auf Stick, Speicherkarte, MP3-Player oder Handy
+
+**Auf Stick oder Handy** kopiert die markierte Musik, das Suchergebnis, eine Wiedergabeliste oder die ganze Sammlung.
+
+- **Format:** Als MP3 spielt es jedes Gerät. Vorhandene MP3 werden kopiert, alles andere wird dafür umgewandelt. Sonst kommen die Dateien so mit, wie sie sind.
+- **Beim nächsten Mal** kopiert das Programm nur, was neu oder geändert ist. Am Ziel löscht es nichts, und Dateien, die nicht von ihm stammen, lässt es in Ruhe. Was es kopiert hat, merkt es sich dort in `phonocrate-export.json`.
+- **Android:** Zeigt Windows für das Handy keinen Laufwerksbuchstaben, wähl einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.
+- **iPhone und iPod:** Sie nehmen Musik nur über die Programme von Apple an. Kopier die Musik als MP3 in einen Ordner auf dem PC und nimm diesen Ordner dort auf. FLAC kennt iTunes nicht.
+
+Wirf Stick oder Karte in Windows aus, bevor du sie abziehst. **Auf Player übertragen** ist etwas anderes: Es hält ein Gerät wie den Bluesound Vault auf dem Stand der ganzen Sammlung.
 
 ## Später neu taggen
 
