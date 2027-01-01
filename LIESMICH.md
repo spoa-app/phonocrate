@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.2
+# PhonoCrate 0.39.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -34,7 +34,7 @@ Die Demo speichert echte Dateien im Ordner für gerippte CDs und verwendet erfun
 
 ## Was beim Einlegen passiert
 
-- **Eindeutiger Treffer:** Das Programm lädt Titeldaten und Cover, speichert alles und wirft die CD aus. Danach kannst du die nächste einlegen. Nach dem Auswerfen bleibt die zuletzt gelesene CD mit Cover, Titelliste und Ergebnis zum Nachlesen stehen, bis du eine neue einlegst. Abschalten: Einstellungen, **Laufwerk**.
+- **Eindeutiger Treffer:** Das Programm lädt Titeldaten und Cover, speichert alles und wirft die CD aus. Danach kannst du die nächste einlegen. Nach dem Auswerfen bleibt die zuletzt gelesene CD stehen, bis du eine neue einlegst. So kannst du gleich nachbessern: Künstler, Album, CD-Nummer oder Titel ändern oder im Internet suchen, dann **Tags schreiben**. Das ändert Tags, Dateinamen und Ordner. Solange etwas nicht gespeichert ist, wartet die nächste CD. Abschalten: Einstellungen, **Laufwerk**.
 - **Kein oder kein sicherer Treffer:** Es speichert nichts, sondern meldet sich mit einem Ton. Trag Künstler und/oder Album ein und drücke Enter. Passt ein gefundenes Album in Titelzahl und Titellängen, läuft der Rest automatisch. Sonst wählst du die richtige Ausgabe aus der Liste und klickst auf **Speichern**.
 - **Nirgends zu finden:** Titel von Hand eintragen und **Speichern** klicken.
 - **Lesefehler:** Die CD bleibt im Laufwerk, und der betroffene Titel ist in der Titelliste und im Protokoll markiert. Das Album steht dann auf der Liste **Nacharbeiten**. Hängt das Laufwerk bei einem Titel insgesamt fünf Minuten, geht es mit dem nächsten weiter. **Auswerfen** geht auch während des Einlesens und bricht es ab.
@@ -122,6 +122,8 @@ Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, 
 ## Tags und Cover bearbeiten
 
 Markiere in der **Sammlung** ein Album oder mit Strg und Umschalt mehrere und klick auf **Bearbeiten**. Das geht auch mit einzelnen Titeln, wenn du oben auf **Einzelne Titel** umschaltest.
+
+**Ohne Umweg über die Sammlung:** Zieh einen Albumordner oder seine Dateien aus dem Explorer auf das Hauptfenster oder die Sammlung. Das geht auch mit Alben, die noch im Ordner für gerippte CDs liegen. Nötig ist die Datei `cd-info.json` im Ordner. Liegt der Ordner ganz woanders, zum Beispiel auf einem Stick, ändern sich nur Tags und Dateinamen, der Ordner behält seinen Namen.
 
 - **Felder für alle:** Künstler, Album, Jahr und Genre gelten für alle markierten Alben. Wo sie sich unterscheiden, steht „‹beibehalten›“, und jedes Album behält seinen Wert. „‹leeren›“ entfernt Jahr oder Genre. Im Auswahlfeld stehen die Werte, die schon vorkommen.
 - **Titel:** In der Liste änderst du Nummer, Titel und Künstler einzeln. **Eintragen** setzt einen Künstler für alle Titel der Liste. Änderst du den Künstler des Albums, gehen Titel mit demselben Künstler mit, Gäste bleiben.
@@ -276,6 +278,21 @@ Bringt einen Player mit eigenem Speicher auf den Stand der Sammlung, zum Beispie
 6. **Auf Player übertragen**, danach in der BluOS-App „Reindex music collection“ starten.
 
 Den Vault findest du im Explorer unter „Netzwerk“ oder über seine IP-Adresse, zum Beispiel `\\192.168.1.50`. Fragt Windows nach einer Anmeldung, melde dich als Gast (Guest) an. Die Musik liegt laut Hersteller im Ordner `Shared` beziehungsweise `Music`.
+
+## MP3 aus FLAC erstellen
+
+Markier in der Sammlung Alben oder Titel und klick unten auf **MP3 erstellen**. Die MP3-Dateien kommen mit Tags und Cover neben die FLAC-Dateien, die unverändert bleiben. Die Qualität legst du unter **Einstellungen**, **Ausgabe** fest. Was schon als MP3 da ist, wird übersprungen. FLAC in höherer Auflösung als auf einer CD braucht dafür ffmpeg.
+
+## Musik auf Stick, Speicherkarte, MP3-Player oder Handy
+
+**Auf Stick oder Handy** kopiert die markierte Musik, das Suchergebnis, eine Wiedergabeliste oder die ganze Sammlung.
+
+- **Format:** Als MP3 spielt es jedes Gerät. Vorhandene MP3 werden kopiert, alles andere wird dafür umgewandelt. Sonst kommen die Dateien so mit, wie sie sind.
+- **Beim nächsten Mal** kopiert das Programm nur, was neu oder geändert ist. Am Ziel löscht es nichts, und Dateien, die nicht von ihm stammen, lässt es in Ruhe. Was es kopiert hat, merkt es sich dort in `phonocrate-export.json`.
+- **Android:** Zeigt Windows für das Handy keinen Laufwerksbuchstaben, wähl einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.
+- **iPhone und iPod:** Sie nehmen Musik nur über die Programme von Apple an. Kopier die Musik als MP3 in einen Ordner auf dem PC und nimm diesen Ordner dort auf. FLAC kennt iTunes nicht.
+
+Wirf Stick oder Karte in Windows aus, bevor du sie abziehst. **Auf Player übertragen** ist etwas anderes: Es hält ein Gerät wie den Bluesound Vault auf dem Stand der ganzen Sammlung.
 
 ## Später neu taggen
 

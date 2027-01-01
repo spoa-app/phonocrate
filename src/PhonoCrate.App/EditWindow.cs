@@ -34,7 +34,6 @@ public sealed class EditWindow : Window
     private readonly List<CollectionItem> _items;
     private readonly List<Row> _rows;
     private readonly bool _wholeAlbums;
-    private readonly Settings _settings;
     private readonly ComboBox _artist, _album, _year, _genre, _disc, _discs, _composer;
     private readonly ComboBox _area = new() { MinWidth = 150 };
     private readonly CheckBox _number = new() { Content = T("CDs in dieser Reihenfolge durchnummerieren") };
@@ -62,7 +61,7 @@ public sealed class EditWindow : Window
     /// <param name="tracks">Nur diese Titel, sonst ganze Alben.</param>
     public EditWindow(MainModel model, List<CollectionItem> items, HashSet<(string Path, int Number)>? tracks = null)
     {
-        (_model, _items, _wholeAlbums, _settings) = (model, items, tracks == null, model.Settings.ForCollection());
+        (_model, _items, _wholeAlbums) = (model, items, tracks == null);
         _rows = items.SelectMany(i => i.Album.Tracks.Where(t => tracks == null || tracks.Contains((i.RecordPath, t.Number))).OrderBy(t => t.ShownNumber).Select(t => new Row(i, t))).ToList();
         Title = !_wholeAlbums ? _rows.Count == 1 ? T("1 Titel bearbeiten") : T($"{_rows.Count} Titel bearbeiten") : items.Count == 1 ? T("1 Album bearbeiten") : T($"{items.Count} Alben bearbeiten");
         Width = 900;
@@ -223,11 +222,11 @@ public sealed class EditWindow : Window
     {
         _picture.Source = null;
         _pictureText.Text = "";
-        var (cover, folder) = (_cover, _items[0].Folder);
+        var (cover, folder, settings) = (_cover, _items[0].Folder, _model.SettingsFor(_items[0].RecordPath));
         if (cover == null && !_search.IsVisible) { _pictureText.Text = T("Jedes Album behält sein Cover"); return; }
         Bitmap? picture = null;
         // Im Hintergrund, denn ein hängendes Netzlaufwerk soll das Fenster nicht aufhalten.
-        try { picture = await Task.Run(() => (cover?.Data ?? (CoverFiles.Find(folder, _settings) is { } file ? File.ReadAllBytes(file) : null)) is { } data ? Pictures.Decode(data) : null); }
+        try { picture = await Task.Run(() => (cover?.Data ?? (CoverFiles.Find(folder, settings) is { } file ? File.ReadAllBytes(file) : null)) is { } data ? Pictures.Decode(data) : null); }
         // Ein beschädigtes Bild soll das Bearbeiten nicht verhindern.
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException) { }
         // Inzwischen kann ein anderes Bild gewählt sein.
@@ -311,11 +310,11 @@ public sealed class EditWindow : Window
         var touched = new List<MainModel.AlbumChange>();
         var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var discs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        var root = Path.GetFullPath(_settings.EffectiveTargetFolder);
         foreach (var c in changes)
         {
-            var fields = TagEdit.Changes(c.Item.Album, c.New);
-            var moves = Retagger.Plan(c.Item.RecordPath, c.Item.Record, c.New, _settings, rename, taken).Where(m => m.From != m.To).ToList();
+            var (fields, settings) = (TagEdit.Changes(c.Item.Album, c.New), _model.SettingsFor(c.Item.RecordPath));
+            var root = Path.GetFullPath(settings.EffectiveTargetFolder);
+            var moves = Retagger.Plan(c.Item.RecordPath, c.Item.Record, c.New, settings, rename, taken).Where(m => m.From != m.To).ToList();
             if (fields.Count == 0 && moves.Count == 0 && !cover) continue;
             touched.Add(c);
             text.Add($"{c.Item.Album.Artist} – {c.Item.Album.Title}{(c.Item.Album.DiscCount > 1 ? T($", CD {c.Item.Album.DiscNumber}") : "")}");

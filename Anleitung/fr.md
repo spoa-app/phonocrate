@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.2
+# PhonoCrate 0.39.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -34,7 +34,7 @@ La démo enregistre de vrais fichiers dans le dossier des CD extraits et utilise
 
 ## Ce qui se passe à l'insertion d'un CD
 
-- **Correspondance claire :** le programme charge les données et la pochette, enregistre tout et éjecte le CD. Tu peux alors insérer le suivant. Après l’éjection, le dernier CD lu reste affiché avec pochette, liste des titres et résultat jusqu’à ce que tu en insères un nouveau. Pour désactiver : Réglages, **Lecteur**.
+- **Correspondance claire :** le programme charge les données et la pochette, enregistre tout et éjecte le CD. Tu peux alors insérer le suivant. Après l’éjection, le dernier CD lu reste affiché jusqu’à ce que tu en insères un nouveau. Tu peux ainsi corriger tout de suite : change l’artiste, l’album, le numéro de CD ou les titres, ou cherche sur Internet, puis **Écrire les tags**. Cela modifie les tags, les noms de fichiers et le dossier. Tant que quelque chose n’est pas enregistré, le CD suivant attend. Pour désactiver : Réglages, **Lecteur**.
 - **Aucune correspondance, ou aucune certaine :** rien n'est enregistré. Le programme émet un son. Saisis l'artiste et/ou l'album et appuie sur Entrée. Si un album correspond par le nombre et la durée des titres, la suite est automatique. Sinon, choisis la bonne édition dans la liste et clique sur **Enregistrer**.
 - **Introuvable :** saisis les titres à la main et clique sur **Enregistrer**.
 - **Erreurs de lecture :** le CD reste dans le lecteur, et le titre concerné est signalé dans la liste des titres et dans le journal. L'album apparaît ensuite dans la liste **À compléter**. Si le lecteur bloque cinq minutes au total sur un titre, il passe au suivant. **Éjecter** fonctionne aussi pendant la lecture et l'annule.
@@ -122,6 +122,8 @@ Le programme classe les albums dans les domaines **Musique**, **Classique**, **M
 ## Modifier les tags et les pochettes
 
 Sélectionne un album dans la **Collection**, ou plusieurs avec Ctrl et Maj, et clique sur **Modifier**. Cela marche aussi avec des titres isolés si tu passes en haut à **Titres seuls**.
+
+**Sans passer par la collection :** fais glisser un dossier d’album ou ses fichiers depuis l’Explorateur sur la fenêtre principale ou la collection. Cela marche aussi avec les albums encore dans le dossier des CD copiés. Le dossier doit contenir le fichier `cd-info.json`. S’il se trouve ailleurs, par exemple sur une clé, seuls les tags et les noms de fichiers changent, le dossier garde son nom.
 
 - **Champs communs :** artiste, album, année et genre valent pour tous les albums sélectionnés. Là où ils diffèrent, le champ affiche « ‹conserver› » et chaque album garde sa valeur. « ‹vider› » supprime l'année ou le genre. La liste déroulante contient les valeurs déjà utilisées.
 - **Titres :** dans la liste, tu modifies les numéros, les titres et les artistes un par un. **Remplir** attribue un artiste à tous les titres de la liste. Si tu changes l'artiste de l'album, les titres du même artiste suivent, les invités restent.
@@ -276,6 +278,21 @@ Met à jour un lecteur doté de sa propre mémoire, par exemple le Bluesound Vau
 6. **Transférer vers le lecteur**, puis lance « Reindex music collection » dans l'application BluOS.
 
 Tu trouves le Vault dans l'Explorateur sous « Réseau » ou par son adresse IP, par exemple `\\192.168.1.50`. Si Windows demande une identification, connecte-toi en tant qu'invité (Guest). Selon le fabricant, la musique se trouve dans le dossier `Shared` ou `Music`.
+
+## Créer des MP3 à partir de FLAC
+
+Sélectionne des albums ou des titres dans la collection et clique en bas sur **Créer des MP3**. Les fichiers MP3 sont placés avec tags et pochette à côté des fichiers FLAC, qui restent inchangés. La qualité se règle sous **Réglages**, **Sortie**. Ce qui existe déjà en MP3 est ignoré. Les FLAC d’une résolution supérieure à celle d’un CD nécessitent ffmpeg.
+
+## Musique pour clé, carte mémoire, lecteur MP3 ou téléphone
+
+**Vers clé ou téléphone** copie la musique sélectionnée, le résultat de la recherche, une liste de lecture ou toute la collection.
+
+- **Format :** En MP3, tous les appareils la lisent. Les MP3 existants sont copiés, tout le reste est converti. Sinon, les fichiers sont copiés tels quels.
+- **La fois suivante**, le programme ne copie que ce qui est nouveau ou modifié. Il n’efface rien sur la destination et laisse tranquilles les fichiers qui ne viennent pas de lui. Il y note ce qu’il a copié dans `phonocrate-export.json`.
+- **Android :** Si Windows n’affiche pas de lettre de lecteur pour le téléphone, choisis un dossier sur le PC, puis fais-le glisser dans l’Explorateur vers le dossier « Music » du téléphone.
+- **iPhone et iPod :** Ils n’acceptent la musique que par les programmes d’Apple. Copie la musique en MP3 dans un dossier du PC et ajoutes-y ce dossier. iTunes ne connaît pas le FLAC.
+
+Éjecte la clé ou la carte dans Windows avant de la retirer. **Transférer vers le lecteur** est autre chose : cela garde un appareil comme le Bluesound Vault à jour avec toute la collection.
 
 ## Retaguer plus tard
 

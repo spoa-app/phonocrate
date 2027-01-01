@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.2
+# PhonoCrate 0.39.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -34,7 +34,7 @@ The demo saves real files in the folder for ripped CDs and uses invented track d
 
 ## What happens when you insert a CD
 
-- **Clear match:** The program loads track data and cover, saves everything and ejects the CD. Then you can insert the next one. After ejecting, the last CD read stays on screen with cover, track list and result until you insert a new one. To turn this off: Settings, **Drive**.
+- **Clear match:** The program loads track data and cover, saves everything and ejects the CD. Then you can insert the next one. After ejecting, the last CD read stays on screen until you insert a new one. So you can fix things right away: change artist, album, CD number or titles or search the internet, then **Write tags**. This changes tags, file names and folder. While something is unsaved, the next CD waits. To turn this off: Settings, **Drive**.
 - **No match, or no certain one:** Nothing is saved. The program plays a sound instead. Enter artist and/or album and press Enter. If an album is found that fits in number and length of tracks, the rest runs automatically. Otherwise choose the right edition from the list and click **Save**.
 - **Not found anywhere:** Enter the titles by hand and click **Save**.
 - **Read errors:** The CD stays in the drive, and the affected track is marked in the track list and in the log. The album then appears in the **To complete** list. If the drive is stuck on a track for five minutes in total, reading goes on with the next one. **Eject** also works while reading and cancels it.
@@ -122,6 +122,8 @@ The program sorts albums into the areas **Music**, **Classical**, **Film music**
 ## Editing tags and covers
 
 Select an album in the **Collection**, or several with Ctrl and Shift, and click **Edit**. This also works with single tracks if you switch to **Single tracks** at the top.
+
+**Without going through the collection:** Drag an album folder or its files from Explorer onto the main window or the collection. This also works with albums that are still in the folder for ripped CDs. The folder needs the file `cd-info.json`. If the folder is somewhere else entirely, for example on a stick, only tags and file names change and the folder keeps its name.
 
 - **Fields for all:** Artist, album, year and genre apply to all selected albums. Where they differ, the field shows “‹keep›” and every album keeps its value. “‹clear›” removes year or genre. The drop-down list contains the values already in use.
 - **Tracks:** In the list you change numbers, titles and artists one by one. **Fill in** sets one artist for all tracks in the list. If you change the artist of the album, tracks with the same artist follow, guests stay.
@@ -276,6 +278,21 @@ Brings a player with its own storage up to date with the collection, for example
 6. **Transfer to player**, then start “Reindex music collection” in the BluOS app.
 
 You will find the Vault in Explorer under “Network” or by its IP address, for example `\\192.168.1.50`. If Windows asks you to sign in, sign in as Guest. According to the manufacturer, the music is in the folder `Shared` or `Music`.
+
+## Create MP3 from FLAC
+
+Select albums or tracks in the collection and click **Create MP3** at the bottom. The MP3 files are saved with tags and cover next to the FLAC files, which stay unchanged. You set the quality under **Settings**, **Output**. Anything already available as MP3 is skipped. FLAC with a higher resolution than a CD needs ffmpeg for this.
+
+## Music for a stick, memory card, MP3 player or phone
+
+**To stick or phone** copies the selected music, the search result, a playlist or the whole collection.
+
+- **Format:** As MP3 it plays on every device. Existing MP3 files are copied, everything else is converted. Otherwise the files are copied as they are.
+- **Next time** the program only copies what is new or changed. It deletes nothing at the destination and leaves files alone that it did not put there. It keeps a record of what it copied there in `phonocrate-export.json`.
+- **Android:** If Windows shows no drive letter for the phone, choose a folder on the PC and then drag it to the phone's “Music” folder in Explorer.
+- **iPhone and iPod:** They only accept music through Apple's own programs. Copy the music as MP3 to a folder on the PC and add that folder there. iTunes does not support FLAC.
+
+Eject the stick or card in Windows before you remove it. **Transfer to player** is something else: it keeps a device such as the Bluesound Vault in step with the whole collection.
 
 ## Retagging later
 

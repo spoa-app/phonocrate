@@ -1,5 +1,16 @@
 # Änderungen an PhonoCrate
 
+## 0.39.0 (01.01.2027)
+
+- Neu: Die zuletzt gelesene CD lässt sich nach dem Auswerfen gleich bearbeiten. Künstler, Album, CD-Nummer und Titel ändern oder im Internet suchen, dann „Tags schreiben“: Tags, Dateinamen und Ordner der gespeicherten Dateien ziehen mit. Legst du vorher schon die nächste CD ein, wartet sie, bis gespeichert ist.
+- Neu: Albumordner oder ihre Dateien aus dem Explorer auf das Hauptfenster oder die Sammlung ziehen öffnet „Bearbeiten“ mit Vorschau, auch für Alben, die noch nicht in der Sammlung sind.
+- Geändert: Liegt eine vollständig gelesene CD noch im Laufwerk, heißt der Knopf rechts unten „Tags schreiben“ und ändert nur die gespeicherten Dateien. Neu lesen geht mit „CD einlesen“.
+
+## 0.38.0 (01.01.2027)
+
+- Neu: „MP3 erstellen“ in der Sammlung macht aus FLAC-Dateien MP3 und legt sie mit Tags und Cover daneben. Die FLAC-Dateien bleiben unverändert.
+- Neu: „Auf Stick oder Handy“ kopiert markierte Musik, ein Suchergebnis, eine Wiedergabeliste oder die ganze Sammlung auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder in einen Ordner für das Handy, auf Wunsch alles als MP3. Beim nächsten Mal kommt nur Neues dazu, und am Ziel wird nichts gelöscht.
+
 ## 0.37.2 (01.01.2027)
 
 - Neu: Die zuletzt gelesene CD bleibt nach dem Auswerfen mit Cover, Titelliste und Ergebnis stehen, bis du eine neue einlegst. Abschalten lässt sich das unter Einstellungen, Laufwerk, „Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird“.

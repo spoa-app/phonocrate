@@ -259,6 +259,16 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Check("Cover groß", picture);
             picture.Close();
             await Open("Export", new ExportWindow(items, items));
+            var chosen = items.Select(i => (i, (int?)null)).ToList();
+            foreach (var (name, type, arguments) in new (string, Type, object?[])[] { ("MP3 erstellen", typeof(Mp3Window), [model, chosen]), ("Auf Stick oder Handy", typeof(DeviceWindow), [model, chosen, chosen]) })
+            {
+                var job = Create(type, arguments);
+                job.Show();
+                job.Activate();
+                await Task.Delay(300);
+                await Check(name, job);
+                job.Close();
+            }
             // Eine zweite Fassung der Demo-CD, damit es etwas zu vergleichen gibt.
             var twin = Path.Combine(_stage.Folder, "Musik", "Doppelt");
             Directory.CreateDirectory(twin);

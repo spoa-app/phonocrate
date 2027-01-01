@@ -24,6 +24,7 @@ public partial class MainWindow : Window
         DockPanel.SetDock(_bar = new PlayerBar(_model, false), Dock.Bottom);
         Root.Children.Insert(Root.Children.Count - 1, _bar);
         Program.ErrorShown = t => _model.Status = t;
+        AlbumDrop.Enable(this, _model, t => _model.Status = t);
         _model.AttentionNeeded += () =>
         {
             ShowMain();

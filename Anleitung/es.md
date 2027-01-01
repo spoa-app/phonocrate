@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.2
+# PhonoCrate 0.39.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -34,7 +34,7 @@ La demostración guarda archivos reales en la carpeta de los CD extraídos y usa
 
 ## Qué ocurre al insertar un CD
 
-- **Coincidencia clara:** el programa carga los datos y la carátula, lo guarda todo y expulsa el CD. Entonces puedes insertar el siguiente. Tras la expulsión, el último CD leído sigue a la vista con carátula, lista de pistas y resultado hasta que insertes otro. Para desactivarlo: Ajustes, **Unidad**.
+- **Coincidencia clara:** el programa carga los datos y la carátula, lo guarda todo y expulsa el CD. Entonces puedes insertar el siguiente. Tras la expulsión, el último CD leído sigue a la vista hasta que insertes otro. Así puedes corregirlo enseguida: cambia artista, álbum, número de CD o títulos, o busca en Internet, y después **Escribir etiquetas**. Eso cambia etiquetas, nombres de archivo y carpeta. Mientras haya algo sin guardar, el siguiente CD espera. Para desactivarlo: Ajustes, **Unidad**.
 - **Ninguna coincidencia, o ninguna segura:** no se guarda nada. El programa emite un sonido. Escribe el artista y/o el álbum y pulsa Intro. Si se encuentra un álbum que encaja en número y duración de las pistas, el resto es automático. Si no, elige la edición correcta en la lista y haz clic en **Guardar**.
 - **No aparece en ningún sitio:** escribe los títulos a mano y haz clic en **Guardar**.
 - **Errores de lectura:** el CD se queda en la unidad, y la pista afectada queda marcada en la lista de pistas y en el registro. El álbum aparece después en la lista **Por completar**. Si la unidad se atasca cinco minutos en total en una pista, sigue con la siguiente. **Expulsar** también funciona durante la lectura y la cancela.
@@ -122,6 +122,8 @@ El programa reparte los álbumes en las áreas **Música**, **Clásica**, **Band
 ## Editar etiquetas y carátulas
 
 Selecciona un álbum en la **Colección**, o varios con Ctrl y Mayús, y haz clic en **Editar**. También funciona con pistas concretas si cambias arriba a **Pistas sueltas**.
+
+**Sin pasar por la colección:** arrastra una carpeta de álbum o sus archivos desde el Explorador a la ventana principal o a la colección. También funciona con álbumes que aún están en la carpeta de los CD copiados. La carpeta necesita el archivo `cd-info.json`. Si la carpeta está en otro sitio, por ejemplo en una memoria USB, solo cambian las etiquetas y los nombres de archivo, y la carpeta conserva su nombre.
 
 - **Campos comunes:** artista, álbum, año y género valen para todos los álbumes seleccionados. Donde difieren, el campo muestra «‹conservar›» y cada álbum mantiene su valor. «‹vaciar›» elimina el año o el género. La lista desplegable contiene los valores que ya se usan.
 - **Pistas:** en la lista cambias números, títulos y artistas uno por uno. **Rellenar** pone un artista a todas las pistas de la lista. Si cambias el artista del álbum, las pistas del mismo artista cambian también, los invitados se quedan.
@@ -276,6 +278,21 @@ Pone al día un reproductor con memoria propia, por ejemplo el Bluesound Vault, 
 6. **Transferir al reproductor** y después inicia «Reindex music collection» en la aplicación BluOS.
 
 Encuentras el Vault en el Explorador en «Red» o por su dirección IP, por ejemplo `\\192.168.1.50`. Si Windows pide iniciar sesión, entra como invitado (Guest). Según el fabricante, la música está en la carpeta `Shared` o `Music`.
+
+## Crear MP3 a partir de FLAC
+
+Marca álbumes o pistas en la colección y haz clic abajo en **Crear MP3**. Los archivos MP3 se guardan con etiquetas y carátula junto a los FLAC, que no cambian. La calidad se ajusta en **Ajustes**, **Salida**. Lo que ya existe como MP3 se omite. Los FLAC con más resolución que un CD necesitan ffmpeg.
+
+## Música para memoria USB, tarjeta, reproductor MP3 o móvil
+
+**A memoria USB o móvil** copia la música marcada, el resultado de la búsqueda, una lista de reproducción o toda la colección.
+
+- **Formato:** Como MP3 funciona en cualquier aparato. Los MP3 existentes se copian, todo lo demás se convierte. Si no, los archivos se copian tal como están.
+- **La próxima vez** el programa solo copia lo nuevo o modificado. En el destino no borra nada y no toca los archivos que no son suyos. Lo que ha copiado lo anota allí en `phonocrate-export.json`.
+- **Android:** Si Windows no muestra una letra de unidad para el móvil, elige una carpeta del PC y arrástrala después en el Explorador a la carpeta «Music» del móvil.
+- **iPhone y iPod:** Solo aceptan música con los programas de Apple. Copia la música como MP3 a una carpeta del PC y añade allí esa carpeta. iTunes no admite FLAC.
+
+Expulsa la memoria o la tarjeta en Windows antes de quitarla. **Transferir al reproductor** es otra cosa: mantiene un aparato como el Bluesound Vault al día con toda la colección.
 
 ## Reetiquetar más tarde
 
