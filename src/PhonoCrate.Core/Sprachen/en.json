@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Open collection at startup",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Handy if you mostly listen to music or look after the collection. If the program starts minimized with Windows, the collection does not open.",
  "Hauptfenster zeigen": "Show main window",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Something is still running here. Wait until it is finished, or cancel it there."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Something is still running here. Wait until it is finished, or cancel it there.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "This CD cannot be read. According to its table of contents it ends before the last track begins. That is how CDs with copy protection look, which were around from the year 2000. The program does not bypass copy protection.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Too many read errors. Clean the CD or try another drive.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Track {0}: The drive has been stuck for {1} seconds. The CD is hard to read here.",
+ "abgebrochen": "canceled",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "The drive is not responding yet. Eject the CD with the button on the drive.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Canceled. No track was saved."
 }

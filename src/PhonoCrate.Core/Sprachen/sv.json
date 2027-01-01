@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Öppna samlingen vid start",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktiskt om du mest lyssnar på musik eller sköter om samlingen. Startar programmet minimerat med Windows öppnas inte samlingen.",
  "Hauptfenster zeigen": "Visa huvudfönstret",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Något pågår fortfarande här. Vänta tills det är klart eller avbryt det där."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Något pågår fortfarande här. Vänta tills det är klart eller avbryt det där.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Den här CD:n kan inte läsas. Enligt innehållsförteckningen slutar den innan det sista spåret börjar. Så ser CD-skivor med kopieringsskydd ut, som fanns från år 2000. Programmet kringgår inget kopieringsskydd.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "För många läsfel. Rengör CD:n eller prova en annan enhet.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Spår {0}: Enheten har inte kommit vidare på {1} sekunder. CD:n är svår att läsa här.",
+ "abgebrochen": "avbrutet",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Enheten svarar inte än. Mata ut CD:n med knappen på enheten.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Avbrutet. Inget spår sparades."
 }

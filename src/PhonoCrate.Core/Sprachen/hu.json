@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Gyűjtemény megnyitása induláskor",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktikus, ha főleg zenét hallgatsz vagy a gyűjteményt gondozod. Ha a program a Windowszal kis méretben indul, a gyűjtemény nem nyílik meg.",
  "Hauptfenster zeigen": "Főablak megjelenítése",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Itt még fut valami. Várd meg, amíg befejeződik, vagy szakítsd meg ott."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Itt még fut valami. Várd meg, amíg befejeződik, vagy szakítsd meg ott.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Ez a CD nem olvasható be. A tartalomjegyzéke szerint véget ér, mielőtt az utolsó szám elkezdődne. Ilyenek a másolásvédett CD-k, amelyek 2000-től léteztek. A program nem kerül meg másolásvédelmet.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Túl sok olvasási hiba. Tisztítsd meg a CD-t, vagy próbáld másik meghajtóban.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "{0}. szám: A meghajtó {1} másodperce nem halad. A CD itt nehezen olvasható.",
+ "abgebrochen": "megszakítva",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "A meghajtó még nem válaszol. Add ki a CD-t a meghajtó gombjával.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Megszakítva. Egyetlen szám sem lett mentve."
 }

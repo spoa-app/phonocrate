@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Apri la raccolta all'avvio",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Pratico se soprattutto ascolti musica o curi la raccolta. Se il programma si avvia ridotto a icona con Windows, la raccolta non si apre.",
  "Hauptfenster zeigen": "Mostra la finestra principale",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Qui c'è ancora qualcosa in corso. Aspetta che finisca o annullalo lì."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Qui c'è ancora qualcosa in corso. Aspetta che finisca o annullalo lì.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Questo CD non si può leggere. Secondo il suo indice finisce prima che inizi l'ultima traccia. Così sono i CD con protezione anticopia, in circolazione dal 2000. Il programma non aggira alcuna protezione anticopia.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Troppi errori di lettura. Pulisci il CD o prova in un'altra unità.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Traccia {0}: l'unità è ferma da {1} secondi. Il CD è difficile da leggere in questo punto.",
+ "abgebrochen": "annullato",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "L'unità non risponde ancora. Espelli il CD con il tasto sull'unità.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Annullato. Nessuna traccia è stata salvata."
 }

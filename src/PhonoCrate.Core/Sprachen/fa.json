@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "باز کردن مجموعه هنگام شروع",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "کاربردی است اگر بیشتر موسیقی گوش می‌دهید یا به مجموعه رسیدگی می‌کنید. اگر برنامه همراه Windows کوچک‌شده شروع شود، مجموعه باز نمی‌شود.",
  "Hauptfenster zeigen": "نمایش پنجرهٔ اصلی",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "اینجا هنوز کاری در حال انجام است. صبر کنید تا تمام شود یا همان‌جا لغوش کنید."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "اینجا هنوز کاری در حال انجام است. صبر کنید تا تمام شود یا همان‌جا لغوش کنید.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "این سی‌دی خوانده نمی‌شود. طبق فهرستش پیش از شروع آخرین عنوان تمام می‌شود. سی‌دی‌های دارای محافظت در برابر کپی که از سال ۲۰۰۰ وجود داشتند چنین هستند. برنامه هیچ محافظت کپی را دور نمی‌زند.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "خطاهای خواندن بیش از حد است. سی‌دی را تمیز کنید یا درایو دیگری را امتحان کنید.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "عنوان {0}: درایو {1} ثانیه است که جلو نمی‌رود. سی‌دی در اینجا سخت خوانده می‌شود.",
+ "abgebrochen": "لغو شد",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "درایو هنوز پاسخ نمی‌دهد. سی‌دی را با دکمهٔ روی درایو بیرون بیاورید.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "لغو شد. هیچ عنوانی ذخیره نشد."
 }

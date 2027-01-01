@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Başlangıçta koleksiyonu aç",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Çoğunlukla müzik dinliyor ya da koleksiyonla ilgileniyorsan kullanışlıdır. Program Windows ile küçültülmüş başlarsa koleksiyon açılmaz.",
  "Hauptfenster zeigen": "Ana pencereyi göster",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Burada hâlâ bir şey çalışıyor. Bitmesini bekle ya da orada iptal et."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Burada hâlâ bir şey çalışıyor. Bitmesini bekle ya da orada iptal et.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Bu CD okunamıyor. İçindekiler tablosuna göre son parça başlamadan bitiyor. 2000 yılından itibaren çıkan kopya korumalı CD'ler böyle görünür. Program kopya korumasını aşmaz.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Çok fazla okuma hatası. CD'yi temizle ya da başka bir sürücüde dene.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Parça {0}: Sürücü {1} saniyedir ilerlemiyor. CD burada zor okunuyor.",
+ "abgebrochen": "iptal edildi",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Sürücü henüz yanıt vermiyor. CD'yi sürücüdeki düğmeyle çıkar.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "İptal edildi. Hiçbir parça kaydedilmedi."
 }

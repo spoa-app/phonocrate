@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "פתיחת האוסף בהפעלה",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "נוח למי שבעיקר מאזין למוזיקה או מטפל באוסף. אם התוכנה מופעלת ממוזערת עם Windows, האוסף לא נפתח.",
  "Hauptfenster zeigen": "הצגת החלון הראשי",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "משהו עדיין פועל כאן. יש להמתין עד שיסתיים או לבטל אותו שם."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "משהו עדיין פועל כאן. יש להמתין עד שיסתיים או לבטל אותו שם.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "אי אפשר לקרוא את התקליטור הזה. לפי תוכן העניינים שלו הוא מסתיים לפני תחילת הרצועה האחרונה. כך נראים תקליטורים עם הגנה מפני העתקה, שהיו קיימים משנת 2000. התוכנה אינה עוקפת הגנה מפני העתקה.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "יותר מדי שגיאות קריאה. נא לנקות את התקליטור או לנסות כונן אחר.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "רצועה {0}: הכונן לא מתקדם כבר {1} שניות. קשה לקרוא את התקליטור בנקודה זו.",
+ "abgebrochen": "בוטל",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "הכונן עדיין אינו משיב. יש להוציא את התקליטור בעזרת הלחצן שעל הכונן.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "בוטל. לא נשמרה אף רצועה."
 }

@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.37.1 (01.01.2027)
+
+- Behoben: CDs mit falschem Inhaltsverzeichnis, etwa durch einen Kopierschutz aus der Zeit ab 2000, hielten das Programm lange auf. Jetzt erkennt und meldet es sie gleich beim Einlegen. Kopierschutz umgeht es nicht.
+- Neu: „Auswerfen“ geht auch, während eine CD gelesen wird. Das Lesen bricht dann ab.
+- Geändert: Hängt das Laufwerk bei einem Titel insgesamt fünf Minuten, geht es mit dem nächsten weiter. Steht der Balken länger still, sagt das Programm, woran es liegt.
+- Behoben: Nach dem Abbrechen sah es so aus, als würde weitergelesen. Jetzt steht dort „abgebrochen“, leere Ordner bleiben nicht zurück, und die Meldung sagt, ob etwas gespeichert ist.
+
 ## 0.37.0 (01.01.2027)
 
 - Neu: Die Sammlung ist ein eigenes Fenster mit eigenem Platz in der Taskleiste. Sie bleibt offen und die Musik läuft weiter, wenn du das Hauptfenster minimierst oder schließt. Das Programm endet, wenn beide Fenster zu sind. Wie früher geht es auch: Einstellungen, Ausgabe, „Sammlung als eigenes Fenster“ ausschalten.

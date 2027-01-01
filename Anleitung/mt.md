@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.0
+# PhonoCrate 0.37.1
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -37,7 +37,8 @@ Id-demo jissejvja fajls veri fil-fowlder tas-CDs estratti u juża dejta ivvintat
 - **Jinstab b'ċertezza:** Il-programm iġib id-dejta u l-qoxra, jissejvja kollox u joħroġ is-CD. Imbagħad tista' ddaħħal dak li jmiss.
 - **Ma jinstabx, jew mhux b'ċertezza:** Ma jiġi ssejvjat xejn. Il-programm idoqq ħoss. Ikteb l-artist u/jew l-album u agħfas Enter. Jekk jinstab album li jaqbel fin-numru u fit-tul tat-traċċi, il-bqija jsir waħdu. Inkella agħżel l-edizzjoni t-tajba mil-lista u kklikkja **Issejvja**.
 - **Ma jinstab imkien:** Ikteb it-titli bl-idejn u kklikkja **Issejvja**.
-- **Żbalji fil-qari:** Is-CD jibqa' fid-drajv, u t-traċċa kkonċernata tkun immarkata fil-lista tat-traċċi u fir-reġistru. L-album imbagħad jidher fil-lista **X'jitlesta**.
+- **Żbalji fil-qari:** Is-CD jibqa' fid-drajv, u t-traċċa kkonċernata tkun immarkata fil-lista tat-traċċi u fir-reġistru. L-album imbagħad jidher fil-lista **X'jitlesta**. Jekk id-drajv jeħel fuq traċċa għal ħames minuti b'kollox, ikompli bit-traċċa li jmiss. **Oħroġ is-CD** jaħdem ukoll waqt il-qari u jikkanċellah.
+- **Protezzjoni kontra l-ikkupjar:** Mis-sena 2000 kien hemm CDs b'werrej ħażin apposta. Il-programm jgħid bihom u ma jaqrahomx.
 
 Taħt Issettjar, Drajv, tista' titfi l-issejvjar awtomatiku. Hemm tista' tagħżel ukoll li CDs mhux magħrufa jiġu ssejvjati mingħajr mistoqsija, biex tittaggjahom aktar tard.
 

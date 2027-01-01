@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Mở bộ sưu tập khi khởi động",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Tiện nếu bạn chủ yếu nghe nhạc hoặc chăm sóc bộ sưu tập. Nếu chương trình khởi động thu nhỏ cùng Windows, bộ sưu tập không mở.",
  "Hauptfenster zeigen": "Hiện cửa sổ chính",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Ở đây vẫn còn việc đang chạy. Hãy đợi cho xong hoặc hủy ở đó."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Ở đây vẫn còn việc đang chạy. Hãy đợi cho xong hoặc hủy ở đó.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Không đọc được CD này. Theo mục lục, đĩa kết thúc trước khi bài cuối bắt đầu. Các CD có chống sao chép xuất hiện từ năm 2000 trông như vậy. Chương trình không vượt qua chống sao chép.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Quá nhiều lỗi đọc. Hãy lau sạch CD hoặc thử ổ đĩa khác.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Bài {0}: Ổ đĩa không tiến triển đã {1} giây. CD khó đọc ở đoạn này.",
+ "abgebrochen": "đã hủy",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Ổ đĩa vẫn chưa phản hồi. Hãy đẩy CD ra bằng nút trên ổ đĩa.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Đã hủy. Không có bài nào được lưu."
 }

@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Sammlig bim Start ufmache",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktisch, wänn du meischtens Musig losisch oder d Sammlig pflägsch. Startet s Programm minimiert mit Windows, gaat d Sammlig nöd uf.",
  "Hauptfenster zeigen": "Hauptfänschter zeige",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Da lauft no öppis. Wart, bis es fertig isch, oder brich's deet ab."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Da lauft no öppis. Wart, bis es fertig isch, oder brich's deet ab.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Die CD laat sich nöd iiläse. Nach irem Inhaltsverzeichnis hört si uf, bevor de letscht Titel aafangt. So gseend CDs mit Kopierschutz us, wo's ab em Jahr 2000 ggää hät. S Programm umgaat kän Kopierschutz.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Z vil Läsfääler. Putz d CD oder probier's imene andere Laufwerk.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Titel {0}: S Laufwerk chunt sit {1} Sekunde nöd wiiter. D CD isch da schwär läsbar.",
+ "abgebrochen": "abbroche",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "S Laufwerk antwortet nonig. Wirf d CD mit de Taschte am Laufwerk us.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Abbroche. Es isch kein Titel gspicheret worde."
 }

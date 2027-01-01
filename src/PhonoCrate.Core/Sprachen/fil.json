@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Buksan ang koleksyon sa simula",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Maginhawa kung madalas kang nakikinig ng musika o nag-aayos ng koleksyon. Kung nagsimula ang programa nang naka-minimize kasabay ng Windows, hindi bubukas ang koleksyon.",
  "Hauptfenster zeigen": "Ipakita ang pangunahing window",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "May tumatakbo pa rito. Hintayin itong matapos, o kanselahin ito roon."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "May tumatakbo pa rito. Hintayin itong matapos, o kanselahin ito roon.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Hindi mabasa ang CD na ito. Ayon sa talaan ng nilalaman nito, natatapos ito bago magsimula ang huling pamagat. Ganito ang mga CD na may proteksyon laban sa pagkopya na lumabas mula 2000. Hindi nilalampasan ng programa ang ganoong proteksyon.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Masyadong maraming error sa pagbasa. Linisin ang CD o subukan sa ibang drive.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Pamagat {0}: {1} segundo nang hindi umuusad ang drive. Mahirap basahin ang CD dito.",
+ "abgebrochen": "kinansela",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Hindi pa sumasagot ang drive. Ilabas ang CD gamit ang buton sa drive.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Kinansela. Walang na-save na pamagat."
 }

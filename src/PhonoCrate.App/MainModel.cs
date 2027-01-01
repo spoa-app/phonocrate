@@ -507,9 +507,11 @@ public sealed class MainModel : Observable
     public bool Busy
     {
         get => _busy;
-        private set { Set(ref _busy, value); Changed(nameof(CanEdit)); Changed(nameof(CanChange)); Changed(nameof(HasDisc)); Changed(nameof(CanRead)); }
+        private set { Set(ref _busy, value); Changed(nameof(CanEdit)); Changed(nameof(CanChange)); Changed(nameof(HasDisc)); Changed(nameof(CanRead)); Changed(nameof(CanEject)); }
     }
     public bool CanEdit => !_busy;
+    /// <summary>Auch während eine CD gelesen wird. Das Lesen bricht dann ab.</summary>
+    public bool CanEject => !_busy || _reading;
     /// <summary>Dürfen sich Alben der Sammlung ändern? Beim Umbenennen im Hintergrund nicht, eine CD lesen geht dann trotzdem.</summary>
     public bool CanChange => !_busy && !Renaming;
     /// <summary>Wird gerade eine DVD gelesen? Dann bleibt das Laufwerk in Ruhe.</summary>
@@ -549,10 +551,10 @@ public sealed class MainModel : Observable
         _watcher.Ignored += (d, m) => Dispatcher.UIThread.Post(() =>
         {
             if (_toc != null) return;
-            Status = T($"Laufwerk {d.Name}: {m}");
+            Status = T($"Laufwerk {d.Name.TrimEnd(':')}: {m}");
             if (BatchMode) AttentionNeeded?.Invoke();
         });
-        _timer = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => { if (Settings.WatchDrives || BatchMode) Check(); });
+        _timer = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => { ShowWaiting(); if (Settings.WatchDrives || BatchMode) Check(); });
         Status = _settingsProblem ?? IdleText();
         if (Settings.Migrated)
         {
@@ -1051,7 +1053,7 @@ public sealed class MainModel : Observable
             var now = (p.Track, p.State, (int)(p.Fraction * 100));
             if (now == last) return;
             last = now;
-            Dispatcher.UIThread.Post(() => OnProgress(p));
+            Dispatcher.UIThread.Post(() => { _moved = Environment.TickCount64; OnProgress(p); });
         });
         try
         {
@@ -1059,7 +1061,12 @@ public sealed class MainModel : Observable
             // Steht die CD auf der Liste zum Nacharbeiten, werden nur ihre unsicheren Titel ersetzt.
             var (redo, places) = await Task.Run(() => (Rework.BadTracksOf(_toc.MusicBrainzId), Rework.RecordsOf(_toc.MusicBrainzId)));
             if (redo.Count > 0) settings.ExistingFiles = ExistingFiles.Skip;
-            var result = await new Ripper(_drive, _toc, settings).RunAsync(album, numbers, _cover, progress, _ripping.Token, await _checksums, redo, redo.Count > 0 ? places : []);
+            var checksums = await _checksums;
+            (Reading, _moved) = (true, Environment.TickCount64);
+            var run = new Ripper(_drive, _toc, settings).RunAsync(album, numbers, _cover, progress, _ripping.Token, checksums, redo, redo.Count > 0 ? places : []);
+            await EndedOrStuckAsync(run, _ripping.Token);
+            var result = await run;
+            Reading = false;
             var listProblem = UpdateRework(() => Rework.AfterRip(_toc, album, result));
             _spellingWanted = true;
             _ = UpdateCollectionAsync(result.Folders.Select(f => AlbumRecord.PathFor(f, _toc)).ToArray());
@@ -1087,9 +1094,45 @@ public sealed class MainModel : Observable
             }
             if (result.Success || batch) Finished?.Invoke(); else AttentionNeeded?.Invoke();
         }
-        catch (OperationCanceledException) { Status = T("Abgebrochen. Fertige Titel bleiben erhalten."); }
+        catch (OperationCanceledException)
+        {
+            ShowStopped();
+            var saved = new[] { TrackState.Done, TrackState.Suspicious, TrackState.Skipped }.Select(Ripper.Describe).ToArray();
+            Status = Tracks.Any(t => saved.Any(s => t.State.StartsWith(s))) ? T("Abgebrochen. Fertige Titel bleiben erhalten.") : T("Abgebrochen. Es wurde kein Titel gespeichert.");
+        }
+        catch (TimeoutException) { ShowStopped(); Status = T("Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus."); }
         catch (Exception e) { Status = T($"Speichern ging nicht: {e.Message}"); AttentionNeeded?.Invoke(); }
-        finally { Busy = false; }
+        finally { (Reading, Busy) = (false, false); }
+    }
+
+    private bool _reading;
+    private bool Reading { set { _reading = value; Changed(nameof(CanEject)); } }
+    private long _moved;
+
+    /// <summary>Kehrt das Laufwerk nach dem Abbrechen nicht zurück, wartet das Fenster nicht darauf. Der Faden räumt auf, sobald es antwortet.</summary>
+    private static async Task EndedOrStuckAsync(Task run, CancellationToken ct)
+    {
+        await Task.WhenAny(run, Task.Delay(Timeout.Infinite, ct));
+        if (!run.IsCompleted && await Task.WhenAny(run, Task.Delay(10_000)) != run)
+        {
+            _ = run.ContinueWith(t => _ = t.Exception, TaskScheduler.Default);
+            throw new TimeoutException();
+        }
+    }
+
+    /// <summary>Was noch nicht fertig war, soll nach dem Abbrechen nicht weiter nach Arbeit aussehen.</summary>
+    private void ShowStopped() => Dispatcher.UIThread.Post(() =>
+    {
+        var (waiting, running) = (Ripper.Describe(TrackState.Waiting), new[] { TrackState.Reading, TrackState.Verifying, TrackState.Encoding }.Select(Ripper.Describe).ToArray());
+        foreach (var t in Tracks)
+            if (t.State == waiting || running.Contains(t.State)) (t.State, t.Fraction) = (t.State == waiting ? "" : T("abgebrochen"), 0);
+    });
+
+    /// <summary>Steht der Balken lange, sagt das Programm, woran es liegt.</summary>
+    private void ShowWaiting()
+    {
+        if (!_reading || _ripping is not { IsCancellationRequested: false } || Tracks.FirstOrDefault(t => t.State == Ripper.Describe(TrackState.Reading) || t.State == Ripper.Describe(TrackState.Verifying)) is not { } track) return;
+        if ((Environment.TickCount64 - _moved) / 1000 is var seconds and >= 20) Status = T($"Titel {track.Number}: Das Laufwerk kommt seit {seconds} Sekunden nicht weiter. Die CD ist hier schwer lesbar.");
     }
 
     private string UpdateRework(Action change)
@@ -1521,10 +1564,26 @@ public sealed class MainModel : Observable
 
     public async Task EjectAsync()
     {
-        if (Busy) return;
+        if (!CanEject) return;
         var drive = _drive ?? FindDrives().FirstOrDefault();
         if (drive == null) { Status = T("Kein CD-Laufwerk gefunden."); return; }
-        try { await Task.Run(drive.Eject); }
+        if (_reading)
+        {
+            Cancel();
+            // Hängt das Laufwerk, gibt das Einlesen nach zehn Sekunden auf.
+            for (var i = 0; i < 150 && Busy; i++) await Task.Delay(100);
+            if (Busy) return;
+        }
+        try
+        {
+            var eject = Task.Run(drive.Eject);
+            if (await Task.WhenAny(eject, Task.Delay(20_000)) == eject) await eject;
+            else
+            {
+                _ = eject.ContinueWith(t => _ = t.Exception, TaskScheduler.Default);
+                Status = T("Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.");
+            }
+        }
         catch (IOException e) { Status = T($"Auswerfen ging nicht: {e.Message}"); }
     }
 

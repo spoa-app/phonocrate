@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Iftaħ il-kollezzjoni fil-bidu",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Prattiku jekk l-aktar tisma' l-mużika jew tieħu ħsieb il-kollezzjoni. Jekk il-programm jibda mnaqqas ma' Windows, il-kollezzjoni ma tinfetaħx.",
  "Hauptfenster zeigen": "Uri t-tieqa prinċipali",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Għad hemm xi ħaġa għaddejja hawn. Stenna sakemm tlesti, jew ikkanċellaha hemmhekk."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Għad hemm xi ħaġa għaddejja hawn. Stenna sakemm tlesti, jew ikkanċellaha hemmhekk.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Dan is-CD ma jistax jinqara. Skont il-werrej tiegħu jispiċċa qabel ma tibda l-aħħar traċċa. Hekk ikunu s-CDs bi protezzjoni kontra l-ikkupjar, li kien hemm mis-sena 2000. Il-programm ma jevitax protezzjoni kontra l-ikkupjar.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Wisq żbalji fil-qari. Naddaf is-CD jew ipprova drajv ieħor.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Traċċa {0}: Id-drajv ilu {1} sekondi ma jimxix 'il quddiem. Is-CD diffiċli jinqara hawn.",
+ "abgebrochen": "ikkanċellat",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Id-drajv għadu mhux qed jirrispondi. Oħroġ is-CD bil-buttuna fuq id-drajv.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Ikkanċellat. L-ebda traċċa ma ġiet issejvjata."
 }

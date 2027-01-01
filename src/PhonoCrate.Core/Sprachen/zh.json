@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "启动时打开收藏",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "如果您主要听音乐或整理收藏，这很方便。如果程序随 Windows 最小化启动，则不会打开收藏。",
  "Hauptfenster zeigen": "显示主窗口",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "这里还有任务在运行。请等待完成，或在那里取消。"
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "这里还有任务在运行。请等待完成，或在那里取消。",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "无法读取这张 CD。根据其目录，它在最后一首曲目开始之前就结束了。2000 年起出现的防复制 CD 就是这样。本程序不会绕过防复制保护。",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "读取错误过多。请清洁 CD 或换一个驱动器再试。",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "曲目 {0}：驱动器已有 {1} 秒没有进展。CD 的这个位置很难读取。",
+ "abgebrochen": "已取消",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "驱动器仍未响应。请用驱动器上的按钮弹出 CD。",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "已取消。没有保存任何曲目。"
 }

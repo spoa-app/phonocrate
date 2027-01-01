@@ -25,6 +25,10 @@ public sealed class Toc
     }
 
     public IEnumerable<TocTrack> AudioTracks => Tracks.Where(t => t.IsAudio);
+    /// <summary>Endet die CD laut Verzeichnis, bevor ihr letzter Titel beginnt, oder stehen die Titel nicht der Reihe nach? Das kommt bei CDs mit Kopierschutz vor. Sie werden nur gemeldet, nie gelesen.</summary>
+    public bool IsContradictory => LeadOut <= Tracks[^1].Offset || Tracks.Zip(Tracks.Skip(1)).Any(p => p.Second.Offset <= p.First.Offset);
+    public static string ContradictoryText => T("Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.");
+
     public bool HasAudio => Tracks.Any(t => t.IsAudio);
 
     /// <summary>Alle Titel ohne die Datentitel am Ende. So rechnet auch MusicBrainz.</summary>

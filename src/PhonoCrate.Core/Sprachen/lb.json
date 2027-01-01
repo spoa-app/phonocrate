@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Sammlung beim Start opmaachen",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktesch, wann s du meeschtens Musek lauschters oder d'Sammlung fleegs. Start de Programm miniméiert mat Windows, geet d'Sammlung net op.",
  "Hauptfenster zeigen": "Haaptfënster weisen",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Hei leeft nach eppes. Waart, bis et fäerdeg ass, oder brech et do of."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Hei leeft nach eppes. Waart, bis et fäerdeg ass, oder brech et do of.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Dës CD léisst sech net aliesen. No hirem Inhaltsverzeechnes hält se op, ier de leschten Titel ufänkt. Sou gesinn CDe mat Kopieschutz aus, déi et vum Joer 2000 u gouf. De Programm ëmgeet kee Kopieschutz.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Ze vill Liesfeeler. Botz d'CD oder probéier et an engem anere Lafwierk.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Titel {0}: D'Lafwierk kënnt zanter {1} Sekonnen net weider. D'CD ass hei schwéier liesbar.",
+ "abgebrochen": "ofgebrach",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "D'Lafwierk äntwert nach net. Werf d'CD mat der Tast um Lafwierk aus.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Ofgebrach. Et gouf keen Titel gespäichert."
 }

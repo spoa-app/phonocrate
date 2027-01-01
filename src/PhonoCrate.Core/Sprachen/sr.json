@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Отвори збирку при покретању",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Практично ако углавном слушаш музику или уређујеш збирку. Ако се програм покрене умањен са Windows-ом, збирка се не отвара.",
  "Hauptfenster zeigen": "Прикажи главни прозор",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Овде још нешто ради. Сачекај да се заврши или то прекини тамо."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Овде још нешто ради. Сачекај да се заврши или то прекини тамо.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Овај CD не може да се прочита. Према свом садржају завршава се пре него што почне последња нумера. Тако изгледају CD-ови са заштитом од копирања, којих је било од 2000. године. Програм не заобилази заштиту од копирања.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Превише грешака при читању. Очисти CD или пробај у другом уређају.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Нумера {0}: Уређај већ {1} секунди не напредује. CD се овде тешко чита.",
+ "abgebrochen": "прекинуто",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Уређај још не одговара. Избаци CD дугметом на уређају.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Прекинуто. Ниједна нумера није сачувана."
 }

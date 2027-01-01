@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "فتح المجموعة عند بدء التشغيل",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "مفيد إذا كنت غالبًا تستمع إلى الموسيقى أو تعتني بالمجموعة. إذا بدأ البرنامج مصغرًا مع Windows فلا تُفتح المجموعة.",
  "Hauptfenster zeigen": "إظهار النافذة الرئيسية",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "ما زال هناك شيء قيد التنفيذ هنا. انتظر حتى ينتهي أو ألغه هناك."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "ما زال هناك شيء قيد التنفيذ هنا. انتظر حتى ينتهي أو ألغه هناك.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "لا يمكن قراءة هذا القرص المضغوط. فوفقًا لفهرسه ينتهي قبل بدء المقطع الأخير. هكذا تبدو الأقراص المحمية من النسخ التي ظهرت منذ عام 2000. لا يتجاوز البرنامج الحماية من النسخ.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "أخطاء قراءة كثيرة جدًا. نظّف القرص أو جرّبه في محرك أقراص آخر.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "المقطع {0}: لا يتقدم محرك الأقراص منذ {1} ثانية. القراءة صعبة في هذا الموضع.",
+ "abgebrochen": "أُلغي",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "محرك الأقراص لا يستجيب بعد. أخرج القرص بالزر الموجود على المحرك.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "أُلغيت العملية. لم يُحفظ أي مقطع."
 }

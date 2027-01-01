@@ -63,4 +63,22 @@ public partial class AccessTests
         await Wait(() => closed);
         Assert.Null(Shown(main));
     }, CancellationToken.None);
+
+    /// <summary>Auswerfen geht auch mitten im Lesen und hinterlässt keinen Stand, der nach Arbeit aussieht.</summary>
+    [Fact]
+    public Task AuswerfenBrichtDasLesenAb() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "abbruch"), PlaySound = false, WatchDrives = false });
+        var model = (MainModel)main.DataContext!;
+        var drive = (PhonoCrate.Core.SimulatedDrive)typeof(MainModel).GetField("_demoDrive", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!;
+        drive.Disturb = (_, _) => Thread.Sleep(5);
+        model.ReadAgain();
+        await Wait(() => model.Tracks.Any(t => t.State == "liest"));
+        Assert.True(model.CanEject && !model.CanEdit);
+        await model.EjectAsync();
+        await Task.Delay(200);
+        Assert.Equal((1, "Abgebrochen. Es wurde kein Titel gespeichert."), (drive.Ejected, model.Status));
+        Assert.Equal(["abgebrochen", "", "", ""], model.Tracks.Select(t => t.State));
+        model.ClosePlayer();
+    }, CancellationToken.None);
 }

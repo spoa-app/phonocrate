@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Deschide colecția la pornire",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Practic dacă mai ales asculți muzică sau îngrijești colecția. Dacă programul pornește minimizat odată cu Windows, colecția nu se deschide.",
  "Hauptfenster zeigen": "Arată fereastra principală",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Aici încă rulează ceva. Așteaptă să se termine sau anulează acolo."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Aici încă rulează ceva. Așteaptă să se termine sau anulează acolo.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Acest CD nu poate fi citit. Conform cuprinsului său, se termină înainte să înceapă ultima piesă. Așa arată CD-urile cu protecție la copiere, care au existat din anul 2000. Programul nu ocolește protecția la copiere.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Prea multe erori de citire. Curăță CD-ul sau încearcă în altă unitate.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Piesa {0}: unitatea nu avansează de {1} secunde. CD-ul se citește greu aici.",
+ "abgebrochen": "anulat",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Unitatea încă nu răspunde. Scoate CD-ul cu butonul de pe unitate.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Anulat. Nu a fost salvată nicio piesă."
 }

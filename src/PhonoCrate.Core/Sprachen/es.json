@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Abrir la colección al iniciar",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Práctico si sobre todo escuchas música o cuidas la colección. Si el programa se inicia minimizado con Windows, la colección no se abre.",
  "Hauptfenster zeigen": "Mostrar la ventana principal",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Aquí todavía hay algo en marcha. Espera a que termine o cancélalo allí."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Aquí todavía hay algo en marcha. Espera a que termine o cancélalo allí.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Este CD no se puede leer. Según su índice, termina antes de que empiece la última pista. Así son los CD con protección anticopia que hubo a partir del año 2000. El programa no elude ninguna protección anticopia.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Demasiados errores de lectura. Limpia el CD o prueba en otra unidad.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Pista {0}: la unidad lleva {1} segundos sin avanzar. El CD se lee mal en este punto.",
+ "abgebrochen": "cancelado",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "La unidad aún no responde. Expulsa el CD con el botón de la unidad.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Cancelado. No se ha guardado ninguna pista."
 }

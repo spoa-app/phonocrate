@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Открывать коллекцию при запуске",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Удобно, если вы в основном слушаете музыку или занимаетесь коллекцией. Если программа запускается свёрнутой вместе с Windows, коллекция не открывается.",
  "Hauptfenster zeigen": "Показать главное окно",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Здесь ещё что-то выполняется. Дождитесь окончания или отмените это там."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Здесь ещё что-то выполняется. Дождитесь окончания или отмените это там.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Этот компакт-диск нельзя прочитать. Согласно оглавлению, он заканчивается раньше, чем начинается последний трек. Так выглядят диски с защитой от копирования, которые выпускались с 2000 года. Программа не обходит защиту от копирования.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Слишком много ошибок чтения. Протрите диск или попробуйте другой привод.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Трек {0}: привод не продвигается уже {1} сек. Диск здесь плохо читается.",
+ "abgebrochen": "отменено",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Привод пока не отвечает. Извлеките диск кнопкой на приводе.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Отменено. Ни один трек не сохранён."
 }

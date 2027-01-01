@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Åbn samlingen ved start",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktisk, hvis du mest hører musik eller passer samlingen. Starter programmet minimeret med Windows, åbner samlingen ikke.",
  "Hauptfenster zeigen": "Vis hovedvinduet",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Her kører stadig noget. Vent, til det er færdigt, eller annuller det der."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Her kører stadig noget. Vent, til det er færdigt, eller annuller det der.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Denne CD kan ikke læses. Ifølge sin indholdsfortegnelse slutter den, før det sidste nummer begynder. Sådan ser CD'er med kopibeskyttelse ud, som fandtes fra år 2000. Programmet omgår ikke kopibeskyttelse.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "For mange læsefejl. Rengør CD'en, eller prøv et andet drev.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Nummer {0}: Drevet er ikke kommet videre i {1} sekunder. CD'en er svær at læse her.",
+ "abgebrochen": "annulleret",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Drevet svarer ikke endnu. Skub CD'en ud med knappen på drevet.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Annulleret. Ingen numre blev gemt."
 }

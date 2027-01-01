@@ -1161,5 +1161,11 @@
  "Sammlung beim Start öffnen": "Ouvrir la collection au démarrage",
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Pratique si tu écoutes surtout de la musique ou si tu entretiens la collection. Si le programme démarre réduit avec Windows, la collection ne s'ouvre pas.",
  "Hauptfenster zeigen": "Afficher la fenêtre principale",
- "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Quelque chose est encore en cours ici. Attends la fin ou annule-le là-bas."
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Quelque chose est encore en cours ici. Attends la fin ou annule-le là-bas.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Ce CD ne peut pas être lu. D'après sa table des matières, il se termine avant le début du dernier titre. C'est le cas des CD protégés contre la copie apparus à partir de l'an 2000. Le programme ne contourne aucune protection contre la copie.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Trop d'erreurs de lecture. Nettoie le CD ou essaie un autre lecteur.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Titre {0} : le lecteur n'avance plus depuis {1} secondes. Le CD est difficile à lire ici.",
+ "abgebrochen": "annulé",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Le lecteur ne répond pas encore. Éjecte le CD avec le bouton du lecteur.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Annulé. Aucun titre n'a été enregistré."
 }
