@@ -1,4 +1,4 @@
-# PhonoCrate 0.36.2
+# PhonoCrate 0.37.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -57,6 +57,8 @@ Se o programa não conseguir escrever, por exemplo porque o disco está cheio, o
 ## Coleção
 
 Os álbuns estão à esquerda; o álbum escolhido, com a capa e as faixas, está à direita, ou por baixo em janelas estreitas. Se estiverem marcados vários álbuns, as faixas de todos aparecem à direita, um álbum por baixo do outro. Os botões em baixo aplicam-se aos álbuns marcados ou, se marcares faixas à direita, só a essas. Tudo o que diz respeito à coleção inteira está em **Mais ações**: Importar música antiga, Transferir para o leitor, Comparar duplicados, Acrescentar capas em falta, Exportar lista. Por cima da lista escolhes a ordem: **Por artista**, **Por título do álbum** ou **Por ano**.
+
+A coleção é uma janela própria, com o seu lugar na barra de tarefas. Se fechares a janela principal, a coleção continua aberta e a música não para. **Mostrar a janela principal**, entre as outras ações, trá-la de volta, e também a inserção de um CD ou DVD. O programa termina quando as duas janelas estão fechadas. Mudas isto nas definições, no primeiro separador, com **Coleção numa janela própria**. Com **Abrir a coleção ao iniciar** aparece logo.
 
 O botão **Coleção** mostra todos os CD da pasta da coleção. A pesquisa também encontra partes de palavras em título, artista, álbum, género e ano. Várias palavras restringem mais o resultado, os acentos não contam. Também podes limitar os anos e alternar entre **Álbuns** e **Faixas individuais**. A lista **Todos os CD** por baixo da pesquisa mostra o que falta e em quantos CD. Escolhe uma entrada para veres só esses; com **Selecionar tudo** e **Editar** mudas todos de uma vez:
 

@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Hierdie lêer lê op 'n vreemde bediener en word daarom nie oopgemaak nie.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} is tans oorlaai. Probeer asseblief oor 'n paar minute weer.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} reageer nie. Kontroleer asseblief die internetverbinding of probeer later weer.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} het onverwags geantwoord. Probeer asseblief later weer."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} het onverwags geantwoord. Probeer asseblief later weer.",
+ "Sammlung als eigenes Fenster": "Versameling as eie venster",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Die versameling staan dan op sy eie in die taakbalk en bly oop wanneer jy die hoofvenster minimeer of toemaak. Sonder die regmerkie lê dit altyd voor die hoofvenster. Geld vanaf die volgende keer dat jy die versameling oopmaak.",
+ "Sammlung beim Start öffnen": "Maak versameling oop by begin",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Handig as jy meestal musiek luister of die versameling versorg. Begin die program geminimeer saam met Windows, gaan die versameling nie oop nie.",
+ "Hauptfenster zeigen": "Wys hoofvenster",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Iets loop nog hier. Wag totdat dit klaar is, of kanselleer dit daar."
 }

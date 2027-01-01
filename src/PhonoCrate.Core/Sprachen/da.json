@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Filen ligger på en fremmed server og bliver derfor ikke åbnet.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} er overbelastet lige nu. Prøv igen om et par minutter.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} svarer ikke. Tjek internetforbindelsen, eller prøv igen senere.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} svarede uventet. Prøv igen senere."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} svarede uventet. Prøv igen senere.",
+ "Sammlung als eigenes Fenster": "Samling i eget vindue",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Samlingen får så sin egen plads på proceslinjen og forbliver åben, når du minimerer eller lukker hovedvinduet. Uden fluebenet ligger den altid foran hovedvinduet. Gælder, næste gang du åbner samlingen.",
+ "Sammlung beim Start öffnen": "Åbn samlingen ved start",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktisk, hvis du mest hører musik eller passer samlingen. Starter programmet minimeret med Windows, åbner samlingen ikke.",
+ "Hauptfenster zeigen": "Vis hovedvinduet",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Her kører stadig noget. Vent, til det er færdigt, eller annuller det der."
 }

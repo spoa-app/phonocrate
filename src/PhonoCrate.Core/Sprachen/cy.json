@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Mae'r ffeil hon ar weinydd dieithr, felly nid yw'n cael ei hagor.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Mae {0} yn rhy brysur ar hyn o bryd. Rho gynnig arall arni ymhen ychydig funudau.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Nid yw {0} yn ateb. Gwiria'r cysylltiad rhyngrwyd neu rho gynnig arall arni yn nes ymlaen.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Cafwyd ateb annisgwyl gan {0}. Rho gynnig arall arni yn nes ymlaen."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Cafwyd ateb annisgwyl gan {0}. Rho gynnig arall arni yn nes ymlaen.",
+ "Sammlung als eigenes Fenster": "Casgliad mewn ffenestr ar wahân",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Mae gan y casgliad wedyn ei le ei hun yn y bar tasgau ac mae'n aros ar agor pan fyddi di'n lleihau neu'n cau'r brif ffenestr. Heb y tic mae bob amser o flaen y brif ffenestr. Yn berthnasol y tro nesaf y byddi di'n agor y casgliad.",
+ "Sammlung beim Start öffnen": "Agor y casgliad wrth gychwyn",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Defnyddiol os wyt ti'n gwrando ar gerddoriaeth neu'n gofalu am y casgliad gan amlaf. Os yw'r rhaglen yn cychwyn wedi'i lleihau gyda Windows, nid yw'r casgliad yn agor.",
+ "Hauptfenster zeigen": "Dangos y brif ffenestr",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Mae rhywbeth yn dal i redeg yma. Arhosa nes iddo orffen, neu ei ganslo yno."
 }

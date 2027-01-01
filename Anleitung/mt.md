@@ -1,4 +1,4 @@
-# PhonoCrate 0.36.2
+# PhonoCrate 0.37.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -57,6 +57,8 @@ Jekk il-programm ma jistax jikteb, pereżempju għax id-diska mimlija, is-CD jib
 ## Kollezzjoni
 
 L-albums qegħdin fuq ix-xellug, u l-album magħżul bil-qoxra u t-traċċi tiegħu fuq il-lemin, jew taħt fi twieqi dojoq. Jekk tagħżel aktar minn album wieħed, fuq il-lemin jidhru t-traċċi tal-albums kollha magħżula, wieħed taħt l-ieħor. Il-buttuni t'isfel jgħoddu għall-albums magħżula jew, jekk tagħżel traċċi fuq il-lemin, għal dawk biss. Dak kollu li jikkonċerna l-kollezzjoni kollha qiegħed taħt **Aktar azzjonijiet**: Importa mużika antika, Ittrasferixxi għall-plejer, Qabbel id-doppji, Żid il-qxur neqsin, Esporta l-lista. Fuq il-lista tagħżel l-ordni: **Skont l-artist**, **Skont it-titlu tal-album** jew **Skont is-sena**.
+
+Il-kollezzjoni hija tieqa għaliha, b'postha fit-taskbar. Jekk tagħlaq it-tieqa prinċipali, il-kollezzjoni tibqa' miftuħa u l-mużika tkompli. **Uri t-tieqa prinċipali**, fost l-azzjonijiet l-oħra, iġġibha lura, u l-istess meta ddaħħal CD jew DVD. Il-programm jintemm meta ż-żewġ twieqi jkunu magħluqa. Tibdel dan fis-settings, l-ewwel tab, b'**Kollezzjoni f'tieqa għaliha**. B'**Iftaħ il-kollezzjoni fil-bidu** tkun hemm mill-ewwel.
 
 Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfittxija ssib ukoll partijiet minn kliem fit-titlu, l-artist, l-album, il-ġeneru u s-sena. Aktar kliem idejqu t-tfittxija, l-aċċenti ma jgħoddux. Tista' wkoll tillimita s-snin u taqleb bejn **Albums** u **Traċċi waħidhom**. Il-lista **Is-CDs kollha** taħt it-tfittxija turi x'hemm nieqes u f'kemm CDs. Agħżel waħda biex tara dawk biss, u b'**Agħżel kollox** u **Editja** tibdilhom f'daqqa:
 

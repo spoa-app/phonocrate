@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Этот файл находится на чужом сервере, поэтому он не открывается.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Сервис {0} сейчас перегружен. Повторите попытку через несколько минут.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Сервис {0} не отвечает. Проверьте подключение к интернету или повторите попытку позже.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Сервис {0} ответил неожиданным образом. Повторите попытку позже."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Сервис {0} ответил неожиданным образом. Повторите попытку позже.",
+ "Sammlung als eigenes Fenster": "Коллекция в отдельном окне",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Тогда у коллекции есть своё место на панели задач, и она остаётся открытой, когда вы сворачиваете или закрываете главное окно. Без галочки она всегда находится перед главным окном. Действует со следующего открытия коллекции.",
+ "Sammlung beim Start öffnen": "Открывать коллекцию при запуске",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Удобно, если вы в основном слушаете музыку или занимаетесь коллекцией. Если программа запускается свёрнутой вместе с Windows, коллекция не открывается.",
+ "Hauptfenster zeigen": "Показать главное окно",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Здесь ещё что-то выполняется. Дождитесь окончания или отмените это там."
 }

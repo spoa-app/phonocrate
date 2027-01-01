@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tá an comhad seo ar fhreastalaí anaithnid, mar sin ní osclaítear é.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Tá {0} róghnóthach faoi láthair. Bain triail eile as i gceann cúpla nóiméad.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Níl {0} ag freagairt. Seiceáil an nasc idirlín nó bain triail eile as ar ball.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Tháinig freagra gan choinne ó {0}. Bain triail eile as ar ball."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Tháinig freagra gan choinne ó {0}. Bain triail eile as ar ball.",
+ "Sammlung als eigenes Fenster": "Bailiúchán ina fhuinneog féin",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Bíonn a áit féin ag an mbailiúchán sa tascbharra ansin agus fanann sé oscailte nuair a íoslaghdaíonn nó a dhúnann tú an phríomhfhuinneog. Gan an tic bíonn sé i gcónaí os comhair na príomhfhuinneoige. Beidh feidhm leis an chéad uair eile a osclaíonn tú an bailiúchán.",
+ "Sammlung beim Start öffnen": "Oscail an bailiúchán ag an tús",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Áisiúil má bhíonn tú ag éisteacht le ceol nó ag tabhairt aire don bhailiúchán den chuid is mó. Má thosaíonn an clár íoslaghdaithe le Windows, ní osclaítear an bailiúchán.",
+ "Hauptfenster zeigen": "Taispeáin an phríomhfhuinneog",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Tá rud éigin fós ar siúl anseo. Fan go mbeidh sé críochnaithe, nó cealaigh ansin é."
 }

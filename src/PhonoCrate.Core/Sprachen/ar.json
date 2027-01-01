@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "هذا الملف موجود على خادم غريب، لذلك لا يُفتح.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} مزدحم حاليًا. يُرجى المحاولة مرة أخرى بعد بضع دقائق.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} لا يستجيب. يُرجى فحص الاتصال بالإنترنت أو المحاولة لاحقًا.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "وصل رد غير متوقع من {0}. يُرجى المحاولة لاحقًا."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "وصل رد غير متوقع من {0}. يُرجى المحاولة لاحقًا.",
+ "Sammlung als eigenes Fenster": "المجموعة في نافذة مستقلة",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "تظهر المجموعة عندئذ مستقلة في شريط المهام وتبقى مفتوحة عند تصغير النافذة الرئيسية أو إغلاقها. بدون هذه العلامة تبقى دائمًا أمام النافذة الرئيسية. يسري ذلك عند فتح المجموعة في المرة القادمة.",
+ "Sammlung beim Start öffnen": "فتح المجموعة عند بدء التشغيل",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "مفيد إذا كنت غالبًا تستمع إلى الموسيقى أو تعتني بالمجموعة. إذا بدأ البرنامج مصغرًا مع Windows فلا تُفتح المجموعة.",
+ "Hauptfenster zeigen": "إظهار النافذة الرئيسية",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "ما زال هناك شيء قيد التنفيذ هنا. انتظر حتى ينتهي أو ألغه هناك."
 }

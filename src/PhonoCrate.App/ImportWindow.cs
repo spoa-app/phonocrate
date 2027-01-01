@@ -12,8 +12,9 @@ using DvdSicherung.Oberflaeche;
 namespace PhonoCrate.App;
 
 /// <summary>Alte Musikordner erfassen, Vorschau zeigen und in die Sammlung kopieren.</summary>
-public sealed class ImportWindow : Window
+public sealed class ImportWindow : Window, IWorking
 {
+    public bool Working => _work != null;
     private readonly MainModel _model;
     private readonly TextBox _sources = new() { AcceptsReturn = true, MinHeight = 76, PlaceholderText = T(@"Ein Ordner je Zeile, zum Beispiel \\VAULT\Shared\Music") };
     private readonly Button _browse = new() { Content = T("Ordner hinzufügen"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };

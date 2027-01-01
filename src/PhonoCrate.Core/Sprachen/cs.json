@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tento soubor leží na cizím serveru, a proto se neotevře.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Služba {0} je právě přetížená. Zkus to prosím znovu za pár minut.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "Služba {0} neodpovídá. Zkontroluj připojení k internetu nebo to zkus později.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Služba {0} odpověděla neočekávaně. Zkus to prosím později."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Služba {0} odpověděla neočekávaně. Zkus to prosím později.",
+ "Sammlung als eigenes Fenster": "Sbírka jako samostatné okno",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Sbírka má pak vlastní místo na hlavním panelu a zůstane otevřená, když hlavní okno minimalizuješ nebo zavřeš. Bez zaškrtnutí je vždy před hlavním oknem. Platí od příštího otevření sbírky.",
+ "Sammlung beim Start öffnen": "Otevřít sbírku při spuštění",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktické, když hlavně posloucháš hudbu nebo se staráš o sbírku. Spustí-li se program minimalizovaný s Windows, sbírka se neotevře.",
+ "Hauptfenster zeigen": "Zobrazit hlavní okno",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Tady ještě něco běží. Počkej, až to skončí, nebo to tam zruš."
 }

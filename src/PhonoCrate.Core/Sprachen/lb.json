@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Dës Datei läit op engem frieme Server a gëtt dofir net opgemaach.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} ass grad iwwerlaascht. Probéier et w.e.g. an e puer Minutten nach eng Kéier.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} äntwert net. Kuck w.e.g. d'Internetverbindung no oder probéier et méi spéit nach eng Kéier.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} huet onerwaart geäntwert. Probéier et w.e.g. méi spéit nach eng Kéier."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} huet onerwaart geäntwert. Probéier et w.e.g. méi spéit nach eng Kéier.",
+ "Sammlung als eigenes Fenster": "Sammlung als eegen Fënster",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "D'Sammlung huet dann hir eege Plaz an der Taskleescht a bleift op, wann s du d'Haaptfënster miniméiers oder zoumëss. Ouni Heekchen läit se ëmmer virum Haaptfënster. Gëllt vun der nächster Kéier un, wou s du d'Sammlung opméchs.",
+ "Sammlung beim Start öffnen": "Sammlung beim Start opmaachen",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktesch, wann s du meeschtens Musek lauschters oder d'Sammlung fleegs. Start de Programm miniméiert mat Windows, geet d'Sammlung net op.",
+ "Hauptfenster zeigen": "Haaptfënster weisen",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Hei leeft nach eppes. Waart, bis et fäerdeg ass, oder brech et do of."
 }

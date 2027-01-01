@@ -88,16 +88,36 @@ public sealed class CollectionWindow : Window
         public Entry(CollectionItem item, TrackHit? track) : this(item, track, [item]) { }
     }
 
-    public CollectionWindow(MainModel model)
+    /// <summary>Zu diesem Fenster gehören die Fenster, die von hier aus aufgehen.</summary>
+    public Window Home => Owner as Window ?? this;
+
+    /// <param name="showMain">Holt das Hauptfenster nach vorn, falls die Sammlung für sich steht. Sonst gehört sie zum Hauptfenster.</param>
+    public CollectionWindow(MainModel model, Action? showMain = null)
     {
         _model = model;
-        Title = T("Sammlung");
+        var own = showMain != null;
+        Title = own ? $"{T("Sammlung")} – PhonoCrate" : T("Sammlung");
         MinWidth = 640;
         MinHeight = 480;
         Look.Size(this, 1350, 910);
         _pictures = new(() => _model.Settings);
         _album = new(_model, _pictures);
-        WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        WindowStartupLocation = own ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner;
+        if (own)
+        {
+            using var icon = Avalonia.Platform.AssetLoader.Open(new("avares://PhonoCrate/Assets/cd.ico"));
+            Icon = new(icon);
+            // Die Fenster von hier aus gehen mit zu. Was gerade kopiert oder aufgeräumt wird, soll das nicht unbemerkt abbrechen.
+            Closing += (_, e) =>
+            {
+                if (!IsEnabled || e.CloseReason is WindowCloseReason.OSShutdown or WindowCloseReason.ApplicationShutdown) return;
+                if (OwnedWindows.FirstOrDefault(w => w is IWorking { Working: true }) is not { } working) return;
+                e.Cancel = true;
+                _summary.Text = T("Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.");
+                if (working.WindowState == WindowState.Minimized) working.WindowState = WindowState.Normal;
+                working.Activate();
+            };
+        }
 
         _search.TextChanged += (_, _) => Fill();
         _from.TextChanged += (_, _) => Fill();
@@ -141,7 +161,7 @@ public sealed class CollectionWindow : Window
         ToolTip.SetTip(_queue, T("Hängt die markierten Alben oder Titel an die Warteschlange an. Du kannst sie auch mit der Maus nach unten auf die Leiste ziehen."));
         _folder.Click += (_, _) => OpenFolder();
         _renumber.Click += async (_, _) => { if (_model.CanChange) await MainWindow.RenumberAsync(_model, this, false); };
-        _spellings.Click += (_, _) => SpellingWindow.Open(_model, (Window)Owner!);
+        _spellings.Click += (_, _) => SpellingWindow.Open(_model, Home);
         _retag.Click += async (_, _) =>
         {
             var discs = Selection().Select(e => e.Item).Distinct().ToList();
@@ -152,7 +172,7 @@ public sealed class CollectionWindow : Window
 
             async Task Open(CollectionItem item)
             {
-                (Owner as Window)?.Activate();
+                if (showMain != null) showMain(); else (Owner as Window)?.Activate();
                 await _model.OpenRecordAsync(item.RecordPath);
             }
         };
@@ -164,14 +184,14 @@ public sealed class CollectionWindow : Window
             _summary.Text = await _model.CompleteCoversAsync();
             _covers.IsEnabled = true;
         };
-        _ripped.Click += (_, _) => ImportWindow.Open(_model, (Window)Owner!, true);
+        _ripped.Click += (_, _) => ImportWindow.Open(_model, Home, true);
         ToolTip.SetTip(_ripped, T("Kopiert gerippte CDs, die noch nicht in der Sammlung sind, nach einer Vorschau dorthin"));
-        _import.Click += (_, _) => ImportWindow.Open(_model, (Window)Owner!);
-        _backup.Click += (_, _) => BackupWindow.Open(_model, (Window)Owner!, false);
-        _player.Click += (_, _) => BackupWindow.Open(_model, (Window)Owner!, true);
+        _import.Click += (_, _) => ImportWindow.Open(_model, Home);
+        _backup.Click += (_, _) => BackupWindow.Open(_model, Home, false);
+        _player.Click += (_, _) => BackupWindow.Open(_model, Home, true);
         _export.Click += async (_, _) => await ExportAsync();
-        _playlists.Click += (_, _) => PlaylistWindow.Open(_model, (Window)Owner!);
-        _twice.Click += (_, _) => DuplicateWindow.Open(_model, (Window)Owner!);
+        _playlists.Click += (_, _) => PlaylistWindow.Open(_model, Home);
+        _twice.Click += (_, _) => DuplicateWindow.Open(_model, Home);
         _enlist.Click += async (_, _) => await ShowListsAsync();
         ToolTip.SetTip(_import, T("Alte Musikordner einlesen, Vorschau ansehen und in die Sammlung kopieren"));
         ToolTip.SetTip(_player, T("Bringt zum Beispiel den Bluesound Vault auf den Stand der Sammlung"));
@@ -186,6 +206,13 @@ public sealed class CollectionWindow : Window
         var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _kind, _view, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
         Grid.SetColumn(limits, 1);
         _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, _renumber, new Separator(), _export } };
+        if (showMain != null)
+        {
+            var back = new MenuItem { Header = T("Hauptfenster zeigen") };
+            back.Click += (_, _) => showMain();
+            ((MenuFlyout)_more.Flyout).Items.Insert(0, back);
+            ((MenuFlyout)_more.Flyout).Items.Insert(1, new Separator());
+        }
         var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _ripped, _twice, _spellings, _playlists, _more, _backup } };
         Grid.SetColumn(tools, 1);
         var filters = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _checkBox, _order } };
@@ -343,7 +370,7 @@ public sealed class CollectionWindow : Window
             });
             _summary.Text = added == 1 ? T($"1 Titel zu „{list.Name}“ hinzugefügt.") : T($"{added} Titel zu „{list.Name}“ hinzugefügt.");
             // Eine neue Liste braucht gleich einen Namen.
-            if (isNew) PlaylistWindow.Open(_model, (Window)Owner!, list.File);
+            if (isNew) PlaylistWindow.Open(_model, Home, list.File);
             else _model.NotifyPlaylists();
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _summary.Text = T($"Nicht gespeichert: {e.Message}"); }

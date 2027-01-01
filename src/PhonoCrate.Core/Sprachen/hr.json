@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Ova datoteka je na nepoznatom poslužitelju i zato se ne otvara.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} je trenutačno preopterećen. Pokušaj ponovno za nekoliko minuta.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} ne odgovara. Provjeri internetsku vezu ili pokušaj ponovno kasnije.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} je neočekivano odgovorio. Pokušaj ponovno kasnije."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} je neočekivano odgovorio. Pokušaj ponovno kasnije.",
+ "Sammlung als eigenes Fenster": "Zbirka u vlastitom prozoru",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Zbirka tada ima svoje mjesto na programskoj traci i ostaje otvorena kad smanjiš ili zatvoriš glavni prozor. Bez kvačice uvijek stoji ispred glavnog prozora. Vrijedi od sljedećeg otvaranja zbirke.",
+ "Sammlung beim Start öffnen": "Otvori zbirku pri pokretanju",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktično ako uglavnom slušaš glazbu ili uređuješ zbirku. Ako se program pokrene smanjen s Windowsima, zbirka se ne otvara.",
+ "Hauptfenster zeigen": "Prikaži glavni prozor",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Ovdje još nešto radi. Pričekaj da završi ili ga ondje prekini."
 }

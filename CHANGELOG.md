@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.37.0 (01.01.2027)
+
+- Neu: Die Sammlung ist ein eigenes Fenster mit eigenem Platz in der Taskleiste. Sie bleibt offen und die Musik läuft weiter, wenn du das Hauptfenster minimierst oder schließt. Das Programm endet, wenn beide Fenster zu sind. Wie früher geht es auch: Einstellungen, Ausgabe, „Sammlung als eigenes Fenster“ ausschalten.
+- Neu: Die Sammlung öffnet sich auf Wunsch gleich beim Start. Einstellungen, Ausgabe, „Sammlung beim Start öffnen“.
+
 ## 0.36.2 (31.12.2026)
 
 - Geändert: Ist MusicBrainz oder ein anderer Dienst überlastet, wartet das Programm so lange, wie der Dienst es wünscht, und fragt dann noch einmal.

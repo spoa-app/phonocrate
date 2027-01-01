@@ -26,7 +26,7 @@ public partial class MainWindow : Window
         Program.ErrorShown = t => _model.Status = t;
         _model.AttentionNeeded += () =>
         {
-            Activate();
+            ShowMain();
             ArtistBox.Focus();
             Sound(0x30);
         };
@@ -38,45 +38,71 @@ public partial class MainWindow : Window
             Pausiert = () => _model.NeedsDrive,
         };
         _model.DriveInUse = () => _dvd.Laeuft;
-        _dvd.DvdErkannt += () => Tabs.SelectedItem = DvdTab;
+        _dvd.DvdErkannt += () => { Tabs.SelectedItem = DvdTab; ComeBack(); };
+        _model.DiscFound += ComeBack;
+        _model.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainModel.BackupNeedsLook) && _model.BackupNeedsLook) ComeBack(); };
         DvdView.DataContext = _dvd;
         _dvd.Starten();
         if (!Program.DemoMode || Program.ForceBackup) _model.StartAutoBackup();
         if (Program.Minimized) WindowState = WindowState.Minimized;
-        SingleInstance.OnSecondStart(() => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        SingleInstance.OnSecondStart(() => Avalonia.Threading.Dispatcher.UIThread.Post(ShowMain));
+        Opened += async (_, _) =>
         {
-            if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
-            Activate();
-        }));
-        Opened += async (_, _) => await LookForUpdateAsync();
+            if (_opened) return;
+            _opened = true;
+            if (_model.Settings.CollectionAtStart && !Program.Minimized && Program.RetagFolder == null) OpenCollection(null, new());
+            await LookForUpdateAsync();
+        };
         Closing += async (_, e) =>
         {
             if (_closing) return;
             e.Cancel = true;
+            if (!_ending && !_dvd.Laeuft && !_model.Busy && _collection is { Owner: null } && e.CloseReason is not (WindowCloseReason.OSShutdown or WindowCloseReason.ApplicationShutdown)) { GoAway(); return; }
             var running = _dvd.Laeuft ? T("Es wird noch eine DVD gesichert.") : _model.Busy ? T("Es wird noch eine CD gelesen oder ein Album bearbeitet.")
                 : _model.Aligning ? T("Die Schreibweisen der Sammlung werden noch angeglichen.") : _model.Renaming ? T("Die Dateien der Sammlung werden noch umbenannt.") : _model.BackupRunning ? T("Die Sammlung wird noch gesichert.") : "";
-            if (running != "") { (CloseText.Text, CloseQuestion.IsVisible) = (running, true); return; }
+            if (running != "") { (CloseText.Text, CloseQuestion.IsVisible) = (running, true); ComeBack(); return; }
             await CloseAsync();
         };
     }
 
+    /// <summary>Steht die Sammlung für sich, bleibt das Programm offen, bis auch sie zu ist. Das Hauptfenster verschwindet nur.</summary>
+    private void GoAway()
+    {
+        if (OwnedWindows.FirstOrDefault(w => w is IWorking { Working: true }) is { } working) { working.Activate(); return; }
+        foreach (var w in OwnedWindows.ToList()) w.Close();
+        Hide();
+    }
+
+    /// <summary>Holt das geschlossene Hauptfenster zurück, wenn es etwas zu sehen gibt.</summary>
+    private void ComeBack() { if (_opened && !IsVisible && !_closing) Show(); }
+
+    private void ShowMain()
+    {
+        ComeBack();
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Activate();
+    }
+
     private readonly DvdModell _dvd;
     private readonly PlayerBar _bar;
-    private bool _closing;
+    private bool _opened, _closing, _ending;
 
     private void KeepRunning(object? s, RoutedEventArgs e) => CloseQuestion.IsVisible = false;
     private async void CloseAnyway(object? s, RoutedEventArgs e) => await CloseAsync();
 
     private async Task CloseAsync()
     {
-        IsEnabled = false;
+        if (_ending) return;
+        (_ending, IsEnabled) = (true, false);
+        if (_collection != null) _collection.IsEnabled = false;
         _model.Cancel();
         _model.ClosePlayer();
         // Wartet, bis unfertige Dateien gelöscht sind. Antwortet ein Laufwerk gar nicht mehr, geht es trotzdem zu.
         var patience = _dvd.Laeuft || _model.BackupRunning ? 30_000 : 5_000;
         await Task.WhenAny(Task.WhenAll(_dvd.Beenden(), _model.StopAutoBackupAsync()), Task.Delay(patience));
         _closing = true;
-        SingleInstance.EndSoon();
+        if (!Program.DemoMode) SingleInstance.EndSoon();
+        _collection?.Close();
         Close();
     }
 
@@ -116,13 +142,25 @@ public partial class MainWindow : Window
     private void OpenCollection(object? s, RoutedEventArgs e)
     {
         _model.ScanCollection();
-        if (_collection != null) { _collection.Activate(); return; }
-        _collection = new CollectionWindow(_model);
+        if (_collection != null)
+        {
+            if (_collection.WindowState == WindowState.Minimized) _collection.WindowState = WindowState.Normal;
+            _collection.Activate();
+            return;
+        }
+        var apart = _model.Settings.CollectionApart;
+        _collection = new CollectionWindow(_model, apart ? ShowMain : null);
         // Die Leiste steht immer nur in einem Fenster: in der Sammlung, solange sie zu sehen ist.
-        _collection.Closed += (_, _) => { _collection = null; _bar.Elsewhere = false; };
+        _collection.Closed += (_, _) =>
+        {
+            _collection = null;
+            _bar.Elsewhere = false;
+            // Das letzte sichtbare Fenster ist zu, also endet das Programm.
+            if (!IsVisible && !_ending) Close();
+        };
         _collection.PropertyChanged += (_, change) => { if (change.Property == WindowStateProperty && _collection != null) _bar.Elsewhere = _collection.WindowState != WindowState.Minimized; };
         _bar.Elsewhere = true;
-        _collection.Show(this);
+        if (apart) _collection.Show(); else _collection.Show(this);
     }
 
     private async void OpenRework(object? s, RoutedEventArgs e)

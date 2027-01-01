@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tämä tiedosto on vieraalla palvelimella, joten sitä ei avata.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} on juuri nyt ylikuormittunut. Yritä uudelleen muutaman minuutin kuluttua.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} ei vastaa. Tarkista internetyhteys tai yritä myöhemmin uudelleen.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} vastasi odottamattomasti. Yritä myöhemmin uudelleen."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} vastasi odottamattomasti. Yritä myöhemmin uudelleen.",
+ "Sammlung als eigenes Fenster": "Kokoelma omassa ikkunassa",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Kokoelmalla on silloin oma paikka tehtäväpalkissa, ja se pysyy auki, kun pienennät tai suljet pääikkunan. Ilman valintaa se on aina pääikkunan edessä. Tulee voimaan, kun seuraavan kerran avaat kokoelman.",
+ "Sammlung beim Start öffnen": "Avaa kokoelma käynnistettäessä",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Kätevä, jos enimmäkseen kuuntelet musiikkia tai hoidat kokoelmaa. Jos ohjelma käynnistyy pienennettynä Windowsin mukana, kokoelma ei avaudu.",
+ "Hauptfenster zeigen": "Näytä pääikkuna",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Jotain on vielä käynnissä. Odota, kunnes se on valmis, tai peruuta se siellä."
 }

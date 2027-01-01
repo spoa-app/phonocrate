@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Kjo skedë ndodhet në një server të panjohur, prandaj nuk hapet.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} është i mbingarkuar tani. Provo përsëri pas disa minutash.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} nuk përgjigjet. Kontrollo lidhjen me internetin ose provo më vonë.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} dha një përgjigje të papritur. Provo përsëri më vonë."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} dha një përgjigje të papritur. Provo përsëri më vonë.",
+ "Sammlung als eigenes Fenster": "Koleksioni në dritare më vete",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Koleksioni ka atëherë vendin e vet në shiritin e detyrave dhe mbetet i hapur kur minimizon ose mbyll dritaren kryesore. Pa shenjën qëndron gjithmonë para dritares kryesore. Vlen herën tjetër që hap koleksionin.",
+ "Sammlung beim Start öffnen": "Hap koleksionin në nisje",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktike nëse kryesisht dëgjon muzikë ose kujdesesh për koleksionin. Nëse programi niset i minimizuar me Windows, koleksioni nuk hapet.",
+ "Hauptfenster zeigen": "Shfaq dritaren kryesore",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Këtu ende po ecën diçka. Prit sa të mbarojë ose anuloje atje."
 }

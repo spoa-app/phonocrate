@@ -1,4 +1,4 @@
-# PhonoCrate 0.36.2
+# PhonoCrate 0.37.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -57,6 +57,8 @@ If the program cannot write, for example because the disk is full, the CD stays 
 ## Collection
 
 The albums are on the left, the chosen album with its cover and tracks is on the right, or below in narrow windows. If several albums are selected, the tracks of all of them are listed on the right, one album below the other. The buttons at the bottom apply to the selected albums or, if you select tracks on the right, only to those. Everything that concerns the whole collection is under **More actions**: Import old music, Transfer to player, Compare duplicates, Add missing covers, Export list. Above the list you choose the order: **By artist**, **By album title** or **By year**.
+
+The collection is a window of its own with its own place in the taskbar. If you close the main window, the collection stays open and the music keeps playing. **More actions**, **Show main window** brings it back, and so does inserting a CD or DVD. The program ends when both windows are closed. You can change this under Settings, Output, with **Collection as its own window**. With **Open collection at startup** it is there right away.
 
 The **Collection** button shows all CDs in the collection folder. The search also finds parts of words in title, artist, album, genre and year. Several words narrow it down further, accents do not matter. You can also set a range of years and switch between **Albums** and **Single tracks**. The **All CDs** list below the search shows what is missing and on how many CDs. Choose an entry to see only those, **Select all** and **Edit** changes them in one go:
 

@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "This file is on an unknown server, so it is not opened.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} is overloaded right now. Please try again in a few minutes.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} is not responding. Please check the internet connection or try again later.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} gave an unexpected answer. Please try again later."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} gave an unexpected answer. Please try again later.",
+ "Sammlung als eigenes Fenster": "Collection as its own window",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "The collection then has its own place in the taskbar and stays open when you minimize or close the main window. Without the check mark it always stays in front of the main window. Applies the next time you open the collection.",
+ "Sammlung beim Start öffnen": "Open collection at startup",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Handy if you mostly listen to music or look after the collection. If the program starts minimized with Windows, the collection does not open.",
+ "Hauptfenster zeigen": "Show main window",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Something is still running here. Wait until it is finished, or cancel it there."
 }

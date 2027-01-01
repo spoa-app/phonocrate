@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "See fail asub võõras serveris ja seepärast seda ei avata.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} on praegu üle koormatud. Proovi mõne minuti pärast uuesti.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} ei vasta. Kontrolli internetiühendust või proovi hiljem uuesti.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} vastas ootamatult. Proovi hiljem uuesti."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} vastas ootamatult. Proovi hiljem uuesti.",
+ "Sammlung als eigenes Fenster": "Kogu omaette aknas",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Kogul on siis tegumiribal oma koht ja see jääb avatuks, kui peaakna minimeerid või sulged. Ilma linnukeseta on see alati peaakna ees. Kehtib kogu järgmisest avamisest.",
+ "Sammlung beim Start öffnen": "Ava kogu käivitamisel",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Mugav, kui peamiselt kuulad muusikat või hooldad kogu. Kui programm käivitub koos Windowsiga minimeeritult, kogu ei avane.",
+ "Hauptfenster zeigen": "Näita peaakent",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Siin veel midagi käib. Oota, kuni see lõpeb, või katkesta see seal."
 }

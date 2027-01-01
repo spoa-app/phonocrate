@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Þessi skrá er á ókunnum netþjóni og er því ekki opnuð.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "Of mikið álag er á {0} núna. Reyndu aftur eftir nokkrar mínútur.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} svarar ekki. Athugaðu nettenginguna eða reyndu aftur síðar.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Óvænt svar barst frá {0}. Reyndu aftur síðar."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "Óvænt svar barst frá {0}. Reyndu aftur síðar.",
+ "Sammlung als eigenes Fenster": "Safn í eigin glugga",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Safnið fær þá eigin stað á verkstikunni og helst opið þegar þú felur eða lokar aðalglugganum. Án haksins er það alltaf fyrir framan aðalgluggann. Gildir næst þegar þú opnar safnið.",
+ "Sammlung beim Start öffnen": "Opna safnið við ræsingu",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Hentugt ef þú hlustar aðallega á tónlist eða sinnir safninu. Ef forritið ræsist falið með Windows opnast safnið ekki.",
+ "Hauptfenster zeigen": "Sýna aðalgluggann",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Hér er eitthvað enn í gangi. Bíddu þar til því lýkur eða hættu við það þar."
 }

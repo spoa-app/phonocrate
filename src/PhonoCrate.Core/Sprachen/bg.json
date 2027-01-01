@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Този файл е на чужд сървър и затова не се отваря.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} в момента е претоварен. Опитай отново след няколко минути.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} не отговаря. Провери връзката с интернет или опитай по-късно.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} отговори неочаквано. Опитай отново по-късно."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} отговори неочаквано. Опитай отново по-късно.",
+ "Sammlung als eigenes Fenster": "Колекцията в отделен прозорец",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Тогава колекцията стои самостоятелно в лентата на задачите и остава отворена, когато минимизираш или затвориш главния прозорец. Без отметката тя винаги е пред главния прозорец. Важи от следващото отваряне на колекцията.",
+ "Sammlung beim Start öffnen": "Отваряне на колекцията при старт",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Удобно, ако най-вече слушаш музика или поддържаш колекцията. Ако програмата стартира минимизирана с Windows, колекцията не се отваря.",
+ "Hauptfenster zeigen": "Показване на главния прозорец",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Тук още нещо се изпълнява. Изчакай да приключи или го прекъсни там."
 }

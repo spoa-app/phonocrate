@@ -426,6 +426,8 @@ public sealed class MainModel : Observable
 
     /// <summary>Das Programm braucht eine Entscheidung oder ist mit Problemen fertig.</summary>
     public event Action? AttentionNeeded;
+    /// <summary>Eine CD liegt ein und wird gleich gelesen.</summary>
+    public event Action? DiscFound;
     public event Action? Finished;
     /// <summary>Nur ein Warnton, ohne das Fenster nach vorn zu holen.</summary>
     public event Action? AttentionSound;
@@ -718,6 +720,7 @@ public sealed class MainModel : Observable
     private async void OnInserted(IDiscDrive drive, Toc toc)
     {
         if (_toc != null || Busy) return;
+        DiscFound?.Invoke();
         ReworkEntry? entry = null;
         AlbumRecord? record = null;
         // Antwortet das Laufwerk der Sammlung nicht, wird die CD trotzdem gelesen.

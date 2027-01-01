@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "이 파일은 알 수 없는 서버에 있어 열지 않습니다.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} 서비스가 지금 혼잡합니다. 몇 분 후에 다시 시도해 주세요.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} 서비스가 응답하지 않습니다. 인터넷 연결을 확인하거나 나중에 다시 시도해 주세요.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} 서비스가 예상과 다르게 응답했습니다. 나중에 다시 시도해 주세요."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} 서비스가 예상과 다르게 응답했습니다. 나중에 다시 시도해 주세요.",
+ "Sammlung als eigenes Fenster": "컬렉션을 별도의 창으로",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "컬렉션이 작업 표시줄에 따로 표시되며 기본 창을 최소화하거나 닫아도 열려 있습니다. 선택하지 않으면 항상 기본 창 앞에 있습니다. 다음에 컬렉션을 열 때부터 적용됩니다.",
+ "Sammlung beim Start öffnen": "시작할 때 컬렉션 열기",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "주로 음악을 듣거나 컬렉션을 관리할 때 편리합니다. 프로그램이 Windows와 함께 최소화되어 시작되면 컬렉션은 열리지 않습니다.",
+ "Hauptfenster zeigen": "기본 창 표시",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "아직 실행 중인 작업이 있습니다. 끝날 때까지 기다리거나 그 창에서 취소해 주세요."
 }

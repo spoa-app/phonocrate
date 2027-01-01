@@ -47,6 +47,9 @@ public sealed class Settings
     public bool DiscFolders { get; set; }
     /// <summary>Zeigt Auto-DJ und Decks. Der normale Player bleibt immer.</summary>
     public bool DjMode { get; set; } = true;
+    /// <summary>Die Sammlung ist ein eigenes Fenster und hängt nicht am Hauptfenster.</summary>
+    public bool CollectionApart { get; set; } = true;
+    public bool CollectionAtStart { get; set; }
     /// <summary>Die Bereiche neben der Musik in ihrer Reihenfolge, auf Wunsch mit eigenen Ordnern und Namen.</summary>
     public List<AreaSettings> AreaList { get; set; } = [];
     /// <summary>Bis 0.27.0 standen hier die Ordner der Bereiche.</summary>

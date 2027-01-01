@@ -1155,5 +1155,11 @@
  "Diese Datei liegt auf einem fremden Server und wird deshalb nicht geöffnet.": "Tệp này nằm trên một máy chủ lạ nên không được mở.",
  "{0} ist gerade überlastet. Bitte versuch es in ein paar Minuten noch einmal.": "{0} hiện đang quá tải. Hãy thử lại sau vài phút.",
  "{0} antwortet nicht. Bitte prüf die Internetverbindung oder versuch es später noch einmal.": "{0} không phản hồi. Hãy kiểm tra kết nối Internet hoặc thử lại sau.",
- "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} trả lời không như mong đợi. Hãy thử lại sau."
+ "{0} hat unerwartet geantwortet. Bitte versuch es später noch einmal.": "{0} trả lời không như mong đợi. Hãy thử lại sau.",
+ "Sammlung als eigenes Fenster": "Bộ sưu tập ở cửa sổ riêng",
+ "Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.": "Khi đó bộ sưu tập có chỗ riêng trên thanh tác vụ và vẫn mở khi bạn thu nhỏ hoặc đóng cửa sổ chính. Nếu không đánh dấu, nó luôn nằm trước cửa sổ chính. Áp dụng từ lần mở bộ sưu tập tiếp theo.",
+ "Sammlung beim Start öffnen": "Mở bộ sưu tập khi khởi động",
+ "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Tiện nếu bạn chủ yếu nghe nhạc hoặc chăm sóc bộ sưu tập. Nếu chương trình khởi động thu nhỏ cùng Windows, bộ sưu tập không mở.",
+ "Hauptfenster zeigen": "Hiện cửa sổ chính",
+ "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Ở đây vẫn còn việc đang chạy. Hãy đợi cho xong hoặc hủy ở đó."
 }
