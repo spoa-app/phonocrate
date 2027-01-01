@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Lest. Fajls ikkupjati u vverifikati: {0}.",
  "Schon aktuell: {0}.": "Diġà aġġornati: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Oħroġ l-istick jew il-kard minn Windows qabel ma taqlagħha.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Jikkopja l-mużika fuq stick USB, kard tal-memorja, plejer MP3 jew għall-mowbajl, bħala MP3 jekk trid"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Jikkopja l-mużika fuq stick USB, kard tal-memorja, plejer MP3 jew għall-mowbajl, bħala MP3 jekk trid",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Is-CD il-ġdid qed jistenna, għax il-bidliet tiegħek fl-aħħar wieħed għadhom mhumiex issejvjati. Ikklikkja “Ikteb it-tags”, jew warrabhom b’“Aqra s-CD”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Biex teditja, tista’ wkoll tkaxkar hawn folder ta’ album issejvjat.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Hawn m’hemmx cd-info.json. Żid l-ewwel il-mużika l-antika fil-kollezzjoni b’“Importa mużika antika”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dawn huma aktar minn {0} album. Kaxkar inqas f’daqqa."
 }

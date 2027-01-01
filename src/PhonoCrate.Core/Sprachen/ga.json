@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Críochnaithe. Comhaid cóipeáilte agus seiceáilte: {0}.",
  "Schon aktuell: {0}.": "Cothrom le dáta cheana: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Díchuir an mhéaróg nó an cárta in Windows sula mbaineann tú amach é.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Cóipeálann sé ceol chuig méaróg USB, cárta cuimhne, seinnteoir MP3 nó don fhón, mar MP3 más mian leat"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Cóipeálann sé ceol chuig méaróg USB, cárta cuimhne, seinnteoir MP3 nó don fhón, mar MP3 más mian leat",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Tá an CD nua ag fanacht, mar níl do chuid athruithe ar an gceann deireanach sábháilte fós. Cliceáil “Scríobh clibeanna”, nó caith uait iad le “Léigh an CD”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Chun eagarthóireacht a dhéanamh, is féidir leat fillteán albaim sábháilte a tharraingt anseo freisin.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Níl aon cd-info.json anseo. Cuir ceol níos sine leis an mbailiúchán ar dtús le “Tóg isteach seancheol”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Sin níos mó ná {0} albam. Tarraing níos lú in aon turas."
 }

@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Wedi gorffen. Ffeiliau a gopïwyd ac a wiriwyd: {0}.",
  "Schon aktuell: {0}.": "Yn gyfredol eisoes: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Taflu'r cof bach neu'r cerdyn allan yn Windows cyn ei dynnu.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Yn copïo cerddoriaeth i gof bach USB, cerdyn cof, chwaraewr MP3 neu ar gyfer y ffôn, fel MP3 os wyt ti eisiau"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Yn copïo cerddoriaeth i gof bach USB, cerdyn cof, chwaraewr MP3 neu ar gyfer y ffôn, fel MP3 os wyt ti eisiau",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Mae’r CD newydd yn aros, gan nad yw dy newidiadau i’r un olaf wedi’u cadw eto. Clicia ar “Ysgrifennu tagiau”, neu gwaredu nhw gyda “Darllen CD”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "I olygu, gelli di hefyd lusgo ffolder albwm sydd wedi’i gadw yma.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Does dim cd-info.json yma. Ychwanega gerddoriaeth hŷn yn y casgliad yn gyntaf gyda “Mewnforio hen gerddoriaeth”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Mae hyn yn fwy na {0} albwm. Llusga lai ar y tro."
 }

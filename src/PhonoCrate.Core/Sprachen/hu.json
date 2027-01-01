@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Kész. Átmásolt és ellenőrzött fájlok: {0}.",
  "Schon aktuell: {0}.": "Már naprakész: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Kihúzás előtt add ki a pendrive-ot vagy a kártyát a Windowsban.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Zenét másol pendrive-ra, memóriakártyára, MP3-lejátszóra vagy a mobilhoz, kívánságra MP3-ként"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Zenét másol pendrive-ra, memóriakártyára, MP3-lejátszóra vagy a mobilhoz, kívánságra MP3-ként",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Az új CD vár, mert az előzőn végzett módosításaid még nincsenek mentve. Kattints ide: „Címkék írása”, vagy vesd el őket ezzel: „CD beolvasása”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Szerkesztéshez egy mentett albummappát is ide húzhatsz.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Itt nincs cd-info.json. A régebbi zenét először vedd fel a gyűjteménybe ezzel: „Régi zene átvétele”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Ez több mint {0} album. Húzz ide egyszerre kevesebbet."
 }

@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "تم. نُسخ وفُحص: {0} من الملفات.",
  "Schon aktuell: {0}.": "محدَّث بالفعل: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "أخرج الذاكرة أو البطاقة من ويندوز قبل نزعها.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "ينسخ الموسيقى إلى ذاكرة USB أو بطاقة ذاكرة أو مشغل MP3 أو للهاتف، وبصيغة MP3 عند الرغبة"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "ينسخ الموسيقى إلى ذاكرة USB أو بطاقة ذاكرة أو مشغل MP3 أو للهاتف، وبصيغة MP3 عند الرغبة",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "القرص الجديد ينتظر، لأن تغييراتك على القرص السابق لم تُحفظ بعد. انقر على «كتابة الوسوم»، أو تجاهلها بالنقر على «قراءة القرص».",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "للتحرير يمكنك أيضًا سحب مجلد ألبوم محفوظ إلى هنا.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "لا يوجد ملف cd-info.json هنا. أضف الموسيقى الأقدم أولًا في المجموعة عبر «استيراد موسيقى قديمة».",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "هذه أكثر من {0} ألبوم. اسحب عددًا أقل في المرة الواحدة."
 }

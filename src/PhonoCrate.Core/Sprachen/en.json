@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Done. Files copied and verified: {0}.",
  "Schon aktuell: {0}.": "Already up to date: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Eject the stick or card in Windows before you remove it.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copies music to a USB stick, a memory card, an MP3 player or for your phone, as MP3 if you like"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copies music to a USB stick, a memory card, an MP3 player or for your phone, as MP3 if you like",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "The new CD is waiting because your changes to the last one are not saved yet. Click “Write tags”, or discard them with “Read CD”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "To edit, you can also drag a saved album folder here.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "There is no cd-info.json here. Add older music to the collection first with “Import old music”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "That is more than {0} albums. Drag fewer at a time."
 }

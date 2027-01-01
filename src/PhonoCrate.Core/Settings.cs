@@ -200,6 +200,7 @@ public sealed class Settings
         : T("Gib für die Datenbank einen vollständigen Ordner an, zum Beispiel „D:\\PhonoCrate“.");
 
     public bool IsInCollection(string path) => IsBelow(path, EffectiveCollectionFolder);
+    public bool IsInTarget(string path) => IsBelow(path, EffectiveTargetFolder);
 
     /// <summary>Dieselben Einstellungen, aber mit der Sammlung als Zielordner.</summary>
     public Settings ForCollection()

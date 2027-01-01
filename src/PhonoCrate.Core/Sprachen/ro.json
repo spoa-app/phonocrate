@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Gata. Fișiere copiate și verificate: {0}.",
  "Schon aktuell: {0}.": "Deja la zi: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Ejectează stickul sau cardul în Windows înainte de a-l scoate.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copiază muzică pe un stick USB, un card de memorie, un player MP3 sau pentru telefon, la cerere ca MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copiază muzică pe un stick USB, un card de memorie, un player MP3 sau pentru telefon, la cerere ca MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "CD-ul nou așteaptă, pentru că modificările tale la cel anterior nu sunt încă salvate. Apasă pe „Scrie etichetele” sau renunță la ele cu „Citește CD-ul”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Pentru editare poți și să tragi aici dosarul unui album salvat.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Aici nu există cd-info.json. Adaugă mai întâi muzica mai veche în colecție cu „Preia muzica veche”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Sunt peste {0} albume. Trage mai puține odată."
 }

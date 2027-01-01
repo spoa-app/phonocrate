@@ -105,6 +105,7 @@ public sealed class CollectionWindow : Window
         _pictures = new(() => _model.Settings);
         _album = new(_model, _pictures);
         WindowStartupLocation = own ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner;
+        AlbumDrop.Enable(this, _model, t => _summary.Text = t);
         if (own)
         {
             using var icon = Avalonia.Platform.AssetLoader.Open(new("avares://PhonoCrate/Assets/cd.ico"));

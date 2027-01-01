@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "הסתיים. קבצים שהועתקו ונבדקו: {0}.",
  "Schon aktuell: {0}.": "כבר מעודכנים: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "יש להוציא את ההתקן או הכרטיס דרך Windows לפני שמנתקים אותו.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "מעתיק מוזיקה לדיסק און קי, לכרטיס זיכרון, לנגן MP3 או עבור הטלפון, ואם רוצים כ-MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "מעתיק מוזיקה לדיסק און קי, לכרטיס זיכרון, לנגן MP3 או עבור הטלפון, ואם רוצים כ-MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "התקליטור החדש ממתין, כי השינויים שלך בקודם עדיין לא נשמרו. אפשר ללחוץ על «כתיבת תגיות», או לוותר עליהם באמצעות «קריאת תקליטור».",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "לעריכה אפשר גם לגרור לכאן תיקייה של אלבום שמור.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "אין כאן cd-info.json. מוזיקה ישנה יותר יש להוסיף קודם לאוסף באמצעות «ייבוא מוזיקה ישנה».",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "אלה יותר מ־{0} אלבומים. נא לגרור פחות בכל פעם."
 }

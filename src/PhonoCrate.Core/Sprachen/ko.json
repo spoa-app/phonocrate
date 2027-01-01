@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "완료. 복사하고 확인한 파일: {0}.",
  "Schon aktuell: {0}.": "이미 최신: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "USB나 카드를 뽑기 전에 Windows에서 꺼내기를 하세요.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "음악을 USB, 메모리 카드, MP3 플레이어 또는 휴대폰용으로 복사하며, 원하면 MP3로 만듭니다"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "음악을 USB, 메모리 카드, MP3 플레이어 또는 휴대폰용으로 복사하며, 원하면 MP3로 만듭니다",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "이전 CD의 변경 사항이 아직 저장되지 않아 새 CD가 대기 중입니다. “태그 쓰기”를 클릭하거나 “CD 읽기”로 변경 사항을 버리세요.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "저장된 앨범 폴더를 여기로 끌어와 편집할 수도 있습니다.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "여기에는 cd-info.json이 없습니다. 오래된 음악은 먼저 컬렉션에서 “옛 음악 가져오기”로 추가하세요.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "앨범이 {0}개를 넘습니다. 한 번에 더 적게 끌어오세요."
 }

@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Selesai. File yang disalin dan diperiksa: {0}.",
  "Schon aktuell: {0}.": "Sudah terbaru: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Keluarkan flash disk atau kartu di Windows sebelum mencabutnya.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Menyalin musik ke flash disk, kartu memori, pemutar MP3, atau untuk ponsel, bila mau sebagai MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Menyalin musik ke flash disk, kartu memori, pemutar MP3, atau untuk ponsel, bila mau sebagai MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "CD baru menunggu karena perubahanmu pada CD sebelumnya belum disimpan. Klik “Tulis tag”, atau buang perubahan dengan “Baca CD”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Untuk mengedit, kamu juga bisa menyeret folder album yang tersimpan ke sini.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Tidak ada cd-info.json di sini. Tambahkan dulu musik lama ke koleksi dengan “Masukkan musik lama”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Itu lebih dari {0} album. Seret lebih sedikit sekaligus."
 }

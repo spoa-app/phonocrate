@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Tapos na. Mga file na nakopya at nasuri: {0}.",
  "Schon aktuell: {0}.": "Napapanahon na: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "I-eject ang stick o card sa Windows bago mo ito alisin.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kinokopya ang musika sa USB stick, memory card, MP3 player o para sa telepono, bilang MP3 kung gusto mo"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kinokopya ang musika sa USB stick, memory card, MP3 player o para sa telepono, bilang MP3 kung gusto mo",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Naghihintay ang bagong CD dahil hindi pa naka-save ang mga pagbabago mo sa nauna. I-click ang “Isulat ang mga tag”, o itapon ang mga ito sa “Basahin ang CD”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Para mag-edit, puwede mo ring i-drag dito ang naka-save na folder ng album.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Walang cd-info.json dito. Idagdag muna ang mas lumang musika sa koleksiyon gamit ang “Idagdag ang lumang musika”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Mahigit {0} album iyan. Mag-drag ng mas kaunti sa bawat pagkakataon."
 }

@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Klaar. Gekopieerd en gecontroleerd: {0} bestanden.",
  "Schon aktuell: {0}.": "Al actueel: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Werp de stick of kaart uit in Windows voordat je hem verwijdert.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopieert muziek naar een USB-stick, een geheugenkaart, een MP3-speler of voor de telefoon, desgewenst als MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopieert muziek naar een USB-stick, een geheugenkaart, een MP3-speler of voor de telefoon, desgewenst als MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "De nieuwe cd wacht, omdat je wijzigingen aan de vorige nog niet zijn opgeslagen. Klik op ‘Tags schrijven’ of verwerp ze met ‘Cd lezen’.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Om te bewerken kun je ook een opgeslagen albummap hierheen slepen.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Hier staat geen cd-info.json. Voeg oudere muziek eerst toe aan de collectie met ‘Oude muziek overnemen’.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dat zijn meer dan {0} albums. Sleep er minder tegelijk."
 }

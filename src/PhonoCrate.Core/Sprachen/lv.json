@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Gatavs. Nokopēti un pārbaudīti faili: {0}.",
  "Schon aktuell: {0}.": "Jau aktuāli: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Pirms izņemšanas izstum zibatmiņu vai karti sistēmā Windows.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopē mūziku uz USB zibatmiņu, atmiņas karti, MP3 atskaņotāju vai tālrunim, ja vēlies, kā MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopē mūziku uz USB zibatmiņu, atmiņas karti, MP3 atskaņotāju vai tālrunim, ja vēlies, kā MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Jaunais disks gaida, jo tavas izmaiņas iepriekšējā vēl nav saglabātas. Noklikšķini uz „Rakstīt birkas” vai atmet tās ar „Nolasīt CD”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Lai rediģētu, vari šurp ievilkt arī saglabātu albuma mapi.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Šeit nav cd-info.json. Vecāku mūziku vispirms pievieno kolekcijai ar „Pārņemt vecu mūziku”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Tie ir vairāk nekā {0} albumi. Velc mazāk vienā reizē."
 }

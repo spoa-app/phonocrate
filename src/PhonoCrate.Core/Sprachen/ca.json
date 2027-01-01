@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Fet. Fitxers copiats i comprovats: {0}.",
  "Schon aktuell: {0}.": "Ja actualitzats: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Expulsa la memòria o la targeta al Windows abans de treure-la.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copia música a una memòria USB, una targeta, un reproductor MP3 o per al mòbil, si vols com a MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copia música a una memòria USB, una targeta, un reproductor MP3 o per al mòbil, si vols com a MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "El CD nou s’espera, perquè els canvis de l’anterior encara no s’han desat. Fes clic a «Escriu les etiquetes» o descarta’ls amb «Llegeix el CD».",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Per editar també pots arrossegar aquí una carpeta d’àlbum desada.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Aquí no hi ha cap cd-info.json. Afegeix primer la música antiga a la col·lecció amb «Importa música antiga».",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Són més de {0} àlbums. Arrossega’n menys alhora."
 }

@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "完了しました。コピーして確認したファイル: {0}.",
  "Schon aktuell: {0}.": "すでに最新: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "USB メモリやカードは、抜く前に Windows で取り外し操作をしてください。",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "音楽を USB メモリ、メモリーカード、MP3 プレーヤー、またはスマートフォン用にコピーします。MP3 にもできます"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "音楽を USB メモリ、メモリーカード、MP3 プレーヤー、またはスマートフォン用にコピーします。MP3 にもできます",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "前のCDの変更がまだ保存されていないため、新しいCDは待機中です。「タグを書き込む」をクリックするか、「CD を読み取る」で変更を破棄してください。",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "保存済みのアルバムフォルダーをここにドラッグして編集することもできます。",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "ここに cd-info.json はありません。古い音楽は、まずコレクションの「古い音楽を取り込む」で追加してください。",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "アルバムが {0} 枚を超えています。一度にドラッグする数を減らしてください。"
 }

@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Končano. Kopirane in preverjene datoteke: {0}.",
  "Schon aktuell: {0}.": "Že posodobljeno: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Ključek ali kartico v sistemu Windows izvrzi, preden ju odstraniš.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopira glasbo na USB-ključek, pomnilniško kartico, predvajalnik MP3 ali za telefon, po želji kot MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopira glasbo na USB-ključek, pomnilniško kartico, predvajalnik MP3 ali za telefon, po želji kot MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Novi CD čaka, ker tvoje spremembe prejšnjega še niso shranjene. Klikni »Zapiši oznake« ali jih zavrzi z »Preberi CD«.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Za urejanje lahko sem povlečeš tudi shranjeno mapo albuma.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Tukaj ni datoteke cd-info.json. Starejšo glasbo najprej dodaj v zbirko z »Prevzemi staro glasbo«.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "To je več kot {0} albumov. Povleci jih manj naenkrat."
 }

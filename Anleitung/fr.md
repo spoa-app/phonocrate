@@ -1,4 +1,4 @@
-# PhonoCrate 0.38.0
+# PhonoCrate 0.39.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -34,7 +34,7 @@ La démo enregistre de vrais fichiers dans le dossier des CD extraits et utilise
 
 ## Ce qui se passe à l'insertion d'un CD
 
-- **Correspondance claire :** le programme charge les données et la pochette, enregistre tout et éjecte le CD. Tu peux alors insérer le suivant. Après l’éjection, le dernier CD lu reste affiché avec pochette, liste des titres et résultat jusqu’à ce que tu en insères un nouveau. Pour désactiver : Réglages, **Lecteur**.
+- **Correspondance claire :** le programme charge les données et la pochette, enregistre tout et éjecte le CD. Tu peux alors insérer le suivant. Après l’éjection, le dernier CD lu reste affiché jusqu’à ce que tu en insères un nouveau. Tu peux ainsi corriger tout de suite : change l’artiste, l’album, le numéro de CD ou les titres, ou cherche sur Internet, puis **Écrire les tags**. Cela modifie les tags, les noms de fichiers et le dossier. Tant que quelque chose n’est pas enregistré, le CD suivant attend. Pour désactiver : Réglages, **Lecteur**.
 - **Aucune correspondance, ou aucune certaine :** rien n'est enregistré. Le programme émet un son. Saisis l'artiste et/ou l'album et appuie sur Entrée. Si un album correspond par le nombre et la durée des titres, la suite est automatique. Sinon, choisis la bonne édition dans la liste et clique sur **Enregistrer**.
 - **Introuvable :** saisis les titres à la main et clique sur **Enregistrer**.
 - **Erreurs de lecture :** le CD reste dans le lecteur, et le titre concerné est signalé dans la liste des titres et dans le journal. L'album apparaît ensuite dans la liste **À compléter**. Si le lecteur bloque cinq minutes au total sur un titre, il passe au suivant. **Éjecter** fonctionne aussi pendant la lecture et l'annule.
@@ -122,6 +122,8 @@ Le programme classe les albums dans les domaines **Musique**, **Classique**, **M
 ## Modifier les tags et les pochettes
 
 Sélectionne un album dans la **Collection**, ou plusieurs avec Ctrl et Maj, et clique sur **Modifier**. Cela marche aussi avec des titres isolés si tu passes en haut à **Titres seuls**.
+
+**Sans passer par la collection :** fais glisser un dossier d’album ou ses fichiers depuis l’Explorateur sur la fenêtre principale ou la collection. Cela marche aussi avec les albums encore dans le dossier des CD copiés. Le dossier doit contenir le fichier `cd-info.json`. S’il se trouve ailleurs, par exemple sur une clé, seuls les tags et les noms de fichiers changent, le dossier garde son nom.
 
 - **Champs communs :** artiste, album, année et genre valent pour tous les albums sélectionnés. Là où ils diffèrent, le champ affiche « ‹conserver› » et chaque album garde sa valeur. « ‹vider› » supprime l'année ou le genre. La liste déroulante contient les valeurs déjà utilisées.
 - **Titres :** dans la liste, tu modifies les numéros, les titres et les artistes un par un. **Remplir** attribue un artiste à tous les titres de la liste. Si tu changes l'artiste de l'album, les titres du même artiste suivent, les invités restent.

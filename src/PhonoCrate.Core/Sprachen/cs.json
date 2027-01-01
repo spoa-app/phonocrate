@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Hotovo. Zkopírované a ověřené soubory: {0}.",
  "Schon aktuell: {0}.": "Už aktuální: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Než flash disk nebo kartu vytáhneš, odpoj je ve Windows.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopíruje hudbu na USB disk, paměťovou kartu, MP3 přehrávač nebo pro mobil, na přání jako MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopíruje hudbu na USB disk, paměťovou kartu, MP3 přehrávač nebo pro mobil, na přání jako MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Nové CD čeká, protože změny u předchozího ještě nejsou uložené. Klikni na „Zapsat tagy“, nebo je zahoď pomocí „Přečíst CD“.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "K úpravám sem můžeš také přetáhnout uloženou složku alba.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Tady není žádný cd-info.json. Starší hudbu nejdřív přidej ve sbírce pomocí „Převzít starou hudbu“.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "To je víc než {0} alb. Přetáhni jich najednou méně."
 }

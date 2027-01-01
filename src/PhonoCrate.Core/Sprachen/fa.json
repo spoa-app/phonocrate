@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "تمام شد. فایل‌های کپی و بررسی‌شده: {0}.",
  "Schon aktuell: {0}.": "از قبل به‌روز: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "پیش از جدا کردن فلش یا کارت، آن را در ویندوز خارج کنید.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "موسیقی را روی فلش USB، کارت حافظه، پخش‌کنندهٔ MP3 یا برای گوشی کپی می‌کند، در صورت تمایل به‌صورت MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "موسیقی را روی فلش USB، کارت حافظه، پخش‌کنندهٔ MP3 یا برای گوشی کپی می‌کند، در صورت تمایل به‌صورت MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "سی‌دی جدید منتظر است، زیرا تغییرات شما در سی‌دی قبلی هنوز ذخیره نشده است. روی «نوشتن برچسب‌ها» کلیک کنید یا با «خواندن سی‌دی» از آن‌ها صرف‌نظر کنید.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "برای ویرایش می‌توانید پوشهٔ یک آلبوم ذخیره‌شده را هم به اینجا بکشید.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "اینجا cd-info.json وجود ندارد. موسیقی قدیمی‌تر را ابتدا در مجموعه با «افزودن موسیقی قدیمی» اضافه کنید.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "این بیش از {0} آلبوم است. هر بار تعداد کمتری بکشید."
 }

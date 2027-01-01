@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Fatto. File copiati e verificati: {0}.",
  "Schon aktuell: {0}.": "Già aggiornati: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Espelli la chiavetta o la scheda in Windows prima di rimuoverla.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copia la musica su una chiavetta USB, una scheda di memoria, un lettore MP3 o per il telefono, se vuoi come MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copia la musica su una chiavetta USB, una scheda di memoria, un lettore MP3 o per il telefono, se vuoi come MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Il nuovo CD aspetta, perché le tue modifiche al precedente non sono ancora salvate. Fai clic su «Scrivi i tag» oppure scartale con «Leggi CD».",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Per modificare puoi anche trascinare qui la cartella di un album salvato.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Qui non c’è nessun cd-info.json. Aggiungi prima la musica più vecchia alla raccolta con «Importa vecchia musica».",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Sono più di {0} album. Trascinane meno alla volta."
 }

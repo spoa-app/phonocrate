@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Готово. Копиране и проверене датотеке: {0}.",
  "Schon aktuell: {0}.": "Већ ажурно: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Избаци стик или картицу у Windows-у пре него што их извадиш.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Копира музику на USB стик, меморијску картицу, MP3 плејер или за телефон, по жељи као MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Копира музику на USB стик, меморијску картицу, MP3 плејер или за телефон, по жељи као MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Нови CD чека јер твоје измене претходног још нису сачуване. Кликни на „Упиши ознаке“ или их одбаци помоћу „Прочитај CD“.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "За уређивање можеш овде да превучеш и сачувану фасциклу албума.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Овде нема датотеке cd-info.json. Старију музику прво додај у збирку помоћу „Преузми стару музику“.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "То је више од {0} албума. Превуци мање одједном."
 }

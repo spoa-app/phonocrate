@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "完成。已复制并检查的文件：{0}.",
  "Schon aktuell: {0}.": "已是最新：{0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "拔出 U 盘或存储卡之前，请先在 Windows 中弹出。",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "将音乐复制到 U 盘、存储卡、MP3 播放器或供手机使用，可选择 MP3 格式"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "将音乐复制到 U 盘、存储卡、MP3 播放器或供手机使用，可选择 MP3 格式",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "新 CD 正在等待，因为您对上一张的更改尚未保存。请点击“写入标签”，或用“读取 CD”放弃更改。",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "您也可以把已保存的专辑文件夹拖到这里进行编辑。",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "这里没有 cd-info.json。请先在收藏中用“导入旧音乐”添加旧音乐。",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "这超过了 {0} 张专辑。请一次少拖一些。"
 }

@@ -1,4 +1,4 @@
-# PhonoCrate 0.38.0
+# PhonoCrate 0.39.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -34,7 +34,7 @@ Id-demo jissejvja fajls veri fil-fowlder tas-CDs estratti u juża dejta ivvintat
 
 ## X'jiġri meta ddaħħal CD
 
-- **Jinstab b'ċertezza:** Il-programm iġib id-dejta u l-qoxra, jissejvja kollox u joħroġ is-CD. Imbagħad tista' ddaħħal dak li jmiss. Wara li joħroġ, l-aħħar CD moqri jibqa’ jidher bil-qoxra, il-lista tat-traċċi u r-riżultat sakemm iddaħħal wieħed ġdid. Biex titfih: Issettjar, **Drajv**.
+- **Jinstab b'ċertezza:** Il-programm iġib id-dejta u l-qoxra, jissejvja kollox u joħroġ is-CD. Imbagħad tista' ddaħħal dak li jmiss. Wara li joħroġ, l-aħħar CD moqri jibqa’ jidher sakemm iddaħħal wieħed ġdid. Hekk tista’ tirranġah mill-ewwel: ibdel l-artist, l-album, in-numru tas-CD jew it-titli, jew fittex fuq l-internet, imbagħad **Ikteb it-tags**. Dan ibiddel it-tags, l-ismijiet tal-fajls u l-folder. Sakemm ikun hemm xi ħaġa mhux issejvjata, is-CD li jmiss jistenna. Biex titfih: Issettjar, **Drajv**.
 - **Ma jinstabx, jew mhux b'ċertezza:** Ma jiġi ssejvjat xejn. Il-programm idoqq ħoss. Ikteb l-artist u/jew l-album u agħfas Enter. Jekk jinstab album li jaqbel fin-numru u fit-tul tat-traċċi, il-bqija jsir waħdu. Inkella agħżel l-edizzjoni t-tajba mil-lista u kklikkja **Issejvja**.
 - **Ma jinstab imkien:** Ikteb it-titli bl-idejn u kklikkja **Issejvja**.
 - **Żbalji fil-qari:** Is-CD jibqa' fid-drajv, u t-traċċa kkonċernata tkun immarkata fil-lista tat-traċċi u fir-reġistru. L-album imbagħad jidher fil-lista **X'jitlesta**. Jekk id-drajv jeħel fuq traċċa għal ħames minuti b'kollox, ikompli bit-traċċa li jmiss. **Oħroġ is-CD** jaħdem ukoll waqt il-qari u jikkanċellah.
@@ -122,6 +122,8 @@ Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-f
 ## Kif teditja t-tags u l-qxur
 
 Agħżel album fil-**Kollezzjoni**, jew diversi b'Ctrl u Shift, u kklikkja **Editja**. Dan jaħdem ukoll bi traċċi waħidhom jekk taqleb fuq għal **Traċċi waħidhom**.
+
+**Mingħajr ma tgħaddi mill-kollezzjoni:** Kaxkar folder ta’ album jew il-fajls tiegħu mill-Explorer fuq it-tieqa prinċipali jew fuq il-kollezzjoni. Dan jaħdem ukoll b’albums li għadhom fil-folder tas-CDs ikkupjati. Il-folder irid ikollu l-fajl `cd-info.json`. Jekk il-folder ikun x’imkien ieħor, pereżempju fuq stick, jinbidlu biss it-tags u l-ismijiet tal-fajls, u l-folder iżomm ismu.
 
 - **Oqsma komuni:** L-artist, l-album, is-sena u l-ġeneru jgħoddu għall-albums magħżula kollha. Fejn huma differenti, il-qasam juri “‹żomm›” u kull album iżomm il-valur tiegħu. “‹battal›” ineħħi s-sena jew il-ġeneru. Il-lista fiha l-valuri li diġà jintużaw.
 - **Traċċi:** Fil-lista tibdel in-numri, it-titli u l-artisti waħda waħda. **Imla** jpoġġi artist wieħed għat-traċċi kollha fil-lista. Jekk tibdel l-artist tal-album, it-traċċi bl-istess artist jinbidlu wkoll, il-mistednin jibqgħu.

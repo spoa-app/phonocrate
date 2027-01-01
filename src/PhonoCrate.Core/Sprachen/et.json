@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Valmis. Kopeeritud ja kontrollitud faile: {0}.",
  "Schon aktuell: {0}.": "Juba ajakohased: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Väljasta pulk või kaart Windowsis, enne kui selle eemaldad.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopeerib muusikat USB-pulgale, mälukaardile, MP3-mängijasse või telefoni jaoks, soovi korral MP3-na"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopeerib muusikat USB-pulgale, mälukaardile, MP3-mängijasse või telefoni jaoks, soovi korral MP3-na",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Uus CD ootab, sest sinu muudatused eelmises pole veel salvestatud. Klõpsa „Kirjuta sildid“ või loobu neist nupuga „Loe CD“.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Muutmiseks võid siia lohistada ka salvestatud albumikausta.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Siin pole faili cd-info.json. Lisa vanem muusika esmalt kogusse käsuga „Võta üle vana muusika“.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Seda on rohkem kui {0} albumit. Lohista korraga vähem."
 }

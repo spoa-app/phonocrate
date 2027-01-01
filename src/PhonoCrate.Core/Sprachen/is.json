@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Lokið. Afritaðar og yfirfarnar skrár: {0}.",
  "Schon aktuell: {0}.": "Þegar uppfært: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Aftengdu lykilinn eða kortið í Windows áður en þú tekur það úr.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Afritar tónlist á USB-lykil, minniskort, MP3-spilara eða fyrir símann, sem MP3 ef þú vilt"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Afritar tónlist á USB-lykil, minniskort, MP3-spilara eða fyrir símann, sem MP3 ef þú vilt",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Nýi diskurinn bíður því breytingarnar þínar á þeim síðasta eru ekki enn vistaðar. Smelltu á „Skrifa merki“ eða hentu þeim með „Lesa disk“.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Til að breyta geturðu líka dregið vistaða albúmmöppu hingað.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Hér er engin cd-info.json. Bættu eldri tónlist fyrst í safnið með „Flytja inn gamla tónlist“.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Þetta eru fleiri en {0} albúm. Dragðu færri í einu."
 }

@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Finì. Copià e controllà: {0} datotecas.",
  "Schon aktuell: {0}.": "Gia actual: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Bitta ora il stick u la carta en Windows avant che ti als prendas davent.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copiescha musica sin in stick USB, ina carta da memoria, in MP3-player u per il telefonin, sin giavisch sco MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copiescha musica sin in stick USB, ina carta da memoria, in MP3-player u per il telefonin, sin giavisch sco MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Il nov CD spetga, perquai che tias midadas vid l’ultim n’èn anc betg memorisadas. Clicca sin «Scriver tags» u las refusa cun «Leger il CD».",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Per elavurar pos ti er trair nà qua in ordinatur d’album memorisà.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Qua n’è nagin cd-info.json. Agiunta l’emprim la musica pli veglia a la collecziun cun «Surpigliar veglia musica».",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Quai èn dapli che {0} albums. Tira nà qua damain a la giada."
 }

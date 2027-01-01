@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "पूरा हुआ। कॉपी और जाँची गई फ़ाइलें: {0}.",
  "Schon aktuell: {0}.": "पहले से अद्यतन: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "निकालने से पहले स्टिक या कार्ड को Windows में इजेक्ट करें।",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "संगीत को USB स्टिक, मेमोरी कार्ड, MP3 प्लेयर या फ़ोन के लिए कॉपी करता है, चाहें तो MP3 में"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "संगीत को USB स्टिक, मेमोरी कार्ड, MP3 प्लेयर या फ़ोन के लिए कॉपी करता है, चाहें तो MP3 में",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "नई CD प्रतीक्षा में है, क्योंकि पिछली CD में आपके बदलाव अभी सहेजे नहीं गए हैं। “टैग लिखें” पर क्लिक करें, या “CD पढ़ें” से उन्हें छोड़ दें।",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "संपादन के लिए आप किसी सहेजे गए एल्बम का फ़ोल्डर भी यहाँ खींच सकते हैं।",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "यहाँ कोई cd-info.json नहीं है। पुराने संगीत को पहले संग्रह में “पुराना संगीत लाएँ” से जोड़ें।",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "ये {0} से ज़्यादा एल्बम हैं। एक बार में कम खींचें।"
 }

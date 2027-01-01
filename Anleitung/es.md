@@ -1,4 +1,4 @@
-# PhonoCrate 0.38.0
+# PhonoCrate 0.39.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -34,7 +34,7 @@ La demostración guarda archivos reales en la carpeta de los CD extraídos y usa
 
 ## Qué ocurre al insertar un CD
 
-- **Coincidencia clara:** el programa carga los datos y la carátula, lo guarda todo y expulsa el CD. Entonces puedes insertar el siguiente. Tras la expulsión, el último CD leído sigue a la vista con carátula, lista de pistas y resultado hasta que insertes otro. Para desactivarlo: Ajustes, **Unidad**.
+- **Coincidencia clara:** el programa carga los datos y la carátula, lo guarda todo y expulsa el CD. Entonces puedes insertar el siguiente. Tras la expulsión, el último CD leído sigue a la vista hasta que insertes otro. Así puedes corregirlo enseguida: cambia artista, álbum, número de CD o títulos, o busca en Internet, y después **Escribir etiquetas**. Eso cambia etiquetas, nombres de archivo y carpeta. Mientras haya algo sin guardar, el siguiente CD espera. Para desactivarlo: Ajustes, **Unidad**.
 - **Ninguna coincidencia, o ninguna segura:** no se guarda nada. El programa emite un sonido. Escribe el artista y/o el álbum y pulsa Intro. Si se encuentra un álbum que encaja en número y duración de las pistas, el resto es automático. Si no, elige la edición correcta en la lista y haz clic en **Guardar**.
 - **No aparece en ningún sitio:** escribe los títulos a mano y haz clic en **Guardar**.
 - **Errores de lectura:** el CD se queda en la unidad, y la pista afectada queda marcada en la lista de pistas y en el registro. El álbum aparece después en la lista **Por completar**. Si la unidad se atasca cinco minutos en total en una pista, sigue con la siguiente. **Expulsar** también funciona durante la lectura y la cancela.
@@ -122,6 +122,8 @@ El programa reparte los álbumes en las áreas **Música**, **Clásica**, **Band
 ## Editar etiquetas y carátulas
 
 Selecciona un álbum en la **Colección**, o varios con Ctrl y Mayús, y haz clic en **Editar**. También funciona con pistas concretas si cambias arriba a **Pistas sueltas**.
+
+**Sin pasar por la colección:** arrastra una carpeta de álbum o sus archivos desde el Explorador a la ventana principal o a la colección. También funciona con álbumes que aún están en la carpeta de los CD copiados. La carpeta necesita el archivo `cd-info.json`. Si la carpeta está en otro sitio, por ejemplo en una memoria USB, solo cambian las etiquetas y los nombres de archivo, y la carpeta conserva su nombre.
 
 - **Campos comunes:** artista, álbum, año y género valen para todos los álbumes seleccionados. Donde difieren, el campo muestra «‹conservar›» y cada álbum mantiene su valor. «‹vaciar›» elimina el año o el género. La lista desplegable contiene los valores que ya se usan.
 - **Pistas:** en la lista cambias números, títulos y artistas uno por uno. **Rellenar** pone un artista a todas las pistas de la lista. Si cambias el artista del álbum, las pistas del mismo artista cambian también, los invitados se quedan.

@@ -97,19 +97,15 @@ public partial class AccessTests
         model.ReadAgain();
         await Wait(() => drive.Ejected == 1 && !model.Busy);
         check.Invoke(model, null);
-        await Wait(() => !model.HasDisc);
+        await Wait(() => model.IsLast || model.NoDisc);
         Assert.StartsWith("Fertig", model.Status);
         Assert.Equal((keep, keep, !keep), (model.IsLast, model.HasView, model.NoDisc));
         if (!keep) { Assert.Empty(model.Tracks); model.ClosePlayer(); return true; }
 
-        var (title, status) = (model.Title, model.Status);
-        Assert.True(title != "" && model.Tracks.Count == 4 && model.Tracks.All(t => t.State != ""));
+        Assert.True(model.Title != "" && model.Tracks.Count == 4 && model.Tracks.All(t => t.State != ""));
         Assert.StartsWith("Zuletzt gelesene CD, nicht mehr im Laufwerk, 4 Titel", model.DiscText);
         Assert.Contains("FreeDB-ID", model.Details());
-        // Speichern und Suchen gehen ohne CD nicht und ändern nichts an der Anzeige.
-        await model.RipAsync();
-        await model.SearchAsync();
-        Assert.Equal((title, status, 4), (model.Title, model.Status, model.Tracks.Count));
+        Assert.Equal((true, false, "Tags schreiben", 4), (model.HasDisc, model.IsLocked, model.SaveText, model.Tracks.Count));
         if (Environment.GetEnvironmentVariable("PHONOCRATE_BILDER") is { } images)
         {
             main.Show();
@@ -123,6 +119,90 @@ public partial class AccessTests
         await Wait(() => drive.Ejected == 2);
         Assert.Contains("Diese CD hast du schon", model.Status);
         Assert.True(!model.IsLast && model.Tracks.Count == 0);
+        model.ClosePlayer();
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Was nicht sauber erkannt wurde, lässt sich nach dem Auswerfen gleich verbessern, ohne dass die nächste CD es wegwischt.</summary>
+    [Fact]
+    public Task ZuletztGeleseneBearbeiten() => _stage.Session.Dispatch(async () =>
+    {
+        var (rip, home) = (Path.Combine(_stage.Folder, "rip"), Path.Combine(_stage.Folder, "daheim"));
+        Directory.CreateDirectory(home);
+        var main = await SecondAsync(new { Language = "de", TargetFolder = rip, CollectionFolder = home, PlaySound = false, WatchDrives = false, CompareChecksums = false, WriteFlac = true, WriteMp3 = true });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        var drive = (PhonoCrate.Core.SimulatedDrive)typeof(MainModel).GetField("_demoDrive", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!;
+        var check = typeof(MainModel).GetMethod("Check", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        model.ReadAgain();
+        await Wait(() => drive.Ejected == 1 && !model.Busy);
+        check.Invoke(model, null);
+        await Wait(() => model.IsLast);
+        string[] Records() => Directory.GetFiles(rip, "cd-info*.json", SearchOption.AllDirectories);
+        var before = Assert.Single(Records());
+
+        // Eine Suche im Internet geht auch ohne CD.
+        await model.SearchAsync();
+        Assert.True(model.IsLast && model.Tracks.Count == 4);
+
+        (model.Title, model.DiscNumber, model.DiscCount, model.Tracks[0].Title) = ("Nachgearbeitet", "2", "2", "Erstes Lied");
+        var toc = drive.Toc;
+        drive.Insert(new(toc.Tracks.Select(t => t with { Offset = t.Offset + 75 }), toc.LeadOut + 75));
+        check.Invoke(model, null);
+        await Wait(() => model.Status.StartsWith("Die neue CD wartet"));
+        Assert.Equal((true, "Nachgearbeitet", "Erstes Lied"), (model.IsLast, model.Title, model.Tracks[0].Title));
+        Shoot(main, "nachbearbeiten");
+
+        drive.Eject();
+        check.Invoke(model, null);
+        await Wait(() => !(bool)typeof(MainModel).GetField("_checking", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!);
+        await model.RipAsync();
+        Assert.StartsWith("Fertig. Neu getaggt", model.Status);
+        Assert.True(model.IsLast && model.Title == "Nachgearbeitet");
+        var after = Assert.Single(Records());
+        Assert.NotEqual(Path.GetDirectoryName(before), Path.GetDirectoryName(after));
+        Assert.False(Directory.Exists(Path.GetDirectoryName(before)));
+        var record = PhonoCrate.Core.AlbumRecord.Load(after);
+        Assert.Equal(("Nachgearbeitet", 2, 2, "Erstes Lied"), (record.Album.Title, record.Album.DiscNumber, record.Album.DiscCount, record.Album.Tracks[0].Title));
+        foreach (var file in record.Tracks[0].Files)
+        {
+            Assert.StartsWith("201 - Erstes Lied", file);
+            using var tags = TagLib.File.Create(Path.Combine(Path.GetDirectoryName(after)!, file));
+            Assert.Equal(("Erstes Lied", "Nachgearbeitet", 2u), (tags.Tag.Title, tags.Tag.Album, tags.Tag.Disc));
+        }
+        Assert.Equal(2, record.Tracks[0].Files.Count);
+
+        // Derselbe Ordner auf das Fenster gezogen: Er liegt nicht in der Sammlung und bleibt im Ordner für gerippte CDs.
+        var folder = Path.GetDirectoryName(after)!;
+        Assert.Single(AlbumDrop.Find([folder]));
+        Assert.Single(AlbumDrop.Find([.. Directory.GetFiles(folder)]));
+        Assert.Single(AlbumDrop.Find([rip]));
+        Assert.Empty(AlbumDrop.Find([home]));
+        var told = "";
+        await AlbumDrop.OpenAsync(main, model, [home], t => told = t);
+        Assert.StartsWith("Hier liegt keine cd-info.json", told);
+        var open = AlbumDrop.OpenAsync(main, model, [.. Directory.GetFiles(folder)], t => told = t);
+        await Wait(() => main.OwnedWindows.OfType<EditWindow>().Any());
+        var edit = main.OwnedWindows.OfType<EditWindow>().Single();
+        T Field<T>(string name) => (T)typeof(EditWindow).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(edit)!;
+        (Field<ComboBox>("_disc").Text, Field<ComboBox>("_album").Text) = ("1", "Gezogen");
+        void Next() => Field<Button>("_next").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        Next();
+        await Wait(() => Field<Button>("_back").IsVisible);
+        Assert.DoesNotContain("..", Field<SelectableTextBlock>("_preview").Text);
+        Shoot(edit, "gezogen");
+        Next();
+        await open;
+        var last = Assert.Single(Records());
+        Assert.Equal(("Gezogen", 1), (PhonoCrate.Core.AlbumRecord.Load(last).Album.Title, PhonoCrate.Core.AlbumRecord.Load(last).Album.DiscNumber));
+        Assert.Empty(Directory.GetFiles(home, "cd-info*", SearchOption.AllDirectories));
+        // Das Hauptfenster zeigt dieselbe CD und zieht mit.
+        await Wait(() => model.Title == "Gezogen");
+        Assert.Equal((true, "1", Path.GetDirectoryName(last)), (model.IsLast, model.DiscNumber, model.LastFolder));
+
+        drive.Insert(drive.Toc);
+        check.Invoke(model, null);
+        await Wait(() => !model.IsLast && model.Tracks.Count == 4 && !model.Busy);
         model.ClosePlayer();
         return true;
     }, CancellationToken.None);

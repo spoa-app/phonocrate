@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Gati. Skedarë të kopjuar dhe të kontrolluar: {0}.",
  "Schon aktuell: {0}.": "Tashmë të përditësuara: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Nxirre USB-në ose kartën në Windows para se ta heqësh.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopjon muzikë në një USB, kartë memorieje, lexues MP3 ose për telefonin, sipas dëshirës si MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopjon muzikë në një USB, kartë memorieje, lexues MP3 ose për telefonin, sipas dëshirës si MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "CD-ja e re po pret, sepse ndryshimet e tua te e fundit nuk janë ruajtur ende. Kliko “Shkruaj etiketat”, ose hidhi poshtë me “Lexo CD-në”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Për të redaktuar mund të tërheqësh këtu edhe një dosje albumi të ruajtur.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Këtu nuk ka cd-info.json. Shtoje më parë muzikën e vjetër në koleksion me “Merr muzikën e vjetër”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Këto janë më shumë se {0} albume. Tërhiq më pak njëherësh."
 }

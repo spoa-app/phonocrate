@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Færdig. Kopieret og kontrolleret: {0} filer.",
  "Schon aktuell: {0}.": "Allerede aktuelle: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Skub stikket eller kortet ud i Windows, før du tager det ud.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopierer musik til et USB-stik, et hukommelseskort, en MP3-afspiller eller til mobilen, om ønsket som MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopierer musik til et USB-stik, et hukommelseskort, en MP3-afspiller eller til mobilen, om ønsket som MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Den nye cd venter, fordi dine ændringer af den forrige ikke er gemt endnu. Klik på “Skriv tags”, eller kassér dem med “Læs cd”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Du kan også trække en gemt albummappe hertil for at redigere den.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Her er ingen cd-info.json. Tilføj først ældre musik i samlingen med “Importér gammel musik”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Det er mere end {0} album. Træk færre ad gangen."
 }

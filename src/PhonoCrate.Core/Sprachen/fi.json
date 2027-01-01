@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Valmis. Kopioituja ja tarkistettuja tiedostoja: {0}.",
  "Schon aktuell: {0}.": "Jo ajan tasalla: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Poista tikku tai kortti Windowsissa ennen kuin irrotat sen.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopioi musiikkia USB-tikulle, muistikortille, MP3-soittimeen tai puhelinta varten, halutessasi MP3:na"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopioi musiikkia USB-tikulle, muistikortille, MP3-soittimeen tai puhelinta varten, halutessasi MP3:na",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Uusi CD odottaa, koska edelliseen tekemiäsi muutoksia ei ole vielä tallennettu. Napsauta ”Kirjoita tunnisteet” tai hylkää ne valitsemalla ”Lue CD”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Voit myös vetää tallennetun albumikansion tähän muokattavaksi.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Täällä ei ole cd-info.json-tiedostoa. Lisää vanhempi musiikki ensin kokoelmaan toiminnolla ”Tuo vanhaa musiikkia”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Albumeja on yli {0}. Vedä vähemmän kerralla."
 }

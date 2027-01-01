@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Concluído. Ficheiros copiados e verificados: {0}.",
  "Schon aktuell: {0}.": "Já atualizados: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Ejeta a pen ou o cartão no Windows antes de os retirares.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copia música para uma pen USB, um cartão de memória, um leitor de MP3 ou para o telemóvel, se quiseres em MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Copia música para uma pen USB, um cartão de memória, um leitor de MP3 ou para o telemóvel, se quiseres em MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "O novo CD está à espera, porque as tuas alterações ao anterior ainda não foram guardadas. Clica em «Gravar etiquetas» ou descarta-as com «Ler CD».",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Para editar, também podes arrastar para aqui a pasta de um álbum guardado.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Não há aqui nenhum cd-info.json. Adiciona primeiro a música mais antiga à coleção com «Importar música antiga».",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "São mais de {0} álbuns. Arrasta menos de cada vez."
 }

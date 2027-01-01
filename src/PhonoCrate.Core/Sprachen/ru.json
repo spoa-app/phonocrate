@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Готово. Скопировано и проверено файлов: {0}.",
  "Schon aktuell: {0}.": "Уже актуально: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Извлеките флешку или карту в Windows, прежде чем вынуть её.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Копирует музыку на USB-флешку, карту памяти, MP3-плеер или для телефона, по желанию в MP3"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Копирует музыку на USB-флешку, карту памяти, MP3-плеер или для телефона, по желанию в MP3",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Новый диск ждёт, потому что ваши изменения предыдущего ещё не сохранены. Нажмите «Записать теги» или отмените их кнопкой «Прочитать CD».",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Для правки можно также перетащить сюда папку сохранённого альбома.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Здесь нет файла cd-info.json. Сначала добавьте старую музыку в коллекцию через «Добавить старую музыку».",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Здесь альбомов больше {0}. Перетащите меньше за один раз."
 }

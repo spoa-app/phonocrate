@@ -1194,5 +1194,9 @@
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Klart. Kopierade och kontrollerade filer: {0}.",
  "Schon aktuell: {0}.": "Redan aktuellt: {0}.",
  "Wirf Stick oder Karte in Windows aus, bevor du sie abziehst.": "Mata ut stickan eller kortet i Windows innan du tar ut det.",
- "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopierar musik till ett USB-minne, ett minneskort, en MP3-spelare eller för mobilen, som MP3 om du vill"
+ "Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3": "Kopierar musik till ett USB-minne, ett minneskort, en MP3-spelare eller för mobilen, som MP3 om du vill",
+ "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Den nya cd:n väntar eftersom dina ändringar av den förra inte är sparade än. Klicka på ”Skriv taggar”, eller släng dem med ”Läs cd”.",
+ "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "För att redigera kan du också dra en sparad albummapp hit.",
+ "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Här finns ingen cd-info.json. Lägg först till äldre musik i samlingen med ”Importera gammal musik”.",
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Det är fler än {0} album. Dra färre åt gången."
 }

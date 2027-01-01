@@ -60,6 +60,11 @@ public sealed class MainModel : Observable
     private Task _coverTask = Task.CompletedTask;
     /// <summary>Gesetzt, wenn statt einer CD ein gespeichertes Album zum Taggen geöffnet ist.</summary>
     private string? _recordPath;
+    /// <summary>Die Angaben der CD, die zuletzt gelesen wurde. Bei getrennten Ordnern je Format sind es mehrere, die mit FLAC zuerst.</summary>
+    private List<string> _records = [];
+    /// <summary>Was zu dieser CD gespeichert ist. Weicht das Eingegebene ab, geht es beim Einlegen der nächsten nicht verloren.</summary>
+    private string _stored = "";
+    private bool _waiting;
     private bool _searching;
     private Task<ChecksumDatabase?> _checksums = Task.FromResult<ChecksumDatabase?>(null);
     private string _checksumProblem = "";
@@ -200,7 +205,8 @@ public sealed class MainModel : Observable
     {
         // Eine laufende Suche könnte sonst den alten Stand zurückbringen.
         await _scan;
-        foreach (var group in recordPaths.GroupBy(p => Ripped == null || Settings.IsInCollection(p)))
+        // Ein Album von anderswo, zum Beispiel von einem Stick, gehört nicht in die Liste.
+        foreach (var group in recordPaths.Where(p => Settings.IsInCollection(p) || Settings.IsInTarget(p)).GroupBy(p => Ripped == null || Settings.IsInCollection(p)))
             if ((group.Key ? Collection : Ripped) is { } c) await c.UpdateAsync(group);
         CollectionChanged?.Invoke();
         _ = RefreshPlaylistsAsync(TimeSpan.FromSeconds(3));
@@ -522,9 +528,11 @@ public sealed class MainModel : Observable
     /// <summary>Wird aus dem Hintergrund abgefragt.</summary>
     public bool NeedsDrive => _busy || Settings.BatchMode;
     public bool CanRead => !_busy;
-    public bool HasDisc => !_busy && _toc != null;
+    public bool HasDisc => !_busy && (_toc != null || _last != null && _recordPath != null);
+    /// <summary>Nur zum Nachlesen: Zu dieser CD ist nichts gespeichert, was sich ändern ließe.</summary>
+    public bool IsLocked => _last != null && _recordPath == null;
     public bool NoDisc => _toc == null && _last == null;
-    /// <summary>Die gezeigte CD liegt nicht mehr im Laufwerk, alles ist nur noch zum Nachlesen da.</summary>
+    /// <summary>Die gezeigte CD ist gespeichert und liegt nicht mehr im Laufwerk.</summary>
     public bool IsLast => _last != null;
     public bool HasView => !_busy && !NoDisc;
     public bool HasChoice => Albums.Count > 1;
@@ -682,7 +690,7 @@ public sealed class MainModel : Observable
     {
         if (Busy || _checking) return;
         if (Program.DemoMode && _demoDrive.MediaState() == null) _demoDrive.Insert(_demoDrive.Toc);
-        if (_last == null) Clear();
+        if (_last == null || _waiting) Clear();
         Status = T("Suche nach einer Audio-CD …");
         _watcher.Reset();
         Check();
@@ -693,7 +701,8 @@ public sealed class MainModel : Observable
         _loading?.Cancel();
         _drive = null;
         _toc = _last = null;
-        _ripped = false;
+        _ripped = _waiting = false;
+        _records = [];
         _recordPath = null;
         _storedNumbering = null;
         Changed(nameof(SaveText));
@@ -715,12 +724,16 @@ public sealed class MainModel : Observable
         Changed(nameof(HasDisc));
         Changed(nameof(HasView));
         Changed(nameof(IsLast));
+        Changed(nameof(IsLocked));
+        Changed(nameof(SaveText));
+        Changed(nameof(IsStored));
         Changed(nameof(NoDisc));
         Changed(nameof(HasChoice));
     }
 
     private void OnRemoved(IDiscDrive drive)
     {
+        _waiting = false;
         if (_drive?.Name != drive.Name || Busy) return;
         if (_ripped && Settings.KeepLastDisc) KeepLast(); else Clear();
         // Nach dem Auswerfen soll das Ergebnis stehen bleiben.
@@ -729,13 +742,44 @@ public sealed class MainModel : Observable
         _watcher.Reset();
     }
 
-    /// <summary>Lässt alles zum Nachlesen stehen, aber ohne CD. Ändern oder speichern geht damit nicht mehr.</summary>
+    /// <summary>Lässt alles stehen, auch ohne CD. Ändern betrifft ab jetzt die gespeicherten Dateien.</summary>
     private void KeepLast()
     {
         _loading?.Cancel();
+        _loading = new CancellationTokenSource();
+        _recordPath = _records.FirstOrDefault();
         (_last, _toc, _drive, _ripped) = (_toc, null, null, false);
         DiscText = Describe(_last!, T("Zuletzt gelesene CD, nicht mehr im Laufwerk"));
         DiscChanged();
+    }
+
+    /// <summary>Alles, was sich im Fenster ändern lässt.</summary>
+    private string Entered() => string.Join('\n', [Artist, Title, Year, Genre, Composer, DiscNumber, DiscCount, _area.ToString(), _cover?.Data.Length.ToString() ?? "", .. Tracks.Select(t => $"{t.Title}\n{t.Artist}\n{t.OwnNumber}")]);
+    private bool Unsaved => _recordPath != null && Entered() != _stored;
+    /// <summary>Diese CD hat das Programm gerade gelesen, im Unterschied zu einem Album, das zum Taggen geöffnet wurde.</summary>
+    private bool FromDisc => _records.Count > 0;
+
+    /// <summary>Ein Album, das auch im Hauptfenster steht, hat sich an anderer Stelle geändert.</summary>
+    private async Task ShownChangedAsync(string before, string now)
+    {
+        if (!before.Equals(_recordPath, StringComparison.OrdinalIgnoreCase) && !_records.Contains(before, StringComparer.OrdinalIgnoreCase)) return;
+        if (!FromDisc) { Clear(); Status = IdleText(); return; }
+        var changed = Unsaved;
+        _records = [.. _records.Select(r => r.Equals(before, StringComparison.OrdinalIgnoreCase) ? now : r).Distinct(StringComparer.OrdinalIgnoreCase)];
+        if (_recordPath != null) _recordPath = _records[0];
+        LastFolder = Path.GetDirectoryName(_records[0])!;
+        Changed(nameof(LastFolder));
+        // Was gerade eingetippt ist, geht vor.
+        if (changed) return;
+        var (shown, toc) = (_records[0], _toc ?? _last);
+        try
+        {
+            var album = await Task.Run(() => AlbumRecord.Load(shown).Album);
+            if (toc != (_toc ?? _last)) return;
+            Fill(album);
+            _stored = Entered();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { ErrorLog.Write(e); }
     }
 
     private static string Describe(Toc toc, string source)
@@ -747,7 +791,18 @@ public sealed class MainModel : Observable
     private async void OnInserted(IDiscDrive drive, Toc toc)
     {
         if (_toc != null || Busy) return;
-        if (_last != null) Clear();
+        if (_last != null)
+        {
+            if (Unsaved)
+            {
+                _waiting = true;
+                Status = T("Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.");
+                DiscFound?.Invoke();
+                AttentionSound?.Invoke();
+                return;
+            }
+            Clear();
+        }
         DiscFound?.Invoke();
         ReworkEntry? entry = null;
         AlbumRecord? record = null;
@@ -981,7 +1036,7 @@ public sealed class MainModel : Observable
 
     public async Task SearchAsync()
     {
-        if (_toc == null || Busy || _searching || _loading == null) return;
+        if ((_toc ?? _last) is not { } toc || !HasDisc || _searching || _loading == null) return;
         if (Artist.Trim() == "" && Title.Trim() == "") { Status = T("Trag zuerst Künstler und/oder Album ein."); return; }
         _searching = true;
         var ct = _loading.Token;
@@ -989,7 +1044,7 @@ public sealed class MainModel : Observable
         try
         {
             var problems = new List<string>();
-            var found = await _online.SearchAsync(Artist, Title, _toc, problems, ct);
+            var found = await _online.SearchAsync(Artist, Title, toc, problems, ct);
             if (ct.IsCancellationRequested) return;
             if (found.Count == 0)
             {
@@ -1007,6 +1062,12 @@ public sealed class MainModel : Observable
 
     private void Show(AlbumInfo a)
     {
+        Fill(a);
+        _coverTask = LoadCoverAsync(a);
+    }
+
+    private void Fill(AlbumInfo a)
+    {
         Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; ChooseArea(a.Area); Composer = a.Composer ?? "";
         DiscNumber = a.DiscNumber.ToString(); DiscCount = a.DiscCount.ToString();
         foreach (var row in Tracks)
@@ -1017,7 +1078,6 @@ public sealed class MainModel : Observable
             row.RecordingId = t?.RecordingId;
             row.OwnNumber = t?.OwnNumber;
         }
-        _coverTask = LoadCoverAsync(a);
     }
 
     private async Task LoadCoverAsync(AlbumInfo a)
@@ -1030,8 +1090,11 @@ public sealed class MainModel : Observable
         {
             var cover = await _online.FindCoverAsync(a, problems, _loading?.Token ?? default);
             if (_selected != a) return;
+            // Kommt das Cover erst nach dem Lesen der CD an, ist das keine Änderung, auf deren Speichern die nächste CD warten müsste.
+            var unsaved = Unsaved;
             if (cover != null) UseCover(cover);
-            else if (problems.Count > 0) Status = problems[0];
+            if (!unsaved) _stored = Entered();
+            if (cover == null && problems.Count > 0) Status = problems[0];
         }
         catch (OperationCanceledException) { }
     }
@@ -1048,9 +1111,9 @@ public sealed class MainModel : Observable
 
     public async Task RipAsync()
     {
-        if (_toc == null || Busy) return;
+        if (!HasDisc) return;
         var numbers = Tracks.Where(t => t.Selected).Select(t => t.Number).ToList();
-        if (numbers.Count == 0) { Status = T("Es ist kein Titel ausgewählt."); return; }
+        if (numbers.Count == 0 && _recordPath == null) { Status = T("Es ist kein Titel ausgewählt."); return; }
         if (Artist.Trim() == "" || Title.Trim() == "") { Status = T("Künstler und Album dürfen nicht leer sein."); return; }
         if (!int.TryParse(DiscNumber, out var number) || !int.TryParse(DiscCount, out var count) || number is < 1 or > 99 || count is < 1 or > 99)
         {
@@ -1067,7 +1130,7 @@ public sealed class MainModel : Observable
         album = Book.Apply(album).Album;
         if (_recordPath != null && Renaming) { Status = T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal."); return; }
         if (_recordPath != null) { await RetagAsync(_recordPath, album); return; }
-        if (_drive == null) return;
+        if (_drive == null || _toc == null) return;
         Busy = true;
         _ripping = new CancellationTokenSource();
         foreach (var t in Tracks) { t.Fraction = 0; t.State = t.Selected ? Ripper.Describe(TrackState.Waiting) : ""; }
@@ -1093,6 +1156,13 @@ public sealed class MainModel : Observable
             var result = await run;
             Reading = false;
             _ripped = true;
+            _records = await Task.Run(() => result.Folders.Select(f => AlbumRecord.PathFor(f, _toc)).Where(File.Exists).OrderByDescending(r => Directory.EnumerateFiles(Path.GetDirectoryName(r)!, "*.flac").Any()).ToList());
+            // Fehlt noch ein Titel, heißt Speichern weiterhin: von der CD lesen.
+            if (numbers.Count == Tracks.Count && result.Tracks.All(t => t.State is TrackState.Done or TrackState.Skipped)) _recordPath = _records.FirstOrDefault();
+            // Leere Felder, damit du gleich lossuchen kannst.
+            if (album.IsUnknown) (Artist, Title) = ("", "");
+            _stored = Entered();
+            DiscChanged();
             var listProblem = UpdateRework(() => Rework.AfterRip(_toc, album, result));
             _spellingWanted = true;
             _ = UpdateCollectionAsync(result.Folders.Select(f => AlbumRecord.PathFor(f, _toc)).ToArray());
@@ -1124,6 +1194,7 @@ public sealed class MainModel : Observable
         {
             ShowStopped();
             var saved = new[] { TrackState.Done, TrackState.Suspicious, TrackState.Skipped }.Select(Ripper.Describe).ToArray();
+            _stored = Entered();
             _ripped = Tracks.Any(t => saved.Any(s => t.State.StartsWith(s)));
             Status = _ripped ? T("Abgebrochen. Fertige Titel bleiben erhalten.") : T("Abgebrochen. Es wurde kein Titel gespeichert.");
         }
@@ -1169,18 +1240,35 @@ public sealed class MainModel : Observable
         finally { ReworkChanged(); }
     }
 
+    /// <summary>Ein Album der Sammlung bleibt dort, eines im Ordner für gerippte CDs ebenfalls.</summary>
+    public Settings SettingsFor(string recordPath) => Settings.IsInCollection(recordPath) ? Settings.ForCollection() : Settings.Clone();
+
     private async Task RetagAsync(string recordPath, AlbumInfo album)
     {
         Busy = true;
         try
         {
-            var (cover, settings) = (_cover, Settings.IsInCollection(recordPath) ? Settings.ForCollection() : Settings.Clone());
-            LastFolder = await Task.Run(() => Retagger.Run(recordPath, album, cover, settings));
-            var toc = _toc!;
-            var newPath = AlbumRecord.PathFor(LastFolder, toc);
-            var listProblem = UpdateRework(() => Rework.AfterRetag(recordPath, newPath, toc, album));
-            _ = UpdateCollectionAsync(recordPath, newPath);
-            Clear();
+            var (cover, toc, fromDisc) = (_cover, (_toc ?? _last)!, FromDisc);
+            var listProblem = "";
+            foreach (var path in fromDisc ? _records.ToList() : [recordPath])
+            {
+                var settings = SettingsFor(path);
+                var written = await Task.Run(() => Retagger.Write(path, album, cover, settings));
+                var now = written[^1];
+                LastFolder = Path.GetDirectoryName(now)!;
+                if (fromDisc) _records = [.. _records.Select(r => r == path ? now : r).Concat(written).Distinct(StringComparer.OrdinalIgnoreCase)];
+                listProblem = UpdateRework(() => Rework.AfterRetag(path, now, toc, album));
+                _ = UpdateCollectionAsync([.. written.Append(path).Distinct(StringComparer.OrdinalIgnoreCase)]);
+            }
+            // Was eben gelesen wurde, bleibt auch nach dem Ändern stehen.
+            if (fromDisc)
+            {
+                _recordPath = _records[0];
+                Fill(album);
+                (_stored, _waiting) = (Entered(), false);
+            }
+            else Clear();
+            Changed(nameof(LastFolder));
             ShowResult(T($"Fertig. Neu getaggt in {LastFolder}{listProblem}"));
             _watcher.Reset();
         }
@@ -1210,8 +1298,7 @@ public sealed class MainModel : Observable
     {
         Busy = true;
         var (problems, paths, log) = (new List<string>(), new List<string>(), new List<(string, string, string, string)>());
-        var settings = Settings.ForCollection();
-        var kept = "";
+        var (shown, kept) = (new List<(string Before, string Now)>(), "");
         try
         {
             for (var i = 0; i < changes.Count; i++)
@@ -1224,8 +1311,10 @@ public sealed class MainModel : Observable
                 paths.Add(c.Item.RecordPath);
                 try
                 {
+                    var settings = SettingsFor(c.Item.RecordPath);
                     var written = await Task.Run(() => Retagger.Write(c.Item.RecordPath, c.New, cover, settings, rename, _journal.Waiting ? null : _journal));
                     paths.AddRange(written);
+                    shown.Add((c.Item.RecordPath, written[^1]));
                     log.AddRange(TagEdit.Changes(c.Item.Album, c.New).Select(f => (c.Item.Folder, f.Field, f.Old, f.New)));
                     Follow(c.Item, written);
                     if (Path.GetDirectoryName(written[^1]) is { } now && now != c.Item.Folder) log.Add((c.Item.Folder, T("Ordner"), c.Item.Folder, now));
@@ -1234,10 +1323,12 @@ public sealed class MainModel : Observable
                 }
                 catch (Exception e) { problems.Add($"{c.Item.Album.Artist} – {c.Item.Album.Title}: {e.Message}"); }
             }
-            await Task.Run(() => TagEdit.WriteLog(settings.EffectiveTargetFolder, log));
+            // Jede Änderung wird dort festgehalten, wo das Album liegt: in der Sammlung oder im Ordner für gerippte CDs.
+            var logs = log.GroupBy(l => SettingsFor(Path.Combine(l.Item1, "cd-info.json")).EffectiveTargetFolder).ToList();
+            await Task.Run(() => logs.ForEach(g => TagEdit.WriteLog(g.Key, g)));
             await UpdateCollectionAsync([.. paths.Distinct(StringComparer.OrdinalIgnoreCase)]);
             // Ist eines der Alben gerade im Hauptfenster offen, wären seine Angaben dort veraltet.
-            if (_recordPath != null && paths.Contains(_recordPath, StringComparer.OrdinalIgnoreCase)) { Clear(); Status = IdleText(); }
+            foreach (var (before, now) in shown) await ShownChangedAsync(before, now);
         }
         finally { Busy = false; }
         if (kept != "" && !BackupRunning) (BackupNeedsLook, BackupText) = (false, T($"„{kept}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“."));
@@ -1296,7 +1387,7 @@ public sealed class MainModel : Observable
                         UpdateRework(() => Rework.AfterRetag(item.RecordPath, written[^1], item.Record.Toc, album));
                         await UpdateCollectionAsync([.. written.Append(item.RecordPath).Distinct(StringComparer.OrdinalIgnoreCase)]);
                         // Das Hauptfenster würde sonst unter dem alten Pfad weiterarbeiten.
-                        if (!Busy && item.RecordPath.Equals(_recordPath, StringComparison.OrdinalIgnoreCase)) { Clear(); Status = IdleText(); }
+                        if (!Busy) await ShownChangedAsync(item.RecordPath, written[^1]);
                         done++;
                     }
                     catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
@@ -1468,7 +1559,7 @@ public sealed class MainModel : Observable
         if (Path.GetDirectoryName(now) is { } folder && folder != item.Folder) log.Add((item.Folder, T("Ordner"), item.Folder, folder));
         UpdateRework(() => Rework.AfterRetag(item.RecordPath, now, item.Record.Toc, album));
         await UpdateCollectionAsync([.. written.Append(item.RecordPath).Distinct(StringComparer.OrdinalIgnoreCase)]);
-        if (!Busy && item.RecordPath.Equals(_recordPath, StringComparison.OrdinalIgnoreCase)) { Clear(); Status = IdleText(); }
+        if (!Busy) await ShownChangedAsync(item.RecordPath, now);
         return (now, moved);
     }
 
@@ -1646,7 +1737,7 @@ public sealed class MainModel : Observable
             s.Save(Program.SettingsPath);
             var moved = (s.EffectiveTargetFolder, s.EffectiveCollectionFolder) != (Settings.EffectiveTargetFolder, Settings.EffectiveCollectionFolder);
             Settings = s;
-            if (!s.KeepLastDisc && IsLast) Clear();
+            if (!s.KeepLastDisc && IsLast && !Unsaved) Clear();
             UseAreas();
             _autoBackup?.Reset();
             if (!s.DjMode && _player != null) _player.AutoDj = false;
