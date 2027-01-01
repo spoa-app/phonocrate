@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Практично ако главно слушаш музика или ја средуваш збирката. Ако програмата стартува минимизирана со Windows, збирката не се отвора.",
  "Hauptfenster zeigen": "Прикажи го главниот прозорец",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Тука уште нешто работи. Почекај да заврши или прекини го таму.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Ова CD не може да се прочита. Според содржината завршува пред да почне последната нумера. Така изгледаат CD-ата со заштита од копирање, какви што имаше од 2000 година. Програмата не заобиколува заштита од копирање.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Премногу грешки при читање. Исчисти го CD-то или пробај во друг уред.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Нумера {0}: Уредот не напредува веќе {1} секунди. CD-то тешко се чита тука.",
+ "abgebrochen": "прекинато",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Уредот сѐ уште не одговара. Исфрли го CD-то со копчето на уредот.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Прекинато. Не е зачувана ниту една нумера.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Имаш верзија {0}. Новите верзии доаѓаат преку Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "При отворање на поставките побарај понов ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Промени го автоматскиот старт во поставките на Windows"

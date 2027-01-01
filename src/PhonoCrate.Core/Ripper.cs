@@ -20,6 +20,8 @@ public sealed class RipResult
 /// <summary>Liest die gewählten Titel, prüft sie, schreibt FLAC und MP3 und legt Cover, Playlist und Protokoll ab.</summary>
 public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
 {
+    /// <summary>So lange darf das Laufwerk je Titel an schwierigen Stellen hängen. Danach geht es mit dem nächsten weiter.</summary>
+    public TimeSpan Patience { get; init; } = TimeSpan.FromMinutes(5);
     private const int SectorBytes = 2352, SamplesPerSector = 588, Block = 20;
 
     /// <param name="redo">Diese Titel werden neu gelesen und ersetzt, auch wenn vorhandene Dateien sonst bleiben.</param>
@@ -31,6 +33,7 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
     private RipResult Run(AlbumInfo album, IReadOnlyCollection<int> numbers, Cover? cover, IProgress<Progress>? progress, CancellationToken ct, ChecksumDatabase? database, IReadOnlyCollection<int> redo, List<(string Folder, AlbumRecord Record)> records)
     {
         if (!settings.WriteFlac && !settings.WriteMp3) throw new InvalidOperationException(T("Es ist kein Ausgabeformat gewählt."));
+        if (toc.IsContradictory) throw new InvalidOperationException(Toc.ContradictoryText);
         var result = new RipResult();
         var root = settings.EffectiveTargetFolder;
         Directory.CreateDirectory(root);
@@ -90,6 +93,7 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
                     try { File.Delete(job.TempPath); }
                     // Bei einem abgebrochenen Netzlaufwerk bleibt der Rest als „.teil“ liegen und wird beim nächsten Lesen ersetzt.
                     catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+                if (ct.IsCancellationRequested) foreach (var job in jobs) RemoveEmpty(Path.GetDirectoryName(job.Path)!, root);
             }
 
             void Finish(TrackState state, string message)
@@ -123,6 +127,20 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
                                                              && (t.State == TrackState.Done || now.Confirmed > 0)
                 ? t with { State = now.State, Message = now.Message, Confirmed = now.Confirmed } : t).ToList();
         }
+    }
+
+    /// <summary>Nach dem Abbrechen sollen keine leeren Albumordner zurückbleiben.</summary>
+    private static void RemoveEmpty(string folder, string root)
+    {
+        try
+        {
+            while (folder.Length > root.Length && Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any())
+            {
+                Directory.Delete(folder);
+                folder = Path.GetDirectoryName(folder)!;
+            }
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
 
     // ---- Dateien planen ----
@@ -181,6 +199,8 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
         var blocks = (sectors + Block - 1) / Block;
         var buffer = new byte[Block * SectorBytes];
         var failed = new HashSet<int>();
+        // Zeit für fehlgeschlagene und auffällig langsame Lesevorgänge, denn manche Laufwerke versuchen es selbst viele Male.
+        var lost = TimeSpan.Zero;
 
         // Im schnellen Modus zählt der erste Durchgang. Im sicheren Modus wird der ganze Titel ein zweites Mal gelesen,
         // denn direkt wiederholte Lesevorgänge beantwortet das Laufwerk nur aus seinem Zwischenspeicher.
@@ -189,6 +209,7 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
             ct.ThrowIfCancellationRequested();
             var data = buffer.AsSpan(0, BlockLength(b));
             if (!TryRead(b, data)) { failed.Add(b); data.Clear(); }
+            if (lost > Patience) throw new IOException(T("Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk."));
             pcm.Write(data);
             report(TrackState.Reading, (b + 1.0) / blocks, "");
         }
@@ -199,6 +220,8 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
             for (var b = 0; b < blocks; b++)
             {
                 ct.ThrowIfCancellationRequested();
+                // Was ungeprüft bleibt, gilt als unsicher.
+                if (lost > Patience) { failed.UnionWith(Enumerable.Range(b, blocks - b)); break; }
                 var length = BlockLength(b);
                 pcm.ReadExactly(first, 0, length);
                 if (!TryRead(b, buffer.AsSpan(0, length)) || !buffer.AsSpan(0, length).SequenceEqual(first.AsSpan(0, length))) failed.Add(b);
@@ -209,6 +232,7 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
         var bad = 0;
         foreach (var b in failed.Order())
         {
+            if (lost > Patience) { bad++; continue; }
             report(TrackState.Verifying, 1, T("Unsichere Stelle wird erneut gelesen"));
             var data = Reread(b);
             if (data.Certain) { pcm.Position = (long)b * Block * SectorBytes; pcm.Write(data.Bytes); }
@@ -226,8 +250,11 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
 
         bool TryRead(int b, Span<byte> data)
         {
-            try { ReadCorrected(t.Offset + b * Block, data); return true; }
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var ok = false;
+            try { ReadCorrected(t.Offset + b * Block, data); return ok = true; }
             catch (IOException) when (drive.MediaState() != null) { return false; }
+            finally { if (!ok || clock.Elapsed.TotalSeconds > 2) lost += clock.Elapsed; }
         }
 
         // Ein Block gilt als sicher, sobald zwei Lesevorgänge übereinstimmen.
@@ -235,10 +262,12 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
         {
             var seen = new Dictionary<string, int>();
             byte[] last = [];
-            for (var i = 0; i < settings.ReadRetries; i++)
+            for (var i = 0; i < settings.ReadRetries && lost <= Patience; i++)
             {
                 ct.ThrowIfCancellationRequested();
+                var clock = System.Diagnostics.Stopwatch.StartNew();
                 FlushDriveCache(t.Offset + b * Block);
+                if (clock.Elapsed.TotalSeconds > 10) lost += clock.Elapsed;
                 var data = new byte[BlockLength(b)];
                 if (!TryRead(b, data)) continue;
                 last = data;

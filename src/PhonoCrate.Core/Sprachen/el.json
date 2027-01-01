@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Πρακτικό αν κυρίως ακούς μουσική ή φροντίζεις τη συλλογή. Αν το πρόγραμμα ξεκινά ελαχιστοποιημένο με τα Windows, η συλλογή δεν ανοίγει.",
  "Hauptfenster zeigen": "Εμφάνιση κύριου παραθύρου",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Κάτι εκτελείται ακόμη εδώ. Περίμενε να τελειώσει ή ακύρωσέ το εκεί.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Αυτό το CD δεν διαβάζεται. Σύμφωνα με τα περιεχόμενά του τελειώνει πριν αρχίσει το τελευταίο κομμάτι. Έτσι μοιάζουν τα CD με προστασία αντιγραφής που υπήρχαν από το 2000. Το πρόγραμμα δεν παρακάμπτει καμία προστασία αντιγραφής.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Πάρα πολλά σφάλματα ανάγνωσης. Καθάρισε το CD ή δοκίμασε άλλη μονάδα.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Κομμάτι {0}: Η μονάδα δεν προχωρά εδώ και {1} δευτερόλεπτα. Το CD διαβάζεται δύσκολα εδώ.",
+ "abgebrochen": "ακυρώθηκε",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Η μονάδα δεν απαντά ακόμη. Βγάλε το CD με το κουμπί της μονάδας.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Ακυρώθηκε. Δεν αποθηκεύτηκε κανένα κομμάτι.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Έχεις την έκδοση {0}. Οι νέες εκδόσεις έρχονται μέσω του Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Αναζήτηση νεότερου ffmpeg στο άνοιγμα των ρυθμίσεων",
  "Autostart in den Windows-Einstellungen ändern": "Αλλαγή αυτόματης εκκίνησης στις ρυθμίσεις των Windows"

@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "उपयोगी, अगर आप ज़्यादातर संगीत सुनते हैं या संग्रह सँभालते हैं। अगर प्रोग्राम Windows के साथ छोटा होकर शुरू होता है, तो संग्रह नहीं खुलता।",
  "Hauptfenster zeigen": "मुख्य विंडो दिखाएँ",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "यहाँ अभी कुछ चल रहा है। पूरा होने तक प्रतीक्षा करें या उसे वहीं रद्द करें।",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "यह CD पढ़ी नहीं जा सकती। इसकी विषय-सूची के अनुसार यह आख़िरी ट्रैक शुरू होने से पहले ही ख़त्म हो जाती है। कॉपी-सुरक्षा वाली CD ऐसी ही होती हैं, जो 2000 से आई थीं। प्रोग्राम कॉपी-सुरक्षा को नहीं तोड़ता।",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "पढ़ने में बहुत अधिक त्रुटियाँ। CD साफ़ करें या दूसरी ड्राइव आज़माएँ।",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "ट्रैक {0}: ड्राइव {1} सेकंड से आगे नहीं बढ़ रही। CD को यहाँ पढ़ना कठिन है।",
+ "abgebrochen": "रद्द",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "ड्राइव अभी उत्तर नहीं दे रही। ड्राइव के बटन से CD बाहर निकालें।",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "रद्द किया गया। कोई ट्रैक सहेजा नहीं गया।",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "आपका संस्करण {0} है। नए संस्करण Microsoft Store से आते हैं।",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "सेटिंग खोलने पर नया ffmpeg खोजें",
  "Autostart in den Windows-Einstellungen ändern": "स्वतः शुरू होना Windows सेटिंग में बदलें"

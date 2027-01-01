@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Defnyddiol os wyt ti'n gwrando ar gerddoriaeth neu'n gofalu am y casgliad gan amlaf. Os yw'r rhaglen yn cychwyn wedi'i lleihau gyda Windows, nid yw'r casgliad yn agor.",
  "Hauptfenster zeigen": "Dangos y brif ffenestr",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Mae rhywbeth yn dal i redeg yma. Arhosa nes iddo orffen, neu ei ganslo yno.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Nid oes modd darllen y CD hwn. Yn ôl ei dabl cynnwys mae'n gorffen cyn i'r trac olaf ddechrau. Dyna sut mae CDs â diogelwch copïo o 2000 ymlaen yn edrych. Nid yw'r rhaglen yn osgoi diogelwch copïo.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Gormod o wallau darllen. Glanha'r CD neu rho gynnig ar yriant arall.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Trac {0}: Nid yw'r gyriant wedi symud ymlaen ers {1} eiliad. Mae'r CD yn anodd ei ddarllen yma.",
+ "abgebrochen": "canslwyd",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Nid yw'r gyriant yn ymateb eto. Taflu'r CD allan â'r botwm ar y gyriant.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Canslwyd. Ni chadwyd unrhyw drac.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Mae gen ti fersiwn {0}. Daw fersiynau newydd drwy'r Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chwilio am ffmpeg mwy newydd wrth agor y gosodiadau",
  "Autostart in den Windows-Einstellungen ändern": "Newid y cychwyn awtomatig yng ngosodiadau Windows"

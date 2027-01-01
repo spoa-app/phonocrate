@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Patogu, jei dažniausiai klausaisi muzikos ar tvarkai kolekciją. Jei programa paleidžiama sumažinta kartu su Windows, kolekcija neatveriama.",
  "Hauptfenster zeigen": "Rodyti pagrindinį langą",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Čia dar kažkas vyksta. Palauk, kol baigsis, arba nutrauk ten.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Šio kompaktinio disko nuskaityti negalima. Pagal turinį jis baigiasi anksčiau, nei prasideda paskutinė daina. Taip atrodo diskai su apsauga nuo kopijavimo, kokių buvo nuo 2000 metų. Programa neapeina apsaugos nuo kopijavimo.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Per daug skaitymo klaidų. Nuvalyk diską arba pabandyk kitame įrenginyje.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Daina {0}: įrenginys nepajuda jau {1} sek. Diskas čia sunkiai skaitomas.",
+ "abgebrochen": "nutraukta",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Įrenginys dar neatsako. Išstumk diską įrenginio mygtuku.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Nutraukta. Neišsaugota nė viena daina.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Turi {0} versiją. Naujos versijos ateina per „Microsoft Store“.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Atidarius nustatymus ieškoti naujesnio ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Keisti automatinį paleidimą „Windows“ nustatymuose"

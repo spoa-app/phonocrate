@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.0
+# PhonoCrate 0.37.1
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -37,7 +37,8 @@ A demonstração guarda ficheiros reais na pasta dos CD extraídos e usa dados i
 - **Correspondência clara:** o programa carrega os dados e a capa, guarda tudo e ejeta o CD. Depois podes inserir o seguinte.
 - **Nenhuma correspondência, ou nenhuma segura:** não guarda nada e avisa-te com um som. Escreve o artista e/ou o álbum e prime Enter. Se um álbum encontrado corresponder no número e na duração das faixas, o resto é automático. Caso contrário, escolhe a edição certa na lista e clica em **Guardar**.
 - **Não se encontra em lado nenhum:** escreve os títulos à mão e clica em **Guardar**.
-- **Erros de leitura:** o CD fica na unidade e a faixa afetada fica assinalada na lista de faixas e no registo. O álbum aparece depois na lista **Por completar**.
+- **Erros de leitura:** o CD fica na unidade e a faixa afetada fica assinalada na lista de faixas e no registo. O álbum aparece depois na lista **Por completar**. Se a unidade encravar cinco minutos ao todo numa faixa, passa à seguinte. **Ejetar** também funciona durante a leitura e cancela-a.
+- **Proteção anticópia:** a partir do ano 2000 houve CD com um índice propositadamente errado. O programa avisa e não os lê.
 
 Em Definições, Unidade, podes desativar a gravação automática. Aí também podes escolher que os CD desconhecidos sejam guardados sem perguntar, para os etiquetares mais tarde.
 

@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Pràctic si sobretot escoltes música o cuides la col·lecció. Si el programa s'inicia minimitzat amb Windows, la col·lecció no s'obre.",
  "Hauptfenster zeigen": "Mostra la finestra principal",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Aquí encara hi ha alguna cosa en marxa. Espera que acabi o cancel·la-la allà.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Aquest CD no es pot llegir. Segons el seu índex, s'acaba abans que comenci l'última pista. Així són els CD amb protecció anticòpia que hi va haver a partir de l'any 2000. El programa no eludeix cap protecció anticòpia.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Massa errors de lectura. Neteja el CD o prova-ho en una altra unitat.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Pista {0}: la unitat fa {1} segons que no avança. El CD es llegeix malament en aquest punt.",
+ "abgebrochen": "cancel·lat",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "La unitat encara no respon. Expulsa el CD amb el botó de la unitat.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Cancel·lat. No s'ha desat cap pista.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tens la versió {0}. Les versions noves arriben a través de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cerca un ffmpeg més nou en obrir la configuració",
  "Autostart in den Windows-Einstellungen ändern": "Canvia l'inici automàtic a la configuració de Windows"

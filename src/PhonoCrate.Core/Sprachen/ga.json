@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Áisiúil má bhíonn tú ag éisteacht le ceol nó ag tabhairt aire don bhailiúchán den chuid is mó. Má thosaíonn an clár íoslaghdaithe le Windows, ní osclaítear an bailiúchán.",
  "Hauptfenster zeigen": "Taispeáin an phríomhfhuinneog",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Tá rud éigin fós ar siúl anseo. Fan go mbeidh sé críochnaithe, nó cealaigh ansin é.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Ní féidir an CD seo a léamh. De réir a chláir ábhair críochnaíonn sé sula dtosaíonn an rian deireanach. Is mar sin a bhíonn CDanna a bhfuil cosaint chóipeála orthu, a bhí ann ón mbliain 2000. Ní sheachnaíonn an clár cosaint chóipeála.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "An iomarca earráidí léimh. Glan an CD nó bain triail as tiomántán eile.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Rian {0}: Níl an tiomántán ag dul ar aghaidh le {1} soicind. Tá an CD deacair a léamh anseo.",
+ "abgebrochen": "cealaithe",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Níl an tiomántán ag freagairt fós. Díchuir an CD leis an gcnaipe ar an tiomántán.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Cealaithe. Níor sábháladh aon rian.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tá leagan {0} agat. Tagann leaganacha nua tríd an Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cuardaigh ffmpeg níos nuaí nuair a osclaítear na socruithe",
  "Autostart in den Windows-Einstellungen ändern": "Athraigh an tosú uathoibríoch i socruithe Windows"

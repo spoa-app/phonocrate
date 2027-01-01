@@ -43,7 +43,7 @@
         <Button Content="{d:T 'Ordner öffnen'}" Click="OpenFolder" />
         <Button Content="{d:T 'Neu taggen'}" Click="OpenRecord" IsEnabled="{Binding CanChange}" ToolTip.Tip="{d:T 'Gespeichertes Album öffnen, neu suchen und taggen'}" />
         <Button Content="{d:T 'CD einlesen'}" Click="ReadAgain" IsEnabled="{Binding CanRead}" />
-        <Button Content="{d:T 'Auswerfen'}" Click="Eject" IsEnabled="{Binding CanEdit}" />
+        <Button Content="{d:T 'Auswerfen'}" Click="Eject" IsEnabled="{Binding CanEject}" />
         <Button Content="{d:T 'Abbrechen'}" Click="Cancel" IsVisible="{Binding Busy}" />
         <Button Content="{Binding SaveText}" Classes="accent" Click="Rip" IsVisible="{Binding !Busy}" IsEnabled="{Binding HasDisc}" />
       </StackPanel>

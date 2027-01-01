@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Prático se sobretudo ouves música ou cuidas da coleção. Se o programa iniciar minimizado com o Windows, a coleção não abre.",
  "Hauptfenster zeigen": "Mostrar a janela principal",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Aqui ainda há algo em curso. Espera que termine ou cancela-o lá.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Este CD não pode ser lido. Segundo o seu índice, termina antes de começar a última faixa. São assim os CD com proteção anticópia, que existiram a partir do ano 2000. O programa não contorna nenhuma proteção anticópia.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Demasiados erros de leitura. Limpa o CD ou experimenta outra unidade.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Faixa {0}: a unidade não avança há {1} segundos. O CD é difícil de ler neste ponto.",
+ "abgebrochen": "cancelado",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "A unidade ainda não responde. Ejeta o CD com o botão da unidade.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Cancelado. Nenhuma faixa foi guardada.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tens a versão {0}. As novas versões chegam pela Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Procurar um ffmpeg mais recente ao abrir as definições",
  "Autostart in den Windows-Einstellungen ändern": "Alterar o arranque automático nas definições do Windows"

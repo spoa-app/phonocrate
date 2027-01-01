@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.0
+# PhonoCrate 0.37.1
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -37,7 +37,8 @@ Die Demo speichert echte Dateien im Ordner für gerippte CDs und verwendet erfun
 - **Eindeutiger Treffer:** Das Programm lädt Titeldaten und Cover, speichert alles und wirft die CD aus. Danach kannst du die nächste einlegen.
 - **Kein oder kein sicherer Treffer:** Es speichert nichts, sondern meldet sich mit einem Ton. Trag Künstler und/oder Album ein und drücke Enter. Passt ein gefundenes Album in Titelzahl und Titellängen, läuft der Rest automatisch. Sonst wählst du die richtige Ausgabe aus der Liste und klickst auf **Speichern**.
 - **Nirgends zu finden:** Titel von Hand eintragen und **Speichern** klicken.
-- **Lesefehler:** Die CD bleibt im Laufwerk, und der betroffene Titel ist in der Titelliste und im Protokoll markiert. Das Album steht dann auf der Liste **Nacharbeiten**.
+- **Lesefehler:** Die CD bleibt im Laufwerk, und der betroffene Titel ist in der Titelliste und im Protokoll markiert. Das Album steht dann auf der Liste **Nacharbeiten**. Hängt das Laufwerk bei einem Titel insgesamt fünf Minuten, geht es mit dem nächsten weiter. **Auswerfen** geht auch während des Einlesens und bricht es ab.
+- **Kopierschutz:** Ab dem Jahr 2000 gab es CDs mit absichtlich falschem Inhaltsverzeichnis. Das Programm meldet sie und liest sie nicht.
 
 Unter Einstellungen, Laufwerk, kannst du das automatische Speichern abschalten. Dort lässt sich auch einstellen, dass unbekannte CDs ohne Nachfrage gespeichert werden, damit du sie später taggst.
 

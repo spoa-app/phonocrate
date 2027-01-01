@@ -141,7 +141,8 @@ public sealed class DiscWatcher(Func<IEnumerable<IDiscDrive>> drives)
             Toc toc;
             try { toc = drive.ReadToc(); }
             catch (IOException e) { Ignored?.Invoke(drive, e.Message); continue; }
-            if (toc.HasAudio) Inserted?.Invoke(drive, toc);
+            if (toc.HasAudio && toc.IsContradictory) Ignored?.Invoke(drive, Toc.ContradictoryText);
+            else if (toc.HasAudio) Inserted?.Invoke(drive, toc);
             else Ignored?.Invoke(drive, T("Das ist keine Audio-CD."));
         }
     }

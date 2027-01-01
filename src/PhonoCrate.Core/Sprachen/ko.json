@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "주로 음악을 듣거나 컬렉션을 관리할 때 편리합니다. 프로그램이 Windows와 함께 최소화되어 시작되면 컬렉션은 열리지 않습니다.",
  "Hauptfenster zeigen": "기본 창 표시",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "아직 실행 중인 작업이 있습니다. 끝날 때까지 기다리거나 그 창에서 취소해 주세요.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "이 CD는 읽을 수 없습니다. 목차에 따르면 마지막 곡이 시작되기 전에 CD가 끝납니다. 2000년부터 나온 복사 방지 CD가 이런 모습입니다. 이 프로그램은 복사 방지를 우회하지 않습니다.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "읽기 오류가 너무 많습니다. CD를 닦거나 다른 드라이브에서 시도해 주세요.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "{0}번 곡: 드라이브가 {1}초째 진행하지 못하고 있습니다. 이 부분은 읽기 어렵습니다.",
+ "abgebrochen": "취소됨",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "드라이브가 아직 응답하지 않습니다. 드라이브의 버튼으로 CD를 꺼내 주세요.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "취소했습니다. 저장된 곡이 없습니다.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "현재 버전 {0}. 새 버전은 Microsoft Store를 통해 제공됩니다.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "설정을 열 때 새 ffmpeg 찾기",
  "Autostart in den Windows-Einstellungen ändern": "Windows 설정에서 자동 시작 변경"

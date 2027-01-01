@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Mugav, kui peamiselt kuulad muusikat või hooldad kogu. Kui programm käivitub koos Windowsiga minimeeritult, kogu ei avane.",
  "Hauptfenster zeigen": "Näita peaakent",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Siin veel midagi käib. Oota, kuni see lõpeb, või katkesta see seal.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Seda CD-d ei saa lugeda. Sisukorra järgi lõpeb see enne viimase loo algust. Sellised on kopeerimiskaitsega CD-d, mida leidus alates 2000. aastast. Programm ei hiili kopeerimiskaitsest mööda.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Liiga palju lugemisvigu. Puhasta CD või proovi teist seadet.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Lugu {0}: Seade pole {1} sekundit edasi jõudnud. CD on siin raskesti loetav.",
+ "abgebrochen": "katkestatud",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Seade ei vasta veel. Väljasta CD seadme nupust.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Katkestatud. Ühtegi lugu ei salvestatud.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sul on versioon {0}. Uued versioonid tulevad Microsoft Store'i kaudu.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Otsi seadete avamisel uuemat ffmpegi",
  "Autostart in den Windows-Einstellungen ändern": "Muuda automaatkäivitust Windowsi seadetes"

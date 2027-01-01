@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.0
+# PhonoCrate 0.37.1
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -37,7 +37,8 @@ La demo salva file veri nella cartella dei CD estratti e usa dati inventati.
 - **Corrispondenza chiara:** il programma scarica dati e copertina, salva tutto ed espelle il CD. Poi puoi inserire il successivo.
 - **Nessuna corrispondenza, o nessuna sicura:** non salva nulla e ti avvisa con un suono. Scrivi l'artista e/o l'album e premi Invio. Se un album trovato corrisponde per numero e durata delle tracce, il resto è automatico. Altrimenti scegli l'edizione giusta dall'elenco e fai clic su **Salva**.
 - **Introvabile:** scrivi i titoli a mano e fai clic su **Salva**.
-- **Errori di lettura:** il CD resta nell'unità e la traccia interessata è segnata nell'elenco delle tracce e nel registro. L'album compare poi nell'elenco **Da completare**.
+- **Errori di lettura:** il CD resta nell'unità e la traccia interessata è segnata nell'elenco delle tracce e nel registro. L'album compare poi nell'elenco **Da completare**. Se l'unità si blocca su una traccia per cinque minuti in tutto, si passa alla successiva. **Espelli** funziona anche durante la lettura e la annulla.
+- **Protezione anticopia:** dal 2000 ci sono stati CD con un indice volutamente sbagliato. Il programma li segnala e non li legge.
 
 In Impostazioni, Unità, puoi disattivare il salvataggio automatico. Lì puoi anche scegliere di salvare senza domande i CD sconosciuti, per aggiungere i tag più tardi.
 

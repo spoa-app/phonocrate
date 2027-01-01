@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Wygodne, jeśli głównie słuchasz muzyki lub dbasz o kolekcję. Jeśli program startuje zminimalizowany z Windows, kolekcja się nie otwiera.",
  "Hauptfenster zeigen": "Pokaż okno główne",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Tu jeszcze coś trwa. Poczekaj, aż się skończy, albo anuluj to tam.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Tej płyty CD nie da się odczytać. Według spisu treści kończy się, zanim zacznie się ostatni utwór. Tak wyglądają płyty z zabezpieczeniem przed kopiowaniem, które pojawiały się od 2000 roku. Program nie obchodzi zabezpieczeń przed kopiowaniem.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Za dużo błędów odczytu. Wyczyść płytę lub spróbuj w innym napędzie.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Utwór {0}: Napęd od {1} sekund nie posuwa się dalej. Płyta jest tu trudna do odczytania.",
+ "abgebrochen": "anulowano",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Napęd jeszcze nie odpowiada. Wysuń płytę przyciskiem na napędzie.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Anulowano. Nie zapisano żadnego utworu.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Masz wersję {0}. Nowe wersje pojawiają się w Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Szukaj nowszego ffmpeg przy otwieraniu ustawień",
  "Autostart in den Windows-Einstellungen ändern": "Zmień autostart w ustawieniach systemu Windows"

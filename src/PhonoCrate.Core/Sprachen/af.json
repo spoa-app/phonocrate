@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Handig as jy meestal musiek luister of die versameling versorg. Begin die program geminimeer saam met Windows, gaan die versameling nie oop nie.",
  "Hauptfenster zeigen": "Wys hoofvenster",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Iets loop nog hier. Wag totdat dit klaar is, of kanselleer dit daar.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Hierdie CD kan nie gelees word nie. Volgens die inhoudsopgawe eindig dit voordat die laaste snit begin. So lyk CD's met kopieerbeskerming, wat daar vanaf 2000 was. Die program omseil geen kopieerbeskerming nie.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Te veel leesfoute. Maak die CD skoon of probeer 'n ander aandrywer.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Snit {0}: Die aandrywer kom al {1} sekondes nie verder nie. Die CD is hier moeilik leesbaar.",
+ "abgebrochen": "gekanselleer",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Die aandrywer antwoord nog nie. Werp die CD met die knoppie op die aandrywer uit.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Gekanselleer. Geen snit is gestoor nie.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Jy het weergawe {0}. Nuwe weergawes kom deur die Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Soek ’n nuwer ffmpeg wanneer die instellings oopgemaak word",
  "Autostart in den Windows-Einstellungen ändern": "Verander outobegin in die Windows-instellings"

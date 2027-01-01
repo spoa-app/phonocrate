@@ -231,6 +231,60 @@ public class WatcherTests
     }
 }
 
+public class DifficultDiscTests : IDisposable
+{
+    private readonly string _dir = Directory.CreateTempSubdirectory("phonocrate-test").FullName;
+    public void Dispose() => Directory.Delete(_dir, true);
+
+    /// <summary>Endet die CD laut Verzeichnis mitten in der Musik, wird sie gemeldet statt gelesen.</summary>
+    [Fact]
+    public async Task WidersprüchlichesVerzeichnisWirdNurGemeldet()
+    {
+        var toc = new Toc(Demo.Toc.Tracks, 150 + 28 * 75 / 10);
+        Assert.True(toc.IsContradictory);
+        Assert.False(Demo.Toc.IsContradictory || new Toc([new(1, 295, true), new(2, 17523, true), new(3, 40000, false)], 50000).IsContradictory);
+        var drive = new SimulatedDrive(toc);
+        var (inserted, told) = (0, new List<string>());
+        var w = new DiscWatcher(() => [drive]);
+        w.Inserted += (_, _) => inserted++;
+        w.Ignored += (_, m) => told.Add(m);
+        w.Check(); w.Check();
+        Assert.Equal((0, Toc.ContradictoryText), (inserted, Assert.Single(told)));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => new Ripper(drive, toc, new Settings { TargetFolder = _dir }).RunAsync(AlbumInfo.Unknown(toc), [1], null));
+        Assert.Equal(0, drive.Reads);
+    }
+
+    [Fact]
+    public async Task NachDemAbbrechenBleibtKeinLeererOrdner()
+    {
+        var drive = new SimulatedDrive(Demo.Toc);
+        using var stop = new CancellationTokenSource();
+        drive.Disturb = (sector, _) => { if (sector > 300) stop.Cancel(); };
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => new Ripper(drive, Demo.Toc, new Settings { TargetFolder = _dir }).RunAsync(AlbumInfo.Unknown(Demo.Toc), [1], null, null, stop.Token));
+        Assert.Empty(Directory.GetFileSystemEntries(_dir));
+    }
+
+    /// <summary>Ein kaum lesbarer Titel hält die übrigen nicht auf.</summary>
+    [Fact]
+    public async Task NachZuVielenLesefehlernGehtEsMitDemNächstenTitelWeiter()
+    {
+        var drive = new SimulatedDrive(Demo.Toc);
+        var second = Demo.Toc.Tracks[1];
+        drive.Disturb = (sector, _) => { if (sector >= second.Offset && sector < Demo.Toc.EndOf(second)) { Thread.Sleep(20); throw new IOException("Kratzer"); } };
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var result = await new Ripper(drive, Demo.Toc, new Settings { TargetFolder = _dir, WriteMp3 = false }) { Patience = TimeSpan.FromMilliseconds(200) }.RunAsync(AlbumInfo.Unknown(Demo.Toc), [1, 2, 3], null);
+        Assert.Equal([TrackState.Done, TrackState.Failed, TrackState.Done], result.Tracks.Select(t => t.State));
+        Assert.StartsWith("Zu viele Lesefehler", result.Tracks[1].Message);
+
+        // Scheitert erst das Prüfen, bleibt der Titel erhalten und gilt als unsicher.
+        var seen = new HashSet<int>();
+        drive.Disturb = (sector, _) => { if (sector >= second.Offset && sector < Demo.Toc.EndOf(second) && !seen.Add(sector)) { Thread.Sleep(20); throw new IOException("Kratzer"); } };
+        result = await new Ripper(drive, Demo.Toc, new Settings { TargetFolder = _dir, WriteMp3 = false }) { Patience = TimeSpan.FromMilliseconds(200) }.RunAsync(AlbumInfo.Unknown(Demo.Toc), [2], null);
+        Assert.Equal(TrackState.Suspicious, Assert.Single(result.Tracks).State);
+        Assert.Single(result.Tracks[0].Files);
+    }
+}
+
 public class OnlineTests
 {
     private sealed class Fake(Func<HttpRequestMessage, (HttpStatusCode, byte[])> answer) : HttpMessageHandler

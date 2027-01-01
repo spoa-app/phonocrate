@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktisk hvis du mest hører på musikk eller steller med samlingen. Starter programmet minimert med Windows, åpnes ikke samlingen.",
  "Hauptfenster zeigen": "Vis hovedvinduet",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Her kjører det fortsatt noe. Vent til det er ferdig, eller avbryt det der.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Denne CD-en kan ikke leses. Ifølge innholdsfortegnelsen slutter den før det siste sporet begynner. Slik ser CD-er med kopibeskyttelse ut, som fantes fra år 2000. Programmet omgår ikke kopibeskyttelse.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "For mange lesefeil. Rengjør CD-en eller prøv en annen stasjon.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Spor {0}: Stasjonen har ikke kommet videre på {1} sekunder. CD-en er vanskelig å lese her.",
+ "abgebrochen": "avbrutt",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Stasjonen svarer ikke ennå. Løs ut CD-en med knappen på stasjonen.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Avbrutt. Ingen spor ble lagret.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du har versjon {0}. Nye versjoner kommer via Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Se etter en nyere ffmpeg når innstillingene åpnes",
  "Autostart in den Windows-Einstellungen ändern": "Endre automatisk start i Windows-innstillingene"

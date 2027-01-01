@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Handig als je vooral muziek luistert of de collectie bijhoudt. Start het programma geminimaliseerd met Windows, dan gaat de collectie niet open.",
  "Hauptfenster zeigen": "Hoofdvenster tonen",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Hier loopt nog iets. Wacht tot het klaar is of breek het daar af.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Deze cd kan niet worden gelezen. Volgens de inhoudsopgave eindigt hij voordat het laatste nummer begint. Zo zien cd's met kopieerbeveiliging eruit, die er vanaf 2000 waren. Het programma omzeilt geen kopieerbeveiliging.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Te veel leesfouten. Maak de cd schoon of probeer een ander station.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Nummer {0}: Het station komt al {1} seconden niet verder. De cd is hier slecht leesbaar.",
+ "abgebrochen": "geannuleerd",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Het station reageert nog niet. Werp de cd uit met de knop op het station.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Geannuleerd. Er is geen nummer opgeslagen.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Je hebt versie {0}. Nieuwe versies komen via de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Bij het openen van de instellingen naar een nieuwere ffmpeg zoeken",
  "Autostart in den Windows-Einstellungen ändern": "Automatisch starten wijzigen in de Windows-instellingen"

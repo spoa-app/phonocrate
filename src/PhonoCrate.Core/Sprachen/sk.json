@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktické, ak hlavne počúvaš hudbu alebo sa staráš o zbierku. Ak sa program spustí minimalizovaný s Windows, zbierka sa neotvorí.",
  "Hauptfenster zeigen": "Zobraziť hlavné okno",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Tu ešte niečo beží. Počkaj, kým to skončí, alebo to tam zruš.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Toto CD sa nedá prečítať. Podľa svojho obsahu končí skôr, než začne posledná skladba. Tak vyzerajú CD s ochranou proti kopírovaniu, ktoré existovali od roku 2000. Program neobchádza ochranu proti kopírovaniu.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Príliš veľa chýb čítania. Vyčisti CD alebo to skús v inej jednotke.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Skladba {0}: Jednotka sa už {1} sekúnd nepohla ďalej. CD je tu ťažko čitateľné.",
+ "abgebrochen": "zrušené",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Jednotka zatiaľ neodpovedá. Vysuň CD tlačidlom na jednotke.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Zrušené. Neuložila sa žiadna skladba.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Máš verziu {0}. Nové verzie prichádzajú cez Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Pri otvorení nastavení hľadať novší ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Zmeniť automatické spúšťanie v nastaveniach Windows"

@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Priročno, če večinoma poslušaš glasbo ali urejaš zbirko. Če se program zažene pomanjšan z Windows, se zbirka ne odpre.",
  "Hauptfenster zeigen": "Pokaži glavno okno",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Tu še nekaj teče. Počakaj, da se konča, ali pa to tam prekliči.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "Tega CD-ja ni mogoče prebrati. Po svojem kazalu se konča, preden se začne zadnja skladba. Takšni so CD-ji z zaščito pred kopiranjem, ki so obstajali od leta 2000. Program ne zaobide zaščite pred kopiranjem.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Preveč napak pri branju. Očisti CD ali poskusi v drugem pogonu.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Skladba {0}: Pogon že {1} sekund ne napreduje. CD je tukaj težko berljiv.",
+ "abgebrochen": "preklicano",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Pogon se še ne odziva. Izvrzi CD z gumbom na pogonu.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Preklicano. Nobena skladba ni bila shranjena.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Imaš različico {0}. Nove različice prihajajo prek trgovine Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Ob odpiranju nastavitev poišči novejši ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Spremeni samodejni zagon v nastavitvah sistema Windows"

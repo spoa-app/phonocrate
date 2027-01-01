@@ -1162,6 +1162,12 @@
  "Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.": "Praktis jika kamu lebih sering mendengarkan musik atau merawat koleksi. Jika program dimulai dalam keadaan kecil bersama Windows, koleksi tidak terbuka.",
  "Hauptfenster zeigen": "Tampilkan jendela utama",
  "Hier läuft noch etwas. Warte, bis es fertig ist, oder brich es dort ab.": "Masih ada yang berjalan di sini. Tunggu sampai selesai, atau batalkan di sana.",
+ "Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.": "CD ini tidak bisa dibaca. Menurut daftar isinya, CD berakhir sebelum judul terakhir dimulai. Begitulah CD dengan perlindungan salinan yang ada sejak tahun 2000. Program ini tidak menembus perlindungan salinan.",
+ "Zu viele Lesefehler. Reinige die CD oder versuch es in einem anderen Laufwerk.": "Terlalu banyak kesalahan baca. Bersihkan CD atau coba drive lain.",
+ "Titel {0}: Das Laufwerk kommt seit {1} Sekunden nicht weiter. Die CD ist hier schwer lesbar.": "Judul {0}: Drive tidak maju selama {1} detik. CD sulit dibaca di bagian ini.",
+ "abgebrochen": "dibatalkan",
+ "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Drive belum menjawab. Keluarkan CD dengan tombol pada drive.",
+ "Abgebrochen. Es wurde kein Titel gespeichert.": "Dibatalkan. Tidak ada judul yang disimpan.",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Versi terpasang {0}. Versi baru datang lewat Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cari ffmpeg yang lebih baru saat pengaturan dibuka",
  "Autostart in den Windows-Einstellungen ändern": "Ubah mulai otomatis di Pengaturan Windows"
