@@ -1168,6 +1168,8 @@
  "abgebrochen": "لغو شد",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "درایو هنوز پاسخ نمی‌دهد. سی‌دی را با دکمهٔ روی درایو بیرون بیاورید.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "لغو شد. هیچ عنوانی ذخیره نشد.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "نمایش آخرین سی‌دی خوانده‌شده تا گذاشتن سی‌دی جدید",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "آخرین سی‌دی خوانده‌شده، دیگر در درایو نیست",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "نسخهٔ شما {0} است. نسخه‌های تازه از راه Microsoft Store می‌آیند.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "جست‌وجوی ffmpeg تازه‌تر هنگام باز کردن تنظیمات",
  "Autostart in den Windows-Einstellungen ändern": "تغییر شروع خودکار در تنظیمات ویندوز"

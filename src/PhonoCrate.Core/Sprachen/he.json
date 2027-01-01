@@ -1168,6 +1168,8 @@
  "abgebrochen": "בוטל",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "הכונן עדיין אינו משיב. יש להוציא את התקליטור בעזרת הלחצן שעל הכונן.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "בוטל. לא נשמרה אף רצועה.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "הצגת התקליטור האחרון שנקרא עד להכנסת תקליטור חדש",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "התקליטור האחרון שנקרא, כבר לא בכונן",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "מותקנת אצלכם גרסה {0}. גרסאות חדשות מגיעות דרך Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "לחפש ffmpeg חדש יותר בעת פתיחת ההגדרות",
  "Autostart in den Windows-Einstellungen ändern": "שינוי ההפעלה האוטומטית בהגדרות Windows"

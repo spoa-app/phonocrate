@@ -1168,6 +1168,8 @@
  "abgebrochen": "أُلغي",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "محرك الأقراص لا يستجيب بعد. أخرج القرص بالزر الموجود على المحرك.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "أُلغيت العملية. لم يُحفظ أي مقطع.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "عرض آخر قرص تمت قراءته حتى إدخال قرص جديد",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "آخر قرص تمت قراءته، لم يعد في محرك الأقراص",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "لديك الإصدار {0}. تصل الإصدارات الجديدة عبر Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "البحث عن إصدار أحدث من ffmpeg عند فتح الإعدادات",
  "Autostart in den Windows-Einstellungen ändern": "تغيير التشغيل التلقائي في إعدادات Windows"

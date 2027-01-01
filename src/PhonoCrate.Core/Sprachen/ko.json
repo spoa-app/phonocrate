@@ -1168,6 +1168,8 @@
  "abgebrochen": "취소됨",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "드라이브가 아직 응답하지 않습니다. 드라이브의 버튼으로 CD를 꺼내 주세요.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "취소했습니다. 저장된 곡이 없습니다.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "새 CD를 넣을 때까지 마지막으로 읽은 CD 표시",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "마지막으로 읽은 CD, 더 이상 드라이브에 없음",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "현재 버전 {0}. 새 버전은 Microsoft Store를 통해 제공됩니다.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "설정을 열 때 새 ffmpeg 찾기",
  "Autostart in den Windows-Einstellungen ändern": "Windows 설정에서 자동 시작 변경"

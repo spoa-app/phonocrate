@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.37.2 (01.01.2027)
+
+- Neu: Die zuletzt gelesene CD bleibt nach dem Auswerfen mit Cover, Titelliste und Ergebnis stehen, bis du eine neue einlegst. Abschalten lässt sich das unter Einstellungen, Laufwerk, „Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird“.
+
 ## 0.37.1 (01.01.2027)
 
 - Behoben: CDs mit falschem Inhaltsverzeichnis, etwa durch einen Kopierschutz aus der Zeit ab 2000, hielten das Programm lange auf. Jetzt erkennt und meldet es sie gleich beim Einlegen. Kopierschutz umgeht es nicht.

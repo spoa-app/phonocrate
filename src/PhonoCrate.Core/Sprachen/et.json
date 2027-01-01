@@ -1168,6 +1168,8 @@
  "abgebrochen": "katkestatud",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Seade ei vasta veel. Väljasta CD seadme nupust.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Katkestatud. Ühtegi lugu ei salvestatud.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Näita viimati loetud CD-d, kuni sisestatakse uus",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Viimati loetud CD, pole enam seadmes",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sul on versioon {0}. Uued versioonid tulevad Microsoft Store'i kaudu.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Otsi seadete avamisel uuemat ffmpegi",
  "Autostart in den Windows-Einstellungen ändern": "Muuda automaatkäivitust Windowsi seadetes"

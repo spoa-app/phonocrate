@@ -1168,6 +1168,8 @@
  "abgebrochen": "прекъснато",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Устройството още не отговаря. Извади диска с бутона на устройството.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Прекъснато. Не е запазена нито една песен.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Показвай последно прочетения диск, докато се постави нов",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Последно прочетен диск, вече не е в устройството",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Имаш версия {0}. Новите версии идват през Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Търсене на по-нов ffmpeg при отваряне на настройките",
  "Autostart in den Windows-Einstellungen ändern": "Промяна на автоматичното стартиране в настройките на Windows"

@@ -1168,6 +1168,8 @@
  "abgebrochen": "hætt við",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Drifið svarar ekki enn. Opnaðu drifið með hnappinum á því.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Hætt við. Ekkert lag var vistað.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Sýna síðasta lesna geisladisk þar til nýr er settur í",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Síðasti lesni geisladiskur, ekki lengur í drifinu",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Þú ert með útgáfu {0}. Nýjar útgáfur koma úr Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Leita að nýrra ffmpeg þegar stillingar eru opnaðar",
  "Autostart in den Windows-Einstellungen ändern": "Breyta sjálfræsingu í stillingum Windows"

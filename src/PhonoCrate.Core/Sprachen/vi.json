@@ -1168,6 +1168,8 @@
  "abgebrochen": "đã hủy",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Ổ đĩa vẫn chưa phản hồi. Hãy đẩy CD ra bằng nút trên ổ đĩa.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Đã hủy. Không có bài nào được lưu.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Hiện đĩa CD đọc gần nhất cho đến khi đưa đĩa mới vào",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Đĩa CD đọc gần nhất, không còn trong ổ đĩa",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Bạn đang dùng phiên bản {0}. Phiên bản mới đến qua Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Tìm ffmpeg mới hơn khi mở cài đặt",
  "Autostart in den Windows-Einstellungen ändern": "Đổi tự khởi động trong Cài đặt Windows"

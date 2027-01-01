@@ -1168,6 +1168,8 @@
  "abgebrochen": "anulat",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Unitatea încă nu răspunde. Scoate CD-ul cu butonul de pe unitate.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Anulat. Nu a fost salvată nicio piesă.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Arată ultimul CD citit până la introducerea unuia nou",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Ultimul CD citit, nu mai este în unitate",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Ai versiunea {0}. Versiunile noi vin prin Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Caută un ffmpeg mai nou la deschiderea setărilor",
  "Autostart in den Windows-Einstellungen ändern": "Schimbă pornirea automată în setările Windows"

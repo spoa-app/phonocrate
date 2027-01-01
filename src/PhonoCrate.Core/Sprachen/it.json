@@ -1168,6 +1168,8 @@
  "abgebrochen": "annullato",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "L'unità non risponde ancora. Espelli il CD con il tasto sull'unità.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Annullato. Nessuna traccia è stata salvata.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Mostra l’ultimo CD letto finché non ne viene inserito uno nuovo",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Ultimo CD letto, non più nell’unità",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Hai la versione {0}. Le nuove versioni arrivano tramite Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cerca un ffmpeg più recente all'apertura delle impostazioni",
  "Autostart in den Windows-Einstellungen ändern": "Cambia l'avvio automatico nelle impostazioni di Windows"

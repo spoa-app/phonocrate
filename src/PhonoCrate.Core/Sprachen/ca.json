@@ -1168,6 +1168,8 @@
  "abgebrochen": "cancel·lat",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "La unitat encara no respon. Expulsa el CD amb el botó de la unitat.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Cancel·lat. No s'ha desat cap pista.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Mostra l'últim CD llegit fins que se n'insereixi un de nou",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Últim CD llegit, ja no és a la unitat",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tens la versió {0}. Les versions noves arriben a través de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cerca un ffmpeg més nou en obrir la configuració",
  "Autostart in den Windows-Einstellungen ändern": "Canvia l'inici automàtic a la configuració de Windows"

@@ -7,6 +7,7 @@ namespace PhonoCrate.App.Tests;
 
 public partial class AccessTests
 {
+    // Jeder Test muss mit „return true“ enden. Sonst wartet Dispatch nicht auf ihn, und er besteht immer.
     private static CollectionWindow? Shown(MainWindow main) => (CollectionWindow?)typeof(MainWindow).GetField("_collection", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(main);
     private static async Task Wait(Func<bool> done) { for (var i = 0; i < 200 && !done(); i++) await Task.Delay(50); Assert.True(done()); }
 
@@ -46,6 +47,7 @@ public partial class AccessTests
         collection.Close();
         await Wait(() => closed);
         Assert.Null(Shown(main));
+        return true;
     }, CancellationToken.None);
 
     /// <summary>Ohne die Einstellung gehört die Sammlung wie früher zum Hauptfenster und geht mit ihm zu.</summary>
@@ -62,6 +64,7 @@ public partial class AccessTests
         main.Close();
         await Wait(() => closed);
         Assert.Null(Shown(main));
+        return true;
     }, CancellationToken.None);
 
     /// <summary>Auswerfen geht auch mitten im Lesen und hinterlässt keinen Stand, der nach Arbeit aussieht.</summary>
@@ -80,5 +83,47 @@ public partial class AccessTests
         Assert.Equal((1, "Abgebrochen. Es wurde kein Titel gespeichert."), (drive.Ejected, model.Status));
         Assert.Equal(["abgebrochen", "", "", ""], model.Tracks.Select(t => t.State));
         model.ClosePlayer();
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Die gelesene CD bleibt nach dem Auswerfen zum Nachlesen stehen, bis die nächste eingelegt wird.</summary>
+    [Theory, InlineData(true), InlineData(false)]
+    public Task ZuletztGeleseneBleibtStehen(bool keep) => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "zuletzt" + keep), PlaySound = false, WatchDrives = false, CompareChecksums = false, KeepLastDisc = keep });
+        var model = (MainModel)main.DataContext!;
+        var drive = (PhonoCrate.Core.SimulatedDrive)typeof(MainModel).GetField("_demoDrive", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!;
+        var check = typeof(MainModel).GetMethod("Check", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        model.ReadAgain();
+        await Wait(() => drive.Ejected == 1 && !model.Busy);
+        check.Invoke(model, null);
+        await Wait(() => !model.HasDisc);
+        Assert.StartsWith("Fertig", model.Status);
+        Assert.Equal((keep, keep, !keep), (model.IsLast, model.HasView, model.NoDisc));
+        if (!keep) { Assert.Empty(model.Tracks); model.ClosePlayer(); return true; }
+
+        var (title, status) = (model.Title, model.Status);
+        Assert.True(title != "" && model.Tracks.Count == 4 && model.Tracks.All(t => t.State != ""));
+        Assert.StartsWith("Zuletzt gelesene CD, nicht mehr im Laufwerk, 4 Titel", model.DiscText);
+        Assert.Contains("FreeDB-ID", model.Details());
+        // Speichern und Suchen gehen ohne CD nicht und ändern nichts an der Anzeige.
+        await model.RipAsync();
+        await model.SearchAsync();
+        Assert.Equal((title, status, 4), (model.Title, model.Status, model.Tracks.Count));
+        if (Environment.GetEnvironmentVariable("PHONOCRATE_BILDER") is { } images)
+        {
+            main.Show();
+            await Task.Delay(300);
+            Avalonia.Headless.AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Avalonia.Headless.HeadlessWindowExtensions.CaptureRenderedFrame(main)!.Save(Path.Combine(images, "zuletzt.png"));
+        }
+        drive.Insert(drive.Toc);
+        check.Invoke(model, null);
+        // Dieselbe CD noch einmal: Die alte Anzeige ist weg, und sie kommt gleich wieder heraus.
+        await Wait(() => drive.Ejected == 2);
+        Assert.Contains("Diese CD hast du schon", model.Status);
+        Assert.True(!model.IsLast && model.Tracks.Count == 0);
+        model.ClosePlayer();
+        return true;
     }, CancellationToken.None);
 }

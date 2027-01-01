@@ -1168,6 +1168,8 @@
  "abgebrochen": "geannuleerd",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Het station reageert nog niet. Werp de cd uit met de knop op het station.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Geannuleerd. Er is geen nummer opgeslagen.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Laatst gelezen cd tonen tot er een nieuwe wordt geplaatst",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Laatst gelezen cd, niet meer in het station",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Je hebt versie {0}. Nieuwe versies komen via de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Bij het openen van de instellingen naar een nieuwere ffmpeg zoeken",
  "Autostart in den Windows-Einstellungen ändern": "Automatisch starten wijzigen in de Windows-instellingen"

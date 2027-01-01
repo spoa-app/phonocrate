@@ -1168,6 +1168,8 @@
  "abgebrochen": "pārtraukts",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Diskdzinis vēl neatbild. Izstum CD ar diskdziņa pogu.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Pārtraukts. Neviena dziesma nav saglabāta.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Rādīt pēdējo nolasīto CD, līdz tiek ievietots jauns",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Pēdējais nolasītais CD, vairs nav diskdzinī",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tev ir versija {0}. Jaunas versijas nāk caur Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Atverot iestatījumus, meklēt jaunāku ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Mainīt automātisko palaišanu Windows iestatījumos"

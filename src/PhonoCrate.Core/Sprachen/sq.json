@@ -1168,6 +1168,8 @@
  "abgebrochen": "u anulua",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Njësia ende nuk përgjigjet. Nxirre CD-në me butonin e njësisë.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "U anulua. Asnjë këngë nuk u ruajt.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Shfaq CD-në e fundit të lexuar derisa të futet një e re",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "CD-ja e fundit e lexuar, nuk është më në njësi",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Ke versionin {0}. Versionet e reja vijnë përmes Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Kërko një ffmpeg më të ri kur hapen cilësimet",
  "Autostart in den Windows-Einstellungen ändern": "Ndrysho nisjen automatike te cilësimet e Windows"

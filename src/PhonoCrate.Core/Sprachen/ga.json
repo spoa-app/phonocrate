@@ -1168,6 +1168,8 @@
  "abgebrochen": "cealaithe",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Níl an tiomántán ag freagairt fós. Díchuir an CD leis an gcnaipe ar an tiomántán.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Cealaithe. Níor sábháladh aon rian.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Taispeáin an CD deireanach a léadh go dtí go gcuirtear ceann nua isteach",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "An CD deireanach a léadh, níl sé sa tiomántán a thuilleadh",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tá leagan {0} agat. Tagann leaganacha nua tríd an Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Cuardaigh ffmpeg níos nuaí nuair a osclaítear na socruithe",
  "Autostart in den Windows-Einstellungen ändern": "Athraigh an tosú uathoibríoch i socruithe Windows"

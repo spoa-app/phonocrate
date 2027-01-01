@@ -1168,6 +1168,8 @@
  "abgebrochen": "ofgebrach",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "D'Lafwierk äntwert nach net. Werf d'CD mat der Tast um Lafwierk aus.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Ofgebrach. Et gouf keen Titel gespäichert.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Déi lescht geliesen CD weisen, bis eng nei ageluecht gëtt",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Lescht geliesen CD, net méi am Lafwierk",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du hues Versioun {0}. Nei Versioune kommen iwwer de Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Beim Opmaache vun den Astellungen no engem méi neien ffmpeg kucken",
  "Autostart in den Windows-Einstellungen ändern": "Autostart an de Windows-Astellungen änneren"

@@ -1168,6 +1168,8 @@
  "abgebrochen": "peruutettu",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Asema ei vastaa vielä. Poista CD aseman painikkeella.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Peruutettu. Yhtään kappaletta ei tallennettu.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Näytä viimeksi luettu CD, kunnes uusi asetetaan",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Viimeksi luettu CD, ei enää asemassa",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sinulla on versio {0}. Uudet versiot tulevat Microsoft Storen kautta.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Etsi uudempi ffmpeg, kun asetukset avataan",
  "Autostart in den Windows-Einstellungen ändern": "Muuta automaattista käynnistystä Windowsin asetuksissa"

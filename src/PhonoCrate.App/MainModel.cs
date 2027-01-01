@@ -51,6 +51,9 @@ public sealed class MainModel : Observable
     private readonly DispatcherTimer _timer;
     private IDiscDrive? _drive;
     private Toc? _toc;
+    /// <summary>Die Anzeige gehört noch zur zuletzt gelesenen CD, die nicht mehr im Laufwerk liegt.</summary>
+    private Toc? _last;
+    private bool _ripped;
     private bool _checking;
     private CancellationTokenSource? _loading, _ripping;
     private Cover? _cover;
@@ -507,7 +510,7 @@ public sealed class MainModel : Observable
     public bool Busy
     {
         get => _busy;
-        private set { Set(ref _busy, value); Changed(nameof(CanEdit)); Changed(nameof(CanChange)); Changed(nameof(HasDisc)); Changed(nameof(CanRead)); Changed(nameof(CanEject)); }
+        private set { Set(ref _busy, value); Changed(nameof(CanEdit)); Changed(nameof(CanChange)); Changed(nameof(HasDisc)); Changed(nameof(HasView)); Changed(nameof(CanRead)); Changed(nameof(CanEject)); }
     }
     public bool CanEdit => !_busy;
     /// <summary>Auch während eine CD gelesen wird. Das Lesen bricht dann ab.</summary>
@@ -520,7 +523,10 @@ public sealed class MainModel : Observable
     public bool NeedsDrive => _busy || Settings.BatchMode;
     public bool CanRead => !_busy;
     public bool HasDisc => !_busy && _toc != null;
-    public bool NoDisc => _toc == null;
+    public bool NoDisc => _toc == null && _last == null;
+    /// <summary>Die gezeigte CD liegt nicht mehr im Laufwerk, alles ist nur noch zum Nachlesen da.</summary>
+    public bool IsLast => _last != null;
+    public bool HasView => !_busy && !NoDisc;
     public bool HasChoice => Albums.Count > 1;
     public string LastFolder { get; private set; } = "";
 
@@ -551,6 +557,7 @@ public sealed class MainModel : Observable
         _watcher.Ignored += (d, m) => Dispatcher.UIThread.Post(() =>
         {
             if (_toc != null) return;
+            if (_last != null) Clear();
             Status = T($"Laufwerk {d.Name.TrimEnd(':')}: {m}");
             if (BatchMode) AttentionNeeded?.Invoke();
         });
@@ -675,7 +682,7 @@ public sealed class MainModel : Observable
     {
         if (Busy || _checking) return;
         if (Program.DemoMode && _demoDrive.MediaState() == null) _demoDrive.Insert(_demoDrive.Toc);
-        Clear();
+        if (_last == null) Clear();
         Status = T("Suche nach einer Audio-CD …");
         _watcher.Reset();
         Check();
@@ -685,7 +692,8 @@ public sealed class MainModel : Observable
     {
         _loading?.Cancel();
         _drive = null;
-        _toc = null;
+        _toc = _last = null;
+        _ripped = false;
         _recordPath = null;
         _storedNumbering = null;
         Changed(nameof(SaveText));
@@ -705,6 +713,8 @@ public sealed class MainModel : Observable
     private void DiscChanged()
     {
         Changed(nameof(HasDisc));
+        Changed(nameof(HasView));
+        Changed(nameof(IsLast));
         Changed(nameof(NoDisc));
         Changed(nameof(HasChoice));
     }
@@ -712,16 +722,32 @@ public sealed class MainModel : Observable
     private void OnRemoved(IDiscDrive drive)
     {
         if (_drive?.Name != drive.Name || Busy) return;
-        Clear();
+        if (_ripped && Settings.KeepLastDisc) KeepLast(); else Clear();
         // Nach dem Auswerfen soll das Ergebnis stehen bleiben.
         if (!_keepStatus) Status = IdleText();
         // Liegt in einem zweiten Laufwerk noch eine CD, ist sie jetzt an der Reihe.
         _watcher.Reset();
     }
 
+    /// <summary>Lässt alles zum Nachlesen stehen, aber ohne CD. Ändern oder speichern geht damit nicht mehr.</summary>
+    private void KeepLast()
+    {
+        _loading?.Cancel();
+        (_last, _toc, _drive, _ripped) = (_toc, null, null, false);
+        DiscText = Describe(_last!, T("Zuletzt gelesene CD, nicht mehr im Laufwerk"));
+        DiscChanged();
+    }
+
+    private static string Describe(Toc toc, string source)
+    {
+        var total = TimeSpan.FromSeconds(toc.AudioTracks.Sum(t => toc.SectorsOf(t)) / 75.0);
+        return T($"{source}, {toc.AudioTracks.Count()} Titel, {(int)total.TotalMinutes}:{total.Seconds:00} Minuten, Disc-ID {toc.MusicBrainzId}");
+    }
+
     private async void OnInserted(IDiscDrive drive, Toc toc)
     {
         if (_toc != null || Busy) return;
+        if (_last != null) Clear();
         DiscFound?.Invoke();
         ReworkEntry? entry = null;
         AlbumRecord? record = null;
@@ -804,8 +830,7 @@ public sealed class MainModel : Observable
         _drive = drive;
         _toc = toc;
         var audio = toc.AudioTracks.ToList();
-        var total = TimeSpan.FromSeconds(audio.Sum(t => toc.SectorsOf(t)) / 75.0);
-        DiscText = T($"{(drive != null ? T($"Laufwerk {drive.Name}") : T("Gespeichertes Album"))}, {audio.Count} Titel, {(int)total.TotalMinutes}:{total.Seconds:00} Minuten, Disc-ID {toc.MusicBrainzId}");
+        DiscText = Describe(toc, drive != null ? T($"Laufwerk {drive.Name}") : T("Gespeichertes Album"));
         foreach (var t in audio)
         {
             var l = toc.LengthOf(t);
@@ -853,10 +878,10 @@ public sealed class MainModel : Observable
     /// <summary>Alles, was man für eine Rückfrage zu dieser CD braucht, als Text.</summary>
     public string Details()
     {
-        if (_toc == null) return Status;
+        if ((_toc ?? _last) is not { } toc) return Status;
         var lines = new List<string>
         {
-            $"PhonoCrate {OnlineData.Version}", DiscText, T($"FreeDB-ID {_toc.FreedbId}"), T($"Inhaltsverzeichnis {_toc.MusicBrainzToc}"), T($"Meldung: {Status}"), "",
+            $"PhonoCrate {OnlineData.Version}", DiscText, T($"FreeDB-ID {toc.FreedbId}"), T($"Inhaltsverzeichnis {toc.MusicBrainzToc}"), T($"Meldung: {Status}"), "",
             $"{Artist} – {Title}{(Year != "" ? $" ({Year})" : "")}, CD {DiscNumber} von {DiscCount}{(_selected is { Source: not "" } a ? T($", Quelle {a.Source}") : "")}",
         };
         lines.AddRange(Tracks.Select(t => $"{t.Number:00}  {t.Title}  {t.Artist}  {t.Length}  {t.State}".TrimEnd()));
@@ -1067,6 +1092,7 @@ public sealed class MainModel : Observable
             await EndedOrStuckAsync(run, _ripping.Token);
             var result = await run;
             Reading = false;
+            _ripped = true;
             var listProblem = UpdateRework(() => Rework.AfterRip(_toc, album, result));
             _spellingWanted = true;
             _ = UpdateCollectionAsync(result.Folders.Select(f => AlbumRecord.PathFor(f, _toc)).ToArray());
@@ -1098,7 +1124,8 @@ public sealed class MainModel : Observable
         {
             ShowStopped();
             var saved = new[] { TrackState.Done, TrackState.Suspicious, TrackState.Skipped }.Select(Ripper.Describe).ToArray();
-            Status = Tracks.Any(t => saved.Any(s => t.State.StartsWith(s))) ? T("Abgebrochen. Fertige Titel bleiben erhalten.") : T("Abgebrochen. Es wurde kein Titel gespeichert.");
+            _ripped = Tracks.Any(t => saved.Any(s => t.State.StartsWith(s)));
+            Status = _ripped ? T("Abgebrochen. Fertige Titel bleiben erhalten.") : T("Abgebrochen. Es wurde kein Titel gespeichert.");
         }
         catch (TimeoutException) { ShowStopped(); Status = T("Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus."); }
         catch (Exception e) { Status = T($"Speichern ging nicht: {e.Message}"); AttentionNeeded?.Invoke(); }
@@ -1598,6 +1625,7 @@ public sealed class MainModel : Observable
             s.Save(Program.SettingsPath);
             var moved = (s.EffectiveTargetFolder, s.EffectiveCollectionFolder) != (Settings.EffectiveTargetFolder, Settings.EffectiveCollectionFolder);
             Settings = s;
+            if (!s.KeepLastDisc && IsLast) Clear();
             UseAreas();
             _autoBackup?.Reset();
             if (!s.DjMode && _player != null) _player.AutoDj = false;

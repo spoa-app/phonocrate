@@ -1168,6 +1168,8 @@
  "abgebrochen": "annulé",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Le lecteur ne répond pas encore. Éjecte le CD avec le bouton du lecteur.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Annulé. Aucun titre n'a été enregistré.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Afficher le dernier CD lu jusqu’à l’insertion d’un nouveau",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Dernier CD lu, n’est plus dans le lecteur",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tu as la version {0}. Les nouvelles versions arrivent par le Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chercher un ffmpeg plus récent à l’ouverture des paramètres",
  "Autostart in den Windows-Einstellungen ändern": "Modifier le démarrage automatique dans les paramètres Windows"

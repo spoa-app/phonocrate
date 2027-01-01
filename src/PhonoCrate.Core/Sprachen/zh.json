@@ -1168,6 +1168,8 @@
  "abgebrochen": "已取消",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "驱动器仍未响应。请用驱动器上的按钮弹出 CD。",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "已取消。没有保存任何曲目。",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "显示上次读取的 CD，直到放入新的 CD",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "上次读取的 CD，已不在光驱中",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "你的版本是 {0}。新版本通过 Microsoft Store 提供。",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "打开设置时查找更新的 ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "在 Windows 设置中更改自动启动"

@@ -1168,6 +1168,8 @@
  "abgebrochen": "avbrutet",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Enheten svarar inte än. Mata ut CD:n med knappen på enheten.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Avbrutet. Inget spår sparades.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Visa den senast lästa cd:n tills en ny sätts i",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Senast lästa cd, inte längre i enheten",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du har version {0}. Nya versioner kommer via Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Sök efter en nyare ffmpeg när inställningarna öppnas",
  "Autostart in den Windows-Einstellungen ändern": "Ändra automatisk start i Windows-inställningarna"

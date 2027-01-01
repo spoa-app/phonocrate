@@ -1168,6 +1168,8 @@
  "abgebrochen": "cancelado",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "La unidad aún no responde. Expulsa el CD con el botón de la unidad.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Cancelado. No se ha guardado ninguna pista.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Mostrar el último CD leído hasta que se inserte otro",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Último CD leído, ya no está en la unidad",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tienes la versión {0}. Las versiones nuevas llegan por Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Buscar un ffmpeg más reciente al abrir los ajustes",
  "Autostart in den Windows-Einstellungen ändern": "Cambiar el inicio automático en la configuración de Windows"

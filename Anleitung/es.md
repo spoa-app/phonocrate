@@ -1,4 +1,4 @@
-# PhonoCrate 0.37.1
+# PhonoCrate 0.37.2
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -34,7 +34,7 @@ La demostración guarda archivos reales en la carpeta de los CD extraídos y usa
 
 ## Qué ocurre al insertar un CD
 
-- **Coincidencia clara:** el programa carga los datos y la carátula, lo guarda todo y expulsa el CD. Entonces puedes insertar el siguiente.
+- **Coincidencia clara:** el programa carga los datos y la carátula, lo guarda todo y expulsa el CD. Entonces puedes insertar el siguiente. Tras la expulsión, el último CD leído sigue a la vista con carátula, lista de pistas y resultado hasta que insertes otro. Para desactivarlo: Ajustes, **Unidad**.
 - **Ninguna coincidencia, o ninguna segura:** no se guarda nada. El programa emite un sonido. Escribe el artista y/o el álbum y pulsa Intro. Si se encuentra un álbum que encaja en número y duración de las pistas, el resto es automático. Si no, elige la edición correcta en la lista y haz clic en **Guardar**.
 - **No aparece en ningún sitio:** escribe los títulos a mano y haz clic en **Guardar**.
 - **Errores de lectura:** el CD se queda en la unidad, y la pista afectada queda marcada en la lista de pistas y en el registro. El álbum aparece después en la lista **Por completar**. Si la unidad se atasca cinco minutos en total en una pista, sigue con la siguiente. **Expulsar** también funciona durante la lectura y la cancela.

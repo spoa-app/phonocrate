@@ -1168,6 +1168,8 @@
  "abgebrochen": "nutraukta",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Įrenginys dar neatsako. Išstumk diską įrenginio mygtuku.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Nutraukta. Neišsaugota nė viena daina.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Rodyti paskutinį nuskaitytą CD, kol bus įdėtas naujas",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Paskutinis nuskaitytas CD, įrenginyje jo nebėra",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Turi {0} versiją. Naujos versijos ateina per „Microsoft Store“.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Atidarius nustatymus ieškoti naujesnio ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Keisti automatinį paleidimą „Windows“ nustatymuose"

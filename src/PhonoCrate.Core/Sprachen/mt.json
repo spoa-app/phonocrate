@@ -1168,6 +1168,8 @@
  "abgebrochen": "ikkanċellat",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Id-drajv għadu mhux qed jirrispondi. Oħroġ is-CD bil-buttuna fuq id-drajv.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Ikkanċellat. L-ebda traċċa ma ġiet issejvjata.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Uri l-aħħar CD moqri sakemm jiddaħħal wieħed ġdid",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "L-aħħar CD moqri, m'għadux fid-drajv",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Għandek il-verżjoni {0}. Verżjonijiet ġodda jaslu permezz tal-Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Fittex ffmpeg aktar ġdid meta tiftaħ is-settings",
  "Autostart in den Windows-Einstellungen ändern": "Ibdel il-bidu awtomatiku fis-settings tal-Windows"

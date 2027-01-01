@@ -1168,6 +1168,8 @@
  "abgebrochen": "zrušené",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Jednotka zatiaľ neodpovedá. Vysuň CD tlačidlom na jednotke.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Zrušené. Neuložila sa žiadna skladba.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Zobrazovať naposledy načítané CD, kým nevložíš nové",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Naposledy načítané CD, už nie je v mechanike",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Máš verziu {0}. Nové verzie prichádzajú cez Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Pri otvorení nastavení hľadať novší ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Zmeniť automatické spúšťanie v nastaveniach Windows"

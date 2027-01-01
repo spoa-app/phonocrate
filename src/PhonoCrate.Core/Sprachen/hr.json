@@ -1168,6 +1168,8 @@
  "abgebrochen": "prekinuto",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "Pogon još ne odgovara. Izbaci CD tipkom na pogonu.",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "Prekinuto. Nijedna pjesma nije spremljena.",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "Prikazuj posljednji pročitani CD dok se ne umetne novi",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "Posljednji pročitani CD, više nije u pogonu",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Imaš verziju {0}. Nove verzije dolaze putem trgovine Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Pri otvaranju postavki potraži noviji ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Promijeni automatsko pokretanje u postavkama sustava Windows"

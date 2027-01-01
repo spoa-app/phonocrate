@@ -1168,6 +1168,8 @@
  "abgebrochen": "रद्द",
  "Das Laufwerk antwortet noch nicht. Wirf die CD mit der Taste am Laufwerk aus.": "ड्राइव अभी उत्तर नहीं दे रही। ड्राइव के बटन से CD बाहर निकालें।",
  "Abgebrochen. Es wurde kein Titel gespeichert.": "रद्द किया गया। कोई ट्रैक सहेजा नहीं गया।",
+ "Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird": "नई CD डालने तक पिछली पढ़ी गई CD दिखाएँ",
+ "Zuletzt gelesene CD, nicht mehr im Laufwerk": "पिछली पढ़ी गई CD, अब ड्राइव में नहीं है",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "आपका संस्करण {0} है। नए संस्करण Microsoft Store से आते हैं।",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "सेटिंग खोलने पर नया ffmpeg खोजें",
  "Autostart in den Windows-Einstellungen ändern": "स्वतः शुरू होना Windows सेटिंग में बदलें"
