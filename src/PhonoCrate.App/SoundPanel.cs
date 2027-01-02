@@ -24,7 +24,11 @@ public sealed class SoundPanel : UserControl
     private readonly CheckBox _byArea = new() { Content = T("Passend zum Bereich") };
     private readonly Button _areas = new() { Content = T("Zuordnen") };
     private readonly Grid _sliders = new() { FlowDirection = FlowDirection.LeftToRight };
-    private readonly TextBlock _state = new() { Classes = { "hint" }, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly TextBlock _state = new() { Classes = { "hint" }, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 260 };
+    private readonly ComboBox _count = new() { ItemsSource = EqualizerSettings.Layouts.Select(l => T($"Bänder: {l.Length}")).ToArray(), MinWidth = 120 };
+    private readonly Button _pitches = new() { Content = T("Frequenzen") };
+    private readonly StackPanel _meterRow, _equalizerRow;
+    private Action _turns = () => { };
     private readonly List<(Slider Bar, TextBlock Value)> _bands = [];
     private double[] _centers = [];
     private List<(string Id, string Name)> _presets = [];
@@ -61,16 +65,23 @@ public sealed class SoundPanel : UserControl
         places.Opening += (_, _) => places.Content = AreaList();
         _areas.Flyout = places;
 
+        Zugang.Benenne(_count, T("Anzahl der Bänder"));
+        ToolTip.SetTip(_count, T("Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich."));
+        _count.SelectionChanged += (_, _) => { if (_count.SelectedIndex >= 0) Change(t => t.With(EqualizerSettings.Layouts[_count.SelectedIndex]) ?? t); };
+        var pitches = new Flyout { Placement = PlacementMode.Top };
+        pitches.Opening += (_, _) => pitches.Content = PitchList(pitches);
+        _pitches.Flyout = pitches;
+
         var meterBody = new StackPanel { Spacing = 6, Children = { _view } };
-        var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Children = { _on, _preset, _save, _delete, _byArea, _areas } };
+        var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Children = { _on, _preset, _save, _delete, _byArea, _areas, _count, _pitches } };
         var equalizerBody = new StackPanel { Spacing = 8, Children = { tools, _sliders } };
-        var meter = Row(T("Anzeige zur Musik"), _kind, meterBody, _model.MeterOpen, open => _model.MeterOpen = open);
-        var equalizer = Row(T("Equalizer"), _state, equalizerBody, _model.EqualizerOpen, open => _model.EqualizerOpen = open);
-        _kind.IsVisible = _model.MeterOpen;
-        Grid.SetColumn(_same, 2);
-        ((Grid)equalizer.Children[0]).Children.Add(_same);
+        _meterRow = Row(T("Anzeige zur Musik"), _kind, meterBody, () => _model.MeterOpen, open => _model.MeterOpen = open);
+        _equalizerRow = Row(T("Equalizer"), _state, equalizerBody, () => _model.EqualizerOpen, open => _model.EqualizerOpen = open);
+        // Das Häkchen gehört zu keiner der beiden Zeilen und bleibt auch ohne sie.
+        _same.HorizontalAlignment = HorizontalAlignment.Right;
+        _same.VerticalAlignment = VerticalAlignment.Top;
         // Auf niedrigen Fenstern lässt sich dieser Teil rollen, damit die Alben Platz behalten.
-        var scroll = new ScrollViewer { Content = new StackPanel { Spacing = 4, Margin = new(16, 6), Children = { meter, equalizer } } };
+        var scroll = new ScrollViewer { Content = new StackPanel { Spacing = 4, Margin = new(16, 6), Children = { _meterRow, new Panel { Children = { _equalizerRow, _same } } } } };
         var border = new Border { BorderThickness = new(0, 1, 0, 0), Child = scroll };
         border.Bind(Border.BackgroundProperty, border.GetResourceObservable("SystemControlBackgroundChromeMediumLowBrush"));
         border.Bind(Border.BorderBrushProperty, border.GetResourceObservable("SystemControlForegroundBaseMediumLowBrush"));
@@ -80,7 +91,7 @@ public sealed class SoundPanel : UserControl
         Show();
     }
 
-    private StackPanel Row(string title, Control side, Control body, bool open, Action<bool> keep)
+    private StackPanel Row(string title, Control side, Control body, Func<bool> opened, Action<bool> keep)
     {
         var arrow = new PathIcon { Width = 12, Height = 12 };
         var head = new Button { Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { arrow, new TextBlock { Text = title, FontWeight = FontWeight.SemiBold } } }, MinHeight = 32, Padding = new(6, 4), Background = Brushes.Transparent, Classes = { "fold" } };
@@ -88,7 +99,9 @@ public sealed class SoundPanel : UserControl
         side.HorizontalAlignment = HorizontalAlignment.Left;
         void Turn()
         {
-            body.IsVisible = open;
+            var open = opened();
+            if (_drawn.TryGetValue(body, out var before) && before == open) return;
+            (_drawn[body], body.IsVisible) = (open, open);
             arrow.Data = Geometry.Parse(body.IsVisible ? Opened : Closed);
             var what = open ? T("Einklappen") : T("Ausklappen");
             ToolTip.SetTip(head, what);
@@ -96,7 +109,8 @@ public sealed class SoundPanel : UserControl
             if (side == _kind) _kind.IsVisible = body.IsVisible;
         }
         Turn();
-        head.Click += (_, _) => { open = !open; Turn(); keep(open); };
+        _turns += Turn;
+        head.Click += (_, _) => { keep(!opened()); Show(); };
         return new() { Spacing = 6, Children = { new Grid { ColumnDefinitions = new("Auto,*,Auto"), ColumnSpacing = 12, Children = { head, side } }, body } };
     }
 
@@ -110,7 +124,11 @@ public sealed class SoundPanel : UserControl
     private void Show()
     {
         _showing = true;
-        var tone = _player.Tone;
+        var (tone, settings) = (_player.Tone, _model.Settings);
+        _turns();
+        (_meterRow.IsVisible, _equalizerRow.IsVisible, _same.IsVisible) = (settings.Shows("player.meter"), settings.Shows("player.equalizer"), settings.Shows("player.same"));
+        IsVisible = _meterRow.IsVisible || _equalizerRow.IsVisible || _same.IsVisible;
+        _count.SelectedIndex = Array.FindIndex(EqualizerSettings.Layouts, l => l.Length == tone.Centers.Length);
         _same.IsChecked = _player.SameLoudness;
         _on.IsChecked = tone.On;
         _byArea.IsChecked = tone.ByArea;
@@ -131,6 +149,30 @@ public sealed class SoundPanel : UserControl
         var used = tone.On && tone.ByArea && area != null && tone.Areas.TryGetValue(area.Id, out var id) && tone.Find(id) != null ? id : tone.Preset;
         _state.Text = !tone.On ? T("aus") : presets.Find(p => p.Id == used).Name ?? T("Selbst eingestellt");
         _showing = false;
+    }
+
+    private readonly Dictionary<Control, bool> _drawn = [];
+
+    /// <summary>Die Mitte jedes Bandes zum Eintippen. Beim Übernehmen werden sie der Größe nach geordnet.</summary>
+    private Control PitchList(Flyout flyout)
+    {
+        var fields = new WrapPanel { ItemSpacing = 8, LineSpacing = 8 };
+        foreach (var (center, n) in _player.Tone.Centers.Select((c, i) => (c, i)))
+        {
+            var box = new NumericUpDown { Minimum = 20, Maximum = 20000, Increment = 10, FormatString = "0.##", Value = (decimal)center, Width = 130 };
+            Zugang.Benenne(box, $"{n + 1}: {MeterView.Hertz(center)}");
+            fields.Children.Add(box);
+        }
+        var usual = new Button { Content = T("Standardwerte") };
+        usual.Click += (_, _) => { flyout.Hide(); Change(t => t.With(EqualizerSettings.Layouts.FirstOrDefault(l => l.Length == t.Centers.Length) ?? EqualizerSettings.Usual) ?? t); };
+        var ok = new Button { Content = T("Übernehmen"), Classes = { "accent" }, IsDefault = true };
+        ok.Click += (_, _) => { flyout.Hide(); Change(t => t.With(fields.Children.Cast<NumericUpDown>().Select(b => (double)(b.Value ?? 0)).Where(c => c > 0)) ?? t); };
+        return new StackPanel
+        {
+            Spacing = 10, MaxWidth = 420,
+            Children = { new TextBlock { Text = T("Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg."), TextWrapping = TextWrapping.Wrap }, new ScrollViewer { MaxHeight = 320, Content = fields },
+                new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { usual, ok } } },
+        };
     }
 
     private static string Level(double value) => value.ToString("+0.#;-0.#;0", System.Globalization.CultureInfo.CurrentCulture);

@@ -1292,5 +1292,19 @@
  "Bass anheben": "Codi’r bas",
  "Höhen anheben": "Codi’r trebl",
  "Sprache und Hörbuch": "Llais a llyfr llafar",
- "Neutral": "Niwtral"
+ "Neutral": "Niwtral",
+ "Alles zeigen": "Dangos popeth",
+ "Anzahl der Bänder": "Nifer y bandiau",
+ "Bänder: {0}": "Bandiau: {0}",
+ "Frequenzen": "Amleddau",
+ "Hauptfenster": "Prif ffenestr",
+ "Herkunft und Kennung der CD": "Tarddiad a dynodwr y CD",
+ "Holt alle eingeklappten Teile zurück.": "Yn dod â phob rhan a blygwyd yn ôl.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Yn plygu artistiaid, clawr, mesurydd a chyfartalwr. Mae’r albymau a’u traciau yn aros.",
+ "Kompakt": "Cryno",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Canol pob band mewn hertz, o 20 i 20 000. Mae maes gwag yn hepgor y band.",
+ "Nur das Nötigste": "Dim ond yr hanfodol",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Dim ond o’r ffenestri mae’r hyn rwyt ti’n ei ddad-dicio yma yn diflannu. Rwyt ti bob amser yn gweld artist, albwm, teitl, chwarae, rhybuddion a gwallau.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Mae ychydig o fandiau’n gyflym i’w gosod, mae llawer yn fwy manwl. Mae’r sain a osodwyd yn aros mor debyg â phosibl.",
+ "Wiederholen": "Ailadrodd"
 }

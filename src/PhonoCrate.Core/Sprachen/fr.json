@@ -1292,5 +1292,19 @@
  "Bass anheben": "Renforcer les graves",
  "Höhen anheben": "Renforcer les aigus",
  "Sprache und Hörbuch": "Voix et livre audio",
- "Neutral": "Neutre"
+ "Neutral": "Neutre",
+ "Alles zeigen": "Tout afficher",
+ "Anzahl der Bänder": "Nombre de bandes",
+ "Bänder: {0}": "Bandes : {0}",
+ "Frequenzen": "Fréquences",
+ "Hauptfenster": "Fenêtre principale",
+ "Herkunft und Kennung der CD": "Origine et identifiant du CD",
+ "Holt alle eingeklappten Teile zurück.": "Rétablit toutes les parties repliées.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Replie les interprètes, la pochette, l’indicateur et l’égaliseur. Il reste les albums avec leurs titres.",
+ "Kompakt": "Compact",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Centre de chaque bande en hertz, de 20 à 20 000. Un champ vide supprime la bande.",
+ "Nur das Nötigste": "L’essentiel seulement",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ce que tu décoches ici disparaît seulement des fenêtres. Artiste, album, titre, lecture, avertissements et erreurs restent toujours visibles.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Peu de bandes se règlent vite, beaucoup sont plus précises. Le son réglé reste aussi proche que possible.",
+ "Wiederholen": "Répéter"
 }

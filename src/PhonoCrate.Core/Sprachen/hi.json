@@ -1292,5 +1292,19 @@
  "Bass anheben": "बास बढ़ाएँ",
  "Höhen anheben": "ट्रेबल बढ़ाएँ",
  "Sprache und Hörbuch": "भाषण और ऑडियोबुक",
- "Neutral": "सामान्य"
+ "Neutral": "सामान्य",
+ "Alles zeigen": "सब दिखाएँ",
+ "Anzahl der Bänder": "बैंड की संख्या",
+ "Bänder: {0}": "बैंड: {0}",
+ "Frequenzen": "आवृत्तियाँ",
+ "Hauptfenster": "मुख्य विंडो",
+ "Herkunft und Kennung der CD": "CD का स्रोत और पहचान",
+ "Holt alle eingeklappten Teile zurück.": "सभी समेटे हुए हिस्से वापस लाता है।",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "कलाकार, कवर, मीटर और इक्वलाइज़र को समेटता है। एल्बम और उनके ट्रैक बचे रहते हैं।",
+ "Kompakt": "संक्षिप्त",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "हर बैंड का मध्य हर्ट्ज़ में, 20 से 20 000 तक। खाली फ़ील्ड बैंड को हटा देती है।",
+ "Nur das Nötigste": "केवल ज़रूरी",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "यहाँ जो हटाएँगे, वह केवल विंडो से गायब होगा। कलाकार, एल्बम, शीर्षक, चलाना, चेतावनियाँ और त्रुटियाँ आपको हमेशा दिखेंगी।",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "कम बैंड जल्दी सेट होते हैं, अधिक बैंड ज़्यादा सटीक होते हैं। सेट की गई ध्वनि जहाँ तक हो सके वैसी ही रहती है।",
+ "Wiederholen": "दोहराएँ"
 }

@@ -51,6 +51,22 @@ public sealed record EqualizerSettings
     /// <summary>Kennung des Bereichs und Vorlage. Was fehlt, klingt wie eingestellt.</summary>
     public Dictionary<string, string> Areas { get; init; } = new() { [Area.Classical.Id] = "classical", [Area.Audiobook.Id] = "speech" };
 
+    /// <summary>Übliche Aufteilungen, die Mitten liegen auf den Normfrequenzen.</summary>
+    public static readonly double[][] Layouts =
+    [
+        [60, 230, 910, 3600, 14000], Usual,
+        [25, 40, 63, 100, 160, 250, 400, 630, 1000, 1600, 2500, 4000, 6300, 10000, 16000],
+        [20, 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000],
+    ];
+
+    /// <summary>Andere Bänder mit möglichst demselben Klang. Null, wenn sie sich nicht eignen.</summary>
+    public EqualizerSettings? With(IEnumerable<double> centers)
+    {
+        var tidy = centers.Where(double.IsFinite).Select(c => Math.Clamp(Math.Round(c, 2), 20, 20000)).Distinct().Order().ToArray();
+        if (tidy.Length is 0 or > MostBands) return null;
+        return this with { Centers = tidy, Bands = new ToneCurve(Centers, Bands).At(tidy).Bands };
+    }
+
     private const string OwnMark = "own:";
     public static string IdOf(SoundPreset own) => OwnMark + own.Name;
     /// <summary>Alle Vorlagen mit Kennung und Namen, die eigenen zuletzt.</summary>

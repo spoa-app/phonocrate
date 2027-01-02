@@ -1292,5 +1292,19 @@
  "Bass anheben": "Hev bassen",
  "Höhen anheben": "Hev diskanten",
  "Sprache und Hörbuch": "Tale og lydbok",
- "Neutral": "Nøytral"
+ "Neutral": "Nøytral",
+ "Alles zeigen": "Vis alt",
+ "Anzahl der Bänder": "Antall bånd",
+ "Bänder: {0}": "Bånd: {0}",
+ "Frequenzen": "Frekvenser",
+ "Hauptfenster": "Hovedvindu",
+ "Herkunft und Kennung der CD": "CD-ens opprinnelse og kjennetegn",
+ "Holt alle eingeklappten Teile zurück.": "Henter tilbake alle sammenslåtte deler.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Slår sammen artister, omslag, visning og equalizer. Igjen blir albumene med sporene sine.",
+ "Kompakt": "Kompakt",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Midten av hvert bånd i hertz, fra 20 til 20 000. Et tomt felt utelater båndet.",
+ "Nur das Nötigste": "Bare det nødvendigste",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Det du velger bort her, forsvinner bare fra vinduene. Artist, album, tittel, avspilling, advarsler og feil ser du alltid.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Få bånd er raske å stille inn, mange virker mer nøyaktig. Den innstilte klangen forblir så lik som mulig.",
+ "Wiederholen": "Gjenta"
 }

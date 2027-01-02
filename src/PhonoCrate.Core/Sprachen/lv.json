@@ -1292,5 +1292,19 @@
  "Bass anheben": "Pastiprināt basus",
  "Höhen anheben": "Pastiprināt augstās",
  "Sprache und Hörbuch": "Runa un audiogrāmata",
- "Neutral": "Neitrāls"
+ "Neutral": "Neitrāls",
+ "Alles zeigen": "Rādīt visu",
+ "Anzahl der Bänder": "Joslu skaits",
+ "Bänder: {0}": "Joslas: {0}",
+ "Frequenzen": "Frekvences",
+ "Hauptfenster": "Galvenais logs",
+ "Herkunft und Kennung der CD": "CD izcelsme un identifikators",
+ "Holt alle eingeklappten Teile zurück.": "Atjauno visas sakļautās daļas.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Sakļauj izpildītājus, vāku, rādītāju un ekvalaizeru. Paliek albumi ar to dziesmām.",
+ "Kompakt": "Kompakti",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Katras joslas vidus hercos, no 20 līdz 20 000. Tukšs lauks joslu izlaiž.",
+ "Nur das Nötigste": "Tikai nepieciešamākais",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Tas, ko šeit izslēdz, pazūd tikai no logiem. Izpildītāju, albumu, nosaukumu, atskaņošanu, brīdinājumus un kļūdas redzi vienmēr.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Maz joslu var ātri noregulēt, daudz darbojas precīzāk. Noregulētais skanējums paliek pēc iespējas līdzīgs.",
+ "Wiederholen": "Atkārtot"
 }

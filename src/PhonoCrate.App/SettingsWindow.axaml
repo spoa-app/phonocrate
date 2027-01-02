@@ -41,7 +41,6 @@
               <TextBox Text="{Binding FileManager}" PlaceholderText="Windows Explorer" /></DockPanel></Grid>
           <CheckBox a:Help.Text="{d:T 'Die Sammlung steht dann für sich in der Taskleiste und bleibt offen, wenn du das Hauptfenster minimierst oder schließt. Ohne Häkchen liegt sie immer vor dem Hauptfenster. Gilt ab dem nächsten Öffnen der Sammlung.'}" Content="{d:T 'Sammlung als eigenes Fenster'}" IsChecked="{Binding CollectionApart}" />
           <CheckBox a:Help.Text="{d:T 'Praktisch, wenn du meist Musik hörst oder die Sammlung pflegst. Startet das Programm minimiert mit Windows, öffnet sich die Sammlung nicht.'}" Content="{d:T 'Sammlung beim Start öffnen'}" IsChecked="{Binding CollectionAtStart}" />
-          <CheckBox a:Help.Text="{d:T 'Auto-DJ und zwei Decks zum Selbermischen, zu finden in der Leiste des Players. Ohne Häkchen verschwinden sie, der normale Player bleibt.'}" Content="{d:T 'DJ-Modus anzeigen'}" IsChecked="{Binding DjMode}" />
           <CheckBox a:Help.Text="{d:T 'FLAC klingt genau wie die CD und eignet sich als Archiv. Eine CD braucht etwa 300 MB.'}" Content="{d:T 'FLAC schreiben (verlustfrei)'}" IsChecked="{Binding WriteFlac}" />
           <Grid a:Help.Text="{d:T 'Der Klang ist immer gleich. 8 macht die kleinsten Dateien und dauert am längsten, 0 ist am schnellsten und braucht mehr Platz. 5 ist ein guter Mittelweg.'}" Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteFlac}"><TextBlock Text="{d:T 'FLAC-Kompression (0 bis 8)'}" Classes="label" /><NumericUpDown Value="{Binding FlacCompression}" Minimum="0" Maximum="8" /></Grid>
           <CheckBox a:Help.Text="{d:T 'MP3 läuft auf fast jedem Gerät, auch im Auto, und braucht wenig Platz. Dafür geht ein kleiner Teil des Klangs verloren.'}" Content="{d:T 'MP3 schreiben'}" IsChecked="{Binding WriteMp3}" />
@@ -53,6 +52,17 @@
             <ComboBox x:Name="Existing"><ComboBoxItem Content="{d:T 'Überspringen'}" /><ComboBoxItem Content="{d:T 'Überschreiben'}" /><ComboBoxItem Content="{d:T 'Neue Datei mit Nummer'}" /></ComboBox></Grid>
           <CheckBox a:Help.Text="{d:T 'Eine kleine Liste im Albumordner. Damit spielen viele Player das ganze Album in der richtigen Reihenfolge.'}" Content="{d:T 'Playlist (M3U8) anlegen'}" IsChecked="{Binding WritePlaylist}" />
           <CheckBox a:Help.Text="{d:T 'Eine Textdatei mit dem Ergebnis je Titel, zum Beispiel ob es Lesefehler gab.'}" Content="{d:T 'Protokoll im Albumordner anlegen'}" IsChecked="{Binding WriteLog}" />
+        </StackPanel></ScrollViewer>
+      </TabItem>
+      <TabItem Header="{d:T 'Ansicht'}">
+        <ScrollViewer><StackPanel Classes="page">
+          <TextBlock TextWrapping="Wrap" Text="{d:T 'Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.'}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{d:T 'Alles zeigen'}" Click="ShowAllParts" />
+            <Button Content="{d:T 'Nur das Nötigste'}" Click="ShowFewParts" />
+          </StackPanel>
+          <StackPanel x:Name="ViewList" Spacing="8" />
+          <CheckBox a:Help.Text="{d:T 'Auto-DJ und zwei Decks zum Selbermischen, zu finden in der Leiste des Players. Ohne Häkchen verschwinden sie, der normale Player bleibt.'}" Content="{d:T 'DJ-Modus anzeigen'}" x:Name="DjBox" IsChecked="{Binding DjMode}" />
         </StackPanel></ScrollViewer>
       </TabItem>
       <TabItem Header="{d:T 'Dateinamen'}">

@@ -1882,6 +1882,15 @@ public sealed class MainModel : Observable
         catch (IOException e) { Status = T($"Auswerfen ging nicht: {e.Message}"); }
     }
 
+    /// <summary>In den Einstellungen wurde etwas aus- oder eingeblendet.</summary>
+    public event Action? ViewChanged;
+    public void ShowView() { PlayerChanged?.Invoke(); ViewChanged?.Invoke(); Changed(nameof(TrackColumns)); Changed(nameof(ShowsArtists)); Changed(nameof(ShowsLength)); }
+
+    /// <summary>Die Spalten der Titelliste. Ausgeblendete brauchen keinen Platz.</summary>
+    public string TrackColumns => $"36,48,3*,{(ShowsArtists ? "2*" : "0")},{(ShowsLength ? "100" : "0")},2*";
+    public bool ShowsArtists => Settings.Shows("main.artists");
+    public bool ShowsLength => Settings.Shows("main.length");
+
     public void Apply(Settings s)
     {
         try
@@ -1889,7 +1898,7 @@ public sealed class MainModel : Observable
             // Während das Fenster offen war, kann eine Sicherung fertig geworden sein.
             s.LastBackup = s.BackupFolder == Settings.BackupFolder ? Settings.LastBackup : null;
             s.DatabaseCurrent = Settings.DatabaseCurrent;
-            s.Player = Settings.Player;
+            (s.Player, s.Folded) = (Settings.Player, Settings.Folded);
             (s.WebPlayer, s.WebAddress, s.WebDevices) = (Settings.WebPlayer, Settings.WebAddress, Settings.WebDevices);
             s.Save(Program.SettingsPath);
             var moved = (s.EffectiveTargetFolder, s.EffectiveCollectionFolder) != (Settings.EffectiveTargetFolder, Settings.EffectiveCollectionFolder);
@@ -1898,7 +1907,7 @@ public sealed class MainModel : Observable
             UseAreas();
             _autoBackup?.Reset();
             if (!s.DjMode && _player != null) _player.AutoDj = false;
-            PlayerChanged?.Invoke();
+            ShowView();
             if (moved) RescanCollection();
             Changed(nameof(BatchMode));
             Status = T("Einstellungen gespeichert.");

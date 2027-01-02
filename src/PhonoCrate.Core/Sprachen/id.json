@@ -1292,5 +1292,19 @@
  "Bass anheben": "Naikkan bas",
  "Höhen anheben": "Naikkan treble",
  "Sprache und Hörbuch": "Ucapan dan buku audio",
- "Neutral": "Netral"
+ "Neutral": "Netral",
+ "Alles zeigen": "Tampilkan semua",
+ "Anzahl der Bänder": "Jumlah pita",
+ "Bänder: {0}": "Pita: {0}",
+ "Frequenzen": "Frekuensi",
+ "Hauptfenster": "Jendela utama",
+ "Herkunft und Kennung der CD": "Asal dan pengenal CD",
+ "Holt alle eingeklappten Teile zurück.": "Mengembalikan semua bagian yang dilipat.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Melipat artis, sampul, meter, dan ekualiser. Yang tersisa adalah album beserta lagunya.",
+ "Kompakt": "Ringkas",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Tengah setiap pita dalam hertz, dari 20 sampai 20 000. Kolom kosong menghilangkan pita itu.",
+ "Nur das Nötigste": "Hanya yang perlu",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Yang kamu hapus centangnya di sini hanya hilang dari jendela. Artis, album, judul, pemutaran, peringatan, dan kesalahan selalu terlihat.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Sedikit pita cepat diatur, banyak pita lebih teliti. Suara yang diatur tetap semirip mungkin.",
+ "Wiederholen": "Ulangi"
 }

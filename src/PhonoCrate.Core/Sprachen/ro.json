@@ -1292,5 +1292,19 @@
  "Bass anheben": "Amplifică basul",
  "Höhen anheben": "Amplifică înaltele",
  "Sprache und Hörbuch": "Vorbire și carte audio",
- "Neutral": "Neutru"
+ "Neutral": "Neutru",
+ "Alles zeigen": "Arată tot",
+ "Anzahl der Bänder": "Numărul de benzi",
+ "Bänder: {0}": "Benzi: {0}",
+ "Frequenzen": "Frecvențe",
+ "Hauptfenster": "Fereastra principală",
+ "Herkunft und Kennung der CD": "Originea și identificatorul CD-ului",
+ "Holt alle eingeklappten Teile zurück.": "Readuce toate părțile restrânse.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Restrânge interpreții, coperta, indicatorul și egalizatorul. Rămân albumele cu piesele lor.",
+ "Kompakt": "Compact",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Centrul fiecărei benzi în herți, de la 20 la 20 000. Un câmp gol elimină banda.",
+ "Nur das Nötigste": "Doar strictul necesar",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ce debifezi aici dispare doar din ferestre. Artistul, albumul, titlul, redarea, avertismentele și erorile le vezi mereu.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Puține benzi se reglează repede, multe sunt mai precise. Sunetul reglat rămâne cât mai asemănător.",
+ "Wiederholen": "Repetare"
 }

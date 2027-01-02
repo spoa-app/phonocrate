@@ -38,7 +38,7 @@ public partial class MainWindow : Window
             Pausiert = () => _model.NeedsDrive,
         };
         _model.DriveInUse = () => _dvd.Laeuft;
-        _dvd.DvdErkannt += () => { Tabs.SelectedItem = DvdTab; ComeBack(); };
+        _dvd.DvdErkannt += () => { DvdTab.IsVisible = true; Tabs.SelectedItem = DvdTab; ComeBack(); };
         _model.DiscFound += ComeBack;
         void AskArtist() => Hint.Ask(_model, _model is { HasView: true, IsLocked: false, BatchMode: false } ? _model.Artist : "", _model.ArtistIsSure);
         Hint.Take = name => _model.Artist = name;
@@ -57,6 +57,8 @@ public partial class MainWindow : Window
             if (_model.Settings.CollectionAtStart && !Program.Minimized && Program.RetagFolder == null) OpenCollection(null, new());
             await LookForUpdateAsync();
         };
+        _model.ViewChanged += ShowParts;
+        ShowParts();
         Closing += async (_, e) =>
         {
             if (_closing) return;
@@ -75,6 +77,16 @@ public partial class MainWindow : Window
         if (OwnedWindows.FirstOrDefault(w => w is IWorking { Working: true }) is { } working) { working.Activate(); return; }
         foreach (var w in OwnedWindows.ToList()) w.Close();
         Hide();
+    }
+
+    /// <summary>Blendet aus, was in den Einstellungen unter „Ansicht“ abgewählt ist.</summary>
+    private void ShowParts()
+    {
+        foreach (var (part, controls) in new (string, Control[])[] { ("cover", [CoverPart]), ("batch", [BatchPart]), ("numbering", [NumberingLabel, NumberingPart]), ("details", [DetailsPart]), ("barcode", [BarcodeLabel, BarcodePart]),
+            ("genre", [GenreLabel, GenrePart]), ("year", [YearLabel, YearPart]), ("discs", [DiscsPart]), ("area", [AreaLabel, AreaPart, ComposerPart]), ("folder", [FolderPart]), ("retag", [RetagPart]), ("read", [ReadPart]) })
+            foreach (var c in controls) c.IsVisible = _model.Settings.Shows("main." + part);
+        // Liegt gerade eine DVD im Laufwerk, bleibt ihr Reiter bis zum Wechsel.
+        DvdTab.IsVisible = _model.Settings.Shows("main.dvd") || Tabs.SelectedItem == DvdTab;
     }
 
     /// <summary>Holt das geschlossene Hauptfenster zurück, wenn es etwas zu sehen gibt.</summary>

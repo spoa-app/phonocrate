@@ -49,6 +49,11 @@ public sealed class Settings
     public bool DiscFolders { get; set; }
     /// <summary>Zeigt Auto-DJ und Decks. Der normale Player bleibt immer.</summary>
     public bool DjMode { get; set; } = true;
+    /// <summary>Was auf den Fenstern nicht erscheinen soll, als Kennungen. Unbekannte schaden nicht.</summary>
+    public List<string> Hidden { get; set; } = [];
+    public bool Shows(string part) => !Hidden.Contains(part);
+    /// <summary>Eingeklappte Teile der Sammlung: people, albums, cover, tracks.</summary>
+    public List<string> Folded { get; set; } = [];
     /// <summary>Die Sammlung ist ein eigenes Fenster und hängt nicht am Hauptfenster.</summary>
     public bool CollectionApart { get; set; } = true;
     public bool CollectionAtStart { get; set; }

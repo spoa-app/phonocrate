@@ -1292,5 +1292,19 @@
  "Bass anheben": "Forco basin",
  "Höhen anheben": "Forco tonet e larta",
  "Sprache und Hörbuch": "Të folur dhe libër audio",
- "Neutral": "Asnjanës"
+ "Neutral": "Asnjanës",
+ "Alles zeigen": "Shfaq gjithçka",
+ "Anzahl der Bänder": "Numri i brezave",
+ "Bänder: {0}": "Breza: {0}",
+ "Frequenzen": "Frekuencat",
+ "Hauptfenster": "Dritarja kryesore",
+ "Herkunft und Kennung der CD": "Prejardhja dhe identifikuesi i CD-së",
+ "Holt alle eingeklappten Teile zurück.": "Rikthen të gjitha pjesët e palosura.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Palos interpretët, kopertinën, treguesin dhe ekualizuesin. Mbeten albumet me këngët e tyre.",
+ "Kompakt": "Kompakt",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Mesi i çdo brezi në herc, nga 20 deri në 20 000. Një fushë bosh e heq brezin.",
+ "Nur das Nötigste": "Vetëm më e nevojshmja",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ajo që çaktivizon këtu zhduket vetëm nga dritaret. Artistin, albumin, titullin, luajtjen, paralajmërimet dhe gabimet i sheh gjithmonë.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Pak breza rregullohen shpejt, shumë veprojnë më saktë. Tingulli i rregulluar mbetet sa më i njëjtë.",
+ "Wiederholen": "Përsërit"
 }

@@ -1292,5 +1292,19 @@
  "Bass anheben": "Bas versterken",
  "Höhen anheben": "Hoge tonen versterken",
  "Sprache und Hörbuch": "Spraak en luisterboek",
- "Neutral": "Neutraal"
+ "Neutral": "Neutraal",
+ "Alles zeigen": "Alles tonen",
+ "Anzahl der Bänder": "Aantal banden",
+ "Bänder: {0}": "Banden: {0}",
+ "Frequenzen": "Frequenties",
+ "Hauptfenster": "Hoofdvenster",
+ "Herkunft und Kennung der CD": "Herkomst en kenmerk van de cd",
+ "Holt alle eingeklappten Teile zurück.": "Haalt alle ingeklapte delen terug.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Klapt artiesten, hoes, weergave en equalizer in. Over blijven de albums met hun nummers.",
+ "Kompakt": "Compact",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Midden van elke band in hertz, van 20 tot 20 000. Een leeg veld laat de band weg.",
+ "Nur das Nötigste": "Alleen het nodigste",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Wat je hier uitvinkt, verdwijnt alleen uit de vensters. Artiest, album, titel, afspelen, waarschuwingen en fouten zie je altijd.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Weinig banden zijn snel ingesteld, veel werken nauwkeuriger. De ingestelde klank blijft zoveel mogelijk gelijk.",
+ "Wiederholen": "Herhalen"
 }

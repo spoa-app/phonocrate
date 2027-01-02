@@ -1292,5 +1292,19 @@
  "Bass anheben": "Korosta bassoa",
  "Höhen anheben": "Korosta diskanttia",
  "Sprache und Hörbuch": "Puhe ja äänikirja",
- "Neutral": "Neutraali"
+ "Neutral": "Neutraali",
+ "Alles zeigen": "Näytä kaikki",
+ "Anzahl der Bänder": "Kaistojen määrä",
+ "Bänder: {0}": "Kaistat: {0}",
+ "Frequenzen": "Taajuudet",
+ "Hauptfenster": "Pääikkuna",
+ "Herkunft und Kennung der CD": "CD:n alkuperä ja tunniste",
+ "Holt alle eingeklappten Teile zurück.": "Tuo kaikki supistetut osat takaisin.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Supistaa esittäjät, kannen, mittarin ja taajuuskorjaimen. Jäljelle jäävät albumit kappaleineen.",
+ "Kompakt": "Tiivis",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Kunkin kaistan keskikohta hertseinä, 20–20 000. Tyhjä kenttä jättää kaistan pois.",
+ "Nur das Nötigste": "Vain välttämätön",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Minkä poistat tästä, katoaa vain ikkunoista. Esittäjän, albumin, nimen, toiston, varoitukset ja virheet näet aina.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Harvat kaistat on nopea säätää, monet toimivat tarkemmin. Säädetty sointi pysyy mahdollisimman samana.",
+ "Wiederholen": "Kertaus"
 }

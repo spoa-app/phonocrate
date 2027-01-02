@@ -115,4 +115,22 @@ public class ToneTests
         Thread.Sleep(300);
         Assert.Null(meter.Read(MeterKind.Needles));
     }
+
+    /// <summary>Andere Bänder behalten den Klang, Unbrauchbares wird geordnet oder abgelehnt.</summary>
+    [Fact]
+    public void AndereBänder()
+    {
+        var tone = new EqualizerSettings { Bands = [6, 6, 5, 3, 1, 0, 0, 0, 0, 0] };
+        foreach (var layout in EqualizerSettings.Layouts)
+        {
+            var other = tone.With(layout)!;
+            Assert.Equal(layout.Length, other.Bands.Length);
+            Assert.Equal(other.Centers, other.Checked().Centers);
+            Assert.InRange(Equalizer.Response(other.Curve(null) with { }, 4000), -0.5, 0.5);
+            Assert.Equal(6, other.Bands[0], 1);
+        }
+        Assert.Equal([20, 100, 20000], tone.With([99999, 100, 1, 100, double.NaN])!.Centers);
+        Assert.Null(tone.With([]));
+        Assert.Null(tone.With(Enumerable.Range(1, 40).Select(n => n * 100.0)));
+    }
 }

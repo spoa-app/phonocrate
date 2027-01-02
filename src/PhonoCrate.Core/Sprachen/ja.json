@@ -1292,5 +1292,19 @@
  "Bass anheben": "低音を強調",
  "Höhen anheben": "高音を強調",
  "Sprache und Hörbuch": "音声とオーディオブック",
- "Neutral": "ニュートラル"
+ "Neutral": "ニュートラル",
+ "Alles zeigen": "すべて表示",
+ "Anzahl der Bänder": "バンドの数",
+ "Bänder: {0}": "バンド: {0}",
+ "Frequenzen": "周波数",
+ "Hauptfenster": "メインウィンドウ",
+ "Herkunft und Kennung der CD": "CDの出所と識別情報",
+ "Holt alle eingeklappten Teile zurück.": "折りたたんだ部分をすべて元に戻します。",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "アーティスト、ジャケット、メーター、イコライザーを折りたたみます。アルバムとその曲だけが残ります。",
+ "Kompakt": "コンパクト",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "各バンドの中心（ヘルツ、20～20 000）。空欄にするとそのバンドを省きます。",
+ "Nur das Nötigste": "必要なものだけ",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "ここで外したものは、ウィンドウから消えるだけです。アーティスト、アルバム、タイトル、再生、警告、エラーは常に表示されます。",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "バンドが少ないとすぐに調整でき、多いとより細かく効きます。調整した音はできるだけ保たれます。",
+ "Wiederholen": "リピート"
 }

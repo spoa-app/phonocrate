@@ -1292,5 +1292,19 @@
  "Bass anheben": "Pojačaj bas",
  "Höhen anheben": "Pojačaj visoke",
  "Sprache und Hörbuch": "Govor i audioknjiga",
- "Neutral": "Neutralno"
+ "Neutral": "Neutralno",
+ "Alles zeigen": "Prikaži sve",
+ "Anzahl der Bänder": "Broj pojasa",
+ "Bänder: {0}": "Pojasi: {0}",
+ "Frequenzen": "Frekvencije",
+ "Hauptfenster": "Glavni prozor",
+ "Herkunft und Kennung der CD": "Podrijetlo i oznaka CD-a",
+ "Holt alle eingeklappten Teile zurück.": "Vraća sve sklopljene dijelove.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Sklapa izvođače, omot, pokazivač i ekvilizator. Ostaju albumi sa svojim pjesmama.",
+ "Kompakt": "Kompaktno",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Sredina svakog pojasa u hercima, od 20 do 20 000. Prazno polje izostavlja pojas.",
+ "Nur das Nötigste": "Samo najnužnije",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Što ovdje isključiš, nestaje samo iz prozora. Izvođača, album, naslov, reprodukciju, upozorenja i greške vidiš uvijek.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Malo pojasa brzo se podesi, mnogo djeluje preciznije. Podešeni zvuk ostaje što sličniji.",
+ "Wiederholen": "Ponavljanje"
 }

@@ -1292,5 +1292,19 @@
  "Bass anheben": "Zesílit basy",
  "Höhen anheben": "Zesílit výšky",
  "Sprache und Hörbuch": "Řeč a audiokniha",
- "Neutral": "Neutrální"
+ "Neutral": "Neutrální",
+ "Alles zeigen": "Zobrazit vše",
+ "Anzahl der Bänder": "Počet pásem",
+ "Bänder: {0}": "Pásma: {0}",
+ "Frequenzen": "Frekvence",
+ "Hauptfenster": "Hlavní okno",
+ "Herkunft und Kennung der CD": "Původ a označení CD",
+ "Holt alle eingeklappten Teile zurück.": "Vrátí všechny sbalené části.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Sbalí interprety, obal, ukazatel a ekvalizér. Zůstanou alba se svými skladbami.",
+ "Kompakt": "Kompaktně",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Střed každého pásma v hertzích, od 20 do 20 000. Prázdné pole pásmo vynechá.",
+ "Nur das Nötigste": "Jen to nejnutnější",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Co tu odškrtneš, zmizí jen z oken. Interpreta, album, název, přehrávání, varování a chyby vidíš vždy.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Málo pásem nastavíš rychle, mnoho působí přesněji. Nastavený zvuk zůstane co nejpodobnější.",
+ "Wiederholen": "Opakování"
 }

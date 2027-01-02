@@ -1292,5 +1292,19 @@
  "Bass anheben": "Realça els greus",
  "Höhen anheben": "Realça els aguts",
  "Sprache und Hörbuch": "Veu i audiollibre",
- "Neutral": "Neutre"
+ "Neutral": "Neutre",
+ "Alles zeigen": "Mostra-ho tot",
+ "Anzahl der Bänder": "Nombre de bandes",
+ "Bänder: {0}": "Bandes: {0}",
+ "Frequenzen": "Freqüències",
+ "Hauptfenster": "Finestra principal",
+ "Herkunft und Kennung der CD": "Origen i identificador del CD",
+ "Holt alle eingeklappten Teile zurück.": "Recupera totes les parts plegades.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Plega els intèrprets, la portada, l’indicador i l’equalitzador. Queden els àlbums amb les seves pistes.",
+ "Kompakt": "Compacte",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Centre de cada banda en hertzs, de 20 a 20 000. Un camp buit treu la banda.",
+ "Nur das Nötigste": "Només l’imprescindible",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "El que desmarques aquí només desapareix de les finestres. Artista, àlbum, títol, reproducció, avisos i errors els veus sempre.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Poques bandes s’ajusten de pressa, moltes són més precises. El so ajustat es manté tan igual com és possible.",
+ "Wiederholen": "Repeteix"
 }

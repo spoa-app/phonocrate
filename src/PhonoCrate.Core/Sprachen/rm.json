@@ -1292,5 +1292,19 @@
  "Bass anheben": "Rinforzar ils bass",
  "Höhen anheben": "Rinforzar ils auts",
  "Sprache und Hörbuch": "Lingua e cudesch auditiv",
- "Neutral": "Neutral"
+ "Neutral": "Neutral",
+ "Alles zeigen": "Mussar tut",
+ "Anzahl der Bänder": "Dumber da bindels",
+ "Bänder: {0}": "Bindels: {0}",
+ "Frequenzen": "Frequenzas",
+ "Hauptfenster": "Fanestra principala",
+ "Herkunft und Kennung der CD": "Origin ed identificaziun dal CD",
+ "Holt alle eingeklappten Teile zurück.": "Returna tut las parts plegadas.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Plega interprets, cuvert, indicatur ed equalisader. I restan ils albums cun lur tocs.",
+ "Kompakt": "Cumpact",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Mez da mintga bindel en hertz, da 20 fin 20 000. In champ vid lascha davent il bindel.",
+ "Nur das Nötigste": "Mo il pli necessari",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Quai che ti deselecziuneschas qua svanescha mo da las fanestras. Artist, album, titel, far ir, avertiments ed errurs vesas ti adina.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Paucs bindels èn spert reglads, blers èn pli precis. Il tun reglà resta uschè sumegliant sco pussaivel.",
+ "Wiederholen": "Repeter"
 }

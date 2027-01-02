@@ -1292,5 +1292,19 @@
  "Bass anheben": "Ενίσχυση μπάσων",
  "Höhen anheben": "Ενίσχυση πρίμων",
  "Sprache und Hörbuch": "Ομιλία και ηχητικό βιβλίο",
- "Neutral": "Ουδέτερο"
+ "Neutral": "Ουδέτερο",
+ "Alles zeigen": "Εμφάνιση όλων",
+ "Anzahl der Bänder": "Αριθμός ζωνών",
+ "Bänder: {0}": "Ζώνες: {0}",
+ "Frequenzen": "Συχνότητες",
+ "Hauptfenster": "Κύριο παράθυρο",
+ "Herkunft und Kennung der CD": "Προέλευση και αναγνωριστικό του CD",
+ "Holt alle eingeklappten Teile zurück.": "Επαναφέρει όλα τα διπλωμένα μέρη.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Διπλώνει καλλιτέχνες, εξώφυλλο, ένδειξη και ισοσταθμιστή. Μένουν τα άλμπουμ με τα κομμάτια τους.",
+ "Kompakt": "Συμπαγές",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Κέντρο κάθε ζώνης σε χερτζ, από 20 έως 20 000. Ένα κενό πεδίο παραλείπει τη ζώνη.",
+ "Nur das Nötigste": "Μόνο τα απαραίτητα",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ό,τι αποεπιλέγεις εδώ εξαφανίζεται μόνο από τα παράθυρα. Καλλιτέχνη, άλμπουμ, τίτλο, αναπαραγωγή, προειδοποιήσεις και σφάλματα τα βλέπεις πάντα.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Λίγες ζώνες ρυθμίζονται γρήγορα, πολλές δρουν με μεγαλύτερη ακρίβεια. Ο ήχος που ρύθμισες μένει όσο γίνεται ίδιος.",
+ "Wiederholen": "Επανάληψη"
 }

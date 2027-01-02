@@ -1292,5 +1292,19 @@
  "Bass anheben": "Realçar graves",
  "Höhen anheben": "Realçar agudos",
  "Sprache und Hörbuch": "Voz e audiolivro",
- "Neutral": "Neutro"
+ "Neutral": "Neutro",
+ "Alles zeigen": "Mostrar tudo",
+ "Anzahl der Bänder": "Número de bandas",
+ "Bänder: {0}": "Bandas: {0}",
+ "Frequenzen": "Frequências",
+ "Hauptfenster": "Janela principal",
+ "Herkunft und Kennung der CD": "Origem e identificador do CD",
+ "Holt alle eingeklappten Teile zurück.": "Repõe todas as partes recolhidas.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Recolhe intérpretes, capa, indicador e equalizador. Ficam os álbuns com as suas faixas.",
+ "Kompakt": "Compacto",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Centro de cada banda em hertz, de 20 a 20 000. Um campo vazio retira a banda.",
+ "Nur das Nötigste": "Só o essencial",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "O que desmarcas aqui só desaparece das janelas. Artista, álbum, título, reprodução, avisos e erros vês sempre.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Poucas bandas ajustam-se depressa, muitas são mais precisas. O som ajustado fica o mais igual possível.",
+ "Wiederholen": "Repetir"
 }

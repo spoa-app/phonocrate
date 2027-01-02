@@ -1292,5 +1292,19 @@
  "Bass anheben": "Võimenda bassi",
  "Höhen anheben": "Võimenda kõrgeid",
  "Sprache und Hörbuch": "Kõne ja audioraamat",
- "Neutral": "Neutraalne"
+ "Neutral": "Neutraalne",
+ "Alles zeigen": "Näita kõike",
+ "Anzahl der Bänder": "Ribade arv",
+ "Bänder: {0}": "Ribad: {0}",
+ "Frequenzen": "Sagedused",
+ "Hauptfenster": "Peaaken",
+ "Herkunft und Kennung der CD": "CD päritolu ja tunnus",
+ "Holt alle eingeklappten Teile zurück.": "Toob kõik kokkuvolditud osad tagasi.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Voldib kokku esitajad, kaane, näidiku ja ekvalaiseri. Alles jäävad albumid oma lugudega.",
+ "Kompakt": "Kompaktne",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Iga riba keskkoht hertsides, 20 kuni 20 000. Tühi väli jätab riba välja.",
+ "Nur das Nötigste": "Ainult kõige vajalikum",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Mille sa siin maha võtad, kaob ainult akendest. Esitajat, albumit, pealkirja, esitamist, hoiatusi ja vigu näed alati.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Väheseid ribasid on kiire seada, paljud toimivad täpsemalt. Seatud kõla jääb võimalikult samaks.",
+ "Wiederholen": "Kordamine"
 }

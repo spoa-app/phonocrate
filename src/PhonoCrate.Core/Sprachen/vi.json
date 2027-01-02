@@ -1292,5 +1292,19 @@
  "Bass anheben": "Tăng âm trầm",
  "Höhen anheben": "Tăng âm cao",
  "Sprache und Hörbuch": "Giọng nói và sách nói",
- "Neutral": "Trung tính"
+ "Neutral": "Trung tính",
+ "Alles zeigen": "Hiện tất cả",
+ "Anzahl der Bänder": "Số dải tần",
+ "Bänder: {0}": "Dải tần: {0}",
+ "Frequenzen": "Tần số",
+ "Hauptfenster": "Cửa sổ chính",
+ "Herkunft und Kennung der CD": "Nguồn gốc và mã nhận dạng của CD",
+ "Holt alle eingeklappten Teile zurück.": "Đưa mọi phần đã thu gọn trở lại.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Thu gọn nghệ sĩ, ảnh bìa, đồng hồ hiển thị và bộ cân bằng. Còn lại các album cùng bài hát.",
+ "Kompakt": "Gọn",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Điểm giữa của mỗi dải tính bằng hertz, từ 20 đến 20 000. Ô trống sẽ bỏ dải đó.",
+ "Nur das Nötigste": "Chỉ những gì cần thiết",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Những gì bạn bỏ chọn ở đây chỉ biến mất khỏi cửa sổ. Bạn luôn thấy nghệ sĩ, album, tên bài, nút phát, cảnh báo và lỗi.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Ít dải thì chỉnh nhanh, nhiều dải thì chính xác hơn. Âm thanh đã chỉnh được giữ giống nhất có thể.",
+ "Wiederholen": "Lặp lại"
 }

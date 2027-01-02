@@ -1292,5 +1292,19 @@
  "Bass anheben": "הגברת בס",
  "Höhen anheben": "הגברת גבוהים",
  "Sprache und Hörbuch": "דיבור וספר שמע",
- "Neutral": "ניטרלי"
+ "Neutral": "ניטרלי",
+ "Alles zeigen": "הצגת הכול",
+ "Anzahl der Bänder": "מספר התחומים",
+ "Bänder: {0}": "תחומים: {0}",
+ "Frequenzen": "תדרים",
+ "Hauptfenster": "חלון ראשי",
+ "Herkunft und Kennung der CD": "מקור התקליטור והמזהה שלו",
+ "Holt alle eingeklappten Teile zurück.": "מחזיר את כל החלקים המקופלים.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "מקפל אמנים, עטיפה, מחוון ואקולייזר. נשארים האלבומים עם הרצועות שלהם.",
+ "Kompakt": "קומפקטי",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "מרכז כל תחום בהרץ, מ־20 עד 20 000. שדה ריק משמיט את התחום.",
+ "Nur das Nötigste": "רק ההכרחי",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "מה שמבטלים כאן נעלם רק מהחלונות. אמן, אלבום, שם, ניגון, אזהרות ושגיאות מוצגים תמיד.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "מעט תחומים מכוונים מהר, הרבה תחומים מדויקים יותר. הצליל שכוון נשאר דומה ככל האפשר.",
+ "Wiederholen": "חזרה"
 }

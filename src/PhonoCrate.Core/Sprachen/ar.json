@@ -1292,5 +1292,19 @@
  "Bass anheben": "رفع الجهير",
  "Höhen anheben": "رفع الحدّة",
  "Sprache und Hörbuch": "الكلام والكتب الصوتية",
- "Neutral": "محايد"
+ "Neutral": "محايد",
+ "Alles zeigen": "إظهار الكل",
+ "Anzahl der Bänder": "عدد النطاقات",
+ "Bänder: {0}": "النطاقات: {0}",
+ "Frequenzen": "الترددات",
+ "Hauptfenster": "النافذة الرئيسية",
+ "Herkunft und Kennung der CD": "مصدر القرص ومعرّفه",
+ "Holt alle eingeklappten Teile zurück.": "يعيد كل الأجزاء المطوية.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "يطوي الفنانين والغلاف والمؤشر والمعادل. تبقى الألبومات مع مقطوعاتها.",
+ "Kompakt": "مدمج",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "منتصف كل نطاق بالهرتز، من 20 إلى 20 000. الحقل الفارغ يحذف النطاق.",
+ "Nur das Nötigste": "الضروري فقط",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "ما تلغي تحديده هنا يختفي من النوافذ فقط. الفنان والألبوم والعنوان والتشغيل والتحذيرات والأخطاء تراها دائمًا.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "النطاقات القليلة تُضبط بسرعة، والكثيرة أدق. يبقى الصوت المضبوط كما هو قدر الإمكان.",
+ "Wiederholen": "تكرار"
 }

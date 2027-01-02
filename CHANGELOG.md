@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.50.0 (02.01.2027)
+
+- Neu: In der Sammlung klappst du Interpreten, Alben, Cover und Titel mit einem Klick auf die Überschrift zu einem schmalen Streifen ein, der nächste Klick holt sie zurück. Die übrigen Teile bekommen den Platz. **Kompakt** lässt nur Alben und Titel stehen, **Alles zeigen** holt alles zurück. Das Programm merkt es sich.
+- Neu: **Einstellungen, Ansicht.** Hier blendest du aus, was du auf den Fenstern nicht brauchst, einzeln oder mit „Nur das Nötigste“. Ab Werk ist alles zu sehen. Warnungen und Fehler erscheinen immer. „DJ-Modus anzeigen“ steht jetzt auch dort.
+- Equalizer: wahlweise 5, 10, 15 oder 31 Bänder, und jede Frequenz lässt sich selbst eintragen. Der eingestellte Klang bleibt dabei möglichst gleich.
+- Behoben: Mit sehr großer Schrift konnte das Zahnrad in der Sammlung aus dem Fenster rutschen.
+
 ## 0.49.0 (02.01.2027)
 
 - Neu: **Anzeige zur Musik** über der Abspielleiste der Sammlung, wahlweise zwei Zeiger wie am Tapedeck, Balken mit Frequenzen oder die Schwingung. Grün ist normal, orange laut, rot nah an der Grenze. Auch in den DJ-Decks, je Deck eine.

@@ -1292,5 +1292,19 @@
  "Bass anheben": "Palakasin ang bass",
  "Höhen anheben": "Palakasin ang treble",
  "Sprache und Hörbuch": "Salita at audiobook",
- "Neutral": "Neutral"
+ "Neutral": "Neutral",
+ "Alles zeigen": "Ipakita lahat",
+ "Anzahl der Bänder": "Bilang ng band",
+ "Bänder: {0}": "Mga band: {0}",
+ "Frequenzen": "Mga frequency",
+ "Hauptfenster": "Pangunahing window",
+ "Herkunft und Kennung der CD": "Pinagmulan at ID ng CD",
+ "Holt alle eingeklappten Teile zurück.": "Ibinabalik ang lahat ng itiniklop na bahagi.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Itinitiklop ang mga artist, cover, meter at equalizer. Ang matitira ay ang mga album at ang mga track nito.",
+ "Kompakt": "Siksik",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Gitna ng bawat band sa hertz, mula 20 hanggang 20 000. Inaalis ng blangkong field ang band.",
+ "Nur das Nötigste": "Ang kailangan lang",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ang inalis mo rito ay nawawala lang sa mga window. Lagi mong makikita ang artist, album, pamagat, pag-play, mga babala at error.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Mabilis itakda ang kaunting band, mas eksakto ang marami. Nananatiling halos pareho ang itinakda mong tunog.",
+ "Wiederholen": "Ulitin"
 }

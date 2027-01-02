@@ -1292,5 +1292,19 @@
  "Bass anheben": "Basszus kiemelése",
  "Höhen anheben": "Magas hangok kiemelése",
  "Sprache und Hörbuch": "Beszéd és hangoskönyv",
- "Neutral": "Semleges"
+ "Neutral": "Semleges",
+ "Alles zeigen": "Minden megjelenítése",
+ "Anzahl der Bänder": "Sávok száma",
+ "Bänder: {0}": "Sávok: {0}",
+ "Frequenzen": "Frekvenciák",
+ "Hauptfenster": "Főablak",
+ "Herkunft und Kennung der CD": "A CD eredete és azonosítója",
+ "Holt alle eingeklappten Teile zurück.": "Visszahozza az összes összecsukott részt.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Összecsukja az előadókat, a borítót, a kijelzőt és a hangszínszabályzót. Az albumok maradnak a számaikkal.",
+ "Kompakt": "Kompakt",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Az egyes sávok közepe hertzben, 20 és 20 000 között. Az üres mező elhagyja a sávot.",
+ "Nur das Nötigste": "Csak a legszükségesebb",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Amit itt kikapcsolsz, csak az ablakokból tűnik el. Az előadót, az albumot, a címet, a lejátszást, a figyelmeztetéseket és a hibákat mindig látod.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Kevés sávot gyors beállítani, sok pontosabban hat. A beállított hangzás a lehető leghasonlóbb marad.",
+ "Wiederholen": "Ismétlés"
 }

@@ -1292,5 +1292,19 @@
  "Bass anheben": "Aumenta i bassi",
  "Höhen anheben": "Aumenta gli alti",
  "Sprache und Hörbuch": "Voce e audiolibro",
- "Neutral": "Neutro"
+ "Neutral": "Neutro",
+ "Alles zeigen": "Mostra tutto",
+ "Anzahl der Bänder": "Numero di bande",
+ "Bänder: {0}": "Bande: {0}",
+ "Frequenzen": "Frequenze",
+ "Hauptfenster": "Finestra principale",
+ "Herkunft und Kennung der CD": "Origine e identificativo del CD",
+ "Holt alle eingeklappten Teile zurück.": "Ripristina tutte le parti compresse.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Comprime interpreti, copertina, indicatore ed equalizzatore. Restano gli album con i loro brani.",
+ "Kompakt": "Compatto",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Centro di ogni banda in hertz, da 20 a 20 000. Un campo vuoto toglie la banda.",
+ "Nur das Nötigste": "Solo l’indispensabile",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Quello che deselezioni qui sparisce solo dalle finestre. Artista, album, titolo, riproduzione, avvisi ed errori li vedi sempre.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Poche bande si regolano in fretta, molte sono più precise. Il suono regolato resta il più simile possibile.",
+ "Wiederholen": "Ripeti"
 }

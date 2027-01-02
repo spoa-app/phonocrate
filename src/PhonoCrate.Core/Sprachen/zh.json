@@ -1292,5 +1292,19 @@
  "Bass anheben": "增强低音",
  "Höhen anheben": "增强高音",
  "Sprache und Hörbuch": "语音和有声书",
- "Neutral": "中性"
+ "Neutral": "中性",
+ "Alles zeigen": "全部显示",
+ "Anzahl der Bänder": "频段数量",
+ "Bänder: {0}": "频段：{0}",
+ "Frequenzen": "频率",
+ "Hauptfenster": "主窗口",
+ "Herkunft und Kennung der CD": "CD 的来源和标识",
+ "Holt alle eingeklappten Teile zurück.": "恢复所有折叠的部分。",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "折叠艺人、封面、指示表和均衡器，只留下专辑及其曲目。",
+ "Kompakt": "紧凑",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "每个频段的中心（赫兹，20 到 20 000）。留空则去掉该频段。",
+ "Nur das Nötigste": "仅保留必要内容",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "您在此取消的内容只会从窗口中消失。艺人、专辑、标题、播放、警告和错误始终可见。",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "频段少，调整快；频段多，效果更精细。已调好的声音会尽量保持不变。",
+ "Wiederholen": "重复"
 }

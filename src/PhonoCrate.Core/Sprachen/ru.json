@@ -1292,5 +1292,19 @@
  "Bass anheben": "Усилить басы",
  "Höhen anheben": "Усилить высокие",
  "Sprache und Hörbuch": "Речь и аудиокнига",
- "Neutral": "Нейтрально"
+ "Neutral": "Нейтрально",
+ "Alles zeigen": "Показать всё",
+ "Anzahl der Bänder": "Число полос",
+ "Bänder: {0}": "Полосы: {0}",
+ "Frequenzen": "Частоты",
+ "Hauptfenster": "Главное окно",
+ "Herkunft und Kennung der CD": "Происхождение и идентификатор диска",
+ "Holt alle eingeklappten Teile zurück.": "Возвращает все свёрнутые части.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Сворачивает исполнителей, обложку, индикатор и эквалайзер. Остаются альбомы с их композициями.",
+ "Kompakt": "Компактно",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Середина каждой полосы в герцах, от 20 до 20 000. Пустое поле убирает полосу.",
+ "Nur das Nötigste": "Только самое нужное",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "То, что вы здесь отключите, исчезнет только из окон. Исполнитель, альбом, название, воспроизведение, предупреждения и ошибки видны всегда.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Мало полос настраивается быстро, много действует точнее. Настроенное звучание остаётся как можно более близким.",
+ "Wiederholen": "Повтор"
 }

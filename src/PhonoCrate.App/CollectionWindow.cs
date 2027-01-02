@@ -22,10 +22,13 @@ public sealed class CollectionWindow : Window
     private bool ShowsPeople => _view.SelectedIndex == 0;
     private readonly ComboBox _role = new() { ItemsSource = new[] { T("Interpreten"), T("Komponisten") }, HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly ListBox _people = new() { IsTextSearchEnabled = true };
-    private readonly DockPanel _left;
+    private readonly Region _left, _middle;
+    /// <summary>Klappt auf einmal ein, was beim Hören nicht gebraucht wird, und holt alles wieder zurück.</summary>
+    private readonly Button _compact = new();
     private readonly ComboBox _kind = new();
     private Area[] _areas = [];
     private readonly ComboBox _order = new() { ItemsSource = new[] { T("Nach Interpret"), T("Nach Albumtitel"), T("Nach Jahr") } };
+    private readonly StackPanel _years = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
     private readonly TextBox _from = new() { MaxLength = 4, Width = 64 };
     private readonly TextBox _to = new() { MaxLength = 4, Width = 64 };
     /// <summary>Was sich an der Sammlung prüfen lässt, mit einem Rat, wie es sich beheben lässt.</summary>
@@ -120,7 +123,7 @@ public sealed class CollectionWindow : Window
         MinHeight = 480;
         Look.Size(this, 1350, 910);
         _pictures = new(() => _model.Settings);
-        _album = new(_model, _pictures);
+        _album = new(_model, _pictures, Fold);
         WindowStartupLocation = own ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner;
         AlbumDrop.Enable(this, _model, t => _summary.Text = t);
         if (own)
@@ -181,9 +184,9 @@ public sealed class CollectionWindow : Window
                 else if (_list.Scroll is { } scroll) scroll.Offset = default;
             }, Avalonia.Threading.DispatcherPriority.Background);
         };
-        DockPanel.SetDock(_role, Dock.Top);
-        _role.Margin = new Thickness(0, 0, 0, 8);
-        _left = new DockPanel { Children = { _role, _people } };
+        _left = new(T("Interpreten"), _people, () => Fold("people"), _role);
+        _middle = new(T("Alben"), _list, () => Fold("albums"));
+        _compact.Click += (_, _) => FoldAll(Folds.Length == 0);
         _order.SelectedIndex = (int)_model.Settings.AlbumOrder;
         _order.SelectionChanged += (_, _) =>
         {
@@ -269,7 +272,9 @@ public sealed class CollectionWindow : Window
         ToolTip.SetTip(_retag, T("Öffnet das Album im Hauptfenster, auch zum Prüfen der Kopie"));
 
         static TextBlock Label(string text) => new() { Text = text, VerticalAlignment = VerticalAlignment.Center };
-        var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _kind, _view, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
+        _years.Children.AddRange([Label(T("Jahr von")), _from, Label(T("bis")), _to]);
+        // Reicht die Breite nicht, rücken die Filter in eine zweite Zeile. Suche und Zahnrad bleiben immer da.
+        var limits = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _kind, _view, _years } };
         Grid.SetColumn(limits, 1);
         Grid.SetColumn(Settings, 2);
         _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, _renumber, new Separator(), _export } };
@@ -282,17 +287,20 @@ public sealed class CollectionWindow : Window
         }
         var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _ripped, _twice, _spellings, _playlists, _more, _backup } };
         Grid.SetColumn(tools, 1);
-        var filters = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _checkBox, _order } };
+        var filters = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _checkBox, _order, _compact } };
+        _search.VerticalAlignment = Settings.VerticalAlignment = VerticalAlignment.Top;
+        var first = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 8, Children = { _search, limits, Settings } };
+        first.SizeChanged += (_, _) => limits.MaxWidth = Math.Max(200, first.Bounds.Width - 220);
         var top = new StackPanel
         {
             Spacing = 8, Margin = new Thickness(0, 0, 0, 12),
-            Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 8, Children = { _search, limits, Settings } }, new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Children = { filters, tools } } },
+            Children = { first, new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Children = { filters, tools } } },
         };
         // Mit langen Beschriftungen stehen die Knöpfe in zwei Zeilen.
         var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _play, _queue, _enlist, _edit, _retag, _mp3, _device, _web, _folder } };
         Grid.SetColumn(_all, 1);
         var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 8, 0, 0), Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _summary, _all } }, buttons } };
-        _split = new Grid { Children = { _left, _list, _album } };
+        _split = new Grid { Children = { _left, _middle, _album } };
         _split.SizeChanged += (_, _) => Arrange();
         Zugang.Benenne(_search, _search.PlaceholderText);
         Zugang.Benenne(_kind, T("Bereich"));
@@ -305,7 +313,7 @@ public sealed class CollectionWindow : Window
         Zugang.Benenne(_role, T("Interpreten oder Komponisten"));
         Zugang.Benenne(_people, T("Interpreten oder Komponisten"));
         Zugang.Meldung(_summary);
-        Zugang.Reihenfolge(_left, _list, _album);
+        Zugang.Reihenfolge(_left, _middle, _album);
         Zugang.Reihenfolge(top, _split, bottom);
         DockPanel.SetDock(top, Dock.Top);
         DockPanel.SetDock(bottom, Dock.Bottom);
@@ -333,12 +341,17 @@ public sealed class CollectionWindow : Window
         _model.PropertyChanged += OnModelChanged;
         _model.PlayerChanged += ShowRunning;
         ShowRunning();
-        Closed += (_, _) => { _model.PlayerChanged -= ShowRunning; _model.AreasChanged -= ShowAreas; _model.SpellingsChanged -= ShowSpellings; _model.CollectionChanged -= Refresh; _model.PropertyChanged -= OnModelChanged; };
+        _model.ViewChanged += ShowParts;
+        ShowParts();
+        Closed += (_, _) => { _model.ViewChanged -= ShowParts; _model.PlayerChanged -= ShowRunning; _model.AreasChanged -= ShowAreas; _model.SpellingsChanged -= ShowSpellings; _model.CollectionChanged -= Refresh; _model.PropertyChanged -= OnModelChanged; };
         Opened += (_, _) =>
         {
             // Wie breit die Knöpfe sind, hängt von der Sprache ab.
+            var most = limits.MaxWidth;
+            limits.MaxWidth = double.PositiveInfinity;
             limits.Measure(Size.Infinity);
             MinWidth = Math.Max(MinWidth, limits.DesiredSize.Width + 288);
+            limits.MaxWidth = most;
             Width = Math.Max(Width, MinWidth);
         };
         Fill();
@@ -346,16 +359,53 @@ public sealed class CollectionWindow : Window
 
     private bool _composers;
     private string _layout = "";
-    /// <summary>Nebeneinander, solange genug Platz ist, sonst stehen die Titel unter den Alben. Die Interpreten bleiben immer links.</summary>
+
+    private static readonly string[] Parts = ["people", "albums", "cover", "tracks"];
+    private string[] Folds => [.. Parts.Where(_model.Settings.Folded.Contains)];
+
+    private void Fold(string part) => Keep([.. Folds.Contains(part) ? Folds.Where(f => f != part) : Folds.Append(part)]);
+
+    /// <param name="compact">Übrig bleiben die Alben mit ihren Titeln und die Abspielleiste.</param>
+    private void FoldAll(bool compact)
+    {
+        Keep(compact ? ["people", "cover"] : []);
+        _model.MeterOpen = !compact;
+        if (compact) _model.EqualizerOpen = false;
+        _model.ShowView();
+    }
+
+    private void Keep(List<string> folds)
+    {
+        var problem = _model.Change(s => s.Folded = folds);
+        Arrange();
+        if (problem != "") _summary.Text = problem;
+    }
+
+    /// <summary>
+    /// Nebeneinander, solange genug Platz ist, sonst stehen die Titel unter den Alben. Die Interpreten bleiben immer links.
+    /// Eingeklappte Teile werden zum Streifen, die übrigen bekommen ihren Platz.
+    /// </summary>
     private void Arrange()
     {
-        const int width = 230;
+        bool Closed(string part) => _model.Settings.Folded.Contains(part);
+        var (people, list, album) = (Closed("people"), ShowsAlbums && Closed("albums"), Closed("cover") && Closed("tracks"));
         var first = ShowsPeople ? 1 : 0;
-        var below = _split.Bounds.Width - first * (width + 12) < 780;
+        double left = people ? Region.Strip : 230;
+        var below = !list && !album && _split.Bounds.Width - first * (left + 12) < 780;
         _left.IsVisible = ShowsPeople;
-        _album.IsVisible = _order.IsVisible = ShowsAlbums;
-        var columns = (first == 1 ? width + "," : "") + (!ShowsAlbums || below ? "*" : "5*,6*");
-        var rows = ShowsAlbums && below ? "*,*" : "*";
+        _left.Title = _composers ? T("Komponisten") : T("Interpreten");
+        _left.Show(people, true);
+        _middle.HasHead = ShowsAlbums;
+        _middle.Show(list, true);
+        _album.Fold(Closed("cover"), Closed("tracks"));
+        _album.IsVisible = ShowsAlbums;
+        _order.IsVisible = ShowsAlbums && _model.Settings.Shows("col.order");
+        // Ist rechts davon alles zu, bekommen die Interpreten den Platz.
+        var widths = new List<string>();
+        if (first == 1) widths.Add(list && album && !people ? "*" : $"{left}");
+        if (!ShowsAlbums || below) widths.Add("*");
+        else widths.AddRange([list ? $"{Region.Strip}" : album ? "*" : "5*", album ? $"{Region.Strip}" : list ? "*" : "6*"]);
+        var (columns, rows) = (string.Join(',', widths), ShowsAlbums && below ? Closed("tracks") ? "*,Auto" : "*,*" : "*");
         if (_layout != columns + rows)
         {
             _layout = columns + rows;
@@ -363,10 +413,28 @@ public sealed class CollectionWindow : Window
         }
         (_split.ColumnSpacing, _split.RowSpacing) = (12, below ? 8 : 0);
         Grid.SetRowSpan(_left, ShowsAlbums && below ? 2 : 1);
-        Grid.SetColumn(_list, first);
+        Grid.SetColumn(_middle, first);
         Grid.SetColumn(_album, ShowsAlbums && !below ? first + 1 : first);
         Grid.SetRow(_album, ShowsAlbums && below ? 1 : 0);
         _album.Small = below;
+        var (text, tip) = Folds.Length == 0 ? (T("Kompakt"), T("Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.")) : (T("Alles zeigen"), T("Holt alle eingeklappten Teile zurück."));
+        if (_compact.Content as string == text) return;
+        Zugang.Benenne(_compact, (string)(_compact.Content = text));
+        ToolTip.SetTip(_compact, tip);
+    }
+
+    /// <summary>Blendet aus, was in den Einstellungen unter „Ansicht“ abgewählt ist. Ein Filter, den man nicht mehr sieht, gilt auch nicht mehr.</summary>
+    private void ShowParts()
+    {
+        var s = _model.Settings;
+        foreach (var (part, control) in new (string, Control)[] { ("area", _kind), ("view", _view), ("year", _years), ("check", _checkBox), ("compact", _compact), ("twice", _twice), ("spellings", _spellings),
+            ("playlists", _playlists), ("more", _more), ("backup", _backup), ("all", _all), ("queue", _queue), ("enlist", _enlist), ("edit", _edit), ("retag", _retag), ("mp3", _mp3), ("device", _device), ("web", _web), ("folder", _folder) })
+            control.IsVisible = s.Shows("col." + part);
+        if (!_kind.IsVisible) _kind.SelectedIndex = 0;
+        if (!_checkBox.IsVisible) _checkBox.SelectedIndex = 0;
+        if (!_years.IsVisible) _from.Text = _to.Text = "";
+        _album.ShowFacts = s.Shows("col.facts");
+        Arrange();
     }
 
     /// <summary>Leer für alle Bereiche.</summary>

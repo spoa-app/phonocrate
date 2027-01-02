@@ -24,6 +24,7 @@ public partial class SettingsWindow : Window
         _settings = settings;
         DataContext = settings;
         InitializeComponent();
+        AddParts();
         Zugang.Beschrifte(this);
         Help.AddButtons(this);
         Look.Size(this, Width, Height);
@@ -51,6 +52,31 @@ public partial class SettingsWindow : Window
         if (_settings.CheckForUpdates) _ = CheckAppAsync();
         else AppState.Text = T($"Du hast Version {OnlineData.Version}. {""}").TrimEnd();
     }
+
+    private readonly List<(string Id, CheckBox Box)> _parts = [];
+
+    /// <summary>Ein Häkchen je Teil der Fenster, in Spalten.</summary>
+    private void AddParts()
+    {
+        foreach (var (title, parts) in ViewParts.Groups)
+        {
+            var boxes = new WrapPanel { ItemWidth = 270 };
+            foreach (var (id, name) in parts)
+            {
+                var box = new CheckBox { Content = new TextBlock { Text = name, TextWrapping = Avalonia.Media.TextWrapping.Wrap }, IsChecked = _settings.Shows(id), Margin = new(0, 0, 12, 0) };
+                Zugang.Benenne(box, $"{title}: {name}");
+                box.IsCheckedChanged += (_, _) => { _settings.Hidden.Remove(id); if (box.IsChecked != true) _settings.Hidden.Add(id); };
+                _parts.Add((id, box));
+                boxes.Children.Add(box);
+            }
+            ViewList.Children.Add(new TextBlock { Text = title, Classes = { "section" } });
+            ViewList.Children.Add(boxes);
+        }
+    }
+
+    private void ShowAllParts(object? s, RoutedEventArgs e) => SetParts(true);
+    private void ShowFewParts(object? s, RoutedEventArgs e) => SetParts(false);
+    private void SetParts(bool on) { foreach (var (_, box) in _parts) box.IsChecked = on; DjBox.IsChecked = on; }
 
     /// <summary>Nach dem Schließen soll das Programm neu starten.</summary>
     public bool Restart { get; private set; }
@@ -346,6 +372,7 @@ public partial class SettingsWindow : Window
     private void Reset(object? s, RoutedEventArgs e)
     {
         DataContext = _settings = new Settings();
+        foreach (var (id, box) in _parts) box.IsChecked = _settings.Shows(id);
         ShowChoices();
         Problem.Text = T("Standardwerte eingetragen, noch nicht übernommen.");
     }

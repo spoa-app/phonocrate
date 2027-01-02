@@ -1292,5 +1292,19 @@
  "Bass anheben": "Treisigh an dord",
  "Höhen anheben": "Treisigh an tribil",
  "Sprache und Hörbuch": "Caint agus closleabhar",
- "Neutral": "Neodrach"
+ "Neutral": "Neodrach",
+ "Alles zeigen": "Taispeáin gach rud",
+ "Anzahl der Bänder": "Líon na mbandaí",
+ "Bänder: {0}": "Bandaí: {0}",
+ "Frequenzen": "Minicíochtaí",
+ "Hauptfenster": "Príomhfhuinneog",
+ "Herkunft und Kennung der CD": "Bunús agus aitheantas an CD",
+ "Holt alle eingeklappten Teile zurück.": "Tugann sé gach cuid fhillte ar ais.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Filleann sé ealaíontóirí, clúdach, méadar agus cothromóir. Fanann na halbaim lena rianta.",
+ "Kompakt": "Dlúth",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Lár gach banda i heirts, ó 20 go 20 000. Fágann réimse folamh an banda ar lár.",
+ "Nur das Nötigste": "An riachtanas amháin",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ní imíonn an rud a dhíthiceálann tú anseo ach ó na fuinneoga. Feiceann tú ealaíontóir, albam, teideal, seinm, rabhaidh agus earráidí i gcónaí.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Is tapa beagán bandaí a shocrú, tá go leor níos cruinne. Fanann an fhuaim a shocraigh tú chomh cosúil agus is féidir.",
+ "Wiederholen": "Athdhéan"
 }

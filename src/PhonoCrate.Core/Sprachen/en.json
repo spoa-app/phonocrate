@@ -1292,5 +1292,19 @@
  "Bass anheben": "Boost bass",
  "Höhen anheben": "Boost treble",
  "Sprache und Hörbuch": "Speech and audiobook",
- "Neutral": "Neutral"
+ "Neutral": "Neutral",
+ "Alles zeigen": "Show everything",
+ "Anzahl der Bänder": "Number of bands",
+ "Bänder: {0}": "Bands: {0}",
+ "Frequenzen": "Frequencies",
+ "Hauptfenster": "Main window",
+ "Herkunft und Kennung der CD": "Origin and ID of the CD",
+ "Holt alle eingeklappten Teile zurück.": "Brings back all collapsed parts.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Collapses artists, cover, meter and equalizer. What remains are the albums with their tracks.",
+ "Kompakt": "Compact",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Center of each band in hertz, from 20 to 20,000. An empty field leaves the band out.",
+ "Nur das Nötigste": "Only the essentials",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "What you untick here only disappears from the windows. You always see artist, album, title, play, warnings and errors.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "A few bands are quick to set, many are more precise. The sound you set stays as close as possible.",
+ "Wiederholen": "Repeat"
 }

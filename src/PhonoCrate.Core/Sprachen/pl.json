@@ -1292,5 +1292,19 @@
  "Bass anheben": "Wzmocnij basy",
  "Höhen anheben": "Wzmocnij wysokie tony",
  "Sprache und Hörbuch": "Mowa i audiobook",
- "Neutral": "Neutralny"
+ "Neutral": "Neutralny",
+ "Alles zeigen": "Pokaż wszystko",
+ "Anzahl der Bänder": "Liczba pasm",
+ "Bänder: {0}": "Pasma: {0}",
+ "Frequenzen": "Częstotliwości",
+ "Hauptfenster": "Okno główne",
+ "Herkunft und Kennung der CD": "Pochodzenie i identyfikator płyty",
+ "Holt alle eingeklappten Teile zurück.": "Przywraca wszystkie zwinięte części.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Zwija wykonawców, okładkę, wskaźnik i korektor. Zostają albumy z utworami.",
+ "Kompakt": "Kompaktowo",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Środek każdego pasma w hercach, od 20 do 20 000. Puste pole pomija pasmo.",
+ "Nur das Nötigste": "Tylko najpotrzebniejsze",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "To, co tu odznaczysz, znika tylko z okien. Wykonawcę, album, tytuł, odtwarzanie, ostrzeżenia i błędy widzisz zawsze.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Mało pasm ustawia się szybko, dużo działa dokładniej. Ustawione brzmienie pozostaje możliwie takie samo.",
+ "Wiederholen": "Powtarzanie"
 }

@@ -1292,5 +1292,19 @@
  "Bass anheben": "Auka bassa",
  "Höhen anheben": "Auka hátóna",
  "Sprache und Hörbuch": "Tal og hljóðbók",
- "Neutral": "Hlutlaust"
+ "Neutral": "Hlutlaust",
+ "Alles zeigen": "Sýna allt",
+ "Anzahl der Bänder": "Fjöldi tíðnisviða",
+ "Bänder: {0}": "Tíðnisvið: {0}",
+ "Frequenzen": "Tíðnir",
+ "Hauptfenster": "Aðalgluggi",
+ "Herkunft und Kennung der CD": "Uppruni og auðkenni disksins",
+ "Holt alle eingeklappten Teile zurück.": "Sækir alla samanbrotna hluta aftur.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Fellir saman flytjendur, umslag, mæli og tónjafnara. Eftir standa plöturnar með lögunum sínum.",
+ "Kompakt": "Þétt",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Miðja hvers tíðnisviðs í hertzum, frá 20 til 20 000. Auður reitur sleppir sviðinu.",
+ "Nur das Nötigste": "Aðeins það nauðsynlegasta",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Það sem þú tekur hakið af hér hverfur aðeins úr gluggunum. Flytjanda, plötu, titil, spilun, viðvaranir og villur sérðu alltaf.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Fá svið er fljótlegt að stilla, mörg virka nákvæmar. Stillti hljómurinn helst eins líkur og hægt er.",
+ "Wiederholen": "Endurtaka"
 }

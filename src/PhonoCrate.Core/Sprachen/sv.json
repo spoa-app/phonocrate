@@ -1292,5 +1292,19 @@
  "Bass anheben": "Höj basen",
  "Höhen anheben": "Höj diskanten",
  "Sprache und Hörbuch": "Tal och ljudbok",
- "Neutral": "Neutral"
+ "Neutral": "Neutral",
+ "Alles zeigen": "Visa allt",
+ "Anzahl der Bänder": "Antal band",
+ "Bänder: {0}": "Band: {0}",
+ "Frequenzen": "Frekvenser",
+ "Hauptfenster": "Huvudfönster",
+ "Herkunft und Kennung der CD": "Cd:ns ursprung och kännetecken",
+ "Holt alle eingeklappten Teile zurück.": "Tar tillbaka alla hopfällda delar.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Fäller ihop artister, omslag, visning och equalizer. Kvar blir albumen med sina låtar.",
+ "Kompakt": "Kompakt",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Mitten av varje band i hertz, från 20 till 20 000. Ett tomt fält utelämnar bandet.",
+ "Nur das Nötigste": "Bara det nödvändigaste",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Det du väljer bort här försvinner bara från fönstren. Artist, album, titel, uppspelning, varningar och fel ser du alltid.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Få band är snabba att ställa in, många verkar noggrannare. Den inställda klangen förblir så lik som möjligt.",
+ "Wiederholen": "Upprepa"
 }

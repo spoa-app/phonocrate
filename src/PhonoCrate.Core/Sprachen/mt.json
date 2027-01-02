@@ -1292,5 +1292,19 @@
  "Bass anheben": "Għolli l-baxx",
  "Höhen anheben": "Għolli t-trebbli",
  "Sprache und Hörbuch": "Diskors u awdjoktieb",
- "Neutral": "Newtrali"
+ "Neutral": "Newtrali",
+ "Alles zeigen": "Uri kollox",
+ "Anzahl der Bänder": "Numru ta’ meded",
+ "Bänder: {0}": "Meded: {0}",
+ "Frequenzen": "Frekwenzi",
+ "Hauptfenster": "Tieqa ewlenija",
+ "Herkunft und Kennung der CD": "Oriġini u identifikatur tas-CD",
+ "Holt alle eingeklappten Teile zurück.": "Iġib lura l-partijiet kollha mitwija.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "Jitwi l-artisti, il-qoxra, l-indikatur u l-ekwalizzatur. Jibqgħu l-albums bit-traċċi tagħhom.",
+ "Kompakt": "Kompatt",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "Nofs kull medda f’hertz, minn 20 sa 20 000. Kaxxa vojta tħalli l-medda barra.",
+ "Nur das Nötigste": "L-essenzjali biss",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Dak li tneħħi minn hawn jisparixxi biss mit-twieqi. L-artist, l-album, it-titlu, id-daqq, it-twissijiet u l-iżbalji tarahom dejjem.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Ftit meded jiġu ssettjati malajr, ħafna jaħdmu b’aktar preċiżjoni. Il-ħoss issettjat jibqa’ kemm jista’ jkun l-istess.",
+ "Wiederholen": "Irrepeti"
 }

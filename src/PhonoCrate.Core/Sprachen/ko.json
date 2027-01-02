@@ -1292,5 +1292,19 @@
  "Bass anheben": "저음 강조",
  "Höhen anheben": "고음 강조",
  "Sprache und Hörbuch": "음성과 오디오북",
- "Neutral": "중립"
+ "Neutral": "중립",
+ "Alles zeigen": "모두 표시",
+ "Anzahl der Bänder": "밴드 수",
+ "Bänder: {0}": "밴드: {0}",
+ "Frequenzen": "주파수",
+ "Hauptfenster": "기본 창",
+ "Herkunft und Kennung der CD": "CD의 출처와 식별 정보",
+ "Holt alle eingeklappten Teile zurück.": "접힌 부분을 모두 되돌립니다.",
+ "Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.": "아티스트, 커버, 미터, 이퀄라이저를 접습니다. 앨범과 그 곡만 남습니다.",
+ "Kompakt": "간단히",
+ "Mitte jedes Bandes in Hertz, von 20 bis 20 000. Ein leeres Feld lässt das Band weg.": "각 밴드의 중심(헤르츠, 20~20 000). 빈칸으로 두면 그 밴드를 뺍니다.",
+ "Nur das Nötigste": "꼭 필요한 것만",
+ "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "여기서 선택을 해제하면 창에서만 사라집니다. 아티스트, 앨범, 제목, 재생, 경고, 오류는 항상 보입니다.",
+ "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "밴드가 적으면 빨리 조정되고, 많으면 더 세밀합니다. 조정한 소리는 가능한 한 그대로 유지됩니다.",
+ "Wiederholen": "반복"
 }
