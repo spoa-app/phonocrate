@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Künschtlername für Sampler",
  "so in den Einstellungen": "so i de Iistellige",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Staht bimene Album „Various“, „VA“, „Diverse“ oder öppis Ähnlichs als Künschtler, überchunnt’s bim Spichere de Name us em Fäld. D Künschtler vo de einzelne Titel bliibed. Albe, wo scho i de Sammlig sind, findsch under „Schriibwiise“.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Hiiwiisfänschter, wänn e Disc nöd läsbar isch"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Hiiwiisfänschter, wänn e Disc nöd läsbar isch",
+ "Gelesen von": "Gläse vo",
+ "Bei mehreren Sprechern mit Komma trennen": "Mehreri Sprächer mit Komma tränne",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "Im Cover Art Archive und bi Google Bilder, oder es kopierts Bild iifüege",
+ "Sprecher eines Hörbuchs, sonst leer": "Sprächer vomene Hörbuech, susch läär",
+ "Eigene Angaben": "Eigeni Aagabe",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Bi so wenig Titel isch d Kännig nöd eidüütig. Under „Edition“ staht, was chönnt passe, oder gib Künschtler und Album ii.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz hät vorher nöd gantwortet. Villicht isch dini CD scho det.",
+ "Noch einmal nachsehen": "Namal luege",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz kännt die CD scho: {0} – {1}. Du findsch si im Hauptfänschter under „Edition“.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz kännt die CD nonig.",
+ "Treffer wieder zeigen": "Träffer wider zeige",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Wänn en Träffer uswählsch, ersetzt er dini Iigabe. Under „Eigeni Aagabe“ holsch si zrugg.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Bild dahii zieh oder mit Ctrl+V iifüege",
+ "Bild hier ablegen": "Bild da loslah"
 }

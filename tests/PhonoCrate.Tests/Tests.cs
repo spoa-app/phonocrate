@@ -458,6 +458,18 @@ public class OnlineTests
         Assert.Equal(["Band - Eins", "Gast - Zwei", "Band - Drei", "Band - Titel 04"], a.Tracks.Select(t => $"{t.Artist} - {t.Title}"));
     }
 
+    /// <summary>Bei einer CD mit einem Titel besagt die Kennung nur, wie lang sie ist. Das reicht nicht, um sie zu speichern.</summary>
+    [Theory]
+    [InlineData(1, Match.None), InlineData(3, Match.None), InlineData(4, Match.LengthsFit)]
+    public async Task GnuDbIstBeiWenigenTitelnNurEinVorschlag(int count, Match match)
+    {
+        var toc = new Toc([.. Demo.Toc.Tracks.Take(count)], count < Demo.Toc.Tracks.Count ? Demo.Toc.Tracks[count].Offset : Demo.Toc.LeadOut);
+        var fake = new Fake(r => (HttpStatusCode.OK, Encoding.UTF8.GetBytes(r.RequestUri!.AbsolutePath.StartsWith("/ws/2") ? "{\"releases\":[]}"
+            : r.RequestUri.Query.Contains("query") ? $"200 rock {toc.FreedbId} Band / Platte\r\n" : $"210 rock {toc.FreedbId} ok\r\nDISCID={toc.FreedbId}\r\nDTITLE=Band / Platte\r\nTTITLE0=Eins\r\n.\r\n")));
+        var found = await Online(fake, new Settings { UseGnuDb = true, ContactEmail = "test@example.com" }).FindAlbumsAsync(toc, new List<string>());
+        Assert.Equal((match, match == Match.LengthsFit), (Assert.Single(found).Match, OnlineData.IsCertain(found)));
+    }
+
     [Theory]
     [InlineData("Hoch wie nie - CD 1", "Hoch wie nie", 1, 2)]
     [InlineData("Hoch wie nie (Disc 2)", "Hoch wie nie", 2, 2)]

@@ -13,7 +13,8 @@ public sealed class SubmitWindow : Window
     private readonly SelectableTextBlock _state = new() { TextWrapping = TextWrapping.Wrap };
 
     /// <param name="open">Öffnet eine Seite oder Datei im Browser.</param>
-    public SubmitWindow(AlbumInfo album, Toc toc, string barcode, Func<string, Task> open)
+    /// <param name="again">MusicBrainz hat vorhin nicht geantwortet. Fragt dort noch einmal nach.</param>
+    public SubmitWindow(AlbumInfo album, Toc toc, string barcode, Func<string, Task> open, Func<Task<(AlbumInfo? Known, string Problem)>>? again = null)
     {
         Title = T("Bei MusicBrainz eintragen");
         (Width, MinWidth, MinHeight) = (600, 440, 300);
@@ -48,10 +49,31 @@ public sealed class SubmitWindow : Window
         var add = new Button { Content = T("Neues Album eintragen") };
         var close = new Button { Content = T("Schließen"), IsCancel = true };
         var complete = Submission.IsComplete(album);
-        void Lock() => (look.IsEnabled, add.IsEnabled) = (sure.IsChecked == true, sure.IsChecked == true && complete);
+        var unknown = again == null;
+        // Neu anlegen geht erst, wenn feststeht, dass die CD dort fehlt. Sonst stünde sie vielleicht doppelt da.
+        void Lock() => (look.IsEnabled, add.IsEnabled) = (sure.IsChecked == true, sure.IsChecked == true && complete && unknown);
+        var retry = new Button { Content = T("Noch einmal nachsehen"), IsVisible = again != null };
         sure.IsCheckedChanged += (_, _) => Lock();
         Lock();
         if (!complete) _state.Text = T("Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.");
+        if (again != null) _state.Text = T("MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.");
+        retry.Click += async (_, _) =>
+        {
+            (retry.IsEnabled, _state.Text) = (false, T("Suche im Internet, das dauert ein paar Sekunden …"));
+            var (known, problem) = await again!();
+            retry.IsEnabled = true;
+            if (problem != "") { _state.Text = problem; return; }
+            retry.IsVisible = false;
+            if (known != null)
+            {
+                _state.Text = T($"MusicBrainz kennt diese CD schon: {known.Artist} – {known.Title}. Du findest sie im Hauptfenster unter „Edition“.");
+                (sure.IsEnabled, look.IsEnabled, add.IsEnabled) = (false, false, false);
+                return;
+            }
+            unknown = true;
+            _state.Text = T("MusicBrainz kennt diese CD noch nicht.") + (complete ? "" : " " + T("Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein."));
+            Lock();
+        };
         Zugang.Meldung(_state);
 
         async Task Go(Func<Task<string>> target)
@@ -79,7 +101,7 @@ public sealed class SubmitWindow : Window
                     rules,
                     Say(T("Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.")),
                     sure, _state,
-                    new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { look, add, close } },
+                    new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { retry, look, add, close } },
                 },
             },
         };

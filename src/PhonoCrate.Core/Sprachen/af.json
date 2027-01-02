@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Kunstenaarnaam vir versamelalbums",
  "so in den Einstellungen": "so in die instellings",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "As ’n album “Various”, “VA”, “Diverse” of iets soortgelyks as kunstenaar het, kry dit by die stoor die naam uit die veld. Die kunstenaars van die enkele snitte bly. Albums wat reeds in die versameling is, vind jy onder “Spelwyses”.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Hinweisvenster as ’n skyf nie leesbaar is nie"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Hinweisvenster as ’n skyf nie leesbaar is nie",
+ "Gelesen von": "Gelees deur",
+ "Bei mehreren Sprechern mit Komma trennen": "Skei verskeie voorlesers met kommas",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "In die Cover Art Archive en Google Beelde, of plak ’n gekopieerde prent",
+ "Sprecher eines Hörbuchs, sonst leer": "Voorleser van ’n oudioboek, anders leeg",
+ "Eigene Angaben": "Eie gegewens",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Met so min snitte is die kenmerk nie eenduidig nie. Onder “Uitgawe” staan moontlike treffers, of voer kunstenaar en album in.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz het vroeër nie geantwoord nie. Dalk is jou CD reeds daar.",
+ "Noch einmal nachsehen": "Kyk weer",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz ken reeds hierdie CD: {0} – {1}. Jy vind dit in die hoofvenster onder “Uitgawe”.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz ken nog nie hierdie CD nie.",
+ "Treffer wieder zeigen": "Wys treffers weer",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "As jy ’n treffer kies, vervang dit jou inskrywings. Onder “Eie gegewens” kry jy dit terug.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Sleep ’n prent hierheen of plak met Ctrl+V",
+ "Bild hier ablegen": "Los prent hier"
 }

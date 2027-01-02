@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Jméno interpreta pro kompilace",
  "so in den Einstellungen": "tak je to v nastavení",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Je-li u alba jako interpret „Various“, „VA“, „Diverse“ nebo něco podobného, dostane při uložení jméno z pole. Interpreti jednotlivých skladeb zůstanou. Alba, která už ve sbírce jsou, najdeš pod „Způsoby psaní“.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Okno s upozorněním, když disk nelze přečíst"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Okno s upozorněním, když disk nelze přečíst",
+ "Gelesen von": "Čte",
+ "Bei mehreren Sprechern mit Komma trennen": "Více vypravěčů odděl čárkou",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "V Cover Art Archive a Obrázcích Google, nebo vlož zkopírovaný obrázek",
+ "Sprecher eines Hörbuchs, sonst leer": "Vypravěč audioknihy, jinak prázdné",
+ "Eigene Angaben": "Vlastní údaje",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Při tak málo skladbách není kód jednoznačný. Pod „Vydání“ jsou možné nálezy, nebo zadej interpreta a album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz předtím neodpověděl. Možná tam tvé CD už je.",
+ "Noch einmal nachsehen": "Podívat se znovu",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz už toto CD zná: {0} – {1}. Najdeš ho v hlavním okně pod „Vydání“.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz toto CD ještě nezná.",
+ "Treffer wieder zeigen": "Znovu zobrazit nálezy",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Když vybereš nález, nahradí tvé údaje. Pod „Vlastní údaje“ je získáš zpět.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Přetáhni sem obrázek nebo ho vlož pomocí Ctrl+V",
+ "Bild hier ablegen": "Obrázek pusť sem"
 }

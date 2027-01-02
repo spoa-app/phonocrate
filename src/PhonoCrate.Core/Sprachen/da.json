@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Kunstnernavn til opsamlingsalbum",
  "so in den Einstellungen": "sådan i indstillingerne",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Står der „Various“, „VA“, „Diverse“ eller lignende som kunstner på et album, får det navnet fra feltet, når det gemmes. Kunstnerne på de enkelte numre bliver. Album, der allerede er i samlingen, finder du under „Stavemåder“.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Vis et vindue, når en disk ikke kan læses"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Vis et vindue, når en disk ikke kan læses",
+ "Gelesen von": "Læst af",
+ "Bei mehreren Sprechern mit Komma trennen": "Adskil flere oplæsere med komma",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "I Cover Art Archive og Google Billeder, eller indsæt et kopieret billede",
+ "Sprecher eines Hörbuchs, sonst leer": "Oplæser af en lydbog, ellers tom",
+ "Eigene Angaben": "Egne oplysninger",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Med så få numre er koden ikke entydig. Under „Udgave“ står mulige fund, eller indtast kunstner og album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz svarede ikke før. Måske findes din CD der allerede.",
+ "Noch einmal nachsehen": "Se efter igen",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz kender allerede denne CD: {0} – {1}. Du finder den i hovedvinduet under „Udgave“.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz kender ikke denne CD endnu.",
+ "Treffer wieder zeigen": "Vis fund igen",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Vælger du et fund, erstatter det dine indtastninger. Under „Egne oplysninger“ får du dem tilbage.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Træk et billede hertil, eller indsæt med Ctrl+V",
+ "Bild hier ablegen": "Slip billedet her"
 }

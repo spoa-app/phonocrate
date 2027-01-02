@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Numele artistului pentru compilații",
  "so in den Einstellungen": "așa în setări",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Dacă artistul unui album este „Various”, „VA”, „Diverse” sau ceva asemănător, la salvare primește numele din câmp. Artiștii pieselor rămân. Albumele aflate deja în colecție le găsești la „Scrieri”.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Fereastră de avertizare când un disc nu poate fi citit"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Fereastră de avertizare când un disc nu poate fi citit",
+ "Gelesen von": "Citit de",
+ "Bei mehreren Sprechern mit Komma trennen": "Separă mai mulți naratori prin virgulă",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "În Cover Art Archive și Google Imagini, sau lipește o imagine copiată",
+ "Sprecher eines Hörbuchs, sonst leer": "Naratorul unei cărți audio, altfel gol",
+ "Eigene Angaben": "Date proprii",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Cu atât de puține piese identificatorul nu este unic. La „Ediție” sunt rezultate posibile, sau scrie artistul și albumul.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz nu a răspuns mai devreme. Poate CD-ul tău este deja acolo.",
+ "Noch einmal nachsehen": "Verifică din nou",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz cunoaște deja acest CD: {0} – {1}. Îl găsești în fereastra principală la „Ediție”.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz nu cunoaște încă acest CD.",
+ "Treffer wieder zeigen": "Arată din nou rezultatele",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Dacă alegi un rezultat, acesta înlocuiește ce ai scris. La „Date proprii” recuperezi totul.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Trage o imagine aici sau lipește cu Ctrl+V",
+ "Bild hier ablegen": "Lasă imaginea aici"
 }

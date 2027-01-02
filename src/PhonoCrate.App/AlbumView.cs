@@ -322,7 +322,8 @@ public sealed class AlbumView : DockPanel
         var a = item.Album;
         _cover.Show(discs.FirstOrDefault(i => i.HasCover == true) ?? item);
         _title.Text = a.Title;
-        _artist.Text = $"{a.Artist}{(a.Year != "" ? $" ({a.Year})" : "")}{CollectionWindow.DiscText(discs)}";
+        _artist.Text = $"{a.Artist}{(a.Year != "" ? $" ({a.Year})" : "")}{CollectionWindow.DiscText(discs)}"
+            + (_model.Settings.Shows("col.narrator") && string.Join(", ", discs.Select(i => i.Album.Narrator).OfType<string>().Distinct()) is { Length: > 0 } reader ? $"\n{T("Gelesen von")}: {reader}" : "");
         _genres.Children.Clear();
         foreach (var g in discs.SelectMany(i => Areas.Genres(i.Album.Genre)).Distinct(StringComparer.CurrentCultureIgnoreCase)) _genres.Children.Add(GenreTags.Link(g, () => PickGenre?.Invoke(g)));
         FitGenres();

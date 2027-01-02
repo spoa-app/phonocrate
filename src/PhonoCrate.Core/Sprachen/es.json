@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Nombre de artista para recopilatorios",
  "so in den Einstellungen": "así en los ajustes",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Si el artista de un álbum es «Various», «VA», «Diverse» o algo parecido, al guardarlo recibe el nombre del campo. Los artistas de cada pista se mantienen. Los álbumes que ya están en la colección los encuentras en «Grafías».",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Ventana de aviso si un disco no se puede leer"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Ventana de aviso si un disco no se puede leer",
+ "Gelesen von": "Leído por",
+ "Bei mehreren Sprechern mit Komma trennen": "Separa varios narradores con comas",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "En Cover Art Archive y Google Imágenes, o pega una imagen copiada",
+ "Sprecher eines Hörbuchs, sonst leer": "Narrador de un audiolibro, si no vacío",
+ "Eigene Angaben": "Datos propios",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Con tan pocas pistas el identificador no es único. En «Edición» hay posibles resultados, o escribe artista y álbum.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz no respondió antes. Quizá tu CD ya esté allí.",
+ "Noch einmal nachsehen": "Mirar otra vez",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz ya conoce este CD: {0} – {1}. Lo encuentras en la ventana principal, en «Edición».",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz aún no conoce este CD.",
+ "Treffer wieder zeigen": "Mostrar de nuevo los resultados",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Si eliges un resultado, sustituye lo que escribiste. En «Datos propios» lo recuperas.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Arrastra una imagen aquí o pégala con Ctrl+V",
+ "Bild hier ablegen": "Suelta la imagen aquí"
 }

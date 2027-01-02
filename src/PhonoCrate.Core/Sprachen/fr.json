@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Nom d’artiste pour les compilations",
  "so in den Einstellungen": "comme dans les réglages",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Si l’artiste d’un album est « Various », « VA », « Diverse » ou semblable, l’album reçoit le nom du champ à l’enregistrement. Les artistes de chaque titre restent. Tu trouves les albums déjà dans la collection sous « Orthographes ».",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Fenêtre d’avis si un disque est illisible"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Fenêtre d’avis si un disque est illisible",
+ "Gelesen von": "Lu par",
+ "Bei mehreren Sprechern mit Komma trennen": "Sépare plusieurs narrateurs par des virgules",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "Dans Cover Art Archive et Google Images, ou colle une image copiée",
+ "Sprecher eines Hörbuchs, sonst leer": "Narrateur d’un livre audio, sinon vide",
+ "Eigene Angaben": "Mes propres données",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Avec si peu de titres, l’identifiant n’est pas unique. Des résultats possibles sont sous « Édition », ou saisis l’artiste et l’album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz n’a pas répondu tout à l’heure. Ton CD y est peut-être déjà.",
+ "Noch einmal nachsehen": "Vérifier à nouveau",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz connaît déjà ce CD : {0} – {1}. Tu le trouves dans la fenêtre principale sous « Édition ».",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz ne connaît pas encore ce CD.",
+ "Treffer wieder zeigen": "Réafficher les résultats",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Si tu choisis un résultat, il remplace ta saisie. Sous « Mes propres données », tu la retrouves.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Glisse une image ici ou colle-la avec Ctrl+V",
+ "Bild hier ablegen": "Dépose l’image ici"
 }

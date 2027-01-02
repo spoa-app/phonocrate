@@ -51,12 +51,19 @@
 
     <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="0,0,0,12" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
       <StackPanel x:Name="CoverPart" Spacing="8" Margin="0,0,16,0" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
-        <Border Width="180" Height="180" CornerRadius="4" ClipToBounds="True" Background="#207F7F7F">
+        <Border x:Name="CoverPlace" Width="180" Height="180" CornerRadius="4" ClipToBounds="True" Background="#207F7F7F">
           <Panel>
-            <TextBlock Text="{d:T 'Kein Cover'}" Classes="hint" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding NoCover}" />
+            <StackPanel Spacing="8" Margin="12" VerticalAlignment="Center" IsVisible="{Binding NoCover}">
+              <TextBlock Text="{d:T 'Kein Cover'}" Classes="hint" HorizontalAlignment="Center" />
+              <TextBlock Text="{d:T 'Bild hierher ziehen oder mit Strg+V einfügen'}" Classes="hint" TextWrapping="Wrap" TextAlignment="Center" IsVisible="{Binding HasDisc}" />
+            </StackPanel>
             <Image AutomationProperties.Name="Cover" Source="{Binding CoverImage}" Stretch="Uniform" />
+            <Border x:Name="CoverHere" IsVisible="False" IsHitTestVisible="False" BorderThickness="3" CornerRadius="4" BorderBrush="{DynamicResource SystemControlHighlightAccentBrush}" Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+              <TextBlock Text="{d:T 'Bild hier ablegen'}" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12" />
+            </Border>
           </Panel>
         </Border>
+        <Button Content="{d:T 'Cover suchen'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="SearchCover" IsEnabled="{Binding HasDisc}" ToolTip.Tip="{d:T 'Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen'}" />
         <Button Content="{d:T 'Eigenes Cover wählen'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="ChooseCover" IsEnabled="{Binding HasDisc}" />
         <Button Content="{d:T 'Kopie prüfen'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="CheckStored" IsVisible="{Binding IsStored}" IsEnabled="{Binding HasDisc}"
                 ToolTip.Tip="{d:T 'Vergleicht die FLAC-Dateien mit den Kopien anderer Leute'}" />
@@ -82,13 +89,18 @@
       </Grid>
       </Panel>
       <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" IsEnabled="{Binding HasView}">
-        <TextBlock Grid.Row="1" Text="{d:T 'Edition'}" Classes="label" IsVisible="{Binding HasChoice}" />
-        <ComboBox IsEnabled="{Binding HasDisc}" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" AutomationProperties.Name="{d:T 'Edition'}" HorizontalAlignment="Stretch" ItemsSource="{Binding Albums}"
-                  SelectedItem="{Binding SelectedAlbum}" IsVisible="{Binding HasChoice}">
+        <TextBlock Grid.Row="1" Text="{d:T 'Edition'}" Classes="label" IsVisible="{Binding EditionShown}" />
+        <!-- Der Knopf steht an derselben Stelle, damit beim Tippen nichts verrutscht. -->
+        <Button x:Name="EditionBack" Grid.Row="1" Grid.Column="1" Content="{d:T 'Treffer wieder zeigen'}" Click="ReopenEdition" IsEnabled="{Binding HasDisc}" IsVisible="{Binding EditionHidden}" />
+        <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Spacing="4" IsVisible="{Binding EditionShown}">
+        <ComboBox x:Name="EditionBox" IsEnabled="{Binding HasDisc}" AutomationProperties.Name="{d:T 'Edition'}" HorizontalAlignment="Stretch" ItemsSource="{Binding Albums}"
+                  SelectedItem="{Binding SelectedAlbum}">
           <ComboBox.ItemTemplate>
             <DataTemplate x:DataType="c:AlbumInfo"><TextBlock Text="{Binding Description}" TextTrimming="CharacterEllipsis" /></DataTemplate>
           </ComboBox.ItemTemplate>
         </ComboBox>
+        <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Text="{d:T 'Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.'}" Classes="hint" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" IsVisible="{Binding EditionReopened}" />
+        </StackPanel>
         <TextBlock Grid.Row="2" Text="{d:T 'Künstler'}" Classes="label" />
         <StackPanel Grid.Row="2" Grid.Column="1">
           <TextBox IsReadOnly="{Binding IsLocked}" x:Name="ArtistBox" AutomationProperties.Name="{d:T 'Künstler'}" Text="{Binding Artist}" KeyDown="SearchOnEnter" />
@@ -122,6 +134,10 @@
         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="16,0,0,0" IsVisible="{Binding IsClassical}">
           <TextBlock Text="{d:T 'Komponist'}" VerticalAlignment="Center" />
           <TextBox IsReadOnly="{Binding IsLocked}" Grid.Column="1" AutomationProperties.Name="{d:T 'Komponist'}" Text="{Binding Composer}" />
+        </Grid>
+        <Grid x:Name="NarratorPart" ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="16,0,0,0">
+          <TextBlock Text="{d:T 'Gelesen von'}" VerticalAlignment="Center" IsVisible="{Binding IsAudiobook}" />
+          <TextBox IsReadOnly="{Binding IsLocked}" Grid.Column="1" AutomationProperties.Name="{d:T 'Gelesen von'}" Text="{Binding Narrator}" IsVisible="{Binding IsAudiobook}" ToolTip.Tip="{d:T 'Bei mehreren Sprechern mit Komma trennen'}" />
         </Grid>
         </Panel>
       </Grid>

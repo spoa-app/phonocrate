@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Kënschtlernumm fir Compilatiounen",
  "so in den Einstellungen": "esou an den Astellungen",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Steet bei engem Album „Various“, „VA“, „Diverse“ oder eppes Ähnleches als Kënschtler, kritt en beim Späicheren den Numm aus dem Feld. D’Kënschtler vun den eenzelen Titele bleiwen. Albumen, déi schonn an der Sammlung sinn, fënns du ënner „Schreifweisen“.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Hiweisfënster, wann eng Disc net liesbar ass"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Hiweisfënster, wann eng Disc net liesbar ass",
+ "Gelesen von": "Gelies vun",
+ "Bei mehreren Sprechern mit Komma trennen": "Méi Spriecher mat Komma trennen",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "Am Cover Art Archive a bei Google Biller, oder e kopéiert Bild afügen",
+ "Sprecher eines Hörbuchs, sonst leer": "Spriecher vun engem Hörbuch, soss eidel",
+ "Eigene Angaben": "Eegen Informatiounen",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Bei sou wéinege Titelen ass d’Kennung net eendeiteg. Ënner „Editioun“ stinn méiglech Treffer, oder gëff Kënschtler an Album an.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz huet virdrun net geäntwert. Vläicht steet deng CD schonn do.",
+ "Noch einmal nachsehen": "Nach eng Kéier kucken",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz kennt dës CD schonn: {0} – {1}. Du fënns se an der Haaptfënster ënner „Editioun“.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz kennt dës CD nach net.",
+ "Treffer wieder zeigen": "Treffer nees weisen",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Wanns du en Treffer wiels, ersetzt en deng Aginn. Ënner „Eegen Informatiounen“ kriss du se zréck.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Bild heihin zéien oder mat Ctrl+V afügen",
+ "Bild hier ablegen": "Bild hei lassloossen"
 }

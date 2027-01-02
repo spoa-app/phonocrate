@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Nom d’artista per als recopilatoris",
  "so in den Einstellungen": "així a la configuració",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Si l’artista d’un àlbum és «Various», «VA», «Diverse» o semblant, en desar-lo rep el nom del camp. Els artistes de cada pista es mantenen. Els àlbums que ja són a la col·lecció els trobes a «Grafies».",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Finestra d’avís si un disc no es pot llegir"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Finestra d’avís si un disc no es pot llegir",
+ "Gelesen von": "Llegit per",
+ "Bei mehreren Sprechern mit Komma trennen": "Separa diversos narradors amb comes",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "Al Cover Art Archive i a Google Imatges, o enganxa una imatge copiada",
+ "Sprecher eines Hörbuchs, sonst leer": "Narrador d’un audiollibre, si no buit",
+ "Eigene Angaben": "Dades pròpies",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Amb tan poques pistes l’identificador no és únic. A «Edició» hi ha possibles resultats, o escriu l’artista i l’àlbum.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz no ha respost abans. Potser el teu CD ja hi és.",
+ "Noch einmal nachsehen": "Torna-ho a mirar",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz ja coneix aquest CD: {0} – {1}. El trobaràs a la finestra principal, a «Edició».",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz encara no coneix aquest CD.",
+ "Treffer wieder zeigen": "Torna a mostrar els resultats",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Si tries un resultat, substitueix el que has escrit. A «Dades pròpies» ho recuperes.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Arrossega una imatge aquí o enganxa-la amb Ctrl+V",
+ "Bild hier ablegen": "Deixa la imatge aquí"
 }

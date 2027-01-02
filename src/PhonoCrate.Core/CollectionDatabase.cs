@@ -137,7 +137,7 @@ public sealed class CollectionDatabase : IDisposable
                     var info = a.Tracks.FirstOrDefault(x => x.Number == t.Number);
                     var artist = info?.Artist is { Length: > 0 } own ? own : a.Artist;
                     using var c = Command("INSERT INTO titel VALUES ($p, $n, $t, $k, $s, $x)", ("$p", i.RecordPath), ("$n", t.Number), ("$t", info?.Title ?? ""), ("$k", artist),
-                        ("$s", (int)toc.LengthOf(t).TotalSeconds), ("$x", Fold($"{info?.Title}\n{artist}\n{a.Artist}\n{a.Title}\n{a.Genre}\n{a.Year}")));
+                        ("$s", (int)toc.LengthOf(t).TotalSeconds), ("$x", Fold($"{info?.Title}\n{artist}\n{a.Artist}\n{a.Title}\n{a.Genre}\n{a.Year}\n{a.Narrator}")));
                     c.ExecuteNonQuery();
                 }
             }

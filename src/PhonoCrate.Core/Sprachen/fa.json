@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "نام هنرمند برای آلبوم‌های گلچین",
  "so in den Einstellungen": "مطابق تنظیمات",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "اگر هنرمند آلبوم «Various»، «VA»، «Diverse» یا مانند آن باشد، آلبوم هنگام ذخیره نام این کادر را می‌گیرد. هنرمندان تک‌تک قطعه‌ها می‌مانند. آلبوم‌هایی را که از قبل در مجموعه هستند در «شکل‌های نوشتن» پیدا می‌کنید.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "پنجرهٔ اعلان وقتی دیسک خوانده نمی‌شود"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "پنجرهٔ اعلان وقتی دیسک خوانده نمی‌شود",
+ "Gelesen von": "با صدای",
+ "Bei mehreren Sprechern mit Komma trennen": "چند گوینده را با ویرگول جدا کنید",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "در Cover Art Archive و تصاویر Google، یا تصویر کپی‌شده را بچسبانید",
+ "Sprecher eines Hörbuchs, sonst leer": "گویندهٔ کتاب صوتی، وگرنه خالی",
+ "Eigene Angaben": "اطلاعات خودم",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "با این تعداد کم قطعه، شناسه یکتا نیست. زیر «انتشار» نتایج احتمالی هست، یا هنرمند و آلبوم را وارد کنید.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz پیش‌تر پاسخ نداد. شاید سی‌دی شما آنجا باشد.",
+ "Noch einmal nachsehen": "بررسی دوباره",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz این سی‌دی را می‌شناسد: {0} – {1}. آن را در پنجرهٔ اصلی زیر «انتشار» می‌یابید.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz هنوز این سی‌دی را نمی‌شناسد.",
+ "Treffer wieder zeigen": "نمایش دوبارهٔ نتایج",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "اگر نتیجه‌ای را انتخاب کنید، جای نوشته‌های شما را می‌گیرد. زیر «اطلاعات خودم» آن‌ها را بازمی‌گردانید.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "تصویر را به اینجا بکشید یا با Ctrl+V بچسبانید",
+ "Bild hier ablegen": "تصویر را اینجا رها کنید"
 }

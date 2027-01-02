@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Artist name for compilations",
  "so in den Einstellungen": "as in the settings",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "If an album’s artist is “Various”, “VA”, “Diverse” or similar, it gets the name from the box when it is saved. The artists of the individual tracks stay. You will find albums already in the collection under “Spellings”.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Show a window when a disc is not readable"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Show a window when a disc is not readable",
+ "Gelesen von": "Read by",
+ "Bei mehreren Sprechern mit Komma trennen": "Separate several narrators with commas",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "In the Cover Art Archive and Google Images, or paste a copied picture",
+ "Sprecher eines Hörbuchs, sonst leer": "Narrator of an audiobook, otherwise empty",
+ "Eigene Angaben": "My own details",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "With so few tracks the identifier is not unique. Possible matches are listed under “Release”, or enter artist and album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz did not answer earlier. Your CD may already be listed there.",
+ "Noch einmal nachsehen": "Check again",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz already knows this CD: {0} – {1}. You will find it in the main window under “Release”.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz does not know this CD yet.",
+ "Treffer wieder zeigen": "Show matches again",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "If you choose a match, it replaces your entries. Under “My own details” you get them back.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Drag a picture here or paste it with Ctrl+V",
+ "Bild hier ablegen": "Drop the picture here"
 }

@@ -6,7 +6,7 @@ namespace PhonoCrate.Core;
 public sealed class EditUndo
 {
     private sealed record Tags(string Title, string[] Performers, string[] AlbumArtists, string Album, uint Year, string[] Genres, string[] Composers, uint Track, uint TrackCount, uint Disc, uint DiscCount,
-        string DiscId, string ReleaseId, string TrackId, Area? Area, IPicture[]? Pictures, TagLib.Id3v2.Frame[]? Frames, byte Version);
+        string DiscId, string ReleaseId, string TrackId, Area? Area, string? Narrator, IPicture[]? Pictures, TagLib.Id3v2.Frame[]? Frames, byte Version);
     private sealed record Old(int Number, string Path, Tags Tags);
 
     private readonly AlbumInfo _album;
@@ -47,7 +47,7 @@ public sealed class EditUndo
         var id3 = file.GetTag(TagTypes.Id3v2) as TagLib.Id3v2.Tag;
         var frames = id3?.GetFrames().Where(f => pictures || f is not TagLib.Id3v2.AttachmentFrame).Select(f => f.Clone()).ToArray();
         var t = file.Tag;
-        return new(t.Title, t.Performers, t.AlbumArtists, t.Album, t.Year, t.Genres, t.Composers, t.Track, t.TrackCount, t.Disc, t.DiscCount, t.MusicBrainzDiscId, t.MusicBrainzReleaseId, t.MusicBrainzTrackId, Tagger.ReadArea(file),
+        return new(t.Title, t.Performers, t.AlbumArtists, t.Album, t.Year, t.Genres, t.Composers, t.Track, t.TrackCount, t.Disc, t.DiscCount, t.MusicBrainzDiscId, t.MusicBrainzReleaseId, t.MusicBrainzTrackId, Tagger.ReadArea(file), Tagger.ReadText(file, PhonoCrate.Core.Narrator.TagName),
             pictures ? [.. t.Pictures.Select(p => new Picture(new ByteVector(p.Data.Data)) { Type = p.Type, MimeType = p.MimeType, Description = p.Description ?? "" })] : null, frames, id3?.Version ?? 3);
     }
 
@@ -74,6 +74,7 @@ public sealed class EditUndo
         (t.Track, t.TrackCount, t.Disc, t.DiscCount) = (old.Track, old.TrackCount, old.Disc, old.DiscCount);
         (t.MusicBrainzDiscId, t.MusicBrainzReleaseId, t.MusicBrainzTrackId) = (old.DiscId, old.ReleaseId, old.TrackId);
         Tagger.WriteArea(file, old.Area);
+        Tagger.WriteText(file, PhonoCrate.Core.Narrator.TagName, old.Narrator ?? "");
         if (old.Pictures != null) t.Pictures = old.Pictures;
         file.Save();
         return true;

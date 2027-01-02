@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Nazwa wykonawcy dla składanek",
  "so in den Einstellungen": "tak w ustawieniach",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Jeśli wykonawcą albumu jest „Various”, „VA”, „Diverse” lub coś podobnego, przy zapisie dostaje on nazwę z pola. Wykonawcy poszczególnych utworów zostają. Albumy, które już są w kolekcji, znajdziesz w „Pisownia”.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Okno z informacją, gdy płyty nie da się odczytać"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Okno z informacją, gdy płyty nie da się odczytać",
+ "Gelesen von": "Czyta",
+ "Bei mehreren Sprechern mit Komma trennen": "Kilku lektorów oddziel przecinkami",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "W Cover Art Archive i Grafice Google albo wklej skopiowany obraz",
+ "Sprecher eines Hörbuchs, sonst leer": "Lektor audiobooka, inaczej puste",
+ "Eigene Angaben": "Własne dane",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Przy tak małej liczbie utworów identyfikator nie jest jednoznaczny. W „Wydanie” są możliwe trafienia, albo wpisz wykonawcę i album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz wcześniej nie odpowiedział. Może twoja płyta już tam jest.",
+ "Noch einmal nachsehen": "Sprawdź ponownie",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz zna już tę płytę: {0} – {1}. Znajdziesz ją w głównym oknie w „Wydanie”.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz nie zna jeszcze tej płyty.",
+ "Treffer wieder zeigen": "Pokaż trafienia ponownie",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Jeśli wybierzesz trafienie, zastąpi ono twoje wpisy. W „Własne dane” je odzyskasz.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Przeciągnij tu obraz albo wklej go za pomocą Ctrl+V",
+ "Bild hier ablegen": "Upuść obraz tutaj"
 }

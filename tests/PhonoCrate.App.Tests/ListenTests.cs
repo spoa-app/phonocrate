@@ -1,4 +1,8 @@
 using Avalonia;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Input.Platform;
+using Avalonia.Platform.Storage;
 using System.Reflection;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -246,6 +250,205 @@ public partial class AccessTests
         model.Change(s => s.ShowDiscProblems = false);
         Cd("aus", true);
         Assert.Empty(Open());
+        main.Close();
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>„Gelesen von“ gibt es nur bei Hörbüchern, und ein zweifelhafter Treffer steht nicht ungefragt in den Feldern.</summary>
+    /// <summary>Bilder aus Browser und Explorer landen auf der Coverfläche, Ordner und Musik weiter im Fenster.</summary>
+    [Fact]
+    public Task SprecherUndCoverZiehen() => _stage.Session.Dispatch(async () =>
+    {
+        var folder = Path.Combine(_stage.Folder, "ziehen");
+        var main = await SecondAsync(new { Language = "de", TargetFolder = folder, PlaySound = false, WatchDrives = false, CompareChecksums = false, DownloadCover = false, AutoStart = false, CheckForUpdates = false });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        var (place, here) = (Inside<Border>(main, "CoverPlace"), Inside<Border>(main, "CoverHere"));
+        var picture = PhonoCrate.Core.Demo.CoverImage();
+        static DataTransfer Html(byte[] picture)
+        {
+            var data = new DataTransfer();
+            data.Add(DataTransferItem.Create(DataFormat.CreateBytesPlatformFormat("HTML Format"), System.Text.Encoding.UTF8.GetBytes($"<a href='x'><img src=\"data:image/jpeg;base64,{Convert.ToBase64String(picture)}\"></a>")));
+            return data;
+        }
+        async Task<DataTransfer> File(string path)
+        {
+            var data = new DataTransfer();
+            data.Add(DataTransferItem.Create(DataFormat.File, Directory.Exists(path) ? (await main.StorageProvider.TryGetFolderFromPathAsync(new Uri(path)))! : (await main.StorageProvider.TryGetFileFromPathAsync(new Uri(path)))!));
+            return data;
+        }
+        Point At() => place.TranslatePoint(new(90, 90), main)!.Value;
+        void Drag(Avalonia.Input.Raw.RawDragEventType type, DataTransfer data) => main.DragDrop(At(), type, data, DragDropEffects.Copy);
+        void Drop(DataTransfer data) { Drag(Avalonia.Input.Raw.RawDragEventType.DragEnter, data); Drag(Avalonia.Input.Raw.RawDragEventType.DragOver, data); Drag(Avalonia.Input.Raw.RawDragEventType.Drop, data); }
+
+        // Ohne CD gibt es nichts, wozu das Bild gehören könnte.
+        Drop(Html(picture));
+        await Task.Delay(50);
+        Assert.Null(model.CoverImage);
+        model.ReadAgain();
+        await Wait(() => model.HasDisc && model.Artist != "");
+        await Task.Delay(50);
+        Assert.Null(model.CoverImage);
+        Shoot(main, "ziehen-leer");
+
+        Drag(Avalonia.Input.Raw.RawDragEventType.DragEnter, Html(picture));
+        Drag(Avalonia.Input.Raw.RawDragEventType.DragOver, Html(picture));
+        Assert.True(here.IsVisible);
+        await Task.Delay(50);
+        Shoot(main, "ziehen-darueber");
+        Drag(Avalonia.Input.Raw.RawDragEventType.DragLeave, Html(picture));
+        Assert.False(here.IsVisible);
+        Drop(Html(picture));
+        await Wait(() => model.CoverImage != null);
+        Assert.False(here.IsVisible);
+
+        Directory.CreateDirectory(folder);
+        var (image, music) = (Path.Combine(folder, "bild.JPG"), Path.Combine(folder, "lied.mp3"));
+        System.IO.File.WriteAllBytes(image, picture);
+        System.IO.File.WriteAllBytes(music, [1, 2, 3]);
+        var before = model.CoverImage;
+        Drop(await File(image));
+        await Wait(() => model.CoverImage != before);
+        // Ordner und Musik gehören nicht zum Cover.
+        before = model.CoverImage;
+        foreach (var other in new[] { folder, music })
+        {
+            model.Status = "";
+            Drag(Avalonia.Input.Raw.RawDragEventType.DragEnter, await File(other));
+            Assert.False(here.IsVisible);
+            Drag(Avalonia.Input.Raw.RawDragEventType.Drop, await File(other));
+            await Wait(() => model.Status == AlbumDrop.Nothing);
+            Assert.Same(before, model.CoverImage);
+        }
+
+        // Strg+V: auch aus einem Textfeld, solange dort kein Text einzufügen ist.
+        var box = Inside<TextBox>(main, "ArtistBox");
+        box.Focus();
+        await main.Clipboard!.SetDataAsync(await File(image));
+        main.KeyPressQwerty(PhysicalKey.V, RawInputModifiers.Control);
+        await Wait(() => model.CoverImage != before);
+        before = model.CoverImage;
+        await main.Clipboard!.SetTextAsync("Wer");
+        main.KeyPressQwerty(PhysicalKey.V, RawInputModifiers.Control);
+        await Task.Delay(100);
+        Assert.Same(before, model.CoverImage);
+        Assert.Contains("Wer", model.Artist);
+        main.Close();
+        return true;
+    }, CancellationToken.None);
+
+    [Fact]
+    public Task SprecherUndZweifelhafteTreffer() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "sprecher"), PlaySound = false, WatchDrives = false, CompareChecksums = false, WriteFlac = true, WriteMp3 = false, CheckForUpdates = false });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        model.ReadAgain();
+        await Wait(() => model.Collection?.Items.Count == 1 && !model.Busy);
+        bool Shown() => main.GetVisualDescendants().OfType<TextBox>().Any(t => t.IsEffectivelyVisible && Avalonia.Automation.AutomationProperties.GetName(t) == "Gelesen von");
+        Assert.False(Shown());
+        model.AreaIndex = Array.IndexOf(PhonoCrate.Core.Areas.All, PhonoCrate.Core.Area.Audiobook);
+        model.Narrator = "Eva Beispiel";
+        await Task.Delay(50);
+        Assert.True(Shown());
+        Shoot(main, "sprecher-haupt");
+
+        var item = model.Collection!.Items[0];
+        var window = new EditWindow(model, [item]);
+        window.Show();
+        var (box, area) = (Inside<ComboBox>(window, "_narrator"), Inside<ComboBox>(window, "_area"));
+        Assert.False(box.IsVisible);
+        area.SelectedIndex = model.AreaIndex;
+        Assert.True(box.IsVisible);
+        box.Text = "Eva Beispiel, Otto Muster";
+        await Task.Delay(50);
+        Shoot(window, "sprecher-bearbeiten");
+        window.Close();
+        (item.Album.OwnArea, item.Album.Narrator) = (PhonoCrate.Core.Area.Audiobook, "Eva Beispiel");
+        var list = new CollectionWindow(model, () => { }) { Width = 1200, Height = 800 };
+        list.Show();
+        await Wait(() => list.GetVisualDescendants().OfType<SelectableTextBlock>().Any(t => t.Text?.Contains("Gelesen von: Eva Beispiel") == true));
+        list.Close();
+
+        // Ein Treffer, der nur wegen der Länge passt, ist ein Vorschlag.
+        typeof(MainModel).GetField("_recordPath", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(model, null);
+        (model.Artist, model.Title) = ("", "");
+        PhonoCrate.Core.AlbumInfo Guess(PhonoCrate.Core.Match match) => new() { Artist = "Fremde Band", Title = "Fremdes Album", Source = "GnuDB", Description = "Fremde Band", Match = match,
+            Tracks = [.. model.Tracks.Select(t => new PhonoCrate.Core.TrackInfo { Number = t.Number, Title = $"Fremdes Lied {t.Number}", Artist = "Fremde Band" })] };
+        void Results(PhonoCrate.Core.AlbumInfo a) => typeof(MainModel).GetMethod("ShowResults", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(model, [new List<string>(), new List<PhonoCrate.Core.AlbumInfo> { a }]);
+        Results(Guess(PhonoCrate.Core.Match.None));
+        Assert.Equal(("", "", "Eigene Angaben", true), (model.Artist, model.Title, model.SelectedAlbum?.Description, model.HasChoice));
+        Assert.DoesNotContain(model.Tracks, t => t.Title.StartsWith("Fremd"));
+        model.SelectedAlbum = model.Albums[0];
+        Assert.Equal("Fremde Band", model.Artist);
+        Assert.All(model.Tracks, t => Assert.StartsWith("Fremdes Lied", t.Title));
+        // Wer unten etwas ändert, sieht die Treffer nicht mehr, und holt sie mit einem Knopf zurück.
+        var (edition, back) = (Inside<ComboBox>(main, "EditionBox"), Inside<Button>(main, "EditionBack"));
+        Assert.Equal((true, false), (edition.IsEffectivelyVisible, back.IsEffectivelyVisible));
+        model.Tracks[0].Title = "Verbessert";
+        Assert.Equal((false, true), (edition.IsEffectivelyVisible, back.IsEffectivelyVisible));
+        await Task.Delay(50);
+        Shoot(main, "edition-versteckt");
+        model.Tracks[0].Title = "Fremdes Lied 1";
+        Assert.Equal((true, false), (edition.IsEffectivelyVisible, back.IsEffectivelyVisible));
+        model.Albums[0].ReleaseId = "kennung";
+        model.Year = "1999";
+        model.ReopenEdition();
+        Assert.Equal((true, false, "Eigene Angaben", "kennung"), (edition.IsEffectivelyVisible, back.IsEffectivelyVisible, (edition.SelectedItem as PhonoCrate.Core.AlbumInfo)?.Description, model.SelectedAlbum?.ReleaseId));
+        await Task.Delay(50);
+        Shoot(main, "edition-wieder");
+        model.SelectedAlbum = model.Albums[0];
+        Assert.Equal("", model.Year);
+        model.SelectedAlbum = model.Albums[^1];
+        Assert.Equal("1999", model.Year);
+        model.SelectedAlbum = model.Albums[0];
+        model.Albums[0].ReleaseId = null;
+        // Wer Künstler und Album überschreibt, hat eine andere CD.
+        model.Artist = "Thomas Mann";
+        Assert.All(model.Tracks, t => Assert.StartsWith("Fremdes Lied", t.Title));
+        model.Title = "Der kleine Herr Friedemann";
+        Assert.DoesNotContain(model.Tracks, t => t.Title.StartsWith("Fremd"));
+        Assert.Equal("Eigene Angaben", model.SelectedAlbum?.Description);
+        // Ein Blick auf einen Treffer oder eine neue Suche kostet die eigenen Eingaben nicht.
+        foreach (var t in model.Tracks) t.Title = $"Kapitel {t.Number}";
+        await Task.Delay(50);
+        Shoot(main, "eigene-angaben");
+        Assert.True(back.IsEffectivelyVisible);
+        model.SelectedAlbum = model.Albums[0];
+        Assert.Equal("Fremde Band", model.Artist);
+        model.SelectedAlbum = model.Albums[^1];
+        Assert.Equal(("Thomas Mann", "Der kleine Herr Friedemann", "Kapitel 1"), (model.Artist, model.Title, model.Tracks[0].Title));
+        Results(Guess(PhonoCrate.Core.Match.Weak));
+        Assert.Equal(("Thomas Mann", "Eigene Angaben", "Kapitel 1", 2), (model.Artist, model.SelectedAlbum?.Description, model.Tracks[0].Title, model.Albums.Count));
+        // Ein sicherer Treffer verliert seine Titel nicht.
+        Results(Guess(PhonoCrate.Core.Match.LengthsFit));
+        Assert.Equal("Fremde Band", model.Artist);
+        (model.Artist, model.Title) = ("Thomas Mann", "Der kleine Herr Friedemann");
+        Assert.All(model.Tracks, t => Assert.StartsWith("Fremdes Lied", t.Title));
+
+        // Hat MusicBrainz nicht geantwortet, geht neu Anlegen erst nach erneutem Nachsehen.
+        var (asked, album) = (new Queue<(PhonoCrate.Core.AlbumInfo?, string)>([(null, "MusicBrainz ist überlastet."), (null, ""), (Guess(PhonoCrate.Core.Match.DiscId), "")]), Guess(PhonoCrate.Core.Match.None));
+        SubmitWindow Ask()
+        {
+            var w = new SubmitWindow(album, PhonoCrate.Core.Demo.Toc, "", _ => Task.CompletedTask, () => Task.FromResult(asked.Dequeue()));
+            w.Show();
+            w.GetVisualDescendants().OfType<CheckBox>().Single().IsChecked = true;
+            return w;
+        }
+        Button Of(Window w, string text) => w.GetVisualDescendants().OfType<Button>().Single(b => b.Content is string s && s == text);
+        void Press(Window w) => Of(w, "Noch einmal nachsehen").RaiseEvent(new(Button.ClickEvent));
+        var submit = Ask();
+        Shoot(submit, "eintragen-gestoert");
+        Assert.Equal((true, false), (Of(submit, "Nachsehen und CD zuordnen").IsEnabled, Of(submit, "Neues Album eintragen").IsEnabled));
+        Press(submit);
+        Assert.False(Of(submit, "Neues Album eintragen").IsEnabled);
+        Press(submit);
+        Assert.True(Of(submit, "Neues Album eintragen").IsEnabled);
+        submit.Close();
+        submit = Ask();
+        Press(submit);
+        Assert.False(Of(submit, "Nachsehen und CD zuordnen").IsEnabled || Of(submit, "Neues Album eintragen").IsEnabled);
+        submit.Close();
         main.Close();
         return true;
     }, CancellationToken.None);

@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Nome dell’artista per le raccolte",
  "so in den Einstellungen": "così nelle impostazioni",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Se l’artista di un album è «Various», «VA», «Diverse» o simile, al salvataggio riceve il nome del campo. Gli artisti dei singoli brani restano. Gli album già nella collezione li trovi sotto «Grafie».",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Finestra di avviso se un disco non è leggibile"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Finestra di avviso se un disco non è leggibile",
+ "Gelesen von": "Letto da",
+ "Bei mehreren Sprechern mit Komma trennen": "Separa più narratori con la virgola",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "In Cover Art Archive e Google Immagini, o incolla un’immagine copiata",
+ "Sprecher eines Hörbuchs, sonst leer": "Narratore di un audiolibro, altrimenti vuoto",
+ "Eigene Angaben": "Dati propri",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Con così pochi brani l’identificativo non è univoco. Sotto «Edizione» ci sono possibili risultati, oppure scrivi artista e album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "Prima MusicBrainz non ha risposto. Forse il tuo CD c’è già.",
+ "Noch einmal nachsehen": "Controlla di nuovo",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz conosce già questo CD: {0} – {1}. Lo trovi nella finestra principale sotto «Edizione».",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz non conosce ancora questo CD.",
+ "Treffer wieder zeigen": "Mostra di nuovo i risultati",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Se scegli un risultato, sostituisce quello che hai scritto. Sotto «Dati propri» lo recuperi.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Trascina qui un’immagine o incollala con Ctrl+V",
+ "Bild hier ablegen": "Rilascia qui l’immagine"
 }

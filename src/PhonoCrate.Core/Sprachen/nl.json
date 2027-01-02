@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Artiestennaam voor verzamelalbums",
  "so in den Einstellungen": "zo in de instellingen",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Staat bij een album “Various”, “VA”, “Diverse” of iets dergelijks als artiest, dan krijgt het bij het opslaan de naam uit het veld. De artiesten van de losse nummers blijven. Albums die al in de verzameling staan, vind je onder “Schrijfwijzen”.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Venster tonen als een schijf niet leesbaar is"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Venster tonen als een schijf niet leesbaar is",
+ "Gelesen von": "Gelezen door",
+ "Bei mehreren Sprechern mit Komma trennen": "Scheid meerdere voorlezers met een komma",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "In het Cover Art Archive en Google Afbeeldingen, of plak een gekopieerde afbeelding",
+ "Sprecher eines Hörbuchs, sonst leer": "Voorlezer van een luisterboek, anders leeg",
+ "Eigene Angaben": "Eigen gegevens",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Bij zo weinig nummers is de code niet eenduidig. Onder “Uitgave” staan mogelijke treffers, of vul artiest en album in.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz antwoordde daarnet niet. Misschien staat je cd er al.",
+ "Noch einmal nachsehen": "Opnieuw kijken",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz kent deze cd al: {0} – {1}. Je vindt hem in het hoofdvenster onder “Uitgave”.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz kent deze cd nog niet.",
+ "Treffer wieder zeigen": "Treffers weer tonen",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Kies je een treffer, dan vervangt die je invoer. Onder “Eigen gegevens” haal je die terug.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Sleep een afbeelding hierheen of plak met Ctrl+V",
+ "Bild hier ablegen": "Laat de afbeelding hier los"
 }

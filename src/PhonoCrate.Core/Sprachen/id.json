@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Nama artis untuk kompilasi",
  "so in den Einstellungen": "begitu di pengaturan",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Jika artis album adalah “Various”, “VA”, “Diverse” atau serupa, album mendapat nama dari kolom ini saat disimpan. Artis tiap lagu tetap. Album yang sudah ada di koleksi bisa kamu temukan di “Ejaan”.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Jendela pemberitahuan jika disk tidak terbaca"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Jendela pemberitahuan jika disk tidak terbaca",
+ "Gelesen von": "Dibacakan oleh",
+ "Bei mehreren Sprechern mit Komma trennen": "Pisahkan beberapa narator dengan koma",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "Di Cover Art Archive dan Google Gambar, atau tempel gambar yang disalin",
+ "Sprecher eines Hörbuchs, sonst leer": "Narator buku audio, jika tidak kosong",
+ "Eigene Angaben": "Data sendiri",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Dengan lagu sesedikit ini pengenalnya tidak unik. Di “Edisi” ada kemungkinan hasil, atau isi artis dan album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz tadi tidak menjawab. Mungkin CD-mu sudah ada di sana.",
+ "Noch einmal nachsehen": "Periksa lagi",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz sudah mengenal CD ini: {0} – {1}. Kamu menemukannya di jendela utama di “Edisi”.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz belum mengenal CD ini.",
+ "Treffer wieder zeigen": "Tampilkan lagi hasilnya",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Jika kamu memilih hasil, isianmu akan diganti. Di “Data sendiri” kamu mendapatkannya kembali.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Seret gambar ke sini atau tempel dengan Ctrl+V",
+ "Bild hier ablegen": "Lepaskan gambar di sini"
 }

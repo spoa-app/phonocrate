@@ -22,6 +22,7 @@ public partial class MainWindow : Window
         Root.Children.Insert(Root.Children.Count - 1, _bar);
         Program.ErrorShown = t => _model.Status = t;
         AlbumDrop.Enable(this, _model, t => _model.Status = t);
+        CoverDrop.Enable(this, CoverPlace, () => _model.HasDisc, over => CoverHere.IsVisible = over, _model.UseCover, t => _model.Status = t);
         _model.AttentionNeeded += () =>
         {
             ShowMain();
@@ -92,7 +93,7 @@ public partial class MainWindow : Window
     private void ShowParts()
     {
         foreach (var (part, controls) in new (string, Control[])[] { ("cover", [CoverPart]), ("batch", [BatchPart]), ("numbering", [NumberingLabel, NumberingPart]), ("details", [DetailsPart]), ("barcode", [BarcodeLabel, BarcodePart]),
-            ("genre", [GenreLabel, GenrePart]), ("year", [YearLabel, YearPart]), ("discs", [DiscsPart]), ("area", [AreaLabel, AreaPart, ComposerPart]), ("folder", [FolderPart]), ("retag", [RetagPart]), ("read", [ReadPart]) })
+            ("genre", [GenreLabel, GenrePart]), ("year", [YearLabel, YearPart]), ("discs", [DiscsPart]), ("area", [AreaLabel, AreaPart, ComposerPart]), ("narrator", [NarratorPart]), ("folder", [FolderPart]), ("retag", [RetagPart]), ("read", [ReadPart]) })
             foreach (var c in controls) c.IsVisible = _model.Settings.Shows("main." + part);
         // Liegt gerade eine DVD im Laufwerk, bleibt ihr Reiter bis zum Wechsel.
         DvdTab.IsVisible = _model.Settings.Shows("main.dvd") || Tabs.SelectedItem == DvdTab;
@@ -258,7 +259,7 @@ public partial class MainWindow : Window
         {
             if (page.StartsWith("https://", StringComparison.Ordinal)) await Launcher.LaunchUriAsync(new Uri(page));
             else await Task.Run(() => _model.OpenFile(page));
-        }).ShowDialog(this);
+        }, _model.LookFailed ? _model.LookAgainAsync : null).ShowDialog(this);
     }
 
     private async void SearchBarcode(object? s, Avalonia.Input.KeyEventArgs e)
@@ -469,6 +470,17 @@ public partial class MainWindow : Window
             _model.ShowFolder(folder);
         }
         catch (Exception x) { _model.Status = T($"Ordner lässt sich nicht öffnen: {x.Message}"); }
+    }
+
+    private void ReopenEdition(object? s, RoutedEventArgs e)
+    {
+        _model.ReopenEdition();
+        EditionBox.Focus();
+    }
+
+    private async void SearchCover(object? s, RoutedEventArgs e)
+    {
+        if (await new CoverWindow(_model, new AlbumInfo { Artist = _model.Artist.Trim(), Title = _model.Title.Trim() }).ShowDialog<Cover?>(this) is { } cover) _model.UseCover(cover);
     }
 
     private async void ChooseCover(object? s, RoutedEventArgs e)

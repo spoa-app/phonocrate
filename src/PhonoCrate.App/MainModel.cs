@@ -519,6 +519,7 @@ public sealed class MainModel : Observable
             if (_artist == value) return;
             Set(ref _artist, value);
             foreach (var row in Tracks) row.Follow(value);
+            CheckOwn();
         }
     }
 
@@ -530,7 +531,9 @@ public sealed class MainModel : Observable
         FollowArea(() => Set(ref _title, value));
         // Verrät erst der Titel den Bereich, kommt dessen Genre genauso dazu wie bei einer Wahl von Hand.
         if (_area != before) Set(ref _genre, _areaGenre.Choose(_genre, before, _area), nameof(Genre));
+        CheckOwn();
     } }
+
     public string Year { get => _year; set => Set(ref _year, value); }
     private string _barcode = "", _barcodeTried = "";
     private string? _barcodeAlbum;
@@ -561,6 +564,7 @@ public sealed class MainModel : Observable
         _area = area;
         Changed(nameof(AreaIndex));
         Changed(nameof(IsClassical));
+        Changed(nameof(IsAudiobook));
     }
     public int AreaIndex { get => Math.Max(0, Array.IndexOf(Areas.All, _area)); set { if (value >= 0 && value < Areas.All.Length && value != AreaIndex && !_areaNamesChange) PickArea(Areas.All[value]); } }
     private AreaGenre _areaGenre = new();
@@ -574,6 +578,7 @@ public sealed class MainModel : Observable
         Set(ref _genre, genre, nameof(Genre));
     }
     public bool IsClassical => _area == Area.Classical;
+    public bool IsAudiobook => _area == Area.Audiobook;
     public string[] AreaNames => [.. Areas.All.Select(Areas.NameOf)];
     /// <summary>Nach einer Änderung der Bereiche.</summary>
     public event Action? AreasChanged;
@@ -594,6 +599,8 @@ public sealed class MainModel : Observable
     }
     private string _composer = "";
     public string Composer { get => _composer; set => Set(ref _composer, value); }
+    private string _narrator = "";
+    public string Narrator { get => _narrator; set => Set(ref _narrator, value); }
     public Bitmap? CoverImage { get => _coverImage; private set { Set(ref _coverImage, value); Changed(nameof(NoCover)); } }
     public bool NoCover => _coverImage == null;
     public bool Busy
@@ -619,16 +626,107 @@ public sealed class MainModel : Observable
     public bool IsLast => _last != null;
     public bool HasView => !_busy && !NoDisc;
     public bool HasChoice => Albums.Count > 1;
+
+    /// <summary>So standen die Felder da, als zuletzt ein Treffer gewählt oder gesucht wurde.</summary>
+    private string? _shown;
+    private bool _edited, _reopened;
+    /// <summary>Wer unten etwas ändert, braucht die Liste der Treffer nicht mehr.</summary>
+    public bool EditionShown => HasChoice && (!_edited || _reopened);
+    public bool EditionHidden => HasChoice && _edited && !_reopened;
+    public bool EditionReopened => HasChoice && _edited && _reopened;
+
+    private void ShowEdition(bool edited, bool reopened)
+    {
+        (_edited, _reopened) = (edited, reopened);
+        foreach (var name in new[] { nameof(EditionShown), nameof(EditionHidden), nameof(EditionReopened) }) Changed(name);
+    }
+
+    private void RememberShown() { _shown = Fields(); ShowEdition(false, false); }
+
+    private void CheckEdited()
+    {
+        if (_filling || _shown == null) return;
+        var edited = Fields() != _shown;
+        if (edited != _edited || _reopened) ShowEdition(edited, false);
+    }
+
+    /// <summary>Zeigt die Treffer wieder. Die Eingaben stehen dann als „Eigene Angaben“ in der Liste, ein Treffer verdrängt sie also nicht endgültig.</summary>
+    public void ReopenEdition()
+    {
+        var hit = _selected;
+        if (_own == null) Albums.Add(_own = new() { Description = T("Eigene Angaben"), Source = T("von Hand eingetragen"), Match = Match.None });
+        if (hit != _own)
+        {
+            // Nach einer kleinen Korrektur ist es immer noch dieselbe Ausgabe.
+            var same = hit != null && Spellings.Alike(Artist, hit.Artist) && Spellings.Alike(Title, hit.Title);
+            (_own.ReleaseId, _own.ReleaseGroupId, _own.Page, _own.Source) = same ? (hit!.ReleaseId, hit.ReleaseGroupId, hit.Page, hit.Source) : (null, null, null, T("von Hand eingetragen"));
+        }
+        Remember(_own);
+        _selected = _own;
+        foreach (var name in new[] { nameof(HasChoice), nameof(SelectedAlbum), nameof(DataPage), nameof(CanSubmit) }) Changed(name);
+        ShowEdition(true, true);
+    }
     public string LastFolder { get; private set; } = "";
 
     public AlbumInfo? SelectedAlbum
     {
         get => _selected;
-        set { if (!Set(ref _selected, value)) return; Changed(nameof(DataPage)); Changed(nameof(CanSubmit)); if (value != null) Show(value); }
+        set
+        {
+            // Wer sich nur einen Treffer ansieht, findet seine eigenen Angaben danach wieder.
+            if (value != null && value != _selected && _own is { } own && _selected == own) Remember(own);
+            if (!Set(ref _selected, value)) return;
+            Changed(nameof(DataPage)); Changed(nameof(CanSubmit));
+            if (value != null) Show(value);
+        }
+    }
+
+    // ---- Eigene Angaben ----
+
+    /// <summary>Der Eintrag „Eigene Angaben“ am Ende der Editionen.</summary>
+    private AlbumInfo? _own;
+    private bool _filling;
+
+    private void Remember(AlbumInfo own)
+    {
+        (own.Artist, own.Title, own.Year, own.Genre, own.Composer, own.Narrator, own.OwnArea) = (Artist, Title, Year, Genre, Composer, Narrator, _area);
+        (own.DiscNumber, own.DiscCount) = (int.TryParse(DiscNumber, out var n) ? n : 1, int.TryParse(DiscCount, out var c) ? c : 1);
+        own.Tracks = [.. Tracks.Select(t => new TrackInfo { Number = t.Number, OwnNumber = t.OwnNumber, Title = t.Title, Artist = t.Artist, RecordingId = t.RecordingId })];
+    }
+
+    /// <summary>Ob in den Titeln etwas steht, das nicht vom gewählten Treffer stammt.</summary>
+    private bool OwnTitles => Tracks.Any(row => row.Title.Trim() != "" && row.Title != TocTrack.NameOf(row.Number) && (_selected == null || _selected == _own || _selected.Tracks.FirstOrDefault(t => t.Number == row.Number)?.Title != row.Title));
+
+    /// <summary>Steht ein anderer Künstler oder ein anderes Album da als im gewählten Treffer, sind es eigene Angaben.</summary>
+    private void CheckOwn()
+    {
+        if (_filling || _own == null || _selected is not { } hit || hit == _own && hit.ReleaseId == null || hit.IsUnknown || _recordPath != null || Artist.Trim() == "" || Title.Trim() == "") return;
+        var (artist, title) = (Spellings.Alike(Artist, hit.Artist), Spellings.Alike(Title, hit.Title));
+        if (artist && title) return;
+        // Ist beides anders und war der Treffer unsicher, passen auch dessen Titel und Bild nicht.
+        if (hit == _own)
+        {
+            if (artist || title) return;
+            (_own.ReleaseId, _own.ReleaseGroupId, _own.Page, _own.Source) = (null, null, null, T("von Hand eingetragen"));
+        }
+        else if (!artist && !title && hit.Match <= Match.Weak)
+        {
+            foreach (var row in Tracks)
+                if (row.Number != TocTrack.HiddenNumber && hit.Tracks.Any(t => t.Number == row.Number && t.Title == row.Title)) (row.Title, row.RecordingId) = (TocTrack.NameOf(row.Number), null);
+            if (_cover != null && _cover == _foundCover) (_cover, CoverImage) = (null, null);
+        }
+        // Solange nur eines anders ist, kann es noch eine Korrektur sein.
+        else if (artist || title) return;
+        _selected = _own;
+        foreach (var name in new[] { nameof(SelectedAlbum), nameof(DataPage), nameof(CanSubmit) }) Changed(name);
     }
 
     public MainModel()
     {
+        PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(Artist) or nameof(Title) or nameof(Year) or nameof(Genre) or nameof(Composer) or nameof(Narrator) or nameof(DiscNumber) or nameof(DiscCount) or nameof(AreaIndex)) CheckEdited();
+        };
         Startup.Step("Einstellungen lesen");
         try { Settings = Settings.Load(Program.SettingsPath); }
         catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
@@ -796,11 +894,13 @@ public sealed class MainModel : Observable
         CoverImage = null;
         Albums.Clear();
         Tracks.Clear();
-        _selected = null;
+        _selected = _own = null;
+        _shown = null;
+        ShowEdition(false, false);
         Changed(nameof(SelectedAlbum));
         Changed(nameof(DataPage));
         Artist = Title = Year = Genre = DiscText = Barcode = _barcodeTried = "";
-        (AreaIndex, Composer, _areaGenre) = (0, "", new());
+        (AreaIndex, Composer, Narrator, _areaGenre) = (0, "", "", new());
         DiscNumber = DiscCount = "1";
         DiscChanged();
     }
@@ -841,7 +941,8 @@ public sealed class MainModel : Observable
     }
 
     /// <summary>Alles, was sich im Fenster ändern lässt.</summary>
-    private string Entered() => string.Join('\n', [Artist, Title, Year, Genre, Composer, DiscNumber, DiscCount, _area.ToString(), _cover?.Data.Length.ToString() ?? "", .. Tracks.Select(t => $"{t.Title}\n{t.Artist}\n{t.OwnNumber}")]);
+    private string Entered() => $"{_cover?.Data.Length}\n{Fields()}";
+    private string Fields() => string.Join('\n', [Artist, Title, Year, Genre, Composer, Narrator, DiscNumber, DiscCount, _area.ToString(), .. Tracks.Select(t => $"{t.Title}\n{t.Artist}\n{t.OwnNumber}")]);
     private bool Unsaved => _recordPath != null && Entered() != _stored;
     /// <summary>Diese CD hat das Programm gerade gelesen, im Unterschied zu einem Album, das zum Taggen geöffnet wurde.</summary>
     private bool FromDisc => _records.Count > 0;
@@ -967,7 +1068,7 @@ public sealed class MainModel : Observable
     private void ShowDisc(IDiscDrive? drive, Toc toc, string? recordPath)
     {
         _recordPath = recordPath;
-        _looked = false;
+        _looked = _lookFailed = false;
         Changed(nameof(SaveText));
         Changed(nameof(IsStored));
         _drive = drive;
@@ -979,7 +1080,9 @@ public sealed class MainModel : Observable
         foreach (var t in audio)
         {
             var l = toc.LengthOf(t);
-            Tracks.Add(new TrackRow(t.Number, $"{(int)l.TotalMinutes}:{l.Seconds:00}") { AlbumArtist = () => Artist });
+            var row = new TrackRow(t.Number, $"{(int)l.TotalMinutes}:{l.Seconds:00}") { AlbumArtist = () => Artist };
+            row.PropertyChanged += (_, e) => { if (e.PropertyName is nameof(TrackRow.Title) or nameof(TrackRow.Artist)) CheckEdited(); };
+            Tracks.Add(row);
         }
         DiscChanged();
         _loading = new CancellationTokenSource();
@@ -1086,10 +1189,10 @@ public sealed class MainModel : Observable
     /// <summary>Das Album stammt aus alten Dateien, sein Inhaltsverzeichnis ist nur geschätzt.</summary>
     private bool _approximate;
     /// <summary>Die Suche im Internet ist durch. Vorher ist offen, ob die CD bekannt ist.</summary>
-    private bool _looked;
+    private bool _looked, _lookFailed;
 
     /// <summary>MusicBrainz kennt diese CD wohl noch nicht, und sie lässt sich dort eintragen.</summary>
-    public bool CanSubmit => HasView && !_approximate && _looked && _selected?.ReleaseId == null && (_toc ?? _last) is { } toc && Submission.Fits(toc);
+    public bool CanSubmit => HasView && !_approximate && (_looked || _lookFailed) && _selected?.ReleaseId == null && (_toc ?? _last) is { } toc && Submission.Fits(toc);
 
     /// <summary>Was gerade im Fenster steht, zum Eintragen bei MusicBrainz.</summary>
     public (AlbumInfo Album, Toc Toc, string Barcode)? ToSubmit()
@@ -1104,21 +1207,63 @@ public sealed class MainModel : Observable
         return (album, (_toc ?? _last)!, Barcode);
     }
 
+    /// <summary>MusicBrainz hat vorhin nicht geantwortet, die CD kann dort also schon stehen.</summary>
+    public bool LookFailed => _lookFailed;
+
+    /// <summary>Fragt MusicBrainz noch einmal. Ein Treffer kommt nur in die Liste der Editionen, die Eingaben bleiben.</summary>
+    /// <returns>Der Treffer oder der Grund, warum es wieder nicht ging. Beides leer heißt: dort unbekannt.</returns>
+    public async Task<(AlbumInfo? Known, string Problem)> LookAgainAsync()
+    {
+        if ((_toc ?? _last) is not { } toc) return (null, "");
+        var problems = new List<string>();
+        List<AlbumInfo> found;
+        try { found = await _online.AskMusicBrainzAsync(toc, problems, _loading?.Token ?? default); }
+        catch (OperationCanceledException) { return (null, ""); }
+        if ((_toc ?? _last) != toc) return (null, "");
+        if (problems.Count > 0) return (null, problems[0]);
+        (_looked, _lookFailed) = (true, false);
+        // Nur die Kennung der CD beweist, dass genau sie dort steht.
+        if (found.FirstOrDefault(a => a.Match == Match.DiscId) is not { } known) return (null, "");
+        if (_recordPath == null)
+        {
+            Albums.Insert(0, Book.Fix(known, Settings));
+            ReopenEdition();
+        }
+        return (known, "");
+    }
+
     private void ShowResults(List<string> problems, List<AlbumInfo> found)
     {
         // Hat ein Dienst nicht geantwortet, ist offen, ob die CD dort fehlt.
-        _looked = problems.Count == 0;
+        (_looked, _lookFailed) = (problems.Count == 0, problems.Any(p => p.Contains("MusicBrainz")));
+        var (typed, ownTitles) = (_recordPath == null && (Artist.Trim() != "" || Title.Trim() != ""), OwnTitles);
+        var own = new AlbumInfo { Description = T("Eigene Angaben"), Source = T("von Hand eingetragen"), Match = Match.None };
+        if (typed) Remember(own);
+        (_selected, _own, _shown) = (null, null, null);
         Albums.Clear();
         found = [.. found.Select(a => Book.Fix(a, Settings))];
         foreach (var a in found) Albums.Add(a);
+        if (found.Count > 0 && _recordPath == null) Albums.Add(_own = own);
         Changed(nameof(HasChoice));
         if (found.Count == 0) ShowEmpty();
+        // Selbst getippte Titel weichen nur einem sicheren Treffer.
+        else if (typed && ownTitles && !OnlineData.IsCertain(found) || Guess(found))
+        {
+            if (!typed) ShowEmpty();
+            _selected = own;
+            foreach (var name in new[] { nameof(SelectedAlbum), nameof(DataPage), nameof(CanSubmit) }) Changed(name);
+        }
         else SelectedAlbum = found[0];
+        RememberShown();
         Status = problems.Count > 0 ? problems[0]
             : found.Count == 0 ? T("Diese CD ist nicht bekannt. Trag Künstler und/oder Album ein und klicke auf „Im Internet suchen“.") + GnuDbHint()
+            : Guess(found) ? T("Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.")
             : OnlineData.IsCertain(found) ? T("Titeldaten gefunden.")
             : T($"{found.Count} mögliche Treffer, aber keiner ist sicher. Wähle oben die richtige Edition oder suche nach Künstler und Album.");
     }
+
+    /// <summary>Kein Treffer verdient es, ungefragt in den Feldern zu stehen.</summary>
+    private static bool Guess(List<AlbumInfo> found) => found.Count > 0 && found.All(a => a.Match == Match.None);
 
     /// <summary>Leere Felder statt "Unbekanntes Album", damit nichts aus Versehen so gespeichert wird.</summary>
     private void ShowEmpty()
@@ -1145,7 +1290,7 @@ public sealed class MainModel : Observable
             }
             if (Settings.AutoSaveUnknown)
             {
-                if (found.Count == 0) SelectedAlbum = AlbumInfo.Unknown(_toc!);
+                if (found.Count == 0 || Guess(found)) SelectedAlbum = AlbumInfo.Unknown(_toc!);
                 await _coverTask;
                 if (!ct.IsCancellationRequested) await RipAsync();
                 return;
@@ -1217,13 +1362,18 @@ public sealed class MainModel : Observable
 
     private void Show(AlbumInfo a)
     {
-        Fill(a);
+        _filling = true;
+        try { Fill(a); }
+        finally { _filling = false; }
+        RememberShown();
+        // Zu eigenen Angaben gehört das Bild, das man selbst gewählt hat.
+        if (a == _own && _cover != null && _cover != _foundCover) return;
         _coverTask = LoadCoverAsync(a);
     }
 
     private void Fill(AlbumInfo a)
     {
-        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; ChooseArea(a.Area); _areaGenre = new(); Composer = a.Composer ?? "";
+        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; ChooseArea(a.Area); _areaGenre = new(); Composer = a.Composer ?? ""; Narrator = a.Narrator ?? "";
         DiscNumber = a.DiscNumber.ToString(); DiscCount = a.DiscCount.ToString();
         foreach (var row in Tracks)
         {
@@ -1237,6 +1387,9 @@ public sealed class MainModel : Observable
         }
     }
 
+    /// <summary>Das Bild, das mit dem gewählten Treffer von selbst kam.</summary>
+    private Cover? _foundCover;
+
     private async Task LoadCoverAsync(AlbumInfo a)
     {
         _cover = null;
@@ -1246,10 +1399,11 @@ public sealed class MainModel : Observable
         try
         {
             var cover = await _online.FindCoverAsync(a, problems, _loading?.Token ?? default);
-            if (_selected != a) return;
+            // Inzwischen kann jemand selbst ein Bild gewählt haben.
+            if (_selected != a || _cover != null) return;
             // Kommt das Cover erst nach dem Lesen der CD an, ist das keine Änderung, auf deren Speichern die nächste CD warten müsste.
             var unsaved = Unsaved;
-            if (cover != null) UseCover(cover);
+            if (cover != null) { UseCover(cover); _foundCover = cover; }
             if (!unsaved) _stored = Entered();
             if (cover == null && problems.Count > 0) Status = problems[0];
         }
@@ -1279,7 +1433,7 @@ public sealed class MainModel : Observable
         }
         var album = new AlbumInfo
         {
-            Artist = Artist.Trim(), Title = Title.Trim(), Year = Year.Trim(), Genre = Genre.Trim(), OwnArea = _area == Areas.Current.Recognize(Genre.Trim(), Title.Trim()) ? null : _area, Composer = Composer.Trim() is { Length: > 0 } composer ? composer : null,
+            Artist = Artist.Trim(), Title = Title.Trim(), Year = Year.Trim(), Genre = Genre.Trim(), OwnArea = _area == Areas.Current.Recognize(Genre.Trim(), Title.Trim()) ? null : _area, Composer = Composer.Trim() is { Length: > 0 } composer ? composer : null, Narrator = IsAudiobook && Narrator.Trim() is { Length: > 0 } reader ? reader : null,
             DiscNumber = number, DiscCount = Math.Max(number, count),
             ReleaseId = _selected?.ReleaseId, ReleaseGroupId = _selected?.ReleaseGroupId, Numbering = _storedNumbering ?? (Numbering)NumberingIndex, Source = _selected?.Source ?? T("von Hand eingetragen"),
             Tracks = Tracks.Select(t => new TrackInfo { Number = t.Number, OwnNumber = t.OwnNumber, Title = t.Title.Trim(), Artist = t.Artist.Trim(), RecordingId = t.RecordingId }).ToList(),

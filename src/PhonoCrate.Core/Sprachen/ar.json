@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "اسم الفنان للألبومات المجمّعة",
  "so in den Einstellungen": "هكذا في الإعدادات",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "إذا كان فنان الألبوم «Various» أو «VA» أو «Diverse» أو ما شابه، يأخذ الألبوم عند الحفظ الاسم المكتوب في الحقل. يبقى فنانو المقطوعات كما هم. الألبومات الموجودة في المجموعة تجدها تحت «طرق الكتابة».",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "نافذة تنبيه عندما يتعذّر قراءة القرص"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "نافذة تنبيه عندما يتعذّر قراءة القرص",
+ "Gelesen von": "بصوت",
+ "Bei mehreren Sprechern mit Komma trennen": "افصل بين عدة قرّاء بفواصل",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "في Cover Art Archive وصور Google، أو ألصق صورة منسوخة",
+ "Sprecher eines Hörbuchs, sonst leer": "قارئ الكتاب الصوتي، وإلا فارغ",
+ "Eigene Angaben": "بياناتي الخاصة",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "مع هذا العدد القليل من المقطوعات لا يكون المعرّف فريدًا. تحت «الإصدار» نتائج محتملة، أو أدخل الفنان والألبوم.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "لم يجب MusicBrainz قبل قليل. ربما يكون قرصك موجودًا هناك.",
+ "Noch einmal nachsehen": "ابحث مرة أخرى",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "يعرف MusicBrainz هذا القرص: {0} – {1}. تجده في النافذة الرئيسية تحت «الإصدار».",
+ "MusicBrainz kennt diese CD noch nicht.": "لا يعرف MusicBrainz هذا القرص بعد.",
+ "Treffer wieder zeigen": "إظهار النتائج مجددًا",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "عند اختيار نتيجة تحل محل ما أدخلته. تستعيده تحت «بياناتي الخاصة».",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "اسحب صورة إلى هنا أو الصقها بـ Ctrl+V",
+ "Bild hier ablegen": "أفلت الصورة هنا"
 }

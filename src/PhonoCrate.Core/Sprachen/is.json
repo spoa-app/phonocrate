@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Flytjandanafn fyrir safnplötur",
  "so in den Einstellungen": "svona í stillingunum",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Ef flytjandi plötu er „Various“, „VA“, „Diverse“ eða álíka fær hún nafnið úr reitnum þegar hún er vistuð. Flytjendur einstakra laga haldast. Plötur sem eru þegar í safninu finnurðu undir „Ritháttur“.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Gluggi með ábendingu ef diskur er ólæsilegur"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Gluggi með ábendingu ef diskur er ólæsilegur",
+ "Gelesen von": "Lesið af",
+ "Bei mehreren Sprechern mit Komma trennen": "Aðgreindu fleiri lesara með kommum",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "Í Cover Art Archive og Google myndum, eða límdu afritaða mynd",
+ "Sprecher eines Hörbuchs, sonst leer": "Lesari hljóðbókar, annars autt",
+ "Eigene Angaben": "Eigin upplýsingar",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Með svo fáum lögum er auðkennið ekki einhlítt. Undir „Útgáfa“ eru mögulegar niðurstöður, eða sláðu inn flytjanda og plötu.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz svaraði ekki áðan. Kannski er diskurinn þinn þar nú þegar.",
+ "Noch einmal nachsehen": "Athuga aftur",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz þekkir þennan disk nú þegar: {0} – {1}. Þú finnur hann í aðalglugganum undir „Útgáfa“.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz þekkir þennan disk ekki enn.",
+ "Treffer wieder zeigen": "Sýna niðurstöður aftur",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Ef þú velur niðurstöðu kemur hún í stað þess sem þú skrifaðir. Undir „Eigin upplýsingar“ færðu það aftur.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Dragðu mynd hingað eða límdu með Ctrl+V",
+ "Bild hier ablegen": "Slepptu myndinni hér"
 }

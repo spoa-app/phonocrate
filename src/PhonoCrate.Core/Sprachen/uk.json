@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Ім’я виконавця для збірок",
  "so in den Einstellungen": "так у налаштуваннях",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Якщо виконавець альбому — «Various», «VA», «Diverse» або подібне, під час збереження альбом отримує ім’я з поля. Виконавці окремих композицій лишаються. Альбоми, які вже є в колекції, ти знайдеш у «Написання».",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Вікно з повідомленням, якщо диск не читається"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Вікно з повідомленням, якщо диск не читається",
+ "Gelesen von": "Читає",
+ "Bei mehreren Sprechern mit Komma trennen": "Кількох читців розділяй комами",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "У Cover Art Archive і Google Зображеннях, або встав скопійоване зображення",
+ "Sprecher eines Hörbuchs, sonst leer": "Читець аудіокниги, інакше порожньо",
+ "Eigene Angaben": "Власні дані",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "За такої малої кількості композицій код не однозначний. У «Видання» є можливі збіги, або введи виконавця й альбом.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz щойно не відповів. Можливо, твій диск там уже є.",
+ "Noch einmal nachsehen": "Перевірити ще раз",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz уже знає цей диск: {0} – {1}. Ти знайдеш його в головному вікні у «Видання».",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz ще не знає цього диска.",
+ "Treffer wieder zeigen": "Знову показати збіги",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Якщо вибрати збіг, він замінить введене тобою. У «Власні дані» ти повернеш це назад.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Перетягни зображення сюди або встав через Ctrl+V",
+ "Bild hier ablegen": "Відпусти зображення тут"
 }

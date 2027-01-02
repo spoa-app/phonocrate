@@ -1001,6 +1001,12 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         var web = new Web(picture);
         Assert.Equal(picture, (await CoverFile.FromDropAsync(Html("<img src=\"https://example.com/a.jpg?b=1&amp;c=2\">"), web))!.Data);
         Assert.Equal("https://example.com/a.jpg?b=1&c=2", web.Asked);
+        Assert.Equal(picture, (await CoverFile.FromDropAsync(Html("<img src=\"//example.com/b.webp\">"), web))!.Data);
+        Assert.Equal("https://example.com/b.webp", web.Asked);
+        var address = new DataTransfer();
+        address.Add(DataTransferItem.Create(DataFormat.CreateBytesPlatformFormat("UniformResourceLocatorW"), System.Text.Encoding.Unicode.GetBytes("https://example.com/c.jpg\0\0")));
+        Assert.Equal(picture, (await CoverFile.FromDropAsync(address, web))!.Data);
+        Assert.Equal("https://example.com/c.jpg", web.Asked);
         Assert.Null(await CoverFile.FromDropAsync(Html("<img src=\"file:///C:/geheim.jpg\">")));
         Assert.Null(await CoverFile.FromDropAsync(Html("<b>Text</b>")));
         return true;

@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Ime izvajalca za kompilacije",
  "so in den Einstellungen": "tako je v nastavitvah",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Če je izvajalec albuma „Various“, „VA“, „Diverse“ ali podobno, album ob shranjevanju dobi ime iz polja. Izvajalci posameznih skladb ostanejo. Albume, ki so že v zbirki, najdeš pod „Zapisi imen“.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Okno z obvestilom, ko diska ni mogoče prebrati"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Okno z obvestilom, ko diska ni mogoče prebrati",
+ "Gelesen von": "Bere",
+ "Bei mehreren Sprechern mit Komma trennen": "Več bralcev loči z vejico",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "V Cover Art Archive in Google Slikah, ali prilepi kopirano sliko",
+ "Sprecher eines Hörbuchs, sonst leer": "Bralec zvočne knjige, sicer prazno",
+ "Eigene Angaben": "Lastni podatki",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Pri tako malo skladbah oznaka ni enolična. Pod „Izdaja“ so možni zadetki, ali vpiši izvajalca in album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz prej ni odgovoril. Morda je tvoj CD že tam.",
+ "Noch einmal nachsehen": "Poglej znova",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz ta CD že pozna: {0} – {1}. Najdeš ga v glavnem oknu pod „Izdaja“.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz tega CD-ja še ne pozna.",
+ "Treffer wieder zeigen": "Znova pokaži zadetke",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Če izbereš zadetek, zamenja tvoje vnose. Pod „Lastni podatki“ jih dobiš nazaj.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Povleci sliko sem ali prilepi s Ctrl+V",
+ "Bild hier ablegen": "Spusti sliko tukaj"
 }

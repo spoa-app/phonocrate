@@ -44,6 +44,9 @@ public sealed class AlbumInfo
     [System.Text.Json.Serialization.JsonIgnore] public bool IsAudiobook => Area == Area.Audiobook;
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public string? Composer { get; set; }
+    /// <summary>Wer das Hörbuch liest, bei mehreren durch Komma getrennt.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public string? Narrator { get; set; }
     public Numbering Numbering { get; set; }
     public Match Match { get; set; }
     public List<TrackInfo> Tracks { get; set; } = [];

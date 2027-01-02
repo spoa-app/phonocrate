@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Atlikėjo vardas rinkiniams",
  "so in den Einstellungen": "taip nustatymuose",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Jei albumo atlikėjas yra „Various“, „VA“, „Diverse“ ar panašiai, įrašant jis gauna vardą iš laukelio. Atskirų kūrinių atlikėjai lieka. Albumus, kurie jau yra kolekcijoje, rasi skiltyje „Rašyba“.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Pranešimo langas, kai disko negalima perskaityti"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Pranešimo langas, kai disko negalima perskaityti",
+ "Gelesen von": "Skaito",
+ "Bei mehreren Sprechern mit Komma trennen": "Kelis skaitovus atskirk kableliais",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "„Cover Art Archive“ ir „Google“ vaizduose arba įklijuok nukopijuotą paveikslėlį",
+ "Sprecher eines Hörbuchs, sonst leer": "Garsinės knygos skaitovas, kitaip tuščia",
+ "Eigene Angaben": "Savi duomenys",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Kai kūrinių tiek mažai, žymuo nėra vienareikšmis. Skiltyje „Leidimas“ yra galimi atitikmenys, arba įvesk atlikėją ir albumą.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz anksčiau neatsakė. Galbūt tavo CD ten jau yra.",
+ "Noch einmal nachsehen": "Patikrinti dar kartą",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz jau žino šį CD: {0} – {1}. Rasi jį pagrindiniame lange skiltyje „Leidimas“.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz dar nežino šio CD.",
+ "Treffer wieder zeigen": "Vėl rodyti atitikmenis",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Jei pasirinksi atitikmenį, jis pakeis tavo įrašus. Pasirinkęs „Savi duomenys“ juos susigrąžinsi.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Nutempk paveikslėlį čia arba įklijuok su Ctrl+V",
+ "Bild hier ablegen": "Paleisk paveikslėlį čia"
 }

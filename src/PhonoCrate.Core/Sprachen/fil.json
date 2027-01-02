@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Pangalan ng artist para sa mga compilation",
  "so in den Einstellungen": "ganito sa settings",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Kung “Various”, “VA”, “Diverse” o katulad ang artist ng album, makukuha nito ang pangalan sa kahon kapag na-save. Mananatili ang mga artist ng bawat track. Nasa “Mga baybay” ang mga album na nasa koleksyon na.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Magpakita ng window kapag hindi mabasa ang disc"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Magpakita ng window kapag hindi mabasa ang disc",
+ "Gelesen von": "Binasa ni",
+ "Bei mehreren Sprechern mit Komma trennen": "Paghiwalayin ng kuwit ang ilang tagabasa",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "Sa Cover Art Archive at Google Images, o i-paste ang kinopyang larawan",
+ "Sprecher eines Hörbuchs, sonst leer": "Tagabasa ng audiobook, kung wala ay blangko",
+ "Eigene Angaben": "Sariling detalye",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Sa ganito kakaunting track, hindi natatangi ang ID. Nasa “Edisyon” ang mga posibleng tugma, o ilagay ang artist at album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "Hindi sumagot ang MusicBrainz kanina. Baka naroon na ang CD mo.",
+ "Noch einmal nachsehen": "Tingnan muli",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "Kilala na ng MusicBrainz ang CD na ito: {0} – {1}. Nasa pangunahing window ito sa “Edisyon”.",
+ "MusicBrainz kennt diese CD noch nicht.": "Hindi pa kilala ng MusicBrainz ang CD na ito.",
+ "Treffer wieder zeigen": "Ipakita muli ang mga tugma",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Kapag pumili ka ng tugma, papalitan nito ang inilagay mo. Maibabalik mo ito sa “Sariling detalye”.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "I-drag ang larawan dito o i-paste gamit ang Ctrl+V",
+ "Bild hier ablegen": "Bitawan dito ang larawan"
 }

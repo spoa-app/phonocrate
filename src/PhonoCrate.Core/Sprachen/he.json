@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "שם האמן לאלבומי אוסף",
  "so in den Einstellungen": "כך בהגדרות",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "אם האמן של אלבום הוא \"Various\",‏ \"VA\",‏ \"Diverse\" או דומה, האלבום מקבל בשמירה את השם שבשדה. האמנים של הרצועות הבודדות נשארים. אלבומים שכבר נמצאים באוסף מופיעים תחת \"צורות כתיב\".",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "חלון הודעה כשאי אפשר לקרוא תקליטור"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "חלון הודעה כשאי אפשר לקרוא תקליטור",
+ "Gelesen von": "בקריאת",
+ "Bei mehreren Sprechern mit Komma trennen": "הפרד בין כמה קריינים בפסיקים",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "ב-Cover Art Archive ובתמונות Google, או הדבקת תמונה שהועתקה",
+ "Sprecher eines Hörbuchs, sonst leer": "קריין של ספר שמע, אחרת ריק",
+ "Eigene Angaben": "הפרטים שלי",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "עם מעט כל כך רצועות המזהה אינו חד-משמעי. תחת \"מהדורה\" יש התאמות אפשריות, או הזינו אמן ואלבום.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz לא ענה קודם. ייתכן שהתקליטור שלכם כבר שם.",
+ "Noch einmal nachsehen": "לבדוק שוב",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz כבר מכיר את התקליטור: {0} – {1}. הוא נמצא בחלון הראשי תחת \"מהדורה\".",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz עדיין לא מכיר את התקליטור.",
+ "Treffer wieder zeigen": "להציג שוב את ההתאמות",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "אם תבחרו התאמה, היא תחליף את מה שהזנתם. תחת \"הפרטים שלי\" תקבלו אותו בחזרה.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "גררו לכאן תמונה או הדביקו עם Ctrl+V",
+ "Bild hier ablegen": "שחררו את התמונה כאן"
 }

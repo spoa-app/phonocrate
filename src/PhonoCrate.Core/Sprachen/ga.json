@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Ainm ealaíontóra do bhailiúcháin éagsúla",
  "so in den Einstellungen": "mar atá sna socruithe",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Más “Various”, “VA”, “Diverse” nó a leithéid ealaíontóir an albaim, faigheann sé an t-ainm ón mbosca nuair a shábháiltear é. Fanann ealaíontóirí na rianta aonair. Tá na halbaim atá sa bhailiúchán cheana faoi “Litrithe”.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Fuinneog fógra mura féidir diosca a léamh"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Fuinneog fógra mura féidir diosca a léamh",
+ "Gelesen von": "Léite ag",
+ "Bei mehreren Sprechern mit Komma trennen": "Scar roinnt léitheoirí le camóga",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "In Cover Art Archive agus Google Images, nó greamaigh pictiúr cóipeáilte",
+ "Sprecher eines Hörbuchs, sonst leer": "Léitheoir closleabhair, folamh mura bhfuil",
+ "Eigene Angaben": "Mo shonraí féin",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Le chomh beag sin rianta níl an t-aitheantóir uathúil. Tá torthaí féideartha faoi “Eagrán”, nó cuir isteach ealaíontóir agus albam.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "Níor fhreagair MusicBrainz níos luaithe. B’fhéidir go bhfuil do CD ann cheana.",
+ "Noch einmal nachsehen": "Féach arís",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "Tá an CD seo ar eolas ag MusicBrainz cheana: {0} – {1}. Gheobhaidh tú é sa phríomhfhuinneog faoi “Eagrán”.",
+ "MusicBrainz kennt diese CD noch nicht.": "Níl an CD seo ar eolas ag MusicBrainz fós.",
+ "Treffer wieder zeigen": "Taispeáin na torthaí arís",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Má roghnaíonn tú toradh, cuirtear é in ionad d’iontrálacha. Faoi “Mo shonraí féin” gheobhaidh tú ar ais iad.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Tarraing pictiúr anseo nó greamaigh le Ctrl+V",
+ "Bild hier ablegen": "Scaoil an pictiúr anseo"
 }

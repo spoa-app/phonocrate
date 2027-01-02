@@ -19,6 +19,7 @@ public sealed class ImportTrack
     public string Year { get; init; } = "";
     public string Genre { get; init; } = "";
     public string Composer { get; init; } = "";
+    public string Narrator { get; init; } = "";
     /// <summary>Der Bereich, den dieses Programm früher in die Datei geschrieben hat.</summary>
     public Area? Area { get; init; }
     public string? ReleaseId { get; init; }
@@ -272,7 +273,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         {
             Path = path, Title = title, Number = number, Disc = (int)tag.Disc, DiscCount = (int)tag.DiscCount,
             Artist = artist, AlbumArtist = Clean(string.Join(", ", tag.AlbumArtists), UnknownArtist()), Album = album,
-            Year = tag.Year is >= 1000 and <= 9999 ? tag.Year.ToString() : "", Genre = string.Join("; ", tag.Genres.Select(g => Clean(g)).Where(g => g != "").Distinct()), Composer = Clean(tag.FirstComposer), Area = Tagger.ReadArea(file),
+            Year = tag.Year is >= 1000 and <= 9999 ? tag.Year.ToString() : "", Genre = string.Join("; ", tag.Genres.Select(g => Clean(g)).Where(g => g != "").Distinct()), Composer = Clean(tag.FirstComposer), Narrator = Clean(Tagger.ReadText(file, Narrator.TagName)), Area = Tagger.ReadArea(file),
             ReleaseId = Guid.TryParse(tag.MusicBrainzReleaseId, out _) ? tag.MusicBrainzReleaseId : null,
             RecordingId = Guid.TryParse(tag.MusicBrainzTrackId, out _) ? tag.MusicBrainzTrackId : null,
             Length = length, Lossless = lossless, Bits = bits, Sectors = info != null ? info.IsCdAudio ? (int)(info.Samples / 588) : null : lossless ? CdSectors(properties, length) : null,
@@ -418,6 +419,11 @@ public sealed partial class Importer(OnlineData online, Settings settings)
                 Tracks = tracks.Select(t => new TrackInfo { Number = t.Number, Title = t.Title, Artist = t.Artist != "" ? t.Artist : artist, RecordingId = t.RecordingId }).ToList(),
             },
         };
+        // Bei Hörbüchern steht der Sprecher oft nur im Feld für den Komponisten.
+        var (reader, writer) = (Most(tracks.Select(t => t.Narrator)), album.Album.Composer);
+        if (reader != "") (album.Album.Narrator, album.Album.Composer) = (reader, writer == reader ? null : writer);
+        else if ((AllArea ?? album.Album.Area) == Area.Audiobook && writer != null && writer != artist) (album.Album.Narrator, album.Album.Composer) = (writer, null);
+        Narrator.Take(album.Album);
         // Wer den Bereich für alle festlegt, bekommt auch sein Genre.
         if (AllArea != null) settings.Areas().Agree(album.Album);
         return album;

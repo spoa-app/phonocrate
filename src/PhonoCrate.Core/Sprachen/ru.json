@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Имя исполнителя для сборников",
  "so in den Einstellungen": "так в настройках",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Если исполнитель альбома указан как «Various», «VA», «Diverse» или похоже, при сохранении альбом получает имя из поля. Исполнители отдельных композиций остаются. Альбомы, которые уже есть в коллекции, вы найдёте в разделе «Написания».",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Окно с сообщением, если диск не читается"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Окно с сообщением, если диск не читается",
+ "Gelesen von": "Читает",
+ "Bei mehreren Sprechern mit Komma trennen": "Нескольких чтецов разделяйте запятыми",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "В Cover Art Archive и Google Картинках, или вставьте скопированное изображение",
+ "Sprecher eines Hörbuchs, sonst leer": "Чтец аудиокниги, иначе пусто",
+ "Eigene Angaben": "Свои данные",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "При таком малом числе композиций код не однозначен. В «Издание» есть возможные совпадения, или введите исполнителя и альбом.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz недавно не ответил. Возможно, ваш диск там уже есть.",
+ "Noch einmal nachsehen": "Проверить ещё раз",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz уже знает этот диск: {0} – {1}. Вы найдёте его в главном окне в «Издание».",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz ещё не знает этот диск.",
+ "Treffer wieder zeigen": "Снова показать совпадения",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Если выбрать совпадение, оно заменит введённое вами. В «Свои данные» вы вернёте это обратно.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Перетащите картинку сюда или вставьте с Ctrl+V",
+ "Bild hier ablegen": "Отпустите картинку здесь"
 }

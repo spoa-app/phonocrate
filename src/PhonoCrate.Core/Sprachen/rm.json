@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Num da l’artist per cumpilaziuns",
  "so in den Einstellungen": "uschia en ils parameters",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Sch’i stat tar in album «Various», «VA», «Diverse» u insatge sumegliant sco artist, survegn el cun memorisar il num dal champ. Ils artists dals singuls titels restan. Albums ch’èn gia en la collecziun chattas ti sut «Modas da scriver».",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Fanestra d’avis sch’in disc n’è betg legibel"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Fanestra d’avis sch’in disc n’è betg legibel",
+ "Gelesen von": "Legì da",
+ "Bei mehreren Sprechern mit Komma trennen": "Separar plirs recitaders cun commas",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "En il Cover Art Archive e Google Images, u encollar in maletg copià",
+ "Sprecher eines Hörbuchs, sonst leer": "Recitader d’in cudesch auditiv, uschiglio vid",
+ "Eigene Angaben": "Atgnas indicaziuns",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Cun uschè paucs titels n’è il code betg unic. Sut «Ediziun» stattan resultats pussaivels, u endatescha artist ed album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz n’ha betg respundì avant. Forsa è tes CD gia là.",
+ "Noch einmal nachsehen": "Controllar anc ina giada",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz enconuscha gia quest CD: {0} – {1}. Ti al chattas en la fanestra principala sut «Ediziun».",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz n’enconuscha anc betg quest CD.",
+ "Treffer wieder zeigen": "Mussar puspè ils resultats",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Sche ti tschernas in resultat, remplazza el tias endataziuns. Sut «Atgnas indicaziuns» las survegns ti enavos.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Tira in maletg nà qua u encolla cun Ctrl+V",
+ "Bild hier ablegen": "Lascha crudar il maletg qua"
 }

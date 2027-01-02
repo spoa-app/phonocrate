@@ -10,7 +10,7 @@ public static partial class NameTemplate
     [
         ("cdnr", T("Fertige Titelnummer: 01, 02, bei mehreren CDs 101, 201. {nr} ist darin schon enthalten")),
         ("nr", T("Titelnummer ohne CD-Nummer: 01, 02")), ("titel", T("Titel")), ("kuenstler", T("Künstler des Titels")),
-        ("albumkuenstler", T("Künstler des Albums")), ("komponist", T("Komponist, sonst Künstler des Albums")), ("album", T("Album")), ("jahr", T("Jahr")), ("genre", T("Genre")),
+        ("albumkuenstler", T("Künstler des Albums")), ("komponist", T("Komponist, sonst Künstler des Albums")), ("sprecher", T("Sprecher eines Hörbuchs, sonst leer")), ("album", T("Album")), ("jahr", T("Jahr")), ("genre", T("Genre")),
         ("cd", T("Nummer der CD")), ("cds", T("Anzahl der CDs")),
         ("cdordner", T("\"CD 1\" bei mehreren CDs, sonst leer")), ("format", T("FLAC oder MP3")),
     ];
@@ -63,6 +63,7 @@ public static partial class NameTemplate
                     "kuenstler" => t.Artist != "" ? t.Artist : a.Artist,
                     "albumkuenstler" => a.Artist,
                     "komponist" => a.Composer is { Length: > 0 } composer ? composer : a.Artist,
+                    "sprecher" => a.Narrator ?? "",
                     "album" => a.Title,
                     "jahr" => a.Year,
                     "genre" => a.Genre,

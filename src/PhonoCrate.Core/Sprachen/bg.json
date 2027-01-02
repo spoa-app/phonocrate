@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Име на изпълнител за сборни албуми",
  "so in den Einstellungen": "така е в настройките",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Ако изпълнителят на албума е „Various“, „VA“, „Diverse“ или подобно, при запазване албумът получава името от полето. Изпълнителите на отделните песни остават. Албумите, които вече са в колекцията, ще намериш в „Изписвания“.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Прозорец с бележка, ако дискът не се чете"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Прозорец с бележка, ако дискът не се чете",
+ "Gelesen von": "Чете",
+ "Bei mehreren Sprechern mit Komma trennen": "Разделяй няколко четци със запетая",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "В Cover Art Archive и Google Изображения или постави копирана картина",
+ "Sprecher eines Hörbuchs, sonst leer": "Четец на аудиокнига, иначе празно",
+ "Eigene Angaben": "Собствени данни",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "При толкова малко песни кодът не е еднозначен. Под „Издание“ има възможни съвпадения, или въведи изпълнител и албум.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz не отговори преди малко. Може би твоят диск вече е там.",
+ "Noch einmal nachsehen": "Провери отново",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz вече познава този диск: {0} – {1}. Ще го намериш в главния прозорец под „Издание“.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz още не познава този диск.",
+ "Treffer wieder zeigen": "Покажи пак съвпаденията",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Ако избереш съвпадение, то замества въведеното от теб. Под „Собствени данни“ си го връщаш.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Плъзни картина тук или постави с Ctrl+V",
+ "Bild hier ablegen": "Пусни картината тук"
 }

@@ -8,6 +8,7 @@ public sealed class TagEdit
     public string? Year { get; set; }
     public string? Genre { get; set; }
     public string? Composer { get; set; }
+    public string? Narrator { get; set; }
     public Area? Area { get; set; }
     /// <summary>Mit dem Bereich bekommt jedes Album auch dessen Genre.</summary>
     public bool FillGenre { get; set; }
@@ -25,7 +26,7 @@ public sealed class TagEdit
         var number = NumberDiscs ? position : DiscNumber ?? old.DiscNumber;
         return new AlbumInfo
         {
-            Artist = artist, Title = Title ?? old.Title, Year = Year ?? old.Year, Genre = Genre ?? (FillGenre && Area != null ? Areas.Current.GenreFor(old.Genre, old.Area, Area) : old.Genre), OwnArea = Area ?? old.OwnArea, Composer = Composer ?? old.Composer,
+            Artist = artist, Title = Title ?? old.Title, Year = Year ?? old.Year, Genre = Genre ?? (FillGenre && Area != null ? Areas.Current.GenreFor(old.Genre, old.Area, Area) : old.Genre), OwnArea = Area ?? old.OwnArea, Composer = Composer ?? old.Composer, Narrator = Narrator ?? old.Narrator,
             DiscNumber = number, DiscCount = Math.Max(number, NumberDiscs ? count : DiscCount ?? old.DiscCount),
             ReleaseId = old.ReleaseId, ReleaseGroupId = old.ReleaseGroupId, Source = old.Source, Description = old.Description, Numbering = old.Numbering, Match = old.Match,
             Tracks = old.Tracks.Select(t =>
@@ -50,6 +51,7 @@ public sealed class TagEdit
         Add(T("Genre"), old.Genre, now.Genre);
         Add(T("Bereich"), Areas.NameOf(old.Area), Areas.NameOf(now.Area));
         Add(T("Komponist"), old.Composer ?? "", now.Composer ?? "");
+        Add(T("Gelesen von"), old.Narrator ?? "", now.Narrator ?? "");
         Add("CD", $"{old.DiscNumber}/{old.DiscCount}", $"{now.DiscNumber}/{now.DiscCount}");
         foreach (var t in now.Tracks)
         {

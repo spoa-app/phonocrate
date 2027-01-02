@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Esitaja nimi kogumikel",
  "so in den Einstellungen": "nii on seadetes",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Kui albumi esitaja on „Various“, „VA“, „Diverse“ vms, saab see salvestamisel nime väljalt. Üksikute lugude esitajad jäävad. Kogus juba olevad albumid leiad jaotisest „Kirjaviisid“.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Teateaken, kui plaati ei saa lugeda"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Teateaken, kui plaati ei saa lugeda",
+ "Gelesen von": "Loeb",
+ "Bei mehreren Sprechern mit Komma trennen": "Eralda mitu lugejat komaga",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "Cover Art Archive’ist ja Google’i piltidest või kleebi kopeeritud pilt",
+ "Sprecher eines Hörbuchs, sonst leer": "Audioraamatu lugeja, muidu tühi",
+ "Eigene Angaben": "Oma andmed",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Nii väheste lugude korral pole tunnus ühene. Jaotises „Väljaanne“ on võimalikud vasted, või sisesta esitaja ja album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz ei vastanud enne. Võib-olla on su CD seal juba olemas.",
+ "Noch einmal nachsehen": "Vaata uuesti",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz juba tunneb seda CD-d: {0} – {1}. Leiad selle peaaknast jaotisest „Väljaanne“.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz ei tunne seda CD-d veel.",
+ "Treffer wieder zeigen": "Näita vasteid uuesti",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Kui valid vaste, asendab see sinu sisestatu. Valikuga „Oma andmed“ saad selle tagasi.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Lohista pilt siia või kleebi klahvidega Ctrl+V",
+ "Bild hier ablegen": "Lase pilt siin lahti"
 }

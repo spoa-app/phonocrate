@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "Artistnavn for samlealbum",
  "so in den Einstellungen": "slik i innstillingene",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Står det «Various», «VA», «Diverse» eller lignende som artist på et album, får det navnet fra feltet når det lagres. Artistene på de enkelte sporene blir stående. Album som allerede er i samlingen, finner du under «Skrivemåter».",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Vis et vindu når en plate ikke kan leses"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Vis et vindu når en plate ikke kan leses",
+ "Gelesen von": "Lest av",
+ "Bei mehreren Sprechern mit Komma trennen": "Skill flere opplesere med komma",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "I Cover Art Archive og Google Bilder, eller lim inn et kopiert bilde",
+ "Sprecher eines Hörbuchs, sonst leer": "Oppleser av en lydbok, ellers tom",
+ "Eigene Angaben": "Egne opplysninger",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "Med så få spor er koden ikke entydig. Under «Utgave» står mulige treff, eller skriv inn artist og album.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "MusicBrainz svarte ikke tidligere. Kanskje CD-en din allerede står der.",
+ "Noch einmal nachsehen": "Se etter på nytt",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz kjenner allerede denne CD-en: {0} – {1}. Du finner den i hovedvinduet under «Utgave».",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz kjenner ikke denne CD-en ennå.",
+ "Treffer wieder zeigen": "Vis treff igjen",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Velger du et treff, erstatter det det du har skrevet. Under «Egne opplysninger» får du det tilbake.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "Dra et bilde hit eller lim inn med Ctrl+V",
+ "Bild hier ablegen": "Slipp bildet her"
 }

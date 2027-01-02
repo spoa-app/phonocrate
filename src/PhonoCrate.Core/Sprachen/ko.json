@@ -1396,5 +1396,19 @@
  "Künstlername für Sampler": "컴필레이션의 아티스트 이름",
  "so in den Einstellungen": "설정에 있는 이름",
  "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "앨범 아티스트가 ‘Various’, ‘VA’, ‘Diverse’ 등이면 저장할 때 이 칸의 이름으로 바뀝니다. 각 곡의 아티스트는 그대로입니다. 이미 컬렉션에 있는 앨범은 ‘표기’에서 찾을 수 있습니다.",
- "Hinweisfenster, wenn eine Disc nicht lesbar ist": "디스크를 읽을 수 없으면 알림 창 표시"
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "디스크를 읽을 수 없으면 알림 창 표시",
+ "Gelesen von": "낭독",
+ "Bei mehreren Sprechern mit Komma trennen": "낭독자가 여럿이면 쉼표로 구분하세요",
+ "Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen": "Cover Art Archive와 Google 이미지에서 찾거나 복사한 그림 붙여넣기",
+ "Sprecher eines Hörbuchs, sonst leer": "오디오북 낭독자, 없으면 비어 있음",
+ "Eigene Angaben": "직접 입력한 정보",
+ "Bei so wenigen Titeln ist die Kennung nicht eindeutig. Unter „Edition“ stehen mögliche Treffer, oder trag Künstler und Album ein.": "곡이 이렇게 적으면 식별자가 고유하지 않습니다. ‘판’에 가능한 결과가 있습니다. 또는 아티스트와 앨범을 입력하세요.",
+ "MusicBrainz hat vorhin nicht geantwortet. Vielleicht steht deine CD dort schon.": "조금 전 MusicBrainz가 응답하지 않았습니다. CD가 이미 등록되어 있을 수 있습니다.",
+ "Noch einmal nachsehen": "다시 확인",
+ "MusicBrainz kennt diese CD schon: {0} – {1}. Du findest sie im Hauptfenster unter „Edition“.": "MusicBrainz에 이 CD가 이미 있습니다: {0} – {1}. 기본 창의 ‘판’에서 찾을 수 있습니다.",
+ "MusicBrainz kennt diese CD noch nicht.": "MusicBrainz에 아직 이 CD가 없습니다.",
+ "Treffer wieder zeigen": "결과 다시 표시",
+ "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "결과를 선택하면 입력한 내용이 바뀝니다. ‘직접 입력한 정보’에서 되돌릴 수 있습니다.",
+ "Bild hierher ziehen oder mit Strg+V einfügen": "그림을 여기로 끌거나 Ctrl+V로 붙여넣기",
+ "Bild hier ablegen": "여기에 그림 놓기"
 }
