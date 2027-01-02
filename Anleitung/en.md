@@ -1,4 +1,4 @@
-# PhonoCrate 0.57.0
+# PhonoCrate 0.58.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -202,6 +202,7 @@ The **DVD** tab turns film DVDs into MP4 files and data DVDs into ISO files. Whe
 - If the drive does not respond while reading, you can **Cancel** or **Eject** at any time. If nothing comes from the disc for 60 seconds, the program stops by itself and gives the reason. You set the time in the DVD settings under “Advanced”.
 - If the folder already exists or the DVD is already backed up, the setting decides. With **Ask** the program waits for your answer. You also reach the DVD settings through the gear icon.
 - While a CD is being read or batch mode is on, DVD detection pauses. The other way round, CDs pause while a DVD is being backed up.
+- MP4 has two extras, both of which you can switch off in the DVD settings. **Smooth motion** turns concerts and TV recordings into 50 instead of 25 frames per second, cinema films stay as they are. **Also keep the original sound** adds the DVD's own sound without loss next to the stereo track, including surround. You pick this second track in your player.
 - MP4 needs ffmpeg, see below.
 
 ## Updates

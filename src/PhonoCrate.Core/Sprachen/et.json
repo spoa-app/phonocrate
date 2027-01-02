@@ -1490,5 +1490,9 @@
  "Sprecher nachschlagen": "Otsi lugejaid",
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Samast raamatust on sageli mitu lugemist. Kahtluse korral kehtib ümbrisel olev: klõpsa pildil, et seda suurelt näha. Saadetakse ainult autor ja pealkiri.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Kõigil audioraamatutel on lugeja märgitud.",
- "Vielleicht steht der Name auf dem Cover.": "Võib-olla on nimi ümbrisel."
+ "Vielleicht steht der Name auf dem Cover.": "Võib-olla on nimi ümbrisel.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "Kontserdid ja telesalvestised liiguvad sujuvamalt, 25 asemel 50 kaadrit sekundis. See võtab kauem aega ja veidi rohkem ruumi. Kinofilmid jäävad nii, nagu need on.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "Sujuv liikumine (50 kaadrit sekundis)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "Iga keel saab kaks helirada: stereo, mis mängib kõikjal, ja DVD heli ilma kadudeta, ka ruumilisena. Teise valid mängijas.",
+ "Originalton zusätzlich behalten": "Säilita ka algne heli"
 }

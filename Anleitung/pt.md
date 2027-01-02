@@ -1,4 +1,4 @@
-# PhonoCrate 0.57.0
+# PhonoCrate 0.58.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -202,6 +202,7 @@ O separador **DVD** converte os DVD de filmes em ficheiros MP4 e os DVD de dados
 - Se a unidade não responder durante a leitura, podes **Cancelar** ou **Ejetar** a qualquer momento. Se durante 60 segundos não vier nada do disco, o programa para sozinho e diz o motivo. O tempo muda-se nas definições de DVD, na parte avançada.
 - Se a pasta já existir ou o DVD já estiver guardado, decide a definição. Com **Perguntar**, o programa espera pela tua resposta. Às definições de DVD também chegas pela roda dentada.
 - Enquanto um CD é lido ou o modo em série está ativo, a deteção de DVD fica parada. Ao contrário, os CD esperam enquanto um DVD é guardado.
+- Para MP4 há dois extras, ambos desativáveis nas definições de DVD. **Movimento fluido** converte concertos e gravações de televisão para 50 em vez de 25 imagens por segundo, os filmes de cinema ficam como estão. **Manter também o som original** junta à faixa estéreo o som do DVD sem perdas, também em surround. Esta segunda faixa escolhes no leitor.
 - Para MP4 é preciso o ffmpeg, ver abaixo.
 
 ## Atualizações

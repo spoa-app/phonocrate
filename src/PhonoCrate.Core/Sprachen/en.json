@@ -1490,5 +1490,9 @@
  "Sprecher nachschlagen": "Look up narrators",
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "There are often several recordings of the same book. If in doubt, go by the cover: click the picture to see it large. Only author and title are sent.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "The narrator is entered for all audiobooks.",
- "Vielleicht steht der Name auf dem Cover.": "The name may be on the cover."
+ "Vielleicht steht der Name auf dem Cover.": "The name may be on the cover.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "Concerts and TV recordings move more smoothly, with 50 instead of 25 frames per second. This takes longer and needs a little more space. Cinema films stay as they are.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "Smooth motion (50 frames per second)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "Each language gets two audio tracks: stereo, which plays everywhere, and the DVD's own sound without loss, including surround. You pick the second one in your player.",
+ "Originalton zusätzlich behalten": "Also keep the original sound"
 }

@@ -1,4 +1,4 @@
-# PhonoCrate 0.57.0
+# PhonoCrate 0.58.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -202,6 +202,7 @@ L'onglet **DVD** transforme les films en DVD en fichiers MP4 et les DVD de donn�
 - Si le lecteur ne répond pas pendant la lecture, tu peux à tout moment **Annuler** ou **Éjecter**. Si rien ne vient du disque pendant 60 secondes, le programme s’arrête tout seul et donne la raison. Cette durée se règle dans les réglages des DVD, dans la partie avancée.
 - Si le dossier existe déjà ou si le DVD est déjà sauvegardé, c'est le réglage qui décide. Avec **Demander**, le programme attend ta réponse. Les réglages DVD s'ouvrent aussi par la roue dentée.
 - Pendant la lecture d'un CD ou en mode série, la détection des DVD est en pause. À l'inverse, les CD sont en pause pendant la sauvegarde d'un DVD.
+- Le MP4 offre deux options, toutes deux désactivables dans les réglages des DVD. **Mouvement fluide** donne aux concerts et aux enregistrements télévisés 50 images par seconde au lieu de 25, les films de cinéma restent tels quels. **Conserver aussi le son original** ajoute à côté de la piste stéréo le son du DVD sans perte, y compris en surround. Tu choisis cette seconde piste dans le lecteur.
 - Le MP4 nécessite ffmpeg, voir plus bas.
 
 ## Mises à jour

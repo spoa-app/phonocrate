@@ -1490,5 +1490,9 @@
  "Sprecher nachschlagen": "Buscar narradores",
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "De un mismo libro suele haber varias lecturas. En caso de duda vale lo que pone en la carátula: haz clic en la imagen para verla grande. Solo se envían el autor y el título.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Todos los audiolibros tienen narrador.",
- "Vielleicht steht der Name auf dem Cover.": "Quizá el nombre esté en la carátula."
+ "Vielleicht steht der Name auf dem Cover.": "Quizá el nombre esté en la carátula.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "Los conciertos y las grabaciones de televisión se mueven con más suavidad, con 50 imágenes por segundo en lugar de 25. Tarda más y ocupa un poco más de espacio. Las películas de cine se quedan como están.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "Movimiento fluido (50 imágenes por segundo)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "Cada idioma recibe dos pistas de audio: estéreo, que funciona en todas partes, y el sonido del DVD sin pérdida, también envolvente. La segunda la eliges en el reproductor.",
+ "Originalton zusätzlich behalten": "Conservar también el sonido original"
 }

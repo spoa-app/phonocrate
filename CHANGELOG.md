@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.58.0 (02.01.2027)
+
+- Neu: **Flüssige Bewegung** für DVDs als MP4. Konzerte und Fernsehaufnahmen werden mit 50 statt 25 Bildern pro Sekunde gespeichert, in den USA und Japan mit 60 statt 30. Ob sich das lohnt, prüft das Programm an Proben aus jedem Film. Kinofilme bleiben, wie sie sind.
+- Neu: **Originalton zusätzlich behalten** für DVDs als MP4. Neben der Stereospur, die überall läuft, steht der Ton der DVD ohne Verlust, auch als Surround. Beides ist eingeschaltet und lässt sich in den Einstellungen für DVDs abschalten.
+
 ## 0.57.0 (02.01.2027)
 
 - Neu: **Sprecher nachschlagen** für Hörbücher in der Sammlung, beim Album oder unter „Weitere Aktionen“ für alle auf einmal. Das Programm fragt MusicBrainz, die Deutsche Nationalbibliothek und, mit deinem Schlüssel, Discogs. Daneben steht das Cover groß, zum Ablesen und Eintippen. Gespeichert wird erst nach einer Vorschau.

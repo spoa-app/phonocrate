@@ -51,6 +51,10 @@ public sealed class Einstellungen
     public int Mp4TonKbit { get; set; } = 256;
     /// <summary>Entfernt die Streifen, die Fernsehmaterial auf Computerbildschirmen zeigt.</summary>
     public bool Mp4Entflechten { get; set; } = true;
+    /// <summary>Macht aus jedem Halbbild ein Bild, also 50 statt 25 in der Sekunde. Gilt nur, wenn wirklich Halbbilder auf der DVD sind.</summary>
+    public bool Mp4FluessigeBewegung { get; set; } = true;
+    /// <summary>Übernimmt den Ton der DVD unverändert als zweite Spur neben Stereo.</summary>
+    public bool Mp4Originalton { get; set; } = true;
     public List<string> Mp4Zusatzargumente { get; set; } = [];
 
     public bool MkvUntertitel { get; set; } = true;

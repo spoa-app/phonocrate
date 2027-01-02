@@ -7,4 +7,7 @@
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../PhonoCrate.Core/PhonoCrate.Core.csproj" /></ItemGroup>
   <ItemGroup><Using Include="PhonoCrate.Core.Texts" Static="true" /></ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DvdSicherung.Tests" />
+  </ItemGroup>
 </Project>

@@ -1,4 +1,4 @@
-# PhonoCrate 0.57.0
+# PhonoCrate 0.58.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -202,6 +202,7 @@ It-tab **DVD** jibdel DVDs tal-films f'fajls MP4 u DVDs tad-dejta f'fajls ISO. M
 - Jekk id-drajv ma jirrispondix waqt il-qari, tista’ f’kull ħin tagħżel **Ikkanċella** jew **Oħroġ is-CD**. Jekk għal 60 sekonda ma jasal xejn mid-diska, il-programm jieqaf waħdu u jgħid ir-raġuni. Il-ħin tbiddlu fis-settings tad-DVDs, fil-parti avvanzata.
 - Jekk il-folder diġà jeżisti jew id-DVD diġà ssejvjat, jiddeċiedi s-setting. B’**Staqsi** il-programm jistenna r-risposta tiegħek. Is-settings tad-DVD tasal għalihom ukoll mir-rota.
 - Waqt li jinqara CD jew meta l-modalità ta' sensiela tkun mixgħula, l-għarfien tad-DVDs jieqaf. Bil-maqlub, is-CDs jistennew waqt li jiġi ssejvjat DVD.
+- Għal MP4 hemm żewġ żidiet, it-tnejn tista' titfihom fis-settings tad-DVDs. **Moviment lixx** jagħmel minn kunċerti u rekordings tat-TV 50 minflok 25 stampa fis-sekonda, il-films taċ-ċinema jibqgħu kif inhuma. **Żomm ukoll il-ħoss oriġinali** iżid ħdejn it-traċċa sterjo l-ħoss tad-DVD mingħajr telf, anke surround. Din it-tieni traċċa tagħżilha fil-plejer.
 - Għal MP4 hemm bżonn ta' ffmpeg, ara aktar 'l isfel.
 
 ## Aġġornamenti
