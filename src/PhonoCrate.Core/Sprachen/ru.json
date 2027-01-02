@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Настройки не сохранены: {0}",
  "Albumordner wählen": "Выбрать папку альбома",
  "In diesem Ordner liegt keine cd-info.json.": "В этой папке нет cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Новая версия запустится, когда вы откроете программу в следующий раз.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Новый язык начнёт действовать, когда вы откроете программу в следующий раз.",
  "Version {0} ist da.": "Вышла версия {0}.",
  "Cover wählen": "Выбрать обложку",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Своё имя файла",
  "Dateiname für {0}": "Имя файла: {0}",
  "Wähle mindestens einen Titel aus.": "Выберите хотя бы один фильм.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO и папка всегда содержат весь DVD, независимо от отметок."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO и папка всегда содержат весь DVD, независимо от отметок.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate перезапустится сам, как только всё завершится.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Запрос отправляется, только когда вы нажимаете «Найти чтецов» в коллекции. Передаются автор и название.",
+ "Nach Sprechern von Hörbüchern fragen": "Спрашивать о чтецах аудиокниг",
+ "Alle nachsehen": "Найти для всех",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Показывать и аудиокниги, у которых чтец уже указан",
+ "Sprecher nachschlagen": "Найти чтецов",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "У одной книги часто бывает несколько записей. Если сомневаетесь, верьте обложке: нажмите на картинку, чтобы увеличить её. Передаются только автор и название.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Чтец указан у всех аудиокниг.",
+ "Vielleicht steht der Name auf dem Cover.": "Возможно, имя есть на обложке."
 }

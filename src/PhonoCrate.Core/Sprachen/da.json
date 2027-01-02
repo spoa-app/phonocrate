@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Indstillingerne blev ikke gemt: {0}",
  "Albumordner wählen": "Vælg albummappe",
  "In diesem Ordner liegt keine cd-info.json.": "Der er ingen cd-info.json i denne mappe.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Den nye version starter, næste gang du åbner programmet.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Det nye sprog gælder, næste gang du åbner programmet.",
  "Version {0} ist da.": "Version {0} er klar.",
  "Cover wählen": "Vælg cover",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Eget filnavn",
  "Dateiname für {0}": "Filnavn til {0}",
  "Wähle mindestens einen Titel aus.": "Vælg mindst én titel.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO og mappe indeholder altid hele dvd’en, uanset fluebenene."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO og mappe indeholder altid hele dvd’en, uanset fluebenene.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate genstarter af sig selv, så snart alt er færdigt.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Der spørges kun, når du klikker på “Slå oplæsere op” i samlingen. Forfatter og titel sendes.",
+ "Nach Sprechern von Hörbüchern fragen": "Spørg efter oplæsere af lydbøger",
+ "Alle nachsehen": "Slå alle op",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Vis også lydbøger, hvor oplæseren allerede er angivet",
+ "Sprecher nachschlagen": "Slå oplæsere op",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Der findes ofte flere indlæsninger af samme bog. Er du i tvivl, gælder det, der står på coveret: klik på billedet for at se det stort. Kun forfatter og titel sendes.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Oplæseren er angivet for alle lydbøger.",
+ "Vielleicht steht der Name auf dem Cover.": "Måske står navnet på coveret."
 }

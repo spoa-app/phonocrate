@@ -74,7 +74,7 @@ public sealed class CollectionWindow : Window
     private readonly Button _retag = new() { Content = T("Neu taggen") };
     private readonly MenuItem _covers = new() { Header = T("Cover ergänzen") };
     private readonly Button _spellings = new();
-    private readonly MenuItem _renumber = new() { Header = T("Nummerierung angleichen") };
+    private readonly MenuItem _renumber = new() { Header = T("Nummerierung angleichen") }, _narrators = new() { Header = T("Sprecher nachschlagen") };
     private readonly Button _ripped = new() { IsVisible = false };
     private readonly MenuItem _export = new() { Header = T("Liste exportieren") };
     private readonly Button _playlists = new() { Content = T("Wiedergabelisten") };
@@ -238,6 +238,7 @@ public sealed class CollectionWindow : Window
         ToolTip.SetTip(_device, T("Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3"));
         _renumber.Click += async (_, _) => { if (_model.CanChange) await MainWindow.RenumberAsync(_model, this, false); };
         _spellings.Click += (_, _) => SpellingWindow.Open(_model, Home);
+        _narrators.Click += (_, _) => NarratorWindow.Open(_model, Home, Selection().Select(e => e.Item).FirstOrDefault(i => i.Album.IsAudiobook));
         _retag.Click += async (_, _) =>
         {
             var discs = Selection().Select(e => e.Item).Distinct().ToList();
@@ -286,7 +287,7 @@ public sealed class CollectionWindow : Window
         var limits = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _kind, _view, _years } };
         Grid.SetColumn(limits, 1);
         Grid.SetColumn(Settings, 2);
-        _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, _renumber, new Separator(), _export } };
+        _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, _renumber, _narrators, new Separator(), _export } };
         if (showMain != null)
         {
             var back = new MenuItem { Header = T("Hauptfenster zeigen") };

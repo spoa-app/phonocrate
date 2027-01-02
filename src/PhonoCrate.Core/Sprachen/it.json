@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Impostazioni non salvate: {0}",
  "Albumordner wählen": "Scegli la cartella dell'album",
  "In diesem Ordner liegt keine cd-info.json.": "In questa cartella non c'è cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "La nuova versione parte alla prossima apertura del programma.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "La nuova lingua vale dalla prossima apertura del programma.",
  "Version {0} ist da.": "È disponibile la versione {0}.",
  "Cover wählen": "Scegli copertina",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Nome file personale",
  "Dateiname für {0}": "Nome file per {0}",
  "Wähle mindestens einen Titel aus.": "Scegli almeno un titolo.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO e cartella contengono sempre l’intero DVD, a prescindere dalle caselle."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO e cartella contengono sempre l’intero DVD, a prescindere dalle caselle.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate si riavvia da solo appena tutto è finito.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "La richiesta parte solo se fai clic su «Cerca narratori» nella collezione. Vengono inviati autore e titolo.",
+ "Nach Sprechern von Hörbüchern fragen": "Chiedi i narratori degli audiolibri",
+ "Alle nachsehen": "Cerca tutti",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Mostra anche gli audiolibri con narratore già inserito",
+ "Sprecher nachschlagen": "Cerca narratori",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Dello stesso libro esistono spesso più letture. Nel dubbio vale ciò che c’è sulla copertina: fai clic sull’immagine per ingrandirla. Vengono inviati solo autore e titolo.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Tutti gli audiolibri hanno il narratore.",
+ "Vielleicht steht der Name auf dem Cover.": "Forse il nome è sulla copertina."
 }

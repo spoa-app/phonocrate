@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "सेटिंग सहेजी नहीं गईं: {0}",
  "Albumordner wählen": "एल्बम फ़ोल्डर चुनें",
  "In diesem Ordner liegt keine cd-info.json.": "इस फ़ोल्डर में cd-info.json नहीं है।",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "अगली बार प्रोग्राम खोलने पर नया संस्करण शुरू होगा।",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "नई भाषा अगली बार प्रोग्राम खोलने पर लागू होगी।",
  "Version {0} ist da.": "संस्करण {0} आ गया है।",
  "Cover wählen": "कवर चुनें",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "अपना फ़ाइल नाम",
  "Dateiname für {0}": "{0} के लिए फ़ाइल नाम",
  "Wähle mindestens einen Titel aus.": "कम से कम एक शीर्षक चुनें।",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO और फ़ोल्डर में हमेशा पूरी DVD होती है, चाहे कुछ भी चुना हो।"
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO और फ़ोल्डर में हमेशा पूरी DVD होती है, चाहे कुछ भी चुना हो।",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "सब कुछ पूरा होते ही PhonoCrate अपने आप फिर से शुरू होगा।",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "केवल तब पूछा जाता है जब आप संग्रह में “वाचक खोजें” पर क्लिक करते हैं। लेखक और शीर्षक भेजे जाते हैं।",
+ "Nach Sprechern von Hörbüchern fragen": "ऑडियोबुक के वाचक पूछें",
+ "Alle nachsehen": "सभी खोजें",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "वे ऑडियोबुक भी दिखाएँ जिनके वाचक पहले से दर्ज हैं",
+ "Sprecher nachschlagen": "वाचक खोजें",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "एक ही किताब के अक्सर कई पाठ होते हैं। संदेह हो तो कवर पर लिखा मान्य है: बड़ा देखने के लिए चित्र पर क्लिक करें। केवल लेखक और शीर्षक भेजे जाते हैं।",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "सभी ऑडियोबुक में वाचक दर्ज हैं।",
+ "Vielleicht steht der Name auf dem Cover.": "शायद नाम कवर पर हो।"
 }

@@ -1,4 +1,4 @@
-# PhonoCrate 0.56.0
+# PhonoCrate 0.57.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -131,7 +131,7 @@ El programa reparte los álbumes en las áreas **Música**, **Clásica**, **Band
 
 **Carpetas propias:** de fábrica todas las áreas comparten las mismas carpetas. En Ajustes, **Áreas**, das a cada área la suya, por ejemplo `Clásica/{komponist}/{album}`. Está dentro de la colección. Vale para los álbumes nuevos. Los existentes se mueven cuando los seleccionas y los guardas en **Editar**; antes ves una vista previa.
 
-**Los audiolibros** se importan como la música antigua. Los archivos M4B quedan sin cambios y conservan sus capítulos. Si faltan números de pista, vale el orden de los nombres de archivo. Las listas de reproducción por reglas solo incluyen audiolibros si indicas su género. En el campo **Leído por** están los narradores, varios separados por comas. Solo aparece en los audiolibros, en la ventana principal, en **Editar** y en la colección, y la búsqueda los encuentra. El artista sigue siendo el autor. Se guarda en un campo propio del archivo (`NARRATOR`) y, si está libre, en el campo compositor, porque algunos reproductores de audiolibros solo miran allí.
+**Los audiolibros** se importan como la música antigua. Los archivos M4B quedan sin cambios y conservan sus capítulos. Si faltan números de pista, vale el orden de los nombres de archivo. Las listas de reproducción por reglas solo incluyen audiolibros si indicas su género. En el campo **Leído por** están los narradores, varios separados por comas. Solo aparece en los audiolibros, en la ventana principal, en **Editar** y en la colección, y la búsqueda los encuentra. El artista sigue siendo el autor. Se guarda en un campo propio del archivo (`NARRATOR`) y, si está libre, en el campo compositor, porque algunos reproductores de audiolibros solo miran allí. Si falta el narrador en álbumes de la colección, ayuda **Buscar narradores**, junto al álbum o en **Más acciones** para todos. Elige una sugerencia de internet o lee el nombre en la carátula grande. No se guarda nada antes de la vista previa.
 
 ## Editar etiquetas y carátulas
 
@@ -206,7 +206,7 @@ La pestaña **DVD** convierte las películas en DVD en archivos MP4 y los DVD de
 
 ## Versiones
 
-En Ajustes, **Versiones**, ves si hay una versión nueva y qué cambia. El botón de actualización la descarga de GitHub, comprueba la suma de verificación y sustituye `PhonoCrate.exe`. Los ajustes y la colección se conservan. El programa lo comprueba al iniciar y después cada seis horas. Mientras haya una versión nueva, la rueda dentada y la pestaña **Versiones** aparecen en color. El programa no instala nada por sí mismo. El programa solo se ejecuta una vez: un segundo inicio trae la ventana abierta al frente.
+En Ajustes, **Versiones**, ves si hay una versión nueva y qué cambia. El botón de actualización la descarga de GitHub, comprueba la suma de verificación y sustituye `PhonoCrate.exe`. Los ajustes y la colección se conservan. El programa lo comprueba al iniciar y después cada seis horas. Mientras haya una versión nueva, la rueda dentada y la pestaña **Versiones** aparecen en color. El programa no instala nada por sí mismo. El programa solo se ejecuta una vez: un segundo inicio trae la ventana abierta al frente. Tras una actualización aparece **Reiniciar ahora** arriba en la ventana principal. Si todavía hay algo en marcha, el programa espera a que termine.
 
 Si una versión nueva no arranca, la anterior está al lado como `PhonoCrate.alt.exe`.
 
@@ -367,6 +367,7 @@ Los DVD adicionales no se cuentan. Si falta el número de CD en los datos, escr�
 - MusicBrainz para los datos de las pistas, Cover Art Archive para las carátulas: activados, gratuitos, sin cuenta. Wikidata solo cuando consultas una grafía.
 - GnuDB, el sucesor de freedb: se consulta cuando MusicBrainz no está seguro. El servicio exige una dirección de correo. Escríbela en Ajustes, Datos, si no se omite.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- Biblioteca Nacional de Alemania (Deutsche Nationalbibliothek): solo cuando buscas narradores de audiolibros, sin cuenta. Se envían el autor y el título.
 - AcoustID: solo si haces clic en «Reconocer por el sonido», con tu propia clave gratuita.
 - Base de datos de CUETools para comparar sumas de verificación: activada, sin cuenta. Solo se transmite el índice del CD.
 

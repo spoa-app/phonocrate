@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Asetuksia ei tallennettu: {0}",
  "Albumordner wählen": "Valitse albumin kansio",
  "In diesem Ordner liegt keine cd-info.json.": "Tässä kansiossa ei ole cd-info.json-tiedostoa.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Uusi versio käynnistyy, kun avaat ohjelman seuraavan kerran.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Uusi kieli on käytössä, kun avaat ohjelman seuraavan kerran.",
  "Version {0} ist da.": "Versio {0} on saatavilla.",
  "Cover wählen": "Valitse kansi",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Oma tiedostonimi",
  "Dateiname für {0}": "Tiedostonimi: {0}",
  "Wähle mindestens einen Titel aus.": "Valitse vähintään yksi nimike.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ja kansio sisältävät aina koko DVD:n valinnoista riippumatta."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ja kansio sisältävät aina koko DVD:n valinnoista riippumatta.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate käynnistyy itsestään uudelleen, kun kaikki on valmista.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Kysely tehdään vain, kun napsautat kokoelmassa ”Hae lukijat”. Kirjailija ja nimi lähetetään.",
+ "Nach Sprechern von Hörbüchern fragen": "Kysy äänikirjojen lukijoita",
+ "Alle nachsehen": "Hae kaikki",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Näytä myös äänikirjat, joiden lukija on jo merkitty",
+ "Sprecher nachschlagen": "Hae lukijat",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Samasta kirjasta on usein monta luentaa. Jos epäröit, kannen tieto ratkaisee: napsauta kuvaa, niin näet sen suurena. Vain kirjailija ja nimi lähetetään.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Kaikkien äänikirjojen lukija on merkitty.",
+ "Vielleicht steht der Name auf dem Cover.": "Ehkä nimi on kannessa."
 }

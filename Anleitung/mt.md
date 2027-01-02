@@ -1,4 +1,4 @@
-# PhonoCrate 0.56.0
+# PhonoCrate 0.57.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -131,7 +131,7 @@ Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-f
 
 **Fowlders separati:** Mill-bidu l-oqsma kollha jużaw l-istess fowlders. Taħt Issettjar, **Oqsma**, tagħti lil kull qasam tiegħu, pereżempju `Klassika/{komponist}/{album}`. Ikun ġewwa l-kollezzjoni. Dan jgħodd għal albums ġodda. Dawk eżistenti jiċċaqalqu meta tagħżilhom u ssejvjahom taħt **Editja**; l-ewwel tara previżjoni.
 
-**L-awdjokotba** jiġu importati bħall-mużika antika. Il-fajls M4B jibqgħu kif inhuma u jżommu l-kapitli. Jekk in-numri tat-traċċi jkunu neqsin, tgħodd l-ordni tal-ismijiet tal-fajls. Playlists mimlija skont regoli jinkludu awdjokotba biss jekk tikteb il-ġeneru tagħhom. Fil-qasam **Moqri minn** hemm il-qarrejja, mifrudin b'virgola. Jidher biss għall-awdjokotba, fit-tieqa prinċipali, taħt **Editja** u fil-kollezzjoni, u t-tfittxija ssibhom. L-artist jibqa' l-awtur. Jinżamm f'qasam għalih fil-fajl (`NARRATOR`) u, jekk ikun vojt, fil-qasam tal-kompożitur, għax xi plejers tal-awdjokotba jħarsu hemm biss.
+**L-awdjokotba** jiġu importati bħall-mużika antika. Il-fajls M4B jibqgħu kif inhuma u jżommu l-kapitli. Jekk in-numri tat-traċċi jkunu neqsin, tgħodd l-ordni tal-ismijiet tal-fajls. Playlists mimlija skont regoli jinkludu awdjokotba biss jekk tikteb il-ġeneru tagħhom. Fil-qasam **Moqri minn** hemm il-qarrejja, mifrudin b'virgola. Jidher biss għall-awdjokotba, fit-tieqa prinċipali, taħt **Editja** u fil-kollezzjoni, u t-tfittxija ssibhom. L-artist jibqa' l-awtur. Jinżamm f'qasam għalih fil-fajl (`NARRATOR`) u, jekk ikun vojt, fil-qasam tal-kompożitur, għax xi plejers tal-awdjokotba jħarsu hemm biss. Jekk in-narratur ikun nieqes f'albums tal-kollezzjoni, tgħin **Fittex in-narraturi**, ħdejn l-album jew taħt **Aktar azzjonijiet** għal kollha. Agħżel suġġeriment mill-internet jew aqra l-isem minn fuq il-qoxra l-kbira. Ma jinżamm xejn qabel il-previżjoni.
 
 ## Kif teditja t-tags u l-qxur
 
@@ -206,7 +206,7 @@ It-tab **DVD** jibdel DVDs tal-films f'fajls MP4 u DVDs tad-dejta f'fajls ISO. M
 
 ## Aġġornamenti
 
-Taħt Issettjar, **Aġġornamenti**, tara jekk hemmx verżjoni ġdida u x'jinbidel. Il-buttuna tal-aġġornament tniżżilha minn GitHub, tivverifika ċ-checksum u tibdel `PhonoCrate.exe`. L-issettjar u l-kollezzjoni jibqgħu. Il-programm jiċċekkja fil-bidu u mbagħad kull sitt sigħat. Sakemm ikun hemm verżjoni ġdida, ir-rota u t-tab **Aġġornamenti** ikunu kkuluriti. Ma jinstalla xejn waħdu. Il-programm jaħdem darba biss: jekk terġa' tiftħu, it-tieqa miftuħa tiġi quddiem.
+Taħt Issettjar, **Aġġornamenti**, tara jekk hemmx verżjoni ġdida u x'jinbidel. Il-buttuna tal-aġġornament tniżżilha minn GitHub, tivverifika ċ-checksum u tibdel `PhonoCrate.exe`. L-issettjar u l-kollezzjoni jibqgħu. Il-programm jiċċekkja fil-bidu u mbagħad kull sitt sigħat. Sakemm ikun hemm verżjoni ġdida, ir-rota u t-tab **Aġġornamenti** ikunu kkuluriti. Ma jinstalla xejn waħdu. Il-programm jaħdem darba biss: jekk terġa' tiftħu, it-tieqa miftuħa tiġi quddiem. Wara aġġornament, **Erġa' ibda issa** jidher fuq fit-tieqa prinċipali. Jekk xi ħaġa tkun għadha għaddejja, il-programm jistenna sakemm tispiċċa.
 
 Jekk verżjoni ġdida ma tibdiex, dik ta' qabel tinsab ħdejha bħala `PhonoCrate.alt.exe`.
 
@@ -367,6 +367,7 @@ DVDs bonus ma jingħaddux. Jekk in-numru tas-CD ikun nieqes mid-dejta, iktbu fit
 - MusicBrainz għad-dejta tat-traċċi, Cover Art Archive għall-qxur: mixgħulin, bla ħlas, mingħajr kont. Wikidata biss meta tfittex kitba.
 - GnuDB, is-suċċessur ta' freedb: jiġi mfittex meta MusicBrainz ma jkunx ċert. Is-servizz jitlob indirizz tal-imejl. Iktbu taħt Issettjar, Dejta, inkella jinqabeż.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- Librerija Nazzjonali Ġermaniża (Deutsche Nationalbibliothek): biss meta tfittex in-narraturi tal-awdjokotba, mingħajr kont. Jintbagħtu l-awtur u t-titlu.
 - AcoustID: biss meta tikklikkja “Agħraf mill-ħoss”, biċ-ċavetta tiegħek b’xejn.
 - Id-database ta' CUETools biex jitqabblu ċ-checksums: mixgħula, mingħajr kont. Jintbagħat biss l-indiċi tas-CD.
 

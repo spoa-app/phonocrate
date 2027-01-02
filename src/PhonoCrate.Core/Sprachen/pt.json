@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Definições não guardadas: {0}",
  "Albumordner wählen": "Escolher a pasta do álbum",
  "In diesem Ordner liegt keine cd-info.json.": "Nesta pasta não há cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "A nova versão arranca da próxima vez que abrires o programa.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "O novo idioma vale da próxima vez que abrires o programa.",
  "Version {0} ist da.": "A versão {0} está disponível.",
  "Cover wählen": "Escolher capa",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Nome de ficheiro próprio",
  "Dateiname für {0}": "Nome de ficheiro para {0}",
  "Wähle mindestens einen Titel aus.": "Escolhe pelo menos um título.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "O ISO e a pasta contêm sempre o DVD completo, seja o que for que assinales."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "O ISO e a pasta contêm sempre o DVD completo, seja o que for que assinales.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "O PhonoCrate reinicia sozinho assim que tudo estiver pronto.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Só é consultada quando clicas em «Procurar narradores» na coleção. São enviados o autor e o título.",
+ "Nach Sprechern von Hörbüchern fragen": "Perguntar pelos narradores de audiolivros",
+ "Alle nachsehen": "Procurar todos",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Mostrar também audiolivros cujo narrador já está indicado",
+ "Sprecher nachschlagen": "Procurar narradores",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Do mesmo livro há muitas vezes várias leituras. Em caso de dúvida vale o que está na capa: clica na imagem para a veres grande. Só são enviados o autor e o título.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Todos os audiolivros têm o narrador indicado.",
+ "Vielleicht steht der Name auf dem Cover.": "Talvez o nome esteja na capa."
 }

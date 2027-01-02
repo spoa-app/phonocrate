@@ -49,7 +49,11 @@ public partial class SettingsWindow : Window
         _ = ShowFfmpegAsync();
         if (known != null) Mark(known);
         if (updates) UpdatesTab.IsSelected = true;
-        if (_settings.CheckForUpdates) _ = CheckAppAsync();
+        void Update() => ShowUpdater();
+        Updater.Changed += Update;
+        Closed += (_, _) => Updater.Changed -= Update;
+        if (ShowUpdater()) { }
+        else if (_settings.CheckForUpdates) _ = CheckAppAsync();
         else AppState.Text = T($"Du hast Version {OnlineData.Version}. {""}").TrimEnd();
     }
 
@@ -94,7 +98,7 @@ public partial class SettingsWindow : Window
     private void Mark(AppUpdate.Release? release)
     {
         _release = release;
-        var text = release == null ? T("Updates") : T($"Version {release.Version} ist da.");
+        var text = release == null ? T("Updates") : Updater.Installed != null ? Updater.InstalledText : T($"Version {release.Version} ist da.");
         UpdatesMark.Classes.Set("new", release != null);
         Zugang.Benenne(UpdatesTab, release == null ? text : $"{T("Updates")}. {text}");
         ToolTip.SetTip(UpdatesTab, release == null ? null : text);
@@ -119,27 +123,30 @@ public partial class SettingsWindow : Window
         catch (OperationCanceledException) { }
         catch (IOException e) { AppState.Text = T($"Du hast Version {OnlineData.Version}. {e.Message}"); }
         AppCheck.IsEnabled = true;
+        ShowUpdater();
     }
 
     private async void CheckApp(object? s, RoutedEventArgs e) => await CheckAppAsync();
 
     private async void InstallApp(object? s, RoutedEventArgs e)
     {
-        if (_release is not { } release || Environment.ProcessPath is not { } exe) return;
-        AppInstall.IsEnabled = AppCheck.IsEnabled = false;
-        AppBar.IsVisible = true;
-        AppState.Text = T($"Version {release.Version} wird geladen …");
-        try
-        {
-            using var http = OnlineData.CreateClient();
-            await new AppUpdate(http).InstallAsync(release, exe, new Progress<double>(f => AppBar.Value = f), _closed.Token);
-            AppState.Text = T($"Version {release.Version} ist installiert und läuft nach einem Neustart.");
-            (AppInstall.IsVisible, AppRestart.IsVisible, AppCheck.IsVisible) = (false, true, false);
-        }
-        catch (OperationCanceledException) { }
-        catch (IOException x) { AppState.Text = x.Message; }
-        AppBar.IsVisible = false;
-        AppInstall.IsEnabled = AppCheck.IsEnabled = true;
+        if (_release is { } release && Environment.ProcessPath is { } exe) await Updater.InstallAsync(release, exe);
+    }
+
+    /// <summary>Lädt eine neue Version oder ist sie schon installiert, steht das hier, auch wenn das Fenster zwischendurch zu war.</summary>
+    /// <returns>True, wenn es dazu etwas zu sagen gibt.</returns>
+    private bool ShowUpdater()
+    {
+        var (loading, installed) = (Updater.Loading, Updater.Installed);
+        (AppBar.IsVisible, AppBar.Value, AppRestart.IsVisible) = (loading != null, Updater.Fraction, installed != null);
+        AppInstall.IsEnabled = loading == null;
+        AppCheck.IsEnabled = loading == null;
+        AppCheck.IsVisible = installed == null;
+        if (installed != null) { Mark(installed); AppInstall.IsVisible = false; }
+        var text = installed != null ? Updater.InstalledText : loading != null ? T($"Version {loading.Version} wird geladen …") : Updater.Problem;
+        if (text == "") return false;
+        if (AppState.Text != text) AppState.Text = text;
+        return loading != null || installed != null;
     }
 
     private void RestartApp(object? s, RoutedEventArgs e)

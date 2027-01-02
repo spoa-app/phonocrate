@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Οι ρυθμίσεις δεν αποθηκεύτηκαν: {0}",
  "Albumordner wählen": "Επιλογή φακέλου του άλμπουμ",
  "In diesem Ordner liegt keine cd-info.json.": "Σε αυτόν τον φάκελο δεν υπάρχει cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Η νέα έκδοση θα ξεκινήσει την επόμενη φορά που θα ανοίξεις το πρόγραμμα.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Η νέα γλώσσα ισχύει από την επόμενη φορά που θα ανοίξεις το πρόγραμμα.",
  "Version {0} ist da.": "Η έκδοση {0} είναι διαθέσιμη.",
  "Cover wählen": "Επιλογή εξωφύλλου",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Δικό σου όνομα αρχείου",
  "Dateiname für {0}": "Όνομα αρχείου για {0}",
  "Wähle mindestens einen Titel aus.": "Διάλεξε τουλάχιστον έναν τίτλο.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "Το ISO και ο φάκελος περιέχουν πάντα όλο το DVD, ανεξάρτητα από τις επιλογές."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "Το ISO και ο φάκελος περιέχουν πάντα όλο το DVD, ανεξάρτητα από τις επιλογές.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "Το PhonoCrate επανεκκινεί μόνο του μόλις τελειώσουν όλα.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Γίνεται ερώτηση μόνο όταν πατάς «Αναζήτηση αφηγητών» στη συλλογή. Στέλνονται συγγραφέας και τίτλος.",
+ "Nach Sprechern von Hörbüchern fragen": "Ερώτηση για αφηγητές ηχοβιβλίων",
+ "Alle nachsehen": "Αναζήτηση όλων",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Εμφάνιση και ηχοβιβλίων με ήδη καταχωρισμένο αφηγητή",
+ "Sprecher nachschlagen": "Αναζήτηση αφηγητών",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Για το ίδιο βιβλίο υπάρχουν συχνά πολλές αναγνώσεις. Αν αμφιβάλλεις, ισχύει ό,τι γράφει το εξώφυλλο: κάνε κλικ στην εικόνα για να τη δεις μεγάλη. Στέλνονται μόνο συγγραφέας και τίτλος.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Ο αφηγητής είναι καταχωρισμένος σε όλα τα ηχοβιβλία.",
+ "Vielleicht steht der Name auf dem Cover.": "Ίσως το όνομα είναι στο εξώφυλλο."
 }

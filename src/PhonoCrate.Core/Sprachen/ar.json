@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "لم تُحفظ الإعدادات: {0}",
  "Albumordner wählen": "اختيار مجلد الألبوم",
  "In diesem Ordner liegt keine cd-info.json.": "لا يوجد في هذا المجلد ملف cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "سيبدأ الإصدار الجديد عند فتح البرنامج في المرة القادمة.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "ستُستخدم اللغة الجديدة عند فتح البرنامج في المرة القادمة.",
  "Version {0} ist da.": "الإصدار {0} متاح.",
  "Cover wählen": "اختيار الغلاف",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "اسم ملف خاص",
  "Dateiname für {0}": "اسم الملف لـ {0}",
  "Wähle mindestens einen Titel aus.": "اختر عنوانًا واحدًا على الأقل.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "يحتوي ISO والمجلد دائمًا على قرص DVD كاملًا بغض النظر عن العلامات."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "يحتوي ISO والمجلد دائمًا على قرص DVD كاملًا بغض النظر عن العلامات.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "يعيد PhonoCrate تشغيل نفسه فور انتهاء كل شيء.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "لا يُسأل إلا عندما تنقر على «البحث عن القرّاء» في المجموعة. يُرسَل المؤلف والعنوان.",
+ "Nach Sprechern von Hörbüchern fragen": "السؤال عن قرّاء الكتب الصوتية",
+ "Alle nachsehen": "البحث عن الكل",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "إظهار الكتب الصوتية التي أُدخل قارئها أيضًا",
+ "Sprecher nachschlagen": "البحث عن القرّاء",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "غالبًا ما توجد عدة قراءات للكتاب نفسه. عند الشك يُعتمد ما على الغلاف: انقر على الصورة لعرضها كبيرة. يُرسَل المؤلف والعنوان فقط.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "القارئ مُدخل في جميع الكتب الصوتية.",
+ "Vielleicht steht der Name auf dem Cover.": "ربما يكون الاسم على الغلاف."
 }

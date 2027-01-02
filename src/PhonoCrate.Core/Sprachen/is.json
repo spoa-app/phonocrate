@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Stillingar ekki vistaðar: {0}",
  "Albumordner wählen": "Velja plötumöppu",
  "In diesem Ordner liegt keine cd-info.json.": "Engin cd-info.json er í þessari möppu.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Nýja útgáfan ræsist næst þegar þú opnar forritið.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Nýja tungumálið gildir næst þegar þú opnar forritið.",
  "Version {0} ist da.": "Útgáfa {0} er komin.",
  "Cover wählen": "Velja umslag",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Eigið skráarheiti",
  "Dateiname für {0}": "Skráarheiti fyrir {0}",
  "Wähle mindestens einen Titel aus.": "Veldu að minnsta kosti einn titil.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO og mappa innihalda alltaf allan DVD-diskinn, óháð hökunum."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO og mappa innihalda alltaf allan DVD-diskinn, óháð hökunum.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate endurræsir sig sjálft um leið og öllu er lokið.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Aðeins er spurt þegar þú smellir á „Fletta upp lesurum“ í safninu. Höfundur og titill eru sendir.",
+ "Nach Sprechern von Hörbüchern fragen": "Spyrja um lesara hljóðbóka",
+ "Alle nachsehen": "Fletta upp öllum",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Sýna líka hljóðbækur þar sem lesari er þegar skráður",
+ "Sprecher nachschlagen": "Fletta upp lesurum",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Oft eru til nokkrir lestrar á sömu bók. Í vafa gildir það sem stendur á umslaginu: smelltu á myndina til að sjá hana stóra. Aðeins höfundur og titill eru sendir.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Lesari er skráður við allar hljóðbækur.",
+ "Vielleicht steht der Name auf dem Cover.": "Kannski stendur nafnið á umslaginu."
 }

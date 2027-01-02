@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Níor sábháladh na socruithe: {0}",
  "Albumordner wählen": "Roghnaigh fillteán an albaim",
  "In diesem Ordner liegt keine cd-info.json.": "Níl aon cd-info.json san fhillteán seo.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Tosóidh an leagan nua an chéad uair eile a osclaíonn tú an clár.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Beidh an teanga nua i bhfeidhm an chéad uair eile a osclaíonn tú an clár.",
  "Version {0} ist da.": "Tá leagan {0} ar fáil.",
  "Cover wählen": "Roghnaigh clúdach",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Ainm comhaid féin",
  "Dateiname für {0}": "Ainm comhaid do {0}",
  "Wähle mindestens einen Titel aus.": "Roghnaigh teideal amháin ar a laghad.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "Bíonn an DVD iomlán san ISO agus san fhillteán i gcónaí, is cuma cad atá ticeáilte."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "Bíonn an DVD iomlán san ISO agus san fhillteán i gcónaí, is cuma cad atá ticeáilte.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "Atosaíonn PhonoCrate uaidh féin a luaithe a bhíonn gach rud críochnaithe.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Ní chuirtear ceist ach nuair a chliceálann tú “Cuardaigh scéalaithe” sa bhailiúchán. Seoltar an t-údar agus an teideal.",
+ "Nach Sprechern von Hörbüchern fragen": "Fiafraigh faoi scéalaithe closleabhar",
+ "Alle nachsehen": "Cuardaigh gach ceann",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Taispeáin closleabhair a bhfuil a scéalaí iontráilte cheana freisin",
+ "Sprecher nachschlagen": "Cuardaigh scéalaithe",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Is minic a bhíonn roinnt léamh ar an leabhar céanna. Má tá amhras ort, glac leis an gclúdach: cliceáil ar an bpictiúr chun é a fheiceáil mór. Ní sheoltar ach an t-údar agus an teideal.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Tá an scéalaí iontráilte do gach closleabhar.",
+ "Vielleicht steht der Name auf dem Cover.": "B’fhéidir go bhfuil an t-ainm ar an gclúdach."
 }

@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Astellungen net gespäichert: {0}",
  "Albumordner wählen": "Albumdossier wielen",
  "In diesem Ordner liegt keine cd-info.json.": "An dësem Dossier läit keng cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Déi nei Versioun start, wanns du de Programm déi nächst Kéier opméchs.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Déi nei Sprooch gëllt, wanns du de Programm déi nächst Kéier opméchs.",
  "Version {0} ist da.": "Versioun {0} ass do.",
  "Cover wählen": "Cover wielen",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Eegene Fichiersnumm",
  "Dateiname für {0}": "Fichiersnumm fir {0}",
  "Wähle mindestens einen Titel aus.": "Wiel mindestens een Titel aus.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO an Dossier enthalen ëmmer déi ganz DVD, egal wat ugekräizt ass."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO an Dossier enthalen ëmmer déi ganz DVD, egal wat ugekräizt ass.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate start vu selwer nei, soubal alles fäerdeg ass.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Et gëtt nëmme gefrot, wann s du an der Sammlung op „Virlieser nosichen“ klicks. Auteur an Titel ginn iwwerdroen.",
+ "Nach Sprechern von Hörbüchern fragen": "No Virlieser vun Hörbicher froen",
+ "Alle nachsehen": "All nosichen",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Och Hörbicher weisen, bei deenen de Virlieser schonn agedroen ass",
+ "Sprecher nachschlagen": "Virlieser nosichen",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Vum selwechte Buch gëtt et dacks méi Liesungen. Am Zweiwel gëllt, wat um Cover steet: Klick op d’Bild, fir et grouss ze gesinn. Nëmmen Auteur an Titel ginn iwwerdroen.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Bei allen Hörbicher ass de Virlieser agedroen.",
+ "Vielleicht steht der Name auf dem Cover.": "Vläicht steet den Numm um Cover."
 }

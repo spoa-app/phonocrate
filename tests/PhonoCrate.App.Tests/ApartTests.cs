@@ -106,6 +106,54 @@ public partial class AccessTests
         return true;
     }, CancellationToken.None);
 
+    /// <summary>Nach dem Installieren bleibt „Jetzt neu starten“ da, auch während etwas läuft und nachdem die Einstellungen zu waren. Der Neustart wartet, bis alles fertig ist.</summary>
+    [Fact]
+    public Task NeustartNachUpdateGehtNichtVerloren() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "leer"), PlaySound = false, WatchDrives = false, CheckForUpdates = false });
+        main.Show();
+        var (line, text, button, restarts, before) = (main.FindControl<Border>("UpdateNote")!, main.FindControl<SelectableTextBlock>("UpdateText")!, main.FindControl<Button>("UpdateRestart")!, 0, Updater.Restart);
+        var release = new AppUpdate.Release(new Version(99, 0, 0), "", "", "", 0);
+        void Work(bool on) => typeof(MainModel).GetProperty("Busy")!.GetSetMethod(true)!.Invoke(main.DataContext, [on]);
+        static void Click(Button b) => b.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        Updater.Restart = () => restarts++;
+        try
+        {
+            var settings = new SettingsWindow(new Settings { CheckForUpdates = false }, known: release);
+            settings.Show();
+            Updater.Show(release, null, "");
+            Assert.Equal("Version 99.0.0 wird geladen …", settings.FindControl<SelectableTextBlock>("AppState")!.Text);
+            // Mitten im Laden zu: Es geht trotzdem weiter.
+            settings.Close();
+            Work(true);
+            Updater.Show(null, release, "");
+            Assert.True(line.IsVisible && button.IsEffectivelyVisible && button.IsEffectivelyEnabled);
+            Assert.Equal("Version 99.0.0 ist installiert und läuft nach einem Neustart.", text.Text);
+            settings = new SettingsWindow(new Settings { CheckForUpdates = false }, known: release);
+            settings.Show();
+            Assert.True(settings.FindControl<Button>("AppRestart")!.IsVisible && !settings.FindControl<Button>("AppInstall")!.IsVisible);
+            settings.Close();
+            // Eine spätere Suche räumt den Hinweis nicht weg.
+            main.ShowNewVersion(null, true);
+            Assert.True(line.IsVisible);
+
+            Click(button);
+            Assert.Equal("PhonoCrate startet von selbst neu, sobald alles fertig ist.", text.Text);
+            Shoot(main, "neustart");
+            await Task.Delay(4500);
+            Assert.Equal(0, restarts);
+            Work(false);
+            await Wait(() => restarts == 1 && !main.IsVisible);
+        }
+        finally
+        {
+            Updater.Show(null, null, "");
+            Updater.Restart = before;
+            if (main.IsVisible) main.Close();
+        }
+        return true;
+    }, CancellationToken.None);
+
     private static readonly List<MenuItem> _opened = [];
     static AccessTests() => Control.LoadedEvent.AddClassHandler<MenuItem>((m, _) => _opened.Add(m));
 

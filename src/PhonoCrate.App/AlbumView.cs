@@ -123,6 +123,7 @@ public sealed class AlbumView : DockPanel
     private readonly Button _file = new() { Content = T("Bild vom PC wählen") };
     private readonly Button _compare = new() { Content = T("Fassungen vergleichen") };
     private readonly Button _spelling = new() { Content = T("Schreibweisen angleichen") };
+    private readonly Button _narrator = new() { Content = T("Sprecher nachschlagen") };
     private readonly Button _join = new() { Content = T("Zusammenführen") };
     private readonly Button _renumber = new();
     private readonly Button _unselect = new() { Content = T("Auswahl aufheben"), IsVisible = false };
@@ -146,7 +147,7 @@ public sealed class AlbumView : DockPanel
     {
         _model = model;
         _cover = new CoverBox(covers, Covers.Large) { VerticalAlignment = VerticalAlignment.Top };
-        _actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 4, 0, 0), Children = { _search, _file, _unselect, _join, _renumber, _compare, _spelling } };
+        _actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(0, 4, 0, 0), Children = { _search, _file, _unselect, _join, _renumber, _compare, _spelling, _narrator } };
         _picture = new Button { Content = _cover, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Top, Cursor = new(Avalonia.Input.StandardCursorType.Hand) };
         _picture.Click += (_, _) => ShowPicture();
         Zugang.Benenne(_picture, T("Cover groß anzeigen"));
@@ -162,6 +163,7 @@ public sealed class AlbumView : DockPanel
         _folder = new Button { Content = _path, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Padding = new Thickness(0, 2), MinHeight = 24, HorizontalAlignment = HorizontalAlignment.Left, Cursor = new(Avalonia.Input.StandardCursorType.Hand) };
         _folder.Click += (_, _) => { if (_discs.Count > 0) _model.ShowFolder(Folder()); };
         _spelling.Click += (_, _) => { if (_discs.SelectMany(i => i.OpenSpellings).OrderBy(p => p.Kind).FirstOrDefault() is { } p) SpellingWindow.Open(_model, ((CollectionWindow)Window).Home, p.Id); };
+        _narrator.Click += (_, _) => NarratorWindow.Open(_model, ((CollectionWindow)Window).Home, First);
         _search.Click += (_, _) => ForSong(_search, async (discs, song) => await SetCoverAsync(discs, song, await new CoverWindow(_model, discs[0].Album, song).ShowDialog<Cover?>(Window)));
         _file.Click += (_, _) => ForSong(_file, async (discs, song) =>
         {
@@ -372,6 +374,7 @@ public sealed class AlbumView : DockPanel
         if (others.Count > 0) hints.Add(T($"Auch geschrieben: {string.Join(", ", others.Take(4)) + (others.Count > 4 ? " …" : "")}"));
         (_hints.Text, _hints.IsVisible) = (string.Join(". ", hints) + ".", hints.Count > 0);
         (_compare.IsVisible, _spelling.IsVisible) = (discs.Any(i => i.Duplicate), open.Count > 0);
+        _narrator.IsVisible = _model.Settings.Shows("col.narrator") && discs.Any(i => i.Album is { IsAudiobook: true, Narrator: null or "" });
         _join.IsVisible = discs.Any(i => i.OtherParts.Count > 0);
         var apart = _model.Settings.DiscFolders;
         Zugang.Benenne(_renumber, (string)(_renumber.Content = apart ? T("Nach CDs in Ordner aufteilen") : T("Dateien nach 101, 201 benennen")));

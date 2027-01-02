@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Réglages non enregistrés : {0}",
  "Albumordner wählen": "Choisir un dossier d'album",
  "In diesem Ordner liegt keine cd-info.json.": "Ce dossier ne contient pas de cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "La nouvelle version démarrera à la prochaine ouverture du programme.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "La nouvelle langue s'appliquera à la prochaine ouverture du programme.",
  "Version {0} ist da.": "La version {0} est disponible.",
  "Cover wählen": "Choisir une pochette",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Nom de fichier personnel",
  "Dateiname für {0}": "Nom de fichier pour {0}",
  "Wähle mindestens einen Titel aus.": "Choisis au moins un titre.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "L’ISO et le dossier contiennent toujours tout le DVD, quelles que soient les cases cochées."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "L’ISO et le dossier contiennent toujours tout le DVD, quelles que soient les cases cochées.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate redémarre tout seul dès que tout est terminé.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "La demande n’est faite que si tu cliques sur « Chercher les narrateurs » dans la collection. L’auteur et le titre sont transmis.",
+ "Nach Sprechern von Hörbüchern fragen": "Demander les narrateurs des livres audio",
+ "Alle nachsehen": "Tout chercher",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Afficher aussi les livres audio dont le narrateur est déjà indiqué",
+ "Sprecher nachschlagen": "Chercher les narrateurs",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Un même livre existe souvent en plusieurs lectures. En cas de doute, la pochette fait foi : clique sur l’image pour l’agrandir. Seuls l’auteur et le titre sont transmis.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Le narrateur est indiqué pour tous les livres audio.",
+ "Vielleicht steht der Name auf dem Cover.": "Le nom figure peut-être sur la pochette."
 }

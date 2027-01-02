@@ -578,6 +578,52 @@ public partial class AccessTests
         return true;
     }, CancellationToken.None);
 
+    /// <summary>Sprecher nachschlagen, auswählen und nach der Vorschau in die Dateien schreiben.</summary>
+    [Fact]
+    public Task SprecherNachschlagen() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "nachschlagen"), PlaySound = false, WatchDrives = false, CompareChecksums = false, WriteFlac = true, WriteMp3 = false, CheckForUpdates = false });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        model.ReadAgain();
+        await Wait(() => model.Collection?.Items.Count == 1 && !model.Busy && model.CanChange);
+        var item = model.Collection!.Items[0];
+        Assert.Empty(await model.EditAsync([new(item, new PhonoCrate.Core.TagEdit { Area = PhonoCrate.Core.Area.Audiobook }.Apply(item.Album, new Dictionary<int, (string, string)>()))], null, false, new Progress<int>()));
+        await Wait(() => model.Collection.Items is [{ Album.IsAudiobook: true }] && model.CanChange);
+        var list = new CollectionWindow(model, () => { }) { Width = 1200, Height = 800 };
+        list.Show();
+        Button Named(Window w, string text) => w.GetVisualDescendants().OfType<Button>().Single(b => b.IsEffectivelyVisible && (b.Content as string ?? (b.Content as TextBlock)?.Text) == text);
+        static void Click(Button b) => b.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        await Wait(() => list.GetVisualDescendants().OfType<Button>().Any(b => b.IsEffectivelyVisible && b.Content as string == "Sprecher nachschlagen"));
+        Click(Named(list, "Sprecher nachschlagen"));
+        var window = ((Window)list).OwnedWindows.Concat(main.OwnedWindows).OfType<NarratorWindow>().Single();
+        var (name, save) = (Inside<TextBox>(window, "_name"), Inside<Button>(window, "_save"));
+        Assert.True(name.Text is null or "" && !save.IsEnabled);
+        Click(Named(window, "Im Internet nachsehen"));
+        await Wait(() => window.GetVisualDescendants().OfType<Button>().Any(b => b.Classes.Contains("name") && b.IsEffectivelyVisible));
+        // Ein Fund allein ändert noch nichts.
+        Assert.True(name.Text is null or "" && !save.IsEnabled);
+        Click(Named(window, "Eva Beispiel"));
+        Assert.Equal("Eva Beispiel", name.Text);
+        await Wait(() => save.IsEnabled);
+        await Task.Delay(300);
+        Shoot(window, "sprecher-nachschlagen");
+        Click(save);
+        await Wait(() => window.OwnedWindows.OfType<EditWindow>().Any(w => Inside<Button>(w, "_next") is { IsEnabled: true }));
+        var preview = window.OwnedWindows.OfType<EditWindow>().Single();
+        Assert.Contains("Eva Beispiel", Inside<object>(preview, "_preview") is SelectableTextBlock t ? t.Text : (Inside<object>(preview, "_preview") as TextBox)?.Text);
+        Assert.NotEqual("Eva Beispiel", model.Collection.Items[0].Album.Narrator);
+        Click(Inside<Button>(preview, "_next"));
+        await Wait(() => model.Collection.Items[0].Album.Narrator == "Eva Beispiel" && !preview.IsVisible);
+        using (var file = TagLib.File.Create(Directory.GetFiles(model.Collection.Items[0].Folder, "*.flac", SearchOption.AllDirectories)[0]))
+            Assert.Equal("Eva Beispiel", ((TagLib.Ogg.XiphComment)file.GetTag(TagLib.TagTypes.Xiph)).GetFirstField("NARRATOR"));
+        await Wait(() => Inside<ListBox>(window, "_list").ItemCount == 0);
+        window.Close();
+        list.Close();
+        main.Close();
+        return true;
+    }, CancellationToken.None);
+
     [Fact]
     public Task SprecherUndZweifelhafteTreffer() => _stage.Session.Dispatch(async () =>
     {

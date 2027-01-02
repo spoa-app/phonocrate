@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Pengaturan tidak tersimpan: {0}",
  "Albumordner wählen": "Pilih folder album",
  "In diesem Ordner liegt keine cd-info.json.": "Di folder ini tidak ada cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Versi baru berjalan saat program dibuka lagi.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Bahasa baru berlaku saat program dibuka lagi.",
  "Version {0} ist da.": "Versi {0} tersedia.",
  "Cover wählen": "Pilih sampul",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Nama file sendiri",
  "Dateiname für {0}": "Nama file untuk {0}",
  "Wähle mindestens einen Titel aus.": "Pilih setidaknya satu judul.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO dan folder selalu berisi seluruh DVD, apa pun yang dicentang."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO dan folder selalu berisi seluruh DVD, apa pun yang dicentang.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate mulai ulang sendiri begitu semuanya selesai.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Hanya ditanyakan saat kamu mengeklik “Cari narator” di koleksi. Penulis dan judul dikirim.",
+ "Nach Sprechern von Hörbüchern fragen": "Tanyakan narator buku audio",
+ "Alle nachsehen": "Cari semua",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Tampilkan juga buku audio yang naratornya sudah diisi",
+ "Sprecher nachschlagen": "Cari narator",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Satu buku sering punya beberapa rekaman. Jika ragu, ikuti yang tertulis di sampul: klik gambar untuk melihatnya besar. Hanya penulis dan judul yang dikirim.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Narator sudah diisi di semua buku audio.",
+ "Vielleicht steht der Name auf dem Cover.": "Mungkin namanya ada di sampul."
 }

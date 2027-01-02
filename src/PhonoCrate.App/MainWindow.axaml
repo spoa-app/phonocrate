@@ -15,7 +15,8 @@
   <Border x:Name="UpdateNote" DockPanel.Dock="Top" IsVisible="False" Padding="16,12" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
     <DockPanel>
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
-        <Button Content="{d:T 'Ansehen'}" Click="ShowUpdate" IsEnabled="{Binding CanEdit}" />
+        <Button x:Name="UpdateLook" Content="{d:T 'Ansehen'}" Click="ShowUpdate" IsEnabled="{Binding CanEdit}" />
+        <Button x:Name="UpdateRestart" Classes="accent" IsVisible="False" Content="{d:T 'Jetzt neu starten'}" Click="RestartNow" />
         <Button Content="{d:T 'Später'}" Click="HideUpdate" />
       </StackPanel>
       <SelectableTextBlock KeyboardNavigation.IsTabStop="False" x:Name="UpdateText" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />

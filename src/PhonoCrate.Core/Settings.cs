@@ -106,6 +106,8 @@ public sealed class Settings
     public string ContactEmail { get; set; } = "";
     /// <summary>Wirkt nur zusammen mit einem Schlüssel.</summary>
     public bool UseDiscogs { get; set; } = true;
+    /// <summary>Die Nationalbibliothek nach Sprechern von Hörbüchern fragen, nur auf Knopfdruck.</summary>
+    public bool UseLibrary { get; set; } = true;
     /// <summary>Der Zugangsschlüssel für Discogs, unter Windows nur mit dem eigenen Benutzerkonto lesbar.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? DiscogsSecret { get; set; }

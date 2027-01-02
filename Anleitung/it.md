@@ -1,4 +1,4 @@
-# PhonoCrate 0.56.0
+# PhonoCrate 0.57.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -131,7 +131,7 @@ Il programma divide gli album nei settori **Musica**, **Classica**, **Colonne so
 
 **Cartelle proprie:** all'inizio tutti i settori usano le stesse cartelle. In Impostazioni, **Settori**, assegni a ogni settore la sua, per esempio `Classica/{komponist}/{album}`. Si trova dentro la raccolta. Vale per i nuovi album. Quelli esistenti si spostano quando li selezioni e li salvi con **Modifica**; prima vedi un'anteprima.
 
-**Gli audiolibri** si importano come la vecchia musica. I file M4B restano invariati e conservano i capitoli. Se mancano i numeri di traccia, vale l'ordine dei nomi dei file. Le playlist riempite con regole contengono audiolibri solo se indichi il loro genere. Nel campo **Letto da** ci sono i narratori, separati da virgole. Appare solo per gli audiolibri, nella finestra principale, sotto **Modifica** e nella collezione, e la ricerca li trova. L'artista resta l'autore. Viene salvato in un campo proprio del file (`NARRATOR`) e, se è libero, nel campo compositore, perché alcuni lettori di audiolibri guardano solo lì.
+**Gli audiolibri** si importano come la vecchia musica. I file M4B restano invariati e conservano i capitoli. Se mancano i numeri di traccia, vale l'ordine dei nomi dei file. Le playlist riempite con regole contengono audiolibri solo se indichi il loro genere. Nel campo **Letto da** ci sono i narratori, separati da virgole. Appare solo per gli audiolibri, nella finestra principale, sotto **Modifica** e nella collezione, e la ricerca li trova. L'artista resta l'autore. Viene salvato in un campo proprio del file (`NARRATOR`) e, se è libero, nel campo compositore, perché alcuni lettori di audiolibri guardano solo lì. Se negli album della collezione manca il narratore, aiuta **Cerca narratori**, accanto all'album o in **Altre azioni** per tutti. Scegli un suggerimento da internet o leggi il nome sulla copertina grande. Nulla viene salvato prima dell'anteprima.
 
 ## Modificare tag e copertine
 
@@ -206,7 +206,7 @@ La scheda **DVD** trasforma i DVD video in file MP4 e i DVD di dati in file ISO.
 
 ## Aggiornamenti
 
-In Impostazioni, **Aggiornamenti**, vedi se c'è una nuova versione e che cosa cambia. Il pulsante di aggiornamento la scarica da GitHub, verifica il checksum e sostituisce `PhonoCrate.exe`. Impostazioni e raccolta restano. Il programma controlla all'avvio e poi ogni sei ore. Finché c'è una nuova versione, la rotella e la scheda **Aggiornamenti** sono colorate. Non installa nulla da solo. Il programma si apre una volta sola: un secondo avvio porta in primo piano la finestra già aperta.
+In Impostazioni, **Aggiornamenti**, vedi se c'è una nuova versione e che cosa cambia. Il pulsante di aggiornamento la scarica da GitHub, verifica il checksum e sostituisce `PhonoCrate.exe`. Impostazioni e raccolta restano. Il programma controlla all'avvio e poi ogni sei ore. Finché c'è una nuova versione, la rotella e la scheda **Aggiornamenti** sono colorate. Non installa nulla da solo. Il programma si apre una volta sola: un secondo avvio porta in primo piano la finestra già aperta. Dopo un aggiornamento, in alto nella finestra principale appare **Riavvia ora**. Se qualcosa è ancora in corso, il programma aspetta che finisca.
 
 Se una nuova versione non parte, la precedente si trova accanto come `PhonoCrate.alt.exe`.
 
@@ -367,6 +367,7 @@ I DVD bonus non contano. Se nei dati manca il numero del CD, scrivilo nella fine
 - MusicBrainz per i dati dei titoli, Cover Art Archive per le copertine: attivi, gratuiti, senza registrazione. Wikidata solo quando controlli una grafia.
 - GnuDB, il successore di freedb: viene consultato quando MusicBrainz non è sicuro. Il servizio richiede un indirizzo e-mail. Scrivilo in Impostazioni, Dati dei titoli, altrimenti viene saltato.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- Biblioteca nazionale tedesca (Deutsche Nationalbibliothek): solo quando cerchi i narratori degli audiolibri, senza registrazione. Vengono inviati autore e titolo.
 - AcoustID: solo se fai clic su «Riconosci dal suono», con una tua chiave gratuita.
 - Database CUETools per confrontare i checksum: attivo, senza registrazione. Viene trasmesso solo l'indice del CD.
 

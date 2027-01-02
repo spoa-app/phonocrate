@@ -1,4 +1,4 @@
-# PhonoCrate 0.56.0
+# PhonoCrate 0.57.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -131,7 +131,7 @@ The program sorts albums into the areas **Music**, **Classical**, **Film music**
 
 **Own folders:** By default all areas share the same folders. Under Settings, **Areas**, you give each area its own, for example `Classical/{komponist}/{album}`. It is inside the collection. This applies to new albums. Existing ones move when you select them and save them under **Edit**; you see a preview first.
 
-**Audiobooks** are imported like old music. M4B files stay unchanged and keep their chapters. If track numbers are missing, the order of the file names applies. Playlists filled by rules contain audiobooks only if you enter their genre. The field **Read by** holds the narrators, several separated by commas. It appears only for audiobooks, in the main window, under **Edit** and in the collection, and the search finds them. The artist stays the author. It is saved in its own field of the file (`NARRATOR`) and, if that is free, in the composer field, because some audiobook players only look there.
+**Audiobooks** are imported like old music. M4B files stay unchanged and keep their chapters. If track numbers are missing, the order of the file names applies. Playlists filled by rules contain audiobooks only if you enter their genre. The field **Read by** holds the narrators, several separated by commas. It appears only for audiobooks, in the main window, under **Edit** and in the collection, and the search finds them. The artist stays the author. It is saved in its own field of the file (`NARRATOR`) and, if that is free, in the composer field, because some audiobook players only look there. If the narrator is missing for albums in the collection, **Look up narrators** helps, at the album or under **More actions** for all of them. Choose a suggestion from the internet or read the name from the large cover. Nothing is saved before the preview.
 
 ## Editing tags and covers
 
@@ -206,7 +206,7 @@ The **DVD** tab turns film DVDs into MP4 files and data DVDs into ISO files. Whe
 
 ## Updates
 
-Under Settings, **Updates**, you can see whether there is a new version and what changes. **Update** downloads it from GitHub, verifies the checksum and replaces `PhonoCrate.exe`. Settings and collection stay. The program checks at startup and then every six hours. As long as a new version is available, the gear and the **Updates** tab are coloured. It never installs anything by itself. The program runs only once: starting it a second time brings the open window to the front.
+Under Settings, **Updates**, you can see whether there is a new version and what changes. **Update** downloads it from GitHub, verifies the checksum and replaces `PhonoCrate.exe`. Settings and collection stay. The program checks at startup and then every six hours. As long as a new version is available, the gear and the **Updates** tab are coloured. It never installs anything by itself. The program runs only once: starting it a second time brings the open window to the front. After an update, **Restart now** appears at the top of the main window. If something is still running, the program waits until it is finished.
 
 If a new version does not start, the previous one is next to it as `PhonoCrate.alt.exe`.
 
@@ -367,6 +367,7 @@ Bonus DVDs are not counted. If the CD number is missing in the track data, enter
 - MusicBrainz for track data, Cover Art Archive for covers: turned on, free, no account needed. Wikidata only when you look up a spelling.
 - GnuDB, the successor to freedb: asked when MusicBrainz is not certain. The service requires an e-mail address. Enter it under Settings, Track data, otherwise it is skipped.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- German National Library (Deutsche Nationalbibliothek): only when you look up narrators of audiobooks, no account needed. Author and title are sent.
 - AcoustID: only when you click “Recognize by sound”, with your own free key.
 - CUETools database for comparing checksums: turned on, no account needed. Only the table of contents of the CD is sent.
 

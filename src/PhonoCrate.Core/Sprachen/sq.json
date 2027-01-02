@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Cilësimet nuk u ruajtën: {0}",
  "Albumordner wählen": "Zgjidh dosjen e albumit",
  "In diesem Ordner liegt keine cd-info.json.": "Në këtë dosje nuk ka cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Versioni i ri niset kur ta hapësh programin herën tjetër.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Gjuha e re vlen kur ta hapësh programin herën tjetër.",
  "Version {0} ist da.": "Doli versioni {0}.",
  "Cover wählen": "Zgjidh kopertinën",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Emër i vetin skedari",
  "Dateiname für {0}": "Emri i skedarit për {0}",
  "Wähle mindestens einen Titel aus.": "Zgjidh të paktën një titull.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO dhe dosja përmbajnë gjithmonë tërë DVD-në, pavarësisht shenjave."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO dhe dosja përmbajnë gjithmonë tërë DVD-në, pavarësisht shenjave.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate riniset vetë sapo të mbarojë gjithçka.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Pyetet vetëm kur klikon “Kërko lexuesit” në koleksion. Dërgohen autori dhe titulli.",
+ "Nach Sprechern von Hörbüchern fragen": "Pyet për lexuesit e librave audio",
+ "Alle nachsehen": "Kërko të gjithë",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Shfaq edhe librat audio që e kanë tashmë lexuesin",
+ "Sprecher nachschlagen": "Kërko lexuesit",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "I njëjti libër ka shpesh disa lexime. Në dyshim vlen çfarë shkruan kopertina: kliko figurën për ta parë të madhe. Dërgohen vetëm autori dhe titulli.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Lexuesi është shënuar te të gjithë librat audio.",
+ "Vielleicht steht der Name auf dem Cover.": "Ndoshta emri është në kopertinë."
 }

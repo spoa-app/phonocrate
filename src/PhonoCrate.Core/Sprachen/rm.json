@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Parameters betg memorisads: {0}",
  "Albumordner wählen": "Tscherner l'ordinatur da l'album",
  "In diesem Ordner liegt keine cd-info.json.": "En quest ordinatur n'è nagina cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "La nova versiun parta, cura che ti avras il program la proxima giada.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "La nova lingua vala, cura che ti avras il program la proxima giada.",
  "Version {0} ist da.": "La versiun {0} è qua.",
  "Cover wählen": "Tscherner in cover",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Agen num da datoteca",
  "Dateiname für {0}": "Num da datoteca per {0}",
  "Wähle mindestens einen Titel aus.": "Tscherna almain in titel.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ed ordinatur cuntegnan adina l’entir DVD, independentamain da las cruschettas."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ed ordinatur cuntegnan adina l’entir DVD, independentamain da las cruschettas.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate reaviescha da sasez uschespert che tut è finì.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "I vegn dumandà mo sche ti cliccas sin «Tschertgar lecturs» en la collecziun. L’autur ed il titel vegnan tramess.",
+ "Nach Sprechern von Hörbüchern fragen": "Dumandar davart lecturs d’audiocudeschs",
+ "Alle nachsehen": "Tschertgar tuts",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Mussar er audiocudeschs cun lectur gia inscrit",
+ "Sprecher nachschlagen": "Tschertgar lecturs",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Dal medem cudesch datti savens pliras lecturas. En cas da dubi vala quai che stat sin la cuverta: clicca sin il maletg per al vesair grond. Mo l’autur ed il titel vegnan tramess.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Tar tut ils audiocudeschs è il lectur inscrit.",
+ "Vielleicht steht der Name auf dem Cover.": "Forsa stat il num sin la cuverta."
 }

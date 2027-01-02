@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Iistellige nöd gspeicheret: {0}",
  "Albumordner wählen": "Albumordner wähle",
  "In diesem Ordner liegt keine cd-info.json.": "I dem Ordner hät s kei cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Di neu Version startet, wänn du s Programm s nächscht Mal uftuesch.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Di neu Spraach gilt, wänn du s Programm s nächscht Mal uftuesch.",
  "Version {0} ist da.": "D Version {0} isch da.",
  "Cover wählen": "Cover wähle",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Eigete Dateiname",
  "Dateiname für {0}": "Dateiname für {0}",
  "Wähle mindestens einen Titel aus.": "Wähl mindestens en Titel uus.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO und Ordner enthalted immer di ganz DVD, egal was aaghöögglet isch."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO und Ordner enthalted immer di ganz DVD, egal was aaghöögglet isch.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate startet vo sälber neu, sobald alles fertig isch.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Gfröget wird nume, wenn du i de Sammlig uf «Sprecher nahluege» klicksch. Überträit wärded Autor und Titel.",
+ "Nach Sprechern von Hörbüchern fragen": "Nach Sprecher vo Hörbüecher fröge",
+ "Alle nachsehen": "Alli nahluege",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Au Hörbüecher zeige, wo de Sprecher scho iiträit isch",
+ "Sprecher nachschlagen": "Sprecher nahluege",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Vom gliiche Buech gits oft mehreri Läsige. Im Zwiifel gilt, was uf em Cover staht: En Klick uf s Bild zeigts gross. Überträit wärded nume Autor und Titel.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Bi allne Hörbüecher isch de Sprecher iiträit.",
+ "Vielleicht steht der Name auf dem Cover.": "Vilicht staht de Name uf em Cover."
 }

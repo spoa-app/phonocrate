@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Nie zapisano ustawień: {0}",
  "Albumordner wählen": "Wybierz folder albumu",
  "In diesem Ordner liegt keine cd-info.json.": "W tym folderze nie ma pliku cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Nowa wersja uruchomi się przy następnym otwarciu programu.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Nowy język zacznie działać przy następnym otwarciu programu.",
  "Version {0} ist da.": "Dostępna jest wersja {0}.",
  "Cover wählen": "Wybierz okładkę",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Własna nazwa pliku",
  "Dateiname für {0}": "Nazwa pliku dla: {0}",
  "Wähle mindestens einen Titel aus.": "Wybierz co najmniej jeden tytuł.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO i folder zawsze zawierają całą płytę DVD, niezależnie od zaznaczeń."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO i folder zawsze zawierają całą płytę DVD, niezależnie od zaznaczeń.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate sam uruchomi się ponownie, gdy wszystko będzie gotowe.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Zapytanie jest wysyłane tylko po kliknięciu „Wyszukaj lektorów“ w kolekcji. Przesyłane są autor i tytuł.",
+ "Nach Sprechern von Hörbüchern fragen": "Pytaj o lektorów audiobooków",
+ "Alle nachsehen": "Wyszukaj wszystkich",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Pokaż też audiobooki z już wpisanym lektorem",
+ "Sprecher nachschlagen": "Wyszukaj lektorów",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Ta sama książka ma często kilka nagrań. W razie wątpliwości liczy się to, co jest na okładce: kliknij obraz, aby go powiększyć. Przesyłane są tylko autor i tytuł.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Wszystkie audiobooki mają wpisanego lektora.",
+ "Vielleicht steht der Name auf dem Cover.": "Może nazwisko jest na okładce."
 }

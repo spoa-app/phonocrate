@@ -1,4 +1,4 @@
-# PhonoCrate 0.56.0
+# PhonoCrate 0.57.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -131,7 +131,7 @@ Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, 
 
 **Eigene Ordner:** Ab Werk liegen alle Bereiche in denselben Ordnern. Unter Einstellungen, **Bereiche**, gibst du jedem Bereich einen eigenen, zum Beispiel `Klassik/{komponist}/{album}`. Er liegt innerhalb der Sammlung. Das gilt für neue Alben. Vorhandene ziehen um, wenn du sie markierst und unter **Bearbeiten** speicherst, vorher siehst du eine Vorschau.
 
-**Hörbücher** übernimmst du wie alte Musik. M4B-Dateien bleiben unverändert und behalten ihre Kapitel. Fehlen Titelnummern, gilt die Reihenfolge der Dateinamen. In Wiedergabelisten nach Regeln kommen Hörbücher nur, wenn du ihr Genre angibst. Im Feld **Gelesen von** stehen die Sprecher, mehrere mit Komma getrennt. Es erscheint nur bei Hörbüchern, im Hauptfenster, unter **Bearbeiten** und in der Sammlung, und die Suche findet sie. Der Künstler bleibt der Autor. Gespeichert wird in einem eigenen Feld der Datei (`NARRATOR`) und, wenn es frei ist, im Feld Komponist, weil manche Hörbuch-Player nur dort nachsehen.
+**Hörbücher** übernimmst du wie alte Musik. M4B-Dateien bleiben unverändert und behalten ihre Kapitel. Fehlen Titelnummern, gilt die Reihenfolge der Dateinamen. In Wiedergabelisten nach Regeln kommen Hörbücher nur, wenn du ihr Genre angibst. Im Feld **Gelesen von** stehen die Sprecher, mehrere mit Komma getrennt. Es erscheint nur bei Hörbüchern, im Hauptfenster, unter **Bearbeiten** und in der Sammlung, und die Suche findet sie. Der Künstler bleibt der Autor. Gespeichert wird in einem eigenen Feld der Datei (`NARRATOR`) und, wenn es frei ist, im Feld Komponist, weil manche Hörbuch-Player nur dort nachsehen. Fehlt der Sprecher bei Alben der Sammlung, hilft **Sprecher nachschlagen**, beim Album oder unter **Weitere Aktionen** für alle. Wähl einen Vorschlag aus dem Internet oder lies den Namen vom großen Cover ab. Gespeichert wird erst nach der Vorschau.
 
 ## Tags und Cover bearbeiten
 
@@ -206,7 +206,7 @@ Im Reiter **DVD** werden aus Film-DVDs MP4-Dateien und aus Daten-DVDs ISO-Dateie
 
 ## Updates
 
-Unter Einstellungen, **Updates**, siehst du, ob es eine neue Version gibt und was sich ändert. **Aktualisieren** lädt sie von GitHub, prüft die Prüfsumme und tauscht `PhonoCrate.exe` aus. Einstellungen und Sammlung bleiben. Das Programm sieht beim Start und danach alle sechs Stunden nach. Solange eine neue Version bereitsteht, sind das Zahnrad und der Reiter **Updates** farbig. Es installiert aber nichts von selbst. Das Programm läuft nur einmal: Ein zweiter Start holt das offene Fenster nach vorn.
+Unter Einstellungen, **Updates**, siehst du, ob es eine neue Version gibt und was sich ändert. **Aktualisieren** lädt sie von GitHub, prüft die Prüfsumme und tauscht `PhonoCrate.exe` aus. Einstellungen und Sammlung bleiben. Das Programm sieht beim Start und danach alle sechs Stunden nach. Solange eine neue Version bereitsteht, sind das Zahnrad und der Reiter **Updates** farbig. Es installiert aber nichts von selbst. Das Programm läuft nur einmal: Ein zweiter Start holt das offene Fenster nach vorn. Nach einem Update steht oben im Hauptfenster **Jetzt neu starten**. Läuft noch etwas, wartet das Programm, bis es fertig ist.
 
 Einen Zugangsschlüssel braucht es dafür nicht mehr. Startet eine neue Version nicht, liegt die vorige als `PhonoCrate.alt.exe` daneben.
 
@@ -367,6 +367,7 @@ Bonus-DVDs zählen nicht mit. Fehlt die CD-Nummer in den Titeldaten, trag sie im
 - MusicBrainz für Titeldaten, Cover Art Archive für Cover: eingeschaltet, kostenlos, ohne Anmeldung. Wikidata nur, wenn du nach einer Schreibweise fragst.
 - GnuDB, der Nachfolger von freedb: wird gefragt, wenn MusicBrainz unsicher ist. Der Dienst verlangt eine E-Mail-Adresse. Trag sie unter Einstellungen, Titeldaten, ein, sonst wird er übersprungen.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- Deutsche Nationalbibliothek: nur wenn du Sprecher von Hörbüchern nachschlägst, ohne Anmeldung. Übertragen werden Autor und Titel.
 - AcoustID: nur wenn du auf „Am Klang erkennen“ klickst, mit eigenem kostenlosen Schlüssel.
 - CUETools-Datenbank für den Vergleich der Prüfsummen: eingeschaltet, ohne Anmeldung. Übertragen wird nur das Inhaltsverzeichnis der CD.
 

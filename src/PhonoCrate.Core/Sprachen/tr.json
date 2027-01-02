@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Ayarlar kaydedilmedi: {0}",
  "Albumordner wählen": "Albüm klasörünü seç",
  "In diesem Ordner liegt keine cd-info.json.": "Bu klasörde cd-info.json yok.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Yeni sürüm, programı bir dahaki açışında başlar.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Yeni dil, programı bir dahaki açışında geçerli olur.",
  "Version {0} ist da.": "Sürüm {0} hazır.",
  "Cover wählen": "Kapak seç",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Kendi dosya adın",
  "Dateiname für {0}": "{0} için dosya adı",
  "Wähle mindestens einen Titel aus.": "En az bir başlık seç.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ve klasör, işaretlerden bağımsız olarak her zaman tüm DVD’yi içerir."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ve klasör, işaretlerden bağımsız olarak her zaman tüm DVD’yi içerir.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "Her şey bitince PhonoCrate kendiliğinden yeniden başlar.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Yalnızca koleksiyonda “Seslendirenleri bul”a tıkladığında sorulur. Yazar ve başlık gönderilir.",
+ "Nach Sprechern von Hörbüchern fragen": "Sesli kitapların seslendirenlerini sor",
+ "Alle nachsehen": "Hepsini bul",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Seslendireni zaten girilmiş sesli kitapları da göster",
+ "Sprecher nachschlagen": "Seslendirenleri bul",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Aynı kitabın çoğu zaman birkaç okuması vardır. Emin değilsen kapakta yazan geçerlidir: büyük görmek için resme tıkla. Yalnızca yazar ve başlık gönderilir.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Tüm sesli kitaplarda seslendiren girilmiş.",
+ "Vielleicht steht der Name auf dem Cover.": "Ad belki kapakta yazıyordur."
 }

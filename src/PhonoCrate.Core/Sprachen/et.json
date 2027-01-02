@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "Seadeid ei salvestatud: {0}",
  "Albumordner wählen": "Vali albumi kaust",
  "In diesem Ordner liegt keine cd-info.json.": "Selles kaustas pole faili cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Uus versioon käivitub, kui avad programmi järgmine kord.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Uus keel kehtib, kui avad programmi järgmine kord.",
  "Version {0} ist da.": "Versioon {0} on saadaval.",
  "Cover wählen": "Vali kaanepilt",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Oma failinimi",
  "Dateiname für {0}": "Failinimi: {0}",
  "Wähle mindestens einen Titel aus.": "Vali vähemalt üks pealkiri.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ja kaust sisaldavad alati kogu DVD-d, olenemata linnukestest."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ja kaust sisaldavad alati kogu DVD-d, olenemata linnukestest.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate taaskäivitub ise, kui kõik on valmis.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Küsitakse ainult siis, kui klõpsad kogus „Otsi lugejaid“. Saadetakse autor ja pealkiri.",
+ "Nach Sprechern von Hörbüchern fragen": "Küsi audioraamatute lugejaid",
+ "Alle nachsehen": "Otsi kõiki",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Näita ka audioraamatuid, mille lugeja on juba märgitud",
+ "Sprecher nachschlagen": "Otsi lugejaid",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Samast raamatust on sageli mitu lugemist. Kahtluse korral kehtib ümbrisel olev: klõpsa pildil, et seda suurelt näha. Saadetakse ainult autor ja pealkiri.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Kõigil audioraamatutel on lugeja märgitud.",
+ "Vielleicht steht der Name auf dem Cover.": "Võib-olla on nimi ümbrisel."
 }

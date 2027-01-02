@@ -221,7 +221,6 @@
  "Einstellungen nicht gespeichert: {0}": "L-issettjar ma ġiex issejvjat: {0}",
  "Albumordner wählen": "Agħżel il-fowlder tal-album",
  "In diesem Ordner liegt keine cd-info.json.": "F'dan il-fowlder m'hemmx cd-info.json.",
- "Die neue Version startet, wenn du das Programm das nächste Mal öffnest.": "Il-verżjoni l-ġdida tibda meta terġa' tiftaħ il-programm.",
  "Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.": "Il-lingwa l-ġdida tapplika meta terġa' tiftaħ il-programm.",
  "Version {0} ist da.": "Il-verżjoni {0} hija disponibbli.",
  "Cover wählen": "Agħżel qoxra",
@@ -1482,5 +1481,14 @@
  "Eigener Dateiname": "Isem tal-fajl tiegħek",
  "Dateiname für {0}": "Isem tal-fajl għal {0}",
  "Wähle mindestens einen Titel aus.": "Agħżel mill-inqas titlu wieħed.",
- "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "L-ISO u l-fowlder dejjem ikun fihom id-DVD sħiħa, tagħżel x’tagħżel."
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "L-ISO u l-fowlder dejjem ikun fihom id-DVD sħiħa, tagħżel x’tagħżel.",
+ "PhonoCrate startet von selbst neu, sobald alles fertig ist.": "PhonoCrate jerġa’ jistartja waħdu hekk kif jitlesta kollox.",
+ "Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.": "Issir talba biss meta tikklikkja fuq “Fittex in-narraturi” fil-kollezzjoni. Jintbagħtu l-awtur u t-titlu.",
+ "Nach Sprechern von Hörbüchern fragen": "Staqsi għan-narraturi tal-awdjokotba",
+ "Alle nachsehen": "Fittex kollha",
+ "Auch Hörbücher zeigen, deren Sprecher schon eingetragen ist": "Uri wkoll l-awdjokotba li n-narratur tagħhom diġà mdaħħal",
+ "Sprecher nachschlagen": "Fittex in-narraturi",
+ "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Ta’ l-istess ktieb spiss ikun hemm diversi qari. F’każ ta’ dubju jgħodd dak li hemm fuq il-qoxra: ikklikkja l-istampa biex tarah kbir. Jintbagħtu biss l-awtur u t-titlu.",
+ "Bei allen Hörbüchern ist der Sprecher eingetragen.": "L-awdjokotba kollha għandhom in-narratur imdaħħal.",
+ "Vielleicht steht der Name auf dem Cover.": "Forsi l-isem jinsab fuq il-qoxra."
 }
