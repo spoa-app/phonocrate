@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "سی‌دی جدید منتظر است، زیرا تغییرات شما در سی‌دی قبلی هنوز ذخیره نشده است. روی «نوشتن برچسب‌ها» کلیک کنید یا با «خواندن سی‌دی» از آن‌ها صرف‌نظر کنید.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "برای ویرایش می‌توانید پوشهٔ یک آلبوم ذخیره‌شده را هم به اینجا بکشید.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "اینجا cd-info.json وجود ندارد. موسیقی قدیمی‌تر را ابتدا در مجموعه با «افزودن موسیقی قدیمی» اضافه کنید.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "این بیش از {0} آلبوم است. هر بار تعداد کمتری بکشید."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "این بیش از {0} آلبوم است. هر بار تعداد کمتری بکشید.",
+ "Interpreten und Alben": "هنرمندان و آلبوم‌ها",
+ "Komponisten": "آهنگسازان",
+ "Alle Komponisten": "همهٔ آهنگسازان",
+ "Ohne Komponist": "بدون آهنگساز",
+ "Interpreten oder Komponisten": "هنرمندان یا آهنگسازان",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "آهنگساز را در «ویرایش» وارد کنید، برای چند آلبوم هم‌زمان نیز ممکن است.",
+ "Alle Interpreten": "همهٔ هنرمندان",
+ "Interpreten": "هنرمندان"
 }

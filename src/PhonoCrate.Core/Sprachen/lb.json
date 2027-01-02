@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Déi nei CD waart, well deng Ännerungen un där leschter nach net gespäichert sinn. Klick op „Tags schreiwen“, oder verwerf se mat „CD aliesen“.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Fir ze änneren kanns du och e gespäicherten Albumdossier heihinner zéien.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Hei läit keng cd-info.json. Eeler Musek hëls du als éischt an der Sammlung mat „Al Musek iwwerhuelen“ op.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dat si méi wéi {0} Albumen. Zéi manner op eemol heihinner."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dat si méi wéi {0} Albumen. Zéi manner op eemol heihinner.",
+ "Interpreten und Alben": "Kënschtler an Albumen",
+ "Komponisten": "Komponisten",
+ "Alle Komponisten": "All Komponisten",
+ "Ohne Komponist": "Ouni Komponist",
+ "Interpreten oder Komponisten": "Kënschtler oder Komponisten",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "De Komponist dréiers du ënner „Beaarbechten“ an, och fir méi Albumen op eemol.",
+ "Alle Interpreten": "All Kënschtler",
+ "Interpreten": "Kënschtler"
 }

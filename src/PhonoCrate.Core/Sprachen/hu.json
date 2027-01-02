@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Az új CD vár, mert az előzőn végzett módosításaid még nincsenek mentve. Kattints ide: „Címkék írása”, vagy vesd el őket ezzel: „CD beolvasása”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Szerkesztéshez egy mentett albummappát is ide húzhatsz.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Itt nincs cd-info.json. A régebbi zenét először vedd fel a gyűjteménybe ezzel: „Régi zene átvétele”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Ez több mint {0} album. Húzz ide egyszerre kevesebbet."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Ez több mint {0} album. Húzz ide egyszerre kevesebbet.",
+ "Interpreten und Alben": "Előadók és albumok",
+ "Komponisten": "Zeneszerzők",
+ "Alle Komponisten": "Minden zeneszerző",
+ "Ohne Komponist": "Zeneszerző nélkül",
+ "Interpreten oder Komponisten": "Előadók vagy zeneszerzők",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "A zeneszerzőt itt adhatod meg: „Szerkesztés”, egyszerre több albumnál is.",
+ "Alle Interpreten": "Minden előadó",
+ "Interpreten": "Előadók"
 }

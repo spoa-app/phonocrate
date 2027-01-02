@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Yeni CD bekliyor, çünkü öncekinde yaptığın değişiklikler henüz kaydedilmedi. “Etiketleri yaz” düğmesine tıkla veya “CD’yi oku” ile değişiklikleri at.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Düzenlemek için kayıtlı bir albüm klasörünü de buraya sürükleyebilirsin.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Burada cd-info.json yok. Eski müziği önce koleksiyonda “Eski müziği al” ile ekle.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Bunlar {0} albümden fazla. Tek seferde daha az sürükle."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Bunlar {0} albümden fazla. Tek seferde daha az sürükle.",
+ "Interpreten und Alben": "Sanatçılar ve albümler",
+ "Komponisten": "Besteciler",
+ "Alle Komponisten": "Tüm besteciler",
+ "Ohne Komponist": "Bestecisiz",
+ "Interpreten oder Komponisten": "Sanatçılar veya besteciler",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Besteciyi “Düzenle” altında girersin, aynı anda birden çok albüm için de olur.",
+ "Alle Interpreten": "Tüm sanatçılar",
+ "Interpreten": "Sanatçılar"
 }

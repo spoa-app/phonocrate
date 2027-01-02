@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Nové CD čaká, pretože tvoje zmeny v predchádzajúcom ešte nie sú uložené. Klikni na „Zapísať tagy“ alebo ich zahoď pomocou „Prečítať CD“.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Na úpravu sem môžeš pretiahnuť aj uložený priečinok albumu.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Nie je tu žiadny cd-info.json. Staršiu hudbu najprv pridaj do zbierky pomocou „Prevziať starú hudbu“.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "To je viac ako {0} albumov. Pretiahni ich naraz menej."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "To je viac ako {0} albumov. Pretiahni ich naraz menej.",
+ "Interpreten und Alben": "Interpreti a albumy",
+ "Komponisten": "Skladatelia",
+ "Alle Komponisten": "Všetci skladatelia",
+ "Ohne Komponist": "Bez skladateľa",
+ "Interpreten oder Komponisten": "Interpreti alebo skladatelia",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Skladateľa zadáš pod „Upraviť“, aj pre viac albumov naraz.",
+ "Alle Interpreten": "Všetci interpreti",
+ "Interpreten": "Interpreti"
 }

@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Il nuovo CD aspetta, perché le tue modifiche al precedente non sono ancora salvate. Fai clic su «Scrivi i tag» oppure scartale con «Leggi CD».",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Per modificare puoi anche trascinare qui la cartella di un album salvato.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Qui non c’è nessun cd-info.json. Aggiungi prima la musica più vecchia alla raccolta con «Importa vecchia musica».",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Sono più di {0} album. Trascinane meno alla volta."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Sono più di {0} album. Trascinane meno alla volta.",
+ "Interpreten und Alben": "Artisti e album",
+ "Komponisten": "Compositori",
+ "Alle Komponisten": "Tutti i compositori",
+ "Ohne Komponist": "Senza compositore",
+ "Interpreten oder Komponisten": "Artisti o compositori",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Il compositore si inserisce in «Modifica», anche per più album alla volta.",
+ "Alle Interpreten": "Tutti gli artisti",
+ "Interpreten": "Artisti"
 }

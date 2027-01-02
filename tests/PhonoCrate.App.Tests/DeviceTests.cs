@@ -63,4 +63,80 @@ public partial class AccessTests
         model.ClosePlayer();
         return true;
     }, CancellationToken.None);
+
+    /// <summary>Links die Interpreten oder Komponisten, rechts ihre Alben.</summary>
+    [Fact]
+    public Task InterpretenLinks() => _stage.Session.Dispatch(async () =>
+    {
+        var target = Path.Combine(_stage.Folder, "interpreten");
+        (string Artist, string Title, string Year, string Genre, string? Composer)[] albums =
+        [
+            ("Nordlicht", "Erste Fahrt", "1998", "Rock", null), ("nordlicht", "Zweite Fahrt", "2001", "Rock", null), ("Alma Quartett", "Streichquartette", "2010", "Classical", "Joseph Haydn"),
+            ("Alma Quartett", "Späte Quartette", "2012", "Classical", "Ludwig van Beethoven"), ("Trio Wald", "Trios", "2005", "Classical", "joseph haydn"), ("Trio Wald", "Zugaben", "2007", "Classical", null),
+        ];
+        foreach (var (a, n) in albums.Select((a, n) => (a, n)))
+        {
+            var folder = Directory.CreateDirectory(Path.Combine(target, a.Artist + n)).FullName;
+            File.WriteAllText(Path.Combine(folder, "01.flac"), "");
+            new AlbumRecord
+            {
+                MusicBrainzDiscId = "id" + n, FreedbId = "f" + n, LeadOut = 20000 + n * 100, SavedAt = new DateTime(2026, 1, 1), Tracks = [new() { Number = 1, Offset = 150, Files = ["01.flac"] }],
+                Album = new() { Artist = a.Artist, Title = a.Title, Year = a.Year, Genre = a.Genre, Composer = a.Composer, Tracks = [new() { Number = 1, Title = "Stück " + n, Artist = a.Artist }] },
+            }.Save(Path.Combine(folder, "cd-info.json"));
+        }
+        var main = await SecondAsync(new { Language = "de", TargetFolder = target, PlaySound = false, WatchDrives = false });
+        var model = (MainModel)main.DataContext!;
+        await Wait(() => model.Collection is { Items.Count: 6 });
+        var window = new CollectionWindow(model);
+        window.Show();
+        T Field<T>(string name) => (T)typeof(CollectionWindow).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window)!;
+        var (people, list, role, kind, view) = (Field<ListBox>("_people"), Field<ListBox>("_list"), Field<ComboBox>("_role"), Field<ComboBox>("_kind"), Field<ComboBox>("_view"));
+        string[] Names() => [.. people.Items.Select(p => p!.ToString()!)];
+        void Choose(string name) => people.SelectedItem = people.Items.Single(p => p!.ToString()!.StartsWith(name));
+        Assert.Equal((0, 0, 6), (view.SelectedIndex, people.SelectedIndex, list.ItemCount));
+        Assert.Equal(["Alle Interpreten: 6", "Alma Quartett: 2", "Nordlicht: 2", "Trio Wald: 2"], Names(), StringComparer.OrdinalIgnoreCase);
+        Choose("Alma");
+        Assert.Equal((2, 0), (list.ItemCount, list.SelectedIndex));
+        await Task.Delay(300);
+        Shoot(window, "interpreten");
+
+        // Eine Suche behält den Gewählten, solange er Treffer hat.
+        var search = Field<TextBox>("_search");
+        search.Text = "Späte";
+        await Wait(() => (2, 1, 1) == (people.ItemCount, people.SelectedIndex, list.ItemCount));
+        search.Text = "Fahrt";
+        await Wait(() => (0, 2) == (people.SelectedIndex, list.ItemCount));
+        search.Text = "";
+        await Wait(() => list.ItemCount == 6);
+
+        kind.SelectedIndex = Array.IndexOf(Areas.All, Area.Classical) + 1;
+        Assert.Equal(0, role.SelectedIndex);
+        role.SelectedIndex = 1;
+        Assert.Equal(["Alle Komponisten: 4", "Joseph Haydn: 2", "Ludwig van Beethoven: 1", "Ohne Komponist: 1"], Names(), StringComparer.OrdinalIgnoreCase);
+        Choose("Joseph");
+        Assert.Equal(2, list.ItemCount);
+        await Task.Delay(300);
+        Assert.Equal(0, list.Scroll!.Offset.Y);
+        Shoot(window, "komponisten");
+        Choose("Ohne");
+        Assert.Equal(1, list.ItemCount);
+        Assert.Contains("Den Komponisten trägst du", Field<SelectableTextBlock>("_summary").Text);
+
+        // Der Bereich merkt sich die Komponisten, die übrigen bleiben bei den Interpreten.
+        kind.SelectedIndex = 0;
+        Assert.Equal((0, 6), (role.SelectedIndex, list.ItemCount));
+        kind.SelectedIndex = Array.IndexOf(Areas.All, Area.Classical) + 1;
+        Assert.Equal(1, role.SelectedIndex);
+        window.Width = 900;
+        await Task.Delay(300);
+        Shoot(window, "komponisten-schmal");
+        view.SelectedIndex = 1;
+        Assert.False(people.IsEffectivelyVisible);
+        window.Close();
+        window = new CollectionWindow(model);
+        Assert.Equal(1, Field<ComboBox>("_view").SelectedIndex);
+        Assert.Equal(CollectionView.Albums, model.Settings.CollectionView);
+        model.ClosePlayer();
+        return true;
+    }, CancellationToken.None);
 }

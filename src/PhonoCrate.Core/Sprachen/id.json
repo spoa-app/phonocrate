@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "CD baru menunggu karena perubahanmu pada CD sebelumnya belum disimpan. Klik “Tulis tag”, atau buang perubahan dengan “Baca CD”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Untuk mengedit, kamu juga bisa menyeret folder album yang tersimpan ke sini.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Tidak ada cd-info.json di sini. Tambahkan dulu musik lama ke koleksi dengan “Masukkan musik lama”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Itu lebih dari {0} album. Seret lebih sedikit sekaligus."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Itu lebih dari {0} album. Seret lebih sedikit sekaligus.",
+ "Interpreten und Alben": "Artis dan album",
+ "Komponisten": "Komponis",
+ "Alle Komponisten": "Semua komponis",
+ "Ohne Komponist": "Tanpa komponis",
+ "Interpreten oder Komponisten": "Artis atau komponis",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Isi komponis di “Edit”, bisa juga untuk beberapa album sekaligus.",
+ "Alle Interpreten": "Semua artis",
+ "Interpreten": "Artis"
 }

@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Di neu CD wartet, will dini Änderige a de letschte no nöd gspeicheret sind. Klick uf «Tags schriibe», oder verwürf si mit «CD iiläse».",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Zum Bearbeite chasch au en gspeicherete Albumordner dahere zieh.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Da hät’s kei cd-info.json. Älteri Musig nimmsch zerscht i de Sammlig mit «Alti Musig übernäh» uf.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Das sind meh als {0} Albe. Zieh weniger uf eimal dahere."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Das sind meh als {0} Albe. Zieh weniger uf eimal dahere.",
+ "Interpreten und Alben": "Künschtler und Albe",
+ "Komponisten": "Komponischte",
+ "Alle Komponisten": "Ali Komponischte",
+ "Ohne Komponist": "Ohni Komponischt",
+ "Interpreten oder Komponisten": "Künschtler oder Komponischte",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "De Komponischt treisch under «Bearbeite» ii, au für mehreri Albe uf eimal.",
+ "Alle Interpreten": "Ali Künschtler",
+ "Interpreten": "Künschtler"
 }

@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Mae’r CD newydd yn aros, gan nad yw dy newidiadau i’r un olaf wedi’u cadw eto. Clicia ar “Ysgrifennu tagiau”, neu gwaredu nhw gyda “Darllen CD”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "I olygu, gelli di hefyd lusgo ffolder albwm sydd wedi’i gadw yma.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Does dim cd-info.json yma. Ychwanega gerddoriaeth hŷn yn y casgliad yn gyntaf gyda “Mewnforio hen gerddoriaeth”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Mae hyn yn fwy na {0} albwm. Llusga lai ar y tro."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Mae hyn yn fwy na {0} albwm. Llusga lai ar y tro.",
+ "Interpreten und Alben": "Artistiaid ac albymau",
+ "Komponisten": "Cyfansoddwyr",
+ "Alle Komponisten": "Pob cyfansoddwr",
+ "Ohne Komponist": "Heb gyfansoddwr",
+ "Interpreten oder Komponisten": "Artistiaid neu gyfansoddwyr",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Rwyt ti’n nodi’r cyfansoddwr o dan “Golygu”, hefyd ar gyfer sawl albwm ar unwaith.",
+ "Alle Interpreten": "Pob artist",
+ "Interpreten": "Artistiaid"
 }

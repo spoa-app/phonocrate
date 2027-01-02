@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Il nov CD spetga, perquai che tias midadas vid l’ultim n’èn anc betg memorisadas. Clicca sin «Scriver tags» u las refusa cun «Leger il CD».",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Per elavurar pos ti er trair nà qua in ordinatur d’album memorisà.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Qua n’è nagin cd-info.json. Agiunta l’emprim la musica pli veglia a la collecziun cun «Surpigliar veglia musica».",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Quai èn dapli che {0} albums. Tira nà qua damain a la giada."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Quai èn dapli che {0} albums. Tira nà qua damain a la giada.",
+ "Interpreten und Alben": "Artists ed albums",
+ "Komponisten": "Cumponists",
+ "Alle Komponisten": "Tut ils cumponists",
+ "Ohne Komponist": "Senza cumponist",
+ "Interpreten oder Komponisten": "Artists u cumponists",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Il cumponist endateschas ti sut «Modifitgar», er per plirs albums ensemen.",
+ "Alle Interpreten": "Tut ils artists",
+ "Interpreten": "Artists"
 }

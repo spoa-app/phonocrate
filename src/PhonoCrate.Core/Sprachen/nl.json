@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "De nieuwe cd wacht, omdat je wijzigingen aan de vorige nog niet zijn opgeslagen. Klik op ‘Tags schrijven’ of verwerp ze met ‘Cd lezen’.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Om te bewerken kun je ook een opgeslagen albummap hierheen slepen.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Hier staat geen cd-info.json. Voeg oudere muziek eerst toe aan de collectie met ‘Oude muziek overnemen’.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dat zijn meer dan {0} albums. Sleep er minder tegelijk."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dat zijn meer dan {0} albums. Sleep er minder tegelijk.",
+ "Interpreten und Alben": "Artiesten en albums",
+ "Komponisten": "Componisten",
+ "Alle Komponisten": "Alle componisten",
+ "Ohne Komponist": "Zonder componist",
+ "Interpreten oder Komponisten": "Artiesten of componisten",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "De componist vul je in onder ‘Bewerken’, ook voor meerdere albums tegelijk.",
+ "Alle Interpreten": "Alle artiesten",
+ "Interpreten": "Artiesten"
 }

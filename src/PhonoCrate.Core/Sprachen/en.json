@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "The new CD is waiting because your changes to the last one are not saved yet. Click “Write tags”, or discard them with “Read CD”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "To edit, you can also drag a saved album folder here.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "There is no cd-info.json here. Add older music to the collection first with “Import old music”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "That is more than {0} albums. Drag fewer at a time."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "That is more than {0} albums. Drag fewer at a time.",
+ "Interpreten und Alben": "Artists and albums",
+ "Komponisten": "Composers",
+ "Alle Komponisten": "All composers",
+ "Ohne Komponist": "No composer",
+ "Interpreten oder Komponisten": "Artists or composers",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Enter the composer under “Edit”, also for several albums at once.",
+ "Alle Interpreten": "All artists",
+ "Interpreten": "Artists"
 }

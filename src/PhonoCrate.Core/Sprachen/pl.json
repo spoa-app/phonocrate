@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Nowa płyta czeka, bo twoje zmiany w poprzedniej nie są jeszcze zapisane. Kliknij „Zapisz tagi” albo odrzuć je przyciskiem „Odczytaj CD”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Aby edytować, możesz też przeciągnąć tutaj folder zapisanego albumu.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Nie ma tu pliku cd-info.json. Starszą muzykę dodaj najpierw do kolekcji przez „Importuj starą muzykę”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "To ponad {0} albumów. Przeciągnij mniej naraz."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "To ponad {0} albumów. Przeciągnij mniej naraz.",
+ "Interpreten und Alben": "Wykonawcy i albumy",
+ "Komponisten": "Kompozytorzy",
+ "Alle Komponisten": "Wszyscy kompozytorzy",
+ "Ohne Komponist": "Bez kompozytora",
+ "Interpreten oder Komponisten": "Wykonawcy lub kompozytorzy",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Kompozytora wpiszesz w „Edytuj”, także dla kilku albumów naraz.",
+ "Alle Interpreten": "Wszyscy wykonawcy",
+ "Interpreten": "Wykonawcy"
 }

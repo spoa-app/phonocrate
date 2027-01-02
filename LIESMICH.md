@@ -1,4 +1,4 @@
-# PhonoCrate 0.39.0
+# PhonoCrate 0.40.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -57,7 +57,9 @@ Kann das Programm nicht schreiben, etwa weil die Festplatte voll ist, bleibt die
 
 ## Sammlung
 
-Links stehen die Alben, rechts das gewählte Album mit Cover und Titeln, in schmalen Fenstern darunter. Sind mehrere Alben markiert, stehen rechts die Titel aller markierten Alben untereinander. Die Knöpfe unten gelten für die markierten Alben oder, wenn du rechts Titel markierst, nur für diese. Alles, was die ganze Sammlung betrifft, steht unter **Weitere Aktionen**: Alte Musik übernehmen, Auf Player übertragen, Doppelte vergleichen, Cover ergänzen, Liste exportieren. Über der Liste wählst du die Reihenfolge: **Nach Interpret**, **Nach Albumtitel** oder **Nach Jahr**.
+Links stehen die Interpreten, daneben ihre Alben und rechts das gewählte Album mit Cover und Titeln, in schmalen Fenstern darunter. Sind mehrere Alben markiert, stehen rechts die Titel aller markierten Alben untereinander. Die Knöpfe unten gelten für die markierten Alben oder, wenn du rechts Titel markierst, nur für diese. Alles, was die ganze Sammlung betrifft, steht unter **Weitere Aktionen**: Alte Musik übernehmen, Auf Player übertragen, Doppelte vergleichen, Cover ergänzen, Liste exportieren. Über der Liste wählst du die Reihenfolge: **Nach Interpret**, **Nach Albumtitel** oder **Nach Jahr**.
+
+Ein Klick links zeigt nur die Alben dieses Interpreten, **Alle Interpreten** wieder alle. Über der Liste wechselst du zu **Komponisten**, zum Beispiel für den Bereich Klassik. Das merkt sich das Programm für jeden Bereich. Alben ohne Angabe stehen unter **Ohne Komponist**, dort trägst du ihn unter **Bearbeiten** ein, auch für mehrere Alben auf einmal. Willst du nur die Alben sehen, wähl oben rechts **Alben** statt **Interpreten und Alben**. Beim nächsten Mal geht die Sammlung wieder so auf.
 
 Die Sammlung ist ein eigenes Fenster mit eigenem Platz in der Taskleiste. Schließt du das Hauptfenster, bleibt sie offen und die Musik läuft weiter. **Weitere Aktionen**, **Hauptfenster zeigen** holt es zurück, und auch eine eingelegte CD oder DVD bringt es wieder. Das Programm endet, wenn beide Fenster zu sind. Unter Einstellungen, Ausgabe, schaltest du das mit **Sammlung als eigenes Fenster** um. Mit **Sammlung beim Start öffnen** ist sie gleich da.
 

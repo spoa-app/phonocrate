@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Den nye CD-en venter fordi endringene dine på den forrige ikke er lagret ennå. Klikk på «Skriv tagger», eller forkast dem med «Les CD».",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Du kan også dra en lagret albummappe hit for å redigere den.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Her finnes ingen cd-info.json. Legg først eldre musikk til i samlingen med «Importer gammel musikk».",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dette er mer enn {0} album. Dra færre om gangen."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dette er mer enn {0} album. Dra færre om gangen.",
+ "Interpreten und Alben": "Artister og album",
+ "Komponisten": "Komponister",
+ "Alle Komponisten": "Alle komponister",
+ "Ohne Komponist": "Uten komponist",
+ "Interpreten oder Komponisten": "Artister eller komponister",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Komponisten fører du opp under «Rediger», også for flere album samtidig.",
+ "Alle Interpreten": "Alle artister",
+ "Interpreten": "Artister"
 }

@@ -1,4 +1,4 @@
-# PhonoCrate 0.39.0
+# PhonoCrate 0.40.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -57,7 +57,9 @@ If the program cannot write, for example because the disk is full, the CD stays 
 
 ## Collection
 
-The albums are on the left, the chosen album with its cover and tracks is on the right, or below in narrow windows. If several albums are selected, the tracks of all of them are listed on the right, one album below the other. The buttons at the bottom apply to the selected albums or, if you select tracks on the right, only to those. Everything that concerns the whole collection is under **More actions**: Import old music, Transfer to player, Compare duplicates, Add missing covers, Export list. Above the list you choose the order: **By artist**, **By album title** or **By year**.
+The artists are on the left with their albums beside them, and the chosen album with its cover and tracks is on the right, or below in narrow windows. If several albums are selected, the tracks of all of them are listed on the right, one album below the other. The buttons at the bottom apply to the selected albums or, if you select tracks on the right, only to those. Everything that concerns the whole collection is under **More actions**: Import old music, Transfer to player, Compare duplicates, Add missing covers, Export list. Above the list you choose the order: **By artist**, **By album title** or **By year**.
+
+Click an artist on the left to see only their albums, or **All artists** to see everything again. Above the list you can switch to **Composers**, for example for the Classical area. The program remembers this for each area. Albums without one are listed under **No composer**; enter it there under **Edit**, also for several albums at once. To see only the albums, choose **Albums** instead of **Artists and albums** at the top right. The collection opens the same way next time.
 
 The collection is a window of its own with its own place in the taskbar. If you close the main window, the collection stays open and the music keeps playing. **More actions**, **Show main window** brings it back, and so does inserting a CD or DVD. The program ends when both windows are closed. You can change this under Settings, Output, with **Collection as its own window**. With **Open collection at startup** it is there right away.
 

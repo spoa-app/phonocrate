@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "CD-ul nou așteaptă, pentru că modificările tale la cel anterior nu sunt încă salvate. Apasă pe „Scrie etichetele” sau renunță la ele cu „Citește CD-ul”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Pentru editare poți și să tragi aici dosarul unui album salvat.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Aici nu există cd-info.json. Adaugă mai întâi muzica mai veche în colecție cu „Preia muzica veche”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Sunt peste {0} albume. Trage mai puține odată."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Sunt peste {0} albume. Trage mai puține odată.",
+ "Interpreten und Alben": "Artiști și albume",
+ "Komponisten": "Compozitori",
+ "Alle Komponisten": "Toți compozitorii",
+ "Ohne Komponist": "Fără compozitor",
+ "Interpreten oder Komponisten": "Artiști sau compozitori",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Compozitorul se completează la „Editează”, și pentru mai multe albume odată.",
+ "Alle Interpreten": "Toți artiștii",
+ "Interpreten": "Artiști"
 }

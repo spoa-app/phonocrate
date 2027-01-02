@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Новото CD чека, бидејќи твоите промени на претходното сè уште не се зачувани. Кликни на „Запиши ознаки“ или отфрли ги со „Прочитај CD“.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "За уредување можеш и да повлечеш овде зачувана папка со албум.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Овде нема cd-info.json. Постарата музика прво додај ја во збирката со „Преземи стара музика“.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Тоа се повеќе од {0} албуми. Повлечи помалку одеднаш."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Тоа се повеќе од {0} албуми. Повлечи помалку одеднаш.",
+ "Interpreten und Alben": "Изведувачи и албуми",
+ "Komponisten": "Композитори",
+ "Alle Komponisten": "Сите композитори",
+ "Ohne Komponist": "Без композитор",
+ "Interpreten oder Komponisten": "Изведувачи или композитори",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Композиторот го внесуваш во „Уреди“, и за повеќе албуми одеднаш.",
+ "Alle Interpreten": "Сите изведувачи",
+ "Interpreten": "Изведувачи"
 }

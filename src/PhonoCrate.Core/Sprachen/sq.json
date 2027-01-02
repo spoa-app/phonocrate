@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "CD-ja e re po pret, sepse ndryshimet e tua te e fundit nuk janë ruajtur ende. Kliko “Shkruaj etiketat”, ose hidhi poshtë me “Lexo CD-në”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Për të redaktuar mund të tërheqësh këtu edhe një dosje albumi të ruajtur.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Këtu nuk ka cd-info.json. Shtoje më parë muzikën e vjetër në koleksion me “Merr muzikën e vjetër”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Këto janë më shumë se {0} albume. Tërhiq më pak njëherësh."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Këto janë më shumë se {0} albume. Tërhiq më pak njëherësh.",
+ "Interpreten und Alben": "Artistë dhe albume",
+ "Komponisten": "Kompozitorë",
+ "Alle Komponisten": "Të gjithë kompozitorët",
+ "Ohne Komponist": "Pa kompozitor",
+ "Interpreten oder Komponisten": "Artistë ose kompozitorë",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Kompozitorin e shënon te “Përpuno”, edhe për disa albume njëherësh.",
+ "Alle Interpreten": "Të gjithë artistët",
+ "Interpreten": "Artistë"
 }

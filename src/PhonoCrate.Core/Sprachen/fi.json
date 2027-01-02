@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Uusi CD odottaa, koska edelliseen tekemiäsi muutoksia ei ole vielä tallennettu. Napsauta ”Kirjoita tunnisteet” tai hylkää ne valitsemalla ”Lue CD”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Voit myös vetää tallennetun albumikansion tähän muokattavaksi.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Täällä ei ole cd-info.json-tiedostoa. Lisää vanhempi musiikki ensin kokoelmaan toiminnolla ”Tuo vanhaa musiikkia”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Albumeja on yli {0}. Vedä vähemmän kerralla."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Albumeja on yli {0}. Vedä vähemmän kerralla.",
+ "Interpreten und Alben": "Esittäjät ja albumit",
+ "Komponisten": "Säveltäjät",
+ "Alle Komponisten": "Kaikki säveltäjät",
+ "Ohne Komponist": "Ilman säveltäjää",
+ "Interpreten oder Komponisten": "Esittäjät tai säveltäjät",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Säveltäjän lisäät kohdassa ”Muokkaa”, myös useaan albumiin kerralla.",
+ "Alle Interpreten": "Kaikki esittäjät",
+ "Interpreten": "Esittäjät"
 }

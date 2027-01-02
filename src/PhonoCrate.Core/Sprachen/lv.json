@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Jaunais disks gaida, jo tavas izmaiņas iepriekšējā vēl nav saglabātas. Noklikšķini uz „Rakstīt birkas” vai atmet tās ar „Nolasīt CD”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Lai rediģētu, vari šurp ievilkt arī saglabātu albuma mapi.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Šeit nav cd-info.json. Vecāku mūziku vispirms pievieno kolekcijai ar „Pārņemt vecu mūziku”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Tie ir vairāk nekā {0} albumi. Velc mazāk vienā reizē."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Tie ir vairāk nekā {0} albumi. Velc mazāk vienā reizē.",
+ "Interpreten und Alben": "Izpildītāji un albumi",
+ "Komponisten": "Komponisti",
+ "Alle Komponisten": "Visi komponisti",
+ "Ohne Komponist": "Bez komponista",
+ "Interpreten oder Komponisten": "Izpildītāji vai komponisti",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Komponistu ievadi sadaļā „Rediģēt”, arī vairākiem albumiem uzreiz.",
+ "Alle Interpreten": "Visi izpildītāji",
+ "Interpreten": "Izpildītāji"
 }

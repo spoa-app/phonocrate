@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Novi CD čaka, ker tvoje spremembe prejšnjega še niso shranjene. Klikni »Zapiši oznake« ali jih zavrzi z »Preberi CD«.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Za urejanje lahko sem povlečeš tudi shranjeno mapo albuma.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Tukaj ni datoteke cd-info.json. Starejšo glasbo najprej dodaj v zbirko z »Prevzemi staro glasbo«.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "To je več kot {0} albumov. Povleci jih manj naenkrat."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "To je več kot {0} albumov. Povleci jih manj naenkrat.",
+ "Interpreten und Alben": "Izvajalci in albumi",
+ "Komponisten": "Skladatelji",
+ "Alle Komponisten": "Vsi skladatelji",
+ "Ohne Komponist": "Brez skladatelja",
+ "Interpreten oder Komponisten": "Izvajalci ali skladatelji",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Skladatelja vpišeš pod »Uredi«, tudi za več albumov hkrati.",
+ "Alle Interpreten": "Vsi izvajalci",
+ "Interpreten": "Izvajalci"
 }

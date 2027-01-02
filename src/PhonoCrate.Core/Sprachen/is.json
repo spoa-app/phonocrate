@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Nýi diskurinn bíður því breytingarnar þínar á þeim síðasta eru ekki enn vistaðar. Smelltu á „Skrifa merki“ eða hentu þeim með „Lesa disk“.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Til að breyta geturðu líka dregið vistaða albúmmöppu hingað.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Hér er engin cd-info.json. Bættu eldri tónlist fyrst í safnið með „Flytja inn gamla tónlist“.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Þetta eru fleiri en {0} albúm. Dragðu færri í einu."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Þetta eru fleiri en {0} albúm. Dragðu færri í einu.",
+ "Interpreten und Alben": "Flytjendur og plötur",
+ "Komponisten": "Tónskáld",
+ "Alle Komponisten": "Öll tónskáld",
+ "Ohne Komponist": "Án tónskálds",
+ "Interpreten oder Komponisten": "Flytjendur eða tónskáld",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Þú skráir tónskáldið undir „Breyta“, líka fyrir margar plötur í einu.",
+ "Alle Interpreten": "Allir flytjendur",
+ "Interpreten": "Flytjendur"
 }

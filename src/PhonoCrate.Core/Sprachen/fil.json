@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Naghihintay ang bagong CD dahil hindi pa naka-save ang mga pagbabago mo sa nauna. I-click ang “Isulat ang mga tag”, o itapon ang mga ito sa “Basahin ang CD”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Para mag-edit, puwede mo ring i-drag dito ang naka-save na folder ng album.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Walang cd-info.json dito. Idagdag muna ang mas lumang musika sa koleksiyon gamit ang “Idagdag ang lumang musika”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Mahigit {0} album iyan. Mag-drag ng mas kaunti sa bawat pagkakataon."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Mahigit {0} album iyan. Mag-drag ng mas kaunti sa bawat pagkakataon.",
+ "Interpreten und Alben": "Mga artist at album",
+ "Komponisten": "Mga kompositor",
+ "Alle Komponisten": "Lahat ng kompositor",
+ "Ohne Komponist": "Walang kompositor",
+ "Interpreten oder Komponisten": "Mga artist o kompositor",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Ilalagay mo ang kompositor sa “I-edit”, puwede rin para sa ilang album nang sabay.",
+ "Alle Interpreten": "Lahat ng artist",
+ "Interpreten": "Mga artist"
 }

@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Naujas CD laukia, nes tavo ankstesniojo pakeitimai dar neįrašyti. Spustelėk „Rašyti žymas“ arba atmesk juos su „Skaityti CD“.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Redagavimui gali čia nutempti ir įrašytą albumo aplanką.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Čia nėra cd-info.json. Senesnę muziką pirmiausia įtrauk į kolekciją su „Perimti seną muziką“.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Tai daugiau nei {0} albumų. Vienu metu tempk mažiau."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Tai daugiau nei {0} albumų. Vienu metu tempk mažiau.",
+ "Interpreten und Alben": "Atlikėjai ir albumai",
+ "Komponisten": "Kompozitoriai",
+ "Alle Komponisten": "Visi kompozitoriai",
+ "Ohne Komponist": "Be kompozitoriaus",
+ "Interpreten oder Komponisten": "Atlikėjai arba kompozitoriai",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Kompozitorių įrašai skiltyje „Taisyti“, taip pat ir keliems albumams iš karto.",
+ "Alle Interpreten": "Visi atlikėjai",
+ "Interpreten": "Atlikėjai"
 }

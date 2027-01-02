@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Is-CD il-ġdid qed jistenna, għax il-bidliet tiegħek fl-aħħar wieħed għadhom mhumiex issejvjati. Ikklikkja “Ikteb it-tags”, jew warrabhom b’“Aqra s-CD”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Biex teditja, tista’ wkoll tkaxkar hawn folder ta’ album issejvjat.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Hawn m’hemmx cd-info.json. Żid l-ewwel il-mużika l-antika fil-kollezzjoni b’“Importa mużika antika”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dawn huma aktar minn {0} album. Kaxkar inqas f’daqqa."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dawn huma aktar minn {0} album. Kaxkar inqas f’daqqa.",
+ "Interpreten und Alben": "Artisti u albums",
+ "Komponisten": "Kompożituri",
+ "Alle Komponisten": "Il-kompożituri kollha",
+ "Ohne Komponist": "Mingħajr kompożitur",
+ "Interpreten oder Komponisten": "Artisti jew kompożituri",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Il-kompożitur iddaħħlu taħt “Editja”, anke għal diversi albums f’daqqa.",
+ "Alle Interpreten": "L-artisti kollha",
+ "Interpreten": "Artisti"
 }

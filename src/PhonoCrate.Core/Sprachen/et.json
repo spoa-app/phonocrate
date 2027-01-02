@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Uus CD ootab, sest sinu muudatused eelmises pole veel salvestatud. Klõpsa „Kirjuta sildid“ või loobu neist nupuga „Loe CD“.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Muutmiseks võid siia lohistada ka salvestatud albumikausta.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Siin pole faili cd-info.json. Lisa vanem muusika esmalt kogusse käsuga „Võta üle vana muusika“.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Seda on rohkem kui {0} albumit. Lohista korraga vähem."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Seda on rohkem kui {0} albumit. Lohista korraga vähem.",
+ "Interpreten und Alben": "Esitajad ja albumid",
+ "Komponisten": "Heliloojad",
+ "Alle Komponisten": "Kõik heliloojad",
+ "Ohne Komponist": "Heliloojata",
+ "Interpreten oder Komponisten": "Esitajad või heliloojad",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Helilooja lisad „Muuda“ all, ka mitmele albumile korraga.",
+ "Alle Interpreten": "Kõik esitajad",
+ "Interpreten": "Esitajad"
 }

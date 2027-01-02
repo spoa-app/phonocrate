@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "CD mới đang chờ vì các thay đổi của bạn ở đĩa trước chưa được lưu. Nhấp vào “Ghi thẻ”, hoặc bỏ chúng bằng “Đọc CD”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Để chỉnh sửa, bạn cũng có thể kéo một thư mục album đã lưu vào đây.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Ở đây không có cd-info.json. Trước tiên hãy thêm nhạc cũ vào bộ sưu tập bằng “Thêm nhạc cũ”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Có hơn {0} album. Hãy kéo ít hơn mỗi lần."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Có hơn {0} album. Hãy kéo ít hơn mỗi lần.",
+ "Interpreten und Alben": "Nghệ sĩ và album",
+ "Komponisten": "Nhà soạn nhạc",
+ "Alle Komponisten": "Tất cả nhà soạn nhạc",
+ "Ohne Komponist": "Không có nhà soạn nhạc",
+ "Interpreten oder Komponisten": "Nghệ sĩ hoặc nhà soạn nhạc",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Nhập nhà soạn nhạc trong “Sửa”, có thể cho nhiều album cùng lúc.",
+ "Alle Interpreten": "Tất cả nghệ sĩ",
+ "Interpreten": "Nghệ sĩ"
 }

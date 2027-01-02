@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "התקליטור החדש ממתין, כי השינויים שלך בקודם עדיין לא נשמרו. אפשר ללחוץ על «כתיבת תגיות», או לוותר עליהם באמצעות «קריאת תקליטור».",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "לעריכה אפשר גם לגרור לכאן תיקייה של אלבום שמור.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "אין כאן cd-info.json. מוזיקה ישנה יותר יש להוסיף קודם לאוסף באמצעות «ייבוא מוזיקה ישנה».",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "אלה יותר מ־{0} אלבומים. נא לגרור פחות בכל פעם."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "אלה יותר מ־{0} אלבומים. נא לגרור פחות בכל פעם.",
+ "Interpreten und Alben": "אמנים ואלבומים",
+ "Komponisten": "מלחינים",
+ "Alle Komponisten": "כל המלחינים",
+ "Ohne Komponist": "ללא מלחין",
+ "Interpreten oder Komponisten": "אמנים או מלחינים",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "את שם המלחין מזינים תחת «עריכה», גם לכמה אלבומים בבת אחת.",
+ "Alle Interpreten": "כל האמנים",
+ "Interpreten": "אמנים"
 }

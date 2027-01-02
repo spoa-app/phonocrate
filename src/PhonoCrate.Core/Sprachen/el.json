@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Το νέο CD περιμένει, γιατί οι αλλαγές σου στο προηγούμενο δεν έχουν αποθηκευτεί ακόμη. Κάνε κλικ στο «Εγγραφή ετικετών» ή απόρριψέ τες με το «Ανάγνωση CD».",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Για επεξεργασία μπορείς επίσης να σύρεις εδώ έναν αποθηκευμένο φάκελο άλμπουμ.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Εδώ δεν υπάρχει cd-info.json. Πρόσθεσε πρώτα την παλιότερη μουσική στη συλλογή με το «Εισαγωγή παλιάς μουσικής».",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Είναι περισσότερα από {0} άλμπουμ. Σύρε λιγότερα κάθε φορά."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Είναι περισσότερα από {0} άλμπουμ. Σύρε λιγότερα κάθε φορά.",
+ "Interpreten und Alben": "Καλλιτέχνες και άλμπουμ",
+ "Komponisten": "Συνθέτες",
+ "Alle Komponisten": "Όλοι οι συνθέτες",
+ "Ohne Komponist": "Χωρίς συνθέτη",
+ "Interpreten oder Komponisten": "Καλλιτέχνες ή συνθέτες",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Τον συνθέτη τον συμπληρώνεις στο «Επεξεργασία», ακόμη και για πολλά άλμπουμ μαζί.",
+ "Alle Interpreten": "Όλοι οι καλλιτέχνες",
+ "Interpreten": "Καλλιτέχνες"
 }

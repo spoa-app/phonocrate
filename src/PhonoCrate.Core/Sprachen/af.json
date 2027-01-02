@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "Die nuwe CD wag, want jou veranderinge aan die vorige een is nog nie gestoor nie. Klik op “Skryf etikette”, of verwerp dit met “Lees CD”.",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "Om te wysig, kan jy ook ’n gestoorde albumlêergids hierheen sleep.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "Hier is geen cd-info.json nie. Neem ouer musiek eers in die versameling op met “Neem ou musiek oor”.",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dit is meer as {0} albums. Sleep minder op ’n slag hierheen."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "Dit is meer as {0} albums. Sleep minder op ’n slag hierheen.",
+ "Interpreten und Alben": "Kunstenaars en albums",
+ "Komponisten": "Komponiste",
+ "Alle Komponisten": "Alle komponiste",
+ "Ohne Komponist": "Sonder komponis",
+ "Interpreten oder Komponisten": "Kunstenaars of komponiste",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Jy voer die komponis onder “Wysig” in, ook vir verskeie albums op ’n slag.",
+ "Alle Interpreten": "Alle kunstenaars",
+ "Interpreten": "Kunstenaars"
 }

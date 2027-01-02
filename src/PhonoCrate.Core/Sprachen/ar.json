@@ -1198,5 +1198,13 @@
  "Die neue CD wartet, denn deine Änderungen an der letzten sind noch nicht gespeichert. Klicke auf „Tags schreiben“, oder verwirf sie mit „CD einlesen“.": "القرص الجديد ينتظر، لأن تغييراتك على القرص السابق لم تُحفظ بعد. انقر على «كتابة الوسوم»، أو تجاهلها بالنقر على «قراءة القرص».",
  "Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.": "للتحرير يمكنك أيضًا سحب مجلد ألبوم محفوظ إلى هنا.",
  "Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.": "لا يوجد ملف cd-info.json هنا. أضف الموسيقى الأقدم أولًا في المجموعة عبر «استيراد موسيقى قديمة».",
- "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "هذه أكثر من {0} ألبوم. اسحب عددًا أقل في المرة الواحدة."
+ "Das sind mehr als {0} Alben. Zieh weniger auf einmal hierher.": "هذه أكثر من {0} ألبوم. اسحب عددًا أقل في المرة الواحدة.",
+ "Interpreten und Alben": "الفنانون والألبومات",
+ "Komponisten": "الملحنون",
+ "Alle Komponisten": "كل الملحنين",
+ "Ohne Komponist": "بدون ملحن",
+ "Interpreten oder Komponisten": "الفنانون أو الملحنون",
+ "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "أدخل الملحن ضمن «تحرير»، ويمكن ذلك لعدة ألبومات دفعة واحدة.",
+ "Alle Interpreten": "كل الفنانين",
+ "Interpreten": "الفنانون"
 }
