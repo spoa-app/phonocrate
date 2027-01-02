@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Skrita skladba",
  "Höhen korrigiert (Pre-Emphasis)": "Visoki toni popravljeni (predpoudarek)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "S poudarjenimi visokimi toni (predpoudarek), nepopravljeno",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Visoki toni popravljeni, zato primerjava ni več mogoča. Velja rezultat branja."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Visoki toni popravljeni, zato primerjava ni več mogoča. Velja rezultat branja.",
+ "Genre, dann Enter": "Zvrst, nato Enter",
+ "Hauptgenre": "Glavna zvrst",
+ "Nach vorn stellen, als Hauptgenre": "Postavi na začetek, kot glavno zvrst",
+ "Hinzufügen": "Dodaj",
+ "Zeigt alle Alben mit diesem Genre": "Prikaže vse albume te zvrsti",
+ "Wieder alle Genres zeigen": "Spet pokaži vse zvrsti",
+ "Sampler einheitlich nennen": "Enotno ime za kompilacije",
+ "Künstlername für Sampler": "Ime izvajalca za kompilacije",
+ "so in den Einstellungen": "tako je v nastavitvah",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Če je izvajalec albuma „Various“, „VA“, „Diverse“ ali podobno, album ob shranjevanju dobi ime iz polja. Izvajalci posameznih skladb ostanejo. Albume, ki so že v zbirki, najdeš pod „Zapisi imen“."
 }

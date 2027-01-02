@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Falið lag",
  "Höhen korrigiert (Pre-Emphasis)": "Hátónar leiðréttir (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Með upphækkuðum hátónum (pre-emphasis), ekki leiðrétt",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Hátónar leiðréttir, því er ekki lengur hægt að bera saman. Niðurstaðan frá lestrinum gildir."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Hátónar leiðréttir, því er ekki lengur hægt að bera saman. Niðurstaðan frá lestrinum gildir.",
+ "Genre, dann Enter": "Tegund, svo Enter",
+ "Hauptgenre": "Aðaltegund",
+ "Nach vorn stellen, als Hauptgenre": "Færa fremst, sem aðaltegund",
+ "Hinzufügen": "Bæta við",
+ "Zeigt alle Alben mit diesem Genre": "Sýnir allar plötur af þessari tegund",
+ "Wieder alle Genres zeigen": "Sýna aftur allar tegundir",
+ "Sampler einheitlich nennen": "Eitt nafn á safnplötur",
+ "Künstlername für Sampler": "Flytjandanafn fyrir safnplötur",
+ "so in den Einstellungen": "svona í stillingunum",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Ef flytjandi plötu er „Various“, „VA“, „Diverse“ eða álíka fær hún nafnið úr reitnum þegar hún er vistuð. Flytjendur einstakra laga haldast. Plötur sem eru þegar í safninu finnurðu undir „Ritháttur“."
 }

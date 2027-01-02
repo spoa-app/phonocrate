@@ -89,7 +89,7 @@ public sealed partial class OnlineData
         var cds = Items(r, "formats").Where(f => IsCd(Str(f, "name"))).Sum(f => int.TryParse(Str(f, "qty"), out var n) ? n : 1);
         if (cds == 0 && Items(r, "formats").Any()) return null;
         var albumArtist = DiscogsArtist(r);
-        if (ImportAlbum.Key(albumArtist) == "various") albumArtist = "Various Artists";
+        if (ImportAlbum.Key(albumArtist) == "various") albumArtist = Sampler.Default;
 
         // Tracks nach CD und Nummer. Unterteilte Titel (3a, 3b) sind auf der CD ein einziger.
         var discs = new SortedDictionary<int, SortedDictionary<int, DiscogsTrack>>();

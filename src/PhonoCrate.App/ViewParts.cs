@@ -24,7 +24,7 @@ public sealed class ViewParts : AvaloniaObject
             new("col.area", T("Bereich")), new("col.view", T("Ansicht")), new("col.year", T("Jahr")), new("col.check", $"{T("Ohne Cover")}, {T("Unvollständig")} …"), new("col.order", T("Reihenfolge")), new("col.compact", T("Kompakt")),
             new("col.twice", T("Doppelte vergleichen")), new("col.spellings", T("Schreibweisen")), new("col.playlists", T("Wiedergabelisten")), new("col.more", T("Weitere Aktionen")), new("col.backup", T("Sammlung sichern")), new("col.all", T("Alle markieren")),
             new("col.queue", T("Zur Warteschlange")), new("col.enlist", T("Zur Wiedergabeliste")), new("col.edit", T("Bearbeiten")), new("col.retag", T("Neu taggen")), new("col.mp3", T("MP3 erstellen")), new("col.device", T("Auf Stick oder Handy")),
-            new("col.web", T("Im Browser hören")), new("col.folder", T("Ordner öffnen")), new("col.facts", $"{T("Qualität")}, {T("Ordner")}"),
+            new("col.web", T("Im Browser hören")), new("col.folder", T("Ordner öffnen")), new("col.genre", T("Genre")), new("col.facts", $"{T("Qualität")}, {T("Ordner")}"),
         ]),
         (T("Abspielen"),
         [

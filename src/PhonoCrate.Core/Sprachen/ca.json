@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Pista oculta",
  "Höhen korrigiert (Pre-Emphasis)": "Aguts corregits (preèmfasi)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Amb aguts realçats (preèmfasi), sense corregir",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Aguts corregits, per això ja no es pot comparar. Val el resultat de la lectura."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Aguts corregits, per això ja no es pot comparar. Val el resultat de la lectura.",
+ "Genre, dann Enter": "Gènere i després Retorn",
+ "Hauptgenre": "Gènere principal",
+ "Nach vorn stellen, als Hauptgenre": "Posa al davant, com a gènere principal",
+ "Hinzufügen": "Afegeix",
+ "Zeigt alle Alben mit diesem Genre": "Mostra tots els àlbums d’aquest gènere",
+ "Wieder alle Genres zeigen": "Torna a mostrar tots els gèneres",
+ "Sampler einheitlich nennen": "Un sol nom per als recopilatoris",
+ "Künstlername für Sampler": "Nom d’artista per als recopilatoris",
+ "so in den Einstellungen": "així a la configuració",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Si l’artista d’un àlbum és «Various», «VA», «Diverse» o semblant, en desar-lo rep el nom del camp. Els artistes de cada pista es mantenen. Els àlbums que ja són a la col·lecció els trobes a «Grafies»."
 }

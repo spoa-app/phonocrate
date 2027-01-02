@@ -172,6 +172,15 @@ public sealed class SpellingBook
 
     // ---- Anwenden ----
 
+    /// <summary>Ein Album, das gerade dazukommt oder von Hand gespeichert wird. Was festgelegt ist, geht vor.</summary>
+    public AlbumInfo Fix(AlbumInfo album, Settings settings) => Apply(album).Album is var known && OfArtist(known.Artist)?.Name != null ? known : Sampler.Unify(known, settings);
+
+    /// <summary>In den Einstellungen steht jetzt ein anderer Name für Alben mit verschiedenen Künstlern. Was nach dem alten festgelegt war, gilt nicht mehr.</summary>
+    public void VariousRenamed(string before)
+    {
+        lock (_lock) foreach (var r in _content.Rules.Where(r => r.Kind == SpellingKind.Artist && r.Name == before && r.Variants.Any(Sampler.Is)).ToList()) Remove(r, false);
+    }
+
     /// <summary>Das Album, wie es nach den Festlegungen heißt, und was sich dafür ändert. Ohne Änderung kommt dasselbe Album zurück.</summary>
     public (AlbumInfo Album, List<SpellingChange> Changes) Apply(AlbumInfo album)
     {
@@ -265,11 +274,15 @@ public sealed record SpellingName(string Name, int Albums, int Tracks, IReadOnly
 /// <param name="Artist">Bei Alben und Titeln ihr Künstler, sonst leer.</param>
 public sealed record SpellingProposal(SpellingKind Kind, string Artist, string ArtistKey, IReadOnlyList<string> Keys, IReadOnlyList<SpellingName> Names)
 {
+    /// <summary>So soll es laut den Einstellungen heißen.</summary>
+    public string? Wanted { get; init; }
+
     public string Id => $"{Kind}\n{ArtistKey}\n{string.Join('\n', Keys)}";
     public IEnumerable<CollectionItem> Items => Names.SelectMany(n => n.Items).Distinct();
 
     /// <summary>Sucht in der ganzen Sammlung. Liest keine Dateien.</summary>
-    public static List<SpellingProposal> Find(IReadOnlyList<CollectionItem> items)
+    /// <param name="various">So sollen Alben mit verschiedenen Künstlern heißen.</param>
+    public static List<SpellingProposal> Find(IReadOnlyList<CollectionItem> items, string? various = null)
     {
         var artists = new List<(string Name, bool Album, CollectionItem Item)>();
         var titles = new List<(string Artist, string Name, CollectionItem Item)>();
@@ -288,6 +301,14 @@ public sealed record SpellingProposal(SpellingKind Kind, string Artist, string A
         }
         var found = new List<SpellingProposal>();
         var people = artists.GroupBy(a => Spellings.Key(a.Name)).ToDictionary(g => g.Key, g => g.ToList());
+        if (various != null)
+        {
+            // Nur wer als Künstler eines Albums so heißt. Der gewünschte Name selbst gehört dazu, wenn es ihn schon gibt.
+            var keys = people.Where(p => p.Value.Any(a => a.Album && Sampler.Is(a.Name))).Select(p => p.Key).ToList();
+            if (keys.Count > 0 && people.ContainsKey(Spellings.Key(various))) keys = [.. keys.Append(Spellings.Key(various)).Distinct()];
+            if (Collect(keys.SelectMany(k => people[k])) is { Count: > 0 } names && names.Any(n => n.Name != various)) found.Add(new(SpellingKind.Artist, "", "", keys, names) { Wanted = various });
+            foreach (var key in keys) people.Remove(key);
+        }
         foreach (var keys in Spellings.Cluster(people.Select(p => (p.Key, p.Value[0].Name))))
             if (Collect(keys.SelectMany(k => people[k])) is { Count: > 1 } names) found.Add(new(SpellingKind.Artist, "", "", keys, names));
 

@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Rian folaithe",
  "Höhen korrigiert (Pre-Emphasis)": "Ardnótaí ceartaithe (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Le hardnótaí treisithe (pre-emphasis), gan cheartú",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Ardnótaí ceartaithe, mar sin ní féidir comparáid a dhéanamh a thuilleadh. Is é toradh an léimh atá i bhfeidhm."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Ardnótaí ceartaithe, mar sin ní féidir comparáid a dhéanamh a thuilleadh. Is é toradh an léimh atá i bhfeidhm.",
+ "Genre, dann Enter": "Seánra, ansin Enter",
+ "Hauptgenre": "Príomhsheánra",
+ "Nach vorn stellen, als Hauptgenre": "Cuir chun tosaigh, mar phríomhsheánra",
+ "Hinzufügen": "Cuir leis",
+ "Zeigt alle Alben mit diesem Genre": "Taispeánann gach albam sa seánra seo",
+ "Wieder alle Genres zeigen": "Taispeáin gach seánra arís",
+ "Sampler einheitlich nennen": "Ainm amháin do bhailiúcháin éagsúla",
+ "Künstlername für Sampler": "Ainm ealaíontóra do bhailiúcháin éagsúla",
+ "so in den Einstellungen": "mar atá sna socruithe",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Más “Various”, “VA”, “Diverse” nó a leithéid ealaíontóir an albaim, faigheann sé an t-ainm ón mbosca nuair a shábháiltear é. Fanann ealaíontóirí na rianta aonair. Tá na halbaim atá sa bhailiúchán cheana faoi “Litrithe”."
 }

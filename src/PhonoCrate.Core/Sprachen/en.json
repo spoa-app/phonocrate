@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Hidden track",
  "Höhen korrigiert (Pre-Emphasis)": "Treble corrected (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "With boosted treble (pre-emphasis), not corrected",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Treble corrected, so comparing is no longer possible. The result from reading applies."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Treble corrected, so comparing is no longer possible. The result from reading applies.",
+ "Genre, dann Enter": "Genre, then Enter",
+ "Hauptgenre": "Main genre",
+ "Nach vorn stellen, als Hauptgenre": "Move to the front as main genre",
+ "Hinzufügen": "Add",
+ "Zeigt alle Alben mit diesem Genre": "Shows all albums with this genre",
+ "Wieder alle Genres zeigen": "Show all genres again",
+ "Sampler einheitlich nennen": "Use one name for compilations",
+ "Künstlername für Sampler": "Artist name for compilations",
+ "so in den Einstellungen": "as in the settings",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "If an album’s artist is “Various”, “VA”, “Diverse” or similar, it gets the name from the box when it is saved. The artists of the individual tracks stay. You will find albums already in the collection under “Spellings”."
 }

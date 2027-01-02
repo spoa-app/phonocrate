@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Skrytá skladba",
  "Höhen korrigiert (Pre-Emphasis)": "Výšky opravené (preemfáza)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "So zvýraznenými výškami (preemfáza), neopravené",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Výšky opravené, preto sa už nedá porovnať. Platí výsledok z načítania."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Výšky opravené, preto sa už nedá porovnať. Platí výsledok z načítania.",
+ "Genre, dann Enter": "Žáner, potom Enter",
+ "Hauptgenre": "Hlavný žáner",
+ "Nach vorn stellen, als Hauptgenre": "Dať dopredu, ako hlavný žáner",
+ "Hinzufügen": "Pridať",
+ "Zeigt alle Alben mit diesem Genre": "Ukáže všetky albumy s týmto žánrom",
+ "Wieder alle Genres zeigen": "Znova zobraziť všetky žánre",
+ "Sampler einheitlich nennen": "Jednotný názov pre kompilácie",
+ "Künstlername für Sampler": "Meno interpreta pre kompilácie",
+ "so in den Einstellungen": "tak je to v nastaveniach",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Ak je pri albume ako interpret „Various“, „VA“, „Diverse“ alebo niečo podobné, pri uložení dostane meno z poľa. Interpreti jednotlivých skladieb ostanú. Albumy, ktoré už v zbierke sú, nájdeš pod „Spôsoby písania“."
 }

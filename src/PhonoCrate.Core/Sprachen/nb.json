@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Skjult spor",
  "Höhen korrigiert (Pre-Emphasis)": "Diskant rettet (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Med hevet diskant (pre-emphasis), ikke rettet",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Diskant rettet, derfor kan det ikke lenger sammenlignes. Resultatet fra innlesingen gjelder."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Diskant rettet, derfor kan det ikke lenger sammenlignes. Resultatet fra innlesingen gjelder.",
+ "Genre, dann Enter": "Sjanger, deretter Enter",
+ "Hauptgenre": "Hovedsjanger",
+ "Nach vorn stellen, als Hauptgenre": "Flytt først, som hovedsjanger",
+ "Hinzufügen": "Legg til",
+ "Zeigt alle Alben mit diesem Genre": "Viser alle album med denne sjangeren",
+ "Wieder alle Genres zeigen": "Vis alle sjangre igjen",
+ "Sampler einheitlich nennen": "Ett navn på samlealbum",
+ "Künstlername für Sampler": "Artistnavn for samlealbum",
+ "so in den Einstellungen": "slik i innstillingene",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Står det «Various», «VA», «Diverse» eller lignende som artist på et album, får det navnet fra feltet når det lagres. Artistene på de enkelte sporene blir stående. Album som allerede er i samlingen, finner du under «Skrivemåter»."
 }

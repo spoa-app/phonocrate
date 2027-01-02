@@ -26,6 +26,9 @@ public sealed class CollectionWindow : Window
     /// <summary>Klappt auf einmal ein, was beim Hören nicht gebraucht wird, und holt alles wieder zurück.</summary>
     private readonly Button _compact = new();
     private readonly ComboBox _kind = new();
+    /// <summary>Nur Alben mit diesem Genre. Der Knopf zeigt es an und hebt es wieder auf.</summary>
+    private string _genre = "";
+    private readonly Button _onlyGenre = new() { CornerRadius = new CornerRadius(12), Classes = { "accent" }, IsVisible = false };
     private Area[] _areas = [];
     private readonly ComboBox _order = new() { ItemsSource = new[] { T("Nach Interpret"), T("Nach Albumtitel"), T("Nach Jahr") } };
     private readonly StackPanel _years = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
@@ -155,6 +158,9 @@ public sealed class CollectionWindow : Window
             if (problem != "") _summary.Text = problem;
         };
         _kind.SelectionChanged += (_, _) => { ShowRole(); Fill(); };
+        _album.PickGenre += ShowGenre;
+        _onlyGenre.Click += (_, _) => { PickGenre(""); Fill(); _list.Focus(); };
+        ToolTip.SetTip(_onlyGenre, T("Wieder alle Genres zeigen"));
         _role.SelectionChanged += (_, _) =>
         {
             if (_filling) return;
@@ -290,7 +296,7 @@ public sealed class CollectionWindow : Window
         }
         var tools = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _ripped, _twice, _spellings, _playlists, _more, _backup } };
         Grid.SetColumn(tools, 1);
-        var filters = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _checkBox, _order, _compact } };
+        var filters = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Top, Children = { _onlyGenre, _checkBox, _order, _compact } };
         _search.VerticalAlignment = Settings.VerticalAlignment = VerticalAlignment.Top;
         var first = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 8, Children = { _search, limits, Settings } };
         first.SizeChanged += (_, _) => limits.MaxWidth = Math.Max(200, first.Bounds.Width - 220);
@@ -450,6 +456,7 @@ public sealed class CollectionWindow : Window
         if (!_checkBox.IsVisible) _checkBox.SelectedIndex = 0;
         if (!_years.IsVisible) _from.Text = _to.Text = "";
         _album.ShowFacts = s.Shows("col.facts");
+        _album.ShowGenres = s.Shows("col.genre");
         Arrange();
     }
 
@@ -671,6 +678,22 @@ public sealed class CollectionWindow : Window
         if (_late) Avalonia.Threading.Dispatcher.UIThread.Post(() => { if (!_late || _held) return; _late = false; Fill(); });
     }
 
+    private void PickGenre(string genre)
+    {
+        (_genre, _onlyGenre.IsVisible, _onlyGenre.Content) = (genre, genre != "", new TextBlock { Text = $"{T("Genre")}: {genre}  ✕" });
+        Zugang.Benenne(_onlyGenre, $"{T("Genre")}: {genre}. {T("Wieder alle Genres zeigen")}");
+    }
+
+    /// <summary>Alle Alben mit diesem Genre. Andere Filter fallen weg, sonst fehlten welche.</summary>
+    private void ShowGenre(string genre)
+    {
+        _filling = true;
+        PickGenre(genre);
+        (_search.Text, _from.Text, _to.Text, _kind.SelectedIndex, _checkBox.SelectedIndex, _people.ItemsSource) = ("", "", "", 0, 0, null);
+        _filling = false;
+        Fill();
+    }
+
     private void Fill()
     {
         if (_filling) return;
@@ -695,6 +718,7 @@ public sealed class CollectionWindow : Window
         var selected = ListSelection().Select(e => (known.Contains(e.Item.RecordPath) ? e.Item.RecordPath : _model.Moved.GetValueOrDefault(e.Item.RecordPath, ""), e.Track?.Number)).ToHashSet();
         var query = new SearchQuery(_search.Text ?? "", Year(_from), Year(_to));
         var items = _kind.SelectedIndex <= 0 ? collection.Items : [.. collection.Items.Where(i => i.Album.Area == _areas[_kind.SelectedIndex - 1])];
+        if (_genre != "") items = [.. items.Where(i => Areas.Genres(i.Album.Genre).Contains(_genre, StringComparer.CurrentCultureIgnoreCase))];
         var chosen = items.Where(Checks[check].Applies);
         for (var n = 0; n < Checks.Length; n++) _checks[n].Count(items.Count(Checks[n].Applies));
         List<Entry> shown;
@@ -704,7 +728,7 @@ public sealed class CollectionWindow : Window
             const int limit = 1000;
             var byPath = chosen.ToDictionary(i => i.RecordPath, StringComparer.OrdinalIgnoreCase);
             // Der Filter greift erst nach der Datenbank, deshalb dann alle Treffer holen.
-            var hits = collection.FindTracks(query, check > 0 || _kind.SelectedIndex > 0 ? int.MaxValue : limit + 1).Where(h => byPath.TryGetValue(h.RecordPath, out var i) && (check != Twice || i.DuplicateAlbum || i.DuplicateTracks.Contains(h.Number))).ToList();
+            var hits = collection.FindTracks(query, check > 0 || _kind.SelectedIndex > 0 || _genre != "" ? int.MaxValue : limit + 1).Where(h => byPath.TryGetValue(h.RecordPath, out var i) && (check != Twice || i.DuplicateAlbum || i.DuplicateTracks.Contains(h.Number))).ToList();
             shown = hits.Take(limit).Select(h => new Entry(byPath[h.RecordPath], h)).ToList();
             count = hits.Count > limit ? T($"Die ersten {limit} Titel, grenze die Suche weiter ein") : hits.Count == 1 ? T("1 Titel") : T($"{hits.Count} Titel");
         }

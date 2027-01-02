@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Verborgen nummer",
  "Höhen korrigiert (Pre-Emphasis)": "Hoge tonen gecorrigeerd (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Met versterkte hoge tonen (pre-emphasis), niet gecorrigeerd",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Hoge tonen gecorrigeerd, daarom is vergelijken niet meer mogelijk. Het resultaat van het inlezen geldt."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Hoge tonen gecorrigeerd, daarom is vergelijken niet meer mogelijk. Het resultaat van het inlezen geldt.",
+ "Genre, dann Enter": "Genre, dan Enter",
+ "Hauptgenre": "Hoofdgenre",
+ "Nach vorn stellen, als Hauptgenre": "Vooraan zetten, als hoofdgenre",
+ "Hinzufügen": "Toevoegen",
+ "Zeigt alle Alben mit diesem Genre": "Toont alle albums met dit genre",
+ "Wieder alle Genres zeigen": "Weer alle genres tonen",
+ "Sampler einheitlich nennen": "Eén naam voor verzamelalbums",
+ "Künstlername für Sampler": "Artiestennaam voor verzamelalbums",
+ "so in den Einstellungen": "zo in de instellingen",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Staat bij een album “Various”, “VA”, “Diverse” of iets dergelijks als artiest, dan krijgt het bij het opslaan de naam uit het veld. De artiesten van de losse nummers blijven. Albums die al in de verzameling staan, vind je onder “Schrijfwijzen”."
 }

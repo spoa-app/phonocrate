@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.54.0 (02.01.2027)
+
+- Neu: **Genres als Schildchen**, im Hauptfenster und unter „Bearbeiten“. Eintippen und Enter fügt hinzu, das ✕ entfernt, darunter stehen Vorschläge aus deiner Sammlung. Das erste ist das Hauptgenre. In der Sammlung zeigt ein Klick auf ein Genre alle Alben damit.
+- Neu: **Sampler heißen einheitlich „Various Artists“**, auch wenn die Quelle „Various“, „VA“ oder „Diverse“ sagt. Das gilt für Tags, Ordnernamen und Sammlung, die Künstler der einzelnen Titel bleiben. In den Einstellungen unter „Titeldaten“ lässt es sich abschalten oder ein anderer Name eintragen. Alben, die schon in der Sammlung sind, schlägt das Programm unter „Schreibweisen“ vor.
+
 ## 0.53.0 (02.01.2027)
 
 - Behoben: Erkannte das Programm den Bereich selbst, etwa Filmmusik, stand im Genre trotzdem nur, was die Quelle sagt, zum Beispiel „Classical“. Jetzt steht das Genre des Bereichs davor: „Filmmusik; Classical“. Schon gespeicherte Alben bleiben, wie sie sind.

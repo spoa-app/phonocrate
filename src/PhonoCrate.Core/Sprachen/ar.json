@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "مقطع مخفي",
  "Höhen korrigiert (Pre-Emphasis)": "تم تصحيح النغمات العالية (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "بنغمات عالية مرفوعة (pre-emphasis)، دون تصحيح",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "تم تصحيح النغمات العالية، لذا لم تعد المقارنة ممكنة. تسري نتيجة القراءة."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "تم تصحيح النغمات العالية، لذا لم تعد المقارنة ممكنة. تسري نتيجة القراءة.",
+ "Genre, dann Enter": "النوع ثم Enter",
+ "Hauptgenre": "النوع الرئيسي",
+ "Nach vorn stellen, als Hauptgenre": "نقل إلى المقدمة كنوع رئيسي",
+ "Hinzufügen": "إضافة",
+ "Zeigt alle Alben mit diesem Genre": "يعرض كل الألبومات من هذا النوع",
+ "Wieder alle Genres zeigen": "إظهار كل الأنواع مجددًا",
+ "Sampler einheitlich nennen": "توحيد اسم الألبومات المجمّعة",
+ "Künstlername für Sampler": "اسم الفنان للألبومات المجمّعة",
+ "so in den Einstellungen": "هكذا في الإعدادات",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "إذا كان فنان الألبوم «Various» أو «VA» أو «Diverse» أو ما شابه، يأخذ الألبوم عند الحفظ الاسم المكتوب في الحقل. يبقى فنانو المقطوعات كما هم. الألبومات الموجودة في المجموعة تجدها تحت «طرق الكتابة»."
 }

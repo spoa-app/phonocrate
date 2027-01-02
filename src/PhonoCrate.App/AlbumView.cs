@@ -106,6 +106,13 @@ public sealed class AlbumView : DockPanel
     private readonly SelectableTextBlock _title = new() { FontSize = 18, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly SelectableTextBlock _artist = new() { TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly SelectableTextBlock _facts = new() { Classes = { "hint" } };
+    private readonly WrapPanel _genres = new() { ItemSpacing = 6, LineSpacing = 4 };
+    private bool _showGenres = true;
+    public bool ShowGenres { set { _showGenres = value; FitGenres(); } }
+    /// <summary>Mit sehr großer Schrift im schmalen Fenster brauchen die Knöpfe darunter den Platz.</summary>
+    private void FitGenres() => _genres.IsVisible = _showGenres && _genres.Children.Count > 0 && !(_small && Look.TextScale > 1.5);
+    /// <summary>Jemand möchte alle Alben mit diesem Genre sehen.</summary>
+    public event Action<string>? PickGenre;
     private readonly TextBlock _path = new() { Classes = { "hint" }, TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis, TextDecorations = TextDecorations.Underline };
     /// <summary>Der Ordner des Albums, ein Klick öffnet ihn.</summary>
     private readonly Button _folder;
@@ -164,7 +171,7 @@ public sealed class AlbumView : DockPanel
         _cover.PictureKnown += known => { _picture.IsEnabled = known; ShowCoverButtons(!known); };
         Zugang.Meldung(_status);
         Say("");
-        var text = new StackPanel { Spacing = 4, Children = { _title, _artist, _facts, _folder, _hints, _actions, _status } };
+        var text = new StackPanel { Spacing = 4, Children = { _title, _artist, _genres, _facts, _folder, _hints, _actions, _status } };
         Grid.SetColumn(text, 1);
         _head = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Margin = new Thickness(0, 0, 0, 8), Children = { _picture, text } };
         Tracks.ItemTemplate = new FuncDataTemplate<AlbumTrack>((t, _) => t == null ? null : new Line(t, _places));
@@ -264,7 +271,7 @@ public sealed class AlbumView : DockPanel
     public bool CanChange { set => _search.IsEnabled = _file.IsEnabled = _join.IsEnabled = _renumber.IsEnabled = value; }
 
     /// <summary>Unter der Liste der Alben ist weniger Platz.</summary>
-    public bool Below { get => _small; set { _small = value; ShowEdge(); } }
+    public bool Below { get => _small; set { _small = value; ShowEdge(); if (_discs.Count > 0) FitGenres(); } }
     private bool _small;
     private void ShowEdge() => _cover.Edge = _small ? 72 : _trackPart.Folded && Bounds.Width > 620 ? 300 : 150;
 
@@ -297,6 +304,7 @@ public sealed class AlbumView : DockPanel
             _title.Text = chosen.Count > 0 ? T($"{chosen.Count} Alben markiert") : "";
             Say("");
             foreach (var b in _actions.Children) b.IsVisible = b == _unselect;
+            _genres.IsVisible = false;
             (_actions.IsVisible, _artist.Text, _facts.Text, _hints.IsVisible, _picture.IsVisible, Tracks.IsVisible, _folder.IsVisible) = (chosen.Count > 0, chosen.Count > 0 ? T("Klick ein Album an, um nur dieses zu sehen. Die Knöpfe unten gelten für alle markierten.") : "", "", false, false, many.Count > 0, false);
             Tracks.ItemsSource = All = [.. chosen.SelectMany(d => Lines(d, $"{d[0].Album.Artist} – {d[0].Album.Title}"))];
             return;
@@ -315,6 +323,9 @@ public sealed class AlbumView : DockPanel
         _cover.Show(discs.FirstOrDefault(i => i.HasCover == true) ?? item);
         _title.Text = a.Title;
         _artist.Text = $"{a.Artist}{(a.Year != "" ? $" ({a.Year})" : "")}{CollectionWindow.DiscText(discs)}";
+        _genres.Children.Clear();
+        foreach (var g in discs.SelectMany(i => Areas.Genres(i.Album.Genre)).Distinct(StringComparer.CurrentCultureIgnoreCase)) _genres.Children.Add(GenreTags.Link(g, () => PickGenre?.Invoke(g)));
+        FitGenres();
         _facts.Text = CollectionWindow.Facts(discs) + (Quality.OfAlbum(discs.SelectMany(i => i.Qualities?.Values ?? [])) is { } q ? $"\n{T($"Qualität: {q.Description}")}" : "");
         var folder = Folder();
         (_path.Text, _folder.IsVisible) = (folder, _showFacts);
@@ -337,7 +348,7 @@ public sealed class AlbumView : DockPanel
         if (discs.FirstOrDefault(i => i.OtherTitles.Count > 0) is { } similar) hints.Add(T($"Gehört wohl zusammen: „{similar.OtherTitles[0].Album.Title}“, CD {similar.OtherTitles[0].Album.DiscNumber}"));
         var open = discs.SelectMany(i => i.OpenSpellings.Select(p => (Item: i, p))).DistinctBy(x => x.p).ToList();
         // Alle Namen, die an diesem Album nicht so stehen. Bei vielen Titeln genügen die ersten.
-        var others = open.OrderBy(x => x.p.Kind).SelectMany(x => x.p.Names.Where(n => x.p.Kind == SpellingKind.Artist ? n.Name != x.Item.Album.Artist.Trim() : !n.Items.Contains(x.Item)).Select(n => n.Name)).Distinct().ToList();
+        var others = open.OrderBy(x => x.p.Kind).SelectMany(x => x.p.Names.Where(n => x.p.Kind == SpellingKind.Artist ? n.Name != x.Item.Album.Artist.Trim() : !n.Items.Contains(x.Item)).Select(n => n.Name).Concat(x.p.Wanted is { } wanted && wanted != x.Item.Album.Artist.Trim() ? [wanted] : [])).Distinct().ToList();
         if (others.Count > 0) hints.Add(T($"Auch geschrieben: {string.Join(", ", others.Take(4)) + (others.Count > 4 ? " …" : "")}"));
         (_hints.Text, _hints.IsVisible) = (string.Join(". ", hints) + ".", hints.Count > 0);
         (_compare.IsVisible, _spelling.IsVisible) = (discs.Any(i => i.Duplicate), open.Count > 0);

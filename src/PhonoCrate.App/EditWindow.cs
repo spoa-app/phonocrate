@@ -45,7 +45,8 @@ public sealed class EditWindow : Window
     private readonly List<CollectionItem> _items;
     private readonly List<Row> _rows;
     private readonly bool _wholeAlbums;
-    private readonly ComboBox _artist, _album, _year, _genre, _disc, _discs, _composer;
+    private readonly ComboBox _artist, _album, _year, _disc, _discs, _composer;
+    private readonly GenreTags _genre;
     private readonly ComboBox _area = new() { MinWidth = 150 };
     private readonly CheckBox _number = new() { Content = T("CDs in dieser Reihenfolge durchnummerieren") };
     private readonly TextBox _performer = new() { PlaceholderText = T("Künstler für alle Titel in der Liste") };
@@ -89,7 +90,8 @@ public sealed class EditWindow : Window
         _artist = Field(a => a.Artist, false);
         _album = Field(a => a.Title, false);
         _year = Field(a => a.Year, true);
-        _genre = Field(a => a.Genre, true);
+        var genres = items.Select(i => i.Album.Genre).Distinct().ToList();
+        _genre = new GenreTags { Text = genres.Count > 1 ? null : genres[0], Known = model.KnownGenres };
         _disc = Field(a => a.DiscNumber.ToString(), false);
         _discs = Field(a => a.DiscCount.ToString(), false);
         _composer = Field(a => a.Composer ?? "", true);
@@ -103,7 +105,7 @@ public sealed class EditWindow : Window
         {
             var at = _area.SelectedIndex;
             // Bei verschiedenen Genres oder Bereichen rechnet erst das Speichern für jedes Album.
-            if (at >= 0 && shown >= 0 && Value(_genre) is { } genre && _areas[shown] is { } from && _areas[at] is { } to) _genre.Text = filling.Choose(genre, from, to);
+            if (at >= 0 && shown >= 0 && _genre.Text is { } genre && _areas[shown] is { } from && _areas[at] is { } to) _genre.Text = filling.Choose(genre, from, to);
             shown = at;
         };
         _number.IsVisible = items.Count > 1;
@@ -306,9 +308,10 @@ public sealed class EditWindow : Window
     /// <summary>Liest die Eingaben. Bei einem Fehler steht er in der Statuszeile, und das Ergebnis ist null.</summary>
     private TagEdit? ReadFields()
     {
+        _genre.Commit();
         var edit = new TagEdit();
         if (!_wholeAlbums) return edit;
-        (edit.Artist, edit.Title, edit.Year, edit.Genre, edit.NumberDiscs) = (Value(_artist), Value(_album), Value(_year), Value(_genre), _number.IsChecked == true);
+        (edit.Artist, edit.Title, edit.Year, edit.Genre, edit.NumberDiscs) = (Value(_artist), Value(_album), Value(_year), _genre.Text?.Trim(), _number.IsChecked == true);
         edit.Composer = Value(_composer);
         if (_area.SelectedIndex != _areaBefore) (edit.Area, edit.FillGenre) = (_areas[_area.SelectedIndex], true);
         if (edit.Artist == "" || edit.Title == "") { _status.Text = T("Künstler und Album dürfen nicht leer sein."); return null; }
@@ -326,6 +329,7 @@ public sealed class EditWindow : Window
     private async Task PreviewAsync()
     {
         if (ReadFields() is not { } edit) return;
+        if (edit.Artist is { } by && _model.Book.OfArtist(by)?.Name == null) edit.Artist = Sampler.Unify(by, _model.Settings);
         if (_rows.Any(r => string.IsNullOrWhiteSpace(r.Title))) { _status.Text = T("Ein Titel ist leer."); return; }
         if (_rows.Any(r => !int.TryParse(r.Number, out var n) || n > 99 || n < Math.Min(r.Position, 1))) { _status.Text = T("Die Titelnummer muss eine Zahl von 1 bis 99 sein."); return; }
         var rows = _rows.ToLookup(r => r.Item);

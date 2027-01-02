@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Titre caché",
  "Höhen korrigiert (Pre-Emphasis)": "Aigus corrigés (préaccentuation)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Avec aigus renforcés (préaccentuation), non corrigés",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Aigus corrigés, la comparaison n’est donc plus possible. Le résultat de la lecture fait foi."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Aigus corrigés, la comparaison n’est donc plus possible. Le résultat de la lecture fait foi.",
+ "Genre, dann Enter": "Genre, puis Entrée",
+ "Hauptgenre": "Genre principal",
+ "Nach vorn stellen, als Hauptgenre": "Mettre en premier, comme genre principal",
+ "Hinzufügen": "Ajouter",
+ "Zeigt alle Alben mit diesem Genre": "Affiche tous les albums de ce genre",
+ "Wieder alle Genres zeigen": "Afficher de nouveau tous les genres",
+ "Sampler einheitlich nennen": "Un seul nom pour les compilations",
+ "Künstlername für Sampler": "Nom d’artiste pour les compilations",
+ "so in den Einstellungen": "comme dans les réglages",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Si l’artiste d’un album est « Various », « VA », « Diverse » ou semblable, l’album reçoit le nom du champ à l’enregistrement. Les artistes de chaque titre restent. Tu trouves les albums déjà dans la collection sous « Orthographes »."
 }

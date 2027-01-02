@@ -209,4 +209,62 @@ public sealed class SpellingTests : IDisposable
                 : """{"release-groups":[{"title":"Big Ones"},{"title":"O, Yeah! Ultimate Aerosmith Hits"}]}""") });
         }
     }
+
+    [Theory]
+    [InlineData("Various", true)]
+    [InlineData("V.A.", true)]
+    [InlineData("VA", true)]
+    [InlineData("diverse", true)]
+    [InlineData("Verschiedene Interpreten", true)]
+    [InlineData("various artists", true)]
+    [InlineData("Van Halen", false)]
+    [InlineData("Various Production", false)]
+    [InlineData("", false)]
+    public void ErkenntSampler(string name, bool is_) => Assert.Equal(is_, Sampler.Is(name));
+
+    [Fact]
+    public void SamplerBekommenEinenNamen()
+    {
+        var (book, s) = (Book(), new Settings());
+        AlbumInfo Hits() => new() { Artist = "VA", Title = "Hits", Tracks = [new() { Number = 1, Title = "Eins", Artist = "Band 1" }, new() { Number = 2, Title = "Zwei", Artist = "Diverse" }] };
+        var now = book.Fix(Hits(), s);
+        // Die Künstler der Titel bleiben.
+        Assert.Equal(("Various Artists", "Band 1", "Diverse"), (now.Artist, now.Tracks[0].Artist, now.Tracks[1].Artist));
+        Assert.Equal("VA", book.Fix(Hits(), new() { UnifyVarious = false }).Artist);
+        s.VariousName = " Sampler ";
+        Assert.Equal("Sampler", book.Fix(Hits(), s).Artist);
+        Assert.Equal("Various Artists", Sampler.ForMusicBrainz(book.Fix(Hits(), s), s).Artist);
+        Assert.Equal("Band", book.Fix(new() { Artist = "Band", Title = "X" }, s).Artist);
+        s.VariousName = "";
+        Assert.Equal("Various Artists", book.Fix(Hits(), s).Artist);
+    }
+
+    [Fact]
+    public void VorhandeneSamplerWerdenNurVorgeschlagen()
+    {
+        Album("Various", "Hits 1", 1, "Eins");
+        Album("Diverse", "Hits 2", 1, "Eins");
+        Album("Band", "Platte", 1, "Lied");
+        var items = Collection.Scan(_dir).Items;
+        Assert.Empty(SpellingProposal.Find(items));
+        var (p, book) = (Assert.Single(SpellingProposal.Find(items, "Various Artists")), Book());
+        Assert.Equal(("Various Artists", 2, 2), (p.Wanted, p.Names.Count, p.Items.Count()));
+        // Von selbst ändert sich an ihnen nichts.
+        Assert.All(items, i => Assert.Empty(book.Apply(i.Album).Changes));
+        book.Set(p, "Various Artists");
+        Assert.True(book.Settled(p));
+        Assert.Equal(2, items.Count(i => book.Apply(i.Album).Changes.Count > 0));
+        // Gilt in den Einstellungen ein anderer Name, zählt die alte Festlegung nicht mehr.
+        book.VariousRenamed("Various Artists");
+        Assert.Empty(book.Rules);
+        Album("Various Artists", "Hits 3", 1, "Eins");
+        Assert.Equal(3, Assert.Single(SpellingProposal.Find(Collection.Scan(_dir).Items, "Sampler")).Names.Count);
+    }
+
+    [Fact]
+    public void EinheitlicheSamplerBrauchenKeinenVorschlag()
+    {
+        Album("Various Artists", "Hits", 1, "Eins");
+        Assert.Empty(SpellingProposal.Find(Collection.Scan(_dir).Items, "Various Artists"));
+    }
 }

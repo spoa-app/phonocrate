@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Bài ẩn",
  "Höhen korrigiert (Pre-Emphasis)": "Đã sửa âm cao (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Có âm cao được nâng (pre-emphasis), chưa sửa",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Đã sửa âm cao nên không so sánh được nữa. Kết quả khi đọc có hiệu lực."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Đã sửa âm cao nên không so sánh được nữa. Kết quả khi đọc có hiệu lực.",
+ "Genre, dann Enter": "Thể loại, rồi Enter",
+ "Hauptgenre": "Thể loại chính",
+ "Nach vorn stellen, als Hauptgenre": "Đưa lên đầu, làm thể loại chính",
+ "Hinzufügen": "Thêm",
+ "Zeigt alle Alben mit diesem Genre": "Hiện mọi album thuộc thể loại này",
+ "Wieder alle Genres zeigen": "Hiện lại mọi thể loại",
+ "Sampler einheitlich nennen": "Một tên chung cho album tuyển tập",
+ "Künstlername für Sampler": "Tên nghệ sĩ cho album tuyển tập",
+ "so in den Einstellungen": "theo cài đặt",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Nếu nghệ sĩ của album là “Various”, “VA”, “Diverse” hoặc tương tự, album sẽ nhận tên trong ô này khi lưu. Nghệ sĩ của từng bài vẫn giữ nguyên. Các album đã có trong bộ sưu tập nằm ở “Cách viết”."
 }

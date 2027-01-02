@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Pista oculta",
  "Höhen korrigiert (Pre-Emphasis)": "Agudos corregidos (preénfasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Con agudos realzados (preénfasis), sin corregir",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Agudos corregidos, por eso ya no se puede comparar. Vale el resultado de la lectura."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Agudos corregidos, por eso ya no se puede comparar. Vale el resultado de la lectura.",
+ "Genre, dann Enter": "Género y luego Intro",
+ "Hauptgenre": "Género principal",
+ "Nach vorn stellen, als Hauptgenre": "Poner delante, como género principal",
+ "Hinzufügen": "Añadir",
+ "Zeigt alle Alben mit diesem Genre": "Muestra todos los álbumes de este género",
+ "Wieder alle Genres zeigen": "Mostrar de nuevo todos los géneros",
+ "Sampler einheitlich nennen": "Un solo nombre para recopilatorios",
+ "Künstlername für Sampler": "Nombre de artista para recopilatorios",
+ "so in den Einstellungen": "así en los ajustes",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Si el artista de un álbum es «Various», «VA», «Diverse» o algo parecido, al guardarlo recibe el nombre del campo. Los artistas de cada pista se mantienen. Los álbumes que ya están en la colección los encuentras en «Grafías»."
 }

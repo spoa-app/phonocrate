@@ -63,7 +63,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         problems.AddRange(Interactive(window).Where(c => c is not (TabItem or ListBoxItem or ListBox) && c.TemplatedParent is not ButtonSpinner && c.IsEffectivelyEnabled && !order.Any(o => o == c || c.IsVisualAncestorOf(o))).Select(c => $"{name}: „{Name(c)}“ ist nicht erreichbar"));
         // Die Knöpfe am unteren Rand kommen nach dem Inhalt.
         if (order.FindIndex(c => c is TabItem) is >= 0 and var tab) order = [.. order.Skip(tab), .. order.Take(tab)];
-        if (order.FindIndex(c => c is Button b && b.Classes.Contains("accent")) is >= 0 and var end && order.Skip(end).Any(c => c is TextBox)) problems.Add($"{name}: „{Name(order[end])}“ kommt vor den Eingabefeldern");
+        if (order.FindIndex(c => c is Button b && b.Classes.Contains("accent") && b.FindAncestorOfType<GenreTags>() == null) is >= 0 and var end && order.Skip(end).Any(c => c is TextBox)) problems.Add($"{name}: „{Name(order[end])}“ kommt vor den Eingabefeldern");
         return problems;
     });
 

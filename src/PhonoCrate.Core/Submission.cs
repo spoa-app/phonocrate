@@ -28,7 +28,7 @@ public static class Submission
         void Artist(string prefix, string name)
         {
             Add(prefix + "artist_credit.names.0.name", name);
-            if (name.Trim().ToLowerInvariant() is "various artists" or "various" or "diverse" or "verschiedene" or "verschiedene interpreten") Add(prefix + "artist_credit.names.0.mbid", VariousArtists);
+            if (Sampler.Is(name)) Add(prefix + "artist_credit.names.0.mbid", VariousArtists);
             else Add(prefix + "artist_credit.names.0.artist.name", name);
         }
         Add("name", album.Title);

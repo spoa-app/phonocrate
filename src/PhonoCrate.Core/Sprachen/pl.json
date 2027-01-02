@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Ukryty utwór",
  "Höhen korrigiert (Pre-Emphasis)": "Wysokie tony skorygowane (preemfaza)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Z podbitymi wysokimi tonami (preemfaza), nieskorygowane",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Wysokie tony skorygowane, dlatego nie można już porównać. Obowiązuje wynik odczytu."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Wysokie tony skorygowane, dlatego nie można już porównać. Obowiązuje wynik odczytu.",
+ "Genre, dann Enter": "Gatunek, potem Enter",
+ "Hauptgenre": "Główny gatunek",
+ "Nach vorn stellen, als Hauptgenre": "Przesuń na początek, jako główny gatunek",
+ "Hinzufügen": "Dodaj",
+ "Zeigt alle Alben mit diesem Genre": "Pokazuje wszystkie albumy z tym gatunkiem",
+ "Wieder alle Genres zeigen": "Pokaż znów wszystkie gatunki",
+ "Sampler einheitlich nennen": "Jedna nazwa dla składanek",
+ "Künstlername für Sampler": "Nazwa wykonawcy dla składanek",
+ "so in den Einstellungen": "tak w ustawieniach",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Jeśli wykonawcą albumu jest „Various”, „VA”, „Diverse” lub coś podobnego, przy zapisie dostaje on nazwę z pola. Wykonawcy poszczególnych utworów zostają. Albumy, które już są w kolekcji, znajdziesz w „Pisownia”."
 }

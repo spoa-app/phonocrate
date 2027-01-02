@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Këngë e fshehur",
  "Höhen korrigiert (Pre-Emphasis)": "Tonet e larta u korrigjuan (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Me tone të larta të theksuara (pre-emphasis), pa korrigjim",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Tonet e larta u korrigjuan, prandaj krahasimi nuk është më i mundur. Vlen rezultati i leximit."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Tonet e larta u korrigjuan, prandaj krahasimi nuk është më i mundur. Vlen rezultati i leximit.",
+ "Genre, dann Enter": "Zhanri, pastaj Enter",
+ "Hauptgenre": "Zhanri kryesor",
+ "Nach vorn stellen, als Hauptgenre": "Vendos përpara, si zhanër kryesor",
+ "Hinzufügen": "Shto",
+ "Zeigt alle Alben mit diesem Genre": "Tregon të gjitha albumet e këtij zhanri",
+ "Wieder alle Genres zeigen": "Trego përsëri të gjithë zhanret",
+ "Sampler einheitlich nennen": "Një emër për përmbledhjet",
+ "Künstlername für Sampler": "Emri i artistit për përmbledhjet",
+ "so in den Einstellungen": "kështu te cilësimet",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Nëse artisti i një albumi është “Various”, “VA”, “Diverse” ose diçka e ngjashme, gjatë ruajtjes merr emrin nga fusha. Artistët e këngëve mbeten. Albumet që janë tashmë në koleksion i gjen te “Shkrimet e emrit”."
 }

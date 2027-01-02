@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Rejtett szám",
  "Höhen korrigiert (Pre-Emphasis)": "Magas hangok javítva (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Kiemelt magas hangokkal (pre-emphasis), nincs javítva",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "A magas hangok javítva, ezért már nem hasonlítható össze. A beolvasás eredménye érvényes."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "A magas hangok javítva, ezért már nem hasonlítható össze. A beolvasás eredménye érvényes.",
+ "Genre, dann Enter": "Műfaj, majd Enter",
+ "Hauptgenre": "Fő műfaj",
+ "Nach vorn stellen, als Hauptgenre": "Előre helyezés fő műfajként",
+ "Hinzufügen": "Hozzáadás",
+ "Zeigt alle Alben mit diesem Genre": "Az összes ilyen műfajú album megjelenítése",
+ "Wieder alle Genres zeigen": "Újra minden műfaj megjelenítése",
+ "Sampler einheitlich nennen": "Egységes név a válogatásoknak",
+ "Künstlername für Sampler": "Előadónév a válogatásokhoz",
+ "so in den Einstellungen": "így van a beállításokban",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Ha egy album előadója „Various”, „VA”, „Diverse” vagy hasonló, mentéskor a mezőben lévő nevet kapja. Az egyes számok előadói maradnak. A gyűjteményben már meglévő albumokat az „Írásmódok” alatt találod."
 }

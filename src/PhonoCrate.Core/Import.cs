@@ -145,7 +145,6 @@ public sealed partial class Importer(OnlineData online, Settings settings)
     /// <summary>Hierhin kommen in der Sammlung die Dateien, die eine bessere Fassung ersetzt hat, nach Datum.</summary>
     public const string ReplacedFolder = "PhonoCrate-Ersetzt";
     internal const string StagingPrefix = ".cdripper-import-";
-    private const string VariousArtists = "Various Artists";
 
     /// <summary>Hier liegen die Listen, welche alte Datei wohin kopiert wurde.</summary>
     public static string LogFolder(string root)
@@ -399,9 +398,9 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         {
             artist = Most(tracks.Select(t => t.Artist));
             // Gastauftritte wie „X feat. Y“ machen aus einem Album keinen Sampler.
-            if (artist != "" && tracks.Count(t => t.Artist.StartsWith(artist, StringComparison.OrdinalIgnoreCase)) * 2 < tracks.Count) artist = VariousArtists;
+            if (artist != "" && tracks.Count(t => t.Artist.StartsWith(artist, StringComparison.OrdinalIgnoreCase)) * 2 < tracks.Count) artist = Sampler.Default;
         }
-        if (ImportAlbum.Key(artist) is "various" or "variousartists" or "va" or "verschiedene" or "verschiedeneinterpreten" or "diverse") artist = VariousArtists;
+        artist = Sampler.Unify(artist, settings);
 
         if (artist == "") problems.Add(T("Künstler fehlt"));
         if (title == "") problems.Add(T("Album fehlt"));
@@ -464,7 +463,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
             var problems = new List<string>();
             var found = await online.FindAlbumsAsync(a.Toc, problems, ct);
             var old = a.Album;
-            if (!OnlineData.IsCertain(found) && old.Artist != "" && old.Title != "" && old.Artist != VariousArtists)
+            if (!OnlineData.IsCertain(found) && old.Artist != "" && old.Title != "" && !Sampler.Is(old.Artist) && old.Artist != Sampler.NameIn(settings))
                 found = await online.SearchAsync(old.Artist, old.Title, a.Toc, problems, ct);
             if (!OnlineData.IsCertain(found)) continue;
             var hit = found[0];

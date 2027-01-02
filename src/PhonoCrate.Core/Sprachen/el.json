@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Κρυφό κομμάτι",
  "Höhen korrigiert (Pre-Emphasis)": "Πρίμα διορθωμένα (προέμφαση)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Με τονισμένα πρίμα (προέμφαση), χωρίς διόρθωση",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Πρίμα διορθωμένα, γι’ αυτό δεν γίνεται πια σύγκριση. Ισχύει το αποτέλεσμα της ανάγνωσης."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Πρίμα διορθωμένα, γι’ αυτό δεν γίνεται πια σύγκριση. Ισχύει το αποτέλεσμα της ανάγνωσης.",
+ "Genre, dann Enter": "Είδος, μετά Enter",
+ "Hauptgenre": "Κύριο είδος",
+ "Nach vorn stellen, als Hauptgenre": "Μετακίνηση μπροστά, ως κύριο είδος",
+ "Hinzufügen": "Προσθήκη",
+ "Zeigt alle Alben mit diesem Genre": "Δείχνει όλα τα άλμπουμ αυτού του είδους",
+ "Wieder alle Genres zeigen": "Εμφάνιση ξανά όλων των ειδών",
+ "Sampler einheitlich nennen": "Ενιαίο όνομα για συλλογές",
+ "Künstlername für Sampler": "Όνομα καλλιτέχνη για συλλογές",
+ "so in den Einstellungen": "έτσι στις ρυθμίσεις",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Αν ο καλλιτέχνης ενός άλμπουμ είναι «Various», «VA», «Diverse» ή κάτι παρόμοιο, κατά την αποθήκευση παίρνει το όνομα από το πεδίο. Οι καλλιτέχνες των κομματιών μένουν. Τα άλμπουμ που υπάρχουν ήδη στη συλλογή τα βρίσκεις στις «Γραφές»."
 }

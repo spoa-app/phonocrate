@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Trac cudd",
  "Höhen korrigiert (Pre-Emphasis)": "Trebl wedi’i gywiro (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Gyda threbl wedi’i godi (pre-emphasis), heb ei gywiro",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Trebl wedi’i gywiro, felly ni ellir cymharu mwyach. Canlyniad y darllen sy’n cyfrif."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Trebl wedi’i gywiro, felly ni ellir cymharu mwyach. Canlyniad y darllen sy’n cyfrif.",
+ "Genre, dann Enter": "Genre, yna Enter",
+ "Hauptgenre": "Prif genre",
+ "Nach vorn stellen, als Hauptgenre": "Symud i’r blaen, fel prif genre",
+ "Hinzufügen": "Ychwanegu",
+ "Zeigt alle Alben mit diesem Genre": "Yn dangos pob albwm â’r genre hwn",
+ "Wieder alle Genres zeigen": "Dangos pob genre eto",
+ "Sampler einheitlich nennen": "Un enw ar gyfer casgliadau amrywiol",
+ "Künstlername für Sampler": "Enw artist ar gyfer casgliadau amrywiol",
+ "so in den Einstellungen": "fel hyn yn y gosodiadau",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Os yw artist albwm yn “Various”, “VA”, “Diverse” neu rywbeth tebyg, mae’n cael yr enw o’r maes wrth gadw. Mae artistiaid y traciau unigol yn aros. Mae’r albymau sydd eisoes yn y casgliad o dan “Sillafiadau”."
 }

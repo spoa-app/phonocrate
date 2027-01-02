@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Paslēpts ieraksts",
  "Höhen korrigiert (Pre-Emphasis)": "Augstās frekvences izlabotas (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Ar paceltām augstajām frekvencēm (pre-emphasis), nav izlabots",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Augstās frekvences izlabotas, tāpēc salīdzināt vairs nevar. Spēkā ir nolasīšanas rezultāts."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Augstās frekvences izlabotas, tāpēc salīdzināt vairs nevar. Spēkā ir nolasīšanas rezultāts.",
+ "Genre, dann Enter": "Žanrs, tad Enter",
+ "Hauptgenre": "Galvenais žanrs",
+ "Nach vorn stellen, als Hauptgenre": "Pārvietot priekšā, kā galveno žanru",
+ "Hinzufügen": "Pievienot",
+ "Zeigt alle Alben mit diesem Genre": "Rāda visus šī žanra albumus",
+ "Wieder alle Genres zeigen": "Atkal rādīt visus žanrus",
+ "Sampler einheitlich nennen": "Viens nosaukums izlasēm",
+ "Künstlername für Sampler": "Izpildītāja vārds izlasēm",
+ "so in den Einstellungen": "tā iestatījumos",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Ja albuma izpildītājs ir „Various“, „VA“, „Diverse“ vai līdzīgi, saglabājot tas saņem vārdu no lauka. Atsevišķo dziesmu izpildītāji paliek. Albumus, kas jau ir kolekcijā, atradīsi sadaļā „Rakstība“."
 }

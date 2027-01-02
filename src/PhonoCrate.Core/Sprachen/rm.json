@@ -1385,5 +1385,15 @@
  "Versteckter Titel": "Titel zuppà",
  "Höhen korrigiert (Pre-Emphasis)": "Tuns auts currigids (pre-emphasis)",
  "Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert": "Cun tuns auts rinforzads (pre-emphasis), betg currigì",
- "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Tuns auts currigids, perquai na po ins betg pli cumparegliar. I vala il resultat da la lectura."
+ "Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen.": "Tuns auts currigids, perquai na po ins betg pli cumparegliar. I vala il resultat da la lectura.",
+ "Genre, dann Enter": "Gener, lura Enter",
+ "Hauptgenre": "Gener principal",
+ "Nach vorn stellen, als Hauptgenre": "Metter davant, sco gener principal",
+ "Hinzufügen": "Agiuntar",
+ "Zeigt alle Alben mit diesem Genre": "Mussa tut ils albums da quest gener",
+ "Wieder alle Genres zeigen": "Mussar puspè tut ils geners",
+ "Sampler einheitlich nennen": "In num per cumpilaziuns",
+ "Künstlername für Sampler": "Num da l’artist per cumpilaziuns",
+ "so in den Einstellungen": "uschia en ils parameters",
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Sch’i stat tar in album «Various», «VA», «Diverse» u insatge sumegliant sco artist, survegn el cun memorisar il num dal champ. Ils artists dals singuls titels restan. Albums ch’èn gia en la collecziun chattas ti sut «Modas da scriver»."
 }

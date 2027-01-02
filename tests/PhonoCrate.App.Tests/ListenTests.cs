@@ -1,3 +1,4 @@
+using Avalonia;
 using System.Reflection;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -199,6 +200,88 @@ public partial class AccessTests
         Assert.True(dvd.Formular.Geaendert);
         Insert(model, "DiscFound");
         Assert.Same(film, tabs.SelectedItem);
+        main.Close();
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Genres als Schildchen: eintippen, entfernen, Vorschläge, nach vorn stellen, und in der Sammlung danach filtern.</summary>
+    [Fact]
+    public Task GenresAlsSchildchen() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "schildchen"), PlaySound = false, WatchDrives = false, CompareChecksums = false, WriteFlac = true, WriteMp3 = false, CheckForUpdates = false });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        model.ReadAgain();
+        await Wait(() => model.Collection?.Items.Count == 1 && !model.Busy);
+        static void Key(Window w, Avalonia.Input.Key key) => Avalonia.Headless.HeadlessWindowExtensions.KeyPress(w, key, Avalonia.Input.RawInputModifiers.None, Avalonia.Input.PhysicalKey.None, null);
+        static void Click(Visual root, string name) => root.GetVisualDescendants().OfType<Button>().Single(b => Avalonia.Automation.AutomationProperties.GetName(b) == name).RaiseEvent(new(Button.ClickEvent));
+        static string?[] Names(Visual root) => [.. root.GetVisualDescendants().OfType<Button>().Select(b => Avalonia.Automation.AutomationProperties.GetName(b))];
+
+        var window = new EditWindow(model, [model.Collection!.Items[0]]);
+        window.Show();
+        window.Activate();
+        var tags = Inside<GenreTags>(window, "_genre");
+        tags.Known = ["Rock", "Ambient", "Folk, World, & Country"];
+        tags.Text = "Classical";
+        await Task.Delay(50);
+        var input = tags.GetVisualDescendants().OfType<TextBox>().Single();
+        input.Focus();
+        // Ein Komma gehört zum Namen, erst der Strichpunkt trennt.
+        Avalonia.Headless.HeadlessWindowExtensions.KeyTextInput(window, "Folk, World, & Country");
+        Key(window, Avalonia.Input.Key.Enter);
+        Assert.Equal(("Classical; Folk, World, & Country", "", true), (tags.Text, input.Text, input.IsFocused));
+        await Task.Delay(50);
+        Assert.Equal(["Classical, Hauptgenre", "Entfernen: Classical", "Folk, World, & Country", "Entfernen: Folk, World, & Country", "Hinzufügen: Rock", "Hinzufügen: Ambient"], Names(tags).Where(n => n != null));
+        Shoot(window, "genre-bearbeiten");
+        // Angefangenes sucht in den Vorschlägen und zählt nicht, wenn man einen davon anklickt, auch nicht mit der Maus.
+        Avalonia.Headless.HeadlessWindowExtensions.KeyTextInput(window, "amb");
+        await Task.Delay(50);
+        var offer = tags.GetVisualDescendants().OfType<Button>().Single(b => Avalonia.Automation.AutomationProperties.GetName(b) == "Hinzufügen: Ambient");
+        var at = offer.TranslatePoint(new Point(offer.Bounds.Width / 2, offer.Bounds.Height / 2), window)!.Value;
+        Avalonia.Headless.HeadlessWindowExtensions.MouseDown(window, at, Avalonia.Input.MouseButton.Left);
+        Avalonia.Headless.HeadlessWindowExtensions.MouseUp(window, at, Avalonia.Input.MouseButton.Left);
+        Assert.Equal("Classical; Folk, World, & Country; Ambient", tags.Text);
+        await Task.Delay(50);
+        Click(tags, "Ambient");
+        Assert.Equal("Ambient; Classical; Folk, World, & Country", tags.Text);
+        await Task.Delay(50);
+        Click(tags, "Entfernen: Classical");
+        input.Focus();
+        Key(window, Avalonia.Input.Key.Back);
+        Assert.Equal("Ambient", tags.Text);
+        // Was ohne Enter stehen bleibt, geht nicht verloren.
+        Avalonia.Headless.HeadlessWindowExtensions.KeyTextInput(window, "Jazz");
+        tags.Commit();
+        Assert.Equal("Ambient; Jazz", tags.Text);
+        // Bei verschiedenen Genres bleibt jedes Album ohne Eingabe, wie es ist.
+        tags.Text = null;
+        await Task.Delay(50);
+        Assert.Contains("Entfernen: ‹beibehalten›", Names(tags));
+        window.Close();
+
+        model.Genre = "Filmmusik; Classical";
+        await Task.Delay(50);
+        Assert.Contains("Filmmusik, Hauptgenre", Names(main.FindControl<GenreTags>("GenrePart")!));
+        Shoot(main, "genre-haupt");
+
+        model.Collection.Items[0].Album.Genre = "Filmmusik; Classical";
+        var list = new CollectionWindow(model, () => { }) { Width = 1200, Height = 800 };
+        list.Show();
+        await Wait(() => Names(list).Contains("Genre: Classical"));
+        Inside<TextBox>(list, "_search").Text = "gibt es nicht";
+        await Task.Delay(50);
+        Assert.Empty(Inside<ListBox>(list, "_list").Items);
+        Inside<TextBox>(list, "_search").Text = "";
+        await Task.Delay(50);
+        Click(list, "Genre: Classical");
+        await Task.Delay(50);
+        Shoot(list, "genre-sammlung");
+        Assert.Single(Inside<ListBox>(list, "_list").Items);
+        typeof(CollectionWindow).GetMethod("ShowGenre", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(list, ["Rock"]);
+        Assert.Empty(Inside<ListBox>(list, "_list").Items);
+        Inside<Button>(list, "_onlyGenre").RaiseEvent(new(Button.ClickEvent));
+        Assert.Single(Inside<ListBox>(list, "_list").Items);
+        list.Close();
         main.Close();
         return true;
     }, CancellationToken.None);
