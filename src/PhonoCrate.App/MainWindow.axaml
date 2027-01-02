@@ -160,7 +160,8 @@
           <TextBlock Grid.Column="5" Text="{d:T 'Stand'}" Classes="label" Margin="0" />
         </Grid>
         <ScrollViewer>
-          <ItemsControl ItemsSource="{Binding Tracks}" Margin="0,0,16,0">
+          <StackPanel Margin="0,0,16,0">
+          <ItemsControl ItemsSource="{Binding Tracks}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="l:TrackRow">
                 <Grid l:ViewParts.Columns="{Binding $parent[Window].((l:MainModel)DataContext).TrackColumns}" ColumnSpacing="8" Margin="0,2">
@@ -177,6 +178,28 @@
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
+          <StackPanel x:Name="VideoPart" IsVisible="{Binding HasVideos}" Spacing="4" Margin="0,16,0,8">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="{d:T 'Nur Videos speichern'}" IsVisible="{Binding CanSaveVideos}" Click="SaveVideos" />
+              <TextBlock Text="{d:T 'Videos auf dieser CD'}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+            <ItemsControl ItemsSource="{Binding Videos}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="l:VideoRow">
+                  <Grid ColumnDefinitions="36,3*,100,2*" ColumnSpacing="8" Margin="0,2">
+                    <CheckBox AutomationProperties.Name="{Binding SelectName}" IsChecked="{Binding Selected}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
+                    <TextBox Grid.Column="1" AutomationProperties.Name="{Binding TitleName}" Text="{Binding Title}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
+                    <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Grid.Column="2" Text="{Binding Size}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="3" VerticalAlignment="Center" Spacing="3">
+                      <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Text="{Binding State}" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding State}" />
+                      <ProgressBar AutomationProperties.Name="{d:T 'Fortschritt'}" Value="{Binding Fraction}" Maximum="100" Height="3" MinWidth="40" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+          </StackPanel>
         </ScrollViewer>
       </DockPanel>
     </Panel>

@@ -315,6 +315,101 @@ public partial class AccessTests
         return true;
     }, CancellationToken.None);
 
+    [Fact]
+    public Task SprecherUndLaufwerkstest() => _stage.Session.Dispatch(async () =>
+    {
+        try
+        {
+            var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "laufwerkstest"), PlaySound = false, WatchDrives = false, CompareChecksums = false, DownloadCover = false, AutoStart = false, CheckForUpdates = false });
+            main.Show();
+            var model = (MainModel)main.DataContext!;
+            var first = Inside<PhonoCrate.Core.SimulatedDrive>(model, "_demoDrive");
+            var window = new DriveTestWindow(model, TimeSpan.FromMilliseconds(400));
+            window.Show(main);
+            string Said() => Inside<SelectableTextBlock>(window, "Status").Text ?? "";
+            var start = Inside<Button>(window, "Start");
+            Button By(string text) => window.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == text);
+            void Click(Button b) => b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            await Wait(() => Said().Contains("Neu suchen"));
+            // Solange das Fenster offen ist, liest sonst niemand. Ein zweites bekommt nichts.
+            Assert.True(model.Busy && !start.IsEnabled);
+            Assert.Null((await model.HoldDrivesAsync()).Hold);
+
+            var other = new PhonoCrate.Core.SimulatedDrive(PhonoCrate.Core.Demo.UnknownToc, "F:") { About = new("BD-RE Beispiel 1.05", "SATA"), Disturb = (_, _) => Thread.Sleep(1) };
+            (first.About, first.Disturb) = (new("DVD-RW Beispiel 2.01", "IDE/ATAPI", "0.0"), (_, _) => Thread.Sleep(1));
+            MainModel.MoreDrives.Add(other);
+            Click(By("Neu suchen"));
+            await Wait(() => start.IsEnabled);
+            Shoot(window, "laufwerkstest-bereit");
+            Click(start);
+            await Wait(() => Said() == "Fertig.");
+            Shoot(window, "laufwerkstest-fertig");
+            var report = Inside<SelectableTextBlock>(window, "_report").Text!;
+            Assert.Contains("F: BD-RE Beispiel 1.05, SATA", report);
+            Assert.Contains("F: Nur dieses Laufwerk ging auf.", report);
+            Assert.Equal((1, 1), (first.Ejected, other.Ejected));
+            Assert.False(start.IsEnabled);
+            window.Close();
+            Assert.False(model.Busy);
+            main.Close();
+        }
+        finally { MainModel.MoreDrives.Clear(); }
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Videos kommen mit der Musik mit. Fehlen sie bei einer schon gespeicherten CD, werden sie nachgeholt, und erst dann geht das Laufwerk auf.</summary>
+    [Fact]
+    public Task SprecherUndMusikvideos() => _stage.Session.Dispatch(async () =>
+    {
+        var (folder, disc) = (Path.Combine(_stage.Folder, "musikvideos"), Path.Combine(_stage.Folder, "scheibe"));
+        Directory.CreateDirectory(disc);
+        await File.WriteAllBytesAsync(Path.Combine(disc, "clip_1.avi"), new byte[1_200_000]);
+        await File.WriteAllBytesAsync(Path.Combine(disc, "start.exe"), new byte[1_200_000]);
+        var audio = PhonoCrate.Core.Demo.Toc;
+        var toc = new PhonoCrate.Core.Toc([.. audio.Tracks, new(audio.Tracks.Count + 1, audio.LeadOut + 11400, false)], audio.LeadOut + 11400 + 3000);
+        object With(bool auto) => new { Language = "de", TargetFolder = folder, PlaySound = false, WatchDrives = false, CompareChecksums = false, DownloadCover = false, AutoStart = auto, EjectWhenDone = true, WriteMp3 = false, WriteLog = false, CheckForUpdates = false, Videos = 1 };
+        var main = await SecondAsync(With(false));
+        main.Show();
+        var model = (MainModel)main.DataContext!;
+        var drive = Inside<PhonoCrate.Core.SimulatedDrive>(model, "_demoDrive");
+        drive.DataFolder = disc;
+        drive.Insert(toc);
+        model.ReadAgain();
+        await Wait(() => model.HasDisc && model.HasVideos);
+        var row = Assert.Single(model.Videos);
+        // Ohne Namen in der Datenbank heißt das einzige Video wie das Album, und ein eigener Name bleibt.
+        (model.Artist, model.Title) = ("Wer", "Ein Lied");
+        row.Title = "Mein Clip";
+        row.Selected = false;
+        Assert.False(model.CanSaveVideos);
+        Shoot(main, "videos-gefunden");
+        await model.RipAsync();
+        Assert.True(!row.Done && Directory.GetFiles(folder, "*Video*", SearchOption.AllDirectories).Length == 0, model.Status);
+        main.Close();
+
+        // Mit Automatik wird das Fehlende geholt, dann geht das Laufwerk auf.
+        main = await SecondAsync(With(true));
+        main.Show();
+        model = (MainModel)main.DataContext!;
+        drive = Inside<PhonoCrate.Core.SimulatedDrive>(model, "_demoDrive");
+        (drive.DataFolder, drive.Disturb) = (disc, (_, _) => throw new IOException("Musik wird nicht noch einmal gelesen"));
+        drive.Insert(toc);
+        model.Settings.WatchDrives = true;
+        for (var i = 0; i < 400 && drive.Ejected == 0; i++) await Task.Delay(50);
+        Assert.True(drive.Ejected == 1, $"{model.Status} | {model.DiscText} | {string.Join(", ", model.Videos.Select(v => v.State))}");
+        var file = Assert.Single(Directory.GetFiles(folder, "*Video*", SearchOption.AllDirectories));
+        Assert.EndsWith("Ein Lied [Video].avi", file);
+        Shoot(main, "videos-gespeichert");
+
+        // In der Sammlung steht es beim Album.
+        await Wait(() => model.Collection?.Items.Any(i => i.Record.Videos != null) == true);
+        var view = new AlbumView(model, new Covers(model.Settings.ForCollection), _ => { });
+        view.Show([[.. model.Collection!.Items.Where(i => i.Record.Videos != null)]]);
+        Assert.Contains(Inside<WrapPanel>(view, "_videos").Children.OfType<Button>(), b => (b.Content as string)!.Contains("Ein Lied"));
+        main.Close();
+        return true;
+    }, CancellationToken.None);
+
     /// <summary>Der Ausschnitt ist immer quadratisch, bleibt im Bild und kommt jedes Mal aus dem ursprünglichen Bild.</summary>
     [Fact]
     public Task SprecherUndCoverZuschneiden() => _stage.Session.Dispatch(async () =>

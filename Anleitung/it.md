@@ -1,4 +1,4 @@
-# PhonoCrate 0.55.0
+# PhonoCrate 0.56.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -44,6 +44,7 @@ La demo salva file veri nella cartella dei CD estratti e usa dati inventati.
 - **Protezione anticopia:** dal 2000 ci sono stati CD con un indice volutamente sbagliato. Il programma li segnala e non li legge. Se un CD o DVD non è leggibile, si apre una finestra con il motivo e il pulsante **Espelli**. Non ferma nulla e non toglie la tastiera agli altri programmi. Si disattiva nelle impostazioni, scheda dell’unità.
 - **Tracce nascoste:** Alcuni CD hanno prima della prima canzone della musica che nessun lettore mostra. Il programma la cerca e la salva come traccia 0. Non tutte le unità riescono a leggere quel punto. Se deselezioni la traccia, poi non risulta mancante.
 - **Vecchi CD con pre-enfasi:** Alcuni CD, soprattutto degli anni ottanta, hanno gli alti esaltati, che solo i lettori CD riabbassano. Il programma lo riconosce e lo corregge al salvataggio. Il confronto avviene prima, con i dati invariati.
+- **Video musicali:** alcuni CD musicali contengono anche video. Il programma li salva accanto alla musica, come originale, come MP4 o entrambi. Prima puoi cambiare il nome, e nella raccolta puoi guardare il video. Si sceglie nelle impostazioni, scheda dell’uscita. MP4 richiede ffmpeg.
 
 In Impostazioni, Unità, puoi disattivare il salvataggio automatico. Lì puoi anche scegliere di salvare senza domande i CD sconosciuti, per aggiungere i tag più tardi.
 
@@ -196,7 +197,9 @@ Se le cartelle sono diverse, nella finestra **Raccolta** compare un pulsante per
 La scheda **DVD** trasforma i DVD video in file MP4 e i DVD di dati in file ISO. Quando inserisci un DVD, il programma passa a quella scheda e comincia, se «I nuovi DVD vengono salvati subito» è attivo. Cartella di destinazione, formati e qualità si trovano lì, in **Impostazioni**.
 
 - Il programma riconosce i DVD protetti dalla copia e li segnala. Non li salva, nemmeno come ISO o cartella, perché dovrebbe aggirare la protezione.
+- Prima del salvataggio scegli con le caselle quali titoli diventano MP4 o MKV e, se vuoi, dai loro nomi di file tuoi. I titoli brevi all’inizio non sono selezionati. ISO e cartella contengono sempre l’intero DVD. Il salvataggio automatico usa la selezione iniziale.
 - **Leggi DVD** fa ripartire il DVD inserito, **Espelli** apre il cassetto.
+- Se l’unità non risponde durante la lettura, puoi scegliere in ogni momento **Annulla** o **Espelli**. Se per 60 secondi non arriva nulla dal disco, il programma si ferma da solo e dice il motivo. Il tempo si cambia nelle impostazioni dei DVD, nella parte avanzata.
 - Se la cartella esiste già o il DVD è già salvato, decide l'impostazione. Con **Chiedi** il programma attende la tua risposta. Alle impostazioni DVD arrivi anche con l'ingranaggio.
 - Finché viene letto un CD o la modalità in serie è attiva, il riconoscimento dei DVD è sospeso. Al contrario, i CD aspettano mentre si salva un DVD.
 - Per MP4 serve ffmpeg, vedi sotto.
@@ -377,7 +380,7 @@ Dopo la lettura il programma confronta ogni traccia con i checksum di altre pers
 - **Salvata, ma incerta:** il resto del CD coincide con altre copie, questa traccia no. Pulisci il CD e inseriscilo di nuovo, verrà riletta solo questa traccia. Fuori dalla modalità in serie il CD non viene espulso da solo.
 - **Non confermata:** il database non conosce questa edizione. Non è un segno di errore.
 
-I checksum della tua copia si trovano in `cd-info.json` e nel registro. Gli album già salvati si verificano senza CD: **Riscrivi i tag**, scegli la cartella dell'album, **Verifica la copia**. Funziona solo con file FLAC. Se una traccia è diversa, l'album va nell'elenco **Da completare**.
+I checksum della tua copia si trovano in `cd-info.json` e nel registro. Gli album già salvati si verificano senza CD: **Riscrivi i tag**, scegli la cartella dell'album, **Verifica la copia**. Funziona solo con file FLAC. Se una traccia è diversa, l'album va nell'elenco **Da completare**. Il programma rilegge inoltre ogni file FLAC finito e lo confronta con ciò che è arrivato dal CD. Mentre legge, il PC non va da solo in sospensione.
 
 AccurateRip non è incluso, perché richiede un'autorizzazione dei gestori.
 
@@ -395,6 +398,7 @@ Puoi selezionare i testi con il mouse e copiarli con Ctrl+C. In elenchi, pulsant
 
 - La finestra resta vuota o il programma non parte: invia `start.log`, `fehler.log` e, se c'è, `haenger.dmp` da `%APPDATA%\PhonoCrate`. I file restano sul tuo PC finché non li invii.
 - Un CD non viene riconosciuto: fai clic su **Leggi CD** e controlla il campo «Unità» in Impostazioni, Unità.
+- Due unità si disturbano o sono lente: **Prova le unità** nelle impostazioni, scheda dell’unità, legge prima da ciascuna e poi da tutte insieme, e ti dice che cosa ti conviene. Non viene salvato nulla. Puoi copiare il rapporto.
 
 ## Compilarlo da soli
 

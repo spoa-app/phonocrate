@@ -97,7 +97,7 @@ public sealed class RenameJournal(string file)
             foreach (var record in AlbumRecord.FindIn(f).Where(r => Path.GetFileName(r) == Path.GetFileName(e.RecordPath)))
                 if (AlbumRecord.Load(record).Tracks.All(t => t.Files.All(x => !File.Exists(Path.Combine(f, x))))) File.Delete(record);
             // Cover und Protokoll waren schon umgezogen, wenn dort sonst nichts liegt.
-            if (Directory.GetFileSystemEntries(f).All(x => File.Exists(x) && Path.GetExtension(x).ToLowerInvariant() is ".jpg" or ".png" or ".gif" or ".txt"))
+            if (Directory.GetFileSystemEntries(f).All(x => File.Exists(x) && Path.GetExtension(x).ToLowerInvariant() is ".jpg" or ".png" or ".gif" or ".txt" || DiscVideos.IsOurs(x)))
                 foreach (var extra in Directory.GetFiles(f))
                     if (Path.Combine(home, Path.GetFileName(extra)) is var back && !File.Exists(back)) File.Move(extra, back);
                     else if (File.ReadAllBytes(extra).AsSpan().SequenceEqual(File.ReadAllBytes(back))) File.Delete(extra);

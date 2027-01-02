@@ -177,6 +177,9 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             var main = new MainWindow();
             main.Show();
             main.Activate();
+            // Kommt die Antwort aus dem Netz erst während der Prüfung, springt die Tastatur mittendrin zu „Künstler“.
+            var own = (MainModel)main.DataContext!;
+            for (var i = 0; i < 300 && !(own.IsStored || own.LookFailed || Inside<bool>(own, "_looked") || own.Status.Contains("Testsignale")); i++) await Task.Delay(100);
             await Check("Hauptfenster", main);
             // Der Kopf der Titelliste erscheint sonst nur mit einer CD im Laufwerk.
             main.FindControl<CheckBox>("AllTracks")!.GetLogicalAncestors().OfType<DockPanel>().First().IsVisible = true;
@@ -351,6 +354,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Open("Vorschau der Schreibweisen", new EditWindow(model, [new(items[0], new TagEdit { Artist = "ACDC" }.Apply(items[0].Album, new Dictionary<int, (string, string)>()))], false));
             Directory.Delete(twin, true);
             await model.Collection.UpdateAsync([Path.Combine(twin, "cd-info.json")]);
+            await Open("Laufwerkstest", new DriveTestWindow(model));
             await Open("Disc nicht lesbar", new DiscProblemWindow("G", PhonoCrate.Core.Toc.ContradictoryText, () => Task.CompletedTask));
             await Open("Rückfrage", new AskWindow(Texts.T("Quelle löschen?"), Texts.T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg."), Texts.T("Löschen"), Texts.T("Behalten")));
             await model.WithPlaylistsAsync(s =>

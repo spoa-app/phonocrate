@@ -234,6 +234,37 @@ public class WatcherTests
         Assert.Equal(["ein 4", "aus", "Das ist keine Audio-CD."], log);
     }
 
+    /// <summary>Ein Laufwerk, das nicht antwortet, hält die anderen nicht auf. Sobald es wieder antwortet, wird seine CD gemeldet.</summary>
+    [Fact]
+    public void StummesLaufwerkHältNiemandenAuf()
+    {
+        var (mute, drive, log) = (new MuteDrive(), new SimulatedDrive(Demo.Toc), new List<string>());
+        var w = new DiscWatcher(() => [mute, drive]) { Patience = TimeSpan.FromMilliseconds(700) };
+        w.Inserted += (d, _) => log.Add(d == mute ? "stumm" : "ein");
+        w.Check(); w.Check();
+        Assert.Equal(["ein"], log);
+        w.Reset(); w.Check(); w.Check();
+        Assert.Equal(["ein", "ein"], log);
+        mute.Answers.Set();
+        Assert.True(SpinWait.SpinUntil(() => mute.Asked, 5000));
+        Thread.Sleep(50);
+        w.Check(); w.Check();
+        Assert.Equal(["ein", "ein", "stumm"], log);
+    }
+
+    private sealed class MuteDrive : IDiscDrive
+    {
+        private readonly SimulatedDrive _inner = new(Demo.Toc);
+        public readonly ManualResetEventSlim Answers = new(false);
+        public volatile bool Asked;
+        public string Name => "stumm";
+        public uint? MediaState() { Answers.Wait(); Asked = true; return _inner.MediaState(); }
+        public Toc ReadToc() => _inner.ReadToc();
+        public void ReadSectors(int sector, int count, Span<byte> target) => _inner.ReadSectors(sector, count, target);
+        public void SetSpeed(int factor) { }
+        public void Eject() => _inner.Eject();
+    }
+
     /// <summary>Eine liegende CD wird auf Wunsch noch einmal gemeldet, eine inzwischen entnommene geht nicht verloren.</summary>
     [Fact]
     public void NochEinmalMeldenVergisstNichts()
@@ -252,6 +283,25 @@ public class WatcherTests
 
 public class DifficultDiscTests : IDisposable
 {
+    /// <summary>Ein einziges falsches Byte in der fertigen Datei fällt auf, ob in den Daten oder am Ende.</summary>
+    [Fact]
+    public void BeschädigteDateiFälltAuf()
+    {
+        var (path, pcm) = (Path.Combine(_dir, "a.flac"), new byte[44100 * 4]);
+        new Random(1).NextBytes(pcm);
+        using (var e = PhonoCrate.Core.Encoder.CreateFlac(path, 5)) { e.Write(pcm); e.Finish(); }
+        Assert.True(Ripper.Holds(path, Crc32.Update(0xFFFFFFFF, pcm)));
+        pcm[1000] ^= 1;
+        Assert.False(Ripper.Holds(path, Crc32.Update(0xFFFFFFFF, pcm)));
+        pcm[1000] ^= 1;
+        var file = File.ReadAllBytes(path);
+        file[file.Length / 2] ^= 4;
+        File.WriteAllBytes(path, file);
+        bool same;
+        try { same = Ripper.Holds(path, Crc32.Update(0xFFFFFFFF, pcm)); } catch (IOException) { same = false; }
+        Assert.False(same);
+    }
+
     private readonly string _dir = Directory.CreateTempSubdirectory("phonocrate-test").FullName;
     public void Dispose() => Directory.Delete(_dir, true);
 

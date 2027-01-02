@@ -38,6 +38,9 @@ public sealed class AlbumRecord
     public int LeadOut { get; set; }
     public List<RecordedTrack> Tracks { get; set; } = [];
     public AlbumInfo Album { get; set; } = new();
+    /// <summary>Musikvideos aus dem Datenteil der CD.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<RecordedVideo>? Videos { get; set; }
 
     [JsonIgnore] public Toc Toc => new(Tracks.Select(t => new TocTrack(t.Number, t.Offset, t.IsAudio)), LeadOut);
 
@@ -75,7 +78,7 @@ public sealed class AlbumRecord
         return new AlbumRecord
         {
             MusicBrainzDiscId = toc.MusicBrainzId, FreedbId = toc.FreedbId, SavedAt = DateTime.Now, LeadOut = toc.LeadOut, Album = album,
-            Approximate = old?.Approximate ?? false, ImportedFrom = old?.ImportedFrom ?? "",
+            Approximate = old?.Approximate ?? false, ImportedFrom = old?.ImportedFrom ?? "", Videos = old?.Videos,
             // Ein versteckter Titel, den niemand speichern wollte, fehlt auch nicht.
             Tracks = toc.AllTracks.Where(t => t.Number != TocTrack.HiddenNumber || results.Any(r => r.Track == t.Number) || old?.Tracks.Any(x => x.Number == t.Number) == true).Select(t =>
             {
@@ -116,12 +119,15 @@ public sealed class AlbumRecord
         foreach (var t in Album.Tracks) (t.Title, t.Artist) = (t.Title ?? "", t.Artist ?? "");
         Tracks = [.. Tracks.Where(t => t != null)];
         if (Tracks.Count == 0) throw new JsonException(T("Datei ist leer."));
-        foreach (var t in Tracks)
+        foreach (var t in Tracks) (t.Checksum, t.Files) = (t.Checksum ?? "", Own(t.Files));
+        if (Videos != null)
         {
-            t.Checksum ??= "";
-            t.Files = [.. (t.Files ?? []).Where(f => f != null).Select(f => f[(f.LastIndexOfAny(['/', '\\']) + 1)..]).Where(f => f is not ("" or "." or "..") && f.IndexOf(':') != 1)];
+            foreach (var v in Videos.Where(v => v != null)) (v.Title, v.Files) = (v.Title ?? "", [.. Own(v.Files).Where(DiscVideos.IsOurs)]);
+            Videos = Videos.Where(v => v is { Files.Count: > 0 }).ToList() is { Count: > 0 } videos ? videos : null;
         }
         return this;
+
+        static List<string> Own(List<string>? files) => [.. (files ?? []).Where(f => f != null).Select(f => f[(f.LastIndexOfAny(['/', '\\']) + 1)..]).Where(f => f is not ("" or "." or "..") && f.IndexOf(':') != 1)];
     }
 
     public static string[] FindIn(string folder) => Directory.GetFiles(folder, "cd-info*.json").Order().ToArray();
@@ -238,6 +244,7 @@ public static class Retagger
             new TrackResult(g.Key.Number, g.Key.Unsure ? TrackState.Suspicious : TrackState.Done, g.Select(m => m.To).ToList(), "", g.Key.Checksum, g.Key.Confirmed, g.Key.Corrected)).ToList();
         // Ohne Musikdateien bleiben die Angaben zur CD trotzdem, wo sie sind. Zuletzt steht der Ordner, in dem das Album jetzt liegt.
         var folders = moves.Select(m => Path.GetDirectoryName(m.To)!).DefaultIfEmpty(folder).Where(f => f != target).Append(target).Distinct().ToList();
+        var videos = folders.Contains(folder) ? record.Videos : DiscVideos.Move(record.Videos, folder, target);
         if (!folders.Contains(folder)) MoveExtras(recordPath, folder, target, record.FreedbId);
         else UpdatePlaylists(folder, moves.Where(m => Path.GetDirectoryName(m.To) == folder).ToDictionary(m => Path.GetFileName(m.From), m => Path.GetFileName(m.To)));
         var paths = new List<string>();
@@ -246,6 +253,7 @@ public static class Retagger
             var path = f == folder ? recordPath : home != null && Path.GetDirectoryName(home) == f ? home : AlbumRecord.PathFor(f, toc);
             var fresh = AlbumRecord.Create(f, toc, album, results);
             (fresh.Approximate, fresh.ImportedFrom, fresh.SavedAt) = (record.Approximate, record.ImportedFrom, record.SavedAt);
+            fresh.Videos = videos?.Where(v => v.Files.Any(x => File.Exists(Path.Combine(f, x)))).ToList() is { Count: > 0 } here ? here : null;
             fresh.Save(path);
             paths.Add(path);
             if (cover != null && settings.SaveCoverFile) SaveCover(f, cover, settings);

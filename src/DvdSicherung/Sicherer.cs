@@ -22,6 +22,10 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
 {
     /// <summary>Wartet auf die Antwort. Fehlt jemand zum Fragen, gilt die erste Antwort.</summary>
     public Func<Rueckfrage, CancellationToken, Enum>? Fragen { get; init; }
+    /// <summary>Nummern der gewünschten Titel, dazu ein eigener Dateiname oder leer. Null heißt: alle ab der Mindestlänge. ISO und Ordner enthalten immer alles.</summary>
+    public IReadOnlyDictionary<int, string>? Auswahl { get; init; }
+    /// <summary>Beim Einlegen, ohne Zutun. Dann genügt auch eine frühere Sicherung einzelner Titel.</summary>
+    public bool VonSelbst { get; init; }
     private CancellationToken _abbruch;
 
     private W Frage<W>(string text, params Enum[] antworten) where W : Enum
@@ -76,6 +80,8 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
         }
 
         using var quelle = laufwerk.Oeffnen();
+        // Sonst wartet das Abbrechen, bis das Laufwerk eine schlechte Stelle aufgibt.
+        using var zurueck = abbruch.Register(quelle.LesenAbbrechen);
         Melde(T("Disc lesen"), 0);
         var inhalt = DiscInhalt.Lesen(quelle);
         if (!inhalt.HatIso9660 && !inhalt.HatUdf)
@@ -83,6 +89,8 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
         if (Kopierschutz.IstGeschuetzt(quelle, inhalt)) throw new KopierschutzGefunden();
 
         var formate = (inhalt.IstVideo ? einstellungen.FormateVideoDvd : einstellungen.FormateDatenDvd).Distinct().Order().ToList();
+        if (Auswahl is { Count: 0 }) formate.RemoveAll(IstFilmformat);
+        if (formate.Count == 0) throw new SicherungsFehler(T("Wähle mindestens einen Titel aus."));
         var ziel = einstellungen.ZielordnerPfad();
         Directory.CreateDirectory(ziel);
 
@@ -90,7 +98,7 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
         var verlaufPfad = Path.Combine(ziel, VerlaufName);
         var verlauf = LiesVerlauf(verlaufPfad);
         if (einstellungen.BeiBereitsGesicherterDisc != BeiBereitsGesicherterDisc.ErneutSichern
-            && verlauf.LastOrDefault(v => v.Kennung == kennung && formate.All(v.Formate.Contains) && v.Pfade.All(p => Path.Exists(Path.Combine(ziel, p)))) is { } alt
+            && verlauf.LastOrDefault(v => v.Kennung == kennung && formate.All(v.Formate.Contains) && v.Pfade.All(p => Path.Exists(Path.Combine(ziel, p))) && Deckt(v)) is { } alt
             && (einstellungen.BeiBereitsGesicherterDisc == BeiBereitsGesicherterDisc.Ueberspringen || Frage<BeiBereitsGesicherterDisc>(
                 T($"„{inhalt.Bezeichnung}“ ist schon gesichert. Was soll mit dieser DVD geschehen?"), BeiBereitsGesicherterDisc.Ueberspringen, BeiBereitsGesicherterDisc.ErneutSichern) == BeiBereitsGesicherterDisc.Ueberspringen))
         {
@@ -162,7 +170,7 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
         var neuePfade = _pfade.Select(p => Path.GetRelativePath(ziel, p)).ToList();
         // Ältere Einträge zu denselben Pfaden gelten nicht mehr, dort liegen jetzt andere Dateien.
         verlauf.RemoveAll(v => v.Pfade.Intersect(neuePfade, StringComparer.OrdinalIgnoreCase).Any());
-        if (_defekt.Count == 0) verlauf.Add(new(kennung, inhalt.Bezeichnung, jetzt, fertig, neuePfade));
+        if (_defekt.Count == 0) verlauf.Add(new(kennung, inhalt.Bezeichnung, jetzt, fertig, neuePfade, Auswahl is { } wahl && fertig.Any(IstFilmformat) ? [.. wahl.Keys] : null));
         SchreibeVerlauf(verlaufPfad, verlauf);
         if (fehler.Count > 0 || ohneFfmpeg)
             return Bilde(Status.TeilweiseGesichert, T($"\"{inhalt.Bezeichnung}\" ist nur teilweise gesichert, siehe Hinweise."));
@@ -327,10 +335,10 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
 
     private void SchreibeFilme(DiscInhalt inhalt, Format format, string ffmpeg, string ordner, Dictionary<string, string> werte, CancellationToken abbruch)
     {
-        var alle = VideoTitel.Lesen(inhalt).Where(t => t.Zellen.Count > 0)
+        var alle = VideoTitel.Lesen(inhalt).Where(t => t.Zellen.Count > 0 && Auswahl?.ContainsKey(t.Nummer) != false)
             .DistinctBy(t => $"{t.Titelsatz}:{string.Join(",", t.Zellen)}").ToList();
         if (alle.Count == 0) throw new SicherungsFehler(T("Auf der Video-DVD ist kein Film gefunden worden."));
-        var titel = alle.Where(t => t.Dauer.TotalSeconds >= einstellungen.FilmMindestlaengeSekunden).ToList();
+        var titel = alle.Where(t => Auswahl != null || t.Dauer.TotalSeconds >= einstellungen.FilmMindestlaengeSekunden).ToList();
         if (titel.Count == 0)
         {
             titel = [alle.MaxBy(t => t.Dauer)!];
@@ -346,7 +354,12 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
             {
                 werte["titel"] = t.Nummer.ToString("00", CultureInfo.InvariantCulture);
                 werte["dauer"] = t.Dauer.ToString(@"h\-mm\-ss", CultureInfo.InvariantCulture);
-                var ziel = Path.Combine(ordner, Namensmuster.Anwenden(einstellungen.Titelmuster, werte) + "." + format.ToString().ToLowerInvariant());
+                var eigen = Auswahl?.GetValueOrDefault(t.Nummer) ?? "";
+                var name = eigen == "" ? Namensmuster.Anwenden(einstellungen.Titelmuster, werte) : Namensmuster.Anwenden("{titel}", new Dictionary<string, string>(werte) { ["titel"] = eigen });
+                var endung = "." + format.ToString().ToLowerInvariant();
+                var ziel = Path.Combine(ordner, name + endung);
+                // Zweimal derselbe Name darf keinen Film verschlucken.
+                if (neu.Contains(ziel, StringComparer.OrdinalIgnoreCase)) ziel = Path.Combine(ordner, $"{name} - {werte["titel"]}{endung}");
                 var teil = ziel + ".teil";
                 try
                 {
@@ -429,7 +442,10 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
         return Convert.ToHexStringLower(hash.GetHashAndReset());
     }
 
-    private sealed record Eintrag(string Kennung, string Bezeichnung, DateTime Zeitpunkt, List<Format> Formate, List<string> Pfade);
+    private sealed record Eintrag(string Kennung, string Bezeichnung, DateTime Zeitpunkt, List<Format> Formate, List<string> Pfade, List<int>? Titel = null);
+
+    /// <summary>Ist mit dieser früheren Sicherung schon alles da, was jetzt gewünscht ist? Eigene Auswahl und eigene Namen gelten nur als gesichert, wenn es dieselben Titel sind.</summary>
+    private bool Deckt(Eintrag v) => Auswahl == null ? VonSelbst || v.Titel == null : Auswahl.Count == 0 || v.Titel != null && Auswahl.Keys.All(v.Titel.Contains) && Auswahl.Values.All(n => n == "");
 
     private List<Eintrag> LiesVerlauf(string pfad)
     {

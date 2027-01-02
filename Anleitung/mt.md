@@ -1,4 +1,4 @@
-# PhonoCrate 0.55.0
+# PhonoCrate 0.56.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -44,6 +44,7 @@ Id-demo jissejvja fajls veri fil-fowlder tas-CDs estratti u juża dejta ivvintat
 - **Protezzjoni kontra l-ikkupjar:** Mis-sena 2000 kien hemm CDs b'werrej ħażin apposta. Il-programm jgħid bihom u ma jaqrahomx. Jekk CD jew DVD ma tistax tinqara, tinfetaħ tieqa bir-raġuni u l-buttuna **Oħroġ is-CD**. Ma twaqqaf xejn u ma teħux it-tastiera minn programmi oħra. Titfiha fis-settings, fit-tab tad-drive.
 - **Traċki moħbija:** Xi CDs għandhom qabel l-ewwel kanzunetta mużika li l-ebda plejer ma juri. Il-programm ifittixha u jissejvjaha bħala traċka 0. Mhux kull drajv jista’ jaqra dan il-post. Jekk tneħħi l-għażla tat-traċka, wara ma tgħoddx bħala nieqsa.
 - **CDs qodma b’pre-emphasis:** Xi CDs, l-aktar mis-snin tmenin, għandhom it-trebble imsaħħaħ, li l-plejers tas-CD biss ibaxxu lura. Il-programm jagħraf dan u jikkoreġih waqt l-issejvjar. It-tqabbil isir qabel, bid-data mhux mibdula.
+- **Vidjos mużikali:** Xi CDs tal-mużika fihom ukoll vidjos. Il-programm jissejvjahom ħdejn il-mużika, bħala l-oriġinal, bħala MP4 jew it-tnejn. Qabel tista’ tbiddel l-isem, u fil-kollezzjoni tista’ tara l-vidjo. Tagħżel dan fis-settings, fit-tab tal-output. MP4 jeħtieġ ffmpeg.
 
 Taħt Issettjar, Drajv, tista' titfi l-issejvjar awtomatiku. Hemm tista' tagħżel ukoll li CDs mhux magħrufa jiġu ssejvjati mingħajr mistoqsija, biex tittaggjahom aktar tard.
 
@@ -196,7 +197,9 @@ Jekk il-fowlders ikunu differenti, fit-tieqa **Kollezzjoni** tidher buttuna biex
 It-tab **DVD** jibdel DVDs tal-films f'fajls MP4 u DVDs tad-dejta f'fajls ISO. Meta ddaħħal DVD, il-programm jaqleb hemm u jibda jekk “DVDs ġodda jiġu ssejvjati minnufih” ikun mixgħul. Il-fowlder, il-formati u l-kwalità jinsabu hemm taħt **Issettjar**.
 
 - Il-programm jagħraf DVDs protetti mill-ikkupjar u javżak. Ma jissejvjahomx, lanqas bħala ISO jew folder, għax ikollu jevita l-protezzjoni.
+- Qabel tissejvja, tagħżel bil-kaxxi liema titli jsiru MP4 jew MKV, u jekk trid tagħtihom ismijiet tiegħek. It-titli l-qosra għall-ewwel ma jkunux magħżula. L-ISO u l-fowlder dejjem ikun fihom id-DVD sħiħa. Is-sejvjar awtomatiku juża l-għażla tal-bidu.
 - **Aqra d-DVD** jerġa’ jibda bid-DVD li hemm ġewwa, **Oħroġ is-CD** jiftaħ it-trej.
+- Jekk id-drajv ma jirrispondix waqt il-qari, tista’ f’kull ħin tagħżel **Ikkanċella** jew **Oħroġ is-CD**. Jekk għal 60 sekonda ma jasal xejn mid-diska, il-programm jieqaf waħdu u jgħid ir-raġuni. Il-ħin tbiddlu fis-settings tad-DVDs, fil-parti avvanzata.
 - Jekk il-folder diġà jeżisti jew id-DVD diġà ssejvjat, jiddeċiedi s-setting. B’**Staqsi** il-programm jistenna r-risposta tiegħek. Is-settings tad-DVD tasal għalihom ukoll mir-rota.
 - Waqt li jinqara CD jew meta l-modalità ta' sensiela tkun mixgħula, l-għarfien tad-DVDs jieqaf. Bil-maqlub, is-CDs jistennew waqt li jiġi ssejvjat DVD.
 - Għal MP4 hemm bżonn ta' ffmpeg, ara aktar 'l isfel.
@@ -377,7 +380,7 @@ Wara l-qari, il-programm iqabbel kull traċċa maċ-checksums ta' nies oħra:
 - **Issejvjata, iżda mhux żgura:** Il-bqija tas-CD jaqbel ma' kopji oħra, din it-traċċa le. Naddaf is-CD u erġa' daħħlu, u terġa' tinqara din it-traċċa biss. Barra mill-modalità ta' sensiela ma joħroġx waħdu.
 - **Mhux ikkonfermata:** Id-database ma tafx din l-edizzjoni. Dan ma jfissirx li hemm żball.
 
-Iċ-checksums tal-kopja tiegħek jinsabu f'`cd-info.json` u fir-reġistru. Biex tivverifika mingħajr CD albums diġà ssejvjati: **Erġa' ttaggja**, agħżel il-fowlder tal-album, **Ivverifika l-kopja**. Dan jaħdem b'fajls FLAC biss. Jekk traċċa tkun differenti, l-album imur fil-lista **X'jitlesta**.
+Iċ-checksums tal-kopja tiegħek jinsabu f'`cd-info.json` u fir-reġistru. Biex tivverifika mingħajr CD albums diġà ssejvjati: **Erġa' ttaggja**, agħżel il-fowlder tal-album, **Ivverifika l-kopja**. Dan jaħdem b'fajls FLAC biss. Jekk traċċa tkun differenti, l-album imur fil-lista **X'jitlesta**. Il-programm jerġa’ jaqra wkoll kull fajl FLAC lest u jqabblu ma’ dak li ġie mis-CD. Waqt li jkun qed jaqra, il-PC ma jorqodx waħdu.
 
 AccurateRip mhuwiex inkluż, għax jeħtieġ permess mill-operaturi tiegħu.
 
@@ -395,6 +398,7 @@ Tista' tagħżel it-testi bil-maws u tikkopjahom b'Ctrl+C. Fil-listi, fuq il-but
 
 - It-tieqa tibqa' vojta jew il-programm ma jinfetaħx: ibgħat `start.log`, `fehler.log` u, jekk jeżisti, `haenger.dmp` minn `%APPDATA%\PhonoCrate`. Il-fajls jibqgħu fuq il-PC tiegħek sakemm tibgħathom int.
 - CD ma jintgħarafx: ikklikkja **Aqra s-CD** u ara l-qasam “Drajv” taħt Issettjar, Drajv.
+- Żewġ drajvs ifixklu lil xulxin jew huma bil-mod: **Ittestja d-drives** fis-settings, fit-tab tad-drive, l-ewwel jaqra minn kull wieħed waħdu, imbagħad minn kollha flimkien, u jgħidlek x’jaqbillek. Xejn ma jiġi ssejvjat. Tista’ tikkopja r-rapport.
 
 ## Biex tibnih int
 

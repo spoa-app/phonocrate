@@ -1,4 +1,4 @@
-# PhonoCrate 0.55.0
+# PhonoCrate 0.56.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -44,6 +44,7 @@ Die Demo speichert echte Dateien im Ordner für gerippte CDs und verwendet erfun
 - **Kopierschutz:** Ab dem Jahr 2000 gab es CDs mit absichtlich falschem Inhaltsverzeichnis. Das Programm meldet sie und liest sie nicht. Lässt sich eine CD oder DVD nicht lesen, öffnet sich dafür ein eigenes Fenster mit dem Grund und dem Knopf **Auswerfen**. Es hält nichts an und nimmt anderen Programmen nicht die Tastatur weg. Abschalten geht unter Einstellungen, Laufwerk.
 - **Versteckte Titel:** Manche CDs haben vor dem ersten Lied noch Musik, die kein Player anzeigt. Das Programm sucht danach und speichert sie als Titel 0. Nicht jedes Laufwerk kann diese Stelle lesen. Wählst du den Titel ab, fehlt er später nicht.
 - **Alte CDs mit Pre-Emphasis:** Einige CDs, vor allem aus den achtziger Jahren, haben angehobene Höhen, die nur CD-Player wieder absenken. Das Programm erkennt das und korrigiert es beim Speichern. Verglichen wird vorher mit den unveränderten Daten.
+- **Musikvideos:** Manche Musik-CDs enthalten auch Videos. Das Programm speichert sie neben die Musik, als Original, als MP4 oder beides. Den Namen kannst du vorher ändern, in der Sammlung startet **Video ansehen** das Video. Einstellen lässt es sich unter Einstellungen, Ausgabe. MP4 braucht ffmpeg.
 
 Unter Einstellungen, Laufwerk, kannst du das automatische Speichern abschalten. Dort lässt sich auch einstellen, dass unbekannte CDs ohne Nachfrage gespeichert werden, damit du sie später taggst.
 
@@ -196,7 +197,9 @@ Sind die Ordner verschieden, erscheint im Fenster **Sammlung** der Knopf **gerip
 Im Reiter **DVD** werden aus Film-DVDs MP4-Dateien und aus Daten-DVDs ISO-Dateien. Beim Einlegen einer DVD wechselt das Programm dorthin und legt los, wenn „Neue DVDs werden sofort gesichert“ eingeschaltet ist. Zielordner, Formate und Qualität stehen dort unter **Einstellungen**.
 
 - Kopiergeschützte DVDs erkennt das Programm und meldet sie. Es sichert sie nicht, auch nicht als ISO oder Ordner, weil es dafür den Kopierschutz umgehen müsste.
+- Vor dem Sichern wählst du mit den Häkchen aus, welche Titel MP4 oder MKV werden, und gibst ihnen auf Wunsch eigene Dateinamen. Kurze Titel sind zuerst abgewählt. ISO und Ordner enthalten immer die ganze DVD. Beim automatischen Sichern gilt die Vorgabe.
 - Mit **DVD einlesen** startest du die eingelegte DVD noch einmal, **Auswerfen** öffnet die Schublade.
+- Antwortet das Laufwerk beim Einlesen nicht, kannst du jederzeit **Abbrechen** oder **Auswerfen**. Kommt 60 Sekunden lang nichts von der Disc, hört das Programm von selbst auf und nennt den Grund. Die Zeit stellst du in den Einstellungen für DVDs unter „Erweitert“ ein.
 - Gibt es den Ordner schon oder ist die DVD schon gesichert, entscheidet die Einstellung. Mit **Fragen** wartet das Programm auf deine Antwort. Die Einstellungen für DVDs erreichst du auch über das Zahnrad.
 - Solange eine CD gelesen wird oder der Stapelbetrieb an ist, ruht die DVD-Erkennung. Umgekehrt ruhen die CDs, solange eine DVD gesichert wird.
 - Für MP4 wird ffmpeg gebraucht, siehe unten.
@@ -377,7 +380,7 @@ Nach dem Lesen vergleicht das Programm jeden Titel mit den Prüfsummen anderer L
 - **Gespeichert, aber unsicher:** Der Rest der CD stimmt mit anderen Kopien überein, dieser Titel nicht. Reinige die CD und leg sie wieder ein, dann wird nur dieser Titel neu gelesen. Außerhalb des Stapelbetriebs wird sie nicht von selbst ausgeworfen.
 - **Nicht bestätigt:** Die Datenbank kennt diese Pressung nicht. Das ist kein Hinweis auf einen Fehler.
 
-Die Prüfsummen deiner Kopie stehen in `cd-info.json` und im Protokoll. Schon gespeicherte Alben prüfst du ohne CD: **Neu taggen**, Albumordner wählen, **Kopie prüfen**. Das geht nur mit FLAC-Dateien. Weicht ein Titel ab, kommt das Album auf die Liste **Nacharbeiten**.
+Die Prüfsummen deiner Kopie stehen in `cd-info.json` und im Protokoll. Schon gespeicherte Alben prüfst du ohne CD: **Neu taggen**, Albumordner wählen, **Kopie prüfen**. Das geht nur mit FLAC-Dateien. Weicht ein Titel ab, kommt das Album auf die Liste **Nacharbeiten**. Außerdem liest das Programm jede fertige FLAC-Datei zurück und vergleicht sie mit dem, was von der CD kam. Solange es liest, geht der PC nicht von selbst in den Ruhezustand.
 
 AccurateRip ist nicht eingebaut, weil dafür eine Genehmigung der Betreiber nötig ist.
 
@@ -395,6 +398,7 @@ Texte kannst du mit der Maus markieren und mit Strg+C kopieren. In Listen, auf K
 
 - Das Fenster bleibt leer oder das Programm startet nicht: Schick `start.log`, `fehler.log` und, falls vorhanden, `haenger.dmp` aus `%APPDATA%\PhonoCrate`. Die Dateien bleiben auf deinem PC, bis du sie verschickst.
 - CD wird nicht erkannt: auf **CD einlesen** klicken und unter Einstellungen, Laufwerk, das Feld „Laufwerk“ prüfen.
+- Zwei Laufwerke stören sich oder sind langsam: **Laufwerke testen** unter Einstellungen, Laufwerk, liest erst einzeln, dann gleichzeitig, und sagt dir, was sich bei dir lohnt. Gespeichert wird nichts. Den Bericht kannst du kopieren.
 
 ## Selbst bauen
 

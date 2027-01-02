@@ -21,8 +21,22 @@ public abstract class Beobachtbar : INotifyPropertyChanged
     }
 }
 
-public sealed record TitelZeile(string Name, string Dauer, string Kapitel, string Sprachen, bool WirdGesichert)
+public sealed class TitelZeile(int nummer, string name, string dauer, string kapitel, string sprachen, bool vorgabe) : Beobachtbar
 {
+    private bool _wirdGesichert = vorgabe;
+    private string _eigenerName = "";
+
+    public int Nummer => nummer;
+    public string Name => name;
+    public string Dauer => dauer;
+    public string Kapitel => kapitel;
+    public string Sprachen => sprachen;
+    /// <summary>So stünde der Haken ohne Zutun.</summary>
+    public bool Vorgabe { get; } = vorgabe;
+    public bool WirdGesichert { get => _wirdGesichert; set { if (Setze(ref _wirdGesichert, value)) Melde(nameof(Deckkraft)); } }
+    /// <summary>Name der Filmdatei. Leer heißt: nach dem Muster aus den Einstellungen.</summary>
+    public string EigenerName { get => _eigenerName; set => Setze(ref _eigenerName, value ?? ""); }
+    public string NameFuer => T($"Dateiname für {name}");
     public double Deckkraft => WirdGesichert ? 1 : 0.55;
 }
 
@@ -76,6 +90,17 @@ public sealed class DvdModell : Beobachtbar
     public string? Stoerung { get => _stoerung; private set { if (Setze(ref _stoerung, value)) Melde(nameof(HatStoerung)); } }
     public bool HatStoerung => Stoerung != null;
     public bool HatTitel => Titel.Count > 0;
+    private static bool IstFilm(Format f) => f is Format.Mp4 or Format.Mkv;
+    /// <summary>Die Haken gelten nur, wenn Filmdateien entstehen.</summary>
+    public bool KannWaehlen => HatTitel && Bereit && _einstellungen.FormateVideoDvd.Any(IstFilm);
+    public bool HatGanzes => HatTitel && _einstellungen.FormateVideoDvd.Any(f => !IstFilm(f));
+    public void WaehleTitel(bool alle) { foreach (var t in Titel) t.WirdGesichert = alle; }
+
+    /// <summary>Was von der Vorgabe abweicht, gilt als eigene Auswahl. Null heißt: wie vorgegeben.</summary>
+    private IReadOnlyDictionary<int, string>? Auswahl() => !HatTitel || Titel.All(t => t.WirdGesichert == t.Vorgabe && t.EigenerName.Trim() == "") ? null
+        : Titel.Where(t => t.WirdGesichert).ToDictionary(t => t.Nummer, t => t.EigenerName.Trim());
+
+    private void MeldeTitel() { foreach (var name in new[] { nameof(HatTitel), nameof(KannWaehlen), nameof(HatGanzes) }) Melde(name); }
     public bool HatErgebnisse => Ergebnisse.Count > 0;
     public bool Bereit => !Laeuft;
     public bool KannInstallieren => !_wirdInstalliert;
@@ -98,8 +123,13 @@ public sealed class DvdModell : Beobachtbar
     public bool Laeuft
     {
         get => _laeuft;
-        private set { if (Setze(ref _laeuft, value)) { Melde(nameof(Bereit)); Melde(nameof(LaufwerkFrei)); } }
+        private set { if (Setze(ref _laeuft, value)) { Melde(nameof(Bereit)); Melde(nameof(LaufwerkFrei)); Melde(nameof(KannAbbrechen)); Melde(nameof(KannWaehlen)); } }
     }
+
+    private bool _liest;
+    /// <summary>Eine Disc wird eingelesen, und das dauert schon etwas.</summary>
+    private bool Liest { set { if (Setze(ref _liest, value)) Melde(nameof(KannAbbrechen)); } }
+    public bool KannAbbrechen => Laeuft || _liest;
 
     /// <summary>Der Schalter auf der Startseite wirkt sofort und wird gleich gespeichert.</summary>
     public bool Automatik
@@ -129,6 +159,11 @@ public sealed class DvdModell : Beobachtbar
     public void JetztSichern()
     {
         if (Pausiert()) Stoerung = PauseText;
+        else if (Auswahl() is { } wahl)
+        {
+            if (wahl.Count == 0 && _einstellungen.FormateVideoDvd.All(IstFilm)) Stoerung = T("Wähle mindestens einen Titel aus.");
+            else Beauftrage(_eingelegt, wahl);
+        }
         else Beauftrage(_eingelegt);
     }
     private static string PauseText => T("Das Laufwerk wird gerade für CDs gebraucht.");
@@ -177,6 +212,79 @@ public sealed class DvdModell : Beobachtbar
         _wecker.Set();
     }
 
+    // ---- Laufwerke, die nicht antworten ----
+
+    /// <summary>Schreibt ins Fehlerprotokoll des Programms.</summary>
+    public Action<string> Notiere { get; init; } = _ => { };
+    /// <summary>Hier läuft noch ein Zugriff, auf den niemand mehr wartet.</summary>
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, Task> _haengt = new(StringComparer.OrdinalIgnoreCase);
+    private volatile bool _leseAbbruch;
+    /// <summary>Die Überschrift gehört einem Laufwerk, das auf sich warten ließ.</summary>
+    private bool _verdraengt;
+
+    /// <summary>Antwortet dieses Laufwerk gerade nicht? Andere Teile des Programms lassen es dann in Ruhe.</summary>
+    public bool Haengt(string name)
+    {
+        var treffer = _haengt.FirstOrDefault(h => h.Key.TrimEnd(':', '\\').Equals(name.TrimEnd(':', '\\'), StringComparison.OrdinalIgnoreCase));
+        if (treffer.Value == null) return false;
+        if (!treffer.Value.IsCompleted) return true;
+        _haengt.TryRemove(treffer);
+        return false;
+    }
+
+    private string? Kennung(ILaufwerk laufwerk) => Warte(laufwerk, new(), _ => laufwerk.MediumKennung(), _eingelegt == null);
+
+    /// <summary>Fragt das Laufwerk in einem eigenen Faden. So bleibt alles andere bedienbar, auch wenn es nie antwortet.</summary>
+    private W Warte<W>(ILaufwerk laufwerk, Lesevorgang vorgang, Func<Lesevorgang, W> frage, bool zeigt = true)
+    {
+        var aufgabe = Task.Factory.StartNew(() => frage(vorgang), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+        var grenze = TimeSpan.FromSeconds(_einstellungen.EinlesenSekunden);
+        var (gezeigt, lange, gestoert) = (false, false, false);
+        _leseAbbruch = false;
+        try
+        {
+            while (Task.WaitAny([aufgabe], 50) < 0)
+            {
+                if (!gezeigt && vorgang.Dauer.TotalSeconds > 1) { gezeigt = true; Zeige(() => Liest = true); }
+                if (!lange && vorgang.Dauer.TotalSeconds > 10)
+                {
+                    lange = true;
+                    if (!zeigt) continue;
+                    (_zuletzt, _verdraengt) = (laufwerk, true);
+                    Zeige(() => (Ueberschrift, Untertitel) = (T("Disc wird gelesen …"), T($"{laufwerk.Name}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.")));
+                }
+                lock (_sperre)
+                {
+                    gestoert = _leseAbbruch || _auswerfen || _neuLesen || _auftrag != null || _ende.IsCancellationRequested;
+                    // Nach der ISO-Datei ist die Disc wieder dran.
+                    if (_auftrag != null) _neuLesen = true;
+                }
+                // Liest es zwar, kommt aber trotzdem nie ans Ziel, ist irgendwann auch Schluss.
+                if (!gestoert && vorgang.Stille < grenze && vorgang.Dauer < 5 * grenze) continue;
+                var stand = vorgang.Stand;
+                vorgang.Abbrechen();
+                if (Task.WaitAny([aufgabe], 1000) < 0) _haengt[laufwerk.Name] = aufgabe;
+                _ = aufgabe.ContinueWith(t => _ = t.Exception, TaskScheduler.Default);
+                Notiere($"{laufwerk.Name} {(gestoert ? "Einlesen abgebrochen" : "Zeitgrenze beim Einlesen")}. {stand}{(Haengt(laufwerk.Name) ? ". Das Laufwerk antwortet weiter nicht." : "")}");
+                if (gestoert) throw new OperationCanceledException();
+                throw new SicherungsFehler(T($"Die Disc in {laufwerk.Name} ließ sich in {vorgang.Dauer.TotalSeconds:0} Sekunden nicht einlesen. Vielleicht ist sie verschmutzt, beschädigt oder kopiergeschützt. Wirf sie aus, wisch sie ab und versuch es noch einmal.")
+                    + (_laufwerke(_einstellungen).Skip(1).Any() ? " " + T("Hilft das nicht, probier die Disc im anderen Laufwerk.") : ""));
+            }
+            if (lange) Notiere($"{laufwerk.Name} Einlesen dauerte lange. {vorgang.Stand}");
+            return aufgabe.GetAwaiter().GetResult();
+        }
+        finally { if (gezeigt) Zeige(() => Liest = false); }
+    }
+
+    private void WirfAus(ILaufwerk laufwerk)
+    {
+        var aufgabe = Task.Factory.StartNew(laufwerk.Auswerfen, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+        if (Task.WaitAny([aufgabe], 20_000) == 0) { aufgabe.GetAwaiter().GetResult(); return; }
+        _ = aufgabe.ContinueWith(t => _ = t.Exception, TaskScheduler.Default);
+        Notiere($"{laufwerk.Name} Auswerfen: keine Antwort in 20 s");
+        throw new IOException(T("Das Laufwerk antwortet nicht. Drück die Taste am Laufwerk. Hilft das nicht, starte den PC neu."));
+    }
+
     /// <summary>Im Hintergrundfaden, denn ein Laufwerk kann auf sich warten lassen.</summary>
     private void FuehreAus(Waechter waechter)
     {
@@ -185,8 +293,9 @@ public sealed class DvdModell : Beobachtbar
         if (!auswerfen && !neuLesen) return;
         try
         {
-            if (neuLesen) { waechter.Vergessen(); _eingelegt = null; }
-            else if ((_eingelegt ?? _zuletzt ?? _laufwerke(_einstellungen).FirstOrDefault()) is { } laufwerk) laufwerk.Auswerfen();
+            if (neuLesen && _laufwerke(_einstellungen).FirstOrDefault(l => Haengt(l.Name)) is { } stumm) Zeige(() => Stoerung = T($"Das Laufwerk {stumm.Name} antwortet noch nicht. Wirf die Disc aus oder warte einen Moment."));
+            else if (neuLesen) { waechter.Vergessen(); _eingelegt = null; }
+            else if ((_eingelegt ?? _zuletzt ?? _laufwerke(_einstellungen).FirstOrDefault()) is { } laufwerk) WirfAus(laufwerk);
             else Zeige(() => Stoerung = T("Kein DVD-Laufwerk gefunden"));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or SicherungsFehler) { Zeige(() => Stoerung = T($"Auswerfen hat nicht geklappt: {e.Message}")); }
@@ -197,15 +306,18 @@ public sealed class DvdModell : Beobachtbar
     public void MeldeProblem(string text) { if (text != "") Stoerung = text; }
     public void StoerungSchliessen() => Stoerung = null;
 
-    private void Beauftrage(ILaufwerk? laufwerk)
+    private IReadOnlyDictionary<int, string>? _wahl;
+
+    private void Beauftrage(ILaufwerk? laufwerk, IReadOnlyDictionary<int, string>? wahl = null)
     {
         if (Laeuft || laufwerk == null) return;
-        lock (_sperre) _auftrag = laufwerk;
+        lock (_sperre) (_auftrag, _wahl) = (laufwerk, wahl);
         _wecker.Set();
     }
 
     public void Abbrechen()
     {
+        _leseAbbruch = true;
         lock (_sperre) _abbruch?.Cancel();
         if (Laeuft) Schritt = T("Wird abgebrochen …");
     }
@@ -252,6 +364,7 @@ public sealed class DvdModell : Beobachtbar
         _einstellungen = neu.Kopie();
         Melde(nameof(Automatik));
         Melde(nameof(Zielordner));
+        MeldeTitel();
         PruefeFfmpeg();
         _wecker.Set();
         return null;
@@ -270,15 +383,16 @@ public sealed class DvdModell : Beobachtbar
 
     private void Arbeite()
     {
-        var waechter = new Waechter(() => _laufwerke(_einstellungen), BeiNeuerDisc, t => Zeige(() => Stoerung = t));
+        var waechter = new Waechter(() => _laufwerke(_einstellungen).Where(l => !Haengt(l.Name)), BeiNeuerDisc, t => Zeige(() => Stoerung = t), Kennung);
         var war = "";
         while (!_ende.IsCancellationRequested)
         {
             ILaufwerk? auftrag;
-            lock (_sperre) (auftrag, _auftrag) = (_auftrag, null);
+            IReadOnlyDictionary<int, string>? wahl;
+            lock (_sperre) (auftrag, wahl, _auftrag) = (_auftrag, _wahl, null);
             try
             {
-                if (auftrag != null) Sichere(auftrag);
+                if (auftrag != null) Sichere(auftrag, wahl);
                 FuehreAus(waechter);
                 if (Pausiert())
                 {
@@ -291,15 +405,17 @@ public sealed class DvdModell : Beobachtbar
                     continue;
                 }
                 waechter.Runde(_ende.Token);
-                if (_eingelegt is { } weg && weg.MediumKennung() == null) { Zeige(() => DiscEntnommen?.Invoke(weg.Name)); _eingelegt = null; war = ""; }
+                if (_eingelegt is { } weg && !Haengt(weg.Name) && Kennung(weg) == null) { Zeige(() => DiscEntnommen?.Invoke(weg.Name)); _eingelegt = null; war = ""; }
                 if (_eingelegt == null)
                 {
+                    if (_verdraengt) (_verdraengt, war) = (false, "");
                     var namen = string.Join(", ", _laufwerke(_einstellungen).Select(l => l.Name));
                     if (namen != war || war == "") ZeigeLeer(namen);
                     war = namen;
                 }
                 else war = "";
             }
+            catch (OperationCanceledException) { }
             catch (Exception e)
             {
                 // Der Faden muss weiterlaufen, sonst würde keine DVD mehr erkannt.
@@ -312,7 +428,7 @@ public sealed class DvdModell : Beobachtbar
     private void ZeigeLeer(string namen) => Zeige(() =>
     {
         Titel.Clear();
-        Melde(nameof(HatTitel));
+        MeldeTitel();
         KannSichern = false;
         Ueberschrift = namen == "" ? T("Kein DVD-Laufwerk gefunden") : T("Leg eine DVD ein");
         Untertitel = namen == "" ? T("Schließ ein Laufwerk an oder sichere eine ISO-Datei.") : T($"Beobachtet: {namen}");
@@ -321,17 +437,25 @@ public sealed class DvdModell : Beobachtbar
     private void BeiNeuerDisc(ILaufwerk laufwerk)
     {
         _eingelegt = _zuletzt = laufwerk;
-        Zeige(() => { Ueberschrift = T("Disc wird gelesen …"); Untertitel = laufwerk.Name; KannSichern = false; Titel.Clear(); Melde(nameof(HatTitel)); });
+        Zeige(() => { Ueberschrift = T("Disc wird gelesen …"); Untertitel = laufwerk.Name; KannSichern = false; Titel.Clear(); MeldeTitel(); });
         DiscAuskunft a;
-        try { a = DiscAuskunft.Lesen(laufwerk); }
-        catch (Exception e) when (e is SicherungsFehler or IOException or UnauthorizedAccessException)
+        var vorgang = new Lesevorgang();
+        try { a = Warte(laufwerk, vorgang, v => DiscAuskunft.Lesen(laufwerk, v)); }
+        catch (OperationCanceledException)
         {
+            Zeige(() => { Ueberschrift = T("Einlesen abgebrochen"); Untertitel = T("„DVD einlesen“ startet einen neuen Versuch."); });
+            return;
+        }
+        // Was auch immer es ist: Die Überschrift darf nicht bei „Disc wird gelesen“ stehen bleiben.
+        catch (Exception e)
+        {
+            Notiere($"{laufwerk.Name} Disc nicht lesbar: {e.Message} ({e.GetType().Name}). {vorgang.Stand}");
             Zeige(() => { Ueberschrift = T("Disc nicht lesbar"); Untertitel = e.Message; DiscGelesen?.Invoke(laufwerk.Name, e.Message); });
             return;
         }
         var dvd = a.Art == MedienArt.Dvd;
         Zeige(() => ZeigeDisc(laufwerk, a));
-        if (dvd && _einstellungen.AutomatischSichern && !_ende.IsCancellationRequested) Sichere(laufwerk);
+        if (dvd && _einstellungen.AutomatischSichern && !_ende.IsCancellationRequested) Sichere(laufwerk, vonSelbst: true);
     }
 
     private void ZeigeDisc(ILaufwerk laufwerk, DiscAuskunft a)
@@ -354,12 +478,12 @@ public sealed class DvdModell : Beobachtbar
         var grenze = Math.Min(_einstellungen.FilmMindestlaengeSekunden, a.Titel.Select(t => t.Dauer.TotalSeconds).DefaultIfEmpty().Max());
         foreach (var t in a.Titel)
             // D2 statt 00, damit der DVD-Titel anders übersetzt werden kann als ein CD-Titel.
-            Titel.Add(new(T($"Titel {t.Nummer:D2}"), $"{t.Dauer:h\\:mm\\:ss}", t.Kapitel.Count == 1 ? T("1 Kapitel") : T($"{t.Kapitel.Count} Kapitel"),
+            Titel.Add(new(t.Nummer, T($"Titel {t.Nummer:D2}"), $"{t.Dauer:h\\:mm\\:ss}", t.Kapitel.Count == 1 ? T("1 Kapitel") : T($"{t.Kapitel.Count} Kapitel"),
                 string.Join(", ", t.Tonspuren.Select(s => s.Sprache ?? "?").Distinct()), !filme || t.Dauer.TotalSeconds >= grenze));
-        Melde(nameof(HatTitel));
+        MeldeTitel();
     }
 
-    private void Sichere(ILaufwerk laufwerk)
+    private void Sichere(ILaufwerk laufwerk, IReadOnlyDictionary<int, string>? wahl = null, bool vonSelbst = false)
     {
         using var abbruch = CancellationTokenSource.CreateLinkedTokenSource(_ende.Token);
         lock (_sperre) _abbruch = abbruch;
@@ -367,7 +491,7 @@ public sealed class DvdModell : Beobachtbar
         Zeige(() => { Laeuft = true; Prozent = 0; Schritt = T("Vorbereiten"); Restzeit = ""; });
         try
         {
-            var ergebnis = new Sicherer(_einstellungen, new Melder(this)) { Fragen = StelleFrage }.Sichern(laufwerk, abbruch.Token);
+            var ergebnis = new Sicherer(_einstellungen, new Melder(this)) { Fragen = StelleFrage, Auswahl = wahl, VonSelbst = vonSelbst }.Sichern(laufwerk, abbruch.Token);
             Zeige(() => Eintragen(laufwerk, ergebnis));
             string[] zeilen = [$"{laufwerk.Name}: {ergebnis.Status}: {ergebnis.Meldung}", .. ergebnis.Hinweise.Select(h => T("  Hinweis: ") + h), .. ergebnis.Pfade.Select(p => "  " + p)];
             if (Protokoll.Schreiben(_einstellungen, zeilen) is { } fehler) Zeige(() => Stoerung = fehler);

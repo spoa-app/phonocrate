@@ -54,6 +54,8 @@
           <Grid d:Help.Text="{d:T 'Mehr klingt besser und braucht mehr Platz. 320 ist das Höchste, 192 reicht für unterwegs.'}" Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'Fest: kBit pro Sekunde'}" Classes="label" /><ComboBox x:Name="Bitrate" /></Grid>
           <Grid d:Help.Text="{d:T 'Überspringen lässt die alte Datei stehen, Überschreiben ersetzt sie. Mit Nummer bleiben beide.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Datei schon vorhanden'}" Classes="label" />
             <ComboBox x:Name="Existing"><ComboBoxItem Content="{d:T 'Überspringen'}" /><ComboBoxItem Content="{d:T 'Überschreiben'}" /><ComboBoxItem Content="{d:T 'Neue Datei mit Nummer'}" /></ComboBox></Grid>
+          <Grid d:Help.Text="{d:T 'Manche Musik-CDs enthalten auch Videos. Das Original ist die Datei von der CD. MP4 läuft auf fast jedem Gerät und braucht ffmpeg, siehe „Updates“.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Musikvideos auf CDs speichern'}" Classes="label" />
+            <ComboBox x:Name="VideoBox"><ComboBoxItem Content="{d:T 'Nein'}" /><ComboBoxItem Content="{d:T 'Nur das Original'}" /><ComboBoxItem Content="{d:T 'Nur als MP4'}" /><ComboBoxItem Content="{d:T 'Original und MP4'}" /></ComboBox></Grid>
           <CheckBox d:Help.Text="{d:T 'Eine kleine Liste im Albumordner. Damit spielen viele Player das ganze Album in der richtigen Reihenfolge.'}" Content="{d:T 'Playlist (M3U8) anlegen'}" IsChecked="{Binding WritePlaylist}" />
           <CheckBox d:Help.Text="{d:T 'Eine Textdatei mit dem Ergebnis je Titel, zum Beispiel ob es Lesefehler gab.'}" Content="{d:T 'Protokoll im Albumordner anlegen'}" IsChecked="{Binding WriteLog}" />
         </StackPanel></ScrollViewer>
@@ -159,11 +161,13 @@
           <CheckBox d:Help.Text="{d:T 'Manche CDs haben dort Musik, die kein Player anzeigt. Sie wird Titel 0. Nicht jedes Laufwerk kann das lesen.'}" Content="{d:T 'Versteckte Titel vor dem ersten Lied suchen'}" IsChecked="{Binding FindHiddenTrack}" />
           <CheckBox d:Help.Text="{d:T 'Einige ältere CDs haben angehobene Höhen, die nur CD-Player wieder absenken. Am PC klängen sie zu schrill.'}" Content="{d:T 'Zu helle alte CDs korrigieren (Pre-Emphasis)'}" IsChecked="{Binding CorrectEmphasis}" />
           <CheckBox d:Help.Text="{d:T 'Stimmt das Ergebnis mit dem anderer Leute überein, ist die Kopie so gut wie sicher fehlerfrei.'}" Content="{d:T 'Prüfsummen mit den Kopien anderer vergleichen (CUETools-Datenbank)'}" IsChecked="{Binding CompareChecksums}" />
+          <CheckBox d:Help.Text="{d:T 'Deckt Fehler beim Schreiben auf, etwa durch Arbeitsspeicher oder Festplatte. Dauert je Titel nur einen Moment.'}" Content="{d:T 'Fertige FLAC-Dateien zurücklesen und vergleichen'}" IsChecked="{Binding VerifyFiles}" />
           <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding CompareChecksums}"><TextBlock Text="{d:T 'Prüfsummen-Server'}" Classes="label" /><TextBox Text="{Binding ChecksumServer}" /></Grid>
           <CheckBox Content="{d:T 'Danach auswerfen'}" IsChecked="{Binding EjectWhenDone}" />
           <CheckBox Content="{d:T 'Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird'}" IsChecked="{Binding KeepLastDisc}" />
           <CheckBox Content="{d:T 'Ton bei Rückfragen und am Ende'}" IsChecked="{Binding PlaySound}" />
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Laufwerk, leer für alle'}" Classes="label" /><TextBox Text="{Binding Drive}" PlaceholderText="D:" /></Grid>
+          <Button x:Name="DriveTestButton" d:Help.Text="{d:T 'Zeigt, ob dein PC aus zwei Laufwerken gleichzeitig schneller liest als nacheinander und ob sie sich dabei stören.'}" Content="{d:T 'Laufwerke testen …'}" Click="TestDrives" />
           <Grid d:Help.Text="{d:T 'Sicher dauert länger, findet aber Lesefehler, die du sonst erst beim Hören bemerkst.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Lesemodus'}" Classes="label" />
             <ComboBox x:Name="Mode"><ComboBoxItem Content="{d:T 'Schnell (einmal lesen)'}" /><ComboBoxItem Content="{d:T 'Sicher (zweimal lesen und vergleichen)'}" /></ComboBox></Grid>
           <Grid d:Help.Text="{d:T 'So oft liest das Laufwerk eine schwierige Stelle erneut. Mehr hilft bei Kratzern, dauert aber länger.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Versuche bei Lesefehlern'}" Classes="label" /><NumericUpDown Value="{Binding ReadRetries}" Minimum="1" Maximum="100" /></Grid>

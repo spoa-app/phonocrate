@@ -850,6 +850,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
                     // Unsichere Titel stehen damit auch am neuen Ort auf der Liste zum Nacharbeiten.
                     result.Tracks = result.Tracks.Select(t => record.Tracks.Any(x => x.Number == t.Track && x.Unsure) ? t with { State = TrackState.Suspicious } : t).ToList();
                 }
+                if (a.RecordPath != null && folder == result.Folders[0]) moved.AddRange(DiscVideos.CopyAll(a.RecordPath, record, folder, ct));
                 record.Save(path);
                 if (cover != null && settings.SaveCoverFile)
                     foreach (var file in settings.CoverFileNames.Select(n => Path.Combine(folder, n + cover.Extension)).Where(f => !File.Exists(f))) File.WriteAllBytes(file, cover.Data);

@@ -1,4 +1,4 @@
-# PhonoCrate 0.55.0
+# PhonoCrate 0.56.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -44,6 +44,7 @@ La demostración guarda archivos reales en la carpeta de los CD extraídos y usa
 - **Protección anticopia:** a partir del año 2000 hubo CD con un índice falso a propósito. El programa avisa y no los lee. Si un CD o DVD no se puede leer, se abre una ventana con el motivo y el botón **Expulsar**. No detiene nada ni quita el teclado a otros programas. Se desactiva en los ajustes, en la pestaña de la unidad.
 - **Pistas ocultas:** Algunos CD tienen antes de la primera canción música que ningún reproductor muestra. El programa la busca y la guarda como pista 0. No todas las unidades pueden leer esa parte. Si desmarcas la pista, después no cuenta como ausente.
 - **CD antiguos con preénfasis:** Algunos CD, sobre todo de los años ochenta, tienen agudos realzados que solo los reproductores de CD vuelven a bajar. El programa lo detecta y lo corrige al guardar. Antes se comparan los datos sin cambios.
+- **Videoclips:** algunos CD de música contienen también vídeos. El programa los guarda junto a la música, como original, como MP4 o ambos. Antes puedes cambiar el nombre, y en la colección puedes ver el vídeo. Se elige en los ajustes, en la pestaña de salida. MP4 necesita ffmpeg.
 
 En Ajustes, Unidad, puedes desactivar el guardado automático. Allí también puedes elegir que los CD desconocidos se guarden sin preguntar, para etiquetarlos más tarde.
 
@@ -196,7 +197,9 @@ Si las carpetas son distintas, en la ventana **Colección** aparece un botón pa
 La pestaña **DVD** convierte las películas en DVD en archivos MP4 y los DVD de datos en archivos ISO. Al insertar un DVD, el programa cambia a esa pestaña y empieza si «Los DVD nuevos se guardan enseguida» está activado. La carpeta de destino, los formatos y la calidad están allí en **Ajustes**.
 
 - El programa detecta los DVD protegidos contra copia y avisa. No los guarda, tampoco como ISO o carpeta, porque tendría que eludir la protección.
+- Antes de guardar eliges con las casillas qué títulos se convierten en MP4 o MKV y, si quieres, les das nombres de archivo propios. Los títulos cortos están desmarcados al principio. El ISO y la carpeta contienen siempre el DVD completo. El guardado automático usa la selección inicial.
 - **Leer DVD** vuelve a empezar con el DVD insertado, **Expulsar** abre la bandeja.
+- Si la unidad no responde al leer, puedes **Cancelar** o **Expulsar** en cualquier momento. Si no llega nada del disco durante 60 segundos, el programa se detiene solo y dice el motivo. El tiempo se cambia en los ajustes de DVD, en la parte avanzada.
 - Si la carpeta ya existe o el DVD ya está guardado, decide el ajuste. Con **Preguntar**, el programa espera tu respuesta. A los ajustes de DVD también llegas con la rueda dentada.
 - Mientras se lee un CD o el modo en serie está activo, la detección de DVD se detiene. Al revés, los CD esperan mientras se guarda un DVD.
 - Para MP4 hace falta ffmpeg, ver más abajo.
@@ -377,7 +380,7 @@ Después de leer, el programa compara cada pista con las sumas de verificación 
 - **Guardada, pero dudosa:** el resto del CD coincide con otras copias, esta pista no. Limpia el CD e insértalo de nuevo, entonces solo se vuelve a leer esta pista. Fuera del modo en serie no se expulsa solo.
 - **No confirmada:** la base de datos no conoce esta edición. Esto no indica un error.
 
-Las sumas de verificación de tu copia están en `cd-info.json` y en el registro. Para comprobar sin CD álbumes ya guardados: **Reetiquetar**, elige la carpeta del álbum, **Verificar copia**. Solo funciona con archivos FLAC. Si una pista difiere, el álbum va a la lista **Por completar**.
+Las sumas de verificación de tu copia están en `cd-info.json` y en el registro. Para comprobar sin CD álbumes ya guardados: **Reetiquetar**, elige la carpeta del álbum, **Verificar copia**. Solo funciona con archivos FLAC. Si una pista difiere, el álbum va a la lista **Por completar**. Además, el programa relee cada archivo FLAC terminado y lo compara con lo que llegó del CD. Mientras lee, el PC no entra solo en suspensión.
 
 AccurateRip no está incluido, porque exige un permiso de sus responsables.
 
@@ -395,6 +398,7 @@ Puedes seleccionar los textos con el ratón y copiarlos con Ctrl+C. En listas, b
 
 - La ventana se queda vacía o el programa no se inicia: envía `start.log`, `fehler.log` y, si existe, `haenger.dmp` desde `%APPDATA%\PhonoCrate`. Los archivos permanecen en tu PC hasta que los envíes.
 - No se reconoce un CD: haz clic en **Leer CD** y comprueba el campo «Unidad» en Ajustes, Unidad.
+- Dos unidades se estorban o van lentas: **Probar unidades** en los ajustes, en la pestaña de la unidad, lee primero por separado y luego a la vez, y te dice qué te conviene. No se guarda nada. Puedes copiar el informe.
 
 ## Compilarlo por tu cuenta
 

@@ -35,6 +35,9 @@ public interface IDiscQuelle : IDisposable
 
     /// <summary>Füllt den Puffer vollständig. Position und Länge sind Vielfache von 2048. Wirft IOException bei Lesefehlern.</summary>
     void Lesen(long position, Span<byte> puffer);
+
+    /// <summary>Nimmt einen hängenden Lesezugriff zurück, soweit das geht. Darf aus jedem Faden kommen.</summary>
+    void LesenAbbrechen() { }
 }
 
 public static class Sektor

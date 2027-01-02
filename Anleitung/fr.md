@@ -1,4 +1,4 @@
-# PhonoCrate 0.55.0
+# PhonoCrate 0.56.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -44,6 +44,7 @@ La démo enregistre de vrais fichiers dans le dossier des CD extraits et utilise
 - **Protection contre la copie :** à partir de l'an 2000, il y a eu des CD dont la table des matières est volontairement fausse. Le programme les signale et ne les lit pas. Si un CD ou un DVD est illisible, une fenêtre s’ouvre avec la raison et le bouton **Éjecter**. Elle n’arrête rien et ne prend pas le clavier aux autres programmes. Tu la désactives dans les réglages, onglet du lecteur.
 - **Titres cachés :** certains CD ont, avant la première chanson, de la musique qu'aucun lecteur n'affiche. Le programme la cherche et l'enregistre comme titre 0. Tous les lecteurs ne savent pas lire cet endroit. Si tu décoches ce titre, il ne sera pas compté comme manquant.
 - **Vieux CD avec préaccentuation :** certains CD, surtout des années quatre-vingt, ont des aigus renforcés que seules les platines CD rabaissent. Le programme le détecte et le corrige à l'enregistrement. La comparaison se fait avant, avec les données inchangées.
+- **Clips :** certains CD de musique contiennent aussi des vidéos. Le programme les enregistre à côté de la musique, en version originale, en MP4 ou les deux. Tu peux d’abord changer le nom, et la collection permet de regarder la vidéo. Cela se règle dans les réglages, onglet de sortie. MP4 a besoin de ffmpeg.
 
 Dans Réglages, Lecteur, tu peux désactiver l'enregistrement automatique. Tu peux aussi y choisir d'enregistrer les CD inconnus sans question, pour les taguer plus tard.
 
@@ -196,7 +197,9 @@ Si les dossiers sont différents, un bouton pour **ajouter les CD extraits** app
 L'onglet **DVD** transforme les films en DVD en fichiers MP4 et les DVD de données en fichiers ISO. À l'insertion d'un DVD, le programme passe sur cet onglet et démarre si « Les nouveaux DVD sont sauvegardés aussitôt » est activé. Le dossier cible, les formats et la qualité s'y trouvent sous **Réglages**.
 
 - Le programme détecte les DVD protégés contre la copie et les signale. Il ne les sauvegarde pas, même en ISO ou en dossier, car il devrait contourner la protection.
+- Avant la sauvegarde, tu choisis avec les cases quels titres deviennent des MP4 ou MKV, et tu peux leur donner tes propres noms de fichier. Les titres courts sont d’abord décochés. L’ISO et le dossier contiennent toujours tout le DVD. La sauvegarde automatique suit le choix par défaut.
 - **Lire le DVD** relance le DVD inséré, **Éjecter** ouvre le tiroir.
+- Si le lecteur ne répond pas pendant la lecture, tu peux à tout moment **Annuler** ou **Éjecter**. Si rien ne vient du disque pendant 60 secondes, le programme s’arrête tout seul et donne la raison. Cette durée se règle dans les réglages des DVD, dans la partie avancée.
 - Si le dossier existe déjà ou si le DVD est déjà sauvegardé, c'est le réglage qui décide. Avec **Demander**, le programme attend ta réponse. Les réglages DVD s'ouvrent aussi par la roue dentée.
 - Pendant la lecture d'un CD ou en mode série, la détection des DVD est en pause. À l'inverse, les CD sont en pause pendant la sauvegarde d'un DVD.
 - Le MP4 nécessite ffmpeg, voir plus bas.
@@ -377,7 +380,7 @@ Après la lecture, le programme compare chaque titre aux sommes de contrôle d'a
 - **Enregistré, mais incertain :** le reste du CD correspond à d'autres copies, pas ce titre. Nettoie le CD et insère-le de nouveau, seul ce titre sera relu. Hors du mode série, il n'est pas éjecté de lui-même.
 - **Non confirmé :** la base de données ne connaît pas ce pressage. Cela n'indique pas une erreur.
 
-Les sommes de contrôle de ta copie se trouvent dans `cd-info.json` et dans le journal. Pour vérifier sans CD des albums déjà enregistrés : **Retaguer**, choisis le dossier de l'album, **Vérifier la copie**. Cela ne marche qu'avec des fichiers FLAC. Si un titre diffère, l'album va dans la liste **À compléter**.
+Les sommes de contrôle de ta copie se trouvent dans `cd-info.json` et dans le journal. Pour vérifier sans CD des albums déjà enregistrés : **Retaguer**, choisis le dossier de l'album, **Vérifier la copie**. Cela ne marche qu'avec des fichiers FLAC. Si un titre diffère, l'album va dans la liste **À compléter**. Le programme relit aussi chaque fichier FLAC terminé et le compare à ce qui vient du CD. Pendant la lecture, le PC ne se met pas en veille tout seul.
 
 AccurateRip n'est pas intégré, car il exige une autorisation de ses exploitants.
 
@@ -395,6 +398,7 @@ Tu peux sélectionner les textes à la souris et les copier avec Ctrl+C. Dans le
 
 - La fenêtre reste vide ou le programme ne démarre pas : envoie `start.log`, `fehler.log` et, s'il existe, `haenger.dmp` depuis `%APPDATA%\PhonoCrate`. Ces fichiers restent sur ton PC tant que tu ne les envoies pas.
 - Un CD n'est pas reconnu : clique sur **Lire le CD** et vérifie le champ « Lecteur » dans Réglages, Lecteur.
+- Deux lecteurs se gênent ou sont lents : **Tester les lecteurs** dans les réglages, onglet du lecteur, lit d’abord séparément, puis en même temps, et te dit ce qui vaut la peine chez toi. Rien n’est enregistré. Tu peux copier le rapport.
 
 ## Compiler soi-même
 

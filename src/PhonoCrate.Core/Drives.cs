@@ -16,17 +16,23 @@ public interface IDiscDrive
     bool? ReadEmphasis(int sector) => null;
     void SetSpeed(int factor);
     void Eject();
+    /// <summary>Modell und Anschluss. Null, wenn das Laufwerk nichts verrät.</summary>
+    DriveDetails? Details() => null;
+    /// <summary>Hier zeigt Windows die Dateien im Datenteil der CD. Null, wenn es so etwas nicht gibt.</summary>
+    string? DataFolder => null;
 }
 
 /// <summary>Zugriff auf ein echtes Laufwerk über die Windows-Schnittstelle. Braucht keine Administratorrechte.</summary>
 public sealed unsafe partial class WindowsDrive(string letter) : IDiscDrive, IDisposable
 {
-    private const uint CheckVerify2 = 0x2D0800, ReadTocCode = 0x24000, RawRead = 0x2403E, SetSpeedCode = 0x24060, EjectMedia = 0x2D4808;
+    private const uint CheckVerify2 = 0x2D0800, ReadTocCode = 0x24000, RawRead = 0x2403E, SetSpeedCode = 0x24060, EjectMedia = 0x2D4808, QueryProperty = 0x2D1400, ScsiAddress = 0x41018;
     private const uint GenericRead = 0x80000000;
     private SafeFileHandle? _reader;
 
     /// <summary>Zum Beispiel "D:".</summary>
     public string Name { get; } = letter.TrimEnd('\\');
+
+    public string DataFolder => Name + "\\";
 
     public static IEnumerable<IDiscDrive> FindAll() => !OperatingSystem.IsWindows() ? [] :
         DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.CDRom).Select(d => new WindowsDrive(d.Name));
@@ -100,6 +106,39 @@ public sealed unsafe partial class WindowsDrive(string letter) : IDiscDrive, IDi
         CloseReader();
         using var h = Open();
         Control(h, EjectMedia, null, 0, null, 0);
+    }
+
+    public DriveDetails? Details()
+    {
+        using var h = CreateFileW($@"\\.\{Name}", 0, 3, 0, 3, 0, 0);
+        if (h.IsInvalid) return null;
+        // Zwei Nullen fragen nach der Beschreibung des Geräts.
+        var query = stackalloc byte[12];
+        new Span<byte>(query, 12).Clear();
+        var buffer = stackalloc byte[1024];
+        if (!DeviceIoControl(h, QueryProperty, query, 12, buffer, 1024, out var size, 0)) return null;
+        var address = stackalloc byte[8];
+        var place = DeviceIoControl(h, ScsiAddress, null, 0, address, 8, out var got, 0) && got == 8 ? $"{address[4]}.{address[5]}" : "";
+        return ParseDetails(new ReadOnlySpan<byte>(buffer, (int)size), place);
+    }
+
+    /// <summary>Aufbau: ab Byte 12 die Stellen von Hersteller, Modell und Firmware, ab Byte 28 die Art des Anschlusses. Die Seriennummer bleibt außen vor.</summary>
+    /// <param name="place">Anschluss und Kanal. Zwei Laufwerke an derselben Stelle hängen bei IDE am selben Kabel.</param>
+    public static DriveDetails? ParseDetails(ReadOnlySpan<byte> data, string place)
+    {
+        if (data.Length < 32) return null;
+        var parts = new List<string>();
+        for (var i = 12; i <= 20; i += 4)
+        {
+            var at = BitConverter.ToInt32(data[i..]);
+            if (at <= 0 || at >= data.Length) continue;
+            var rest = data[at..];
+            var end = rest.IndexOf((byte)0);
+            if (System.Text.Encoding.ASCII.GetString(end < 0 ? rest : rest[..end]).Trim() is { Length: > 0 } part) parts.Add(part);
+        }
+        var bus = BitConverter.ToInt32(data[28..]);
+        var connection = bus switch { 1 => "SCSI", 2 or 3 => "IDE/ATAPI", 4 => "FireWire", 7 => "USB", 8 => "RAID", 11 => "SATA", _ => T("Anschluss unbekannt") };
+        return new(string.Join(' ', parts), connection, bus is 2 or 3 ? place : "");
     }
 
     public void Dispose() => CloseReader();
@@ -208,7 +247,11 @@ public sealed class DiscWatcher(Func<IEnumerable<IDiscDrive>> drives, Func<bool>
 {
     private readonly Dictionary<string, uint?> _known = [];
     private readonly Dictionary<string, Toc> _read = [];
+    private readonly Dictionary<string, Task<uint?>> _open = [];
+    private readonly HashSet<string> _late = [];
     private volatile bool _again, _fresh;
+    /// <summary>So lange wartet eine Runde höchstens auf ein Laufwerk.</summary>
+    public TimeSpan Patience { get; init; } = TimeSpan.FromSeconds(5);
 
     public event Action<IDiscDrive, Toc>? Inserted;
     public event Action<IDiscDrive>? Removed;
@@ -225,9 +268,13 @@ public sealed class DiscWatcher(Func<IEnumerable<IDiscDrive>> drives, Func<bool>
         if (_fresh) { _fresh = false; _read.Clear(); }
         foreach (var drive in drives())
         {
-            var state = drive.MediaState();
+            // Ein Laufwerk, das nicht antwortet, soll die anderen nicht aufhalten.
+            if (!_open.TryGetValue(drive.Name, out var ask)) _open[drive.Name] = ask = Task.Run(drive.MediaState);
+            if (Task.WaitAny([ask], Patience) < 0) { if (again) _late.Add(drive.Name); continue; }
+            _open.Remove(drive.Name);
+            var state = ask.GetAwaiter().GetResult();
             var before = _known.GetValueOrDefault(drive.Name);
-            if (state == before && !again) continue;
+            if (!_late.Remove(drive.Name) && state == before && !again) continue;
             _known[drive.Name] = state;
             if (before != null && state != before) Removed?.Invoke(drive);
             // Eine CD, die nur noch einmal gemeldet wird, stört niemanden, der gerade selbst von ihr liest.

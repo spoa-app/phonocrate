@@ -19,6 +19,8 @@ public sealed class Einstellungen
     /// <summary>In der Oberfläche: neue DVDs sofort sichern oder erst auf Knopfdruck.</summary>
     public bool AutomatischSichern { get; set; } = true;
     public double AbfrageSekunden { get; set; } = 2;
+    /// <summary>So lange darf beim Einlesen nichts mehr von der Disc kommen.</summary>
+    public double EinlesenSekunden { get; set; } = 60;
 
     public string Zielordner { get; set; } = OperatingSystem.IsWindows() ? @"%USERPROFILE%\Videos\DVD-Sicherungen" : "DVD-Sicherungen";
     public string Ordnermuster { get; set; } = "{label}";
@@ -126,6 +128,7 @@ public sealed class Einstellungen
     {
         static void Verlange(bool ok, string meldung) { if (!ok) throw new SicherungsFehler(T("Einstellungen: ") + meldung); }
         Verlange(AbfrageSekunden is >= 0.2 and <= 3600, T("AbfrageSekunden muss zwischen 0,2 und 3600 liegen."));
+        Verlange(EinlesenSekunden is >= 1 and <= 3600, T("EinlesenSekunden muss zwischen 1 und 3600 liegen."));
         Verlange(Zielordner.Trim() != "", T("Zielordner darf nicht leer sein."));
         Verlange(FormateVideoDvd.Count > 0 && FormateDatenDvd.Count > 0, T("Für Video- und Daten-DVDs muss je mindestens ein Format gewählt sein."));
         Verlange(!FormateDatenDvd.Any(f => f is Format.Mp4 or Format.Mkv), T("Mp4 und Mkv gibt es nur für Video-DVDs, nicht in FormateDatenDvd."));

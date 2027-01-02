@@ -26,10 +26,12 @@ public partial class MainWindow : Window
         _model.AttentionNeeded += () =>
         {
             ShowMain();
+            Sound(0x30);
+            // Wer gerade woanders tippt oder bei den DVDs ist, soll nicht plötzlich hier landen.
+            if (Tabs.SelectedItem != CdTab || FocusManager?.GetFocusedElement() is TextBox { IsEffectivelyVisible: true } busy && busy != ArtistBox) return;
             ArtistBox.Focus();
             // Getippt oder gescannt ersetzt das Neue, was dort steht.
             ArtistBox.SelectAll();
-            Sound(0x30);
         };
         _model.AttentionSound += () => Sound(0x30);
         _model.Finished += () => Sound(0x40);
@@ -37,9 +39,11 @@ public partial class MainWindow : Window
         {
             // Beide Reiter teilen sich die Laufwerke. Beim Lesen einer CD und im Stapelbetrieb hat die CD Vorrang.
             Pausiert = () => _model.NeedsDrive,
+            Notiere = ErrorLog.Write,
         };
         _model.DriveInUse = () => _dvd.Laeuft;
         _model.DvdDrive = () => _dvd.Sichert;
+        _model.IsStuck = _dvd.Haengt;
         _dvd.DvdErkannt += () => { DvdTab.IsVisible = true; Follow(DvdTab); ComeBack(); };
         _dvd.FrageGestellt += () => { ShowDvd(); DvdView.ZeigeSichern(); Sound(0x30); };
         _model.DiscFound += () => { Follow(CdTab); ComeBack(); };
@@ -362,7 +366,7 @@ public partial class MainWindow : Window
         // Zwei offene Fassungen würden sich gegenseitig überschreiben.
         if (_settings != null) { _settings.Activate(); return; }
         var owner = from ?? this;
-        var window = _settings = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea, _newVersion);
+        var window = _settings = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea, _newVersion) { OpenDriveTest = w => new DriveTestWindow(_model).ShowDialog(w) };
         Settings? changed;
         try { changed = await window.ShowDialog<Settings?>(owner); }
         finally { _settings = null; }
@@ -462,6 +466,8 @@ public partial class MainWindow : Window
     }
 
     private void HideUpdate(object? s, RoutedEventArgs e) => UpdateNote.IsVisible = false;
+
+    private async void SaveVideos(object? s, RoutedEventArgs e) => await _model.SaveVideosAsync();
 
     private async void OpenFolder(object? s, RoutedEventArgs e)
     {

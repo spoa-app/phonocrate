@@ -171,6 +171,96 @@ public sealed class OberflaechenTests : IDisposable
         return true;
     }, default);
 
+    /// <summary>Die Haken gelten für die Filmdateien, ein eigener Name wird zum Dateinamen.</summary>
+    [Fact]
+    public Task TitelAuswaehlenUndBenennen() => Sitzung.Dispatch(async () =>
+    {
+        Grundlage(e => (e.FormateVideoDvd, e.AutomatischSichern, e.Auswerfen) = ([Format.Mp4], false, Auswerfen.Nie));
+        var m = new DvdModell(Datei, _ => [new TestLaufwerk(Path.Combine(Beispiele, "Video-DVD.iso"))]);
+        var f = new TestFenster(m);
+        f.Show();
+        m.Starten();
+        await WarteAuf(() => m.Titel.Count == 2);
+        Assert.True(m.KannWaehlen && !m.HatGanzes);
+        Klick(Suche<Button>(f, b => b.Content as string == "Keinen auswählen"));
+        m.JetztSichern();
+        Assert.Equal("Wähle mindestens einen Titel aus.", m.Stoerung);
+        m.StoerungSchliessen();
+        // Nur der kurze Titel, mit eigenem Namen und Zeichen, die Windows nicht mag.
+        Dispatcher.UIThread.RunJobs();
+        Suche<CheckBox>(f, c => c.Content as string == "Titel 02").IsChecked = true;
+        Suche<TextBox>(f, t => t.DataContext == m.Titel[1]).Text = "Zugabe: live";
+        Foto(f, "10-titel");
+        m.JetztSichern();
+        await WarteAuf(() => m.Ergebnisse.Count == 1 && m.LaufwerkFrei);
+        Assert.True(m.Ergebnisse[0].Gut, m.Ergebnisse[0].Meldung);
+        var ziel = Path.Combine(_ordner, "ziel");
+        string[] Filme() => [.. Directory.EnumerateFiles(ziel, "*.mp4", SearchOption.AllDirectories).Select(p => Path.GetFileNameWithoutExtension(p)).Order()];
+        Assert.StartsWith("Zugabe", Assert.Single(Filme()));
+        Assert.DoesNotContain(':', Filme()[0]);
+        // Die Vorgabe ist eine andere Auswahl und gilt deshalb nicht als gesichert.
+        (m.Titel[0].WirdGesichert, m.Titel[1].WirdGesichert, m.Titel[1].EigenerName) = (true, false, "");
+        m.JetztSichern();
+        await WarteAuf(() => m.Ergebnisse.Count == 2 && m.LaufwerkFrei);
+        Assert.Equal("Gesichert", m.Ergebnisse[0].Zustand);
+        Assert.Equal(2, Filme().Length);
+        // Zweimal derselbe Name verschluckt keinen Film.
+        m.WaehleTitel(true);
+        m.Titel[0].EigenerName = m.Titel[1].EigenerName = "Gleich";
+        m.JetztSichern();
+        await WarteAuf(() => m.Ergebnisse.Count == 3 && m.LaufwerkFrei);
+        Assert.Equal(["Gleich", "Gleich - 02"], Filme().Where(n => n.StartsWith("Gleich")));
+        await m.Beenden();
+        return true;
+    }, default);
+
+    /// <summary>Ein Laufwerk, das beim Einlesen schweigt, hält weder das Fenster noch die anderen Laufwerke auf.</summary>
+    [Fact]
+    public Task HaengendesLaufwerk() => Sitzung.Dispatch(async () =>
+    {
+        Grundlage(e => (e.FormateDatenDvd, e.EinlesenSekunden, e.AutomatischSichern) = ([Format.Iso], 3, false));
+        var (stumm, gut) = (new TestLaufwerk(Path.Combine(Beispiele, "Video-DVD.iso")) { Buchstabe = "G:" }, new TestLaufwerk(null) { Buchstabe = "F:" });
+        stumm.Antwortet.Reset();
+        var (log, gemeldet) = (new System.Collections.Concurrent.ConcurrentQueue<string>(), new List<string?>());
+        var m = new DvdModell(Datei, _ => [stumm, gut]) { Notiere = log.Enqueue };
+        m.DiscGelesen += (_, grund) => gemeldet.Add(grund);
+        var f = new TestFenster(m);
+        f.Show();
+        m.Starten();
+        // Abbrechen gilt sofort.
+        await WarteAuf(() => m.KannAbbrechen);
+        Foto(f, "9-einlesen");
+        Klick(Suche<Button>(f, b => b.Content as string == "Abbrechen"));
+        await WarteAuf(() => m.Ueberschrift == "Einlesen abgebrochen" && !m.KannAbbrechen);
+        Assert.True(m.Haengt("g"));
+        Assert.Contains(log, z => z.Contains("Inhaltsverzeichnis lesen") && z.Contains("antwortet weiter nicht"));
+        // Solange der alte Zugriff hängt, gibt es keinen zweiten. Das andere Laufwerk geht.
+        m.NeuLesen();
+        await WarteAuf(() => m.Stoerung?.Contains("G: antwortet noch nicht") == true);
+        gut.Iso = Path.Combine(Beispiele, "Daten-DVD.iso");
+        await WarteAuf(() => m.Untertitel.Contains("F:"));
+        gut.Iso = null;
+        // Auswerfen geht trotzdem. Danach ist das Laufwerk wieder wie neu.
+        stumm.Antwortet.Set();
+        await WarteAuf(() => !m.Haengt("G:"));
+        stumm.Antwortet.Reset();
+        m.NeuLesen();
+        // Ohne Zutun greift die Zeitgrenze, mit Begründung.
+        await WarteAuf(() => m.Ueberschrift == "Disc nicht lesbar");
+        Assert.Contains("nicht einlesen", m.Untertitel);
+        Assert.Contains("im anderen Laufwerk", m.Untertitel);
+        Assert.Equal(m.Untertitel, gemeldet[^1]);
+        Assert.Contains(log, z => z.Contains("Zeitgrenze"));
+        Assert.True(m.LaufwerkFrei);
+        Klick(Suche<Button>(f, b => b.Content as string == "Auswerfen"));
+        await WarteAuf(() => stumm.Auswuerfe + gut.Auswuerfe == 1 && m.LaufwerkFrei);
+        Assert.Equal(1, stumm.Auswuerfe);
+        // Auch das Beenden wartet nicht auf das Laufwerk.
+        await m.Beenden().WaitAsync(TimeSpan.FromSeconds(3));
+        stumm.Antwortet.Set();
+        return true;
+    }, default);
+
     [Fact]
     public Task PausiertSolangeCdsDasLaufwerkBrauchen() => Sitzung.Dispatch(async () =>
     {

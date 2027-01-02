@@ -16,7 +16,7 @@ public sealed record CoverHit(string Kind, string Id, string Text, byte[] Previe
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.55.0";
+    public static readonly string Version = "0.56.0";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
     private static DateTime _musicBrainzPause = DateTime.MinValue;
@@ -432,6 +432,7 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
                 ReleaseGroupId = Str(group, "id") is { Length: > 0 } id ? id : null,
                 Source = "MusicBrainz",
                 Match = match,
+                DataTitles = [.. Items(medium, "data-tracks").Select(t => Str(t, "title"))],
             };
             // Bei Klassik nennt MusicBrainz zuerst die Komponisten, dann nach einem Strichpunkt die Ausführenden.
             if ((album.Area == Area.Classical || album is { OwnArea: null, Genre: "" }) && artist.Split(';', 2) is [var composer, _])
