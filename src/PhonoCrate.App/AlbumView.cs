@@ -116,6 +116,8 @@ public sealed class AlbumView : DockPanel
     private readonly TextBlock _path = new() { Classes = { "hint" }, TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis, TextDecorations = TextDecorations.Underline };
     /// <summary>Der Ordner des Albums, ein Klick öffnet ihn.</summary>
     private readonly Button _folder;
+    /// <summary>Je Musikvideo des Albums ein Knopf. Es öffnet sich im Programm, das Windows dafür vorsieht.</summary>
+    private readonly WrapPanel _videos = new() { ItemSpacing = 8, LineSpacing = 8, IsVisible = false };
     private readonly TextBlock _hints = new() { TextWrapping = TextWrapping.Wrap };
     private readonly Button _search = new() { Content = T("Cover suchen") };
     private readonly Button _file = new() { Content = T("Bild vom PC wählen") };
@@ -171,7 +173,7 @@ public sealed class AlbumView : DockPanel
         _cover.PictureKnown += known => { _picture.IsEnabled = known; ShowCoverButtons(!known); };
         Zugang.Meldung(_status);
         Say("");
-        var text = new StackPanel { Spacing = 4, Children = { _title, _artist, _genres, _facts, _folder, _hints, _actions, _status } };
+        var text = new StackPanel { Spacing = 4, Children = { _title, _artist, _genres, _facts, _folder, _videos, _hints, _actions, _status } };
         Grid.SetColumn(text, 1);
         _head = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Margin = new Thickness(0, 0, 0, 8), Children = { _picture, text } };
         Tracks.ItemTemplate = new FuncDataTemplate<AlbumTrack>((t, _) => t == null ? null : new Line(t, _places));
@@ -306,7 +308,7 @@ public sealed class AlbumView : DockPanel
             _title.Text = chosen.Count > 0 ? T($"{chosen.Count} Alben markiert") : "";
             Say("");
             foreach (var b in _actions.Children) b.IsVisible = b == _unselect;
-            _genres.IsVisible = false;
+            _genres.IsVisible = _videos.IsVisible = false;
             (_actions.IsVisible, _artist.Text, _facts.Text, _hints.IsVisible, _picture.IsVisible, Tracks.IsVisible, _folder.IsVisible) = (chosen.Count > 0, chosen.Count > 0 ? T("Klick ein Album an, um nur dieses zu sehen. Die Knöpfe unten gelten für alle markierten.") : "", "", false, false, many.Count > 0, false);
             Tracks.ItemsSource = All = [.. chosen.SelectMany(d => Lines(d, $"{d[0].Album.Artist} – {d[0].Album.Title}"))];
             return;
@@ -314,6 +316,7 @@ public sealed class AlbumView : DockPanel
         _many = [];
         _unselect.IsVisible = false;
         ShowHints(discs);
+        ShowVideos(discs);
         if (discs.SequenceEqual(_discs)) return;
         if (First?.RecordPath != item.RecordPath) Say("");
         _discs = discs;
@@ -336,6 +339,21 @@ public sealed class AlbumView : DockPanel
         ToolTip.SetTip(_folder, $"{T("Ordner öffnen")}: {Texts.Isolate(folder)}");
         ToolTip.SetTip(_head, CollectionWindow.QualityTip(discs));
         Tracks.ItemsSource = All = [.. Lines(discs, "")];
+    }
+
+    private void ShowVideos(IReadOnlyList<CollectionItem> discs)
+    {
+        _videos.Children.Clear();
+        foreach (var (item, video) in discs.SelectMany(i => (i.Record.Videos ?? []).Select(v => (i, v))))
+        {
+            // MP4 spielt jedes Programm, das Original nicht unbedingt.
+            var file = Path.Combine(item.Folder, video.Files.Find(f => f.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase)) ?? video.Files[0]);
+            var play = new Button { Content = $"▶ {T("Video")}: {video.Title}" };
+            Zugang.Benenne(play, T($"Video ansehen: {video.Title}"));
+            play.Click += (_, _) => _model.OpenFile(file);
+            _videos.Children.Add(play);
+        }
+        _videos.IsVisible = _videos.Children.Count > 0 && _model.Settings.Shows("col.videos");
     }
 
     private List<CollectionItem> _many = [];

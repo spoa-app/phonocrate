@@ -119,6 +119,7 @@ public static class AlbumSets
             album.ReleaseGroupId ??= other.ReleaseGroupId;
             album.DiscCount = Math.Max(album.DiscCount, other.DiscCount);
         }
+        record.Videos = parts.SelectMany(p => p.Record.Videos ?? []).ToList() is { Count: > 0 } videos ? videos : null;
         record.Save(main.Path);
         // Erst wenn das ganze Album geschrieben ist, verschwinden die Angaben zu den Teilen.
         foreach (var p in parts.Skip(1)) File.Delete(p.Path);

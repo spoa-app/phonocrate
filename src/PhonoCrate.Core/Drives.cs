@@ -18,6 +18,8 @@ public interface IDiscDrive
     void Eject();
     /// <summary>Modell und Anschluss. Null, wenn das Laufwerk nichts verrät.</summary>
     DriveDetails? Details() => null;
+    /// <summary>Hier zeigt Windows die Dateien im Datenteil der CD. Null, wenn es so etwas nicht gibt.</summary>
+    string? DataFolder => null;
 }
 
 /// <summary>Zugriff auf ein echtes Laufwerk über die Windows-Schnittstelle. Braucht keine Administratorrechte.</summary>
@@ -29,6 +31,8 @@ public sealed unsafe partial class WindowsDrive(string letter) : IDiscDrive, IDi
 
     /// <summary>Zum Beispiel "D:".</summary>
     public string Name { get; } = letter.TrimEnd('\\');
+
+    public string DataFolder => Name + "\\";
 
     public static IEnumerable<IDiscDrive> FindAll() => !OperatingSystem.IsWindows() ? [] :
         DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.CDRom).Select(d => new WindowsDrive(d.Name));

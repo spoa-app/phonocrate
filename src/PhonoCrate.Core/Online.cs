@@ -432,6 +432,7 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
                 ReleaseGroupId = Str(group, "id") is { Length: > 0 } id ? id : null,
                 Source = "MusicBrainz",
                 Match = match,
+                DataTitles = [.. Items(medium, "data-tracks").Select(t => Str(t, "title"))],
             };
             // Bei Klassik nennt MusicBrainz zuerst die Komponisten, dann nach einem Strichpunkt die Ausführenden.
             if ((album.Area == Area.Classical || album is { OwnArea: null, Genre: "" }) && artist.Split(';', 2) is [var composer, _])

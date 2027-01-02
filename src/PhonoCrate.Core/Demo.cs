@@ -22,6 +22,7 @@ public sealed class SimulatedDrive(Toc toc, string name = "Demo") : IDiscDrive
 
     public DriveDetails? About { get; set; }
     public DriveDetails? Details() => About;
+    public string? DataFolder { get; set; }
 
     public uint? MediaState() => _state;
     public Toc ReadToc() => Toc;

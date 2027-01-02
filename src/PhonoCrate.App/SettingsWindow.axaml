@@ -54,6 +54,8 @@
           <Grid d:Help.Text="{d:T 'Mehr klingt besser und braucht mehr Platz. 320 ist das Höchste, 192 reicht für unterwegs.'}" Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding WriteMp3}"><TextBlock Text="{d:T 'Fest: kBit pro Sekunde'}" Classes="label" /><ComboBox x:Name="Bitrate" /></Grid>
           <Grid d:Help.Text="{d:T 'Überspringen lässt die alte Datei stehen, Überschreiben ersetzt sie. Mit Nummer bleiben beide.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Datei schon vorhanden'}" Classes="label" />
             <ComboBox x:Name="Existing"><ComboBoxItem Content="{d:T 'Überspringen'}" /><ComboBoxItem Content="{d:T 'Überschreiben'}" /><ComboBoxItem Content="{d:T 'Neue Datei mit Nummer'}" /></ComboBox></Grid>
+          <Grid d:Help.Text="{d:T 'Manche Musik-CDs enthalten auch Videos. Das Original ist die Datei von der CD. MP4 läuft auf fast jedem Gerät und braucht ffmpeg, siehe „Updates“.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Musikvideos auf CDs speichern'}" Classes="label" />
+            <ComboBox x:Name="VideoBox"><ComboBoxItem Content="{d:T 'Nein'}" /><ComboBoxItem Content="{d:T 'Nur das Original'}" /><ComboBoxItem Content="{d:T 'Nur als MP4'}" /><ComboBoxItem Content="{d:T 'Original und MP4'}" /></ComboBox></Grid>
           <CheckBox d:Help.Text="{d:T 'Eine kleine Liste im Albumordner. Damit spielen viele Player das ganze Album in der richtigen Reihenfolge.'}" Content="{d:T 'Playlist (M3U8) anlegen'}" IsChecked="{Binding WritePlaylist}" />
           <CheckBox d:Help.Text="{d:T 'Eine Textdatei mit dem Ergebnis je Titel, zum Beispiel ob es Lesefehler gab.'}" Content="{d:T 'Protokoll im Albumordner anlegen'}" IsChecked="{Binding WriteLog}" />
         </StackPanel></ScrollViewer>

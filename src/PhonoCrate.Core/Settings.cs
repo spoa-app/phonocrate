@@ -204,6 +204,8 @@ public sealed class Settings
     public bool BatchMode { get; set; }
     public bool PlaySound { get; set; } = true;
     public bool EjectWhenDone { get; set; } = true;
+    /// <summary>Musikvideos im Datenteil von Musik-CDs: gar nicht, im Original, als MP4 oder beides speichern.</summary>
+    public VideoMode Videos { get; set; } = VideoMode.Both;
     /// <summary>Die zuletzt gelesene CD bleibt nach dem Auswerfen zu sehen, bis eine neue eingelegt wird.</summary>
     public bool KeepLastDisc { get; set; } = true;
     public ReadMode ReadMode { get; set; } = ReadMode.Secure;
@@ -361,6 +363,7 @@ public sealed class Settings
         Id3Version = Id3Version == 4 ? 4 : 3;
         if (string.IsNullOrWhiteSpace(VariousName)) VariousName = Sampler.Default;
         if (!Enum.IsDefined(SpellingRhythm)) SpellingRhythm = SpellingRhythm.Weekly;
+        if (!Enum.IsDefined(Videos)) Videos = VideoMode.Both;
         if (!Enum.IsDefined(AlbumOrder)) AlbumOrder = AlbumOrder.Artist;
         if (!Enum.IsDefined(CollectionView)) CollectionView = CollectionView.People;
         ComposerAreas = [.. (ComposerAreas ?? []).Where(a => a != null).Distinct()];

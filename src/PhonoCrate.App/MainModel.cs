@@ -46,7 +46,7 @@ public sealed class TrackRow(int number, string length) : Observable
     public double Fraction { get => _fraction; set => Set(ref _fraction, value); }
 }
 
-public sealed class MainModel : Observable
+public sealed partial class MainModel : Observable
 {
     private readonly HttpClient _http = OnlineData.CreateClient(Program.DemoMode ? new Demo.Handler() : null);
     private readonly SimulatedDrive _demoDrive = new(Program.DemoUnknown ? Demo.UnknownToc : Demo.Toc);
@@ -607,7 +607,7 @@ public sealed class MainModel : Observable
     public bool Busy
     {
         get => _busy;
-        private set { Set(ref _busy, value); Changed(nameof(CanEdit)); Changed(nameof(CanChange)); Changed(nameof(HasDisc)); Changed(nameof(HasView)); Changed(nameof(CanRead)); Changed(nameof(CanEject)); }
+        private set { Set(ref _busy, value); Changed(nameof(CanSaveVideos)); Changed(nameof(CanEdit)); Changed(nameof(CanChange)); Changed(nameof(HasDisc)); Changed(nameof(HasView)); Changed(nameof(CanRead)); Changed(nameof(CanEject)); }
     }
     public bool CanEdit => !_busy;
     /// <summary>Auch während eine CD gelesen wird. Das Lesen bricht dann ab.</summary>
@@ -926,6 +926,9 @@ public sealed class MainModel : Observable
         _loading?.Cancel();
         _drive = null;
         _toc = _last = null;
+        _owned = null;
+        Videos.Clear();
+        VideosChanged();
         _ripped = _waiting = false;
         _records = [];
         _recordPath = null;
@@ -1067,13 +1070,36 @@ public sealed class MainModel : Observable
             // Wer auf „CD einlesen“ klickt, will sie sehen und nicht in der Hand haben.
             if (!asked && (BatchMode || Settings is { AutoStart: true, EjectWhenDone: true }))
             {
+                // Die Musik ist da, aber die Videos fehlen noch. Dann werden sie gleich nachgeholt.
+                if (owned.Record.Videos == null && (await FindVideosAsync(drive, toc)).Count > 0 && _toc == null && !Busy)
+                {
+                    await StartAsync(drive, toc, null, known);
+                    if (_toc != toc) return;
+                    _owned = owned.RecordPath;
+                    await _videoTask;
+                    NameVideos(owned.Album);
+                    await SaveVideosAsync();
+                    if (_toc != toc || Videos.Any(v => !v.Done)) return;
+                    try { await Task.Run(drive.Eject); }
+                    catch (IOException e) { Status += T($" Auswerfen ging nicht: {e.Message}"); }
+                    AttentionSound?.Invoke();
+                    return;
+                }
                 ShowResult(T("Fertig. ") + known);
                 LastFolder = owned.Folder;
                 try { await Task.Run(drive.Eject); }
                 catch (IOException e) { Status += T($" Auswerfen ging nicht: {e.Message}"); }
                 AttentionSound?.Invoke();
             }
-            else await StartAsync(drive, toc, null, known);
+            else
+            {
+                await StartAsync(drive, toc, null, known);
+                if (_toc != toc) return;
+                _owned = owned.RecordPath;
+                await _videoTask;
+                NameVideos(owned.Album);
+                VideosChanged();
+            }
         }
         else if (entry!.BadTracks.Count > 0) await RedoAsync(drive, toc, entry, record);
         else if (BatchMode && !asked)
@@ -1152,6 +1178,7 @@ public sealed class MainModel : Observable
         DiscChanged();
         _loading = new CancellationTokenSource();
         _checksums = Settings.CompareChecksums ? LoadChecksumsAsync(toc, _loading.Token) : Task.FromResult<ChecksumDatabase?>(null);
+        _videoTask = ShowVideosAsync(drive, toc, _loading.Token);
     }
 
     private async Task StartAsync(IDiscDrive? drive, Toc toc, (string Path, AlbumRecord Record)? stored, string? known = null)
@@ -1440,6 +1467,7 @@ public sealed class MainModel : Observable
     {
         Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; ChooseArea(a.Area); _areaGenre = new(); Composer = a.Composer ?? ""; Narrator = a.Narrator ?? "";
         DiscNumber = a.DiscNumber.ToString(); DiscCount = a.DiscCount.ToString();
+        NameVideos(a);
         foreach (var row in Tracks)
         {
             var t = a.Tracks.FirstOrDefault(x => x.Number == row.Number);
@@ -1526,6 +1554,8 @@ public sealed class MainModel : Observable
             var (redo, places) = await Task.Run(() => (Rework.BadTracksOf(_toc.MusicBrainzId), Rework.RecordsOf(_toc.MusicBrainzId)));
             if (redo.Count > 0) settings.ExistingFiles = ExistingFiles.Skip;
             var checksums = await _checksums;
+            // Zwei Zugriffe zugleich würden das Laufwerk hin und her springen lassen.
+            await Task.WhenAny(_videoTask, Task.Delay(30_000));
             (Reading, _moved, _worked) = (true, Environment.TickCount64, true);
             var run = new Ripper(_drive, _toc, settings).RunAsync(album, numbers, _cover, progress, _ripping.Token, checksums, redo, redo.Count > 0 ? places : []);
             await EndedOrStuckAsync(run, _ripping.Token);
@@ -1535,6 +1565,7 @@ public sealed class MainModel : Observable
             _records = await Task.Run(() => result.Folders.Select(f => AlbumRecord.PathFor(f, _toc)).Where(File.Exists).OrderByDescending(r => Directory.EnumerateFiles(Path.GetDirectoryName(r)!, "*.flac").Any()).ToList());
             // Fehlt noch ein Titel, heißt Speichern weiterhin: von der CD lesen.
             if (numbers.Count == Tracks.Count && result.Tracks.All(t => t.State is TrackState.Done or TrackState.Skipped)) _recordPath = _records.FirstOrDefault();
+            var videoProblem = _records.Count > 0 && Videos.Any(v => v is { Selected: true, Done: false }) && await SaveVideosAsync(_records[0], _ripping.Token);
             // Leere Felder, damit du gleich lossuchen kannst.
             if (album.IsUnknown) (Artist, Title) = ("", "");
             _stored = Entered();
@@ -1549,6 +1580,7 @@ public sealed class MainModel : Observable
             ShowResult(result.Tracks.All(t => t.State == TrackState.Skipped) ? T($"Fertig. Diese CD war schon gespeichert in {LastFolder}") : bad == 0 ? T($"Fertig. Gespeichert in {LastFolder}. {check}")
                 : result.Tracks.Any(t => t.State == TrackState.Failed) ? T($"Fertig, aber {bad} Titel mit Problemen. Details stehen in der Titelliste.")
                 : T($"Fertig, aber {bad} Titel unsicher. Die CD steht auf der Liste „Nacharbeiten“. ") + (BatchMode ? "" : T("Reinige sie und leg sie wieder ein, dann werden nur diese Titel neu gelesen.")));
+            if (videoProblem) Status += " " + T("Nicht jedes Video ließ sich speichern. Der Grund steht beim Video.");
             // Schlägt das Schreiben fehl, etwa bei voller Festplatte, hält der Stapel an.
             var batch = BatchMode && !result.Tracks.Any(t => t.State == TrackState.Failed);
             if (batch)

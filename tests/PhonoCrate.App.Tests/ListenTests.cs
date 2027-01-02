@@ -357,6 +357,59 @@ public partial class AccessTests
         return true;
     }, CancellationToken.None);
 
+    /// <summary>Videos kommen mit der Musik mit. Fehlen sie bei einer schon gespeicherten CD, werden sie nachgeholt, und erst dann geht das Laufwerk auf.</summary>
+    [Fact]
+    public Task SprecherUndMusikvideos() => _stage.Session.Dispatch(async () =>
+    {
+        var (folder, disc) = (Path.Combine(_stage.Folder, "musikvideos"), Path.Combine(_stage.Folder, "scheibe"));
+        Directory.CreateDirectory(disc);
+        await File.WriteAllBytesAsync(Path.Combine(disc, "clip_1.avi"), new byte[1_200_000]);
+        await File.WriteAllBytesAsync(Path.Combine(disc, "start.exe"), new byte[1_200_000]);
+        var audio = PhonoCrate.Core.Demo.Toc;
+        var toc = new PhonoCrate.Core.Toc([.. audio.Tracks, new(audio.Tracks.Count + 1, audio.LeadOut + 11400, false)], audio.LeadOut + 11400 + 3000);
+        object With(bool auto) => new { Language = "de", TargetFolder = folder, PlaySound = false, WatchDrives = false, CompareChecksums = false, DownloadCover = false, AutoStart = auto, EjectWhenDone = true, WriteMp3 = false, WriteLog = false, CheckForUpdates = false, Videos = 1 };
+        var main = await SecondAsync(With(false));
+        main.Show();
+        var model = (MainModel)main.DataContext!;
+        var drive = Inside<PhonoCrate.Core.SimulatedDrive>(model, "_demoDrive");
+        drive.DataFolder = disc;
+        drive.Insert(toc);
+        model.ReadAgain();
+        await Wait(() => model.HasDisc && model.HasVideos);
+        var row = Assert.Single(model.Videos);
+        // Ohne Namen in der Datenbank heißt das einzige Video wie das Album, und ein eigener Name bleibt.
+        (model.Artist, model.Title) = ("Wer", "Ein Lied");
+        row.Title = "Mein Clip";
+        row.Selected = false;
+        Assert.False(model.CanSaveVideos);
+        Shoot(main, "videos-gefunden");
+        await model.RipAsync();
+        Assert.True(!row.Done && Directory.GetFiles(folder, "*Video*", SearchOption.AllDirectories).Length == 0, model.Status);
+        main.Close();
+
+        // Mit Automatik wird das Fehlende geholt, dann geht das Laufwerk auf.
+        main = await SecondAsync(With(true));
+        main.Show();
+        model = (MainModel)main.DataContext!;
+        drive = Inside<PhonoCrate.Core.SimulatedDrive>(model, "_demoDrive");
+        (drive.DataFolder, drive.Disturb) = (disc, (_, _) => throw new IOException("Musik wird nicht noch einmal gelesen"));
+        drive.Insert(toc);
+        model.Settings.WatchDrives = true;
+        for (var i = 0; i < 400 && drive.Ejected == 0; i++) await Task.Delay(50);
+        Assert.True(drive.Ejected == 1, $"{model.Status} | {model.DiscText} | {string.Join(", ", model.Videos.Select(v => v.State))}");
+        var file = Assert.Single(Directory.GetFiles(folder, "*Video*", SearchOption.AllDirectories));
+        Assert.EndsWith("Ein Lied [Video].avi", file);
+        Shoot(main, "videos-gespeichert");
+
+        // In der Sammlung steht es beim Album.
+        await Wait(() => model.Collection?.Items.Any(i => i.Record.Videos != null) == true);
+        var view = new AlbumView(model, new Covers(model.Settings.ForCollection), _ => { });
+        view.Show([[.. model.Collection!.Items.Where(i => i.Record.Videos != null)]]);
+        Assert.Contains(Inside<WrapPanel>(view, "_videos").Children.OfType<Button>(), b => (b.Content as string)!.EndsWith("Ein Lied"));
+        main.Close();
+        return true;
+    }, CancellationToken.None);
+
     /// <summary>Der Ausschnitt ist immer quadratisch, bleibt im Bild und kommt jedes Mal aus dem ursprünglichen Bild.</summary>
     [Fact]
     public Task SprecherUndCoverZuschneiden() => _stage.Session.Dispatch(async () =>

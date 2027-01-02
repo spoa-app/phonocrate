@@ -461,6 +461,8 @@ public partial class MainWindow : Window
 
     private void HideUpdate(object? s, RoutedEventArgs e) => UpdateNote.IsVisible = false;
 
+    private async void SaveVideos(object? s, RoutedEventArgs e) => await _model.SaveVideosAsync();
+
     private async void OpenFolder(object? s, RoutedEventArgs e)
     {
         try

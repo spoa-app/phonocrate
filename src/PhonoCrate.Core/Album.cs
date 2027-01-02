@@ -50,6 +50,8 @@ public sealed class AlbumInfo
     public Numbering Numbering { get; set; }
     public Match Match { get; set; }
     public List<TrackInfo> Tracks { get; set; } = [];
+    /// <summary>Namen der Stücke im Datenteil der CD, meist Musikvideos.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public IReadOnlyList<string> DataTitles { get; set; } = [];
 
     public bool IsCompilation => Tracks.Any(t => t.Artist != "" && !t.Artist.Equals(Artist, StringComparison.OrdinalIgnoreCase));
 

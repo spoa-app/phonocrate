@@ -250,6 +250,7 @@ public partial class SettingsWindow : Window
         Id3.SelectedIndex = _settings.Id3Version - 3;
         Size.SelectedIndex = Array.IndexOf(Sizes, _settings.CoverSize);
         Mode.SelectedIndex = (int)_settings.ReadMode;
+        VideoBox.SelectedIndex = (int)_settings.Videos;
         Discs.SelectedIndex = _settings.DiscFolders ? 1 : 0;
         (MeterPlace.SelectedIndex, EqualizerPlace.SelectedIndex) = ((int)_settings.MeterPlace, (int)_settings.EqualizerPlace);
         ShowAreas();
@@ -421,6 +422,7 @@ public partial class SettingsWindow : Window
         _settings.Id3Version = Id3.SelectedIndex + 3;
         _settings.CoverSize = Sizes[Size.SelectedIndex];
         _settings.ReadMode = (ReadMode)Mode.SelectedIndex;
+        _settings.Videos = (VideoMode)VideoBox.SelectedIndex;
         _settings.DiscFolders = Discs.SelectedIndex == 1;
         (_settings.MeterPlace, _settings.EqualizerPlace) = ((SoundPlace)MeterPlace.SelectedIndex, (SoundPlace)EqualizerPlace.SelectedIndex);
         Close(_settings);
