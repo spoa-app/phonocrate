@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Izvajalci ali skladatelji",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Skladatelja vpišeš pod »Uredi«, tudi za več albumov hkrati.",
  "Alle Interpreten": "Vsi izvajalci",
- "Interpreten": "Izvajalci"
+ "Interpreten": "Izvajalci",
+ "Strichcode": "Črtna koda",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Številka pod črtno kodo, išči s tipko Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "To ni veljavna črtna koda. Ima 12 ali 13 števk, preveri jih.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Za to črtno kodo ni znan noben album. Raje išči po izvajalcu in/ali albumu.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Črtna koda pripada »{0} – {1}«, vendar noben znan CD tega albuma nima {2} skladb."
 }

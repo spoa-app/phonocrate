@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artisti jew kompożituri",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Il-kompożitur iddaħħlu taħt “Editja”, anke għal diversi albums f’daqqa.",
  "Alle Interpreten": "L-artisti kollha",
- "Interpreten": "Artisti"
+ "Interpreten": "Artisti",
+ "Strichcode": "Barcode",
+ "Nummer unter dem Strichcode, mit Enter suchen": "In-numru taħt il-barcode, fittex b’Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Dan mhux barcode validu. Għandu 12 jew 13-il ċifra, jekk jogħġbok iċċekkjahom.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Mhu magħruf l-ebda album għal dan il-barcode. Minflok fittex skont l-artist u/jew l-album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Il-barcode huwa ta’ “{0} – {1}”, iżda l-ebda CD magħruf tiegħu m’għandu {2} traċċi."
 }

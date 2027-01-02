@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Kënschtler oder Komponisten",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "De Komponist dréiers du ënner „Beaarbechten“ an, och fir méi Albumen op eemol.",
  "Alle Interpreten": "All Kënschtler",
- "Interpreten": "Kënschtler"
+ "Interpreten": "Kënschtler",
+ "Strichcode": "Strichcode",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Nummer ënnert dem Strichcode, mat Enter sichen",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Dat ass kee gültege Strichcode. En huet 12 oder 13 Zifferen, kuck se w.e.g. no.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Zu dësem Strichcode ass keen Album bekannt. Sich amplaz nom Kënschtler an/oder Album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "De Strichcode gehéiert zu „{0} – {1}“, mee keng bekannt CD dovun huet {2} Titelen."
 }

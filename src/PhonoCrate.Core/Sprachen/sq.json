@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artistë ose kompozitorë",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Kompozitorin e shënon te “Përpuno”, edhe për disa albume njëherësh.",
  "Alle Interpreten": "Të gjithë artistët",
- "Interpreten": "Artistë"
+ "Interpreten": "Artistë",
+ "Strichcode": "Barkodi",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Numri poshtë barkodit, kërko me Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Ky nuk është barkod i vlefshëm. Ka 12 ose 13 shifra, kontrolloji.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Nuk njihet asnjë album për këtë barkod. Kërko më mirë sipas artistit dhe/ose albumit.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Barkodi i përket “{0} – {1}”, por asnjë CD e njohur e tij nuk ka {2} këngë."
 }

@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Künschtler oder Komponischte",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "De Komponischt treisch under «Bearbeite» ii, au für mehreri Albe uf eimal.",
  "Alle Interpreten": "Ali Künschtler",
- "Interpreten": "Künschtler"
+ "Interpreten": "Künschtler",
+ "Strichcode": "Strichcode",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Nummere underem Strichcode, mit Enter sueche",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Das isch kei gültige Strichcode. Er hät 12 oder 13 Ziffere, bitte prüef si.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Zu dem Strichcode isch kes Album bekannt. Suech statt dem nach Künschtler und/oder Album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "De Strichcode ghört zu «{0} – {1}», aber kei bekannti CD devo hät {2} Titel."
 }

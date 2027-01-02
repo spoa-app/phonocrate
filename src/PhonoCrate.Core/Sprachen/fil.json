@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Mga artist o kompositor",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Ilalagay mo ang kompositor sa “I-edit”, puwede rin para sa ilang album nang sabay.",
  "Alle Interpreten": "Lahat ng artist",
- "Interpreten": "Mga artist"
+ "Interpreten": "Mga artist",
+ "Strichcode": "Barcode",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Numero sa ilalim ng barcode, maghanap gamit ang Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Hindi ito wastong barcode. Mayroon itong 12 o 13 digit, pakisuri ang mga ito.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Walang kilalang album para sa barcode na ito. Maghanap na lang ayon sa artist at/o album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Ang barcode ay para sa “{0} – {1}”, pero walang kilalang CD nito na may {2} track."
 }

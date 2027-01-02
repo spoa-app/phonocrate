@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Изпълнители или композитори",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Композитора въвеждаш в „Редактирай“, също и за няколко албума наведнъж.",
  "Alle Interpreten": "Всички изпълнители",
- "Interpreten": "Изпълнители"
+ "Interpreten": "Изпълнители",
+ "Strichcode": "Баркод",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Номерът под баркода, търсене с Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Това не е валиден баркод. Той има 12 или 13 цифри, провери ги.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "За този баркод няма известен албум. Търси вместо това по изпълнител и/или албум.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Баркодът е на „{0} – {1}“, но никой известен диск от него няма {2} песни."
 }

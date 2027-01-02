@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "الفنانون أو الملحنون",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "أدخل الملحن ضمن «تحرير»، ويمكن ذلك لعدة ألبومات دفعة واحدة.",
  "Alle Interpreten": "كل الفنانين",
- "Interpreten": "الفنانون"
+ "Interpreten": "الفنانون",
+ "Strichcode": "الباركود",
+ "Nummer unter dem Strichcode, mit Enter suchen": "الرقم أسفل الباركود، ابحث بمفتاح Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "هذا الباركود غير صالح. يتكون من 12 أو 13 رقمًا، يرجى التحقق منه.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "لا يوجد ألبوم معروف لهذا الباركود. ابحث بدلًا من ذلك بالفنان و/أو الألبوم.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "الباركود يخص «{0} – {1}»، لكن لا يوجد قرص معروف منه يحتوي على {2} مقطوعات."
 }

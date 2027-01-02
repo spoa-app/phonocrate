@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artiști sau compozitori",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Compozitorul se completează la „Editează”, și pentru mai multe albume odată.",
  "Alle Interpreten": "Toți artiștii",
- "Interpreten": "Artiști"
+ "Interpreten": "Artiști",
+ "Strichcode": "Cod de bare",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Numărul de sub codul de bare, caută cu Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Acesta nu este un cod de bare valid. Are 12 sau 13 cifre, verifică-le.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Nu se cunoaște niciun album cu acest cod de bare. Caută în schimb după artist și/sau album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Codul de bare aparține „{0} – {1}”, dar niciun CD cunoscut al acestuia nu are {2} piese."
 }

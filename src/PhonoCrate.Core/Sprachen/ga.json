@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Ealaíontóirí nó cumadóirí",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Cuireann tú an cumadóir isteach faoi “Cuir in eagar”, le haghaidh roinnt albam in éineacht freisin.",
  "Alle Interpreten": "Gach ealaíontóir",
- "Interpreten": "Ealaíontóirí"
+ "Interpreten": "Ealaíontóirí",
+ "Strichcode": "Barrachód",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Uimhir faoin mbarrachód, cuardaigh le Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Ní barrachód bailí é seo. Tá 12 nó 13 dhigit ann, seiceáil iad.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Níl aon albam ar eolas don bharrachód seo. Cuardaigh de réir ealaíontóra agus/nó albaim ina ionad.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Baineann an barrachód le “{0} – {1}”, ach níl {2} rian ar aon CD de atá ar eolas."
 }

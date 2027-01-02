@@ -29,6 +29,8 @@ public partial class MainWindow : Window
         {
             ShowMain();
             ArtistBox.Focus();
+            // Getippt oder gescannt ersetzt das Neue, was dort steht.
+            ArtistBox.SelectAll();
             Sound(0x30);
         };
         _model.AttentionSound += () => Sound(0x30);
@@ -121,6 +123,12 @@ public partial class MainWindow : Window
     private async void SearchOnEnter(object? s, Avalonia.Input.KeyEventArgs e)
     {
         if (e.Key == Avalonia.Input.Key.Enter) await _model.SearchAsync();
+    }
+
+    private async void SearchBarcode(object? s, Avalonia.Input.KeyEventArgs e)
+    {
+        // Manche Handscanner schicken am Ende einen Tabulator statt Enter.
+        if (e.Key == Avalonia.Input.Key.Enter || e.Key == Avalonia.Input.Key.Tab && e.KeyModifiers == 0 && _model.BarcodeReady) await _model.SearchAsync(true);
     }
 
     private async void OpenRecord(object? s, RoutedEventArgs e)

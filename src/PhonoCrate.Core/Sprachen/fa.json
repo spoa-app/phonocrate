@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "هنرمندان یا آهنگسازان",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "آهنگساز را در «ویرایش» وارد کنید، برای چند آلبوم هم‌زمان نیز ممکن است.",
  "Alle Interpreten": "همهٔ هنرمندان",
- "Interpreten": "هنرمندان"
+ "Interpreten": "هنرمندان",
+ "Strichcode": "بارکد",
+ "Nummer unter dem Strichcode, mit Enter suchen": "شمارهٔ زیر بارکد، جستجو با Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "این بارکد معتبر نیست. بارکد ۱۲ یا ۱۳ رقم دارد، لطفاً آن را بررسی کنید.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "آلبومی برای این بارکد شناخته نشده است. به‌جای آن با نام هنرمند و/یا آلبوم جستجو کنید.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "این بارکد متعلق به «{0} – {1}» است، اما هیچ سی‌دی شناخته‌شده‌ای از آن {2} قطعه ندارد."
 }

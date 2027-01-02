@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Atlikėjai arba kompozitoriai",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Kompozitorių įrašai skiltyje „Taisyti“, taip pat ir keliems albumams iš karto.",
  "Alle Interpreten": "Visi atlikėjai",
- "Interpreten": "Atlikėjai"
+ "Interpreten": "Atlikėjai",
+ "Strichcode": "Brūkšninis kodas",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Numeris po brūkšniniu kodu, ieškoti su Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Tai netinkamas brūkšninis kodas. Jį sudaro 12 arba 13 skaitmenų, patikrink juos.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Šiam brūkšniniam kodui albumas nežinomas. Ieškok pagal atlikėją ir (arba) albumą.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Brūkšninis kodas priklauso „{0} – {1}“, bet nė vienas žinomas jo CD neturi {2} kūrinių."
 }

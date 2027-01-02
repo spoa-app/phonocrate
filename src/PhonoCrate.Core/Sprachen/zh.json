@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "艺术家或作曲家",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "作曲家在“编辑”中填写，也可一次填写多张专辑。",
  "Alle Interpreten": "所有艺术家",
- "Interpreten": "艺术家"
+ "Interpreten": "艺术家",
+ "Strichcode": "条形码",
+ "Nummer unter dem Strichcode, mit Enter suchen": "条形码下方的数字，按 Enter 搜索",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "这不是有效的条形码。条形码有 12 或 13 位数字，请检查。",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "没有找到此条形码对应的专辑。请改用艺术家和/或专辑搜索。",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "该条形码属于“{0} – {1}”，但已知的 CD 中没有一张有 {2} 首曲目。"
 }

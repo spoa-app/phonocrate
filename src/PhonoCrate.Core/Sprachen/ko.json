@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "아티스트 또는 작곡가",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "작곡가는 “편집”에서 입력하며, 여러 앨범에 한 번에 입력할 수도 있습니다.",
  "Alle Interpreten": "모든 아티스트",
- "Interpreten": "아티스트"
+ "Interpreten": "아티스트",
+ "Strichcode": "바코드",
+ "Nummer unter dem Strichcode, mit Enter suchen": "바코드 아래 번호, Enter로 검색",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "올바른 바코드가 아닙니다. 12자리 또는 13자리 숫자인지 확인하세요.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "이 바코드로 알려진 앨범이 없습니다. 대신 아티스트나 앨범으로 검색하세요.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "이 바코드는 “{0} – {1}”의 것이지만, 곡이 {2}개인 CD는 알려져 있지 않습니다."
 }

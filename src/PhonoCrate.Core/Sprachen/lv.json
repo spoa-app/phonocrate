@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Izpildītāji vai komponisti",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Komponistu ievadi sadaļā „Rediģēt”, arī vairākiem albumiem uzreiz.",
  "Alle Interpreten": "Visi izpildītāji",
- "Interpreten": "Izpildītāji"
+ "Interpreten": "Izpildītāji",
+ "Strichcode": "Svītrkods",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Numurs zem svītrkoda, meklēt ar Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Tas nav derīgs svītrkods. Tajā ir 12 vai 13 cipari, lūdzu, pārbaudi tos.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Šim svītrkodam nav zināms neviens albums. Tā vietā meklē pēc izpildītāja un/vai albuma.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Svītrkods pieder „{0} – {1}”, bet nevienam zināmam tā diskam nav {2} dziesmu."
 }

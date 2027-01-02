@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artister eller kompositörer",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Kompositören anger du under ”Redigera”, även för flera album samtidigt.",
  "Alle Interpreten": "Alla artister",
- "Interpreten": "Artister"
+ "Interpreten": "Artister",
+ "Strichcode": "Streckkod",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Numret under streckkoden, sök med Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Det här är inte en giltig streckkod. Den har 12 eller 13 siffror, kontrollera dem.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Inget album är känt för den här streckkoden. Sök i stället efter artist och/eller album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Streckkoden hör till ”{0} – {1}”, men ingen känd cd av det har {2} låtar."
 }

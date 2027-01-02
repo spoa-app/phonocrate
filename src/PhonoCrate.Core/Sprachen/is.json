@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Flytjendur eða tónskáld",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Þú skráir tónskáldið undir „Breyta“, líka fyrir margar plötur í einu.",
  "Alle Interpreten": "Allir flytjendur",
- "Interpreten": "Flytjendur"
+ "Interpreten": "Flytjendur",
+ "Strichcode": "Strikamerki",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Númerið undir strikamerkinu, leita með Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Þetta er ekki gilt strikamerki. Það er 12 eða 13 tölustafir, athugaðu þá.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Engin plata er þekkt fyrir þetta strikamerki. Leitaðu frekar eftir flytjanda og/eða plötu.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Strikamerkið tilheyrir „{0} – {1}“, en enginn þekktur diskur af henni er með {2} lög."
 }

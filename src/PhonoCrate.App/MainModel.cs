@@ -468,6 +468,11 @@ public sealed class MainModel : Observable
     public string Artist { get => _artist; set => Set(ref _artist, value); }
     public string Title { get => _title; set => FollowArea(() => Set(ref _title, value)); }
     public string Year { get => _year; set => Set(ref _year, value); }
+    private string _barcode = "", _barcodeTried = "";
+    /// <summary>Nur zum Suchen, wird nicht gespeichert.</summary>
+    public string Barcode { get => _barcode; set => Set(ref _barcode, value); }
+    /// <summary>Die Nummer steht da und ist noch nicht gesucht.</summary>
+    public bool BarcodeReady => PhonoCrate.Core.Barcode.Parse(Barcode) is { } code && code != _barcodeTried;
     public string DiscNumber { get => _discNumber; set => Set(ref _discNumber, value); }
     public string DiscCount { get => _discCount; set => Set(ref _discCount, value); }
     public string Genre
@@ -713,7 +718,7 @@ public sealed class MainModel : Observable
         Tracks.Clear();
         _selected = null;
         Changed(nameof(SelectedAlbum));
-        Artist = Title = Year = Genre = DiscText = "";
+        Artist = Title = Year = Genre = DiscText = Barcode = _barcodeTried = "";
         (AreaIndex, Composer) = (0, "");
         DiscNumber = DiscCount = "1";
         DiscChanged();
@@ -1034,18 +1039,41 @@ public sealed class MainModel : Observable
         if (!OnlineData.IsCertain(found)) AttentionNeeded?.Invoke();
     }
 
-    public async Task SearchAsync()
+    /// <param name="byBarcode">Im Feld für den Strichcode wurde Enter gedrückt.</param>
+    public async Task SearchAsync(bool byBarcode = false)
     {
         if ((_toc ?? _last) is not { } toc || !HasDisc || _searching || _loading == null) return;
-        if (Artist.Trim() == "" && Title.Trim() == "") { Status = T("Trag zuerst Künstler und/oder Album ein."); return; }
+        // Ein Handscanner tippt in das Feld, in dem der Cursor gerade steht.
+        foreach (var scanned in new[] { Artist, Title }.Where(t => PhonoCrate.Core.Barcode.Parse(t) != null).Take(1).ToList())
+        {
+            if (Artist == scanned) Artist = ""; else Title = "";
+            (Barcode, byBarcode) = (scanned.Trim(), true);
+        }
+        string? barcode = null;
+        if (byBarcode || Barcode.Trim() != "" && (BarcodeReady || Artist.Trim() == "" && Title.Trim() == ""))
+        {
+            barcode = PhonoCrate.Core.Barcode.Parse(Barcode);
+            if (barcode == null) { Status = T("Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie."); return; }
+        }
+        if (barcode == null && Artist.Trim() == "" && Title.Trim() == "") { Status = T("Trag zuerst Künstler und/oder Album ein."); return; }
         _searching = true;
         var ct = _loading.Token;
         Status = T("Suche im Internet, das dauert ein paar Sekunden …");
         try
         {
             var problems = new List<string>();
-            var found = await _online.SearchAsync(Artist, Title, toc, problems, ct);
+            var (found, other) = barcode != null ? await _online.FindBarcodeAsync(barcode, toc, problems, ct) : (await _online.SearchAsync(Artist, Title, toc, problems, ct), null);
             if (ct.IsCancellationRequested) return;
+            if (barcode != null && problems.Count == 0) _barcodeTried = barcode;
+            if (barcode != null && found.Count == 0 && problems.Count == 0)
+            {
+                // Künstler und Album stehen damit fest, nur die Titel nicht.
+                if (other is { } o) (Artist, Title) = (o.Artist, o.Title);
+                Status = other is { } known ? T($"Der Strichcode gehört zu „{known.Artist} – {known.Title}“, aber keine bekannte CD davon hat {Tracks.Count} Titel.")
+                    : T("Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.");
+                AttentionNeeded?.Invoke();
+                return;
+            }
             if (found.Count == 0)
             {
                 Status = problems.Count > 0 ? problems[0]

@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.41.0 (02.01.2027)
+
+- Neu: Eine CD lässt sich auch über den Strichcode finden. Nummer ins Feld „Strichcode“ tippen oder mit einem Handscanner einlesen, Enter drücken. Passen Titelzahl und Titellängen, läuft der Rest automatisch.
+- Steht der Cursor bei Künstler oder Album, erkennt das Programm einen gescannten Strichcode dort ebenfalls.
+
 ## 0.40.0 (02.01.2027)
 
 - Neu: Die Sammlung geht mit den Interpreten links auf, daneben stehen die Alben des gewählten. Die Suche und die Bereiche grenzen beide Listen ein.

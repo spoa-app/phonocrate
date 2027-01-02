@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "אמנים או מלחינים",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "את שם המלחין מזינים תחת «עריכה», גם לכמה אלבומים בבת אחת.",
  "Alle Interpreten": "כל האמנים",
- "Interpreten": "אמנים"
+ "Interpreten": "אמנים",
+ "Strichcode": "ברקוד",
+ "Nummer unter dem Strichcode, mit Enter suchen": "המספר שמתחת לברקוד, חיפוש עם Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "זה אינו ברקוד תקין. יש בו 12 או 13 ספרות, נא לבדוק אותן.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "לא ידוע אלבום עם הברקוד הזה. אפשר לחפש לפי אמן ו/או אלבום.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "הברקוד שייך ל«{0} – {1}», אבל אין תקליטור ידוע שלו עם {2} רצועות."
 }

@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artistiaid neu gyfansoddwyr",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Rwyt ti’n nodi’r cyfansoddwr o dan “Golygu”, hefyd ar gyfer sawl albwm ar unwaith.",
  "Alle Interpreten": "Pob artist",
- "Interpreten": "Artistiaid"
+ "Interpreten": "Artistiaid",
+ "Strichcode": "Cod bar",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Rhif o dan y cod bar, chwilio gydag Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Nid yw hwn yn god bar dilys. Mae ganddo 12 neu 13 digid, gwiria nhw.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Does dim albwm hysbys ar gyfer y cod bar hwn. Chwilia yn ôl artist a/neu albwm yn lle hynny.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Mae’r cod bar yn perthyn i “{0} – {1}”, ond does gan yr un CD hysbys ohono {2} trac."
 }

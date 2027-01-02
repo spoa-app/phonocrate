@@ -206,4 +206,39 @@ public partial class AccessTests
         model.ClosePlayer();
         return true;
     }, CancellationToken.None);
+
+    /// <summary>Ein Handscanner tippt die Nummer und Enter, ins eigene Feld oder in das, in dem der Cursor gerade steht.</summary>
+    [Fact]
+    public Task StrichcodeStattName() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "strichcode"), PlaySound = false, WatchDrives = false, CompareChecksums = false, AutoStart = false });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        var drive = (PhonoCrate.Core.SimulatedDrive)typeof(MainModel).GetField("_demoDrive", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!;
+        drive.Insert(PhonoCrate.Core.Demo.UnknownToc);
+        model.ReadAgain();
+        await Wait(() => model.Status.StartsWith("Diese CD ist nicht bekannt"));
+        Assert.Equal("", model.Artist);
+        Shoot(main, "strichcode");
+
+        model.Barcode = "724352190202";
+        await model.SearchAsync(true);
+        Assert.StartsWith("Das ist kein gültiger Strichcode", model.Status);
+        model.Barcode = "724352190201";
+        await model.SearchAsync(true);
+        Assert.Equal(("Testsignale", "724352190201", false), (model.Title, model.Barcode, model.BarcodeReady));
+
+        model.ReadAgain();
+        await Wait(() => model.Status.StartsWith("Diese CD ist nicht bekannt"));
+        Assert.Equal("", model.Barcode);
+        var artist = main.FindControl<TextBox>("ArtistBox")!;
+        main.Activate();
+        artist.Focus();
+        Avalonia.Headless.HeadlessWindowExtensions.KeyTextInput(main, "0724352190201");
+        Avalonia.Headless.HeadlessWindowExtensions.KeyPress(main, Avalonia.Input.Key.Enter, Avalonia.Input.RawInputModifiers.None, Avalonia.Input.PhysicalKey.Enter, null);
+        await Wait(() => model.Title == "Testsignale");
+        Assert.Equal(("0724352190201", "Die Demoband"), (model.Barcode, model.Artist));
+        model.ClosePlayer();
+        return true;
+    }, CancellationToken.None);
 }

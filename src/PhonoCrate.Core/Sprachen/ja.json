@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "アーティストまたは作曲者",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "作曲者は「編集」で入力します。複数のアルバムをまとめて入力することもできます。",
  "Alle Interpreten": "すべてのアーティスト",
- "Interpreten": "アーティスト"
+ "Interpreten": "アーティスト",
+ "Strichcode": "バーコード",
+ "Nummer unter dem Strichcode, mit Enter suchen": "バーコードの下の番号、Enterで検索",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "有効なバーコードではありません。12桁または13桁の番号を確認してください。",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "このバーコードのアルバムは見つかりません。代わりにアーティストやアルバム名で検索してください。",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "このバーコードは「{0} – {1}」のものですが、{2} 曲入りのCDは登録されていません。"
 }

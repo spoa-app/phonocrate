@@ -1,4 +1,4 @@
-# PhonoCrate 0.40.0
+# PhonoCrate 0.41.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -36,6 +36,7 @@ La démo enregistre de vrais fichiers dans le dossier des CD extraits et utilise
 
 - **Correspondance claire :** le programme charge les données et la pochette, enregistre tout et éjecte le CD. Tu peux alors insérer le suivant. Après l’éjection, le dernier CD lu reste affiché jusqu’à ce que tu en insères un nouveau. Tu peux ainsi corriger tout de suite : change l’artiste, l’album, le numéro de CD ou les titres, ou cherche sur Internet, puis **Écrire les tags**. Cela modifie les tags, les noms de fichiers et le dossier. Tant que quelque chose n’est pas enregistré, le CD suivant attend. Pour désactiver : Réglages, **Lecteur**.
 - **Aucune correspondance, ou aucune certaine :** rien n'est enregistré. Le programme émet un son. Saisis l'artiste et/ou l'album et appuie sur Entrée. Si un album correspond par le nombre et la durée des titres, la suite est automatique. Sinon, choisis la bonne édition dans la liste et clique sur **Enregistrer**.
+- **Code-barres au lieu du nom :** tape le numéro sous le code-barres dans le champ **Code-barres** et appuie sur Entrée. Un lecteur à main qui fonctionne comme un clavier convient aussi, même si le curseur se trouve dans artiste ou album. La recherche passe par MusicBrainz. Le code-barres n'y est pas indiqué pour tous les CD ; cherche alors par nom.
 - **Introuvable :** saisis les titres à la main et clique sur **Enregistrer**.
 - **Erreurs de lecture :** le CD reste dans le lecteur, et le titre concerné est signalé dans la liste des titres et dans le journal. L'album apparaît ensuite dans la liste **À compléter**. Si le lecteur bloque cinq minutes au total sur un titre, il passe au suivant. **Éjecter** fonctionne aussi pendant la lecture et l'annule.
 - **Protection contre la copie :** à partir de l'an 2000, il y a eu des CD dont la table des matières est volontairement fausse. Le programme les signale et ne les lit pas.

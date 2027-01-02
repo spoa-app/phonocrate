@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Kunstenaars of komponiste",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Jy voer die komponis onder “Wysig” in, ook vir verskeie albums op ’n slag.",
  "Alle Interpreten": "Alle kunstenaars",
- "Interpreten": "Kunstenaars"
+ "Interpreten": "Kunstenaars",
+ "Strichcode": "Strepieskode",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Nommer onder die strepieskode, soek met Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Dit is nie ’n geldige strepieskode nie. Dit het 12 of 13 syfers, kyk dit asseblief na.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Geen album is vir hierdie strepieskode bekend nie. Soek eerder volgens kunstenaar en/of album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Die strepieskode hoort by “{0} – {1}”, maar geen bekende CD daarvan het {2} snitte nie."
 }

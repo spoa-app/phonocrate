@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Esittäjät tai säveltäjät",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Säveltäjän lisäät kohdassa ”Muokkaa”, myös useaan albumiin kerralla.",
  "Alle Interpreten": "Kaikki esittäjät",
- "Interpreten": "Esittäjät"
+ "Interpreten": "Esittäjät",
+ "Strichcode": "Viivakoodi",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Viivakoodin alla oleva numero, hae Enterillä",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Viivakoodi ei kelpaa. Siinä on 12 tai 13 numeroa, tarkista ne.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Tälle viivakoodille ei löydy albumia. Hae sen sijaan esittäjän ja/tai albumin nimellä.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Viivakoodi kuuluu albumiin ”{0} – {1}”, mutta millään sen tunnetulla CD:llä ei ole {2} kappaletta."
 }

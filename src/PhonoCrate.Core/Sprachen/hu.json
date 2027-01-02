@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Előadók vagy zeneszerzők",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "A zeneszerzőt itt adhatod meg: „Szerkesztés”, egyszerre több albumnál is.",
  "Alle Interpreten": "Minden előadó",
- "Interpreten": "Előadók"
+ "Interpreten": "Előadók",
+ "Strichcode": "Vonalkód",
+ "Nummer unter dem Strichcode, mit Enter suchen": "A vonalkód alatti szám, keresés Enterrel",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Ez nem érvényes vonalkód. 12 vagy 13 számjegyű, kérlek, ellenőrizd.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Ehhez a vonalkódhoz nem ismert album. Keress inkább előadó és/vagy album szerint.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "A vonalkód ehhez tartozik: „{0} – {1}”, de egyik ismert CD-jén sincs {2} szám."
 }

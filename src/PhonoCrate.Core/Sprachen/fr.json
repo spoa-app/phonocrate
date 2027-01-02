@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artistes ou compositeurs",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Le compositeur s’indique sous « Modifier », même pour plusieurs albums à la fois.",
  "Alle Interpreten": "Tous les artistes",
- "Interpreten": "Artistes"
+ "Interpreten": "Artistes",
+ "Strichcode": "Code-barres",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Numéro sous le code-barres, chercher avec Entrée",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Ce code-barres n’est pas valide. Il compte 12 ou 13 chiffres, vérifie-les.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Aucun album n’est connu pour ce code-barres. Cherche plutôt par artiste et/ou album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Le code-barres correspond à « {0} – {1} », mais aucun CD connu de cet album n’a {2} titres."
 }

@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Sanatçılar veya besteciler",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Besteciyi “Düzenle” altında girersin, aynı anda birden çok albüm için de olur.",
  "Alle Interpreten": "Tüm sanatçılar",
- "Interpreten": "Sanatçılar"
+ "Interpreten": "Sanatçılar",
+ "Strichcode": "Barkod",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Barkodun altındaki numara, Enter ile ara",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Bu geçerli bir barkod değil. 12 veya 13 rakamı olur, lütfen kontrol et.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Bu barkod için bilinen bir albüm yok. Bunun yerine sanatçı ve/veya albüme göre ara.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Barkod “{0} – {1}” albümüne ait, ama bilinen hiçbir CD’sinde {2} parça yok."
 }

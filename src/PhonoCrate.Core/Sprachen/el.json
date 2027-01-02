@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Καλλιτέχνες ή συνθέτες",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Τον συνθέτη τον συμπληρώνεις στο «Επεξεργασία», ακόμη και για πολλά άλμπουμ μαζί.",
  "Alle Interpreten": "Όλοι οι καλλιτέχνες",
- "Interpreten": "Καλλιτέχνες"
+ "Interpreten": "Καλλιτέχνες",
+ "Strichcode": "Γραμμωτός κώδικας",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Ο αριθμός κάτω από τον κώδικα, αναζήτηση με Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Αυτός δεν είναι έγκυρος γραμμωτός κώδικας. Έχει 12 ή 13 ψηφία, έλεγξέ τα.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Δεν είναι γνωστό άλμπουμ για αυτόν τον γραμμωτό κώδικα. Αναζήτησε με καλλιτέχνη ή/και άλμπουμ.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Ο γραμμωτός κώδικας ανήκει στο «{0} – {1}», αλλά κανένα γνωστό CD του δεν έχει {2} κομμάτια."
 }

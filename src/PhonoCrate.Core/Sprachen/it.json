@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artisti o compositori",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Il compositore si inserisce in «Modifica», anche per più album alla volta.",
  "Alle Interpreten": "Tutti gli artisti",
- "Interpreten": "Artisti"
+ "Interpreten": "Artisti",
+ "Strichcode": "Codice a barre",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Numero sotto il codice a barre, cerca con Invio",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Questo codice a barre non è valido. Ha 12 o 13 cifre, controllale.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Nessun album noto per questo codice a barre. Cerca invece per artista e/o album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Il codice a barre appartiene a «{0} – {1}», ma nessun CD noto di questo album ha {2} tracce."
 }

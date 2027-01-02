@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Исполнители или композиторы",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Композитора укажите в разделе «Изменить», можно сразу для нескольких альбомов.",
  "Alle Interpreten": "Все исполнители",
- "Interpreten": "Исполнители"
+ "Interpreten": "Исполнители",
+ "Strichcode": "Штрихкод",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Номер под штрихкодом, поиск по Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Это недействительный штрихкод. В нём 12 или 13 цифр, проверьте их.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Для этого штрихкода альбом неизвестен. Ищите по исполнителю и/или альбому.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Штрихкод относится к «{0} – {1}», но ни на одном известном диске этого альбома нет {2} композиций."
 }

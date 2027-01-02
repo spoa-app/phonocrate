@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Виконавці або композитори",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Композитора вказуєш у розділі «Редагувати», також для кількох альбомів одразу.",
  "Alle Interpreten": "Усі виконавці",
- "Interpreten": "Виконавці"
+ "Interpreten": "Виконавці",
+ "Strichcode": "Штрихкод",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Номер під штрихкодом, пошук клавішею Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Це недійсний штрихкод. Він має 12 або 13 цифр, перевір їх.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Для цього штрихкоду альбом невідомий. Шукай натомість за виконавцем та/або альбомом.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Штрихкод належить «{0} – {1}», але жоден відомий диск цього альбому не має {2} композицій."
 }

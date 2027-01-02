@@ -334,6 +334,28 @@ public class OnlineTests
         Assert.Contains("query=artist:(ac\\/dc) AND release:(not\\: \\(live\\)) AND tracksmedium:4&", query);
     }
 
+    [Theory, InlineData("0724352190201", "0724352190201"), InlineData("7 24352-19020 1", "724352190201"), InlineData("724352190202", null), InlineData("4006381333931", "4006381333931"),
+        InlineData("1989", null), InlineData("", null), InlineData("0000000000000", null), InlineData("72435219020A", null)]
+    public void StrichcodeBrauchtEineRichtigePrüfziffer(string text, string? digits) => Assert.Equal(digits, Barcode.Parse(text));
+
+    [Fact]
+    public async Task StrichcodeFindetAlbumMitUndOhneFührendeNull()
+    {
+        var problems = new List<string>();
+        var (found, other) = await Online(new Demo.Handler()).FindBarcodeAsync("724352190201", Demo.UnknownToc, problems);
+        Assert.Empty(problems);
+        Assert.Null(other);
+        Assert.Equal(("Testsignale", Match.LengthsFit), (found[0].Title, found[0].Match));
+
+        var fake = new Fake(r => (HttpStatusCode.OK, r.RequestUri!.AbsolutePath == "/ws/2/release"
+            ? """{"releases":[{"id":"a1","title":"Ganz anders","artist-credit":[{"name":"Jemand"}]}]}"""u8.ToArray()
+            : """{"id":"a1","title":"Ganz anders","media":[{"format":"CD","tracks":[{"position":1,"title":"Eins","length":1000}]}]}"""u8.ToArray()));
+        (found, other) = await Online(fake).FindBarcodeAsync("724352190201", Demo.Toc, problems);
+        Assert.Empty(found);
+        Assert.Equal(("Jemand", "Ganz anders"), other);
+        Assert.Contains("query=barcode:(724352190201 OR 0724352190201)&", Uri.UnescapeDataString(fake.Requests[0].RequestUri!.Query));
+    }
+
     [Fact]
     public void NurEindeutigeTrefferGeltenAlsSicher()
     {

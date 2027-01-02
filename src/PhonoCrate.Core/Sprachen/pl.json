@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Wykonawcy lub kompozytorzy",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Kompozytora wpiszesz w „Edytuj”, także dla kilku albumów naraz.",
  "Alle Interpreten": "Wszyscy wykonawcy",
- "Interpreten": "Wykonawcy"
+ "Interpreten": "Wykonawcy",
+ "Strichcode": "Kod kreskowy",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Numer pod kodem kreskowym, szukaj klawiszem Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "To nie jest prawidłowy kod kreskowy. Ma 12 lub 13 cyfr, sprawdź je.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Nie znaleziono albumu o tym kodzie kreskowym. Szukaj zamiast tego według wykonawcy i/lub albumu.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Kod kreskowy należy do „{0} – {1}”, ale żadna znana płyta z tego albumu nie ma {2} utworów."
 }

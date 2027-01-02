@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Interpreti nebo skladatelé",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Skladatele zadáš pod „Upravit“, i pro několik alb najednou.",
  "Alle Interpreten": "Všichni interpreti",
- "Interpreten": "Interpreti"
+ "Interpreten": "Interpreti",
+ "Strichcode": "Čárový kód",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Číslo pod čárovým kódem, hledat klávesou Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "To není platný čárový kód. Má 12 nebo 13 číslic, zkontroluj je.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "K tomuto čárovému kódu není známé žádné album. Hledej raději podle interpreta nebo alba.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Čárový kód patří k „{0} – {1}“, ale žádné známé CD z něj nemá {2} skladeb."
 }

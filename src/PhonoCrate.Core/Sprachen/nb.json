@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artister eller komponister",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Komponisten fører du opp under «Rediger», også for flere album samtidig.",
  "Alle Interpreten": "Alle artister",
- "Interpreten": "Artister"
+ "Interpreten": "Artister",
+ "Strichcode": "Strekkode",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Nummeret under strekkoden, søk med Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Dette er ikke en gyldig strekkode. Den har 12 eller 13 sifre, sjekk dem.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Ingen album er kjent for denne strekkoden. Søk heller etter artist og/eller album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Strekkoden tilhører «{0} – {1}», men ingen kjent CD av det har {2} spor."
 }

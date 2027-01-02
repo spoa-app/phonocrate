@@ -16,7 +16,7 @@ public sealed record CoverHit(string Kind, string Id, string Text, byte[] Previe
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.40.0";
+    public static readonly string Version = "0.41.0";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
     private static DateTime _musicBrainzPause = DateTime.MinValue;
@@ -65,13 +65,26 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         if (title.Trim() != "") terms.Add($"release:({Escape(title)})");
         if (terms.Count == 0) return [];
         terms.Add($"tracksmedium:{toc.AudioTracks.Count()}");
+        return (await ReleasesAsync(s, string.Join(" AND ", terms), toc, problems, ct)).Fitting;
+    }
+
+    /// <summary>Sucht das Album zur Nummer unter dem Strichcode.</summary>
+    /// <returns>Ausgaben, die zur Titelzahl der CD passen. Passt keine, steht in Other, welches Album es laut Strichcode ist.</returns>
+    public async Task<(List<AlbumInfo> Fitting, (string Artist, string Title)? Other)> FindBarcodeAsync(string barcode, Toc toc, ICollection<string> problems, CancellationToken ct = default) =>
+        // Amerikanische Nummern stehen mal mit, mal ohne die führende Null in der Datenbank.
+        await ReleasesAsync(settings(), $"barcode:({string.Join(" OR ", new[] { barcode, barcode.TrimStart('0'), barcode.TrimStart('0').PadLeft(13, '0') }.Distinct())})", toc, problems, ct);
+
+    private async Task<(List<AlbumInfo> Fitting, (string Artist, string Title)? Other)> ReleasesAsync(Settings s, string query, Toc toc, ICollection<string> problems, CancellationToken ct)
+    {
         var result = new List<AlbumInfo>();
+        (string, string)? other = null;
         await Try("MusicBrainz", async () =>
         {
             var server = $"{s.MusicBrainzServer.TrimEnd('/')}/ws/2/release";
-            var json = await MusicBrainzCallAsync(s, $"{server}?query={Uri.EscapeDataString(string.Join(" AND ", terms))}&limit=25&fmt=json", ct);
+            var json = await MusicBrainzCallAsync(s, $"{server}?query={Uri.EscapeDataString(query)}&limit=25&fmt=json", ct);
             if (json == null) return;
             using var doc = JsonDocument.Parse(json);
+            if (Items(doc.RootElement, "releases").FirstOrDefault() is { ValueKind: JsonValueKind.Object } first) other = (Credit(first), Str(first, "title"));
             var ids = Items(doc.RootElement, "releases")
                 .OrderByDescending(r => Str(r, "country").Equals(s.PreferredCountry, StringComparison.OrdinalIgnoreCase))
                 .DistinctBy(r => Str(r.TryGetProperty("release-group", out var g) ? g : default, "id") is { Length: > 0 } id ? id : Str(r, "id"))
@@ -83,7 +96,7 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
                 if (full != null) result.AddRange(ParseMusicBrainz([.. "{\"releases\":["u8, .. full, .. "]}"u8], toc, s.PreferredCountry, 3));
             }
         }, problems, ct);
-        return result.OrderByDescending(a => a.Match).ToList();
+        return (result.OrderByDescending(a => a.Match).ToList(), result.Count > 0 ? null : other);
     }
 
     /// <summary>Sucht, an welcher Stelle ein Lied auf dem genannten Album steht. Titel, Album und Länge müssen passen.</summary>

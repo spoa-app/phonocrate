@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artistas ou compositores",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "O compositor indica-se em «Editar», também para vários álbuns de uma vez.",
  "Alle Interpreten": "Todos os artistas",
- "Interpreten": "Artistas"
+ "Interpreten": "Artistas",
+ "Strichcode": "Código de barras",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Número sob o código de barras, procurar com Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Este código de barras não é válido. Tem 12 ou 13 algarismos, verifica-os.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Não se conhece nenhum álbum com este código de barras. Procura antes por artista e/ou álbum.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "O código de barras pertence a «{0} – {1}», mas nenhum CD conhecido desse álbum tem {2} faixas."
 }

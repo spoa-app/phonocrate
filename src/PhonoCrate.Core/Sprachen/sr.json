@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Извођачи или композитори",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Композитора уносиш под „Уреди“, и за више албума одједном.",
  "Alle Interpreten": "Сви извођачи",
- "Interpreten": "Извођачи"
+ "Interpreten": "Извођачи",
+ "Strichcode": "Бар-код",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Број испод бар-кода, тражи тастером Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Ово није исправан бар-код. Има 12 или 13 цифара, провери их.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "За овај бар-код није познат ниједан албум. Радије тражи по извођачу и/или албуму.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Бар-код припада албуму „{0} – {1}“, али ниједан његов познати CD нема {2} песама."
 }

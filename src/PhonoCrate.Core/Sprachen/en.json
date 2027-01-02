@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artists or composers",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Enter the composer under “Edit”, also for several albums at once.",
  "Alle Interpreten": "All artists",
- "Interpreten": "Artists"
+ "Interpreten": "Artists",
+ "Strichcode": "Barcode",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Number below the barcode, search with Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "This is not a valid barcode. It has 12 or 13 digits, please check them.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "No album is known for this barcode. Search by artist and/or album instead.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "The barcode belongs to “{0} – {1}”, but no known CD of it has {2} tracks."
 }

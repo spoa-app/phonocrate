@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "कलाकार या संगीतकार",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "संगीतकार को “संपादित करें” में दर्ज करें, एक साथ कई एल्बमों के लिए भी।",
  "Alle Interpreten": "सभी कलाकार",
- "Interpreten": "कलाकार"
+ "Interpreten": "कलाकार",
+ "Strichcode": "बारकोड",
+ "Nummer unter dem Strichcode, mit Enter suchen": "बारकोड के नीचे की संख्या, Enter से खोजें",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "यह मान्य बारकोड नहीं है। इसमें 12 या 13 अंक होते हैं, कृपया जाँचें।",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "इस बारकोड के लिए कोई एल्बम ज्ञात नहीं है। इसके बजाय कलाकार और/या एल्बम से खोजें।",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "बारकोड “{0} – {1}” का है, लेकिन इसकी किसी ज्ञात CD में {2} ट्रैक नहीं हैं।"
 }

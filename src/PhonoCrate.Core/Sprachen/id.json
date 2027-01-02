@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artis atau komponis",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Isi komponis di “Edit”, bisa juga untuk beberapa album sekaligus.",
  "Alle Interpreten": "Semua artis",
- "Interpreten": "Artis"
+ "Interpreten": "Artis",
+ "Strichcode": "Kode batang",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Nomor di bawah kode batang, cari dengan Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Ini bukan kode batang yang valid. Kodenya 12 atau 13 digit, silakan periksa.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Tidak ada album yang dikenal untuk kode batang ini. Cari berdasarkan artis dan/atau album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Kode batang ini milik “{0} – {1}”, tetapi tidak ada CD-nya yang dikenal dengan {2} lagu."
 }

@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Artists u cumponists",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Il cumponist endateschas ti sut «Modifitgar», er per plirs albums ensemen.",
  "Alle Interpreten": "Tut ils artists",
- "Interpreten": "Artists"
+ "Interpreten": "Artists",
+ "Strichcode": "Code da stritgs",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Numer sut il code da stritgs, tschertgar cun Enter",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Quai n’è betg in code da stritgs valaivel. El ha 12 u 13 cifras, controllescha ellas.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Per quest code da stritgs n’è enconuschent nagin album. Tschertga empè tenor artist e/u album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Il code da stritgs tutga tar «{0} – {1}», ma nagin CD enconuschent da quel ha {2} tocs."
 }

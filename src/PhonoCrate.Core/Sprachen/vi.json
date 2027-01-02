@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Nghệ sĩ hoặc nhà soạn nhạc",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Nhập nhà soạn nhạc trong “Sửa”, có thể cho nhiều album cùng lúc.",
  "Alle Interpreten": "Tất cả nghệ sĩ",
- "Interpreten": "Nghệ sĩ"
+ "Interpreten": "Nghệ sĩ",
+ "Strichcode": "Mã vạch",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Số dưới mã vạch, nhấn Enter để tìm",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "Đây không phải mã vạch hợp lệ. Mã có 12 hoặc 13 chữ số, hãy kiểm tra lại.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Không có album nào được biết với mã vạch này. Hãy tìm theo nghệ sĩ và/hoặc album.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Mã vạch này thuộc về “{0} – {1}”, nhưng không có CD nào được biết của album này có {2} bài."
 }

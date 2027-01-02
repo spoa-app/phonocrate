@@ -1206,5 +1206,10 @@
  "Interpreten oder Komponisten": "Esitajad või heliloojad",
  "Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.": "Helilooja lisad „Muuda“ all, ka mitmele albumile korraga.",
  "Alle Interpreten": "Kõik esitajad",
- "Interpreten": "Esitajad"
+ "Interpreten": "Esitajad",
+ "Strichcode": "Ribakood",
+ "Nummer unter dem Strichcode, mit Enter suchen": "Number ribakoodi all, otsi Enteriga",
+ "Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.": "See pole kehtiv ribakood. Sellel on 12 või 13 numbrit, palun kontrolli neid.",
+ "Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.": "Selle ribakoodiga albumit ei teata. Otsi selle asemel esitaja ja/või albumi järgi.",
+ "Der Strichcode gehört zu „{0} – {1}“, aber keine bekannte CD davon hat {2} Titel.": "Ribakood kuulub albumile „{0} – {1}“, kuid ühelgi selle teadaoleval CD-l pole {2} lugu."
 }
