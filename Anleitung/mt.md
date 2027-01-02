@@ -1,4 +1,4 @@
-# PhonoCrate 0.52.0
+# PhonoCrate 0.53.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -42,8 +42,12 @@ Id-demo jissejvja fajls veri fil-fowlder tas-CDs estratti u juża dejta ivvintat
 - **Ma jinstab imkien:** Ikteb it-titli bl-idejn u kklikkja **Issejvja**. Jekk MusicBrainz għadu ma jafx is-CD, tidher **Żid f'MusicBrainz**: jinfetaħ il-browser bid-dettalji mimlija, tiċċekkjahom u tibgħathom hemm int stess b'kont b'xejn. CDs oriġinali mixtrija biss, l-ebda CD maħruq id-dar u l-ebda kopja, u dettalji mill-qoxra jew mis-CD biss. L-ewwel ara jekk l-album diġà hemmx.
 - **Żbalji fil-qari:** Is-CD jibqa' fid-drajv, u t-traċċa kkonċernata tkun immarkata fil-lista tat-traċċi u fir-reġistru. L-album imbagħad jidher fil-lista **X'jitlesta**. Jekk id-drajv jeħel fuq traċċa għal ħames minuti b'kollox, ikompli bit-traċċa li jmiss. **Oħroġ is-CD** jaħdem ukoll waqt il-qari u jikkanċellah.
 - **Protezzjoni kontra l-ikkupjar:** Mis-sena 2000 kien hemm CDs b'werrej ħażin apposta. Il-programm jgħid bihom u ma jaqrahomx.
+- **Traċki moħbija:** Xi CDs għandhom qabel l-ewwel kanzunetta mużika li l-ebda plejer ma juri. Il-programm ifittixha u jissejvjaha bħala traċka 0. Mhux kull drajv jista’ jaqra dan il-post. Jekk tneħħi l-għażla tat-traċka, wara ma tgħoddx bħala nieqsa.
+- **CDs qodma b’pre-emphasis:** Xi CDs, l-aktar mis-snin tmenin, għandhom it-trebble imsaħħaħ, li l-plejers tas-CD biss ibaxxu lura. Il-programm jagħraf dan u jikkoreġih waqt l-issejvjar. It-tqabbil isir qabel, bid-data mhux mibdula.
 
 Taħt Issettjar, Drajv, tista' titfi l-issejvjar awtomatiku. Hemm tista' tagħżel ukoll li CDs mhux magħrufa jiġu ssejvjati mingħajr mistoqsija, biex tittaggjahom aktar tard.
+
+Meta ddaħħal diska, it-tieqa prinċipali taqleb għat-tab **CD** jew **DVD**, sakemm fl-oħra ma jkun hemm xejn għaddej jew mhux issejvjat. Dan u l-aħħar żewġ punti titfihom ukoll taħt Issettjar, Drajv.
 
 ## Ħafna CDs wara xulxin: modalità ta' sensiela
 
@@ -116,7 +120,7 @@ Kanzunetta li tinsab f'album u f'best-of ma tgħoddx bħala doppja. Biex tara wk
 
 ## Mużika klassika, mużika tal-films u awdjokotba
 
-Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-films**, **Awdjokotba**, **Ħsejjes tan-natura** u **Ħsejjes u effetti**. Jimxi mal-ġeneru, għas-CDs anke ma' MusicBrainz, u jgħodd il-fajls M4B bħala awdjokotba. Kollox jibqa' f'kollezzjoni waħda, fejn tista' turi qasam wieħed biss. Jekk il-programm jiżbalja, ibdel il-**Qasam** fit-tieqa ewlenija jew taħt **Editja**, anke għal diversi albums f'daqqa. Jekk tagħżel il-qasam int stess, il-programm jimla wkoll il-ġeneru li jaqbel, pereżempju “Awdjoktieb”. Jiġi l-ewwel, il-ġeneri eżistenti jibqgħu warajh, mifrudin b'punt u virgola, u valuri bla sens bħal “misc” jitneħħew. Jekk terġa' tibdel il-qasam, jisparixxi. Taħt Issettjar, **Oqsma**, tagħżel għal kull qasam liema ġeneru hu u jekk jimtliex.
+Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-films**, **Awdjokotba**, **Ħsejjes tan-natura** u **Ħsejjes u effetti**. Jimxi mal-ġeneru, għas-CDs anke ma' MusicBrainz, u jgħodd il-fajls M4B bħala awdjokotba. Kollox jibqa' f'kollezzjoni waħda, fejn tista' turi qasam wieħed biss. Jekk il-programm jiżbalja, ibdel il-**Qasam** fit-tieqa ewlenija jew taħt **Editja**, anke għal diversi albums f'daqqa. Jekk tagħżel il-qasam int stess, il-programm jimla wkoll il-ġeneru li jaqbel, pereżempju “Awdjoktieb”. Jiġi l-ewwel, il-ġeneri eżistenti jibqgħu warajh, mifrudin b'punt u virgola, u valuri bla sens bħal “misc” jitneħħew. Jekk terġa' tibdel il-qasam, jisparixxi. Taħt Issettjar, **Oqsma**, tagħżel għal kull qasam liema ġeneru hu u jekk jimtliex. Jekk il-programm jagħraf il-qasam waħdu u l-ġeneru mis-sors ma jaqbilx, dak xieraq jiġi l-ewwel: għal soundtrack, “Classical” isir “Mużika tal-films; Classical”.
 
 **Oqsma tiegħek:** Taħt Issettjar, **Oqsma**, toħloq tiegħek, pereżempju għall-kanzunetti tat-tfal. Tista' tibdel l-isem, tordna u titfi l-oqsma kollha ħlief Mużika, u tneħħi dawk tiegħek. Bil-**Kliem ewlieni** l-programm jikklassifika waħdu: jgħoddu fil-ġeneru u bħala kliem sħiħ fit-titlu tal-album. Ġeneru magħruf jiġi qabel it-titlu, għalhekk soundtrack ta' “Star Trek” jibqa' mużika tal-films. Dak li tissettja bl-idejn jibqa' dejjem. Jekk tneħħi qasam, il-programm jistaqsi f'liema qasam ieħor għandhom imorru l-albums tiegħu. Il-fajls jibqgħu fejn huma.
 
@@ -152,6 +156,7 @@ Fil-**Kollezzjoni** agħżel albums jew traċċi u kklikkja fuq **Daqq**. Taħde
 - **Taħlit bejn it-traċċi:** issettja sa 12-il sekonda fil-kju. Meta jkun mitfi, it-traċċi jindaqqu wara xulxin bla waqfa, kif jixraq għal albums live u mużika klassika.
 - **Wiri tal-mużika:** Fuq il-bar fil-kollezzjoni, b'żewġ labar bħal fuq tape deck, bi vireg skont it-toni jew bħala forma tal-mewġa. Aħdar huwa normali, oranġjo għoli, aħmar qrib il-limitu. Klikk fuq it-titlu jagħlqu.
 - **Ekwalizzatur:** Ukoll fuq il-bar, fil-bidu magħluq u mitfi. Għaxar slajders minn 31 Hz sa 16 kHz, mudelli lesti bħal **Għolli l-baxx** jew **Klassika** u tiegħek. Klikk doppja ġġib slajder għal żero. B'**Skont il-qasam** il-mudell jinbidel waħdu, pereżempju għall-awdjokotba. Ibiddel biss dak li tisma', qatt il-fajls, u jbaxxi l-volum biex xejn ma jitgħawweġ. Fl-ekwalizzatur tagħżel 5, 10, 15 jew 31 medda u tista’ ddaħħal tiegħek taħt **Frekwenzi**.
+- **Fil-ġenb minflok isfel:** Taħt Issettjar, **Dehra**, tpoġġi l-wirja u l-equalizer fuq ix-xellug jew il-lemin, kull wieħed għalih. Jekk it-tieqa tkun dejqa wisq, jibqgħu isfel.
 - **Agħmel il-wisa’:** Klikk fuq l-intestatura titwi l-artisti, l-albums, il-qoxra jew it-traċċi fi strixxa dejqa, il-klikk li jmiss iġibhom lura. **Kompatt** iħalli biss l-albums u t-traċċi, **Uri kollox** iġib kollox lura.
 - **Ara inqas:** Fis-settings taħt **Dehra**, neħħi l-marka minn dak kollu li m’għandekx bżonn fit-twieqi, jew ikklikkja **L-essenzjali biss**. Il-funzjonijiet jibqgħu, jisparixxi biss dak li jintwera. It-twissijiet u l-iżbalji tarahom dejjem.
 - **X'jiġi wara:** fil-kollezzjoni u fil-kju, it-traċċa li qed tindaqq hija ħadra u għandha ▶. Dik li jmiss hija safra ċara (+1), ta' warajha safra aktar skura (+2), u t-tielet waħda oranġjo ċar (+3). Anke l-Auto-DJ jagħżel it-tlieta li jmiss minn qabel, hekk kif ikun jaf it-tempo tagħhom. Jekk iċċaqlaq xi ħaġa, l-ordni tinbidel mill-ewwel.
@@ -186,7 +191,9 @@ Jekk il-fowlders ikunu differenti, fit-tieqa **Kollezzjoni** tidher buttuna biex
 
 It-tab **DVD** jibdel DVDs tal-films f'fajls MP4 u DVDs tad-dejta f'fajls ISO. Meta ddaħħal DVD, il-programm jaqleb hemm u jibda jekk “DVDs ġodda jiġu ssejvjati minnufih” ikun mixgħul. Il-fowlder, il-formati u l-kwalità jinsabu hemm taħt **Issettjar**.
 
-- Il-programm jagħraf DVDs protetti kontra l-ikkupjar u jgħidlek. Ma jissejvjahomx.
+- Il-programm jagħraf DVDs protetti mill-ikkupjar u javżak. Ma jissejvjahomx, lanqas bħala ISO jew folder, għax ikollu jevita l-protezzjoni.
+- **Aqra d-DVD** jerġa’ jibda bid-DVD li hemm ġewwa, **Oħroġ is-CD** jiftaħ it-trej.
+- Jekk il-folder diġà jeżisti jew id-DVD diġà ssejvjat, jiddeċiedi s-setting. B’**Staqsi** il-programm jistenna r-risposta tiegħek. Is-settings tad-DVD tasal għalihom ukoll mir-rota.
 - Waqt li jinqara CD jew meta l-modalità ta' sensiela tkun mixgħula, l-għarfien tad-DVDs jieqaf. Bil-maqlub, is-CDs jistennew waqt li jiġi ssejvjat DVD.
 - Għal MP4 hemm bżonn ta' ffmpeg, ara aktar 'l isfel.
 
@@ -324,6 +331,8 @@ B'**Erġa' ttaggja** tagħżel fowlder ta' album. Il-programm jerġa' jfittex, a
 ## Issettjar
 
 Kollox jinsab fit-tieqa **Issettjar**. L-issettjar jiġi ssejvjat f'`%APPDATA%\PhonoCrate\einstellungen.json`. Jekk ħdejn l-EXE jkun hemm `einstellungen.json`, jgħodd dak. Klikk fuq il-punt interrogattiv ħdejn issettjar tispjegah fil-qosor.
+
+**Fl-Explorer:** Klikk bil-lemin fuq folder jew fajls tal-mużika juri l-menu **PhonoCrate** bi **Daqq**, **Editja**, **Żid fil-kollezzjoni** u **Oħloq MP3**. Fil-Windows 11 jinsab taħt “Show more options”. Titfih fis-settings, u jisparixxi meta tneħħi l-programm.
 
 Kodiċijiet għall-fowlders u l-ismijiet tal-fajls:
 

@@ -7,8 +7,8 @@ using System.Text.Json.Serialization;
 namespace DvdSicherung;
 
 public enum Format { Iso, Ordner, Mp4, Mkv }
-public enum BeiVorhandenemOrdner { Nummerieren, Ueberschreiben, Abbrechen }
-public enum BeiBereitsGesicherterDisc { Ueberspringen, ErneutSichern }
+public enum BeiVorhandenemOrdner { Nummerieren, Ueberschreiben, Abbrechen, Fragen }
+public enum BeiBereitsGesicherterDisc { Ueberspringen, ErneutSichern, Fragen }
 public enum BeiLesefehler { Abbrechen, Auffuellen }
 public enum Auswerfen { Nie, NachErfolg, Immer }
 

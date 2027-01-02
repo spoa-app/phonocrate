@@ -325,12 +325,22 @@ public sealed class CollectionWindow : Window
         DockPanel.SetDock(bar, Dock.Bottom);
         var sound = new SoundPanel(_model);
         DockPanel.SetDock(sound, Dock.Bottom);
-        var whole = new DockPanel { Children = { bar, sound, main } };
+        // „Links“ meint die linke Seite des Bildschirms, auch wenn das Fenster von rechts nach links läuft.
+        var mirrored = Texts.RightToLeft;
+        DockPanel.SetDock(sound.LeftEdge, mirrored ? Dock.Right : Dock.Left);
+        DockPanel.SetDock(sound.RightEdge, mirrored ? Dock.Left : Dock.Right);
+        var whole = new DockPanel { Children = { bar, sound.LeftEdge, sound.RightEdge, sound, main } };
         Content = whole;
         // Auf niedrigen Fenstern und mit großer Schrift rollt dieser Teil, damit die Alben Platz behalten.
-        _fit = () => sound.MaxHeight = Math.Max(46, whole.Bounds.Height - bar.Bounds.Height - top.Bounds.Height - bottom.Bounds.Height - 32 - 20 - (_album.Below ? 480 : 130));
+        _fit = () =>
+        {
+            // Schmaler darf der Teil mit den Alben nicht werden. Die Filter rücken vorher in eine zweite Zeile.
+            sound.Arrange(whole.Bounds.Width - 680 * Math.Min(1.5, Look.TextScale));
+            sound.MaxHeight = Math.Max(46, whole.Bounds.Height - bar.Bounds.Height - top.Bounds.Height - bottom.Bounds.Height - 32 - 20 - (_album.Below ? 480 : 130));
+        };
+        sound.Turned += () => _fit();
         foreach (var part in new Control[] { whole, bar, top, bottom }) part.SizeChanged += (_, _) => _fit();
-        Zugang.Reihenfolge(main, sound, bar);
+        Zugang.Reihenfolge(main, sound.LeftEdge, sound.RightEdge, sound, bar);
 
         // Solange die Maustaste gedrückt ist, bleibt die Liste stehen. Sonst ginge der Klick ins Leere.
         AddHandler(PointerPressedEvent, (_, _) => _held = true, Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
@@ -435,6 +445,7 @@ public sealed class CollectionWindow : Window
         foreach (var (part, control) in new (string, Control)[] { ("area", _kind), ("view", _view), ("year", _years), ("check", _checkBox), ("compact", _compact), ("twice", _twice), ("spellings", _spellings),
             ("playlists", _playlists), ("more", _more), ("backup", _backup), ("all", _all), ("queue", _queue), ("enlist", _enlist), ("edit", _edit), ("retag", _retag), ("mp3", _mp3), ("device", _device), ("web", _web), ("folder", _folder) })
             control.IsVisible = s.Shows("col." + part);
+        _fit();
         if (!_kind.IsVisible) _kind.SelectedIndex = 0;
         if (!_checkBox.IsVisible) _checkBox.SelectedIndex = 0;
         if (!_years.IsVisible) _from.Text = _to.Text = "";
@@ -769,11 +780,11 @@ public sealed class CollectionWindow : Window
     internal static string Facts(params IReadOnlyList<CollectionItem> discs)
     {
         var i = discs[0];
-        var (tracks, confirmed) = (discs.Sum(d => d.TrackCount), discs.Sum(d => d.Confirmed));
+        var (tracks, confirmed, checkable) = (discs.Sum(d => d.TrackCount), discs.Sum(d => d.Confirmed), discs.Sum(d => d.Checkable));
         var formats = string.Join(T(" und "), discs.SelectMany(d => d.Formats).Distinct().Order().Select(f => f[1..].ToUpperInvariant()));
         return T($"{tracks} Titel{(formats != "" ? $", {formats}" : "")}, {(i.Record.ImportedFrom != "" ? T("übernommen") : T("gespeichert"))} am {i.Record.SavedAt:dd.MM.yyyy}")
                     + (i.Record.Approximate ? "" : ", ")
-                    + (i.Record.Approximate ? "" : confirmed == 0 && i.Record.ImportedFrom != "" ? T("Kopie noch nicht geprüft") : confirmed == tracks ? T("alle Titel bestätigt") : T($"{confirmed} von {tracks} Titeln bestätigt"));
+                    + (i.Record.Approximate ? "" : confirmed == 0 && i.Record.ImportedFrom != "" ? T("Kopie noch nicht geprüft") : confirmed == checkable ? T("alle Titel bestätigt") : T($"{confirmed} von {checkable} Titeln bestätigt"));
     }
 
     /// <summary>Was an einem Album aus mehreren CDs auffällt. Gilt etwas nur für eine davon, steht ihre Nummer davor.</summary>

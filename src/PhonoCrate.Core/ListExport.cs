@@ -12,7 +12,7 @@ public static class ListExport
         [.. items.OrderBy(i => i.Album.Artist, StringComparer.CurrentCultureIgnoreCase).ThenBy(i => i.Album.Year).ThenBy(i => i.Album.Title, StringComparer.CurrentCultureIgnoreCase).ThenBy(i => i.Album.DiscNumber)];
 
     public static string Time(TimeSpan t) => t.TotalHours >= 1 ? $"{(int)t.TotalHours}:{t.Minutes:00}:{t.Seconds:00}" : $"{(int)t.TotalMinutes}:{t.Seconds:00}";
-    public static TimeSpan LengthOf(CollectionItem i) { var toc = i.Record.Toc; return TimeSpan.FromSeconds(toc.AudioTracks.Sum(t => toc.LengthOf(t).TotalSeconds)); }
+    public static TimeSpan LengthOf(CollectionItem i) { var toc = i.Record.Toc; return TimeSpan.FromSeconds(toc.AllAudio.Sum(t => toc.LengthOf(t).TotalSeconds)); }
     public static string Formats(CollectionItem i) => string.Join(", ", i.Formats.Order().Select(f => f[1..].ToUpperInvariant()));
 
     /// <summary>Tabelle für Excel und andere Programme.</summary>
@@ -29,7 +29,7 @@ public static class ListExport
             string[] album = [a.Artist, a.Title, a.Year, a.Genre, a.DiscNumber.ToString(), a.DiscCount.ToString()];
             if (!o.Tracks) return new[] { Row([.. album, i.TrackCount.ToString(), Time(LengthOf(i)), Formats(i)], i.Quality?.Description ?? "", i) };
             var toc = i.Record.Toc;
-            return toc.AudioTracks.Select(t =>
+            return toc.AllAudio.Select(t =>
             {
                 var info = a.Tracks.FirstOrDefault(x => x.Number == t.Number);
                 return Row([.. album, (info?.ShownNumber ?? t.Number).ToString(), info?.Title ?? "", info?.Artist ?? "", Time(toc.LengthOf(t)), Formats(i)], i.Qualities?.GetValueOrDefault(t.Number)?.Description ?? "", i);

@@ -443,6 +443,23 @@ Section Uninstall
       DeleteRegValue HKCU "${AUTOSTART}" "PhonoCrate"
     ${EndIf}
   ${EndIf}
+  ; Das Kontextmenü trägt das Programm selbst ein, siehe ExplorerMenu.cs.
+  DeleteRegKey HKCU "Software\Classes\Directory\shell\PhonoCrate"
+  !macro KONTEXTMENUE_WEG ENDUNG
+    DeleteRegKey HKCU "Software\Classes\SystemFileAssociations\${ENDUNG}\shell\PhonoCrate"
+  !macroend
+  !insertmacro KONTEXTMENUE_WEG ".flac"
+  !insertmacro KONTEXTMENUE_WEG ".mp3"
+  !insertmacro KONTEXTMENUE_WEG ".m4a"
+  !insertmacro KONTEXTMENUE_WEG ".m4b"
+  !insertmacro KONTEXTMENUE_WEG ".ogg"
+  !insertmacro KONTEXTMENUE_WEG ".opus"
+  !insertmacro KONTEXTMENUE_WEG ".wma"
+  !insertmacro KONTEXTMENUE_WEG ".wav"
+  !insertmacro KONTEXTMENUE_WEG ".aif"
+  !insertmacro KONTEXTMENUE_WEG ".aiff"
+  !insertmacro KONTEXTMENUE_WEG ".ape"
+  !insertmacro KONTEXTMENUE_WEG ".wv"
   DeleteRegKey HKCU "${DEINSTALLATION}"
   DeleteRegKey HKCU "Software\PhonoCrate"
 SectionEnd

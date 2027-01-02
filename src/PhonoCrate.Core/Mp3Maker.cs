@@ -25,7 +25,7 @@ public sealed class Mp3Maker(Settings settings, Func<string?> ffmpeg)
     private readonly Lazy<string?> _ffmpeg = new(ffmpeg);
 
     public static double Seconds(CollectionItem item, int number) =>
-        item.Record.Toc is var toc && toc.AudioTracks.FirstOrDefault(t => t.Number == number) is { } there ? toc.LengthOf(there).TotalSeconds : 0;
+        item.Record.Toc is var toc && toc.AllAudio.FirstOrDefault(t => t.Number == number) is { } there ? toc.LengthOf(there).TotalSeconds : 0;
 
     /// <summary>Die Dateien eines Titels, die wirklich da sind.</summary>
     public static List<string> FilesOf(CollectionItem item, int number) =>

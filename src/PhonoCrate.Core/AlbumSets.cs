@@ -102,7 +102,7 @@ public static class AlbumSets
         var main = parts[0];
         if (parts.SelectMany(p => p.Record.Tracks).GroupBy(t => t.Number).Any(g => g.Count() > 1) || parts.Any(p => !Path.GetDirectoryName(p.Path)!.Equals(Path.GetDirectoryName(main.Path), StringComparison.OrdinalIgnoreCase)))
             throw new IOException(T("Die Teile passen nicht mehr zusammen. Bitte aktualisiere die Sammlung."));
-        var tracks = parts.SelectMany(p => p.Record.Tracks.Select(t => (Track: t, Length: p.Record.Toc is var toc ? toc.SectorsOf(toc.Tracks.First(x => x.Number == t.Number)) : 0))).OrderBy(t => t.Track.Number).ToList();
+        var tracks = parts.SelectMany(p => p.Record.Tracks.Select(t => (Track: t, Length: p.Record.Toc is var toc ? toc.SectorsOf(toc.AllTracks.First(x => x.Number == t.Number)) : 0))).OrderBy(t => t.Track.Number).ToList();
         var position = 150;
         foreach (var (t, length) in tracks) { t.Offset = position; position += Math.Max(1, length); }
         var (record, album) = (main.Record, main.Record.Album);

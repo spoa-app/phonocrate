@@ -12,6 +12,8 @@ public interface IDiscDrive
     Toc ReadToc();
     /// <summary>Liest Audiosektoren zu je 2352 Byte. sector ist die absolute Position mit 150 Sektoren Vorlauf.</summary>
     void ReadSectors(int sector, int count, Span<byte> target);
+    /// <summary>Ob die Musik an dieser Stelle laut den begleitenden Daten angehobene Höhen hat. Null, wenn das Laufwerk es nicht verrät.</summary>
+    bool? ReadEmphasis(int sector) => null;
     void SetSpeed(int factor);
     void Eject();
 }
@@ -56,7 +58,7 @@ public sealed unsafe partial class WindowsDrive(string letter) : IDiscDrive, IDi
             var d = data.Slice(4 + i * 8, 8);
             var position = (d[5] * 60 + d[6]) * 75 + d[7];
             if (d[2] == 0xAA) leadOut = position;
-            else tracks.Add(new TocTrack(d[2], position, (d[1] & 0x04) == 0));
+            else tracks.Add(new TocTrack(d[2], position, (d[1] & 0x04) == 0, (d[1] & 0x05) == 1));
         }
         return new Toc(tracks, leadOut);
     }
@@ -66,6 +68,23 @@ public sealed unsafe partial class WindowsDrive(string letter) : IDiscDrive, IDi
         var info = new RawReadInfo { DiskOffset = (sector - 150) * 2048L, SectorCount = (uint)count, TrackMode = 2 };
         fixed (byte* p = target)
             Control(Reader(), RawRead, &info, (uint)sizeof(RawReadInfo), p, (uint)(count * 2352));
+    }
+
+    private bool _noSubcode;
+
+    public bool? ReadEmphasis(int sector)
+    {
+        if (_noSubcode) return null;
+        const int count = 10, size = 2352 + Subcode.Bytes;
+        var info = new RawReadInfo { DiskOffset = (sector - 150) * 2048L, SectorCount = count, TrackMode = 5 };
+        var data = new byte[count * size];
+        try
+        {
+            fixed (byte* p = data) Control(Reader(), RawRead, &info, (uint)sizeof(RawReadInfo), p, (uint)data.Length);
+        }
+        // Nicht jedes Laufwerk liefert diese Daten. Dann gilt das Inhaltsverzeichnis.
+        catch (IOException) { _noSubcode = true; return null; }
+        return Subcode.Emphasis(Enumerable.Range(0, count).Select(i => (ReadOnlyMemory<byte>)data.AsMemory(i * size + 2352, Subcode.Bytes)));
     }
 
     public void SetSpeed(int factor)
@@ -117,8 +136,75 @@ public sealed unsafe partial class WindowsDrive(string letter) : IDiscDrive, IDi
     private static partial bool DeviceIoControl(SafeFileHandle device, uint code, void* input, uint inputSize, void* output, uint outputSize, out uint returned, nint overlapped);
 }
 
+/// <summary>Die Daten, die auf jeder CD neben der Musik laufen.</summary>
+public static class Subcode
+{
+    public const int Bytes = 96;
+
+    /// <param name="sectors">Je Sektor 96 Byte, darin steckt in Bit 6 der Kanal Q.</param>
+    /// <returns>Null, wenn kein Sektor lesbar ist.</returns>
+    public static bool? Emphasis(IEnumerable<ReadOnlyMemory<byte>> sectors)
+    {
+        var (with, without) = (0, 0);
+        foreach (var s in sectors)
+        {
+            var q = new byte[12];
+            for (var i = 0; i < Bytes; i++) if ((s.Span[i] & 0x40) != 0) q[i / 8] |= (byte)(0x80 >> i % 8);
+            // Nur die Zeitangabe, und nur wenn die Prüfsumme stimmt. Ein Datentitel hat keine Höhen.
+            if ((q[0] & 0x0F) != 1 || (q[0] & 0x40) != 0 || Crc(q.AsSpan(0, 10)) != (q[10] << 8 | q[11])) continue;
+            if ((q[0] & 0x10) != 0) with++; else without++;
+        }
+        return with + without == 0 ? null : with > without;
+    }
+
+    public static int Crc(ReadOnlySpan<byte> data)
+    {
+        var crc = 0;
+        foreach (var b in data)
+        {
+            crc ^= b << 8;
+            for (var i = 0; i < 8; i++) crc = ((crc & 0x8000) != 0 ? crc << 1 ^ 0x1021 : crc << 1) & 0xFFFF;
+        }
+        return ~crc & 0xFFFF;
+    }
+}
+
+/// <summary>Sucht Musik vor dem ersten Lied.</summary>
+public static class HiddenTrack
+{
+    /// <summary>Kürzere Abstände sind bei vielen CDs nur Stille.</summary>
+    public const int MinSectors = 5 * Toc.SectorsPerSecond;
+    private const int Places = 12, Block = 20, Loud = 64;
+
+    public enum Found { None, Music, Silent }
+
+    /// <summary>Hört an mehreren Stellen kurz hinein. Silent heißt: Der Bereich ist da, aber das Laufwerk liefert dort keinen Ton.</summary>
+    public static Found Look(IDiscDrive drive, Toc toc)
+    {
+        if (toc.IsContradictory || toc.SectorsBefore < MinSectors) return Found.None;
+        var buffer = new byte[Block * 2352];
+        for (int i = 0, failed = 0; i < Places && failed < 3; i++)
+        {
+            try { drive.ReadSectors(150 + (int)((toc.SectorsBefore - Block) * (i + 0.5) / Places), Block, buffer); }
+            catch (IOException) { failed++; continue; }
+            foreach (var s in MemoryMarshal.Cast<byte, short>(buffer)) if (s is > Loud or < -Loud) return Found.Music;
+        }
+        return Found.Silent;
+    }
+
+    public static Toc Find(IDiscDrive drive, Toc toc) => Look(drive, toc) switch
+    {
+        Found.Music => Add(toc),
+        Found.Silent => new Toc(toc.Tracks, toc.LeadOut) { SilentBefore = true },
+        _ => toc,
+    };
+
+    public static Toc Add(Toc toc) => toc.WithHidden(new(TocTrack.HiddenNumber, 150, true, toc.Tracks[0].Emphasis));
+}
+
 /// <summary>Meldet, wenn in einem der Laufwerke eine CD eingelegt oder entnommen wurde.</summary>
-public sealed class DiscWatcher(Func<IEnumerable<IDiscDrive>> drives)
+/// <param name="findHidden">Ob auch vor dem ersten Lied nach Musik gesucht wird.</param>
+public sealed class DiscWatcher(Func<IEnumerable<IDiscDrive>> drives, Func<bool>? findHidden = null)
 {
     private readonly Dictionary<string, uint?> _known = [];
 
@@ -142,7 +228,11 @@ public sealed class DiscWatcher(Func<IEnumerable<IDiscDrive>> drives)
             try { toc = drive.ReadToc(); }
             catch (IOException e) { Ignored?.Invoke(drive, e.Message); continue; }
             if (toc.HasAudio && toc.IsContradictory) Ignored?.Invoke(drive, Toc.ContradictoryText);
-            else if (toc.HasAudio) Inserted?.Invoke(drive, toc);
+            else if (toc.HasAudio)
+            {
+                if (findHidden?.Invoke() == true) toc = HiddenTrack.Find(drive, toc);
+                Inserted?.Invoke(drive, toc);
+            }
             else Ignored?.Invoke(drive, T("Das ist keine Audio-CD."));
         }
     }

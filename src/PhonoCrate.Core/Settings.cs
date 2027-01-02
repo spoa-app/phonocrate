@@ -15,6 +15,9 @@ public enum AlbumOrder { Artist, Title, Year }
 public enum SpellingRhythm { Off, Daily, Weekly, Monthly }
 
 /// <summary>Alle Einstellungen. Wird als lesbare JSON-Datei gespeichert.</summary>
+/// <summary>Wo in der Sammlung die Anzeige und der Equalizer stehen.</summary>
+public enum SoundPlace { Below, Left, Right }
+
 public sealed class Settings
 {
     /// <summary>Stand der Voreinstellungen, damit alte unveränderte Muster einmal umgestellt werden können.</summary>
@@ -39,6 +42,10 @@ public sealed class Settings
     public int Mp3Bitrate { get; set; } = 320;
     public ExistingFiles ExistingFiles { get; set; } = ExistingFiles.Skip;
     public bool WritePlaylist { get; set; }
+    /// <summary>Auch Musik speichern, die vor dem ersten Lied versteckt ist.</summary>
+    public bool FindHiddenTrack { get; set; } = true;
+    /// <summary>Alte CDs mit angehobenen Höhen (Pre-Emphasis) klingen sonst zu schrill.</summary>
+    public bool CorrectEmphasis { get; set; } = true;
     public bool WriteLog { get; set; } = true;
 
     // Namen
@@ -51,12 +58,18 @@ public sealed class Settings
     public bool DjMode { get; set; } = true;
     /// <summary>Was auf den Fenstern nicht erscheinen soll, als Kennungen. Unbekannte schaden nicht.</summary>
     public List<string> Hidden { get; set; } = [];
+    public SoundPlace MeterPlace { get; set; }
+    public SoundPlace EqualizerPlace { get; set; }
     public bool Shows(string part) => !Hidden.Contains(part);
     /// <summary>Eingeklappte Teile der Sammlung: people, albums, cover, tracks.</summary>
     public List<string> Folded { get; set; } = [];
     /// <summary>Die Sammlung ist ein eigenes Fenster und hängt nicht am Hauptfenster.</summary>
     public bool CollectionApart { get; set; } = true;
     public bool CollectionAtStart { get; set; }
+    /// <summary>Beim Einlegen zeigt das Hauptfenster den Reiter, der zur Disc passt.</summary>
+    public bool FollowDisc { get; set; } = true;
+    /// <summary>PhonoCrate im Kontextmenü von Ordnern und Musikdateien.</summary>
+    public bool ExplorerMenu { get; set; } = true;
     /// <summary>Strichcode scannen: zuletzt mit dem Handy statt der Webcam.</summary>
     public bool ScanByPhone { get; set; }
     public string Camera { get; set; } = "";

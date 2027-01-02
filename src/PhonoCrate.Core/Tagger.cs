@@ -41,7 +41,7 @@ public static class Tagger
         if (album.Composer is { Length: > 0 } composer && (newComposer || tag.Composers.Length == 0)) tag.Composers = [composer];
         WriteArea(file, album.OwnArea);
         tag.Track = (uint)track.ShownNumber;
-        tag.TrackCount = (uint)album.Tracks.Count;
+        tag.TrackCount = (uint)album.Tracks.Count(t => t.Number != TocTrack.HiddenNumber);
         tag.Disc = (uint)album.DiscNumber;
         tag.DiscCount = (uint)album.DiscCount;
         if (toc != null) tag.MusicBrainzDiscId = toc.MusicBrainzId;

@@ -106,6 +106,12 @@ public sealed class AreaSet
         return string.Join("; ", parts.DistinctBy(Areas.Key));
     }
 
+    /// <summary>Steht der Bereich durch die Quelle oder den Titel fest, kommt sein Genre nach vorn, genau wie bei einer Wahl von Hand.</summary>
+    public void Agree(AlbumInfo album) => album.Genre = Agree(album.Genre, Of(album));
+
+    /// <summary>Der Bereich kann aus der Quelle stammen und das Genre etwas anderes sagen, etwa „Classical“ bei Filmmusik. Das Genre des Bereichs kommt dann davor, das aus der Quelle bleibt.</summary>
+    internal string Agree(string genre, Area area) => area != Area.Music && Find(area) is { FillGenre: true } && Recognize(genre, "") != area ? GenreFor(genre, Area.Music, area) : genre;
+
     /// <summary>Was von Hand oder durch die Quelle feststeht, geht vor. Gibt es diesen Bereich nicht mehr, wird das Album neu eingeordnet.</summary>
     public Area Of(AlbumInfo album)
     {
@@ -209,7 +215,7 @@ public sealed class AreaGenre
     {
         // Seit dem letzten Wechsel von Hand geändert: Dann gilt das als neuer Ausgangspunkt.
         if (_before is not { } b || b.Filled != genre) b = (genre, from, "");
-        var filled = Areas.Current.GenreFor(b.Genre, b.Area, to);
+        var filled = b.Area == to ? Areas.Current.Agree(b.Genre, to) : Areas.Current.GenreFor(b.Genre, b.Area, to);
         _before = (b.Genre, b.Area, filled);
         return filled;
     }

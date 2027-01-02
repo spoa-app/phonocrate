@@ -15,6 +15,9 @@ public sealed class RecordedTrack
     public int Confirmed { get; set; }
     /// <summary>Beim Lesen nicht sicher oder von allen bekannten Kopien abweichend.</summary>
     public bool Unsure { get; set; }
+    /// <summary>Die Höhen sind beim Lesen abgesenkt worden. Die Prüfsumme gilt für die Daten davor, also für die CD selbst.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Corrected { get; set; }
     /// <summary>Dateinamen im selben Ordner.</summary>
     public List<string> Files { get; set; } = [];
 }
@@ -63,11 +66,18 @@ public sealed class AlbumRecord
         var path = PathFor(folder, toc);
         AlbumRecord? old = null;
         try { if (File.Exists(path)) old = Load(path); } catch (JsonException) { }
+        // Der versteckte Titel bleibt bekannt, auch wenn diesmal nicht nach ihm gesucht wurde.
+        if (toc.Hidden == null && old?.Toc.Hidden is { } hidden)
+        {
+            toc = toc.WithHidden(hidden);
+            if (album.Tracks.All(t => t.Number != hidden.Number) && old.Album.Tracks.FirstOrDefault(t => t.Number == hidden.Number) is { } known) album.Tracks.Insert(0, known);
+        }
         return new AlbumRecord
         {
             MusicBrainzDiscId = toc.MusicBrainzId, FreedbId = toc.FreedbId, SavedAt = DateTime.Now, LeadOut = toc.LeadOut, Album = album,
             Approximate = old?.Approximate ?? false, ImportedFrom = old?.ImportedFrom ?? "",
-            Tracks = toc.Tracks.Select(t =>
+            // Ein versteckter Titel, den niemand speichern wollte, fehlt auch nicht.
+            Tracks = toc.AllTracks.Where(t => t.Number != TocTrack.HiddenNumber || results.Any(r => r.Track == t.Number) || old?.Tracks.Any(x => x.Number == t.Number) == true).Select(t =>
             {
                 var before = old?.Tracks.FirstOrDefault(x => x.Number == t.Number);
                 var now = byNumber.GetValueOrDefault(t.Number);
@@ -78,6 +88,7 @@ public sealed class AlbumRecord
                     Checksum = now is { Checksum: not "" } ? now.Checksum : before?.Checksum ?? "",
                     Confirmed = now is { Checksum: not "" } && now.Checksum != before?.Checksum ? now.Confirmed : Math.Max(now?.Confirmed ?? 0, before?.Confirmed ?? 0),
                     Unsure = now is { State: TrackState.Done or TrackState.Suspicious } ? now.State == TrackState.Suspicious : before?.Unsure ?? false,
+                    Corrected = now is { Checksum: not "" } ? now.Corrected : before?.Corrected ?? false,
                     Files = files.Union(before?.Files ?? []).Where(f => File.Exists(Path.Combine(folder, f))).ToList(),
                 };
             }).ToList(),
@@ -224,7 +235,7 @@ public static class Retagger
         foreach (var m in waiting) File.Move(Parked(m.To), m.To);
 
         var results = moves.GroupBy(m => m.Track).Select(g =>
-            new TrackResult(g.Key.Number, g.Key.Unsure ? TrackState.Suspicious : TrackState.Done, g.Select(m => m.To).ToList(), "", g.Key.Checksum, g.Key.Confirmed)).ToList();
+            new TrackResult(g.Key.Number, g.Key.Unsure ? TrackState.Suspicious : TrackState.Done, g.Select(m => m.To).ToList(), "", g.Key.Checksum, g.Key.Confirmed, g.Key.Corrected)).ToList();
         // Ohne Musikdateien bleiben die Angaben zur CD trotzdem, wo sie sind. Zuletzt steht der Ordner, in dem das Album jetzt liegt.
         var folders = moves.Select(m => Path.GetDirectoryName(m.To)!).DefaultIfEmpty(folder).Where(f => f != target).Append(target).Distinct().ToList();
         if (!folders.Contains(folder)) MoveExtras(recordPath, folder, target, record.FreedbId);

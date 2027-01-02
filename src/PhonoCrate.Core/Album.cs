@@ -60,9 +60,9 @@ public sealed class AlbumInfo
         Title = $"{T("Unbekanntes Album")} {toc.FreedbId}",
         Source = T("keine Treffer"),
         Description = T("Ohne Titeldaten"),
-        Tracks = toc.AudioTracks.Select(t => new TrackInfo
+        Tracks = toc.AllAudio.Select(t => new TrackInfo
         {
-            Number = t.Number, Title = T($"Titel {t.Number:00}"), Artist = T("Unbekannter Künstler"),
+            Number = t.Number, Title = TocTrack.NameOf(t.Number), Artist = T("Unbekannter Künstler"),
         }).ToList(),
     };
 }

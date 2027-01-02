@@ -38,6 +38,8 @@ public sealed class CollectionItem
     public string Folder => Path.GetDirectoryName(RecordPath)!;
     public int TrackCount => Record.Tracks.Count(t => t.IsAudio);
     public int Confirmed => Record.Tracks.Count(t => t.IsAudio && t.Confirmed > 0);
+    /// <summary>Den versteckten Titel kennt die Datenbank mit den Prüfsummen nicht.</summary>
+    public int Checkable => Record.Tracks.Count(t => t.IsAudio && t.Number != TocTrack.HiddenNumber);
     public List<int> BadTracks => Record.Tracks.Where(t => t.Unsure).Select(t => t.Number).ToList();
     public bool Incomplete => CompleteFormats.Count == 0;
     /// <summary>Bei Alben ohne Titeldaten fehlt ohnehin alles, und lose Lieder haben nichts Gemeinsames.</summary>

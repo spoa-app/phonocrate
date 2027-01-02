@@ -3,9 +3,8 @@ namespace DvdSicherung;
 /// <summary>Erkennt kopiergeschützte Video-DVDs. Der Schutz wird nur gemeldet, nie umgangen.</summary>
 public static class Kopierschutz
 {
-    public const string Meldung =
-        "Diese DVD ist kopiergeschützt und wird deshalb nicht gesichert. " +
-        "Das Programm umgeht keinen Kopierschutz. Es wurde nichts gespeichert.";
+    public static string Meldung =>
+        T("Diese DVD ist kopiergeschützt und lässt sich nicht sichern, auch nicht als ISO oder Ordner. PhonoCrate umgeht keinen Kopierschutz.");
 
     /// <summary>True, wenn ein Sektor einer VOB-Datei als verschlüsselt gekennzeichnet ist.</summary>
     public static bool IstVerschluesselt(ReadOnlySpan<byte> s)

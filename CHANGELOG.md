@@ -1,5 +1,16 @@
 # Änderungen an PhonoCrate
 
+## 0.53.0 (02.01.2027)
+
+- Behoben: Erkannte das Programm den Bereich selbst, etwa Filmmusik, stand im Genre trotzdem nur, was die Quelle sagt, zum Beispiel „Classical“. Jetzt steht das Genre des Bereichs davor: „Filmmusik; Classical“. Schon gespeicherte Alben bleiben, wie sie sind.
+- Neu: **Versteckte Titel.** Manche CDs haben vor dem ersten Lied noch Musik, die kein Player anzeigt. Das Programm findet sie und speichert sie als Titel 0, wenn das Laufwerk diese Stelle lesen kann.
+- Neu: **Alte CDs mit Pre-Emphasis** klingen nicht mehr zu schrill. Das Programm erkennt sie und senkt die angehobenen Höhen beim Speichern wieder ab.
+- Neu: **Explorer-Kontextmenü.** Ein Rechtsklick auf einen Ordner oder Musikdateien bietet Abspielen, Bearbeiten, In die Sammlung übernehmen und MP3 erstellen. In Windows 11 steht das unter „Weitere Optionen anzeigen“.
+- Neu: Beim Einlegen einer CD oder DVD springt das Hauptfenster zum passenden Reiter.
+- Neu: **Anzeige und Equalizer am Rand.** Beide stehen auf Wunsch links oder rechts statt unten, einzeln wählbar unter Einstellungen, Ansicht.
+- DVDs: Knöpfe **Auswerfen** und **DVD einlesen**, die Auswahl **Fragen** bei vorhandenem Ordner und schon gesicherter DVD, Hilfetexte zu allen Einstellungen und ein Weg dorthin über das Zahnrad. Die Meldung bei geschützten DVDs sagt jetzt, warum auch ISO nicht geht.
+- Versteckte Titel, Pre-Emphasis, Springen und Kontextmenü lassen sich in den Einstellungen abschalten. Ab Werk sind sie an.
+
 ## 0.52.0 (02.01.2027)
 
 - Neu: **Am Klang erkennen.** Fehlen die Titel oder stimmen sie nicht, hört das Programm im Fenster „Bearbeiten“ die Titel an und fragt AcoustID, was es ist. Es zeigt die Vorschläge mit dem passenden Album, und du wählst aus. Geschrieben wird erst nach der Vorschau. Die Musik verlässt den PC nicht, nur ein Klangabdruck. AcoustID verlangt von jedem Nutzer einen eigenen kostenlosen Schlüssel, das Programm fragt beim ersten Mal danach.

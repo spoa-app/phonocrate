@@ -13,9 +13,23 @@ public sealed record Ergebnis(Status Status, string Meldung, IReadOnlyList<strin
 
 public sealed record Fortschritt(string Schritt, double Anteil);
 
+/// <summary>Eine Entscheidung, für die in den Einstellungen „Fragen“ steht.</summary>
+/// <param name="Antworten">Mögliche Werte von BeiVorhandenemOrdner oder BeiBereitsGesicherterDisc. Der erste ist der vorsichtige.</param>
+public sealed record Rueckfrage(string Text, IReadOnlyList<Enum> Antworten);
+
 /// <summary>Sichert eine eingelegte DVD nach den Einstellungen.</summary>
 public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>? fortschritt = null)
 {
+    /// <summary>Wartet auf die Antwort. Fehlt jemand zum Fragen, gilt die erste Antwort.</summary>
+    public Func<Rueckfrage, CancellationToken, Enum>? Fragen { get; init; }
+    private CancellationToken _abbruch;
+
+    private W Frage<W>(string text, params Enum[] antworten) where W : Enum
+    {
+        Melde(T("Wartet auf deine Antwort"), 0);
+        return (W)(Fragen?.Invoke(new(text, antworten), _abbruch) ?? antworten[0]);
+    }
+
     private const string VerlaufName = ".dvdsicherung-verlauf.json";
     private const int BlockSektoren = 512;
 
@@ -28,6 +42,7 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
         _hinweise.Clear();
         _pfade.Clear();
         _defekt.Clear();
+        _abbruch = abbruch;
         Ergebnis ergebnis;
         try
         {
@@ -74,8 +89,10 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
         var kennung = BerechneKennung(quelle, abbruch);
         var verlaufPfad = Path.Combine(ziel, VerlaufName);
         var verlauf = LiesVerlauf(verlaufPfad);
-        if (einstellungen.BeiBereitsGesicherterDisc == BeiBereitsGesicherterDisc.Ueberspringen
-            && verlauf.LastOrDefault(v => v.Kennung == kennung && formate.All(v.Formate.Contains) && v.Pfade.All(p => Path.Exists(Path.Combine(ziel, p)))) is { } alt)
+        if (einstellungen.BeiBereitsGesicherterDisc != BeiBereitsGesicherterDisc.ErneutSichern
+            && verlauf.LastOrDefault(v => v.Kennung == kennung && formate.All(v.Formate.Contains) && v.Pfade.All(p => Path.Exists(Path.Combine(ziel, p)))) is { } alt
+            && (einstellungen.BeiBereitsGesicherterDisc == BeiBereitsGesicherterDisc.Ueberspringen || Frage<BeiBereitsGesicherterDisc>(
+                T($"„{inhalt.Bezeichnung}“ ist schon gesichert. Was soll mit dieser DVD geschehen?"), BeiBereitsGesicherterDisc.Ueberspringen, BeiBereitsGesicherterDisc.ErneutSichern) == BeiBereitsGesicherterDisc.Ueberspringen))
         {
             _pfade.AddRange(alt.Pfade.Select(p => Path.Combine(ziel, p)));
             return Bilde(Status.BereitsGesichert, T($"\"{inhalt.Bezeichnung}\" ist schon gesichert."));
@@ -362,7 +379,10 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
     {
         static bool Belegt(string p) => File.Exists(p) || Directory.Exists(p) && Directory.EnumerateFileSystemEntries(p).Any();
         if (!Belegt(wunsch)) return wunsch;
-        switch (einstellungen.BeiVorhandenemOrdner)
+        var wahl = einstellungen.BeiVorhandenemOrdner;
+        if (wahl == BeiVorhandenemOrdner.Fragen)
+            wahl = Frage<BeiVorhandenemOrdner>(T($"Den Ordner „{wunsch}“ gibt es schon, und er ist nicht leer. Wohin mit dieser DVD?"), BeiVorhandenemOrdner.Nummerieren, BeiVorhandenemOrdner.Ueberschreiben, BeiVorhandenemOrdner.Abbrechen);
+        switch (wahl)
         {
             case BeiVorhandenemOrdner.Ueberschreiben: return wunsch;
             case BeiVorhandenemOrdner.Abbrechen: throw new SicherungsFehler(T($"Der Ordner \"{wunsch}\" ist schon belegt."));

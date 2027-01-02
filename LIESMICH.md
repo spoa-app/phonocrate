@@ -1,4 +1,4 @@
-# PhonoCrate 0.52.0
+# PhonoCrate 0.53.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -42,8 +42,12 @@ Die Demo speichert echte Dateien im Ordner für gerippte CDs und verwendet erfun
 - **Nirgends zu finden:** Titel von Hand eintragen und **Speichern** klicken. Kennt MusicBrainz die CD noch nicht, erscheint **Bei MusicBrainz eintragen**: Der Browser öffnet sich mit den ausgefüllten Angaben, du prüfst sie und schickst sie dort mit einem kostenlosen Konto selbst ab. Bitte nur gekaufte Original-CDs, keine selbst gebrannten, keine Kopien, und nur Angaben von der Hülle oder der CD. Sieh vorher nach, ob es das Album dort schon gibt.
 - **Lesefehler:** Die CD bleibt im Laufwerk, und der betroffene Titel ist in der Titelliste und im Protokoll markiert. Das Album steht dann auf der Liste **Nacharbeiten**. Hängt das Laufwerk bei einem Titel insgesamt fünf Minuten, geht es mit dem nächsten weiter. **Auswerfen** geht auch während des Einlesens und bricht es ab.
 - **Kopierschutz:** Ab dem Jahr 2000 gab es CDs mit absichtlich falschem Inhaltsverzeichnis. Das Programm meldet sie und liest sie nicht.
+- **Versteckte Titel:** Manche CDs haben vor dem ersten Lied noch Musik, die kein Player anzeigt. Das Programm sucht danach und speichert sie als Titel 0. Nicht jedes Laufwerk kann diese Stelle lesen. Wählst du den Titel ab, fehlt er später nicht.
+- **Alte CDs mit Pre-Emphasis:** Einige CDs, vor allem aus den achtziger Jahren, haben angehobene Höhen, die nur CD-Player wieder absenken. Das Programm erkennt das und korrigiert es beim Speichern. Verglichen wird vorher mit den unveränderten Daten.
 
 Unter Einstellungen, Laufwerk, kannst du das automatische Speichern abschalten. Dort lässt sich auch einstellen, dass unbekannte CDs ohne Nachfrage gespeichert werden, damit du sie später taggst.
+
+Beim Einlegen wechselt das Hauptfenster zum Reiter **CD** oder **DVD**, solange im anderen nichts läuft oder ungespeichert ist. Das und die beiden letzten Punkte schaltest du ebenfalls unter Einstellungen, Laufwerk, ab.
 
 ## Viele CDs am Stück: Stapelbetrieb
 
@@ -116,7 +120,7 @@ Ein Lied, das auf einem Album und auf einem Best-of liegt, gilt nicht als doppel
 
 ## Klassik, Filmmusik und Hörbücher
 
-Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, **Hörbücher**, **Naturgeräusche** und **Geräusche & Effekte** ein. Es richtet sich nach dem Genre, bei CDs auch nach MusicBrainz, und zählt M4B-Dateien zu den Hörbüchern. Alles bleibt in einer Sammlung, dort zeigst du einen Bereich allein an. Liegt das Programm falsch, änderst du den **Bereich** im Hauptfenster oder unter **Bearbeiten**, auch für mehrere Alben auf einmal. Wählst du den Bereich selbst, trägt das Programm auch das passende Genre ein, zum Beispiel „Hörbuch“. Es steht dann vorn, vorhandene Genres bleiben dahinter, getrennt durch einen Strichpunkt, und Nichtssagendes wie „misc“ entfällt. Wechselst du den Bereich noch einmal, verschwindet es wieder. Welches Genre das ist und ob es eingetragen wird, stellst du unter Einstellungen, **Bereiche**, für jeden Bereich ein.
+Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, **Hörbücher**, **Naturgeräusche** und **Geräusche & Effekte** ein. Es richtet sich nach dem Genre, bei CDs auch nach MusicBrainz, und zählt M4B-Dateien zu den Hörbüchern. Alles bleibt in einer Sammlung, dort zeigst du einen Bereich allein an. Liegt das Programm falsch, änderst du den **Bereich** im Hauptfenster oder unter **Bearbeiten**, auch für mehrere Alben auf einmal. Wählst du den Bereich selbst, trägt das Programm auch das passende Genre ein, zum Beispiel „Hörbuch“. Es steht dann vorn, vorhandene Genres bleiben dahinter, getrennt durch einen Strichpunkt, und Nichtssagendes wie „misc“ entfällt. Wechselst du den Bereich noch einmal, verschwindet es wieder. Welches Genre das ist und ob es eingetragen wird, stellst du unter Einstellungen, **Bereiche**, für jeden Bereich ein. Erkennt das Programm den Bereich selbst und passt das Genre aus der Quelle nicht dazu, kommt das passende davor: Aus „Classical“ wird bei einem Soundtrack „Filmmusik; Classical“.
 
 **Eigene Bereiche:** Unter Einstellungen, **Bereiche**, legst du eigene an, etwa für Kinderlieder. Alle außer Musik kannst du umbenennen, ordnen und abschalten, eigene auch entfernen. Mit **Stichwörter** ordnet das Programm selbst ein: Sie zählen im Genre und als ganzes Wort im Albumtitel. Ein bekanntes Genre geht dabei dem Titel vor, ein Soundtrack zu „Star Trek“ bleibt also Filmmusik. Was du von Hand festlegst, bleibt immer. Entfernst du einen Bereich, fragt das Programm, in welchen anderen seine Alben kommen. Die Dateien bleiben, wo sie sind.
 
@@ -152,6 +156,7 @@ In der **Sammlung** markierst du Alben oder Titel und klickst auf **Abspielen**.
 - **Überblenden:** In der Warteschlange stellst du bis zu 12 Sekunden ein. Ausgeschaltet folgen die Stücke ohne Pause aufeinander, richtig für Live-Alben und Klassik.
 - **Anzeige zur Musik:** Über der Leiste in der Sammlung, als zwei Zeiger wie am Tapedeck, als Balken über die Tonhöhen oder als Schwingung. Grün ist normal, orange laut, rot nah an der Grenze. Ein Klick auf die Überschrift klappt sie ein.
 - **Equalizer:** Ebenfalls über der Leiste, anfangs zugeklappt und aus. Zehn Regler von 31 Hz bis 16 kHz, fertige Vorlagen wie **Bass anheben** oder **Klassik** und eigene. Doppelklick auf einen Regler stellt ihn auf null. Mit **Passend zum Bereich** wechselt die Vorlage von selbst, zum Beispiel für Hörbücher. Er ändert nur, was du hörst, nie die Dateien, und regelt so herunter, dass nichts übersteuert. Im Equalizer wählst du 5, 10, 15 oder 31 Bänder und trägst unter **Frequenzen** auf Wunsch eigene ein.
+- **Am Rand statt unten:** Unter Einstellungen, **Ansicht**, stellst du Anzeige und Equalizer einzeln nach links oder rechts. Ist das Fenster dafür zu schmal, stehen sie unten.
 - **Platz schaffen:** Ein Klick auf die Überschrift klappt Interpreten, Alben, Cover oder Titel zu einem schmalen Streifen ein, der nächste holt sie zurück. **Kompakt** lässt nur Alben und Titel stehen, **Alles zeigen** holt alles zurück.
 - **Weniger sehen:** In den Einstellungen unter **Ansicht** nimmst du den Haken bei allem weg, was du auf den Fenstern nicht brauchst, oder klickst auf **Nur das Nötigste**. Die Funktionen bleiben, nur die Anzeige verschwindet. Warnungen und Fehler siehst du immer.
 - **Was als Nächstes kommt:** In der Sammlung und in der Warteschlange ist das laufende Stück grün und trägt ein ▶. Das nächste ist hellgelb (+1), das übernächste dunkler gelb (+2), das dritte hellorange (+3). Auch der Auto-DJ legt die nächsten drei vorab fest, sobald er ihr Tempo kennt. Verschiebst du etwas, ändert sich die Reihenfolge sofort.
@@ -186,7 +191,9 @@ Sind die Ordner verschieden, erscheint im Fenster **Sammlung** der Knopf **gerip
 
 Im Reiter **DVD** werden aus Film-DVDs MP4-Dateien und aus Daten-DVDs ISO-Dateien. Beim Einlegen einer DVD wechselt das Programm dorthin und legt los, wenn „Neue DVDs werden sofort gesichert“ eingeschaltet ist. Zielordner, Formate und Qualität stehen dort unter **Einstellungen**.
 
-- Kopiergeschützte DVDs erkennt das Programm und meldet sie. Es sichert sie nicht.
+- Kopiergeschützte DVDs erkennt das Programm und meldet sie. Es sichert sie nicht, auch nicht als ISO oder Ordner, weil es dafür den Kopierschutz umgehen müsste.
+- Mit **DVD einlesen** startest du die eingelegte DVD noch einmal, **Auswerfen** öffnet die Schublade.
+- Gibt es den Ordner schon oder ist die DVD schon gesichert, entscheidet die Einstellung. Mit **Fragen** wartet das Programm auf deine Antwort. Die Einstellungen für DVDs erreichst du auch über das Zahnrad.
 - Solange eine CD gelesen wird oder der Stapelbetrieb an ist, ruht die DVD-Erkennung. Umgekehrt ruhen die CDs, solange eine DVD gesichert wird.
 - Für MP4 wird ffmpeg gebraucht, siehe unten.
 
@@ -324,6 +331,8 @@ Mit **Neu taggen** wählst du einen Albumordner. Das Programm sucht erneut, auch
 ## Einstellungen
 
 Alle Einstellungen stehen im Fenster **Einstellungen**. Gespeichert werden sie in `%APPDATA%\PhonoCrate\einstellungen.json`. Liegt eine `einstellungen.json` neben der EXE, gilt stattdessen diese. Ein Klick auf das Fragezeichen neben einer Einstellung erklärt sie kurz.
+
+**Im Explorer:** Ein Rechtsklick auf einen Ordner oder Musikdateien zeigt das Menü **PhonoCrate** mit **Abspielen**, **Bearbeiten**, **In die Sammlung übernehmen** und **MP3 erstellen**. In Windows 11 steht es unter „Weitere Optionen anzeigen“. In den Einstellungen schaltest du es ab, beim Deinstallieren verschwindet es.
 
 Platzhalter für Ordner und Dateinamen:
 

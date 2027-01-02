@@ -39,6 +39,9 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        var order = ExplorerMenu.Parse(args);
+        // Ein Auftrag aus dem Explorer gilt nur einmal, nicht auch nach einem Neustart.
+        if (Array.IndexOf(args, ExplorerMenu.Argument) is >= 0 and var from) args = [.. args.Take(from), .. args.Skip(from + 3)];
         _args = args.Where(a => a is not (Autostart.Argument or SingleInstance.RestartArgument)).ToArray();
         Minimized = args.Contains(Autostart.Argument);
         ForceBackup = args.Contains("--demo-sichern");
@@ -65,6 +68,7 @@ public static class Program
         LoadTexts();
         try { Texts.Use((DemoMode ? null : Installation.ChosenLanguage) ?? Settings.Load(SettingsPath).Language); }
         catch (Exception e) when (e is System.Text.Json.JsonException or IOException or UnauthorizedAccessException) { Texts.Use(""); }
+        if (order != null) ExplorerMenu.Leave(order);
         // „Neu taggen“ von außen darf neben dem laufenden Programm öffnen.
         if (!DemoMode && RetagFolder == null && !SingleInstance.Acquire(SettingsPath, args.Contains(SingleInstance.RestartArgument), Minimized)) return;
         if (!DemoMode)

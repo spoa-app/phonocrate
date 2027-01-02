@@ -134,6 +134,44 @@ public sealed class OberflaechenTests : IDisposable
     }, default);
 
     [Fact]
+    public Task AuswerfenNeuEinlesenUndFragen() => Sitzung.Dispatch(async () =>
+    {
+        Grundlage(e => (e.FormateDatenDvd, e.BeiBereitsGesicherterDisc, e.Auswerfen) = ([Format.Iso], BeiBereitsGesicherterDisc.Fragen, Auswerfen.Nie));
+        var l = new TestLaufwerk(Path.Combine(Beispiele, "Daten-DVD.iso"));
+        var (m, gefragt) = (new DvdModell(Datei, _ => [l]), 0);
+        m.FrageGestellt += () => gefragt++;
+        var f = new TestFenster(m);
+        f.Show();
+        m.Starten();
+        await WarteAuf(() => m.HatErgebnisse && m.LaufwerkFrei);
+        Klick(Suche<Button>(f, b => b.Content as string == "DVD einlesen"));
+        await WarteAuf(() => m.HatFrage);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal((1, false), (gefragt, m.LaufwerkFrei));
+        Foto(f, "7-frage");
+        Klick(Suche<Button>(f, b => b.Content as string == "Überspringen" && b.IsEffectivelyVisible));
+        await WarteAuf(() => m.Ergebnisse.Count == 2 && m.LaufwerkFrei);
+        Assert.Equal(("Schon vorhanden", false), (m.Ergebnisse[0].Zustand, m.HatFrage));
+        // Auch eine offene Frage lässt sich abbrechen.
+        m.JetztSichern();
+        await WarteAuf(() => m.HatFrage);
+        m.Abbrechen();
+        await WarteAuf(() => m.Ergebnisse.Count == 3 && m.LaufwerkFrei);
+        Assert.Equal(("Abgebrochen", false), (m.Ergebnisse[0].Zustand, m.HatFrage));
+        Klick(Suche<Button>(f, b => b.Content as string == "Auswerfen"));
+        await WarteAuf(() => l.Auswuerfe == 1 && m.LaufwerkFrei);
+        // Geschützte DVD: Der Grund steht gleich da, auch ohne Versuch.
+        m.Automatik = false;
+        l.Iso = null;
+        await WarteAuf(() => m.Ueberschrift == "Leg eine DVD ein");
+        (l.MeldetSchutz, l.Iso) = (true, Path.Combine(Beispiele, "Video-DVD.iso"));
+        await WarteAuf(() => m.Untertitel.Contains("auch nicht als ISO"));
+        Foto(f, "8-geschuetzt");
+        await m.Beenden();
+        return true;
+    }, default);
+
+    [Fact]
     public Task PausiertSolangeCdsDasLaufwerkBrauchen() => Sitzung.Dispatch(async () =>
     {
         Grundlage(e => e.FormateDatenDvd = [Format.Iso]);

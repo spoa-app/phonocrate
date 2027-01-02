@@ -97,6 +97,28 @@ public sealed class SicherungsTests : IDisposable
     }
 
     [Fact]
+    public void FragenLaesstDieWahl()
+    {
+        var gefragt = new List<Rueckfrage>();
+        Ergebnis Mit(Enum antwort) => new Sicherer(_e) { Fragen = (f, _) => { gefragt.Add(f); return antwort; } }.Sichern(new TestLaufwerk(Daten));
+        _e.BeiBereitsGesicherterDisc = BeiBereitsGesicherterDisc.Fragen;
+        Assert.Equal(Status.Gesichert, Mit(BeiBereitsGesicherterDisc.Ueberspringen).Status);
+        Assert.Empty(gefragt);
+        Assert.Equal(Status.BereitsGesichert, Mit(BeiBereitsGesicherterDisc.Ueberspringen).Status);
+        Assert.Contains("FOTOS 2024", gefragt.Single().Text);
+        Assert.Equal(Status.Gesichert, Mit(BeiBereitsGesicherterDisc.ErneutSichern).Status);
+        Assert.True(Directory.Exists(Pfad("FOTOS 2024 (2)")));
+        // Ohne jemanden zum Fragen gilt der vorsichtige Weg.
+        Assert.Equal(Status.BereitsGesichert, Sichere(new TestLaufwerk(Daten)).Status);
+
+        (_e.BeiBereitsGesicherterDisc, _e.BeiVorhandenemOrdner) = (BeiBereitsGesicherterDisc.ErneutSichern, BeiVorhandenemOrdner.Fragen);
+        Assert.Equal(Status.Fehlgeschlagen, Mit(BeiVorhandenemOrdner.Abbrechen).Status);
+        Assert.Equal(2, Uebrig().Count(Directory.Exists));
+        Assert.StartsWith(Pfad("FOTOS 2024") + Path.DirectorySeparatorChar, Mit(BeiVorhandenemOrdner.Ueberschreiben).Pfade[0]);
+        Assert.StartsWith(Pfad("FOTOS 2024 (3)"), Sichere(new TestLaufwerk(Daten)).Pfade[0]);
+    }
+
+    [Fact]
     public void TitellisteDerVideoDvd()
     {
         using var q = new AbbildQuelle(Video);

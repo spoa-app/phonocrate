@@ -5,7 +5,13 @@ using System.Text;
 namespace PhonoCrate.Core;
 
 /// <param name="Offset">Absolute Startposition in Sektoren, einschließlich der 150 Sektoren Vorlauf.</param>
-public sealed record TocTrack(int Number, int Offset, bool IsAudio);
+/// <param name="Emphasis">Laut Inhaltsverzeichnis mit angehobenen Höhen aufgenommen. Manche CDs sagen es nur in den Daten selbst.</param>
+public sealed record TocTrack(int Number, int Offset, bool IsAudio, bool Emphasis = false)
+{
+    /// <summary>Titel 0 ist Musik vor dem ersten Lied, zu der man auf alten Playern nur mit Zurückspulen kommt.</summary>
+    public const int HiddenNumber = 0;
+    public static string NameOf(int number) => number == HiddenNumber ? T("Versteckter Titel") : T($"Titel {number:00}");
+}
 
 /// <summary>Inhaltsverzeichnis einer CD samt der daraus berechneten Kennungen.</summary>
 public sealed class Toc
@@ -14,17 +20,31 @@ public sealed class Toc
     /// <summary>Abstand zwischen Audio- und Datenteil bei Enhanced CDs (Lead-out, Lead-in, Vorlauf).</summary>
     private const int SessionGap = 11400;
 
+    /// <summary>Die Titel aus dem Inhaltsverzeichnis. Nur sie zählen für die Kennungen.</summary>
     public IReadOnlyList<TocTrack> Tracks { get; }
+    /// <summary>Musik vor dem ersten Lied, falls es dort welche gibt.</summary>
+    public TocTrack? Hidden { get; }
     public int LeadOut { get; }
 
     public Toc(IEnumerable<TocTrack> tracks, int leadOut)
     {
-        Tracks = tracks.OrderBy(t => t.Number).ToArray();
+        var all = tracks.OrderBy(t => t.Number).ToList();
+        Hidden = all.FirstOrDefault(t => t.Number == TocTrack.HiddenNumber);
+        Tracks = all.Where(t => t.Number != TocTrack.HiddenNumber).ToArray();
         LeadOut = leadOut;
         if (Tracks.Count == 0) throw new ArgumentException(T("Inhaltsverzeichnis ohne Titel."));
     }
 
     public IEnumerable<TocTrack> AudioTracks => Tracks.Where(t => t.IsAudio);
+    /// <summary>Alle Titel samt dem versteckten.</summary>
+    public IEnumerable<TocTrack> AllTracks => Hidden == null ? Tracks : Tracks.Prepend(Hidden);
+    public IEnumerable<TocTrack> AllAudio => AllTracks.Where(t => t.IsAudio);
+
+    /// <summary>Sektoren vor dem ersten Lied, ohne den üblichen Vorlauf.</summary>
+    public int SectorsBefore => Tracks[0] is { IsAudio: true, Number: 1 } first ? first.Offset - 150 : 0;
+    /// <summary>Vor dem ersten Lied ist Platz, aber dort war nichts zu hören.</summary>
+    public bool SilentBefore { get; init; }
+    public Toc WithHidden(TocTrack? hidden) => hidden == null ? this : new(Tracks.Prepend(hidden), LeadOut);
     /// <summary>Endet die CD laut Verzeichnis, bevor ihr letzter Titel beginnt, oder stehen die Titel nicht der Reihe nach? Das kommt bei CDs mit Kopierschutz vor. Sie werden nur gemeldet, nie gelesen.</summary>
     public bool IsContradictory => LeadOut <= Tracks[^1].Offset || Tracks.Zip(Tracks.Skip(1)).Any(p => p.Second.Offset <= p.First.Offset);
     public static string ContradictoryText => T("Diese CD lässt sich nicht einlesen. Laut ihrem Inhaltsverzeichnis endet sie, bevor der letzte Titel beginnt. So sehen CDs mit Kopierschutz aus, die es ab dem Jahr 2000 gab. Das Programm umgeht keinen Kopierschutz.");

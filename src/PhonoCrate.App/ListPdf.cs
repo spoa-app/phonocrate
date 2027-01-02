@@ -70,7 +70,7 @@ public static class ListPdf
             if (o.Folders) Add(Texts.Isolate(i.Folder), 8.5, Brushes.DimGray, after: o.Tracks ? 2 : 7, keep: o.Tracks);
             if (!o.Tracks) continue;
             var toc = i.Record.Toc;
-            var tracks = toc.AudioTracks.ToList();
+            var tracks = toc.AllAudio.ToList();
             foreach (var t in tracks)
             {
                 var info = a.Tracks.FirstOrDefault(x => x.Number == t.Number);

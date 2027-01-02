@@ -38,8 +38,9 @@ public partial class MainWindow : Window
             Pausiert = () => _model.NeedsDrive,
         };
         _model.DriveInUse = () => _dvd.Laeuft;
-        _dvd.DvdErkannt += () => { DvdTab.IsVisible = true; Tabs.SelectedItem = DvdTab; ComeBack(); };
-        _model.DiscFound += ComeBack;
+        _dvd.DvdErkannt += () => { DvdTab.IsVisible = true; Follow(DvdTab); ComeBack(); };
+        _dvd.FrageGestellt += () => { ShowDvd(); DvdView.ZeigeSichern(); Sound(0x30); };
+        _model.DiscFound += () => { Follow(CdTab); ComeBack(); };
         void AskArtist() => Hint.Ask(_model, _model is { HasView: true, IsLocked: false, BatchMode: false } ? _model.Artist : "", _model.ArtistIsSure);
         Hint.Take = name => _model.Artist = name;
         _model.PropertyChanged += (_, e) => { if (e.PropertyName is nameof(MainModel.Artist) or nameof(MainModel.HasView) or nameof(MainModel.IsLocked)) AskArtist(); };
@@ -49,12 +50,15 @@ public partial class MainWindow : Window
         if (!Program.DemoMode || Program.ForceBackup) _model.StartAutoBackup();
         if (_model.Settings.WebPlayer) _ = _model.Web.RefreshAsync();
         if (Program.Minimized) WindowState = WindowState.Minimized;
-        SingleInstance.OnSecondStart(() => Avalonia.Threading.Dispatcher.UIThread.Post(ShowMain));
+        // Der Explorer startet je markierter Datei ein Programm, deshalb wird kurz gesammelt.
+        _orders.Tick += async (_, _) => { _orders.Stop(); await TakeOrdersAsync(false); };
+        SingleInstance.OnSecondStart(() => Avalonia.Threading.Dispatcher.UIThread.Post(() => { _orders.Stop(); _orders.Start(); }));
         Opened += async (_, _) =>
         {
             if (_opened) return;
             _opened = true;
             if (_model.Settings.CollectionAtStart && !Program.Minimized && Program.RetagFolder == null) OpenCollection(null, new());
+            if (!Program.DemoMode) await TakeOrdersAsync(true);
             await LookForUpdateAsync();
         };
         _model.ViewChanged += ShowParts;
@@ -87,6 +91,58 @@ public partial class MainWindow : Window
             foreach (var c in controls) c.IsVisible = _model.Settings.Shows("main." + part);
         // Liegt gerade eine DVD im Laufwerk, bleibt ihr Reiter bis zum Wechsel.
         DvdTab.IsVisible = _model.Settings.Shows("main.dvd") || Tabs.SelectedItem == DvdTab;
+    }
+
+    /// <summary>Zeigt den Reiter zur eingelegten Disc, außer jemand ist gerade mit etwas anderem beschäftigt.</summary>
+    private void Follow(TabItem tab)
+    {
+        if (!_model.Settings.FollowDisc || _dvd.Formular.Geaendert && Tabs.SelectedItem == DvdTab) return;
+        if (tab == DvdTab ? _model.Busy : _dvd.Laeuft) return;
+        Tabs.SelectedItem = tab;
+        if (tab == DvdTab) DvdView.ZeigeSichern();
+    }
+
+    private readonly Avalonia.Threading.DispatcherTimer _orders = new() { Interval = TimeSpan.FromMilliseconds(400) };
+    private long _ordered = -10_000;
+
+    /// <summary>Führt aus, was im Kontextmenü des Explorers gewählt wurde. Ohne Auftrag wollte jemand nur das Fenster sehen.</summary>
+    private async Task TakeOrdersAsync(bool starting)
+    {
+        var orders = await Task.Run(ExplorerMenu.Collect);
+        if (orders.Count == 0)
+        {
+            // Nachzügler, deren Auftrag schon mit den anderen abgeholt ist.
+            if (!starting && Environment.TickCount64 - _ordered > 5_000) ShowMain();
+            return;
+        }
+        _ordered = Environment.TickCount64;
+        Window window = _collection ?? (Window)this;
+        if (_collection == null) ShowMain();
+        else
+        {
+            if (_collection.WindowState == WindowState.Minimized) _collection.WindowState = WindowState.Normal;
+            _collection.Activate();
+        }
+        try { await ExplorerMenu.RunAsync(_model, window, orders, t => { if (_collection != null) _collection.Say(t); else _model.Status = t; }); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _model.Status = e.Message; }
+    }
+
+    private void UpdateExplorerMenu()
+    {
+        if (Program.DemoMode || Environment.ProcessPath is not { } exe) return;
+        var on = _model.Settings.ExplorerMenu;
+        _ = Task.Run(() =>
+        {
+            try { ExplorerMenu.Set(on, exe); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
+        });
+    }
+
+    private void ShowDvd()
+    {
+        DvdTab.IsVisible = true;
+        Tabs.SelectedItem = DvdTab;
+        ShowMain();
     }
 
     /// <summary>Holt das geschlossene Hauptfenster zurück, wenn es etwas zu sehen gibt.</summary>
@@ -266,9 +322,10 @@ public partial class MainWindow : Window
         try { changed = await window.ShowDialog<Settings?>(owner); }
         finally { _settings = null; }
         if (_ending) return;
+        if (window.ShowsDvd) { ShowDvd(); DvdView.ZeigeEinstellungen(); }
         var databaseFolder = _model.DatabaseFolder;
         var renumber = changed != null && changed.DiscFolders != _model.Settings.DiscFolders;
-        if (changed != null) _model.Apply(changed);
+        if (changed != null) { _model.Apply(changed); UpdateExplorerMenu(); }
         ShowNewVersion(_model.Settings.CheckForUpdates ? window.Release : null, false);
         if (renumber) await RenumberAsync(_model, owner, true);
         var moving = !Folders.Same(databaseFolder, _model.DatabaseFolder);
@@ -304,6 +361,7 @@ public partial class MainWindow : Window
     {
         if (Program.DemoMode || Environment.ProcessPath is not { } exe) return;
         // Im Hintergrund, denn auch Registrierung und Dateien können auf sich warten lassen.
+        UpdateExplorerMenu();
         var databaseFolder = _model.DatabaseFolder;
         _ = Task.Run(async () =>
         {

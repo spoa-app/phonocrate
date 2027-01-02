@@ -70,8 +70,13 @@ public sealed class EditWindow : Window
     private readonly Func<Task<string>>? _start;
 
     /// <param name="tracks">Nur diese Titel, sonst ganze Alben.</param>
+    /// <summary>Das offene Fenster, falls gerade etwas bearbeitet wird.</summary>
+    public static EditWindow? Current { get; private set; }
+
     public EditWindow(MainModel model, List<CollectionItem> items, HashSet<(string Path, int Number)>? tracks = null)
     {
+        Opened += (_, _) => Current = this;
+        Closed += (_, _) => Current = null;
         (_model, _items, _wholeAlbums) = (model, items, tracks == null);
         _rows = items.SelectMany(i => i.Album.Tracks.Where(t => tracks == null || tracks.Contains((i.RecordPath, t.Number))).OrderBy(t => t.ShownNumber).Select(t => new Row(i, t))).ToList();
         Title = !_wholeAlbums ? _rows.Count == 1 ? T("1 Titel bearbeiten") : T($"{_rows.Count} Titel bearbeiten") : items.Count == 1 ? T("1 Album bearbeiten") : T($"{items.Count} Alben bearbeiten");
@@ -322,7 +327,7 @@ public sealed class EditWindow : Window
     {
         if (ReadFields() is not { } edit) return;
         if (_rows.Any(r => string.IsNullOrWhiteSpace(r.Title))) { _status.Text = T("Ein Titel ist leer."); return; }
-        if (_rows.Any(r => !int.TryParse(r.Number, out var n) || n is < 1 or > 99)) { _status.Text = T("Die Titelnummer muss eine Zahl von 1 bis 99 sein."); return; }
+        if (_rows.Any(r => !int.TryParse(r.Number, out var n) || n > 99 || n < Math.Min(r.Position, 1))) { _status.Text = T("Die Titelnummer muss eine Zahl von 1 bis 99 sein."); return; }
         var rows = _rows.ToLookup(r => r.Item);
         var changes = _items.Select((item, i) => new MainModel.AlbumChange(item, edit.Apply(item.Album, rows[item].ToDictionary(r => r.Position, r => (r.Title.Trim(), r.Artist.Trim())), i + 1, _items.Count,
             rows[item].ToDictionary(r => r.Position, r => int.Parse(r.Number))))).ToList();

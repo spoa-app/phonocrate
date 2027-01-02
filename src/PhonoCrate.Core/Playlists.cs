@@ -108,7 +108,7 @@ public sealed class Playlists(string root)
         if ((files.FirstOrDefault(f => f.EndsWith(".flac", StringComparison.OrdinalIgnoreCase)) ?? files.FirstOrDefault()) is not { } file) return null;
         var info = item.Album.Tracks.FirstOrDefault(t => t.Number == number);
         var toc = item.Record.Toc;
-        var seconds = toc.AudioTracks.FirstOrDefault(t => t.Number == number) is { } there ? (int)Math.Round(toc.LengthOf(there).TotalSeconds) : 0;
+        var seconds = toc.AllAudio.FirstOrDefault(t => t.Number == number) is { } there ? (int)Math.Round(toc.LengthOf(there).TotalSeconds) : 0;
         return new(Path.GetRelativePath(root, Path.Combine(item.Folder, file)).Replace(Path.DirectorySeparatorChar, '/'),
             info?.Artist is { Length: > 0 } own ? own : item.Album.Artist, info?.Title is { Length: > 0 } title ? title : Path.GetFileNameWithoutExtension(file), seconds);
     }

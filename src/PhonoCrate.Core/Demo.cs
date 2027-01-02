@@ -16,6 +16,10 @@ public sealed class SimulatedDrive(Toc toc, string name = "Demo") : IDiscDrive
     /// <summary>Wird vor jedem Lesen aufgerufen und kann die Daten eines Sektors stören oder einen Fehler auslösen.</summary>
     public Action<int, Memory<byte>>? Disturb { get; set; }
 
+    /// <summary>Was die Daten neben der Musik zu angehobenen Höhen sagen.</summary>
+    public bool? Emphasis { get; set; }
+    public bool? ReadEmphasis(int sector) => Emphasis;
+
     public uint? MediaState() => _state;
     public Toc ReadToc() => Toc;
     public void SetSpeed(int factor) { }

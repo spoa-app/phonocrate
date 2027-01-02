@@ -16,7 +16,7 @@ public sealed record CoverHit(string Kind, string Id, string Text, byte[] Previe
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.52.0";
+    public static readonly string Version = "0.53.0";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
     private static DateTime _musicBrainzPause = DateTime.MinValue;
@@ -433,6 +433,7 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
             }
             var details = string.Join(", ", new[] { Left4(date), country, Str(r, "disambiguation"),
                 cds.Count > 1 ? T($"CD {album.DiscNumber} von {cds.Count}") : "", match switch { Match.DiscId => "", Match.LengthsFit => T("Titellängen passen"), _ => T("Titellängen weichen ab") } }.Where(x => x != ""));
+            Areas.Current.Agree(album);
             album.Description = $"{artist} – {album.Title}" + (details != "" ? $" ({details})" : "");
             var tracks = Items(medium, "tracks").ToDictionary(t => t.GetProperty("position").GetInt32());
             foreach (var t in toc.AudioTracks)
@@ -563,7 +564,7 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
             count = Math.Max(Math.Max(2, number), suffix.Groups[2].Success ? int.Parse(suffix.Groups[2].Value) : 0);
             title = title[..suffix.Index];
         }
-        return new AlbumInfo
+        var album = new AlbumInfo
         {
             DiscNumber = number, DiscCount = count,
             Artist = albumArtist, Title = title, Year = fields.GetValueOrDefault("DYEAR", ""), Genre = fields.GetValueOrDefault("DGENRE", ""),
@@ -574,6 +575,8 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
                 return new TrackInfo { Number = x.t.Number, Artist = a, Title = n != "" ? n : T($"Titel {x.t.Number:00}") };
             }).ToList(),
         };
+        Areas.Current.Agree(album);
+        return album;
     }
 
     // ---- Abrufe ----
