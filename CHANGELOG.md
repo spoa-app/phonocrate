@@ -4,6 +4,7 @@
 
 - Neu: **Sprecher nachschlagen** für Hörbücher in der Sammlung, beim Album oder unter „Weitere Aktionen“ für alle auf einmal. Das Programm fragt MusicBrainz, die Deutsche Nationalbibliothek und, mit deinem Schlüssel, Discogs. Daneben steht das Cover groß, zum Ablesen und Eintippen. Gespeichert wird erst nach einer Vorschau.
 - Behoben: Nach einem Update ging der Knopf **Jetzt neu starten** verloren, wenn die Einstellungen zu waren oder gerade eine CD gelesen wurde. Er bleibt jetzt im Hauptfenster stehen. Läuft noch etwas, wartet der Neustart, bis es fertig ist. Auch das Laden geht weiter, wenn du die Einstellungen schließt.
+- Behoben: **Jahr**, **CD** und **von** waren im Hauptfenster doppelt so hoch wie die anderen Felder, sobald unter dem Genre Vorschläge standen.
 
 ## 0.56.0 (02.01.2027)
 

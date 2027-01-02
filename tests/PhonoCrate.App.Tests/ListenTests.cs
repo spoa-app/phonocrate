@@ -798,6 +798,16 @@ public partial class AccessTests
         model.Genre = "Filmmusik; Classical";
         await Task.Delay(50);
         Assert.Contains("Filmmusik, Hauptgenre", Names(main.FindControl<GenreTags>("GenrePart")!));
+        // Die Vorschläge unter dem Genre machen die Zeile höher, aber nicht die Felder daneben.
+        var (fields, year) = (main.FindControl<GenreTags>("GenrePart")!, main.FindControl<TextBox>("YearPart")!);
+        fields.SetCurrentValue(GenreTags.KnownProperty, ["Pop", "Hard Rock", "Rap"]);
+        await Task.Delay(100);
+        main.UpdateLayout();
+        var (line, artist) = (fields.GetVisualDescendants().OfType<Border>().First(), main.FindControl<TextBox>("ArtistBox")!);
+        Assert.True(fields.Bounds.Height > year.Bounds.Height + 10);
+        Assert.Equal(artist.Bounds.Height, year.Bounds.Height, 1.0);
+        Assert.Equal(artist.Bounds.Height, line.Bounds.Height, 1.0);
+        Assert.Equal(fields.TranslatePoint(default, main)!.Value.Y, year.TranslatePoint(default, main)!.Value.Y, 1.0);
         Shoot(main, "genre-haupt");
 
         model.Collection.Items[0].Album.Genre = "Filmmusik; Classical";
