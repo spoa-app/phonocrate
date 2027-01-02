@@ -197,6 +197,7 @@ Si las carpetas son distintas, en la ventana **Colección** aparece un botón pa
 La pestaña **DVD** convierte las películas en DVD en archivos MP4 y los DVD de datos en archivos ISO. Al insertar un DVD, el programa cambia a esa pestaña y empieza si «Los DVD nuevos se guardan enseguida» está activado. La carpeta de destino, los formatos y la calidad están allí en **Ajustes**.
 
 - El programa detecta los DVD protegidos contra copia y avisa. No los guarda, tampoco como ISO o carpeta, porque tendría que eludir la protección.
+- Antes de guardar eliges con las casillas qué títulos se convierten en MP4 o MKV y, si quieres, les das nombres de archivo propios. Los títulos cortos están desmarcados al principio. El ISO y la carpeta contienen siempre el DVD completo. El guardado automático usa la selección inicial.
 - **Leer DVD** vuelve a empezar con el DVD insertado, **Expulsar** abre la bandeja.
 - Si la unidad no responde al leer, puedes **Cancelar** o **Expulsar** en cualquier momento. Si no llega nada del disco durante 60 segundos, el programa se detiene solo y dice el motivo. El tiempo se cambia en los ajustes de DVD, en la parte avanzada.
 - Si la carpeta ya existe o el DVD ya está guardado, decide el ajuste. Con **Preguntar**, el programa espera tu respuesta. A los ajustes de DVD también llegas con la rueda dentada.

@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Til filmfiler mangler det gratis program ffmpeg endnu. Data-dvd'er kan allerede gemmes.",
  "ffmpeg.exe auswählen …": "Vælg ffmpeg.exe …",
  "Ton:": "Lyd:",
- "zu kurz": "for kort",
  "ISO-Datei sichern …": "Gem ISO-fil …",
  "Zielordner öffnen": "Åbn destinationsmappe",
  "Neue DVDs werden sofort gesichert": "Nye dvd'er gemmes med det samme",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Læs færdige FLAC-filer tilbage, og sammenlign",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Kommer der intet fra disken så længe, stopper programmet og giver dig besked.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Det tager længere tid end normalt. Du kan vente, afbryde eller skubbe disken ud.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„Læs DVD“ starter et nyt forsøg."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„Læs DVD“ starter et nyt forsøg.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Hjælper det ikke, så prøv disken i det andet drev.",
+ "Alle auswählen": "Vælg alle",
+ "Keinen auswählen": "Vælg ingen",
+ "Eigener Dateiname": "Eget filnavn",
+ "Dateiname für {0}": "Filnavn til {0}",
+ "Wähle mindestens einen Titel aus.": "Vælg mindst én titel.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO og mappe indeholder altid hele dvd’en, uanset fluebenene."
 }

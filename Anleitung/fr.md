@@ -197,6 +197,7 @@ Si les dossiers sont différents, un bouton pour **ajouter les CD extraits** app
 L'onglet **DVD** transforme les films en DVD en fichiers MP4 et les DVD de données en fichiers ISO. À l'insertion d'un DVD, le programme passe sur cet onglet et démarre si « Les nouveaux DVD sont sauvegardés aussitôt » est activé. Le dossier cible, les formats et la qualité s'y trouvent sous **Réglages**.
 
 - Le programme détecte les DVD protégés contre la copie et les signale. Il ne les sauvegarde pas, même en ISO ou en dossier, car il devrait contourner la protection.
+- Avant la sauvegarde, tu choisis avec les cases quels titres deviennent des MP4 ou MKV, et tu peux leur donner tes propres noms de fichier. Les titres courts sont d’abord décochés. L’ISO et le dossier contiennent toujours tout le DVD. La sauvegarde automatique suit le choix par défaut.
 - **Lire le DVD** relance le DVD inséré, **Éjecter** ouvre le tiroir.
 - Si le lecteur ne répond pas pendant la lecture, tu peux à tout moment **Annuler** ou **Éjecter**. Si rien ne vient du disque pendant 60 secondes, le programme s’arrête tout seul et donne la raison. Cette durée se règle dans les réglages des DVD, dans la partie avancée.
 - Si le dossier existe déjà ou si le DVD est déjà sauvegardé, c'est le réglage qui décide. Avec **Demander**, le programme attend ta réponse. Les réglages DVD s'ouvrent aussi par la roue dentée.

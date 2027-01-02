@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Para ficheiros de filme ainda falta o programa gratuito ffmpeg. Os DVD de dados já podem ser guardados.",
  "ffmpeg.exe auswählen …": "Escolher ffmpeg.exe …",
  "Ton:": "Áudio:",
- "zu kurz": "demasiado curto",
  "ISO-Datei sichern …": "Guardar ficheiro ISO …",
  "Zielordner öffnen": "Abrir pasta de destino",
  "Neue DVDs werden sofort gesichert": "Os novos DVD são guardados de imediato",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Reler os ficheiros FLAC prontos e comparar",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Se durante esse tempo não vier nada do disco, o programa para e avisa-te.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Está a demorar mais do que o normal. Podes esperar, cancelar ou ejetar o disco.",
- "„DVD einlesen“ startet einen neuen Versuch.": "«Ler DVD» inicia uma nova tentativa."
+ "„DVD einlesen“ startet einen neuen Versuch.": "«Ler DVD» inicia uma nova tentativa.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Se não ajudar, experimenta o disco na outra unidade.",
+ "Alle auswählen": "Selecionar tudo",
+ "Keinen auswählen": "Não selecionar nada",
+ "Eigener Dateiname": "Nome de ficheiro próprio",
+ "Dateiname für {0}": "Nome de ficheiro para {0}",
+ "Wähle mindestens einen Titel aus.": "Escolhe pelo menos um título.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "O ISO e a pasta contêm sempre o DVD completo, seja o que for que assinales."
 }

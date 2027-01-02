@@ -197,6 +197,7 @@ Sind die Ordner verschieden, erscheint im Fenster **Sammlung** der Knopf **gerip
 Im Reiter **DVD** werden aus Film-DVDs MP4-Dateien und aus Daten-DVDs ISO-Dateien. Beim Einlegen einer DVD wechselt das Programm dorthin und legt los, wenn „Neue DVDs werden sofort gesichert“ eingeschaltet ist. Zielordner, Formate und Qualität stehen dort unter **Einstellungen**.
 
 - Kopiergeschützte DVDs erkennt das Programm und meldet sie. Es sichert sie nicht, auch nicht als ISO oder Ordner, weil es dafür den Kopierschutz umgehen müsste.
+- Vor dem Sichern wählst du mit den Häkchen aus, welche Titel MP4 oder MKV werden, und gibst ihnen auf Wunsch eigene Dateinamen. Kurze Titel sind zuerst abgewählt. ISO und Ordner enthalten immer die ganze DVD. Beim automatischen Sichern gilt die Vorgabe.
 - Mit **DVD einlesen** startest du die eingelegte DVD noch einmal, **Auswerfen** öffnet die Schublade.
 - Antwortet das Laufwerk beim Einlesen nicht, kannst du jederzeit **Abbrechen** oder **Auswerfen**. Kommt 60 Sekunden lang nichts von der Disc, hört das Programm von selbst auf und nennt den Grund. Die Zeit stellst du in den Einstellungen für DVDs unter „Erweitert“ ein.
 - Gibt es den Ordner schon oder ist die DVD schon gesichert, entscheidet die Einstellung. Mit **Fragen** wartet das Programm auf deine Antwort. Die Einstellungen für DVDs erreichst du auch über das Zahnrad.

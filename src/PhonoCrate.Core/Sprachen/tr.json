@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Film dosyaları için ücretsiz ffmpeg programı henüz eksik. Veri DVD’leri şimdiden kaydedilebilir.",
  "ffmpeg.exe auswählen …": "ffmpeg.exe seç …",
  "Ton:": "Ses:",
- "zu kurz": "çok kısa",
  "ISO-Datei sichern …": "ISO dosyasını kaydet …",
  "Zielordner öffnen": "Hedef klasörü aç",
  "Neue DVDs werden sofort gesichert": "Yeni DVD’ler hemen kaydedilir",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Biten FLAC dosyalarını geri oku ve karşılaştır",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Diskten bu kadar süre hiçbir şey gelmezse program durur ve sana haber verir.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Bu, normalden uzun sürüyor. Bekleyebilir, iptal edebilir veya diski çıkarabilirsin.",
- "„DVD einlesen“ startet einen neuen Versuch.": "“DVD’yi oku” yeni bir deneme başlatır."
+ "„DVD einlesen“ startet einen neuen Versuch.": "“DVD’yi oku” yeni bir deneme başlatır.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "İşe yaramazsa diski diğer sürücüde dene.",
+ "Alle auswählen": "Tümünü seç",
+ "Keinen auswählen": "Hiçbirini seçme",
+ "Eigener Dateiname": "Kendi dosya adın",
+ "Dateiname für {0}": "{0} için dosya adı",
+ "Wähle mindestens einen Titel aus.": "En az bir başlık seç.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ve klasör, işaretlerden bağımsız olarak her zaman tüm DVD’yi içerir."
 }

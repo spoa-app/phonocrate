@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Vir filmlêers ontbreek die gratis program ffmpeg nog. Data-DVD’s kan reeds gestoor word.",
  "ffmpeg.exe auswählen …": "Kies ffmpeg.exe …",
  "Ton:": "Klank:",
- "zu kurz": "te kort",
  "ISO-Datei sichern …": "Stoor ISO-lêer …",
  "Zielordner öffnen": "Maak doelvouer oop",
  "Neue DVDs werden sofort gesichert": "Stoor nuwe DVD’s dadelik",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Lees voltooide FLAC-lêers terug en vergelyk",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "As daar so lank niks van die skyf af kom nie, stop die program en laat jou weet.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Dit duur langer as gewoonlik. Jy kan wag, kanselleer of die skyf uitskiet.",
- "„DVD einlesen“ startet einen neuen Versuch.": "“Lees DVD” begin ’n nuwe poging."
+ "„DVD einlesen“ startet einen neuen Versuch.": "“Lees DVD” begin ’n nuwe poging.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "As dit nie help nie, probeer die skyf in die ander aandrywer.",
+ "Alle auswählen": "Kies alles",
+ "Keinen auswählen": "Kies niks",
+ "Eigener Dateiname": "Eie lêernaam",
+ "Dateiname für {0}": "Lêernaam vir {0}",
+ "Wähle mindestens einen Titel aus.": "Kies ten minste een titel.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO en vouer bevat altyd die hele DVD, ongeag die merkies."
 }

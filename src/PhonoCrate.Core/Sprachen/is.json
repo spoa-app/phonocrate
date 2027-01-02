@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Ókeypis forritið ffmpeg vantar enn fyrir myndskrár. Gagna-DVD er hægt að afrita strax.",
  "ffmpeg.exe auswählen …": "Velja ffmpeg.exe …",
  "Ton:": "Hljóð:",
- "zu kurz": "of stutt",
  "ISO-Datei sichern …": "Taka afrit af ISO-skrá …",
  "Zielordner öffnen": "Opna áfangamöppu",
  "Neue DVDs werden sofort gesichert": "Nýir DVD-diskar eru afritaðir strax",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Lesa tilbúnar FLAC-skrár til baka og bera saman",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Ef ekkert kemur frá disknum svona lengi hættir forritið og lætur þig vita.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Þetta tekur lengri tíma en venjulega. Þú getur beðið, hætt við eða tekið diskinn út.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„Lesa DVD“ byrjar nýja tilraun."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„Lesa DVD“ byrjar nýja tilraun.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Ef það dugar ekki skaltu prófa diskinn í hinu drifinu.",
+ "Alle auswählen": "Velja allt",
+ "Keinen auswählen": "Velja ekkert",
+ "Eigener Dateiname": "Eigið skráarheiti",
+ "Dateiname für {0}": "Skráarheiti fyrir {0}",
+ "Wähle mindestens einen Titel aus.": "Veldu að minnsta kosti einn titil.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO og mappa innihalda alltaf allan DVD-diskinn, óháð hökunum."
 }

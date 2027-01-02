@@ -197,6 +197,7 @@ If the folders differ, a button to **add ripped CDs** appears in the **Collectio
 The **DVD** tab turns film DVDs into MP4 files and data DVDs into ISO files. When you insert a DVD, the program switches there and starts if “New DVDs are backed up immediately” is turned on. Target folder, formats and quality are under **Settings** there.
 
 - The program detects copy-protected DVDs and reports them. It does not back them up, not even as an ISO or folder, because it would have to bypass the copy protection.
+- Before backing up, use the check marks to choose which titles become MP4 or MKV, and give them your own file names if you like. Short titles are unticked at first. ISO and folder always contain the whole DVD. Automatic backups use the default.
 - **Read DVD** starts the inserted DVD again, **Eject** opens the tray.
 - If the drive does not respond while reading, you can **Cancel** or **Eject** at any time. If nothing comes from the disc for 60 seconds, the program stops by itself and gives the reason. You set the time in the DVD settings under “Advanced”.
 - If the folder already exists or the DVD is already backed up, the setting decides. With **Ask** the program waits for your answer. You also reach the DVD settings through the gear icon.

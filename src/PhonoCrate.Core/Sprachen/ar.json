@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "ملفات الأفلام تحتاج إلى برنامج ffmpeg المجاني وهو غير موجود بعد. أما أقراص البيانات فيمكن نسخها الآن.",
  "ffmpeg.exe auswählen …": "اختيار ffmpeg.exe …",
  "Ton:": "الصوت:",
- "zu kurz": "قصير جدًا",
  "ISO-Datei sichern …": "نسخ ملف ISO احتياطيًا …",
  "Zielordner öffnen": "فتح مجلد الوجهة",
  "Neue DVDs werden sofort gesichert": "تُنسخ أقراص DVD الجديدة فورًا",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "إعادة قراءة ملفات FLAC المكتملة ومقارنتها",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "إذا لم يصل شيء من القرص طوال هذه المدة، يتوقف البرنامج ويخبرك.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: يستغرق هذا وقتًا أطول من المعتاد. يمكنك الانتظار أو الإلغاء أو إخراج القرص.",
- "„DVD einlesen“ startet einen neuen Versuch.": "«قراءة DVD» يبدأ محاولة جديدة."
+ "„DVD einlesen“ startet einen neuen Versuch.": "«قراءة DVD» يبدأ محاولة جديدة.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "إن لم ينفع ذلك فجرّب القرص في المحرك الآخر.",
+ "Alle auswählen": "تحديد الكل",
+ "Keinen auswählen": "إلغاء التحديد",
+ "Eigener Dateiname": "اسم ملف خاص",
+ "Dateiname für {0}": "اسم الملف لـ {0}",
+ "Wähle mindestens einen Titel aus.": "اختر عنوانًا واحدًا على الأقل.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "يحتوي ISO والمجلد دائمًا على قرص DVD كاملًا بغض النظر عن العلامات."
 }

@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "A filmfájlokhoz még hiányzik az ingyenes ffmpeg program. Adat-DVD-ket már lehet menteni.",
  "ffmpeg.exe auswählen …": "ffmpeg.exe kiválasztása …",
  "Ton:": "Hang:",
- "zu kurz": "túl rövid",
  "ISO-Datei sichern …": "ISO-fájl mentése …",
  "Zielordner öffnen": "Célmappa megnyitása",
  "Neue DVDs werden sofort gesichert": "Az új DVD-k azonnal elmentődnek",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Kész FLAC-fájlok visszaolvasása és összevetése",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Ha ennyi ideig semmi sem jön a lemezről, a program abbahagyja, és szól neked.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Ez a szokásosnál tovább tart. Várhatsz, megszakíthatod, vagy kiadhatod a lemezt.",
- "„DVD einlesen“ startet einen neuen Versuch.": "A „DVD beolvasása” új próbálkozást indít."
+ "„DVD einlesen“ startet einen neuen Versuch.": "A „DVD beolvasása” új próbálkozást indít.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Ha ez nem segít, próbáld a lemezt a másik meghajtóban.",
+ "Alle auswählen": "Összes kijelölése",
+ "Keinen auswählen": "Egyik sem",
+ "Eigener Dateiname": "Saját fájlnév",
+ "Dateiname für {0}": "Fájlnév ehhez: {0}",
+ "Wähle mindestens einen Titel aus.": "Válassz ki legalább egy címet.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "Az ISO és a mappa mindig a teljes DVD-t tartalmazza, a pipáktól függetlenül."
 }

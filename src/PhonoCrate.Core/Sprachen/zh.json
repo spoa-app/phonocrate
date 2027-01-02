@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "影片文件还需要免费程序 ffmpeg。数据 DVD 现在就可以备份。",
  "ffmpeg.exe auswählen …": "选择 ffmpeg.exe …",
  "Ton:": "声音：",
- "zu kurz": "太短",
  "ISO-Datei sichern …": "备份 ISO 文件 …",
  "Zielordner öffnen": "打开目标文件夹",
  "Neue DVDs werden sofort gesichert": "新 DVD 会立即备份",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "回读已完成的 FLAC 文件并进行比较",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "如果这段时间内光盘没有任何数据，程序会停止并通知您。",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}：所需时间比平常长。您可以等待、取消或弹出光盘。",
- "„DVD einlesen“ startet einen neuen Versuch.": "“读取 DVD”会重新尝试。"
+ "„DVD einlesen“ startet einen neuen Versuch.": "“读取 DVD”会重新尝试。",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "如果没有用，请在另一个光驱中试试这张光盘。",
+ "Alle auswählen": "全选",
+ "Keinen auswählen": "全不选",
+ "Eigener Dateiname": "自定义文件名",
+ "Dateiname für {0}": "{0} 的文件名",
+ "Wähle mindestens einen Titel aus.": "请至少选择一个标题。",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "无论勾选什么，ISO 和文件夹始终包含整张 DVD。"
 }

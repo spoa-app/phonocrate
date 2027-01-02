@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Para los archivos de película falta aún el programa gratuito ffmpeg. Los DVD de datos ya se pueden guardar.",
  "ffmpeg.exe auswählen …": "Elegir ffmpeg.exe …",
  "Ton:": "Audio:",
- "zu kurz": "demasiado corto",
  "ISO-Datei sichern …": "Guardar archivo ISO …",
  "Zielordner öffnen": "Abrir la carpeta de destino",
  "Neue DVDs werden sofort gesichert": "Los DVD nuevos se guardan enseguida",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Releer los archivos FLAC terminados y compararlos",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Si durante ese tiempo no llega nada del disco, el programa se detiene y te avisa.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Tarda más de lo normal. Puedes esperar, cancelar o expulsar el disco.",
- "„DVD einlesen“ startet einen neuen Versuch.": "«Leer DVD» inicia un nuevo intento."
+ "„DVD einlesen“ startet einen neuen Versuch.": "«Leer DVD» inicia un nuevo intento.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Si no ayuda, prueba el disco en la otra unidad.",
+ "Alle auswählen": "Seleccionar todo",
+ "Keinen auswählen": "No seleccionar nada",
+ "Eigener Dateiname": "Nombre de archivo propio",
+ "Dateiname für {0}": "Nombre de archivo para {0}",
+ "Wähle mindestens einen Titel aus.": "Elige al menos un título.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "El ISO y la carpeta contienen siempre el DVD completo, sin importar las casillas."
 }

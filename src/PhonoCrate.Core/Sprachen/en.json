@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "The free program ffmpeg is still needed for film files. Data DVDs can already be backed up.",
  "ffmpeg.exe auswählen …": "Choose ffmpeg.exe …",
  "Ton:": "Audio:",
- "zu kurz": "too short",
  "ISO-Datei sichern …": "Back up ISO file …",
  "Zielordner öffnen": "Open destination folder",
  "Neue DVDs werden sofort gesichert": "New DVDs are backed up immediately",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Read finished FLAC files back and compare them",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "If nothing comes from the disc for this long while reading, the program stops and tells you.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: This is taking longer than usual. You can wait, cancel or eject the disc.",
- "„DVD einlesen“ startet einen neuen Versuch.": "“Read DVD” starts a new attempt."
+ "„DVD einlesen“ startet einen neuen Versuch.": "“Read DVD” starts a new attempt.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "If that doesn’t help, try the disc in the other drive.",
+ "Alle auswählen": "Select all",
+ "Keinen auswählen": "Select none",
+ "Eigener Dateiname": "Own file name",
+ "Dateiname für {0}": "File name for {0}",
+ "Wähle mindestens einen Titel aus.": "Select at least one title.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO and folder always contain the whole DVD, whatever is ticked."
 }

@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Per als fitxers de pel·lícula encara falta el programa gratuït ffmpeg. Els DVD de dades ja es poden copiar.",
  "ffmpeg.exe auswählen …": "Tria ffmpeg.exe…",
  "Ton:": "So:",
- "zu kurz": "massa curt",
  "ISO-Datei sichern …": "Copia un fitxer ISO…",
  "Zielordner öffnen": "Obre la carpeta de destinació",
  "Neue DVDs werden sofort gesichert": "Els DVD nous es copien de seguida",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Rellegeix els fitxers FLAC acabats i compara’ls",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Si durant aquest temps no arriba res del disc, el programa s’atura i t’avisa.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Triga més del normal. Pots esperar, cancel·lar o expulsar el disc.",
- "„DVD einlesen“ startet einen neuen Versuch.": "«Llegeix el DVD» inicia un nou intent."
+ "„DVD einlesen“ startet einen neuen Versuch.": "«Llegeix el DVD» inicia un nou intent.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Si no ajuda, prova el disc a l’altra unitat.",
+ "Alle auswählen": "Selecciona-ho tot",
+ "Keinen auswählen": "No seleccionis res",
+ "Eigener Dateiname": "Nom de fitxer propi",
+ "Dateiname für {0}": "Nom de fitxer per a {0}",
+ "Wähle mindestens einen Titel aus.": "Tria almenys un títol.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "L’ISO i la carpeta sempre contenen tot el DVD, independentment de les caselles."
 }

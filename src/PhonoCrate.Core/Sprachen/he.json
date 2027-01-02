@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "לקובצי סרטים עדיין חסרה התוכנה החינמית ffmpeg. DVD נתונים כבר אפשר לגבות.",
  "ffmpeg.exe auswählen …": "בחירת ffmpeg.exe …",
  "Ton:": "שמע:",
- "zu kurz": "קצר מדי",
  "ISO-Datei sichern …": "גיבוי קובץ ISO …",
  "Zielordner öffnen": "פתיחת תיקיית היעד",
  "Neue DVDs werden sofort gesichert": "DVD חדשים מגובים מיד",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "קריאה חוזרת של קובצי FLAC מוכנים והשוואה",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "אם זמן כזה לא מגיע דבר מהדיסק, התוכנה מפסיקה ומודיעה על כך.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: זה נמשך יותר מהרגיל. אפשר להמתין, לבטל או להוציא את הדיסק.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„קריאת DVD” מתחיל ניסיון חדש."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„קריאת DVD” מתחיל ניסיון חדש.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "אם זה לא עוזר, נא לנסות את הדיסק בכונן השני.",
+ "Alle auswählen": "בחירת הכול",
+ "Keinen auswählen": "ביטול הבחירה",
+ "Eigener Dateiname": "שם קובץ משלך",
+ "Dateiname für {0}": "שם קובץ עבור {0}",
+ "Wähle mindestens einen Titel aus.": "נא לבחור לפחות כותר אחד.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ה־ISO והתיקייה מכילים תמיד את כל ה־DVD, ללא תלות בסימונים."
 }

@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "För filmfiler saknas ännu gratisprogrammet ffmpeg. Data-dvd går redan att spara.",
  "ffmpeg.exe auswählen …": "Välj ffmpeg.exe …",
  "Ton:": "Ljud:",
- "zu kurz": "för kort",
  "ISO-Datei sichern …": "Spara ISO-fil …",
  "Zielordner öffnen": "Öppna målmappen",
  "Neue DVDs werden sofort gesichert": "Nya dvd-skivor sparas direkt",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Läs tillbaka färdiga FLAC-filer och jämför",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Kommer det inget från skivan så länge slutar programmet och säger till.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Det tar längre tid än vanligt. Du kan vänta, avbryta eller mata ut skivan.",
- "„DVD einlesen“ startet einen neuen Versuch.": "”Läs in DVD” startar ett nytt försök."
+ "„DVD einlesen“ startet einen neuen Versuch.": "”Läs in DVD” startar ett nytt försök.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Hjälper det inte, prova skivan i den andra enheten.",
+ "Alle auswählen": "Välj alla",
+ "Keinen auswählen": "Välj inga",
+ "Eigener Dateiname": "Eget filnamn",
+ "Dateiname für {0}": "Filnamn för {0}",
+ "Wähle mindestens einen Titel aus.": "Välj minst en titel.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO och mapp innehåller alltid hela dvd:n, oavsett bockarna."
 }

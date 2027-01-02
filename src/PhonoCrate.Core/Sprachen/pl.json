@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Do plików filmowych brakuje jeszcze darmowego programu ffmpeg. Płyty DVD z danymi można już zapisywać.",
  "ffmpeg.exe auswählen …": "Wybierz ffmpeg.exe …",
  "Ton:": "Dźwięk:",
- "zu kurz": "za krótki",
  "ISO-Datei sichern …": "Zapisz plik ISO …",
  "Zielordner öffnen": "Otwórz folder docelowy",
  "Neue DVDs werden sofort gesichert": "Nowe płyty DVD są zapisywane od razu",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Odczytuj gotowe pliki FLAC z powrotem i porównuj",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Jeśli tak długo nic nie przychodzi z płyty, program przestaje i daje ci znać.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: To trwa dłużej niż zwykle. Możesz poczekać, przerwać lub wysunąć płytę.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„Wczytaj DVD” rozpoczyna nową próbę."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„Wczytaj DVD” rozpoczyna nową próbę.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Jeśli to nie pomoże, spróbuj płyty w drugim napędzie.",
+ "Alle auswählen": "Zaznacz wszystkie",
+ "Keinen auswählen": "Odznacz wszystkie",
+ "Eigener Dateiname": "Własna nazwa pliku",
+ "Dateiname für {0}": "Nazwa pliku dla: {0}",
+ "Wähle mindestens einen Titel aus.": "Wybierz co najmniej jeden tytuł.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO i folder zawsze zawierają całą płytę DVD, niezależnie od zaznaczeń."
 }

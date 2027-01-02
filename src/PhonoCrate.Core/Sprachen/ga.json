@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Tá an clár saor in aisce ffmpeg fós ag teastáil do chomhaid scannáin. Is féidir DVDanna sonraí a shábháil cheana.",
  "ffmpeg.exe auswählen …": "Roghnaigh ffmpeg.exe …",
  "Ton:": "Fuaim:",
- "zu kurz": "róghearr",
  "ISO-Datei sichern …": "Sábháil comhad ISO …",
  "Zielordner öffnen": "Oscail an sprioc-fhillteán",
  "Neue DVDs werden sofort gesichert": "Sábháiltear DVDanna nua láithreach",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Léigh comhaid FLAC chríochnaithe ar ais agus cuir i gcomparáid iad",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Mura dtagann aon rud ón diosca chomh fada sin, stopann an clár agus cuireann sé in iúl duit.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Tá sé seo ag glacadh níos mó ama ná mar is gnách. Is féidir leat fanacht, cealú nó an diosca a dhíchur.",
- "„DVD einlesen“ startet einen neuen Versuch.": "Tosaíonn “Léigh DVD” iarracht nua."
+ "„DVD einlesen“ startet einen neuen Versuch.": "Tosaíonn “Léigh DVD” iarracht nua.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Mura gcabhraíonn sé sin, bain triail as an diosca sa tiomántán eile.",
+ "Alle auswählen": "Roghnaigh gach ceann",
+ "Keinen auswählen": "Ná roghnaigh aon cheann",
+ "Eigener Dateiname": "Ainm comhaid féin",
+ "Dateiname für {0}": "Ainm comhaid do {0}",
+ "Wähle mindestens einen Titel aus.": "Roghnaigh teideal amháin ar a laghad.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "Bíonn an DVD iomlán san ISO agus san fhillteán i gcónaí, is cuma cad atá ticeáilte."
 }

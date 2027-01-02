@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "برای فایل‌های فیلم هنوز برنامهٔ رایگان ffmpeg نیست. دی‌وی‌دی‌های داده از هم‌اکنون ذخیره می‌شوند.",
  "ffmpeg.exe auswählen …": "انتخاب ffmpeg.exe …",
  "Ton:": "صدا:",
- "zu kurz": "بسیار کوتاه",
  "ISO-Datei sichern …": "ذخیرهٔ فایل ISO …",
  "Zielordner öffnen": "باز کردن پوشهٔ مقصد",
  "Neue DVDs werden sofort gesichert": "دی‌وی‌دی‌های تازه فوراً ذخیره می‌شوند",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "بازخوانی و مقایسهٔ فایل‌های FLAC کامل‌شده",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "اگر این مدت چیزی از دیسک نیاید، برنامه متوقف می‌شود و به شما خبر می‌دهد.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: این بیش از حد معمول طول می‌کشد. می‌توانید صبر کنید، لغو کنید یا دیسک را بیرون بیاورید.",
- "„DVD einlesen“ startet einen neuen Versuch.": "«خواندن DVD» تلاش تازه‌ای را آغاز می‌کند."
+ "„DVD einlesen“ startet einen neuen Versuch.": "«خواندن DVD» تلاش تازه‌ای را آغاز می‌کند.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "اگر کمکی نکرد، دیسک را در درایو دیگر امتحان کنید.",
+ "Alle auswählen": "انتخاب همه",
+ "Keinen auswählen": "هیچ‌کدام",
+ "Eigener Dateiname": "نام فایل دلخواه",
+ "Dateiname für {0}": "نام فایل برای {0}",
+ "Wähle mindestens einen Titel aus.": "دست‌کم یک عنوان را انتخاب کنید.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO و پوشه همیشه کل دی‌وی‌دی را دارند، صرف‌نظر از تیک‌ها."
 }

@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Filmų failams dar trūksta nemokamos programos ffmpeg. Duomenų DVD jau galima įrašyti.",
  "ffmpeg.exe auswählen …": "Pasirinkti ffmpeg.exe …",
  "Ton:": "Garsas:",
- "zu kurz": "per trumpas",
  "ISO-Datei sichern …": "Įrašyti ISO failą …",
  "Zielordner öffnen": "Atidaryti paskirties aplanką",
  "Neue DVDs werden sofort gesichert": "Nauji DVD įrašomi iškart",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Baigtus FLAC failus perskaityti ir palyginti",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Jei tiek laiko iš disko nieko negaunama, programa sustoja ir tau praneša.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Tai trunka ilgiau nei įprastai. Gali palaukti, nutraukti arba išstumti diską.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„Nuskaityti DVD“ pradeda naują bandymą."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„Nuskaityti DVD“ pradeda naują bandymą.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Jei nepadeda, išbandyk diską kitame įrenginyje.",
+ "Alle auswählen": "Pažymėti visus",
+ "Keinen auswählen": "Nieko nežymėti",
+ "Eigener Dateiname": "Savas failo vardas",
+ "Dateiname für {0}": "Failo vardas: {0}",
+ "Wähle mindestens einen Titel aus.": "Pasirink bent vieną filmą.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ir aplanke visada yra visas DVD, nepriklausomai nuo varnelių."
 }

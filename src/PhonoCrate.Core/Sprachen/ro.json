@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Pentru fișierele de film mai lipsește programul gratuit ffmpeg. DVD-urile de date se pot salva deja.",
  "ffmpeg.exe auswählen …": "Alege ffmpeg.exe …",
  "Ton:": "Sunet:",
- "zu kurz": "prea scurt",
  "ISO-Datei sichern …": "Salvează un fișier ISO …",
  "Zielordner öffnen": "Deschide dosarul de destinație",
  "Neue DVDs werden sofort gesichert": "DVD-urile noi se salvează imediat",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Recitește fișierele FLAC terminate și compară-le",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Dacă atâta timp nu vine nimic de pe disc, programul se oprește și te anunță.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Durează mai mult decât de obicei. Poți aștepta, anula sau scoate discul.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„Citește DVD-ul” pornește o nouă încercare."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„Citește DVD-ul” pornește o nouă încercare.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Dacă nu ajută, încearcă discul în cealaltă unitate.",
+ "Alle auswählen": "Selectează tot",
+ "Keinen auswählen": "Nu selecta nimic",
+ "Eigener Dateiname": "Nume propriu de fișier",
+ "Dateiname für {0}": "Nume de fișier pentru {0}",
+ "Wähle mindestens einen Titel aus.": "Alege cel puțin un titlu.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO și dosarul conțin mereu tot DVD-ul, indiferent de bife."
 }

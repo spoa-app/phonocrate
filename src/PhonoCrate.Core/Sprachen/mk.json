@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "За филмски датотеки сè уште недостига бесплатната програма ffmpeg. DVD-ата со податоци веќе може да се копираат.",
  "ffmpeg.exe auswählen …": "Избери ffmpeg.exe …",
  "Ton:": "Звук:",
- "zu kurz": "прекратко",
  "ISO-Datei sichern …": "Копирај ISO-датотека …",
  "Zielordner öffnen": "Отвори ја одредишната папка",
  "Neue DVDs werden sofort gesichert": "Новите DVD-а веднаш се копираат",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Прочитај ги готовите FLAC датотеки повторно и спореди",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Ако толку долго ништо не дојде од дискот, програмата запира и ти јавува.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Ова трае подолго од вообичаено. Можеш да почекаш, да прекинеш или да го извадиш дискот.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„Вчитај DVD“ почнува нов обид."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„Вчитај DVD“ почнува нов обид.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Ако не помогне, пробај го дискот во другиот уред.",
+ "Alle auswählen": "Избери сè",
+ "Keinen auswählen": "Не избирај ништо",
+ "Eigener Dateiname": "Сопствено име на датотека",
+ "Dateiname für {0}": "Име на датотека за {0}",
+ "Wähle mindestens einen Titel aus.": "Избери барем еден наслов.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO и папката секогаш го содржат целиот DVD, без оглед на штиклирањето."
 }

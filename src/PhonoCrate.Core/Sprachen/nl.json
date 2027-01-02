@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Voor filmbestanden ontbreekt nog het gratis programma ffmpeg. Data-dvd's kun je al opslaan.",
  "ffmpeg.exe auswählen …": "ffmpeg.exe kiezen …",
  "Ton:": "Geluid:",
- "zu kurz": "te kort",
  "ISO-Datei sichern …": "ISO-bestand opslaan …",
  "Zielordner öffnen": "Doelmap openen",
  "Neue DVDs werden sofort gesichert": "Nieuwe dvd's worden meteen opgeslagen",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Voltooide FLAC-bestanden teruglezen en vergelijken",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Komt er zo lang niets van de disc, dan stopt het programma en laat het je dat weten.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Dit duurt langer dan gewoonlijk. Je kunt wachten, afbreken of de disc uitwerpen.",
- "„DVD einlesen“ startet einen neuen Versuch.": "‘Dvd lezen’ start een nieuwe poging."
+ "„DVD einlesen“ startet einen neuen Versuch.": "‘Dvd lezen’ start een nieuwe poging.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Helpt dat niet, probeer de disc dan in het andere station.",
+ "Alle auswählen": "Alles selecteren",
+ "Keinen auswählen": "Niets selecteren",
+ "Eigener Dateiname": "Eigen bestandsnaam",
+ "Dateiname für {0}": "Bestandsnaam voor {0}",
+ "Wähle mindestens einen Titel aus.": "Kies minstens één titel.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO en map bevatten altijd de hele dvd, los van de vinkjes."
 }

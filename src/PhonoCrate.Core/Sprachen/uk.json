@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Для файлів фільмів ще бракує безкоштовної програми ffmpeg. DVD з даними вже можна зберігати.",
  "ffmpeg.exe auswählen …": "Вибрати ffmpeg.exe …",
  "Ton:": "Звук:",
- "zu kurz": "закоротко",
  "ISO-Datei sichern …": "Зберегти файл ISO …",
  "Zielordner öffnen": "Відкрити папку призначення",
  "Neue DVDs werden sofort gesichert": "Нові DVD зберігаються одразу",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Перечитувати готові файли FLAC і порівнювати",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Якщо з диска так довго нічого не надходить, програма зупиняється й повідомляє тобі.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Це триває довше, ніж зазвичай. Можеш зачекати, скасувати або вийняти диск.",
- "„DVD einlesen“ startet einen neuen Versuch.": "«Прочитати DVD» починає нову спробу."
+ "„DVD einlesen“ startet einen neuen Versuch.": "«Прочитати DVD» починає нову спробу.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Якщо не допоможе, спробуй диск в іншому приводі.",
+ "Alle auswählen": "Вибрати все",
+ "Keinen auswählen": "Нічого не вибирати",
+ "Eigener Dateiname": "Власна назва файлу",
+ "Dateiname für {0}": "Назва файлу: {0}",
+ "Wähle mindestens einen Titel aus.": "Вибери принаймні один фільм.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO і папка завжди містять увесь DVD, незалежно від позначок."
 }

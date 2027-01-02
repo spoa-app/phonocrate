@@ -23,6 +23,8 @@ public partial class DvdAnsicht : UserControl
     private void BeiNeuLesen(object? s, RoutedEventArgs e) => Modell.NeuLesen();
     public void ZeigeSichern() => Reiter.SelectedIndex = 0;
     public void ZeigeEinstellungen() => Reiter.SelectedIndex = 1;
+    private void BeiAlleTitel(object? s, RoutedEventArgs e) => Modell.WaehleTitel(true);
+    private void BeiKeineTitel(object? s, RoutedEventArgs e) => Modell.WaehleTitel(false);
     private void BeiAbbrechen(object? s, RoutedEventArgs e) => Modell.Abbrechen();
     private void BeiStoerungSchliessen(object? s, RoutedEventArgs e) => Modell.StoerungSchliessen();
     private void BeiSpeichern(object? s, RoutedEventArgs e) => Modell.Formular.Speichern();

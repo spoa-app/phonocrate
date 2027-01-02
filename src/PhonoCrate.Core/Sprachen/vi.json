@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Để tạo tệp phim còn thiếu chương trình miễn phí ffmpeg. DVD dữ liệu đã lưu được.",
  "ffmpeg.exe auswählen …": "Chọn ffmpeg.exe …",
  "Ton:": "Âm thanh:",
- "zu kurz": "quá ngắn",
  "ISO-Datei sichern …": "Lưu tệp ISO …",
  "Zielordner öffnen": "Mở thư mục đích",
  "Neue DVDs werden sofort gesichert": "DVD mới được lưu ngay",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Đọc lại các tệp FLAC đã xong và so sánh",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Nếu trong thời gian này không có gì từ đĩa, chương trình dừng lại và báo cho bạn.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Việc này lâu hơn bình thường. Bạn có thể chờ, hủy hoặc đẩy đĩa ra.",
- "„DVD einlesen“ startet einen neuen Versuch.": "“Đọc DVD” bắt đầu thử lại."
+ "„DVD einlesen“ startet einen neuen Versuch.": "“Đọc DVD” bắt đầu thử lại.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Nếu không được, hãy thử đĩa trong ổ kia.",
+ "Alle auswählen": "Chọn tất cả",
+ "Keinen auswählen": "Bỏ chọn tất cả",
+ "Eigener Dateiname": "Tên tệp riêng",
+ "Dateiname für {0}": "Tên tệp cho {0}",
+ "Wähle mindestens einen Titel aus.": "Hãy chọn ít nhất một tiêu đề.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO và thư mục luôn chứa toàn bộ DVD, bất kể đánh dấu gì."
 }

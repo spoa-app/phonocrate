@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Za filmske datoteke još nedostaje besplatni program ffmpeg. Podatkovni DVD-ovi već se mogu spremati.",
  "ffmpeg.exe auswählen …": "Odaberi ffmpeg.exe …",
  "Ton:": "Zvuk:",
- "zu kurz": "prekratko",
  "ISO-Datei sichern …": "Spremi ISO datoteku …",
  "Zielordner öffnen": "Otvori odredišnu mapu",
  "Neue DVDs werden sofort gesichert": "Novi DVD-ovi spremaju se odmah",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Gotove FLAC datoteke ponovno pročitati i usporediti",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Ako s diska tako dugo ništa ne dođe, program prestaje i javlja ti.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Ovo traje dulje nego inače. Možeš pričekati, prekinuti ili izbaciti disk.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„Učitaj DVD” pokreće novi pokušaj."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„Učitaj DVD” pokreće novi pokušaj.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Ako to ne pomogne, isprobaj disk u drugom pogonu.",
+ "Alle auswählen": "Odaberi sve",
+ "Keinen auswählen": "Ne odaberi ništa",
+ "Eigener Dateiname": "Vlastiti naziv datoteke",
+ "Dateiname für {0}": "Naziv datoteke za {0}",
+ "Wähle mindestens einen Titel aus.": "Odaberi barem jedan naslov.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO i mapa uvijek sadrže cijeli DVD, bez obzira na kvačice."
 }

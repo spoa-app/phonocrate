@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Untuk file film masih diperlukan program gratis ffmpeg. DVD data sudah bisa disimpan.",
  "ffmpeg.exe auswählen …": "Pilih ffmpeg.exe …",
  "Ton:": "Audio:",
- "zu kurz": "terlalu pendek",
  "ISO-Datei sichern …": "Simpan file ISO …",
  "Zielordner öffnen": "Buka folder tujuan",
  "Neue DVDs werden sofort gesichert": "DVD baru langsung disimpan",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Baca ulang file FLAC yang selesai dan bandingkan",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Jika selama itu tidak ada yang datang dari disk, program berhenti dan memberitahumu.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Ini lebih lama dari biasanya. Kamu bisa menunggu, membatalkan, atau mengeluarkan disk.",
- "„DVD einlesen“ startet einen neuen Versuch.": "“Baca DVD” memulai percobaan baru."
+ "„DVD einlesen“ startet einen neuen Versuch.": "“Baca DVD” memulai percobaan baru.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Kalau tidak membantu, coba disk di drive lain.",
+ "Alle auswählen": "Pilih semua",
+ "Keinen auswählen": "Jangan pilih apa pun",
+ "Eigener Dateiname": "Nama file sendiri",
+ "Dateiname für {0}": "Nama file untuk {0}",
+ "Wähle mindestens einen Titel aus.": "Pilih setidaknya satu judul.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO dan folder selalu berisi seluruh DVD, apa pun yang dicentang."
 }

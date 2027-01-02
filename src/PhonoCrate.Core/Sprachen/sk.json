@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Pre filmové súbory ešte chýba bezplatný program ffmpeg. Dátové DVD sa už ukladať dajú.",
  "ffmpeg.exe auswählen …": "Vybrať ffmpeg.exe …",
  "Ton:": "Zvuk:",
- "zu kurz": "príliš krátke",
  "ISO-Datei sichern …": "Uložiť súbor ISO …",
  "Zielordner öffnen": "Otvoriť cieľový priečinok",
  "Neue DVDs werden sofort gesichert": "Nové DVD sa ukladajú hneď",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Hotové súbory FLAC spätne načítať a porovnať",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Ak z disku tak dlho nič nepríde, program prestane a dá ti vedieť.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Trvá to dlhšie ako zvyčajne. Môžeš počkať, zrušiť to alebo disk vysunúť.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„Načítať DVD“ spustí nový pokus."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„Načítať DVD“ spustí nový pokus.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Ak to nepomôže, skús disk v druhej mechanike.",
+ "Alle auswählen": "Vybrať všetko",
+ "Keinen auswählen": "Nevybrať nič",
+ "Eigener Dateiname": "Vlastný názov súboru",
+ "Dateiname für {0}": "Názov súboru pre {0}",
+ "Wähle mindestens einen Titel aus.": "Vyber aspoň jeden titul.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO a priečinok vždy obsahujú celé DVD bez ohľadu na zaškrtnutie."
 }

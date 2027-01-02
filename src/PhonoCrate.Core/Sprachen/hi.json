@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "फ़िल्म फ़ाइलों के लिए मुफ़्त प्रोग्राम ffmpeg अभी नहीं है। डेटा DVD का बैकअप अभी भी लिया जा सकता है।",
  "ffmpeg.exe auswählen …": "ffmpeg.exe चुनें …",
  "Ton:": "ध्वनि:",
- "zu kurz": "बहुत छोटा",
  "ISO-Datei sichern …": "ISO फ़ाइल का बैकअप लें …",
  "Zielordner öffnen": "गंतव्य फ़ोल्डर खोलें",
  "Neue DVDs werden sofort gesichert": "नई DVD का बैकअप तुरंत होता है",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "पूरी हुई FLAC फ़ाइलें दोबारा पढ़कर मिलाएँ",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "इतने समय तक डिस्क से कुछ न आए तो प्रोग्राम रुक जाता है और आपको बताता है।",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: इसमें सामान्य से ज़्यादा समय लग रहा है। आप इंतज़ार कर सकते हैं, रद्द कर सकते हैं या डिस्क निकाल सकते हैं।",
- "„DVD einlesen“ startet einen neuen Versuch.": "“DVD पढ़ें” नई कोशिश शुरू करता है।"
+ "„DVD einlesen“ startet einen neuen Versuch.": "“DVD पढ़ें” नई कोशिश शुरू करता है।",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "इससे मदद न मिले तो डिस्क को दूसरी ड्राइव में आज़माएँ।",
+ "Alle auswählen": "सभी चुनें",
+ "Keinen auswählen": "कोई न चुनें",
+ "Eigener Dateiname": "अपना फ़ाइल नाम",
+ "Dateiname für {0}": "{0} के लिए फ़ाइल नाम",
+ "Wähle mindestens einen Titel aus.": "कम से कम एक शीर्षक चुनें।",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO और फ़ोल्डर में हमेशा पूरी DVD होती है, चाहे कुछ भी चुना हो।"
 }

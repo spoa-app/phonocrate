@@ -197,6 +197,7 @@ Se as pastas forem diferentes, na janela **Coleção** aparece um botão para **
 O separador **DVD** converte os DVD de filmes em ficheiros MP4 e os DVD de dados em ficheiros ISO. Quando inseres um DVD, o programa muda para esse separador e começa, se «Os novos DVD são guardados de imediato» estiver ativo. A pasta de destino, os formatos e a qualidade estão aí, em **Definições**.
 
 - O programa deteta os DVD protegidos contra cópia e avisa. Não os guarda, nem como ISO ou pasta, porque teria de contornar a proteção.
+- Antes de guardar escolhes com as caixas que títulos se tornam MP4 ou MKV e, se quiseres, dás-lhes nomes de ficheiro próprios. Os títulos curtos começam desmarcados. O ISO e a pasta contêm sempre o DVD completo. A cópia automática usa a seleção inicial.
 - **Ler DVD** recomeça com o DVD inserido, **Ejetar** abre a gaveta.
 - Se a unidade não responder durante a leitura, podes **Cancelar** ou **Ejetar** a qualquer momento. Se durante 60 segundos não vier nada do disco, o programa para sozinho e diz o motivo. O tempo muda-se nas definições de DVD, na parte avançada.
 - Se a pasta já existir ou o DVD já estiver guardado, decide a definição. Com **Perguntar**, o programa espera pela tua resposta. Às definições de DVD também chegas pela roda dentada.

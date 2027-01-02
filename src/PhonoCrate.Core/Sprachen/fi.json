@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Elokuvatiedostoja varten puuttuu vielä ilmainen ffmpeg-ohjelma. Data-DVD-levyjä voi jo tallentaa.",
  "ffmpeg.exe auswählen …": "Valitse ffmpeg.exe …",
  "Ton:": "Ääni:",
- "zu kurz": "liian lyhyt",
  "ISO-Datei sichern …": "Tallenna ISO-tiedosto …",
  "Zielordner öffnen": "Avaa kohdekansio",
  "Neue DVDs werden sofort gesichert": "Uudet DVD-levyt tallennetaan heti",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Lue valmiit FLAC-tiedostot takaisin ja vertaa",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Jos levyltä ei tule mitään näin pitkään aikaan, ohjelma lopettaa ja ilmoittaa sinulle.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Tämä kestää tavallista kauemmin. Voit odottaa, keskeyttää tai poistaa levyn.",
- "„DVD einlesen“ startet einen neuen Versuch.": "”Lue DVD” aloittaa uuden yrityksen."
+ "„DVD einlesen“ startet einen neuen Versuch.": "”Lue DVD” aloittaa uuden yrityksen.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Jos se ei auta, kokeile levyä toisessa asemassa.",
+ "Alle auswählen": "Valitse kaikki",
+ "Keinen auswählen": "Älä valitse mitään",
+ "Eigener Dateiname": "Oma tiedostonimi",
+ "Dateiname für {0}": "Tiedostonimi: {0}",
+ "Wähle mindestens einen Titel aus.": "Valitse vähintään yksi nimike.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ja kansio sisältävät aina koko DVD:n valinnoista riippumatta."
 }

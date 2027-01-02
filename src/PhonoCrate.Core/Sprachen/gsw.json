@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Für Filmdateie fählt na s gratis Programm ffmpeg. Date-DVDs chasch scho sichere.",
  "ffmpeg.exe auswählen …": "ffmpeg.exe uswähle …",
  "Ton:": "Ton:",
- "zu kurz": "z churz",
  "ISO-Datei sichern …": "ISO-Datei sichere …",
  "Zielordner öffnen": "Ziilordner uftue",
  "Neue DVDs werden sofort gesichert": "Neui DVDs wärded sofort gsicheret",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Fertigi FLAC-Dateie zruggläse und vergliiche",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Chunt bim Iiläse so lang nüt vo de Disc, hört s Programm uuf und seit dir Bscheid.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Das duuret länger als suscht. Du chasch warte, abbräche oder d Disc uuswerfe.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„DVD iiläse“ startet en neue Versuech."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„DVD iiläse“ startet en neue Versuech.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Wänn das nüt hilft, probier d Disc im andere Laufwerk.",
+ "Alle auswählen": "Ali uuswähle",
+ "Keinen auswählen": "Kene uuswähle",
+ "Eigener Dateiname": "Eigete Dateiname",
+ "Dateiname für {0}": "Dateiname für {0}",
+ "Wähle mindestens einen Titel aus.": "Wähl mindestens en Titel uus.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO und Ordner enthalted immer di ganz DVD, egal was aaghöögglet isch."
 }

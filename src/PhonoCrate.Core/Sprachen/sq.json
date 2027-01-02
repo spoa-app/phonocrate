@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Për skedarët e filmave mungon ende programi falas ffmpeg. DVD-të e të dhënave mund të kopjohen që tani.",
  "ffmpeg.exe auswählen …": "Zgjidh ffmpeg.exe …",
  "Ton:": "Tingulli:",
- "zu kurz": "shumë e shkurtër",
  "ISO-Datei sichern …": "Kopjo skedarin ISO …",
  "Zielordner öffnen": "Hap dosjen e destinacionit",
  "Neue DVDs werden sofort gesichert": "DVD-të e reja kopjohen menjëherë",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Rilexo skedarët FLAC të përfunduar dhe krahasoji",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Nëse për kaq kohë nuk vjen asgjë nga disku, programi ndalon dhe të njofton.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Po zgjat më shumë se zakonisht. Mund të presësh, të ndërpresësh ose të nxjerrësh diskun.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„Lexo DVD-në“ nis një përpjekje të re."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„Lexo DVD-në“ nis një përpjekje të re.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Nëse nuk ndihmon, provoje diskun në njësinë tjetër.",
+ "Alle auswählen": "Zgjidhi të gjitha",
+ "Keinen auswählen": "Mos zgjidh asnjë",
+ "Eigener Dateiname": "Emër i vetin skedari",
+ "Dateiname für {0}": "Emri i skedarit për {0}",
+ "Wähle mindestens einen Titel aus.": "Zgjidh të paktën një titull.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO dhe dosja përmbajnë gjithmonë tërë DVD-në, pavarësisht shenjave."
 }

@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Per datotecas da film manca anc il program gratuit ffmpeg. DVDs da datas pos ti gia segirar.",
  "ffmpeg.exe auswählen …": "Tscherner ffmpeg.exe …",
  "Ton:": "Tun:",
- "zu kurz": "memia curt",
  "ISO-Datei sichern …": "Segirar ina datoteca ISO …",
  "Zielordner öffnen": "Avrir l'ordinatur da destinaziun",
  "Neue DVDs werden sofort gesichert": "Novs DVDs vegnan segirads immediat",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Releger datotecas FLAC finidas e cumparegliar",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Sche nagut na vegn dal disc per uschè ditg, chala il program e t’infurmescha.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Quai dura pli ditg che usità. Ti pos spetgar, interrumper u bittar ora il disc.",
- "„DVD einlesen“ startet einen neuen Versuch.": "«Leger il DVD» cumenza ina nova emprova."
+ "„DVD einlesen“ startet einen neuen Versuch.": "«Leger il DVD» cumenza ina nova emprova.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Sche quai na gida betg, emprova il disc en l’auter disc drive.",
+ "Alle auswählen": "Tscherner tut",
+ "Keinen auswählen": "Tscherner nagut",
+ "Eigener Dateiname": "Agen num da datoteca",
+ "Dateiname für {0}": "Num da datoteca per {0}",
+ "Wähle mindestens einen Titel aus.": "Tscherna almain in titel.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO ed ordinatur cuntegnan adina l’entir DVD, independentamain da las cruschettas."
 }

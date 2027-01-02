@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Mae angen y rhaglen rad ac am ddim ffmpeg o hyd ar gyfer ffeiliau ffilm. Gellir copïo DVDs data eisoes.",
  "ffmpeg.exe auswählen …": "Dewis ffmpeg.exe …",
  "Ton:": "Sain:",
- "zu kurz": "rhy fyr",
  "ISO-Datei sichern …": "Copïo ffeil ISO …",
  "Zielordner öffnen": "Agor y ffolder cyrchfan",
  "Neue DVDs werden sofort gesichert": "Caiff DVDs newydd eu copïo ar unwaith",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Darllen ffeiliau FLAC gorffenedig yn ôl a’u cymharu",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Os na ddaw dim o’r disg am gyhyd, mae’r rhaglen yn stopio ac yn rhoi gwybod i ti.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Mae hyn yn cymryd mwy o amser nag arfer. Gelli aros, canslo neu alldaflu’r disg.",
- "„DVD einlesen“ startet einen neuen Versuch.": "Mae “Darllen DVD” yn dechrau cynnig newydd."
+ "„DVD einlesen“ startet einen neuen Versuch.": "Mae “Darllen DVD” yn dechrau cynnig newydd.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Os nad yw hynny’n helpu, rho gynnig ar y disg yn y gyriant arall.",
+ "Alle auswählen": "Dewis popeth",
+ "Keinen auswählen": "Dewis dim",
+ "Eigener Dateiname": "Enw ffeil dy hun",
+ "Dateiname für {0}": "Enw ffeil ar gyfer {0}",
+ "Wähle mindestens einen Titel aus.": "Dewis o leiaf un teitl.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "Mae’r ISO a’r ffolder bob amser yn cynnwys y DVD cyfan, beth bynnag sydd wedi’i dicio."
 }

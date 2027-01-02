@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "映画ファイルには無料プログラムの ffmpeg がまだ必要です。データ DVD はもう保存できます。",
  "ffmpeg.exe auswählen …": "ffmpeg.exe を選択 …",
  "Ton:": "音声:",
- "zu kurz": "短すぎます",
  "ISO-Datei sichern …": "ISO ファイルを保存 …",
  "Zielordner öffnen": "保存先のフォルダーを開く",
  "Neue DVDs werden sofort gesichert": "新しい DVD はすぐに保存します",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "完成したFLACファイルを読み戻して比較する",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "この時間ディスクから何も届かないと、読み取りをやめてお知らせします。",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: いつもより時間がかかっています。待つか、中止するか、ディスクを取り出せます。",
- "„DVD einlesen“ startet einen neuen Versuch.": "「DVDを読み込む」でもう一度試せます。"
+ "„DVD einlesen“ startet einen neuen Versuch.": "「DVDを読み込む」でもう一度試せます。",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "それでもだめなら、別のドライブでディスクをお試しください。",
+ "Alle auswählen": "すべて選択",
+ "Keinen auswählen": "選択を解除",
+ "Eigener Dateiname": "自分で付けるファイル名",
+ "Dateiname für {0}": "{0}のファイル名",
+ "Wähle mindestens einen Titel aus.": "タイトルを1つ以上選んでください。",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISOとフォルダーには、チェックに関係なく常にDVD全体が入ります。"
 }

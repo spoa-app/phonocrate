@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Kulang pa ang libreng programang ffmpeg para sa mga pelikula. Mase-save na ang mga data DVD.",
  "ffmpeg.exe auswählen …": "Pumili ng ffmpeg.exe …",
  "Ton:": "Audio:",
- "zu kurz": "masyadong maikli",
  "ISO-Datei sichern …": "I-save ang ISO file …",
  "Zielordner öffnen": "Buksan ang destinasyong folder",
  "Neue DVDs werden sofort gesichert": "Sine-save agad ang mga bagong DVD",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Basahin muli ang mga tapos na FLAC file at ihambing",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Kung ganito katagal na walang dumarating mula sa disc, hihinto ang programa at sasabihan ka.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Mas matagal ito kaysa karaniwan. Puwede kang maghintay, magkansela o ilabas ang disc.",
- "„DVD einlesen“ startet einen neuen Versuch.": "Nagsisimula ng bagong pagsubok ang “Basahin ang DVD”."
+ "„DVD einlesen“ startet einen neuen Versuch.": "Nagsisimula ng bagong pagsubok ang “Basahin ang DVD”.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Kung hindi makatulong, subukan ang disc sa kabilang drive.",
+ "Alle auswählen": "Piliin lahat",
+ "Keinen auswählen": "Walang piliin",
+ "Eigener Dateiname": "Sariling pangalan ng file",
+ "Dateiname für {0}": "Pangalan ng file para sa {0}",
+ "Wähle mindestens einen Titel aus.": "Pumili ng kahit isang pamagat.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "Laging buong DVD ang laman ng ISO at folder, anuman ang may tsek."
 }

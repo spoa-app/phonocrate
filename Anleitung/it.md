@@ -197,6 +197,7 @@ Se le cartelle sono diverse, nella finestra **Raccolta** compare un pulsante per
 La scheda **DVD** trasforma i DVD video in file MP4 e i DVD di dati in file ISO. Quando inserisci un DVD, il programma passa a quella scheda e comincia, se «I nuovi DVD vengono salvati subito» è attivo. Cartella di destinazione, formati e qualità si trovano lì, in **Impostazioni**.
 
 - Il programma riconosce i DVD protetti dalla copia e li segnala. Non li salva, nemmeno come ISO o cartella, perché dovrebbe aggirare la protezione.
+- Prima del salvataggio scegli con le caselle quali titoli diventano MP4 o MKV e, se vuoi, dai loro nomi di file tuoi. I titoli brevi all’inizio non sono selezionati. ISO e cartella contengono sempre l’intero DVD. Il salvataggio automatico usa la selezione iniziale.
 - **Leggi DVD** fa ripartire il DVD inserito, **Espelli** apre il cassetto.
 - Se l’unità non risponde durante la lettura, puoi scegliere in ogni momento **Annulla** o **Espelli**. Se per 60 secondi non arriva nulla dal disco, il programma si ferma da solo e dice il motivo. Il tempo si cambia nelle impostazioni dei DVD, nella parte avanzata.
 - Se la cartella esiste già o il DVD è già salvato, decide l'impostazione. Con **Chiedi** il programma attende la tua risposta. Alle impostazioni DVD arrivi anche con l'ingranaggio.

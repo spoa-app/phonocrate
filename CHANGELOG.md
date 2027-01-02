@@ -4,6 +4,7 @@
 
 - Neu: **Laufwerke testen**, unter Einstellungen, Laufwerk. Der Test liest aus jedem Laufwerk einzeln, dann aus allen gleichzeitig, vergleicht Tempo, Lesefehler und Daten und sagt, ob sich gleichzeitiges Lesen lohnt. Auf Wunsch prüft er, ob beim Auswerfen nur das richtige Laufwerk aufgeht. Den Bericht kannst du kopieren.
 - Neu: **Musikvideos speichern.** Enthält eine Musik-CD auch Videos, kommen sie neben die Musik, als Original, als MP4 oder beides. Der Name lässt sich vorher ändern, abschalten geht unter Einstellungen, Ausgabe. Bei CDs, die schon in der Sammlung sind, holt **Nur Videos speichern** sie nach.
+- Neu: **DVD-Titel auswählen.** Vor dem Sichern hakst du an, welche Titel MP4 oder MKV werden, und gibst ihnen auf Wunsch eigene Dateinamen.
 - Neu: Jede fertige **FLAC-Datei wird zurückgelesen** und mit dem verglichen, was von der CD kam. Abschalten geht unter Einstellungen, Laufwerk.
 - Neu: Solange eine CD gelesen wird, geht der PC nicht von selbst in den Ruhezustand.
 - Behoben: Bei einer DVD, die sich nicht lesen ließ, blieb „Disc wird gelesen …“ stehen. Jetzt gibt es dabei **Abbrechen** und **Auswerfen**, und nach 60 Sekunden ohne Daten hört das Programm von selbst auf und nennt den Grund. Die Zeit ist einstellbar. Das andere Laufwerk geht währenddessen weiter.

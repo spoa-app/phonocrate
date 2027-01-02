@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Għall-fajls tal-films għadu nieqes il-programm b'xejn ffmpeg. DVDs tad-dejta diġà jistgħu jiġu ssejvjati.",
  "ffmpeg.exe auswählen …": "Agħżel ffmpeg.exe …",
  "Ton:": "Awdjo:",
- "zu kurz": "qasir wisq",
  "ISO-Datei sichern …": "Issejvja fajl ISO …",
  "Zielordner öffnen": "Iftaħ id-destinazzjoni",
  "Neue DVDs werden sofort gesichert": "DVDs ġodda jiġu ssejvjati minnufih",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Erġa’ aqra l-fajls FLAC lesti u qabbilhom",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Jekk għal dan il-ħin ma jasal xejn mid-diska, il-programm jieqaf u jgħidlek.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Qed jieħu aktar mis-soltu. Tista’ tistenna, tħassar jew toħroġ id-diska.",
- "„DVD einlesen“ startet einen neuen Versuch.": "“Aqra d-DVD” jibda tentattiv ġdid."
+ "„DVD einlesen“ startet einen neuen Versuch.": "“Aqra d-DVD” jibda tentattiv ġdid.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Jekk ma jgħinx, ipprova d-diska fid-drajv l-ieħor.",
+ "Alle auswählen": "Agħżel kollox",
+ "Keinen auswählen": "Tagħżel xejn",
+ "Eigener Dateiname": "Isem tal-fajl tiegħek",
+ "Dateiname für {0}": "Isem tal-fajl għal {0}",
+ "Wähle mindestens einen Titel aus.": "Agħżel mill-inqas titlu wieħed.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "L-ISO u l-fowlder dejjem ikun fihom id-DVD sħiħa, tagħżel x’tagħżel."
 }

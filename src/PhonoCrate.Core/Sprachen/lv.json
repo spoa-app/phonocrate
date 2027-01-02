@@ -680,7 +680,6 @@
  "Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.": "Filmu failiem vēl trūkst bezmaksas programmas ffmpeg. Datu DVD jau var saglabāt.",
  "ffmpeg.exe auswählen …": "Izvēlēties ffmpeg.exe …",
  "Ton:": "Skaņa:",
- "zu kurz": "pārāk īss",
  "ISO-Datei sichern …": "Saglabāt ISO failu …",
  "Zielordner öffnen": "Atvērt mērķa mapi",
  "Neue DVDs werden sofort gesichert": "Jaunie DVD tiek saglabāti uzreiz",
@@ -1476,5 +1475,12 @@
  "Fertige FLAC-Dateien zurücklesen und vergleichen": "Gatavos FLAC failus nolasīt atpakaļ un salīdzināt",
  "Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.": "Ja no diska tik ilgi nekas nenāk, programma pārstāj un tev paziņo.",
  "{0}: Das dauert länger als üblich. Du kannst warten, abbrechen oder die Disc auswerfen.": "{0}: Tas ilgst vairāk nekā parasti. Vari gaidīt, pārtraukt vai izstumt disku.",
- "„DVD einlesen“ startet einen neuen Versuch.": "„Nolasīt DVD” sāk jaunu mēģinājumu."
+ "„DVD einlesen“ startet einen neuen Versuch.": "„Nolasīt DVD” sāk jaunu mēģinājumu.",
+ "Hilft das nicht, probier die Disc im anderen Laufwerk.": "Ja tas nelīdz, izmēģini disku otrā diskdzinī.",
+ "Alle auswählen": "Atlasīt visus",
+ "Keinen auswählen": "Neatlasīt nevienu",
+ "Eigener Dateiname": "Savs faila nosaukums",
+ "Dateiname für {0}": "Faila nosaukums: {0}",
+ "Wähle mindestens einen Titel aus.": "Izvēlies vismaz vienu nosaukumu.",
+ "ISO und Ordner enthalten immer die ganze DVD, unabhängig von den Häkchen.": "ISO un mape vienmēr satur visu DVD neatkarīgi no atzīmēm."
 }

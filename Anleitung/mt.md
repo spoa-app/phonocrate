@@ -197,6 +197,7 @@ Jekk il-fowlders ikunu differenti, fit-tieqa **Kollezzjoni** tidher buttuna biex
 It-tab **DVD** jibdel DVDs tal-films f'fajls MP4 u DVDs tad-dejta f'fajls ISO. Meta ddaħħal DVD, il-programm jaqleb hemm u jibda jekk “DVDs ġodda jiġu ssejvjati minnufih” ikun mixgħul. Il-fowlder, il-formati u l-kwalità jinsabu hemm taħt **Issettjar**.
 
 - Il-programm jagħraf DVDs protetti mill-ikkupjar u javżak. Ma jissejvjahomx, lanqas bħala ISO jew folder, għax ikollu jevita l-protezzjoni.
+- Qabel tissejvja, tagħżel bil-kaxxi liema titli jsiru MP4 jew MKV, u jekk trid tagħtihom ismijiet tiegħek. It-titli l-qosra għall-ewwel ma jkunux magħżula. L-ISO u l-fowlder dejjem ikun fihom id-DVD sħiħa. Is-sejvjar awtomatiku juża l-għażla tal-bidu.
 - **Aqra d-DVD** jerġa’ jibda bid-DVD li hemm ġewwa, **Oħroġ is-CD** jiftaħ it-trej.
 - Jekk id-drajv ma jirrispondix waqt il-qari, tista’ f’kull ħin tagħżel **Ikkanċella** jew **Oħroġ is-CD**. Jekk għal 60 sekonda ma jasal xejn mid-diska, il-programm jieqaf waħdu u jgħid ir-raġuni. Il-ħin tbiddlu fis-settings tad-DVDs, fil-parti avvanzata.
 - Jekk il-folder diġà jeżisti jew id-DVD diġà ssejvjat, jiddeċiedi s-setting. B’**Staqsi** il-programm jistenna r-risposta tiegħek. Is-settings tad-DVD tasal għalihom ukoll mir-rota.
