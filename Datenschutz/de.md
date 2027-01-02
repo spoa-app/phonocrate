@@ -11,7 +11,7 @@ Für diese Funktionen fragt PhonoCrate fremde Dienste. Wie bei jeder Internetver
 - Cover Art Archive (Internet Archive): Kennung des Albums, um das Cover zu laden.
 - Google: nur wenn du auf „Bei Google Bilder suchen“ klickst. Dann öffnet sich dein Browser mit Künstler und Albumtitel als Suchbegriff. Ziehst du ein Bild aus dem Browser ins Programm, lädt es das Bild bei Bedarf von dessen Webseite.
 - CUETools-Datenbank: Inhaltsverzeichnis der CD, um Prüfsummen zu vergleichen.
-- GitHub: um beim Start nach neuen Versionen zu sehen und sie auf Wunsch zu laden.
+- GitHub: um beim Start und danach alle sechs Stunden nach neuen Versionen zu sehen und sie auf Wunsch zu laden.
 - PyPI: um ffmpeg auf Wunsch zu laden und dafür nach neuen Fassungen zu sehen.
 
 Strichcode scannen: Kamerabilder und Fotos vom Handy wertet PhonoCrate nur auf deinem PC aus und speichert sie nicht. Für das Handy öffnet das Programm eine Seite in deinem eigenen Netz, unter einer zufälligen Adresse und nur, solange das Fenster offen ist. Die Übertragung bleibt in deinem Netz und ist nicht verschlüsselt. An MusicBrainz geht danach nur die Nummer.

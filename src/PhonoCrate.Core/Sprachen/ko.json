@@ -655,7 +655,6 @@
  "Updates": "업데이트",
  "Jetzt neu starten": "지금 다시 시작",
  "Nach neuer Version suchen": "새 버전 찾기",
- "Beim Start nach neuen Versionen sehen": "시작할 때 새 버전 확인",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "이 무료 프로그램은 옛 음악 형식과 DVD 영화를 변환합니다. PC에 이미 있으면 그것을 사용합니다.",
  "Andere ffmpeg.exe wählen": "다른 ffmpeg.exe 선택",
  "Automatisch suchen": "자동으로 찾기",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "기기의 폴더",
  "Auf Stick oder Handy": "USB나 휴대폰으로",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "기존 MP3는 복사하고 나머지는 모두 변환합니다({0}). 컬렉션은 바뀌지 않습니다.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Android 휴대폰: Windows에 드라이브 문자가 보이지 않으면 여기서 PC의 폴더를 고른 뒤 탐색기에서 휴대폰의 “Music” 폴더로 끌어다 놓으세요. iPhone과 iPod은 Apple 프로그램을 통해서만 음악을 받습니다.",
  "{0}, ungefähr {1}.": "{0}, 약 {1}.",
  "Davon umzuwandeln: {0}.": "그중 변환할 항목: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "완료. 복사하고 확인한 파일: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "키 받기",
  "Hörbuch": "오디오북",
  "Genre eintragen, wenn du den Bereich auswählst": "분야를 선택하면 장르 입력",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "맨 앞에 들어가고 기존 장르는 그 뒤에 남습니다. “misc”처럼 의미 없는 값은 사라집니다. 여러 장르는 세미콜론(;)으로 구분하세요."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "맨 앞에 들어가고 기존 장르는 그 뒤에 남습니다. “misc”처럼 의미 없는 값은 사라집니다. 여러 장르는 세미콜론(;)으로 구분하세요.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Android 휴대폰: Windows에 드라이브 문자가 보이지 않으면 여기서 PC의 폴더를 고른 뒤 탐색기에서 휴대폰의 “Music” 폴더로 끌어다 놓으세요.",
+ "Nach neuen Versionen sehen": "새 버전 확인",
+ "iPhone und iPod touch: So geht es": "iPhone과 iPod touch: 방법",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. 기기에 App Store의 무료 앱 “VLC”를 설치하세요.\n2. 위에서 PC의 폴더를 선택하고 음악을 그곳에 복사하세요. MP3가 가장 좋습니다.\n3. VLC의 네트워크에서 Wi-Fi 공유를 켜면 주소가 표시됩니다. 두 기기가 같은 Wi-Fi에 있어야 합니다.\n4. PC 브라우저에서 그 주소를 열고 폴더의 파일을 페이지로 끌어다 놓으세요. 그동안 VLC는 열려 있어야 합니다.\n5. 그런 다음 VLC에서 음악을 재생합니다. Apple의 음악 앱에는 나타나지 않습니다."
 }

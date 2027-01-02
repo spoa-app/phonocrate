@@ -655,7 +655,6 @@
  "Updates": "Frissítések",
  "Jetzt neu starten": "Újraindítás most",
  "Nach neuer Version suchen": "Új verzió keresése",
- "Beim Start nach neuen Versionen sehen": "Új verziók keresése indításkor",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Ez az ingyenes program régi zenei formátumokat és DVD-filmeket alakít át. Ha már megvan a gépen, azt használja.",
  "Andere ffmpeg.exe wählen": "Másik ffmpeg.exe kiválasztása",
  "Automatisch suchen": "Automatikus keresés",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Mappa az eszközön",
  "Auf Stick oder Handy": "Pendrive-ra vagy mobilra",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "A meglévő MP3-ak átmásolódnak, minden más átalakul ({0}). A gyűjtemény változatlan marad.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Androidos mobil: Ha a Windows nem mutat hozzá meghajtóbetűt, válassz itt egy mappát a gépen, majd húzd át az Intézőben a mobil „Music” mappájába. Az iPhone és az iPod csak az Apple programjain át fogad zenét.",
  "{0}, ungefähr {1}.": "{0}, körülbelül {1}.",
  "Davon umzuwandeln: {0}.": "Ebből átalakítandó: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Kész. Átmásolt és ellenőrzött fájlok: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Kulcs beszerzése",
  "Hörbuch": "Hangoskönyv",
  "Genre eintragen, wenn du den Bereich auswählst": "Műfaj kitöltése a terület kiválasztásakor",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Az első helyre kerül, a meglévő műfajok mögötte maradnak. A semmitmondó adatok, mint a „misc”, kimaradnak. Többet pontosvesszővel válassz el."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Az első helyre kerül, a meglévő műfajok mögötte maradnak. A semmitmondó adatok, mint a „misc”, kimaradnak. Többet pontosvesszővel válassz el.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Androidos mobil: Ha a Windows nem mutat hozzá meghajtóbetűt, válassz itt egy mappát a gépen, majd húzd át az Intézőben a mobil „Music” mappájába.",
+ "Nach neuen Versionen sehen": "Új verziók keresése",
+ "iPhone und iPod touch: So geht es": "iPhone és iPod touch: így működik",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Telepítsd rá az ingyenes „VLC” alkalmazást az App Store-ból.\n2. Válassz fent egy mappát a PC-n, és másold bele a zenét, lehetőleg MP3-ként.\n3. A VLC-ben a Hálózat alatt kapcsold be a Wi-Fi-s megosztást. A VLC ekkor egy címet mutat. Mindkét eszköznek ugyanazon a Wi-Fi-n kell lennie.\n4. Nyisd meg ezt a címet a PC böngészőjében, és húzd a fájlokat a mappából az oldalra. A VLC közben maradjon nyitva.\n5. Ezután a zenét a VLC-ben játszod le. Az Apple zenealkalmazásában nem jelenik meg."
 }

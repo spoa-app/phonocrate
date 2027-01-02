@@ -655,7 +655,6 @@
  "Updates": "Actualisaziuns",
  "Jetzt neu starten": "Starter ussa da nov",
  "Nach neuer Version suchen": "Tschertgar ina nova versiun",
- "Beim Start nach neuen Versionen sehen": "Guardar al start per novas versiuns",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Il program gratuit convertescha formats da musica vegls e films da DVD. Sch'el è gia sin il PC, vegn el duvrà.",
  "Andere ffmpeg.exe wählen": "Tscherner in'autra ffmpeg.exe",
  "Automatisch suchen": "Tschertgar automaticamain",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Ordinatur sin l'apparat",
  "Auf Stick oder Handy": "Sin stick u telefonin",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "MP3 avant maun vegnan copiads, tut il rest vegn convertì ({0}). La collecziun resta nunmidada.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Telefonin cun Android: Sche Windows na mussa nagin custab da lectur, tscherna qua in ordinatur sin il PC e tira el suenter en l'Explorer en l'ordinatur „Music“ dal telefonin. iPhone ed iPod prendan musica mo cun ils programs dad Apple.",
  "{0}, ungefähr {1}.": "{0}, var {1}.",
  "Davon umzuwandeln: {0}.": "Da quels da convertir: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Finì. Copià e controllà: {0} datotecas.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Ir per la clav",
  "Hörbuch": "Cudesch auditiv",
  "Genre eintragen, wenn du den Bereich auswählst": "Endatar il gener cun tscherner il sectur",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "El vegn a l’emprima plazza, ils geners existents restan suenter. Indicaziuns senza significat sco «misc» crodan davent. Separescha plirs cun in punct-comma."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "El vegn a l’emprima plazza, ils geners existents restan suenter. Indicaziuns senza significat sco «misc» crodan davent. Separescha plirs cun in punct-comma.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Telefonin cun Android: Sche Windows na mussa nagin custab da lectur, tscherna qua in ordinatur sin il PC e tira el suenter en l'Explorer en l'ordinatur „Music“ dal telefonin.",
+ "Nach neuen Versionen sehen": "Guardar per novas versiuns",
+ "iPhone und iPod touch: So geht es": "iPhone ed iPod touch: uschia va quai",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Installescha là l’app gratuita «VLC» da l’App Store.\n2. Tscherna qua sura in ordinatur sin il PC e copiescha la musica en quel, il meglier sco MP3.\n3. Activescha en VLC sut Rait la cundivisiun via WLAN. VLC mussa lura in’adressa. Omadus apparats ston esser en il medem WLAN.\n4. Avra questa adressa en il navigatur dal PC e tira las datotecas or da l’ordinatur sin la pagina. VLC sto restar avert.\n5. Suenter tadlas ti la musica en VLC. En l’app da musica dad Apple na cumpara ella betg."
 }

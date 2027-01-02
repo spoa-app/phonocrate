@@ -655,7 +655,6 @@
  "Updates": "अपडेट",
  "Jetzt neu starten": "अभी दोबारा शुरू करें",
  "Nach neuer Version suchen": "नया संस्करण खोजें",
- "Beim Start nach neuen Versionen sehen": "शुरू होने पर नए संस्करण देखें",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "यह मुफ़्त प्रोग्राम पुराने संगीत फ़ॉर्मैट और DVD फ़िल्में बदलता है। अगर यह PC पर पहले से है, तो वही इस्तेमाल होता है।",
  "Andere ffmpeg.exe wählen": "दूसरा ffmpeg.exe चुनें",
  "Automatisch suchen": "अपने आप खोजें",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "डिवाइस पर फ़ोल्डर",
  "Auf Stick oder Handy": "स्टिक या फ़ोन पर",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "मौजूदा MP3 कॉपी होते हैं, बाकी सब बदला जाता है ({0})। संग्रह नहीं बदलता।",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Android फ़ोन: अगर Windows उसके लिए ड्राइव अक्षर नहीं दिखाता, तो यहाँ PC पर एक फ़ोल्डर चुनें और फिर उसे Explorer में फ़ोन के “Music” फ़ोल्डर में खींचें। iPhone और iPod केवल Apple के प्रोग्रामों से संगीत लेते हैं।",
  "{0}, ungefähr {1}.": "{0}, लगभग {1}.",
  "Davon umzuwandeln: {0}.": "इनमें से बदलने हैं: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "पूरा हुआ। कॉपी और जाँची गई फ़ाइलें: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "कुंजी प्राप्त करें",
  "Hörbuch": "ऑडियोबुक",
  "Genre eintragen, wenn du den Bereich auswählst": "विभाग चुनने पर शैली भरें",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "यह सबसे पहले आती है, मौजूदा शैलियाँ उसके बाद रहती हैं। “misc” जैसी निरर्थक प्रविष्टियाँ हट जाती हैं। कई शैलियों को अर्धविराम (;) से अलग करें।"
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "यह सबसे पहले आती है, मौजूदा शैलियाँ उसके बाद रहती हैं। “misc” जैसी निरर्थक प्रविष्टियाँ हट जाती हैं। कई शैलियों को अर्धविराम (;) से अलग करें।",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Android फ़ोन: अगर Windows उसके लिए ड्राइव अक्षर नहीं दिखाता, तो यहाँ PC पर एक फ़ोल्डर चुनें और फिर उसे Explorer में फ़ोन के “Music” फ़ोल्डर में खींचें।",
+ "Nach neuen Versionen sehen": "नए संस्करण देखें",
+ "iPhone und iPod touch: So geht es": "iPhone और iPod touch: ऐसे करें",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. वहाँ App Store से मुफ़्त ऐप “VLC” इंस्टॉल करें।\n2. ऊपर PC पर एक फ़ोल्डर चुनें और संगीत उसमें कॉपी करें, बेहतर हो MP3 के रूप में।\n3. VLC में नेटवर्क के अंतर्गत Wi-Fi से साझा करना चालू करें। VLC एक पता दिखाएगा। दोनों उपकरण एक ही Wi-Fi में होने चाहिए।\n4. यह पता PC के ब्राउज़र में खोलें और फ़ाइलें फ़ोल्डर से पेज पर खींचें। इस दौरान VLC खुला रहना चाहिए।\n5. इसके बाद संगीत VLC में चलाएँ। वह Apple के संगीत ऐप में नहीं दिखता।"
 }

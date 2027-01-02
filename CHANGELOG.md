@@ -1,5 +1,11 @@
 # Änderungen an PhonoCrate
 
+## 0.45.0 (02.01.2027)
+
+- Neu: **Musik auf iPhone und iPod touch.** Das Fenster „Auf Stick oder Handy“ zeigt Schritt für Schritt, wie sie mit der kostenlosen App VLC über WLAN dorthin kommt.
+- Steht eine neue Version bereit, sind das Zahnrad und der Reiter „Updates“ farbig hinterlegt. Gesucht wird jetzt auch im laufenden Betrieb, alle sechs Stunden.
+- Die Neuigkeiten zeigen Fettschrift statt Sternchen.
+
 ## 0.44.0 (02.01.2027)
 
 - Neu: Wählst du bei einer CD oder einem Album den Bereich, steht das passende Genre gleich vorn, zum Beispiel „Hörbuch“. Vorhandene Genres bleiben dahinter, „misc“ und Ähnliches entfällt. Für jeden Bereich einstellbar, auch für eigene.

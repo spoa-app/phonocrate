@@ -1,4 +1,4 @@
-# PhonoCrate 0.44.0
+# PhonoCrate 0.45.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -184,7 +184,7 @@ O separador **DVD** converte os DVD de filmes em ficheiros MP4 e os DVD de dados
 
 ## Atualizações
 
-Em Definições, **Atualizações**, vês se há uma nova versão e o que muda. O botão de atualização transfere-a do GitHub, verifica a soma de verificação e substitui `PhonoCrate.exe`. As definições e a coleção ficam. No arranque, o programa avisa de uma nova versão, mas não instala nada por si. O programa só corre uma vez: um segundo arranque traz a janela aberta para a frente.
+Em Definições, **Atualizações**, vês se há uma nova versão e o que muda. O botão de atualização transfere-a do GitHub, verifica a soma de verificação e substitui `PhonoCrate.exe`. As definições e a coleção ficam. O programa verifica no arranque e depois de seis em seis horas. Enquanto houver uma nova versão, a roda dentada e o separador **Atualizações** ficam a cores. Não instala nada por si. O programa só corre uma vez: um segundo arranque traz a janela aberta para a frente.
 
 Se uma nova versão não arrancar, a anterior está ao lado como `PhonoCrate.alt.exe`.
 
@@ -295,7 +295,7 @@ Marca álbuns ou faixas na coleção e clica em baixo em **Criar MP3**. Os fiche
 - **Formato:** Em MP3 funciona em qualquer aparelho. Os MP3 existentes são copiados, tudo o resto é convertido. Caso contrário, os ficheiros são copiados tal como estão.
 - **Da próxima vez** o programa só copia o que é novo ou foi alterado. No destino não apaga nada e não mexe em ficheiros que não são dele. O que copiou fica anotado lá em `phonocrate-export.json`.
 - **Android:** Se o Windows não mostrar uma letra de unidade para o telemóvel, escolhe uma pasta no PC e arrasta-a depois no Explorador para a pasta «Music» do telemóvel.
-- **iPhone e iPod:** Só aceitam música através dos programas da Apple. Copia a música em MP3 para uma pasta do PC e adiciona lá essa pasta. O iTunes não suporta FLAC.
+- **iPhone e iPod touch:** O mais simples é a aplicação gratuita [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Copia aqui a música para uma pasta do PC, ativa no VLC, em Rede, a partilha por Wi-Fi, abre no navegador do PC o endereço mostrado e arrasta os ficheiros para a página. Os dois aparelhos têm de estar no mesmo Wi-Fi e o VLC tem de ficar aberto. A música fica depois no VLC, não na aplicação de música da Apple. Os passos estão também na janela, em **iPhone e iPod touch: como fazer**. Para a aplicação de música da Apple, adiciona a pasta no programa da Apple no PC; o iTunes não suporta FLAC.
 
 Ejeta a pen ou o cartão no Windows antes de os retirares. **Transferir para o leitor** é outra coisa: mantém um aparelho como o Bluesound Vault a par de toda a coleção.
 

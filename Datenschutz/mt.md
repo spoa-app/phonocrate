@@ -11,7 +11,7 @@ Għal dawn il-funzjonijiet, PhonoCrate jikkuntattja servizzi ta' terzi. Bħal f'
 - Cover Art Archive (Internet Archive): l-identifikatur tal-album, biex titniżżel il-qoxra.
 - Google: biss meta tikklikkja fuq “Fittex stampi fuq Google”. Il-browser tiegħek imbagħad jinfetaħ bl-artist u t-titlu tal-album bħala tfittxija. Jekk tkaxkar stampa mill-browser fil-programm, dan iniżżilha mis-sit tagħha jekk ikun meħtieġ.
 - Id-database CUETools: il-werrej tas-CD, biex jitqabblu ċ-checksums.
-- GitHub: biex ifittex verżjonijiet ġodda fil-bidu u jniżżilhom jekk trid.
+- GitHub: biex ifittex verżjonijiet ġodda fil-bidu u mbagħad kull sitt sigħat u jniżżilhom jekk trid.
 - PyPI: biex iniżżel ffmpeg jekk trid u jfittex verżjonijiet aktar ġodda tiegħu.
 
 Skennjar tal-barcodes: PhonoCrate jeżamina l-istampi tal-kamera u r-ritratti mill-mowbajl biss fuq il-PC tiegħek u ma jissejvjahomx. Għall-mowbajl il-programm jiftaħ paġna fin-netwerk tiegħek stess, f'indirizz każwali u biss sakemm it-tieqa tkun miftuħa. It-trasferiment jibqa' fin-netwerk tiegħek u mhuwiex kriptat. Lil MusicBrainz imbagħad jintbagħat biss in-numru.

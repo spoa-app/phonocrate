@@ -655,7 +655,6 @@
  "Updates": "Päivitykset",
  "Jetzt neu starten": "Käynnistä nyt uudelleen",
  "Nach neuer Version suchen": "Etsi uutta versiota",
- "Beim Start nach neuen Versionen sehen": "Etsi uusia versioita käynnistyksen yhteydessä",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Tämä ilmainen ohjelma muuntaa vanhoja musiikkimuotoja ja DVD-elokuvia. Jos se on jo tietokoneella, käytetään sitä.",
  "Andere ffmpeg.exe wählen": "Valitse toinen ffmpeg.exe",
  "Automatisch suchen": "Etsi automaattisesti",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Kansio laitteessa",
  "Auf Stick oder Handy": "Tikulle tai puhelimeen",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Olemassa olevat MP3:t kopioidaan, kaikki muu muunnetaan ({0}). Kokoelma pysyy ennallaan.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Android-puhelin: Jos Windows ei näytä sille asemakirjainta, valitse tässä kansio tietokoneelta ja vedä se sitten Resurssienhallinnassa puhelimen kansioon ”Music”. iPhone ja iPod ottavat musiikkia vastaan vain Applen ohjelmien kautta.",
  "{0}, ungefähr {1}.": "{0}, noin {1}.",
  "Davon umzuwandeln: {0}.": "Näistä muunnettavia: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Valmis. Kopioituja ja tarkistettuja tiedostoja: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Hae avain",
  "Hörbuch": "Äänikirja",
  "Genre eintragen, wenn du den Bereich auswählst": "Täytä tyylilaji, kun valitset osa-alueen",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Se tulee ensimmäiseksi, ja nykyiset tyylilajit jäävät sen jälkeen. Mitäänsanomattomat arvot kuten ”misc” poistuvat. Erota useat puolipisteellä."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Se tulee ensimmäiseksi, ja nykyiset tyylilajit jäävät sen jälkeen. Mitäänsanomattomat arvot kuten ”misc” poistuvat. Erota useat puolipisteellä.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Android-puhelin: Jos Windows ei näytä sille asemakirjainta, valitse tässä kansio tietokoneelta ja vedä se sitten Resurssienhallinnassa puhelimen kansioon ”Music”.",
+ "Nach neuen Versionen sehen": "Etsi uusia versioita",
+ "iPhone und iPod touch: So geht es": "iPhone ja iPod touch: näin se onnistuu",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Asenna laitteeseen ilmainen sovellus ”VLC” App Storesta.\n2. Valitse yltä kansio tietokoneelta ja kopioi musiikki siihen, mieluiten MP3-muodossa.\n3. Ota VLC:ssä kohdassa Verkko käyttöön jako Wi-Fin kautta. VLC näyttää osoitteen. Molempien laitteiden on oltava samassa Wi-Fissä.\n4. Avaa osoite tietokoneen selaimessa ja vedä tiedostot kansiosta sivulle. VLC:n on pysyttävä auki.\n5. Sen jälkeen soitat musiikkia VLC:ssä. Applen musiikkisovelluksessa se ei näy."
 }

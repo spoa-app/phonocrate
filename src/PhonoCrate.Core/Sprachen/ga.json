@@ -655,7 +655,6 @@
  "Updates": "Nuashonruithe",
  "Jetzt neu starten": "Atosaigh anois",
  "Nach neuer Version suchen": "Lorg leagan nua",
- "Beim Start nach neuen Versionen sehen": "Lorg leaganacha nua ag am tosaithe",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Tiontaíonn an clár saor in aisce seo seanfhormáidí ceoil agus scannáin DVD. Má tá sé ar an ríomhaire cheana, úsáidtear an ceann sin.",
  "Andere ffmpeg.exe wählen": "Roghnaigh ffmpeg.exe eile",
  "Automatisch suchen": "Aimsigh go huathoibríoch",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Fillteán ar an ngléas",
  "Auf Stick oder Handy": "Chuig méaróg nó fón",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Cóipeáiltear na MP3 atá ann, tiontaítear gach rud eile ({0}). Ní athraítear an bailiúchán.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Fón Android: Mura dtaispeánann Windows litir thiomántáin dó, roghnaigh fillteán ar an ríomhaire anseo agus tarraing ansin é in Explorer go fillteán “Music” an fhóin. Ní ghlacann iPhone ná iPod le ceol ach trí chláir Apple.",
  "{0}, ungefähr {1}.": "{0}, thart ar {1}.",
  "Davon umzuwandeln: {0}.": "Le tiontú díobh: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Críochnaithe. Comhaid cóipeáilte agus seiceáilte: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Faigh eochair",
  "Hörbuch": "Closleabhar",
  "Genre eintragen, wenn du den Bereich auswählst": "Líon isteach an seánra nuair a roghnaíonn tú an réimse",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Tagann sé chun tosaigh, agus fanann na seánraí atá ann ina dhiaidh. Baintear luachanna gan bhrí ar nós “misc”. Scar roinnt acu le leathstad."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Tagann sé chun tosaigh, agus fanann na seánraí atá ann ina dhiaidh. Baintear luachanna gan bhrí ar nós “misc”. Scar roinnt acu le leathstad.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Fón Android: Mura dtaispeánann Windows litir thiomántáin dó, roghnaigh fillteán ar an ríomhaire anseo agus tarraing ansin é in Explorer go fillteán “Music” an fhóin.",
+ "Nach neuen Versionen sehen": "Lorg leaganacha nua",
+ "iPhone und iPod touch: So geht es": "iPhone agus iPod touch: seo mar a oibríonn sé",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Suiteáil an aip saor in aisce “VLC” ansin ón App Store.\n2. Roghnaigh fillteán ar an ríomhaire thuas agus cóipeáil an ceol isteach ann, mar MP3 más féidir.\n3. In VLC, cuir comhroinnt thar Wi-Fi ar siúl faoi Líonra. Taispeánann VLC seoladh ansin. Caithfidh an dá ghléas a bheith ar an Wi-Fi céanna.\n4. Oscail an seoladh seo i mbrabhsálaí an ríomhaire agus tarraing na comhaid ón bhfillteán go dtí an leathanach. Caithfidh VLC fanacht ar oscailt.\n5. Ina dhiaidh sin seinneann tú an ceol in VLC. Ní thaispeántar é in aip cheoil Apple."
 }

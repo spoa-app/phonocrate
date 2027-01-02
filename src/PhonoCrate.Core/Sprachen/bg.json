@@ -655,7 +655,6 @@
  "Updates": "Обновления",
  "Jetzt neu starten": "Рестартирай сега",
  "Nach neuer Version suchen": "Търси нова версия",
- "Beim Start nach neuen Versionen sehen": "Търси нови версии при стартиране",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Тази безплатна програма преобразува стари музикални формати и филми от DVD. Ако вече е на компютъра, се използва наличната.",
  "Andere ffmpeg.exe wählen": "Избери друг ffmpeg.exe",
  "Automatisch suchen": "Намери автоматично",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Папка на устройството",
  "Auf Stick oder Handy": "На флашка или телефон",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Наличните MP3 се копират, всичко останало се преобразува ({0}). Колекцията остава непроменена.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Телефон с Android: Ако Windows не показва буква на устройство за него, избери тук папка на компютъра и след това я плъзни в Explorer в папката „Music“ на телефона. iPhone и iPod приемат музика само чрез програмите на Apple.",
  "{0}, ungefähr {1}.": "{0}, приблизително {1}.",
  "Davon umzuwandeln: {0}.": "От тях за преобразуване: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Готово. Копирани и проверени файлове: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Вземи ключ",
  "Hörbuch": "Аудиокнига",
  "Genre eintragen, wenn du den Bereich auswählst": "Попълване на жанра при избор на раздела",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Той застава на първо място, а наличните жанрове остават след него. Нищо неказващи стойности като „misc“ отпадат. Няколко жанра се разделят с точка и запетая."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Той застава на първо място, а наличните жанрове остават след него. Нищо неказващи стойности като „misc“ отпадат. Няколко жанра се разделят с точка и запетая.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Телефон с Android: Ако Windows не показва буква на устройство за него, избери тук папка на компютъра и след това я плъзни в Explorer в папката „Music“ на телефона.",
+ "Nach neuen Versionen sehen": "Търси нови версии",
+ "iPhone und iPod touch: So geht es": "iPhone и iPod touch: ето как",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Инсталирай там безплатното приложение „VLC“ от App Store.\n2. Избери горе папка на компютъра и копирай музиката в нея, най-добре като MP3.\n3. Във VLC включи споделянето през Wi-Fi в раздела за мрежата. VLC показва адрес. Двете устройства трябва да са в една и съща Wi-Fi мрежа.\n4. Отвори този адрес в браузъра на компютъра и плъзни файловете от папката в страницата. VLC трябва да остане отворен.\n5. След това слушаш музиката във VLC. В приложението за музика на Apple тя не се показва."
 }

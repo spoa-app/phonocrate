@@ -1,4 +1,4 @@
-# PhonoCrate 0.44.0
+# PhonoCrate 0.45.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -184,7 +184,7 @@ L'onglet **DVD** transforme les films en DVD en fichiers MP4 et les DVD de donn�
 
 ## Mises à jour
 
-Dans Réglages, **Mises à jour**, tu vois s'il existe une nouvelle version et ce qui change. Le bouton de mise à jour la télécharge depuis GitHub, vérifie la somme de contrôle et remplace `PhonoCrate.exe`. Les réglages et la collection restent. Au démarrage, le programme signale une nouvelle version, mais n'installe rien de lui-même. Le programme ne tourne qu'une seule fois : un second démarrage ramène la fenêtre ouverte au premier plan.
+Dans Réglages, **Mises à jour**, tu vois s'il existe une nouvelle version et ce qui change. Le bouton de mise à jour la télécharge depuis GitHub, vérifie la somme de contrôle et remplace `PhonoCrate.exe`. Les réglages et la collection restent. Le programme vérifie au démarrage, puis toutes les six heures. Tant qu'une nouvelle version est disponible, la roue dentée et l'onglet **Mises à jour** sont en couleur. Il n'installe rien de lui-même. Le programme ne tourne qu'une seule fois : un second démarrage ramène la fenêtre ouverte au premier plan.
 
 Si une nouvelle version ne démarre pas, la précédente se trouve à côté, sous le nom `PhonoCrate.alt.exe`.
 
@@ -295,7 +295,7 @@ Sélectionne des albums ou des titres dans la collection et clique en bas sur **
 - **Format :** En MP3, tous les appareils la lisent. Les MP3 existants sont copiés, tout le reste est converti. Sinon, les fichiers sont copiés tels quels.
 - **La fois suivante**, le programme ne copie que ce qui est nouveau ou modifié. Il n’efface rien sur la destination et laisse tranquilles les fichiers qui ne viennent pas de lui. Il y note ce qu’il a copié dans `phonocrate-export.json`.
 - **Android :** Si Windows n’affiche pas de lettre de lecteur pour le téléphone, choisis un dossier sur le PC, puis fais-le glisser dans l’Explorateur vers le dossier « Music » du téléphone.
-- **iPhone et iPod :** Ils n’acceptent la musique que par les programmes d’Apple. Copie la musique en MP3 dans un dossier du PC et ajoutes-y ce dossier. iTunes ne connaît pas le FLAC.
+- **iPhone et iPod touch :** Le plus simple est l'application gratuite [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Copie ici la musique dans un dossier du PC, active dans VLC, sous Réseau, le partage par Wi-Fi, ouvre l'adresse affichée dans le navigateur du PC et glisse les fichiers sur la page. Les deux appareils doivent être sur le même Wi-Fi et VLC doit rester ouvert. La musique se trouve ensuite dans VLC, pas dans l'application de musique d'Apple. Les étapes figurent aussi dans la fenêtre, sous **iPhone et iPod touch : comment faire**. Pour l'application de musique d'Apple, ajoute le dossier dans le programme d'Apple sur le PC ; iTunes ne connaît pas le FLAC.
 
 Éjecte la clé ou la carte dans Windows avant de la retirer. **Transférer vers le lecteur** est autre chose : cela garde un appareil comme le Bluesound Vault à jour avec toute la collection.
 

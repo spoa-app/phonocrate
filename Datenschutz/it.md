@@ -11,7 +11,7 @@ Per le funzioni seguenti PhonoCrate contatta servizi di terzi. Come in ogni conn
 - Cover Art Archive (Internet Archive): identificativo dell'album, per scaricare la copertina.
 - Google: solo se fai clic su «Cerca immagini su Google». Si apre allora il tuo browser con l'artista e il titolo dell'album come ricerca. Se trascini un'immagine dal browser nel programma, questo la scarica se necessario dal suo sito web.
 - Database CUETools: indice del CD, per confrontare i checksum.
-- GitHub: per cercare nuove versioni all'avvio e, se vuoi, scaricarle.
+- GitHub: per cercare nuove versioni all'avvio e poi ogni sei ore e, se vuoi, scaricarle.
 - PyPI: per scaricare ffmpeg, se vuoi, e cercarne versioni più recenti.
 
 Scansione dei codici a barre: PhonoCrate analizza le immagini della videocamera e le foto del telefono solo sul tuo PC e non le salva. Per il telefono il programma apre una pagina nella tua rete, a un indirizzo casuale e solo finché la finestra è aperta. Il trasferimento resta nella tua rete e non è cifrato. A MusicBrainz viene poi inviato solo il numero.

@@ -655,7 +655,6 @@
  "Updates": "التحديثات",
  "Jetzt neu starten": "إعادة التشغيل الآن",
  "Nach neuer Version suchen": "البحث عن إصدار جديد",
- "Beim Start nach neuen Versionen sehen": "البحث عن إصدارات جديدة عند بدء التشغيل",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "يحوّل هذا البرنامج المجاني صيغ الموسيقى القديمة وأفلام DVD. وإذا كان موجودًا على الحاسوب فسيُستخدم.",
  "Andere ffmpeg.exe wählen": "اختيار ffmpeg.exe آخر",
  "Automatisch suchen": "البحث تلقائيًا",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "المجلد على الجهاز",
  "Auf Stick oder Handy": "إلى ذاكرة USB أو الهاتف",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "تُنسخ ملفات MP3 الموجودة ويُحوَّل كل ما عداها ({0}). تبقى المجموعة دون تغيير.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "هاتف أندرويد: إذا لم يعرض ويندوز حرف محرك أقراص له، فاختر هنا مجلدًا على الكمبيوتر ثم اسحبه في المستكشف إلى مجلد “Music” في الهاتف. لا يقبل iPhone وiPod الموسيقى إلا عبر برامج Apple.",
  "{0}, ungefähr {1}.": "{0}، نحو {1}.",
  "Davon umzuwandeln: {0}.": "منها للتحويل: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "تم. نُسخ وفُحص: {0} من الملفات.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "الحصول على المفتاح",
  "Hörbuch": "كتاب صوتي",
  "Genre eintragen, wenn du den Bereich auswählst": "إدخال النوع عند اختيار القسم",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "يأتي في المقدمة، وتبقى الأنواع الموجودة بعده. تُحذف القيم عديمة المعنى مثل «misc». افصل بين عدة أنواع بفاصلة منقوطة (;)."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "يأتي في المقدمة، وتبقى الأنواع الموجودة بعده. تُحذف القيم عديمة المعنى مثل «misc». افصل بين عدة أنواع بفاصلة منقوطة (;).",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "هاتف أندرويد: إذا لم يعرض ويندوز حرف محرك أقراص له، فاختر هنا مجلدًا على الكمبيوتر ثم اسحبه في المستكشف إلى مجلد “Music” في الهاتف.",
+ "Nach neuen Versionen sehen": "البحث عن إصدارات جديدة",
+ "iPhone und iPod touch: So geht es": "iPhone وiPod touch: الطريقة",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. ثبّت هناك تطبيق «VLC» المجاني من App Store.\n2. اختر أعلاه مجلدًا على الحاسوب وانسخ الموسيقى إليه، والأفضل بصيغة MP3.\n3. فعّل في VLC ضمن الشبكة المشاركة عبر Wi-Fi. سيعرض VLC عنوانًا. يجب أن يكون الجهازان في شبكة Wi-Fi نفسها.\n4. افتح هذا العنوان في متصفح الحاسوب واسحب الملفات من المجلد إلى الصفحة. يجب أن يبقى VLC مفتوحًا أثناء ذلك.\n5. بعد ذلك تشغّل الموسيقى في VLC. لا تظهر في تطبيق الموسيقى من Apple."
 }

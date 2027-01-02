@@ -3,6 +3,8 @@
         Title="{d:T 'Einstellungen'}" Icon="/Assets/cd.ico" Width="900" Height="770" MinWidth="600" MinHeight="420" WindowStartupLocation="CenterOwner">
   <Window.Styles>
     <Style Selector="TabItem"><Setter Property="FontSize" Value="16" /></Style>
+    <Style Selector="Border#UpdatesMark.new"><Setter Property="Background" Value="{DynamicResource AccentButtonBackground}" /></Style>
+    <Style Selector="Border#UpdatesMark.new > TextBlock"><Setter Property="Foreground" Value="{DynamicResource AccentButtonForeground}" /></Style>
     <Style Selector="StackPanel.page"><Setter Property="Spacing" Value="8" /><Setter Property="Margin" Value="4,12,20,12" /></Style>
     <Style Selector="Grid.row > ComboBox, Grid.row > TextBox, Grid.row > NumericUpDown, Grid.row > DockPanel"><Setter Property="Grid.Column" Value="1" /></Style>
     <Style Selector="Grid.row > ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch" /></Style>
@@ -147,7 +149,11 @@
           <SelectableTextBlock x:Name="LastBackupText" TextWrapping="Wrap" />
         </StackPanel></ScrollViewer>
       </TabItem>
-      <TabItem x:Name="UpdatesTab" Header="{d:T 'Updates'}">
+      <TabItem x:Name="UpdatesTab">
+        <TabItem.Header>
+          <!-- Der Rand nach außen hält die Reiter an ihrem Platz, wenn die Farbe dazukommt. -->
+          <Border x:Name="UpdatesMark" Padding="8,2" Margin="-8,-2" CornerRadius="4"><TextBlock Text="{d:T 'Updates'}" /></Border>
+        </TabItem.Header>
         <ScrollViewer><StackPanel Classes="page">
           <TextBlock Text="PhonoCrate" FontWeight="SemiBold" />
           <SelectableTextBlock x:Name="AppState" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
@@ -158,7 +164,7 @@
             <Button x:Name="AppRestart" Classes="accent" IsVisible="False" Content="{d:T 'Jetzt neu starten'}" Click="RestartApp" />
             <Button x:Name="AppCheck" Content="{d:T 'Nach neuer Version suchen'}" Click="CheckApp" />
           </WrapPanel>
-          <CheckBox Content="{d:T 'Beim Start nach neuen Versionen sehen'}" IsChecked="{Binding CheckForUpdates}" />
+          <CheckBox Content="{d:T 'Nach neuen Versionen sehen'}" IsChecked="{Binding CheckForUpdates}" />
           <TextBlock Text="ffmpeg" FontWeight="SemiBold" />
           <TextBlock TextWrapping="Wrap" Text="{d:T 'Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.'}" />
           <SelectableTextBlock x:Name="FfmpegState" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />

@@ -655,7 +655,6 @@
  "Updates": "Bywerkings",
  "Jetzt neu starten": "Herbegin nou",
  "Nach neuer Version suchen": "Soek nuwe weergawe",
- "Beim Start nach neuen Versionen sehen": "Soek nuwe weergawes by die begin",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Hierdie gratis program skakel ou musiekformate en DVD-films om. As dit reeds op die rekenaar is, word dit gebruik.",
  "Andere ffmpeg.exe wählen": "Kies ’n ander ffmpeg.exe",
  "Automatisch suchen": "Soek outomaties",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Vouer op die toestel",
  "Auf Stick oder Handy": "Na stokkie of foon",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Bestaande MP3's word gekopieer, al die ander word omgeskakel ({0}). Die versameling bly onveranderd.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Android-foon: As Windows geen stasieletter daarvoor wys nie, kies hier 'n vouer op die rekenaar en sleep dit daarna in Explorer na die foon se vouer “Music”. iPhone en iPod aanvaar musiek slegs deur Apple se programme.",
  "{0}, ungefähr {1}.": "{0}, ongeveer {1}.",
  "Davon umzuwandeln: {0}.": "Waarvan om te skakel: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Klaar. Gekopieer en nagegaan: {0} lêers.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Kry sleutel",
  "Hörbuch": "Oudioboek",
  "Genre eintragen, wenn du den Bereich auswählst": "Vul genre in wanneer jy die afdeling kies",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Dit kom eerste, bestaande genres bly daarna staan. Nietsseggende inskrywings soos “misc” verval. Skei verskeie met ’n kommapunt."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Dit kom eerste, bestaande genres bly daarna staan. Nietsseggende inskrywings soos “misc” verval. Skei verskeie met ’n kommapunt.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Android-foon: As Windows geen stasieletter daarvoor wys nie, kies hier 'n vouer op die rekenaar en sleep dit daarna in Explorer na die foon se vouer “Music”.",
+ "Nach neuen Versionen sehen": "Soek nuwe weergawes",
+ "iPhone und iPod touch: So geht es": "iPhone en iPod touch: So werk dit",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Installeer die gratis app “VLC” daar uit die App Store.\n2. Kies hier bo ’n vouer op die rekenaar en kopieer die musiek daarheen, verkieslik as MP3.\n3. Skakel in VLC onder Netwerk die deel oor Wi-Fi aan. VLC wys dan ’n adres. Albei toestelle moet in dieselfde Wi-Fi wees.\n4. Maak hierdie adres op die rekenaar in die blaaier oop en sleep die lêers uit die vouer na die bladsy. VLC moet intussen oop bly.\n5. Daarna speel jy die musiek in VLC. Dit verskyn nie in Apple se musiek-app nie."
 }

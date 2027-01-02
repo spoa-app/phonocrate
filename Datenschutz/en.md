@@ -11,7 +11,7 @@ For the functions below, PhonoCrate contacts third-party services. As with any i
 - Cover Art Archive (Internet Archive): ID of the album, to load the cover.
 - Google: only when you click “Search images on Google”. Your browser then opens with the artist and album title as the search term. If you drag an image from the browser into the program, it loads the image from its website if necessary.
 - CUETools database: table of contents of the CD, to compare checksums.
-- GitHub: to look for new versions at startup and to download them if you wish.
+- GitHub: to look for new versions at startup and every six hours after that and to download them if you wish.
 - PyPI: to download ffmpeg if you wish and to look for newer builds of it.
 
 Scanning barcodes: PhonoCrate evaluates camera pictures and photos from the phone only on your PC and does not save them. For the phone, the program opens a page in your own network, at a random address and only while the window is open. The transfer stays in your network and is not encrypted. Only the number is then sent to MusicBrainz.

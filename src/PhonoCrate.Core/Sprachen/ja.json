@@ -655,7 +655,6 @@
  "Updates": "更新",
  "Jetzt neu starten": "今すぐ再起動",
  "Nach neuer Version suchen": "新しい版を探す",
- "Beim Start nach neuen Versionen sehen": "起動時に新しい版を探す",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "この無料プログラムは、古い音楽形式と DVD の映画を変換します。すでにコンピューターにあれば、それを使います。",
  "Andere ffmpeg.exe wählen": "別の ffmpeg.exe を選択",
  "Automatisch suchen": "自動で探す",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "機器上のフォルダー",
  "Auf Stick oder Handy": "USB メモリや携帯へ",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "既存の MP3 はコピーし、それ以外は変換します（{0}）。コレクションは変わりません。",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Android スマートフォン: Windows にドライブ文字が表示されない場合は、ここで PC のフォルダーを選び、その後エクスプローラーでスマートフォンの「Music」フォルダーへドラッグしてください。iPhone と iPod は Apple のソフト経由でのみ音楽を受け取れます。",
  "{0}, ungefähr {1}.": "{0}、約 {1}.",
  "Davon umzuwandeln: {0}.": "うち変換が必要: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "完了しました。コピーして確認したファイル: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "キーを取得",
  "Hörbuch": "オーディオブック",
  "Genre eintragen, wenn du den Bereich auswählst": "分野を選んだときにジャンルを入力する",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "先頭に入り、既存のジャンルはその後ろに残ります。「misc」のような意味のない値は消えます。複数のジャンルはセミコロン（;）で区切ってください。"
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "先頭に入り、既存のジャンルはその後ろに残ります。「misc」のような意味のない値は消えます。複数のジャンルはセミコロン（;）で区切ってください。",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Android スマートフォン: Windows にドライブ文字が表示されない場合は、ここで PC のフォルダーを選び、その後エクスプローラーでスマートフォンの「Music」フォルダーへドラッグしてください。",
+ "Nach neuen Versionen sehen": "新しい版を探す",
+ "iPhone und iPod touch: So geht es": "iPhoneとiPod touchの場合",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. App Storeから無料アプリ「VLC」を端末に入れます。\n2. 上でPCのフォルダーを選び、音楽をコピーします。MP3がおすすめです。\n3. VLCのネットワークでWi-Fi共有をオンにすると、アドレスが表示されます。両方の機器を同じWi-Fiに接続してください。\n4. そのアドレスをPCのブラウザーで開き、フォルダーのファイルをページにドラッグします。その間、VLCは開いたままにしてください。\n5. 音楽はVLCで再生します。Appleのミュージックアプリには表示されません。"
 }

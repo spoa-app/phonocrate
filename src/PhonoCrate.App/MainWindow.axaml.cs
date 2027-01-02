@@ -223,11 +223,12 @@ public partial class MainWindow : Window
 
     private async Task OpenSettingsAsync(bool updates)
     {
-        var window = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea);
+        var window = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea, _newVersion);
         var changed = await window.ShowDialog<Settings?>(this);
         var databaseFolder = _model.DatabaseFolder;
         var renumber = changed != null && changed.DiscFolders != _model.Settings.DiscFolders;
         if (changed != null) _model.Apply(changed);
+        ShowNewVersion(_model.Settings.CheckForUpdates ? window.Release : null, false);
         if (renumber) await RenumberAsync(_model, this, true);
         var moving = !Folders.Same(databaseFolder, _model.DatabaseFolder);
         var newLanguage = changed != null && Texts.Find(changed.Language) != Texts.Language;
@@ -269,15 +270,40 @@ public partial class MainWindow : Window
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
             await Task.WhenAll(AppUpdate.CleanUpAsync(exe), ExeName.CleanUpAsync(exe));
         });
+        await LookForVersionAsync();
+        // Manche lassen das Programm tagelang offen.
+        var again = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromHours(6) };
+        again.Tick += async (_, _) => await LookForVersionAsync();
+        again.Start();
+        Closed += (_, _) => again.Stop();
+    }
+
+    private async Task LookForVersionAsync()
+    {
         if (!_model.Settings.CheckForUpdates) return;
         try
         {
             using var http = OnlineData.CreateClient();
-            if (await new AppUpdate(http).FindNewerAsync(OnlineData.Version) is not { } release) return;
-            (UpdateText.Text, UpdateNote.IsVisible) = (T($"Version {release.Version} ist da."), true);
+            ShowNewVersion(await new AppUpdate(http).FindNewerAsync(OnlineData.Version), true);
         }
         // Ohne Internet nicht stören. Unter Einstellungen, Updates, steht der Grund.
         catch (IOException) { }
+    }
+
+    private AppUpdate.Release? _newVersion;
+
+    /// <summary>Das Zahnrad bleibt farbig, solange eine neue Version bereitsteht. Die Zeile oben kommt je Version nur einmal.</summary>
+    /// <param name="tell">Auch die Zeile oben zeigen.</param>
+    public void ShowNewVersion(AppUpdate.Release? release, bool tell)
+    {
+        var text = release == null ? "" : T($"Version {release.Version} ist da.");
+        if (release == null) UpdateNote.IsVisible = false;
+        else if (tell && release.Version != _newVersion?.Version) (UpdateText.Text, UpdateNote.IsVisible) = (text, true);
+        _newVersion = release;
+        SettingsButton.Classes.Set("accent", release != null);
+        var name = release == null ? T("Einstellungen") : $"{T("Einstellungen")}. {text}";
+        Zugang.Benenne(SettingsButton, name);
+        ToolTip.SetTip(SettingsButton, name);
     }
 
     /// <summary>Der Zugangsschlüssel stammt aus der Zeit, als das Projekt privat war, die Grafikdatei aus 0.15.3.</summary>

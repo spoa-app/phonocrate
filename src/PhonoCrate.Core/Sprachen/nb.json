@@ -655,7 +655,6 @@
  "Updates": "Oppdateringer",
  "Jetzt neu starten": "Start på nytt nå",
  "Nach neuer Version suchen": "Se etter ny versjon",
- "Beim Start nach neuen Versionen sehen": "Se etter nye versjoner ved start",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Dette gratis programmet konverterer gamle musikkformater og DVD-filmer. Finnes det allerede på PC-en, brukes det.",
  "Andere ffmpeg.exe wählen": "Velg en annen ffmpeg.exe",
  "Automatisch suchen": "Finn automatisk",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Mappe på enheten",
  "Auf Stick oder Handy": "Til minnepinne eller mobil",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "MP3-er som finnes, kopieres, alt annet konverteres ({0}). Samlingen endres ikke.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Android-mobil: Viser ikke Windows noen stasjonsbokstav for den, så velg en mappe på PC-en her og dra den etterpå i Utforsker til mappen «Music» på mobilen. iPhone og iPod tar bare imot musikk via Apples programmer.",
  "{0}, ungefähr {1}.": "{0}, omtrent {1}.",
  "Davon umzuwandeln: {0}.": "Av dette skal konverteres: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Ferdig. Kopierte og kontrollerte filer: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Hent nøkkel",
  "Hörbuch": "Lydbok",
  "Genre eintragen, wenn du den Bereich auswählst": "Fyll inn sjanger når du velger området",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Den kommer først, og eksisterende sjangre blir stående bak. Intetsigende verdier som «misc» fjernes. Skill flere med semikolon."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Den kommer først, og eksisterende sjangre blir stående bak. Intetsigende verdier som «misc» fjernes. Skill flere med semikolon.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Android-mobil: Viser ikke Windows noen stasjonsbokstav for den, så velg en mappe på PC-en her og dra den etterpå i Utforsker til mappen «Music» på mobilen.",
+ "Nach neuen Versionen sehen": "Se etter nye versjoner",
+ "iPhone und iPod touch: So geht es": "iPhone og iPod touch: Slik gjør du",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Installer gratisappen «VLC» der fra App Store.\n2. Velg en mappe på PC-en ovenfor og kopier musikken dit, helst som MP3.\n3. Slå på deling via Wi-Fi under Nettverk i VLC. VLC viser da en adresse. Begge enhetene må være på samme Wi-Fi.\n4. Åpne adressen i nettleseren på PC-en og dra filene fra mappen inn på siden. VLC må være åpen så lenge.\n5. Etterpå spiller du musikken i VLC. Den vises ikke i Apples musikkapp."
 }

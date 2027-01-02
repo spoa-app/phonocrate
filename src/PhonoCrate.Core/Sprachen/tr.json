@@ -655,7 +655,6 @@
  "Updates": "Güncellemeler",
  "Jetzt neu starten": "Şimdi yeniden başlat",
  "Nach neuer Version suchen": "Yeni sürüm ara",
- "Beim Start nach neuen Versionen sehen": "Açılışta yeni sürüm ara",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Bu ücretsiz program eski müzik biçimlerini ve DVD filmlerini dönüştürür. Bilgisayarda varsa kullanılır.",
  "Andere ffmpeg.exe wählen": "Başka bir ffmpeg.exe seç",
  "Automatisch suchen": "Otomatik ara",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Cihazdaki klasör",
  "Auf Stick oder Handy": "Belleğe veya telefona",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Var olan MP3'ler kopyalanır, diğer her şey dönüştürülür ({0}). Koleksiyon değişmez.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Android telefon: Windows bunun için bir sürücü harfi göstermiyorsa burada bilgisayardan bir klasör seç, sonra onu Gezgin'de telefonun “Music” klasörüne sürükle. iPhone ve iPod müziği yalnızca Apple'ın programları üzerinden alır.",
  "{0}, ungefähr {1}.": "{0}, yaklaşık {1}.",
  "Davon umzuwandeln: {0}.": "Bunlardan dönüştürülecek: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Bitti. Kopyalanan ve denetlenen dosya: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Anahtar al",
  "Hörbuch": "Sesli kitap",
  "Genre eintragen, wenn du den Bereich auswählst": "Alanı seçince türü doldur",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "En başa gelir, mevcut türler arkasında kalır. “misc” gibi anlamsız değerler silinir. Birden fazlasını noktalı virgülle ayır."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "En başa gelir, mevcut türler arkasında kalır. “misc” gibi anlamsız değerler silinir. Birden fazlasını noktalı virgülle ayır.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Android telefon: Windows bunun için bir sürücü harfi göstermiyorsa burada bilgisayardan bir klasör seç, sonra onu Gezgin'de telefonun “Music” klasörüne sürükle.",
+ "Nach neuen Versionen sehen": "Yeni sürüm ara",
+ "iPhone und iPod touch: So geht es": "iPhone ve iPod touch: böyle yapılır",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Cihaza App Store’dan ücretsiz “VLC” uygulamasını yükle.\n2. Yukarıda bilgisayarda bir klasör seç ve müziği oraya kopyala, tercihen MP3 olarak.\n3. VLC’de Ağ bölümünde Wi-Fi ile paylaşımı aç. VLC bir adres gösterir. İki cihaz da aynı Wi-Fi’da olmalı.\n4. Bu adresi bilgisayarın tarayıcısında aç ve dosyaları klasörden sayfaya sürükle. Bu sırada VLC açık kalmalı.\n5. Sonra müziği VLC’de çalarsın. Apple’ın müzik uygulamasında görünmez."
 }

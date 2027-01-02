@@ -655,7 +655,6 @@
  "Updates": "Updates",
  "Jetzt neu starten": "Jetzt neu starte",
  "Nach neuer Version suchen": "Nach neuer Version sueche",
- "Beim Start nach neuen Versionen sehen": "Bim Start nach neue Versione luege",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "S gratis Programm wandlet alti Musigformat und DVD-Film um. Isch s scho uf em PC, wird s mitbruucht.",
  "Andere ffmpeg.exe wählen": "Anderi ffmpeg.exe wähle",
  "Automatisch suchen": "Automatisch sueche",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Ordner uf em Grät",
  "Auf Stick oder Handy": "Uf Stick oder Handy",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "MP3, wo's scho git, wärded kopiert, alles andere wird umgwandlet ({0}). D Sammlig bliibt unveränderet.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Handy mit Android: Zeigt Windows defür kein Laufwerksbuechstabe, wähl da en Ordner uf em PC uus und zieh en nachher im Explorer in Ordner „Music“ vom Handy. iPhone und iPod nämed Musig nur über d Programm vo Apple aa.",
  "{0}, ungefähr {1}.": "{0}, ungefähr {1}.",
  "Davon umzuwandeln: {0}.": "Devo zum Umwandle: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Fertig. Kopiert und prüeft: {0} Dateie.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Schlüssel hole",
  "Hörbuch": "Hörbuech",
  "Genre eintragen, wenn du den Bereich auswählst": "Genre iiträge, wänn de Beriich uswählsch",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Es chunt a di erscht Stell, vorhandeni Genre bliibed dehinder. Nüütsägends wie «misc» gheit use. Mehreri tränt en Strichpunkt."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Es chunt a di erscht Stell, vorhandeni Genre bliibed dehinder. Nüütsägends wie «misc» gheit use. Mehreri tränt en Strichpunkt.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Handy mit Android: Zeigt Windows defür kein Laufwerksbuechstabe, wähl da en Ordner uf em PC uus und zieh en nachher im Explorer in Ordner „Music“ vom Handy.",
+ "Nach neuen Versionen sehen": "Nach neue Versione luege",
+ "iPhone und iPod touch: So geht es": "iPhone und iPod touch: So gaht s",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Installier det di gratis App «VLC» us em App Store.\n2. Wähl da obe en Ordner uf em PC und kopier d Musig ine, am beschte als MP3.\n3. Schalt i VLC under Netzwerk s Teile über WLAN ii. VLC zeigt dänn en Adrässe. Beidi Grät müend im gliiche WLAN sii.\n4. Mach die Adrässe am PC im Browser uf und zieh d Dateie us em Ordner uf d Siite. VLC mues debii offe bliibe.\n5. Nachher spilsch d Musig i VLC ab. I de Musig-App vo Apple erschiint si nöd."
 }

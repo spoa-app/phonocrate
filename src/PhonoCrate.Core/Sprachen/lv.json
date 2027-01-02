@@ -655,7 +655,6 @@
  "Updates": "Atjauninājumi",
  "Jetzt neu starten": "Restartēt tagad",
  "Nach neuer Version suchen": "Meklēt jaunu versiju",
- "Beim Start nach neuen Versionen sehen": "Palaišanas laikā meklēt jaunas versijas",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Šī bezmaksas programma pārveido vecus mūzikas formātus un DVD filmas. Ja tā datorā jau ir, tiek izmantota esošā.",
  "Andere ffmpeg.exe wählen": "Izvēlēties citu ffmpeg.exe",
  "Automatisch suchen": "Atrast automātiski",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Mape ierīcē",
  "Auf Stick oder Handy": "Uz zibatmiņu vai tālruni",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Esošie MP3 tiek kopēti, viss pārējais tiek pārveidots ({0}). Kolekcija netiek mainīta.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Android tālrunis: ja Windows tam nerāda diska burtu, izvēlies šeit mapi datorā un pēc tam pārlūkā ievelc to tālruņa mapē „Music“. iPhone un iPod mūziku pieņem tikai ar Apple programmām.",
  "{0}, ungefähr {1}.": "{0}, aptuveni {1}.",
  "Davon umzuwandeln: {0}.": "No tiem jāpārveido: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Gatavs. Nokopēti un pārbaudīti faili: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Iegūt atslēgu",
  "Hörbuch": "Audiogrāmata",
  "Genre eintragen, wenn du den Bereich auswählst": "Ierakstīt žanru, kad izvēlies jomu",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Tas nonāk pirmajā vietā, esošie žanri paliek aiz tā. Neko neizsakošas vērtības kā „misc” pazūd. Vairākus atdali ar semikolu."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Tas nonāk pirmajā vietā, esošie žanri paliek aiz tā. Neko neizsakošas vērtības kā „misc” pazūd. Vairākus atdali ar semikolu.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Android tālrunis: ja Windows tam nerāda diska burtu, izvēlies šeit mapi datorā un pēc tam pārlūkā ievelc to tālruņa mapē „Music“.",
+ "Nach neuen Versionen sehen": "Meklēt jaunas versijas",
+ "iPhone und iPod touch: So geht es": "iPhone un iPod touch: kā to izdarīt",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Instalē tur bezmaksas lietotni „VLC” no App Store.\n2. Augšā izvēlies mapi datorā un iekopē tajā mūziku, vislabāk kā MP3.\n3. VLC sadaļā Tīkls ieslēdz kopīgošanu caur Wi-Fi. VLC parādīs adresi. Abām ierīcēm jābūt vienā Wi-Fi tīklā.\n4. Atver šo adresi datora pārlūkā un velc failus no mapes uz lapu. VLC tikmēr jāpaliek atvērtam.\n5. Pēc tam mūziku atskaņo VLC. Apple mūzikas lietotnē tā neparādās."
 }

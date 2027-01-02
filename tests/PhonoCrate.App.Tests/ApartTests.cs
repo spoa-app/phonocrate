@@ -1,3 +1,4 @@
+using PhonoCrate.Core;
 using Avalonia.VisualTree;
 using System.Reflection;
 using System.Text.Json;
@@ -48,6 +49,40 @@ public partial class AccessTests
         collection.Close();
         await Wait(() => closed);
         Assert.Null(Shown(main));
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Eine neue Version bleibt am Zahnrad und am Reiter „Updates“ zu sehen und zu hören, auch wenn die Zeile oben weg ist.</summary>
+    [Fact]
+    public Task NeueVersionBleibtSichtbar() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "leer"), PlaySound = false, WatchDrives = false, CheckForUpdates = false });
+        main.Show();
+        var (gear, line) = (main.FindControl<Button>("SettingsButton")!, main.FindControl<Border>("UpdateNote")!);
+        static string? Spoken(Control c) => Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(c).GetName();
+        Assert.Equal(("Einstellungen", false), (Spoken(gear), gear.Classes.Contains("accent")));
+        var release = new AppUpdate.Release(new Version(99, 0, 0), "- Neu: **Fett** und mehr", "", "", 0);
+        main.ShowNewVersion(release, true);
+        Assert.Equal(("Einstellungen. Version 99.0.0 ist da.", true, true), (Spoken(gear), gear.Classes.Contains("accent"), line.IsVisible));
+        // Wer „Später“ wählt, wird zur selben Version nicht noch einmal gestört.
+        line.IsVisible = false;
+        main.ShowNewVersion(release, true);
+        Assert.True(!line.IsVisible && gear.Classes.Contains("accent"));
+
+        var settings = new SettingsWindow(new Settings { CheckForUpdates = false }, known: release);
+        settings.Show();
+        Assert.Equal("Updates. Version 99.0.0 ist da.", Spoken(settings.FindControl<TabItem>("UpdatesTab")!));
+        Assert.Contains("new", settings.FindControl<Border>("UpdatesMark")!.Classes);
+        settings.Close();
+
+        main.ShowNewVersion(null, true);
+        Assert.Equal(("Einstellungen", false), (Spoken(gear), gear.Classes.Contains("accent")));
+
+        var box = new SelectableTextBlock();
+        Notes.Show(box, "## 1.0\n\n- Neu: **Fett** und `mehr`\n- 2 ** 3");
+        Assert.Equal("1.0\n\n•  Neu: Fett und mehr\n•  2 ** 3", Spoken(box));
+        Assert.Equal(["1.0", "Fett"], box.Inlines!.OfType<Avalonia.Controls.Documents.Run>().Where(r => r.FontWeight == Avalonia.Media.FontWeight.SemiBold).Select(r => r.Text));
+        main.Close();
         return true;
     }, CancellationToken.None);
 

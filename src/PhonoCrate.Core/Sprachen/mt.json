@@ -655,7 +655,6 @@
  "Updates": "Aġġornamenti",
  "Jetzt neu starten": "Erġa' ibda issa",
  "Nach neuer Version suchen": "Fittex verżjoni ġdida",
- "Beim Start nach neuen Versionen sehen": "Fittex verżjonijiet ġodda fil-bidu",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Dan il-programm b'xejn jikkonverti formati antiki tal-mużika u films tad-DVD. Jekk diġà jinsab fuq il-PC, jintuża dak.",
  "Andere ffmpeg.exe wählen": "Agħżel ffmpeg.exe ieħor",
  "Automatisch suchen": "Fittex awtomatikament",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Fowlder fuq l-apparat",
  "Auf Stick oder Handy": "Għal stick jew mowbajl",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "L-MP3 eżistenti jiġu kkupjati, il-bqija kollha jiġi kkonvertit ({0}). Il-kollezzjoni tibqa' l-istess.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Mowbajl Android: Jekk Windows ma jurix ittra ta' drajv għalih, agħżel fowlder fuq il-PC hawn u mbagħad iġbdu fl-Explorer għal ġol-fowlder “Music” tal-mowbajl. L-iPhone u l-iPod jaċċettaw mużika biss permezz tal-programmi ta' Apple.",
  "{0}, ungefähr {1}.": "{0}, madwar {1}.",
  "Davon umzuwandeln: {0}.": "Minnhom iridu jiġu kkonvertiti: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Lest. Fajls ikkupjati u vverifikati: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Ġib iċ-ċavetta",
  "Hörbuch": "Awdjoktieb",
  "Genre eintragen, wenn du den Bereich auswählst": "Imla l-ġeneru meta tagħżel il-qasam",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Jiġi l-ewwel, u l-ġeneri eżistenti jibqgħu warajh. Valuri bla sens bħal “misc” jitneħħew. Ifred diversi ġeneri b’punt u virgola."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Jiġi l-ewwel, u l-ġeneri eżistenti jibqgħu warajh. Valuri bla sens bħal “misc” jitneħħew. Ifred diversi ġeneri b’punt u virgola.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Mowbajl Android: Jekk Windows ma jurix ittra ta' drajv għalih, agħżel fowlder fuq il-PC hawn u mbagħad iġbdu fl-Explorer għal ġol-fowlder “Music” tal-mowbajl.",
+ "Nach neuen Versionen sehen": "Fittex verżjonijiet ġodda",
+ "iPhone und iPod touch: So geht es": "iPhone u iPod touch: hekk taħdem",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Installa hemmhekk l-app b’xejn “VLC” mill-App Store.\n2. Agħżel hawn fuq fowlder fuq il-PC u kkopja l-mużika fih, preferibbilment bħala MP3.\n3. F’VLC, taħt Netwerk, ixgħel il-qsim bil-Wi-Fi. VLC imbagħad juri indirizz. Iż-żewġ apparati jridu jkunu fl-istess Wi-Fi.\n4. Iftaħ dan l-indirizz fil-browser tal-PC u kaxkar il-fajls mill-fowlder għal fuq il-paġna. VLC irid jibqa’ miftuħ sadanittant.\n5. Wara ddoqq il-mużika f’VLC. Ma tidhirx fl-app tal-mużika ta’ Apple."
 }

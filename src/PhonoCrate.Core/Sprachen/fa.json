@@ -655,7 +655,6 @@
  "Updates": "به‌روزرسانی‌ها",
  "Jetzt neu starten": "راه‌اندازی دوباره",
  "Nach neuer Version suchen": "جست‌وجوی نسخهٔ تازه",
- "Beim Start nach neuen Versionen sehen": "جست‌وجوی نسخهٔ تازه هنگام شروع",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "این برنامهٔ رایگان قالب‌های موسیقی قدیمی و فیلم‌های دی‌وی‌دی را تبدیل می‌کند. اگر از پیش در رایانه باشد، همان به کار می‌رود.",
  "Andere ffmpeg.exe wählen": "انتخاب ffmpeg.exe دیگر",
  "Automatisch suchen": "جست‌وجوی خودکار",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "پوشه در دستگاه",
  "Auf Stick oder Handy": "به فلش یا گوشی",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "فایل‌های MP3 موجود کپی و بقیه تبدیل می‌شوند ({0}). مجموعه بدون تغییر می‌ماند.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "گوشی اندروید: اگر ویندوز برای آن حرف درایو نشان نمی‌دهد، اینجا پوشه‌ای در رایانه انتخاب کنید و سپس آن را در Explorer به پوشهٔ «Music» گوشی بکشید. iPhone و iPod فقط از راه برنامه‌های Apple موسیقی می‌پذیرند.",
  "{0}, ungefähr {1}.": "{0}، حدود {1}.",
  "Davon umzuwandeln: {0}.": "از این میان برای تبدیل: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "تمام شد. فایل‌های کپی و بررسی‌شده: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "دریافت کلید",
  "Hörbuch": "کتاب صوتی",
  "Genre eintragen, wenn du den Bereich auswählst": "پر کردن سبک هنگام انتخاب بخش",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "در ابتدا قرار می‌گیرد و سبک‌های موجود پس از آن می‌مانند. مقادیر بی‌معنی مانند «misc» حذف می‌شوند. چند سبک را با نقطه‌ویرگول لاتین (;) جدا کنید."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "در ابتدا قرار می‌گیرد و سبک‌های موجود پس از آن می‌مانند. مقادیر بی‌معنی مانند «misc» حذف می‌شوند. چند سبک را با نقطه‌ویرگول لاتین (;) جدا کنید.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "گوشی اندروید: اگر ویندوز برای آن حرف درایو نشان نمی‌دهد، اینجا پوشه‌ای در رایانه انتخاب کنید و سپس آن را در Explorer به پوشهٔ «Music» گوشی بکشید.",
+ "Nach neuen Versionen sehen": "جست‌وجوی نسخهٔ تازه",
+ "iPhone und iPod touch: So geht es": "iPhone و iPod touch: روش کار",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. در آنجا برنامهٔ رایگان «VLC» را از App Store نصب کنید.\n2. در بالا پوشه‌ای در رایانه انتخاب کنید و موسیقی را در آن کپی کنید، بهتر است به‌صورت MP3.\n3. در VLC، در بخش شبکه، اشتراک از طریق Wi-Fi را روشن کنید. VLC یک نشانی نشان می‌دهد. هر دو دستگاه باید در یک Wi-Fi باشند.\n4. این نشانی را در مرورگر رایانه باز کنید و پرونده‌ها را از پوشه به صفحه بکشید. VLC باید در این مدت باز بماند.\n5. سپس موسیقی را در VLC پخش می‌کنید. در برنامهٔ موسیقی Apple دیده نمی‌شود."
 }

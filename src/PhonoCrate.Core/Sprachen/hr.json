@@ -655,7 +655,6 @@
  "Updates": "Ažuriranja",
  "Jetzt neu starten": "Ponovno pokreni sada",
  "Nach neuer Version suchen": "Traži novu verziju",
- "Beim Start nach neuen Versionen sehen": "Pri pokretanju traži nove verzije",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Ovaj besplatni program pretvara stare glazbene formate i filmove s DVD-a. Ako je već na računalu, koristi se taj.",
  "Andere ffmpeg.exe wählen": "Odaberi drugi ffmpeg.exe",
  "Automatisch suchen": "Pronađi automatski",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Mapa na uređaju",
  "Auf Stick oder Handy": "Na stick ili mobitel",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Postojeći MP3 se kopiraju, sve ostalo se pretvara ({0}). Zbirka ostaje nepromijenjena.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Mobitel s Androidom: Ako Windows za njega ne prikazuje slovo pogona, ovdje odaberi mapu na računalu i zatim je u Exploreru povuci u mapu „Music“ na mobitelu. iPhone i iPod primaju glazbu samo putem Appleovih programa.",
  "{0}, ungefähr {1}.": "{0}, otprilike {1}.",
  "Davon umzuwandeln: {0}.": "Od toga za pretvorbu: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Gotovo. Kopirane i provjerene datoteke: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Nabavi ključ",
  "Hörbuch": "Audioknjiga",
  "Genre eintragen, wenn du den Bereich auswählst": "Upiši žanr kad odabereš područje",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Dolazi na prvo mjesto, a postojeći žanrovi ostaju iza njega. Ništa ne govoreći podaci poput „misc” otpadaju. Više njih odvoji točkom-zarezom."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Dolazi na prvo mjesto, a postojeći žanrovi ostaju iza njega. Ništa ne govoreći podaci poput „misc” otpadaju. Više njih odvoji točkom-zarezom.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Mobitel s Androidom: Ako Windows za njega ne prikazuje slovo pogona, ovdje odaberi mapu na računalu i zatim je u Exploreru povuci u mapu „Music“ na mobitelu.",
+ "Nach neuen Versionen sehen": "Traži nove verzije",
+ "iPhone und iPod touch: So geht es": "iPhone i iPod touch: evo kako",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Ondje instaliraj besplatnu aplikaciju „VLC” iz App Storea.\n2. Gore odaberi mapu na računalu i kopiraj glazbu u nju, najbolje kao MP3.\n3. U VLC-u pod Mreža uključi dijeljenje putem Wi-Fi-ja. VLC tada prikazuje adresu. Oba uređaja moraju biti na istom Wi-Fi-ju.\n4. Otvori tu adresu u pregledniku na računalu i povuci datoteke iz mape na stranicu. VLC pritom mora ostati otvoren.\n5. Nakon toga glazbu slušaš u VLC-u. U Appleovoj aplikaciji za glazbu se ne pojavljuje."
 }

@@ -655,7 +655,6 @@
  "Updates": "Aktualizace",
  "Jetzt neu starten": "Restartovat nyní",
  "Nach neuer Version suchen": "Hledat novou verzi",
- "Beim Start nach neuen Versionen sehen": "Při spuštění hledat nové verze",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Tento bezplatný program převádí staré hudební formáty a filmy z DVD. Je-li už v počítači, použije se ten.",
  "Andere ffmpeg.exe wählen": "Vybrat jiný ffmpeg.exe",
  "Automatisch suchen": "Najít automaticky",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Složka v zařízení",
  "Auf Stick oder Handy": "Na flash disk nebo mobil",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Existující MP3 se zkopírují, vše ostatní se převede ({0}). Sbírka zůstane beze změny.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Mobil s Androidem: Pokud mu Windows nepřidělí písmeno jednotky, vyber tady složku v počítači a pak ji v Průzkumníku přetáhni do složky „Music“ v mobilu. iPhone a iPod přijímají hudbu jen přes programy od Applu.",
  "{0}, ungefähr {1}.": "{0}, přibližně {1}.",
  "Davon umzuwandeln: {0}.": "Z toho k převodu: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Hotovo. Zkopírované a ověřené soubory: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Získat klíč",
  "Hörbuch": "Audiokniha",
  "Genre eintragen, wenn du den Bereich auswählst": "Vyplnit žánr při výběru oblasti",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Přijde na první místo, stávající žánry zůstanou za ním. Nic neříkající údaje jako „misc“ odpadnou. Více žánrů odděl středníkem."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Přijde na první místo, stávající žánry zůstanou za ním. Nic neříkající údaje jako „misc“ odpadnou. Více žánrů odděl středníkem.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Mobil s Androidem: Pokud mu Windows nepřidělí písmeno jednotky, vyber tady složku v počítači a pak ji v Průzkumníku přetáhni do složky „Music“ v mobilu.",
+ "Nach neuen Versionen sehen": "Hledat nové verze",
+ "iPhone und iPod touch: So geht es": "iPhone a iPod touch: jak na to",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Nainstaluj tam bezplatnou aplikaci „VLC“ z App Storu.\n2. Nahoře vyber složku v počítači a zkopíruj do ní hudbu, nejlépe jako MP3.\n3. Ve VLC zapni v části Síť sdílení přes Wi-Fi. VLC pak ukáže adresu. Obě zařízení musí být ve stejné Wi-Fi.\n4. Otevři tuto adresu v prohlížeči na počítači a přetáhni soubory ze složky na stránku. VLC musí zůstat otevřené.\n5. Potom hudbu přehráváš ve VLC. V hudební aplikaci od Applu se neobjeví."
 }

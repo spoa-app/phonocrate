@@ -11,7 +11,7 @@ Para as funções seguintes, o PhonoCrate contacta serviços de terceiros. Como 
 - Cover Art Archive (Internet Archive): identificador do álbum, para transferir a capa.
 - Google: apenas quando clicas em «Procurar imagens no Google». O teu navegador abre então com o artista e o título do álbum como pesquisa. Se arrastares uma imagem do navegador para o programa, este descarrega-a do respetivo site, se necessário.
 - Base de dados CUETools: índice do CD, para comparar somas de verificação.
-- GitHub: para procurar novas versões no arranque e, se quiseres, transferi-las.
+- GitHub: para procurar novas versões no arranque e depois de seis em seis horas e, se quiseres, transferi-las.
 - PyPI: para transferir o ffmpeg, se quiseres, e procurar versões mais recentes.
 
 Digitalizar códigos de barras: o PhonoCrate analisa as imagens da câmara e as fotos do telemóvel apenas no teu PC e não as guarda. Para o telemóvel, o programa abre uma página na tua própria rede, num endereço aleatório e só enquanto a janela estiver aberta. A transferência fica na tua rede e não é cifrada. Depois, ao MusicBrainz só é enviado o número.

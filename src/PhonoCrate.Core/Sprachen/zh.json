@@ -655,7 +655,6 @@
  "Updates": "更新",
  "Jetzt neu starten": "立即重新启动",
  "Nach neuer Version suchen": "查找新版本",
- "Beim Start nach neuen Versionen sehen": "启动时查找新版本",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "这个免费程序用于转换旧音乐格式和 DVD 影片。如果电脑上已有，会直接使用。",
  "Andere ffmpeg.exe wählen": "选择其他 ffmpeg.exe",
  "Automatisch suchen": "自动查找",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "设备上的文件夹",
  "Auf Stick oder Handy": "到 U 盘或手机",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "现有的 MP3 直接复制，其他全部转换（{0}）。收藏保持不变。",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "安卓手机：如果 Windows 没有为它显示盘符，请在这里选择电脑上的一个文件夹，然后在资源管理器中把它拖到手机的“Music”文件夹。iPhone 和 iPod 只能通过 Apple 的程序接收音乐。",
  "{0}, ungefähr {1}.": "{0}，约 {1}.",
  "Davon umzuwandeln: {0}.": "其中需转换：{0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "完成。已复制并检查的文件：{0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "获取密钥",
  "Hörbuch": "有声书",
  "Genre eintragen, wenn du den Bereich auswählst": "选择类别时填写流派",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "它排在最前面，已有的流派保留在后面。像“misc”这样没有意义的内容会去掉。多个流派用分号 (;) 分隔。"
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "它排在最前面，已有的流派保留在后面。像“misc”这样没有意义的内容会去掉。多个流派用分号 (;) 分隔。",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "安卓手机：如果 Windows 没有为它显示盘符，请在这里选择电脑上的一个文件夹，然后在资源管理器中把它拖到手机的“Music”文件夹。",
+ "Nach neuen Versionen sehen": "查找新版本",
+ "iPhone und iPod touch: So geht es": "iPhone 和 iPod touch 的做法",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. 在设备上从 App Store 安装免费应用“VLC”。\n2. 在上方选择电脑上的文件夹，把音乐复制进去，最好用 MP3。\n3. 在 VLC 的网络中打开 Wi-Fi 共享，VLC 会显示一个地址。两台设备必须在同一个 Wi-Fi 中。\n4. 在电脑浏览器中打开该地址，把文件从文件夹拖到页面上。期间 VLC 必须保持打开。\n5. 之后在 VLC 中播放音乐。它不会出现在 Apple 的音乐应用中。"
 }

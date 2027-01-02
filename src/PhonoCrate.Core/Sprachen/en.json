@@ -655,7 +655,6 @@
  "Updates": "Updates",
  "Jetzt neu starten": "Restart now",
  "Nach neuer Version suchen": "Look for a new version",
- "Beim Start nach neuen Versionen sehen": "Look for new versions at startup",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "This free program converts old music formats and DVD films. If it is already on the PC, that one is used.",
  "Andere ffmpeg.exe wählen": "Choose another ffmpeg.exe",
  "Automatisch suchen": "Find automatically",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Folder on the device",
  "Auf Stick oder Handy": "To stick or phone",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Existing MP3 files are copied, everything else is converted ({0}). The collection stays unchanged.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Android phone: If Windows shows no drive letter for it, choose a folder on the PC here and then drag it to the phone's “Music” folder in Explorer. iPhone and iPod only accept music through Apple's own programs.",
  "{0}, ungefähr {1}.": "{0}, about {1}.",
  "Davon umzuwandeln: {0}.": "To be converted: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Done. Files copied and verified: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Get token",
  "Hörbuch": "Audiobook",
  "Genre eintragen, wenn du den Bereich auswählst": "Fill in the genre when you choose the area",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "It comes first, existing genres stay behind it. Meaningless entries such as “misc” are dropped. Separate several with a semicolon."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "It comes first, existing genres stay behind it. Meaningless entries such as “misc” are dropped. Separate several with a semicolon.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Android phone: If Windows shows no drive letter for it, choose a folder on the PC here and then drag it to the phone's “Music” folder in Explorer.",
+ "Nach neuen Versionen sehen": "Look for new versions",
+ "iPhone und iPod touch: So geht es": "iPhone and iPod touch: how it works",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Install the free app “VLC” there from the App Store.\n2. Choose a folder on the PC above and copy the music into it, preferably as MP3.\n3. In VLC, switch on sharing via Wi-Fi under Network. VLC then shows an address. Both devices must be on the same Wi-Fi.\n4. Open this address in the browser on the PC and drag the files from the folder onto the page. VLC has to stay open meanwhile.\n5. Afterwards you play the music in VLC. It does not appear in Apple’s music app."
 }

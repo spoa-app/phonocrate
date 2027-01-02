@@ -17,7 +17,8 @@ public partial class SettingsWindow : Window
     public SettingsWindow() : this(new Settings()) { }
 
     /// <param name="usesArea">Sagt, ob Alben zu einem Bereich gehören.</param>
-    public SettingsWindow(Settings settings, bool updates = false, Func<Area, bool>? usesArea = null)
+    /// <param name="known">Die neue Version, falls das Programm schon eine gefunden hat.</param>
+    public SettingsWindow(Settings settings, bool updates = false, Func<Area, bool>? usesArea = null, AppUpdate.Release? known = null)
     {
         _usesArea = usesArea ?? (_ => false);
         _settings = settings;
@@ -32,8 +33,7 @@ public partial class SettingsWindow : Window
         VersionText.Text = $"PhonoCrate {OnlineData.Version}";
         PathText.Text = T($"Einstellungen: {Program.SettingsPath}\nFehlerprotokoll: {ErrorLog.FilePath}");
         using (var changes = new StreamReader(typeof(SettingsWindow).Assembly.GetManifestResourceStream("CHANGELOG.md")!))
-            ChangesText.Text = string.Join('\n', changes.ReadToEnd().ReplaceLineEndings("\n").Split('\n').Skip(2)
-                .Select(l => l.StartsWith("## ") ? l[3..] : l.StartsWith("- ") ? "•  " + l[2..].Replace("`", "") : l)).Trim();
+            Notes.Show(ChangesText, string.Join('\n', changes.ReadToEnd().ReplaceLineEndings("\n").Split('\n').Skip(2)));
         LanguageBox.ItemsSource = Texts.Languages.Select(l => l.Name).Prepend(T("Wie Windows")).ToList();
         Bitrate.ItemsSource = Encoder.Bitrates;
         PlaceholderText.Text = string.Join('\n', NameTemplate.Placeholders.Select(p => $"{{{p.Name}}}  {p.Meaning}"));
@@ -46,6 +46,7 @@ public partial class SettingsWindow : Window
         AutostartBox.IsChecked = Autostart.Enabled;
         Closed += (_, _) => _closed.Cancel();
         _ = ShowFfmpegAsync();
+        if (known != null) Mark(known);
         if (updates) UpdatesTab.IsSelected = true;
         if (_settings.CheckForUpdates) _ = CheckAppAsync();
         else AppState.Text = T($"Du hast Version {OnlineData.Version}. {""}").TrimEnd();
@@ -54,6 +55,18 @@ public partial class SettingsWindow : Window
     /// <summary>Nach dem Schließen soll das Programm neu starten.</summary>
     public bool Restart { get; private set; }
     private AppUpdate.Release? _release;
+    /// <summary>Die neue Version, die beim letzten Nachsehen bereitstand.</summary>
+    public AppUpdate.Release? Release => _release;
+
+    /// <summary>Hinterlegt den Reiter „Updates“ farbig, solange eine neue Version bereitsteht. Der Name sagt es auch ohne Farbe.</summary>
+    private void Mark(AppUpdate.Release? release)
+    {
+        _release = release;
+        var text = release == null ? T("Updates") : T($"Version {release.Version} ist da.");
+        UpdatesMark.Classes.Set("new", release != null);
+        Zugang.Benenne(UpdatesTab, release == null ? text : $"{T("Updates")}. {text}");
+        ToolTip.SetTip(UpdatesTab, release == null ? null : text);
+    }
 
     private async Task CheckAppAsync()
     {
@@ -62,11 +75,12 @@ public partial class SettingsWindow : Window
         try
         {
             using var http = OnlineData.CreateClient();
-            _release = await new AppUpdate(http).FindNewerAsync(OnlineData.Version, _closed.Token);
+            Mark(await new AppUpdate(http).FindNewerAsync(OnlineData.Version, _closed.Token));
             AppState.Text = _release == null ? T($"Du hast Version {OnlineData.Version}. Das ist die neueste.") : T($"Du hast Version {OnlineData.Version}. Version {_release.Version} ist da:");
             if (_release != null)
             {
-                (AppNotes.Text, AppNotes.IsVisible) = (string.Join('\n', _release.Notes.ReplaceLineEndings("\n").Split('\n').Select(l => l.StartsWith("- ") ? "•  " + l[2..] : l)), true);
+                Notes.Show(AppNotes, _release.Notes);
+                AppNotes.IsVisible = true;
                 (AppInstall.Content, AppInstall.IsVisible) = (T($"Auf Version {_release.Version} aktualisieren"), true);
             }
         }

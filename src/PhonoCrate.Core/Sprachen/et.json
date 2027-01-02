@@ -655,7 +655,6 @@
  "Updates": "Uuendused",
  "Jetzt neu starten": "Taaskäivita kohe",
  "Nach neuer Version suchen": "Otsi uut versiooni",
- "Beim Start nach neuen Versionen sehen": "Otsi käivitamisel uusi versioone",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "See tasuta programm teisendab vanu muusikavorminguid ja DVD-filme. Kui see on arvutis juba olemas, kasutatakse seda.",
  "Andere ffmpeg.exe wählen": "Vali teine ffmpeg.exe",
  "Automatisch suchen": "Leia automaatselt",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Kaust seadmes",
  "Auf Stick oder Handy": "Mälupulgale või telefoni",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Olemasolevad MP3-d kopeeritakse, kõik muu teisendatakse ({0}). Kogu jääb muutmata.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Androidi telefon: kui Windows ei näita sellele kettatähte, vali siin kaust arvutis ja lohista see siis Exploreris telefoni kausta „Music“. iPhone ja iPod võtavad muusikat vastu ainult Apple'i programmide kaudu.",
  "{0}, ungefähr {1}.": "{0}, umbes {1}.",
  "Davon umzuwandeln: {0}.": "Neist teisendada: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Valmis. Kopeeritud ja kontrollitud faile: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Hangi võti",
  "Hörbuch": "Audioraamat",
  "Genre eintragen, wenn du den Bereich auswählst": "Täida žanr, kui valid valdkonna",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "See tuleb esimeseks, olemasolevad žanrid jäävad selle järele. Mitteütlevad väärtused nagu „misc“ kaovad. Mitu žanri eralda semikooloniga."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "See tuleb esimeseks, olemasolevad žanrid jäävad selle järele. Mitteütlevad väärtused nagu „misc“ kaovad. Mitu žanri eralda semikooloniga.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Androidi telefon: kui Windows ei näita sellele kettatähte, vali siin kaust arvutis ja lohista see siis Exploreris telefoni kausta „Music“.",
+ "Nach neuen Versionen sehen": "Otsi uusi versioone",
+ "iPhone und iPod touch: So geht es": "iPhone ja iPod touch: nii see käib",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Paigalda sinna App Store’ist tasuta rakendus „VLC“.\n2. Vali üleval arvutis kaust ja kopeeri muusika sinna, soovitavalt MP3-na.\n3. Lülita VLC-s võrgu all sisse jagamine Wi-Fi kaudu. VLC näitab siis aadressi. Mõlemad seadmed peavad olema samas Wi-Fi võrgus.\n4. Ava see aadress arvuti brauseris ja lohista failid kaustast lehele. VLC peab samal ajal avatuks jääma.\n5. Seejärel esitad muusikat VLC-s. Apple’i muusikarakendusse see ei ilmu."
 }

@@ -655,7 +655,6 @@
  "Updates": "Diweddariadau",
  "Jetzt neu starten": "Ailgychwyn nawr",
  "Nach neuer Version suchen": "Chwilio am fersiwn newydd",
- "Beim Start nach neuen Versionen sehen": "Chwilio am fersiynau newydd wrth gychwyn",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Mae'r rhaglen rad ac am ddim yn trosi hen fformatau cerddoriaeth a ffilmiau DVD. Os yw ar y PC eisoes, caiff ei defnyddio.",
  "Andere ffmpeg.exe wählen": "Dewis ffmpeg.exe arall",
  "Automatisch suchen": "Chwilio'n awtomatig",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Ffolder ar y ddyfais",
  "Auf Stick oder Handy": "I gof bach neu ffôn",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Mae'r MP3 presennol yn cael eu copïo, a phopeth arall yn cael ei drosi ({0}). Nid yw'r casgliad yn newid.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Ffôn Android: Os nad yw Windows yn dangos llythyren gyriant iddo, dewisa ffolder ar y cyfrifiadur yma ac yna llusga hi yn Explorer i ffolder “Music” y ffôn. Dim ond drwy raglenni Apple mae iPhone ac iPod yn derbyn cerddoriaeth.",
  "{0}, ungefähr {1}.": "{0}, tua {1}.",
  "Davon umzuwandeln: {0}.": "O'r rhain i'w trosi: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Wedi gorffen. Ffeiliau a gopïwyd ac a wiriwyd: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Cael allwedd",
  "Hörbuch": "Llyfr llafar",
  "Genre eintragen, wenn du den Bereich auswählst": "Llenwi’r genre pan fyddi’n dewis yr maes",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Mae’n dod yn gyntaf, ac mae’r genres presennol yn aros ar ei ôl. Mae gwerthoedd diystyr fel “misc” yn diflannu. Gwahana sawl un â hanner colon."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Mae’n dod yn gyntaf, ac mae’r genres presennol yn aros ar ei ôl. Mae gwerthoedd diystyr fel “misc” yn diflannu. Gwahana sawl un â hanner colon.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Ffôn Android: Os nad yw Windows yn dangos llythyren gyriant iddo, dewisa ffolder ar y cyfrifiadur yma ac yna llusga hi yn Explorer i ffolder “Music” y ffôn.",
+ "Nach neuen Versionen sehen": "Chwilio am fersiynau newydd",
+ "iPhone und iPod touch: So geht es": "iPhone ac iPod touch: dyma sut",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Gosoda’r ap am ddim “VLC” yno o’r App Store.\n2. Dewis ffolder ar y cyfrifiadur uchod a chopïa’r gerddoriaeth iddi, fel MP3 yn ddelfrydol.\n3. Yn VLC, tro rannu dros Wi-Fi ymlaen o dan Rhwydwaith. Bydd VLC yn dangos cyfeiriad. Rhaid i’r ddwy ddyfais fod ar yr un Wi-Fi.\n4. Agor y cyfeiriad hwn ym mhorwr y cyfrifiadur a llusga’r ffeiliau o’r ffolder i’r dudalen. Rhaid i VLC aros ar agor.\n5. Wedyn rwyt yn chwarae’r gerddoriaeth yn VLC. Nid yw’n ymddangos yn ap cerddoriaeth Apple."
 }

@@ -655,7 +655,6 @@
  "Updates": "Përditësimet",
  "Jetzt neu starten": "Rinise tani",
  "Nach neuer Version suchen": "Kërko version të ri",
- "Beim Start nach neuen Versionen sehen": "Kërko versione të reja gjatë nisjes",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Programi falas konverton formate të vjetra muzike dhe filma DVD. Nëse është tashmë në PC, përdoret ai.",
  "Andere ffmpeg.exe wählen": "Zgjidh një ffmpeg.exe tjetër",
  "Automatisch suchen": "Kërko automatikisht",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Dosja në pajisje",
  "Auf Stick oder Handy": "Në USB ose telefon",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "MP3-të ekzistuese kopjohen, gjithçka tjetër konvertohet ({0}). Koleksioni nuk ndryshon.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Telefon Android: Nëse Windows nuk tregon shkronjë njësie për të, zgjidh këtu një dosje në PC dhe pastaj tërhiqe në Explorer te dosja “Music” e telefonit. iPhone dhe iPod pranojnë muzikë vetëm përmes programeve të Apple.",
  "{0}, ungefähr {1}.": "{0}, rreth {1}.",
  "Davon umzuwandeln: {0}.": "Prej tyre për konvertim: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Gati. Skedarë të kopjuar dhe të kontrolluar: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Merr çelësin",
  "Hörbuch": "Libër audio",
  "Genre eintragen, wenn du den Bereich auswählst": "Plotëso zhanrin kur zgjedh fushën",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Vjen në vendin e parë, zhanret ekzistuese mbeten pas tij. Vlerat pa kuptim si “misc” hiqen. Ndaji disa me pikëpresje."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Vjen në vendin e parë, zhanret ekzistuese mbeten pas tij. Vlerat pa kuptim si “misc” hiqen. Ndaji disa me pikëpresje.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Telefon Android: Nëse Windows nuk tregon shkronjë njësie për të, zgjidh këtu një dosje në PC dhe pastaj tërhiqe në Explorer te dosja “Music” e telefonit.",
+ "Nach neuen Versionen sehen": "Kërko versione të reja",
+ "iPhone und iPod touch: So geht es": "iPhone dhe iPod touch: ja si bëhet",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Instalo atje aplikacionin falas “VLC” nga App Store.\n2. Zgjidh sipër një dosje në kompjuter dhe kopjo muzikën në të, më mirë si MP3.\n3. Në VLC, te Rrjeti, aktivizo ndarjen përmes Wi-Fi. VLC shfaq pastaj një adresë. Të dyja pajisjet duhet të jenë në të njëjtin Wi-Fi.\n4. Hape këtë adresë në shfletuesin e kompjuterit dhe tërhiq skedarët nga dosja te faqja. VLC duhet të mbetet i hapur ndërkohë.\n5. Pastaj e dëgjon muzikën në VLC. Nuk shfaqet në aplikacionin e muzikës të Apple."
 }

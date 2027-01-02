@@ -655,7 +655,6 @@
  "Updates": "Actualizări",
  "Jetzt neu starten": "Repornește acum",
  "Nach neuer Version suchen": "Caută o versiune nouă",
- "Beim Start nach neuen Versionen sehen": "Caută versiuni noi la pornire",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Acest program gratuit convertește formate vechi de muzică și filme de pe DVD. Dacă este deja pe PC, se folosește acela.",
  "Andere ffmpeg.exe wählen": "Alege alt ffmpeg.exe",
  "Automatisch suchen": "Găsește automat",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Dosar pe dispozitiv",
  "Auf Stick oder Handy": "Pe stick sau telefon",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "MP3-urile existente sunt copiate, restul este convertit ({0}). Colecția rămâne neschimbată.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Telefon cu Android: dacă Windows nu îi afișează o literă de unitate, alege aici un dosar de pe PC și apoi trage-l în Explorer în dosarul „Music” al telefonului. iPhone și iPod acceptă muzică doar prin programele Apple.",
  "{0}, ungefähr {1}.": "{0}, aproximativ {1}.",
  "Davon umzuwandeln: {0}.": "Din care de convertit: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Gata. Fișiere copiate și verificate: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Obține cheia",
  "Hörbuch": "Carte audio",
  "Genre eintragen, wenn du den Bereich auswählst": "Completează genul când alegi domeniul",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Vine pe primul loc, iar genurile existente rămân după el. Valorile fără sens precum „misc” dispar. Separă mai multe cu punct și virgulă."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Vine pe primul loc, iar genurile existente rămân după el. Valorile fără sens precum „misc” dispar. Separă mai multe cu punct și virgulă.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Telefon cu Android: dacă Windows nu îi afișează o literă de unitate, alege aici un dosar de pe PC și apoi trage-l în Explorer în dosarul „Music” al telefonului.",
+ "Nach neuen Versionen sehen": "Caută versiuni noi",
+ "iPhone und iPod touch: So geht es": "iPhone și iPod touch: iată cum",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Instalează acolo aplicația gratuită „VLC” din App Store.\n2. Alege mai sus un dosar de pe PC și copiază muzica în el, de preferat ca MP3.\n3. În VLC, la Rețea, pornește partajarea prin Wi-Fi. VLC arată atunci o adresă. Ambele dispozitive trebuie să fie în același Wi-Fi.\n4. Deschide această adresă în browserul PC-ului și trage fișierele din dosar pe pagină. VLC trebuie să rămână deschis între timp.\n5. Apoi asculți muzica în VLC. Nu apare în aplicația de muzică de la Apple."
 }

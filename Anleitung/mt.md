@@ -1,4 +1,4 @@
-# PhonoCrate 0.44.0
+# PhonoCrate 0.45.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -184,7 +184,7 @@ It-tab **DVD** jibdel DVDs tal-films f'fajls MP4 u DVDs tad-dejta f'fajls ISO. M
 
 ## Aġġornamenti
 
-Taħt Issettjar, **Aġġornamenti**, tara jekk hemmx verżjoni ġdida u x'jinbidel. Il-buttuna tal-aġġornament tniżżilha minn GitHub, tivverifika ċ-checksum u tibdel `PhonoCrate.exe`. L-issettjar u l-kollezzjoni jibqgħu. Fil-bidu l-programm jgħidlek b'verżjoni ġdida, imma ma jinstalla xejn waħdu. Il-programm jaħdem darba biss: jekk terġa' tiftħu, it-tieqa miftuħa tiġi quddiem.
+Taħt Issettjar, **Aġġornamenti**, tara jekk hemmx verżjoni ġdida u x'jinbidel. Il-buttuna tal-aġġornament tniżżilha minn GitHub, tivverifika ċ-checksum u tibdel `PhonoCrate.exe`. L-issettjar u l-kollezzjoni jibqgħu. Il-programm jiċċekkja fil-bidu u mbagħad kull sitt sigħat. Sakemm ikun hemm verżjoni ġdida, ir-rota u t-tab **Aġġornamenti** ikunu kkuluriti. Ma jinstalla xejn waħdu. Il-programm jaħdem darba biss: jekk terġa' tiftħu, it-tieqa miftuħa tiġi quddiem.
 
 Jekk verżjoni ġdida ma tibdiex, dik ta' qabel tinsab ħdejha bħala `PhonoCrate.alt.exe`.
 
@@ -295,7 +295,7 @@ Immarka albums jew traċċi fil-kollezzjoni u kklikkja **Oħloq MP3** isfel. Il-
 - **Format:** Bħala MP3 tindaqq fuq kull apparat. L-MP3 eżistenti jiġu kkupjati, il-bqija kollha jiġi kkonvertit. Inkella l-fajls jiġu kkupjati kif inhuma.
 - **Id-darba li jmiss** il-programm jikkopja biss dak li hu ġdid jew mibdul. Fid-destinazzjoni ma jħassar xejn u ma jmissx fajls li mhumiex tiegħu. Dak li kkopja jniżżlu hemm f'`phonocrate-export.json`.
 - **Android:** Jekk Windows ma jurix ittra ta' drajv għall-mowbajl, agħżel fowlder fuq il-PC u mbagħad iġbdu fl-Explorer għal ġol-fowlder “Music” tal-mowbajl.
-- **iPhone u iPod:** Jaċċettaw mużika biss permezz tal-programmi ta' Apple. Ikkopja l-mużika bħala MP3 f'fowlder fuq il-PC u żid dak il-fowlder hemm. iTunes ma jafx bil-FLAC.
+- **iPhone u iPod touch:** L-eħfef mod hu l-app b'xejn [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Ikkopja l-mużika hawn f'fowlder fuq il-PC, ixgħel il-qsim bil-Wi-Fi taħt Netwerk f'VLC, iftaħ l-indirizz li jidher fil-browser tal-PC u kaxkar il-fajls għal fuq il-paġna. Iż-żewġ apparati jridu jkunu fl-istess Wi-Fi, u VLC irid jibqa' miftuħ. Il-mużika mbagħad tkun f'VLC, mhux fl-app tal-mużika ta' Apple. Il-passi jinsabu wkoll fit-tieqa, taħt **iPhone u iPod touch: hekk taħdem**. Għall-app tal-mużika ta' Apple, żid il-fowlder fil-programm ta' Apple fuq il-PC; iTunes ma jappoġġjax FLAC.
 
 Oħroġ l-istick jew il-kard minn Windows qabel ma taqlagħha. **Ittrasferixxi għall-plejer** hija ħaġa oħra: iżżomm apparat bħall-Bluesound Vault aġġornat mal-kollezzjoni kollha.
 

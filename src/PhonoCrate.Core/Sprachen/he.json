@@ -655,7 +655,6 @@
  "Updates": "עדכונים",
  "Jetzt neu starten": "להפעיל מחדש עכשיו",
  "Nach neuer Version suchen": "חיפוש גרסה חדשה",
- "Beim Start nach neuen Versionen sehen": "לבדוק גרסאות חדשות בהפעלה",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "התוכנה החינמית ממירה פורמטים ישנים של מוזיקה וסרטי DVD. אם היא כבר במחשב, נעשה בה שימוש.",
  "Andere ffmpeg.exe wählen": "בחירת ffmpeg.exe אחר",
  "Automatisch suchen": "חיפוש אוטומטי",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "תיקייה במכשיר",
  "Auf Stick oder Handy": "לדיסק און קי או לטלפון",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "קובצי MP3 קיימים מועתקים, וכל השאר מומר ({0}). האוסף אינו משתנה.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "טלפון אנדרואיד: אם Windows אינו מציג עבורו אות כונן, יש לבחור כאן תיקייה במחשב ואז לגרור אותה בסייר הקבצים לתיקייה “Music” שבטלפון. iPhone ו-iPod מקבלים מוזיקה רק דרך התוכנות של Apple.",
  "{0}, ungefähr {1}.": "{0}, בערך {1}.",
  "Davon umzuwandeln: {0}.": "מתוכם להמרה: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "הסתיים. קבצים שהועתקו ונבדקו: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "קבלת מפתח",
  "Hörbuch": "ספר שמע",
  "Genre eintragen, wenn du den Bereich auswählst": "מילוי הז'אנר בעת בחירת התחום",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "הוא מופיע ראשון, והז'אנרים הקיימים נשארים אחריו. ערכים חסרי משמעות כמו «misc» מוסרים. יש להפריד בין כמה ז'אנרים בנקודה‑פסיק."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "הוא מופיע ראשון, והז'אנרים הקיימים נשארים אחריו. ערכים חסרי משמעות כמו «misc» מוסרים. יש להפריד בין כמה ז'אנרים בנקודה‑פסיק.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "טלפון אנדרואיד: אם Windows אינו מציג עבורו אות כונן, יש לבחור כאן תיקייה במחשב ואז לגרור אותה בסייר הקבצים לתיקייה “Music” שבטלפון.",
+ "Nach neuen Versionen sehen": "לבדוק גרסאות חדשות",
+ "iPhone und iPod touch: So geht es": "iPhone ו‑iPod touch: כך זה עובד",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. יש להתקין שם את האפליקציה החינמית «VLC» מ‑App Store.\n2. יש לבחור למעלה תיקייה במחשב ולהעתיק אליה את המוזיקה, רצוי כ‑MP3.\n3. ב‑VLC, תחת רשת, יש להפעיל שיתוף דרך Wi-Fi. VLC יציג כתובת. שני המכשירים חייבים להיות באותו Wi-Fi.\n4. יש לפתוח את הכתובת בדפדפן במחשב ולגרור את הקבצים מהתיקייה אל הדף. VLC צריך להישאר פתוח בינתיים.\n5. לאחר מכן מנגנים את המוזיקה ב‑VLC. היא לא מופיעה באפליקציית המוזיקה של Apple."
 }

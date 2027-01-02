@@ -655,7 +655,6 @@
  "Updates": "Cập nhật",
  "Jetzt neu starten": "Khởi động lại ngay",
  "Nach neuer Version suchen": "Tìm phiên bản mới",
- "Beim Start nach neuen Versionen sehen": "Tìm phiên bản mới khi khởi động",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Chương trình miễn phí này chuyển đổi các định dạng nhạc cũ và phim từ DVD. Nếu máy đã có sẵn, bản đó được dùng.",
  "Andere ffmpeg.exe wählen": "Chọn ffmpeg.exe khác",
  "Automatisch suchen": "Tự động tìm",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Thư mục trên thiết bị",
  "Auf Stick oder Handy": "Ra USB hoặc điện thoại",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "MP3 có sẵn được chép, mọi thứ khác được chuyển đổi ({0}). Bộ sưu tập không thay đổi.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Điện thoại Android: Nếu Windows không hiện ký tự ổ đĩa cho nó, hãy chọn một thư mục trên máy tính ở đây rồi kéo thư mục đó trong Explorer vào thư mục “Music” của điện thoại. iPhone và iPod chỉ nhận nhạc qua chương trình của Apple.",
  "{0}, ungefähr {1}.": "{0}, khoảng {1}.",
  "Davon umzuwandeln: {0}.": "Trong đó cần chuyển đổi: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Xong. Số tệp đã chép và kiểm tra: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Lấy khóa",
  "Hörbuch": "Sách nói",
  "Genre eintragen, wenn du den Bereich auswählst": "Điền thể loại khi chọn phân khu",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Thể loại này đứng đầu, các thể loại có sẵn nằm sau. Các mục vô nghĩa như “misc” bị bỏ. Phân cách nhiều thể loại bằng dấu chấm phẩy."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Thể loại này đứng đầu, các thể loại có sẵn nằm sau. Các mục vô nghĩa như “misc” bị bỏ. Phân cách nhiều thể loại bằng dấu chấm phẩy.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Điện thoại Android: Nếu Windows không hiện ký tự ổ đĩa cho nó, hãy chọn một thư mục trên máy tính ở đây rồi kéo thư mục đó trong Explorer vào thư mục “Music” của điện thoại.",
+ "Nach neuen Versionen sehen": "Tìm phiên bản mới",
+ "iPhone und iPod touch: So geht es": "iPhone và iPod touch: cách làm",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Cài ứng dụng miễn phí “VLC” từ App Store trên thiết bị.\n2. Chọn ở trên một thư mục trên PC và sao chép nhạc vào đó, tốt nhất là MP3.\n3. Trong VLC, ở mục Mạng, bật chia sẻ qua Wi-Fi. VLC sẽ hiện một địa chỉ. Cả hai thiết bị phải ở cùng một Wi-Fi.\n4. Mở địa chỉ này trong trình duyệt trên PC và kéo các tệp từ thư mục vào trang. VLC phải được mở trong lúc đó.\n5. Sau đó bạn phát nhạc trong VLC. Nhạc không xuất hiện trong ứng dụng nhạc của Apple."
 }

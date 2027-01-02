@@ -655,7 +655,6 @@
  "Updates": "Aggiornamenti",
  "Jetzt neu starten": "Riavvia ora",
  "Nach neuer Version suchen": "Cerca una nuova versione",
- "Beim Start nach neuen Versionen sehen": "Cerca nuove versioni all'avvio",
  "Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.": "Questo programma gratuito converte vecchi formati musicali e film in DVD. Se è già sul PC, viene usato quello.",
  "Andere ffmpeg.exe wählen": "Scegli un altro ffmpeg.exe",
  "Automatisch suchen": "Trova automaticamente",
@@ -1188,7 +1187,6 @@
  "Ordner auf dem Gerät": "Cartella sul dispositivo",
  "Auf Stick oder Handy": "Su chiavetta o telefono",
  "Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({0}). Die Sammlung bleibt unverändert.": "Gli MP3 esistenti vengono copiati, tutto il resto viene convertito ({0}). La raccolta resta invariata.",
- "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an.": "Telefono Android: se Windows non gli assegna una lettera di unità, scegli qui una cartella sul PC e poi trascinala in Esplora file nella cartella «Music» del telefono. iPhone e iPod accettano musica solo tramite i programmi di Apple.",
  "{0}, ungefähr {1}.": "{0}, circa {1}.",
  "Davon umzuwandeln: {0}.": "Di cui da convertire: {0}.",
  "Fertig. Kopiert und geprüft: {0} Dateien.": "Fatto. File copiati e verificati: {0}.",
@@ -1237,5 +1235,9 @@
  "Schlüssel holen": "Ottieni chiave",
  "Hörbuch": "Audiolibro",
  "Genre eintragen, wenn du den Bereich auswählst": "Compila il genere quando scegli il settore",
- "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Va al primo posto, i generi esistenti restano dopo. Le voci senza significato come «misc» vengono tolte. Separane più d’uno con un punto e virgola."
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Va al primo posto, i generi esistenti restano dopo. Le voci senza significato come «misc» vengono tolte. Separane più d’uno con un punto e virgola.",
+ "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "Telefono Android: se Windows non gli assegna una lettera di unità, scegli qui una cartella sul PC e poi trascinala in Esplora file nella cartella «Music» del telefono.",
+ "Nach neuen Versionen sehen": "Cerca nuove versioni",
+ "iPhone und iPod touch: So geht es": "iPhone e iPod touch: ecco come",
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. Installa lì l’app gratuita «VLC» dall’App Store.\n2. Scegli qui sopra una cartella sul PC e copiaci la musica, preferibilmente in MP3.\n3. In VLC, alla voce Rete, attiva la condivisione via Wi-Fi. VLC mostra allora un indirizzo. Entrambi i dispositivi devono essere nello stesso Wi-Fi.\n4. Apri questo indirizzo nel browser del PC e trascina i file dalla cartella sulla pagina. Nel frattempo VLC deve restare aperto.\n5. Poi ascolti la musica in VLC. Non compare nell’app di musica di Apple."
 }
