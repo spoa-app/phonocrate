@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Rückgängig gmacht",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "S Album liit nüme det, wo s nach de Änderig gsi isch.",
  "Das Album wurde seither noch einmal geändert.": "S Album isch sithär nomal gänderet worde.",
- "Der alte Name ist inzwischen vergeben.": "De alt Name isch i de Zwüschezit vergäh."
+ "Der alte Name ist inzwischen vergeben.": "De alt Name isch i de Zwüschezit vergäh.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID verlangt vo jedem Nutzer en eigene Schlüssel. Er isch gratis: Klick uf «Schlüssel hole», mäld di det aa und füeg en da ii. Das bruucht’s nur eimal.",
+ "Am Klang erkennen": "Am Klang erkänne",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "S Programm lost di erschte zwei Minute vo jedem Titel aa und schickt en Klangabdruck a AcoustID. D Musig sälber verlaat din PC nöd.",
+ "Nicht erkannt": "Nöd erkännt",
+ "Stimmt überein": "Stimmt überii",
+ "Bisher": "Bis jetzt",
+ "Sicher erkannt": "Sicher erkännt",
+ "Unsicher, bitte anhören": "Unsicher, bitte aalose",
+ "{0} von {1} Titeln erkannt.": "{0} vo {1} Titel erkännt.",
+ "Schlüssel für AcoustID": "Schlüssel für AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID nimmt din Schlüssel nöd aa. Bitte prüef en i de Iistellige under «Titeldate»."
 }

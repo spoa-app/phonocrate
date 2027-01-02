@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Visszavonva",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Az album már nem ott van, ahol a módosítás után volt.",
  "Das Album wurde seither noch einmal geändert.": "Az albumot azóta újra módosították.",
- "Der alte Name ist inzwischen vergeben.": "A régi név időközben foglalt."
+ "Der alte Name ist inzwischen vergeben.": "A régi név időközben foglalt.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "Az AcoustID minden felhasználótól saját kulcsot kér. Ingyenes: kattints a „Kulcs beszerzése” gombra, jelentkezz be ott, és illeszd be ide. Csak egyszer kell megtenni.",
+ "Am Klang erkennen": "Felismerés hang alapján",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "A program meghallgatja minden szám első két percét, és hangujjlenyomatot küld az AcoustID-nek. Maga a zene nem hagyja el a gépedet.",
+ "Nicht erkannt": "Nem ismerhető fel",
+ "Stimmt überein": "Egyezik",
+ "Bisher": "Eddig",
+ "Sicher erkannt": "Biztosan felismerve",
+ "Unsicher, bitte anhören": "Bizonytalan, hallgasd meg",
+ "{0} von {1} Titeln erkannt.": "{1} számból {0} felismerve.",
+ "Schlüssel für AcoustID": "AcoustID-kulcs",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Az AcoustID nem fogadja el a kulcsodat. Kérlek, ellenőrizd a beállításokban itt: „Számok adatai”."
 }

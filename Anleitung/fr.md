@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.52.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -127,6 +127,8 @@ Le programme classe les albums dans les domaines **Musique**, **Classique**, **M
 ## Modifier les tags et les pochettes
 
 Sélectionne un album dans la **Collection**, ou plusieurs avec Ctrl et Maj, et clique sur **Modifier**. Cela marche aussi avec des titres isolés si tu passes en haut à **Titres seuls**.
+
+**Reconnaître au son :** si les titres manquent ou sont faux, clique sur **Reconnaître au son** dans la fenêtre **Modifier**. Le programme écoute les deux premières minutes de chaque titre et interroge le service AcoustID. Tu vois toutes les propositions, les plus sûres sont déjà cochées, et tu choisis ce qui est repris. Si plusieurs titres figurent ensemble sur un album, il propose aussi l’album. Comme toujours, rien n’est enregistré avant l’aperçu. AcoustID exige de chaque utilisateur une clé personnelle gratuite, le programme la demande la première fois. Le service ne connaît généralement pas la musique que tu as enregistrée toi-même.
 
 **Annuler la modification :** Après une modification, le bouton **Annuler la modification** apparaît en bas. Il rétablit les tags, noms de fichiers, dossiers et pochettes de tous les albums concernés, même s’ils sont nombreux. Cela vaut pour la dernière modification et tant que le programme est ouvert.
 
@@ -348,6 +350,7 @@ Les DVD bonus ne sont pas comptés. Si le numéro du CD manque dans les données
 - MusicBrainz pour les titres, Cover Art Archive pour les pochettes : activés, gratuits, sans compte. Wikidata uniquement quand tu vérifies une orthographe.
 - GnuDB, le successeur de freedb : interrogé quand MusicBrainz n'est pas sûr. Le service exige une adresse e-mail. Saisis-la dans Réglages, Données, sinon il est ignoré.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID : seulement si tu cliques sur « Reconnaître au son », avec ta propre clé gratuite.
 - Base de données CUETools pour comparer les sommes de contrôle : activée, sans compte. Seule la table des matières du CD est transmise.
 
 Le dossier `Datenschutz` explique quelles données sont transmises (`fr.md`).

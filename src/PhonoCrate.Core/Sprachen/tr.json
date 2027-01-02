@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Geri alındı",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albüm artık değişiklikten sonra olduğu yerde değil.",
  "Das Album wurde seither noch einmal geändert.": "Albüm o zamandan beri yeniden değiştirildi.",
- "Der alte Name ist inzwischen vergeben.": "Eski ad artık kullanılıyor."
+ "Der alte Name ist inzwischen vergeben.": "Eski ad artık kullanılıyor.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID her kullanıcıdan kendi anahtarını ister. Ücretsizdir: “Anahtar al”a tıkla, orada oturum aç ve buraya yapıştır. Bu yalnızca bir kez gerekir.",
+ "Am Klang erkennen": "Sesinden tanı",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Program her parçanın ilk iki dakikasını dinler ve AcoustID’ye bir ses izi gönderir. Müziğin kendisi bilgisayarından çıkmaz.",
+ "Nicht erkannt": "Tanınmadı",
+ "Stimmt überein": "Eşleşiyor",
+ "Bisher": "Şimdiye kadar",
+ "Sicher erkannt": "Kesin tanındı",
+ "Unsicher, bitte anhören": "Belirsiz, lütfen dinle",
+ "{0} von {1} Titeln erkannt.": "{1} parçadan {0} tanesi tanındı.",
+ "Schlüssel für AcoustID": "AcoustID anahtarı",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID anahtarını kabul etmiyor. Lütfen ayarlarda “Parça bilgileri” altında kontrol et."
 }

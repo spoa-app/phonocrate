@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Αναιρέθηκε",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Το άλμπουμ δεν βρίσκεται πια εκεί που ήταν μετά την αλλαγή.",
  "Das Album wurde seither noch einmal geändert.": "Το άλμπουμ άλλαξε ξανά από τότε.",
- "Der alte Name ist inzwischen vergeben.": "Το παλιό όνομα χρησιμοποιείται πλέον."
+ "Der alte Name ist inzwischen vergeben.": "Το παλιό όνομα χρησιμοποιείται πλέον.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "Το AcoustID ζητά από κάθε χρήστη δικό του κλειδί. Είναι δωρεάν: κάνε κλικ στο «Λήψη κλειδιού», συνδέσου εκεί και επικόλλησέ το εδώ. Χρειάζεται μόνο μία φορά.",
+ "Am Klang erkennen": "Αναγνώριση από τον ήχο",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Το πρόγραμμα ακούει τα δύο πρώτα λεπτά κάθε κομματιού και στέλνει ένα ηχητικό αποτύπωμα στο AcoustID. Η ίδια η μουσική δεν φεύγει από τον υπολογιστή σου.",
+ "Nicht erkannt": "Δεν αναγνωρίστηκε",
+ "Stimmt überein": "Συμφωνεί",
+ "Bisher": "Έως τώρα",
+ "Sicher erkannt": "Αναγνωρίστηκε με βεβαιότητα",
+ "Unsicher, bitte anhören": "Αβέβαιο, άκουσέ το",
+ "{0} von {1} Titeln erkannt.": "Αναγνωρίστηκαν {0} από {1} κομμάτια.",
+ "Schlüssel für AcoustID": "Κλειδί για το AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Το AcoustID δεν δέχεται το κλειδί σου. Έλεγξέ το στις ρυθμίσεις, στο «Στοιχεία κομματιών»."
 }

@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Razveljavljeno",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albuma ni več tam, kjer je bil po spremembi.",
  "Das Album wurde seither noch einmal geändert.": "Album je bil medtem znova spremenjen.",
- "Der alte Name ist inzwischen vergeben.": "Staro ime je medtem zasedeno."
+ "Der alte Name ist inzwischen vergeben.": "Staro ime je medtem zasedeno.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID od vsakega uporabnika zahteva svoj ključ. Je brezplačen: klikni »Pridobi ključ«, prijavi se tam in ga prilepi sem. To je potrebno samo enkrat.",
+ "Am Klang erkennen": "Prepoznaj po zvoku",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Program posluša prvi dve minuti vsake skladbe in pošlje zvočni odtis storitvi AcoustID. Sama glasba ne zapusti tvojega računalnika.",
+ "Nicht erkannt": "Ni prepoznano",
+ "Stimmt überein": "Se ujema",
+ "Bisher": "Doslej",
+ "Sicher erkannt": "Zanesljivo prepoznano",
+ "Unsicher, bitte anhören": "Negotovo, poslušaj",
+ "{0} von {1} Titeln erkannt.": "Prepoznane skladbe: {0} od {1}.",
+ "Schlüssel für AcoustID": "Ključ za AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID ne sprejme tvojega ključa. Preveri ga v nastavitvah pod »Podatki o skladbah«."
 }

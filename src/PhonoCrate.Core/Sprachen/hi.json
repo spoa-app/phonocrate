@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "पूर्ववत किया गया",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "एल्बम अब वहाँ नहीं है जहाँ वह बदलाव के बाद था।",
  "Das Album wurde seither noch einmal geändert.": "एल्बम तब से फिर बदला गया है।",
- "Der alte Name ist inzwischen vergeben.": "पुराना नाम अब इस्तेमाल में है।"
+ "Der alte Name ist inzwischen vergeben.": "पुराना नाम अब इस्तेमाल में है।",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID हर उपयोगकर्ता से उसकी अपनी कुंजी माँगता है। यह निःशुल्क है: “कुंजी प्राप्त करें” पर क्लिक करें, वहाँ साइन इन करें और उसे यहाँ चिपकाएँ। यह केवल एक बार ज़रूरी है।",
+ "Am Klang erkennen": "ध्वनि से पहचानें",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "प्रोग्राम हर ट्रैक के पहले दो मिनट सुनता है और AcoustID को एक ध्वनि-छाप भेजता है। संगीत स्वयं आपके PC से बाहर नहीं जाता।",
+ "Nicht erkannt": "पहचाना नहीं गया",
+ "Stimmt überein": "मेल खाता है",
+ "Bisher": "अब तक",
+ "Sicher erkannt": "पक्का पहचाना गया",
+ "Unsicher, bitte anhören": "अनिश्चित, कृपया सुनें",
+ "{0} von {1} Titeln erkannt.": "{1} में से {0} ट्रैक पहचाने गए।",
+ "Schlüssel für AcoustID": "AcoustID की कुंजी",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID आपकी कुंजी स्वीकार नहीं करता। कृपया उसे सेटिंग्स में “ट्रैक जानकारी” के अंतर्गत जाँचें।"
 }

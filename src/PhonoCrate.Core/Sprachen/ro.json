@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Anulat",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumul nu mai este acolo unde era după modificare.",
  "Das Album wurde seither noch einmal geändert.": "Albumul a fost modificat din nou între timp.",
- "Der alte Name ist inzwischen vergeben.": "Vechiul nume este ocupat între timp."
+ "Der alte Name ist inzwischen vergeben.": "Vechiul nume este ocupat între timp.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID cere fiecărui utilizator o cheie proprie. Este gratuită: apasă pe „Obține cheia”, conectează-te acolo și lipește-o aici. Este nevoie o singură dată.",
+ "Am Klang erkennen": "Recunoaște după sunet",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Programul ascultă primele două minute din fiecare piesă și trimite o amprentă sonoră către AcoustID. Muzica în sine nu părăsește PC-ul tău.",
+ "Nicht erkannt": "Nerecunoscută",
+ "Stimmt überein": "Corespunde",
+ "Bisher": "Până acum",
+ "Sicher erkannt": "Recunoscută cu certitudine",
+ "Unsicher, bitte anhören": "Nesigur, ascultă",
+ "{0} von {1} Titeln erkannt.": "{0} din {1} piese recunoscute.",
+ "Schlüssel für AcoustID": "Cheie pentru AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID nu îți acceptă cheia. Verific-o în setări, la „Datele pieselor”."
 }

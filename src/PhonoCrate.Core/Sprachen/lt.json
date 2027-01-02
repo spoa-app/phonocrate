@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Atšaukta",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumo nebėra ten, kur jis buvo po pakeitimo.",
  "Das Album wurde seither noch einmal geändert.": "Nuo tada albumas vėl buvo pakeistas.",
- "Der alte Name ist inzwischen vergeben.": "Senasis vardas jau užimtas."
+ "Der alte Name ist inzwischen vergeben.": "Senasis vardas jau užimtas.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "„AcoustID“ iš kiekvieno naudotojo reikalauja savo rakto. Jis nemokamas: spustelėk „Gauti raktą“, ten prisijunk ir įklijuok jį čia. To reikia tik vieną kartą.",
+ "Am Klang erkennen": "Atpažinti iš garso",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Programa klausosi pirmųjų dviejų kiekvienos dainos minučių ir siunčia garso atspaudą „AcoustID“. Pati muzika tavo kompiuterio nepalieka.",
+ "Nicht erkannt": "Neatpažinta",
+ "Stimmt überein": "Sutampa",
+ "Bisher": "Iki šiol",
+ "Sicher erkannt": "Tikrai atpažinta",
+ "Unsicher, bitte anhören": "Neaišku, paklausyk",
+ "{0} von {1} Titeln erkannt.": "Atpažinta dainų: {0} iš {1}.",
+ "Schlüssel für AcoustID": "„AcoustID“ raktas",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "„AcoustID“ nepriima tavo rakto. Patikrink jį nustatymuose, skiltyje „Dainų duomenys“."
 }

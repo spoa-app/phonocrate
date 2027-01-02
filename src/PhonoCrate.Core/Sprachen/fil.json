@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Binawi",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Wala na ang album sa kinaroroonan nito pagkatapos ng pagbabago.",
  "Das Album wurde seither noch einmal geändert.": "Muling binago ang album mula noon.",
- "Der alte Name ist inzwischen vergeben.": "Gamit na ngayon ang dating pangalan."
+ "Der alte Name ist inzwischen vergeben.": "Gamit na ngayon ang dating pangalan.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "Hinihingi ng AcoustID sa bawat gumagamit ang sarili nitong susi. Libre ito: i-click ang “Kunin ang susi”, mag-sign in doon at i-paste ito rito. Isang beses lang ito kailangan.",
+ "Am Klang erkennen": "Kilalanin sa tunog",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Pinakikinggan ng programa ang unang dalawang minuto ng bawat kanta at nagpapadala ng bakas ng tunog sa AcoustID. Hindi umaalis sa PC mo ang mismong musika.",
+ "Nicht erkannt": "Hindi nakilala",
+ "Stimmt überein": "Tugma",
+ "Bisher": "Hanggang ngayon",
+ "Sicher erkannt": "Siguradong nakilala",
+ "Unsicher, bitte anhören": "Hindi sigurado, pakinggan muna",
+ "{0} von {1} Titeln erkannt.": "{0} sa {1} kanta ang nakilala.",
+ "Schlüssel für AcoustID": "Susi para sa AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Hindi tinatanggap ng AcoustID ang susi mo. Pakisuri ito sa settings sa ilalim ng “Datos ng kanta”."
 }

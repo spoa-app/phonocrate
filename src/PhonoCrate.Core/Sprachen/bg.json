@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Отменено",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Албумът вече не е там, където беше след промяната.",
  "Das Album wurde seither noch einmal geändert.": "Албумът е променян отново оттогава.",
- "Der alte Name ist inzwischen vergeben.": "Старото име междувременно е заето."
+ "Der alte Name ist inzwischen vergeben.": "Старото име междувременно е заето.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID изисква собствен ключ от всеки потребител. Той е безплатен: щракни върху „Вземи ключ“, влез там и го постави тук. Нужно е само веднъж.",
+ "Am Klang erkennen": "Разпознай по звука",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Програмата прослушва първите две минути от всяка песен и изпраща звуков отпечатък до AcoustID. Самата музика не напуска компютъра ти.",
+ "Nicht erkannt": "Не е разпозната",
+ "Stimmt überein": "Съвпада",
+ "Bisher": "Досега",
+ "Sicher erkannt": "Сигурно разпозната",
+ "Unsicher, bitte anhören": "Несигурно, моля, прослушай",
+ "{0} von {1} Titeln erkannt.": "Разпознати са {0} от {1} песни.",
+ "Schlüssel für AcoustID": "Ключ за AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID не приема ключа ти. Провери го в настройките под „Данни за песните“."
 }

@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Imħassar",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "L-album m’għadux fejn kien wara l-bidla.",
  "Das Album wurde seither noch einmal geändert.": "L-album inbidel mill-ġdid minn dakinhar.",
- "Der alte Name ist inzwischen vergeben.": "L-isem il-qadim issa meħud."
+ "Der alte Name ist inzwischen vergeben.": "L-isem il-qadim issa meħud.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID jitlob ċavetta personali minn kull utent. Hija b’xejn: ikklikkja fuq “Ġib iċ-ċavetta”, idħol hemm u waħħalha hawn. Dan hu meħtieġ darba biss.",
+ "Am Klang erkennen": "Agħraf mill-ħoss",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Il-programm jisma’ l-ewwel żewġ minuti ta’ kull titlu u jibgħat marka tal-ħoss lil AcoustID. Il-mużika nnifisha ma toħroġx mill-PC tiegħek.",
+ "Nicht erkannt": "Mhux magħruf",
+ "Stimmt überein": "Jaqbel",
+ "Bisher": "S’issa",
+ "Sicher erkannt": "Magħruf b’ċertezza",
+ "Unsicher, bitte anhören": "Mhux ċert, jekk jogħġbok isma’",
+ "{0} von {1} Titeln erkannt.": "{0} minn {1} titli magħrufa.",
+ "Schlüssel für AcoustID": "Ċavetta għal AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID ma jaċċettax iċ-ċavetta tiegħek. Jekk jogħġbok iċċekkjaha fis-settings taħt “Dejta”."
 }

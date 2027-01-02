@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "元に戻しました",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "アルバムは、変更後にあった場所にもうありません。",
  "Das Album wurde seither noch einmal geändert.": "アルバムはその後さらに変更されています。",
- "Der alte Name ist inzwischen vergeben.": "以前の名前はすでに使われています。"
+ "Der alte Name ist inzwischen vergeben.": "以前の名前はすでに使われています。",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustIDでは利用者ごとに専用のキーが必要です。無料です。「キーを取得」をクリックしてログインし、ここに貼り付けてください。必要なのは一度だけです。",
+ "Am Klang erkennen": "音で認識",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "プログラムが各曲の最初の2分間を聴き、音の指紋をAcoustIDに送信します。音楽そのものがPCの外に出ることはありません。",
+ "Nicht erkannt": "認識できません",
+ "Stimmt überein": "一致",
+ "Bisher": "これまで",
+ "Sicher erkannt": "確実に認識",
+ "Unsicher, bitte anhören": "不確実です。聴いて確認してください",
+ "{0} von {1} Titeln erkannt.": "{1}曲中{0}曲を認識しました。",
+ "Schlüssel für AcoustID": "AcoustIDのキー",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustIDがキーを受け付けません。設定の「曲情報」で確認してください。"
 }

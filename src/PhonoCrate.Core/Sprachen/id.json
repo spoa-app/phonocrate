@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Diurungkan",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Album tidak lagi berada di tempatnya setelah perubahan.",
  "Das Album wurde seither noch einmal geändert.": "Album sudah diubah lagi sejak itu.",
- "Der alte Name ist inzwischen vergeben.": "Nama lama sudah dipakai."
+ "Der alte Name ist inzwischen vergeben.": "Nama lama sudah dipakai.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID mewajibkan setiap pengguna memiliki kunci sendiri. Gratis: klik “Ambil kunci”, masuk di sana, lalu tempelkan di sini. Ini hanya perlu sekali.",
+ "Am Klang erkennen": "Kenali dari suara",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Program mendengarkan dua menit pertama setiap lagu dan mengirim sidik suara ke AcoustID. Musiknya sendiri tidak keluar dari PC-mu.",
+ "Nicht erkannt": "Tidak dikenali",
+ "Stimmt überein": "Cocok",
+ "Bisher": "Sebelumnya",
+ "Sicher erkannt": "Dikenali dengan pasti",
+ "Unsicher, bitte anhören": "Tidak pasti, silakan dengarkan",
+ "{0} von {1} Titeln erkannt.": "{0} dari {1} lagu dikenali.",
+ "Schlüssel für AcoustID": "Kunci untuk AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID tidak menerima kuncimu. Silakan periksa di pengaturan pada “Data lagu”."
 }

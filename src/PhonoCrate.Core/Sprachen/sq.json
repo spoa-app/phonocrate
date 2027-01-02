@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "U zhbë",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumi nuk është më aty ku ishte pas ndryshimit.",
  "Das Album wurde seither noch einmal geändert.": "Albumi është ndryshuar përsëri që atëherë.",
- "Der alte Name ist inzwischen vergeben.": "Emri i vjetër tani është i zënë."
+ "Der alte Name ist inzwischen vergeben.": "Emri i vjetër tani është i zënë.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID kërkon nga çdo përdorues një çelës të vetin. Është falas: kliko “Merr çelësin”, hyr atje dhe ngjite këtu. Duhet vetëm një herë.",
+ "Am Klang erkennen": "Njih nga tingulli",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Programi dëgjon dy minutat e para të çdo kënge dhe dërgon një gjurmë tingulli te AcoustID. Vetë muzika nuk del nga PC-ja jote.",
+ "Nicht erkannt": "Nuk u njoh",
+ "Stimmt überein": "Përputhet",
+ "Bisher": "Deri tani",
+ "Sicher erkannt": "U njoh me siguri",
+ "Unsicher, bitte anhören": "E pasigurt, dëgjoje",
+ "{0} von {1} Titeln erkannt.": "U njohën {0} nga {1} këngë.",
+ "Schlüssel für AcoustID": "Çelësi për AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID nuk e pranon çelësin tënd. Kontrolloje te cilësimet nën “Të dhënat e këngëve”."
 }

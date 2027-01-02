@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "되돌림",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "앨범이 변경 후 있던 자리에 더 이상 없습니다.",
  "Das Album wurde seither noch einmal geändert.": "앨범이 그 뒤로 다시 변경되었습니다.",
- "Der alte Name ist inzwischen vergeben.": "이전 이름이 이미 사용 중입니다."
+ "Der alte Name ist inzwischen vergeben.": "이전 이름이 이미 사용 중입니다.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID는 사용자마다 개인 키를 요구합니다. 무료입니다. “키 받기”를 클릭하고 그곳에서 로그인한 다음 여기에 붙여 넣으세요. 한 번만 하면 됩니다.",
+ "Am Klang erkennen": "소리로 인식",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "프로그램이 각 곡의 처음 2분을 듣고 소리 지문을 AcoustID에 보냅니다. 음악 자체는 PC 밖으로 나가지 않습니다.",
+ "Nicht erkannt": "인식하지 못함",
+ "Stimmt überein": "일치함",
+ "Bisher": "기존",
+ "Sicher erkannt": "확실히 인식함",
+ "Unsicher, bitte anhören": "불확실함, 들어 보세요",
+ "{0} von {1} Titeln erkannt.": "{1}곡 중 {0}곡을 인식했습니다.",
+ "Schlüssel für AcoustID": "AcoustID 키",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID가 키를 받아들이지 않습니다. 설정의 “곡 정보”에서 확인하세요."
 }

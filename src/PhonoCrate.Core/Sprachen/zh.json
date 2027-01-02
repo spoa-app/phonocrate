@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "已撤销",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "专辑已不在更改后的位置。",
  "Das Album wurde seither noch einmal geändert.": "此后专辑又被更改过。",
- "Der alte Name ist inzwischen vergeben.": "旧名称现已被占用。"
+ "Der alte Name ist inzwischen vergeben.": "旧名称现已被占用。",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID 要求每位用户使用自己的密钥。密钥免费：点击“获取密钥”，在那里登录，然后粘贴到此处。只需一次。",
+ "Am Klang erkennen": "按声音识别",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "程序会聆听每首曲目的前两分钟，并将声音指纹发送到 AcoustID。音乐本身不会离开您的电脑。",
+ "Nicht erkannt": "未识别",
+ "Stimmt überein": "一致",
+ "Bisher": "此前",
+ "Sicher erkannt": "确定识别",
+ "Unsicher, bitte anhören": "不确定，请试听",
+ "{0} von {1} Titeln erkannt.": "已识别 {1} 首中的 {0} 首。",
+ "Schlüssel für AcoustID": "AcoustID 密钥",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID 不接受您的密钥。请在设置的“曲目信息”中检查。"
 }

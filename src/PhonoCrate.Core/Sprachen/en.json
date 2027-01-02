@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Undone",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "The album is no longer where it was after the change.",
  "Das Album wurde seither noch einmal geändert.": "The album has been changed again since then.",
- "Der alte Name ist inzwischen vergeben.": "The old name is taken by now."
+ "Der alte Name ist inzwischen vergeben.": "The old name is taken by now.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID requires every user to have their own key. It is free: click “Get token”, sign in there and paste it here. You only need to do this once.",
+ "Am Klang erkennen": "Recognize by sound",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "The program listens to the first two minutes of each track and sends an acoustic fingerprint to AcoustID. The music itself does not leave your PC.",
+ "Nicht erkannt": "Not recognized",
+ "Stimmt überein": "Matches",
+ "Bisher": "Until now",
+ "Sicher erkannt": "Recognized reliably",
+ "Unsicher, bitte anhören": "Uncertain, please listen",
+ "{0} von {1} Titeln erkannt.": "{0} of {1} tracks recognized.",
+ "Schlüssel für AcoustID": "Token for AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID does not accept your token. Please check it in the settings under “Track data”."
 }

@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "בוטל",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "האלבום כבר לא נמצא במקום שבו היה אחרי השינוי.",
  "Das Album wurde seither noch einmal geändert.": "האלבום שונה שוב מאז.",
- "Der alte Name ist inzwischen vergeben.": "השם הישן כבר תפוס."
+ "Der alte Name ist inzwischen vergeben.": "השם הישן כבר תפוס.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "השירות AcoustID דורש מפתח אישי מכל משתמש. הוא בחינם: יש ללחוץ על «קבלת מפתח», להתחבר שם ולהדביק אותו כאן. נדרש רק פעם אחת.",
+ "Am Klang erkennen": "זיהוי לפי הצליל",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "התוכנה מאזינה לשתי הדקות הראשונות של כל רצועה ושולחת טביעת צליל ל‑AcoustID. המוזיקה עצמה אינה יוצאת מהמחשב שלך.",
+ "Nicht erkannt": "לא זוהה",
+ "Stimmt überein": "תואם",
+ "Bisher": "עד כה",
+ "Sicher erkannt": "זוהה בוודאות",
+ "Unsicher, bitte anhören": "לא ודאי, נא להאזין",
+ "{0} von {1} Titeln erkannt.": "זוהו {0} מתוך {1} רצועות.",
+ "Schlüssel für AcoustID": "מפתח ל‑AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID לא מקבל את המפתח שלך. נא לבדוק אותו בהגדרות תחת «נתוני רצועות»."
 }

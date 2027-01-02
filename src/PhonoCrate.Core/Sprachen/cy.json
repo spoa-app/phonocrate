@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Dadwnaed",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Nid yw’r albwm bellach lle’r oedd ar ôl y newid.",
  "Das Album wurde seither noch einmal geändert.": "Mae’r albwm wedi’i newid eto ers hynny.",
- "Der alte Name ist inzwischen vergeben.": "Mae’r hen enw bellach yn cael ei ddefnyddio."
+ "Der alte Name ist inzwischen vergeben.": "Mae’r hen enw bellach yn cael ei ddefnyddio.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "Mae AcoustID yn gofyn am allwedd ei hun gan bob defnyddiwr. Mae am ddim: clicia ar “Cael allwedd”, mewngofnoda yno a’i gludo yma. Dim ond unwaith mae angen hyn.",
+ "Am Klang erkennen": "Adnabod o’r sain",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Mae’r rhaglen yn gwrando ar ddwy funud gyntaf pob trac ac yn anfon ôl sain at AcoustID. Nid yw’r gerddoriaeth ei hun yn gadael dy gyfrifiadur.",
+ "Nicht erkannt": "Heb ei adnabod",
+ "Stimmt überein": "Yn cyfateb",
+ "Bisher": "Hyd yma",
+ "Sicher erkannt": "Wedi’i adnabod yn sicr",
+ "Unsicher, bitte anhören": "Ansicr, gwranda arno",
+ "{0} von {1} Titeln erkannt.": "Adnabuwyd {0} o {1} trac.",
+ "Schlüssel für AcoustID": "Allwedd ar gyfer AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Nid yw AcoustID yn derbyn dy allwedd. Gwiria hi yn y gosodiadau dan “Data traciau”."
 }

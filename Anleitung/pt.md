@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.52.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -127,6 +127,8 @@ O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas s
 ## Editar etiquetas e capas
 
 Seleciona um álbum na **Coleção**, ou vários com Ctrl e Shift, e clica em **Editar**. Também funciona com faixas individuais, se mudares no topo para **Faixas individuais**.
+
+**Reconhecer pelo som:** se os títulos faltarem ou estiverem errados, clica em **Reconhecer pelo som** na janela **Editar**. O programa ouve os primeiros dois minutos de cada título e pergunta ao serviço AcoustID. Vês todas as sugestões, as seguras já estão assinaladas, e escolhes o que é aplicado. Se vários títulos estiverem juntos num álbum, sugere também o álbum. Como sempre, só se guarda depois da pré-visualização. O AcoustID exige a cada utilizador uma chave própria gratuita, e o programa pede-a da primeira vez. O serviço normalmente não conhece música gravada por ti.
 
 **Desfazer:** Depois de uma alteração aparece em baixo o botão **Desfazer**. Repõe etiquetas, nomes de ficheiros, pastas e capas de todos os álbuns dessa alteração, mesmo que tenham sido muitos. Funciona para a última alteração e enquanto o programa estiver aberto.
 
@@ -348,6 +350,7 @@ Os DVD de bónus não contam. Se faltar o número do CD nos dados, escreve-o na 
 - MusicBrainz para os dados dos títulos, Cover Art Archive para as capas: ativos, gratuitos, sem registo. Wikidata apenas quando consultas uma grafia.
 - GnuDB, o sucessor do freedb: é consultado quando o MusicBrainz não tem a certeza. O serviço exige um endereço de e-mail. Escreve-o em Definições, Dados dos títulos, senão é ignorado.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID: só se clicares em «Reconhecer pelo som», com a tua própria chave gratuita.
 - Base de dados CUETools para comparar somas de verificação: ativa, sem registo. Só é transmitido o índice do CD.
 
 A pasta `Datenschutz` explica que dados são transmitidos (`pt.md`).

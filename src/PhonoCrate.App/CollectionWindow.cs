@@ -328,7 +328,7 @@ public sealed class CollectionWindow : Window
         var whole = new DockPanel { Children = { bar, sound, main } };
         Content = whole;
         // Auf niedrigen Fenstern und mit großer Schrift rollt dieser Teil, damit die Alben Platz behalten.
-        _fit = () => sound.MaxHeight = Math.Max(46, whole.Bounds.Height - bar.Bounds.Height - top.Bounds.Height - bottom.Bounds.Height - 32 - 20 - (_album.Below ? 420 : 130));
+        _fit = () => sound.MaxHeight = Math.Max(46, whole.Bounds.Height - bar.Bounds.Height - top.Bounds.Height - bottom.Bounds.Height - 32 - 20 - (_album.Below ? 480 : 130));
         foreach (var part in new Control[] { whole, bar, top, bottom }) part.SizeChanged += (_, _) => _fit();
         Zugang.Reihenfolge(main, sound, bar);
 
@@ -409,7 +409,7 @@ public sealed class CollectionWindow : Window
         if (first == 1) widths.Add(list && album && !people ? "*" : $"{left}");
         if (!ShowsAlbums || below) widths.Add("*");
         else widths.AddRange([list ? $"{Region.Strip}" : album ? "*" : "5*", album ? $"{Region.Strip}" : list ? "*" : "6*"]);
-        var (columns, rows) = (string.Join(',', widths), ShowsAlbums && below ? Closed("tracks") ? "*,Auto" : "2*,3*" : "*");
+        var (columns, rows) = (string.Join(',', widths), ShowsAlbums && below ? Closed("tracks") ? "*,Auto" : "*,2*" : "*");
         if (_layout != columns + rows)
         {
             _layout = columns + rows;

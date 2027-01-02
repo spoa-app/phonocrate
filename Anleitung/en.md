@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.52.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -127,6 +127,8 @@ The program sorts albums into the areas **Music**, **Classical**, **Film music**
 ## Editing tags and covers
 
 Select an album in the **Collection**, or several with Ctrl and Shift, and click **Edit**. This also works with single tracks if you switch to **Single tracks** at the top.
+
+**Recognize by sound:** If track titles are missing or wrong, click **Recognize by sound** in the **Edit** window. The program listens to the first two minutes of each track and asks the AcoustID service. You see all suggestions, reliable ones are already ticked, and choose what to apply. If several tracks appear together on one album, it suggests the album too. As always, nothing is saved until after the preview. AcoustID requires every user to have their own free key, and the program asks for it the first time. The service usually does not know music you recorded yourself.
 
 **Undo:** After a change, the **Undo** button appears at the bottom. It restores tags, file names, folders and covers of all albums in that change, even if there were many. This works for the last change and while the program is open.
 
@@ -348,6 +350,7 @@ Bonus DVDs are not counted. If the CD number is missing in the track data, enter
 - MusicBrainz for track data, Cover Art Archive for covers: turned on, free, no account needed. Wikidata only when you look up a spelling.
 - GnuDB, the successor to freedb: asked when MusicBrainz is not certain. The service requires an e-mail address. Enter it under Settings, Track data, otherwise it is skipped.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID: only when you click “Recognize by sound”, with your own free key.
 - CUETools database for comparing checksums: turned on, no account needed. Only the table of contents of the CD is sent.
 
 The `Datenschutz` folder explains which data is sent (privacy policy, `en.md`).

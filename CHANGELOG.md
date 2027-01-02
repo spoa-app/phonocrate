@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.52.0 (02.01.2027)
+
+- Neu: **Am Klang erkennen.** Fehlen die Titel oder stimmen sie nicht, hört das Programm im Fenster „Bearbeiten“ die Titel an und fragt AcoustID, was es ist. Es zeigt die Vorschläge mit dem passenden Album, und du wählst aus. Geschrieben wird erst nach der Vorschau. Die Musik verlässt den PC nicht, nur ein Klangabdruck. AcoustID verlangt von jedem Nutzer einen eigenen kostenlosen Schlüssel, das Programm fragt beim ersten Mal danach.
+
 ## 0.51.0 (02.01.2027)
 
 - Neu: **Rückgängig.** Nach dem Bearbeiten erscheint in der Sammlung ein Knopf, der die letzte Änderung zurücknimmt: Tags, Dateinamen, Ordner und Cover, auch bei mehreren Alben auf einmal. Das geht, bis du das Programm schließt oder die nächste Änderung machst. Wurde ein Album danach noch anders geändert, bleibt es, wie es ist, und das Programm sagt es.

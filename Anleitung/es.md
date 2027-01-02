@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.52.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -127,6 +127,8 @@ El programa reparte los álbumes en las áreas **Música**, **Clásica**, **Band
 ## Editar etiquetas y carátulas
 
 Selecciona un álbum en la **Colección**, o varios con Ctrl y Mayús, y haz clic en **Editar**. También funciona con pistas concretas si cambias arriba a **Pistas sueltas**.
+
+**Reconocer por el sonido:** Si faltan los títulos o no son correctos, haz clic en **Reconocer por el sonido** en la ventana **Editar**. El programa escucha los dos primeros minutos de cada título y pregunta al servicio AcoustID. Ves todas las propuestas, las seguras ya están marcadas, y eliges qué se aplica. Si varios títulos aparecen juntos en un álbum, también propone el álbum. Como siempre, se guarda solo después de la vista previa. AcoustID exige a cada usuario una clave propia gratuita, y el programa la pide la primera vez. El servicio no suele conocer la música grabada por ti.
 
 **Deshacer:** Después de un cambio aparece abajo el botón **Deshacer**. Restaura etiquetas, nombres de archivo, carpetas y portadas de todos los álbumes de ese cambio, aunque fueran muchos. Funciona con el último cambio y mientras el programa esté abierto.
 
@@ -348,6 +350,7 @@ Los DVD adicionales no se cuentan. Si falta el número de CD en los datos, escr�
 - MusicBrainz para los datos de las pistas, Cover Art Archive para las carátulas: activados, gratuitos, sin cuenta. Wikidata solo cuando consultas una grafía.
 - GnuDB, el sucesor de freedb: se consulta cuando MusicBrainz no está seguro. El servicio exige una dirección de correo. Escríbela en Ajustes, Datos, si no se omite.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID: solo si haces clic en «Reconocer por el sonido», con tu propia clave gratuita.
 - Base de datos de CUETools para comparar sumas de verificación: activada, sin cuenta. Solo se transmite el índice del CD.
 
 La carpeta `Datenschutz` explica qué datos se envían (`es.md`).

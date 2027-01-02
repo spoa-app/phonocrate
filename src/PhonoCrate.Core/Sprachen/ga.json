@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Cealaithe",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Níl an t-albam san áit ina raibh sé tar éis an athraithe a thuilleadh.",
  "Das Album wurde seither noch einmal geändert.": "Athraíodh an t-albam arís ó shin.",
- "Der alte Name ist inzwischen vergeben.": "Tá an seanainm in úsáid anois."
+ "Der alte Name ist inzwischen vergeben.": "Tá an seanainm in úsáid anois.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "Éilíonn AcoustID a eochair féin ó gach úsáideoir. Tá sí saor in aisce: cliceáil “Faigh eochair”, sínigh isteach ansin agus greamaigh anseo í. Ní gá é sin a dhéanamh ach uair amháin.",
+ "Am Klang erkennen": "Aithin ón bhfuaim",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Éisteann an clár leis an gcéad dá nóiméad de gach rian agus seolann sé lorg fuaime chuig AcoustID. Ní fhágann an ceol féin do ríomhaire.",
+ "Nicht erkannt": "Níor aithníodh",
+ "Stimmt überein": "Ag teacht le chéile",
+ "Bisher": "Go dtí seo",
+ "Sicher erkannt": "Aitheanta go cinnte",
+ "Unsicher, bitte anhören": "Éiginnte, éist leis",
+ "{0} von {1} Titeln erkannt.": "Aithníodh {0} as {1} rian.",
+ "Schlüssel für AcoustID": "Eochair do AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Ní ghlacann AcoustID le d’eochair. Seiceáil í sna socruithe faoi “Sonraí na rianta”."
 }

@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Ontdoen",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Die album lê nie meer waar dit ná die verandering was nie.",
  "Das Album wurde seither noch einmal geändert.": "Die album is intussen weer verander.",
- "Der alte Name ist inzwischen vergeben.": "Die ou naam is intussen in gebruik."
+ "Der alte Name ist inzwischen vergeben.": "Die ou naam is intussen in gebruik.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID vereis ’n eie sleutel van elke gebruiker. Dit is gratis: klik op “Kry sleutel”, meld daar aan en plak dit hier in. Dit is net een keer nodig.",
+ "Am Klang erkennen": "Herken aan klank",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Die program luister na die eerste twee minute van elke snit en stuur ’n klankafdruk aan AcoustID. Die musiek self verlaat nie jou rekenaar nie.",
+ "Nicht erkannt": "Nie herken nie",
+ "Stimmt überein": "Stem ooreen",
+ "Bisher": "Tot nou toe",
+ "Sicher erkannt": "Seker herken",
+ "Unsicher, bitte anhören": "Onseker, luister asseblief",
+ "{0} von {1} Titeln erkannt.": "{0} van {1} snitte herken.",
+ "Schlüssel für AcoustID": "Sleutel vir AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID aanvaar nie jou sleutel nie. Gaan dit asseblief na in die instellings onder “Snitdata”."
 }

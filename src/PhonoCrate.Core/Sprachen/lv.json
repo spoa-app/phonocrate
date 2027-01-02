@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Atsaukts",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albums vairs nav tur, kur tas bija pēc izmaiņām.",
  "Das Album wurde seither noch einmal geändert.": "Albums kopš tā laika ir vēlreiz mainīts.",
- "Der alte Name ist inzwischen vergeben.": "Vecais nosaukums tagad ir aizņemts."
+ "Der alte Name ist inzwischen vergeben.": "Vecais nosaukums tagad ir aizņemts.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID no katra lietotāja pieprasa savu atslēgu. Tā ir bez maksas: noklikšķini uz „Iegūt atslēgu”, pieraksties tur un ielīmē to šeit. Tas jādara tikai vienreiz.",
+ "Am Klang erkennen": "Atpazīt pēc skaņas",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Programma noklausās katras dziesmas pirmās divas minūtes un nosūta skaņas nospiedumu uz AcoustID. Pati mūzika tavu datoru neatstāj.",
+ "Nicht erkannt": "Nav atpazīta",
+ "Stimmt überein": "Sakrīt",
+ "Bisher": "Līdz šim",
+ "Sicher erkannt": "Droši atpazīta",
+ "Unsicher, bitte anhören": "Nedroši, lūdzu, noklausies",
+ "{0} von {1} Titeln erkannt.": "Atpazītas dziesmas: {0} no {1}.",
+ "Schlüssel für AcoustID": "AcoustID atslēga",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID nepieņem tavu atslēgu. Lūdzu, pārbaudi to iestatījumos sadaļā „Dziesmu dati”."
 }

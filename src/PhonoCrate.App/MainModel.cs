@@ -1420,6 +1420,26 @@ public sealed class MainModel : Observable
         return problems.FirstOrDefault() ?? "";
     }
 
+    /// <summary>Hört eine Datei an und fragt AcoustID, was es ist.</summary>
+    /// <param name="files">Dasselbe Stück in mehreren Formaten, die erste lesbare zählt.</param>
+    public async Task<List<SoundMatch>> RecognizeAsync(IReadOnlyList<string> files, ICollection<string> problems, CancellationToken ct)
+    {
+        var (print, seconds) = await Task.Run<(string, double)>(() =>
+        {
+            for (var i = 0; ; i++)
+            {
+                try
+                {
+                    using var sound = OpenSound(new PlayItem(files[i], "", "", ""), ct);
+                    var length = sound.Length > 0 ? sound.Length / (double)Sound.Rate : Tagger.Read(files[i], TagLib.ReadStyle.Average, f => f.Properties?.Duration.TotalSeconds ?? 0);
+                    return (SoundPrint.Of(sound, ct), length);
+                }
+                catch (Exception e) when (i + 1 < files.Count && e is IOException or UnauthorizedAccessException) { }
+            }
+        }, ct);
+        return await _online.FindBySoundAsync(print, seconds, problems, ct);
+    }
+
     public async Task<(Cover? Cover, string Problem)> LoadCoverAsync(CoverHit hit, CancellationToken ct)
     {
         var problems = new List<string>();

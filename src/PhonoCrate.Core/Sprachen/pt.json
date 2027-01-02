@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Desfeito",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "O álbum já não está onde estava depois da alteração.",
  "Das Album wurde seither noch einmal geändert.": "O álbum foi alterado de novo desde então.",
- "Der alte Name ist inzwischen vergeben.": "O nome antigo já está ocupado."
+ "Der alte Name ist inzwischen vergeben.": "O nome antigo já está ocupado.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "O AcoustID exige a cada utilizador uma chave própria. É gratuita: clica em «Obter chave», inicia sessão lá e cola-a aqui. Só é preciso uma vez.",
+ "Am Klang erkennen": "Reconhecer pelo som",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "O programa ouve os primeiros dois minutos de cada título e envia uma impressão sonora ao AcoustID. A música em si não sai do teu PC.",
+ "Nicht erkannt": "Não reconhecido",
+ "Stimmt überein": "Corresponde",
+ "Bisher": "Até agora",
+ "Sicher erkannt": "Reconhecido com certeza",
+ "Unsicher, bitte anhören": "Incerto, ouve-o",
+ "{0} von {1} Titeln erkannt.": "{0} de {1} títulos reconhecidos.",
+ "Schlüssel für AcoustID": "Chave para o AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "O AcoustID não aceita a tua chave. Verifica-a nas definições em «Dados dos títulos»."
 }

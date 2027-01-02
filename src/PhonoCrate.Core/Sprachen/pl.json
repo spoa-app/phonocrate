@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Cofnięto",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumu nie ma już tam, gdzie był po zmianie.",
  "Das Album wurde seither noch einmal geändert.": "Od tego czasu album znów zmieniono.",
- "Der alte Name ist inzwischen vergeben.": "Stara nazwa jest już zajęta."
+ "Der alte Name ist inzwischen vergeben.": "Stara nazwa jest już zajęta.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID wymaga od każdego użytkownika własnego klucza. Jest bezpłatny: kliknij „Pobierz klucz”, zaloguj się tam i wklej go tutaj. Wystarczy raz.",
+ "Am Klang erkennen": "Rozpoznaj po dźwięku",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Program słucha pierwszych dwóch minut każdego utworu i wysyła odcisk dźwięku do AcoustID. Sama muzyka nie opuszcza twojego komputera.",
+ "Nicht erkannt": "Nie rozpoznano",
+ "Stimmt überein": "Zgadza się",
+ "Bisher": "Dotychczas",
+ "Sicher erkannt": "Rozpoznano na pewno",
+ "Unsicher, bitte anhören": "Niepewne, posłuchaj",
+ "{0} von {1} Titeln erkannt.": "Rozpoznane utwory: {0} z {1}.",
+ "Schlüssel für AcoustID": "Klucz do AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID nie przyjmuje twojego klucza. Sprawdź go w ustawieniach w „Dane utworów”."
 }

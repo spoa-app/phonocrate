@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Tagasi võetud",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Album ei ole enam seal, kus see pärast muudatust oli.",
  "Das Album wurde seither noch einmal geändert.": "Albumit on vahepeal uuesti muudetud.",
- "Der alte Name ist inzwischen vergeben.": "Vana nimi on vahepeal hõivatud."
+ "Der alte Name ist inzwischen vergeben.": "Vana nimi on vahepeal hõivatud.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID nõuab igalt kasutajalt oma võtit. See on tasuta: klõpsa „Hangi võti“, logi seal sisse ja kleebi see siia. Seda on vaja teha ainult üks kord.",
+ "Am Klang erkennen": "Tuvasta heli järgi",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Programm kuulab iga loo kahte esimest minutit ja saadab AcoustID-le helijälje. Muusika ise sinu arvutist ei lahku.",
+ "Nicht erkannt": "Ei tuvastatud",
+ "Stimmt überein": "Kattub",
+ "Bisher": "Seni",
+ "Sicher erkannt": "Kindlalt tuvastatud",
+ "Unsicher, bitte anhören": "Ebakindel, palun kuula üle",
+ "{0} von {1} Titeln erkannt.": "Tuvastatud lugusid: {0}/{1}.",
+ "Schlüssel für AcoustID": "AcoustID võti",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID ei võta su võtit vastu. Palun kontrolli seda seadetes jaotises „Lugude andmed“."
 }

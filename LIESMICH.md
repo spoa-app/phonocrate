@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.52.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -127,6 +127,8 @@ Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, 
 ## Tags und Cover bearbeiten
 
 Markiere in der **Sammlung** ein Album oder mit Strg und Umschalt mehrere und klick auf **Bearbeiten**. Das geht auch mit einzelnen Titeln, wenn du oben auf **Einzelne Titel** umschaltest.
+
+**Am Klang erkennen:** Fehlen die Titel oder stimmen sie nicht, klick im Fenster **Bearbeiten** auf **Am Klang erkennen**. Das Programm hört die ersten zwei Minuten jedes Titels an und fragt den Dienst AcoustID. Du siehst alle Vorschläge, sichere sind schon angehakt, und wählst aus, was übernommen wird. Stehen mehrere Titel zusammen auf einem Album, schlägt es auch das Album vor. Gespeichert wird wie immer erst nach der Vorschau. AcoustID verlangt von jedem Nutzer einen eigenen kostenlosen Schlüssel, das Programm fragt beim ersten Mal danach. Selbst aufgenommene Musik kennt der Dienst meist nicht.
 
 **Rückgängig:** Nach einer Änderung erscheint unten der Knopf **Rückgängig**. Er stellt Tags, Dateinamen, Ordner und Cover aller Alben dieser Änderung wieder her, auch wenn es viele waren. Das geht für die letzte Änderung und solange das Programm offen ist.
 
@@ -348,6 +350,7 @@ Bonus-DVDs zählen nicht mit. Fehlt die CD-Nummer in den Titeldaten, trag sie im
 - MusicBrainz für Titeldaten, Cover Art Archive für Cover: eingeschaltet, kostenlos, ohne Anmeldung. Wikidata nur, wenn du nach einer Schreibweise fragst.
 - GnuDB, der Nachfolger von freedb: wird gefragt, wenn MusicBrainz unsicher ist. Der Dienst verlangt eine E-Mail-Adresse. Trag sie unter Einstellungen, Titeldaten, ein, sonst wird er übersprungen.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID: nur wenn du auf „Am Klang erkennen“ klickst, mit eigenem kostenlosen Schlüssel.
 - CUETools-Datenbank für den Vergleich der Prüfsummen: eingeschaltet, ohne Anmeldung. Übertragen wird nur das Inhaltsverzeichnis der CD.
 
 Welche Daten dabei übertragen werden, steht im Ordner `Datenschutz`.

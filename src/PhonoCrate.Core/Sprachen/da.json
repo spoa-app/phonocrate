@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Fortrudt",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albummet ligger ikke længere der, hvor det var efter ændringen.",
  "Das Album wurde seither noch einmal geändert.": "Albummet er siden blevet ændret igen.",
- "Der alte Name ist inzwischen vergeben.": "Det gamle navn er i mellemtiden optaget."
+ "Der alte Name ist inzwischen vergeben.": "Det gamle navn er i mellemtiden optaget.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID kræver en egen nøgle af hver bruger. Den er gratis: klik på “Hent nøgle”, log ind der, og indsæt den her. Det er kun nødvendigt én gang.",
+ "Am Klang erkennen": "Genkend på lyden",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Programmet lytter til de første to minutter af hver titel og sender et lydaftryk til AcoustID. Selve musikken forlader ikke din pc.",
+ "Nicht erkannt": "Ikke genkendt",
+ "Stimmt überein": "Stemmer overens",
+ "Bisher": "Hidtil",
+ "Sicher erkannt": "Sikkert genkendt",
+ "Unsicher, bitte anhören": "Usikker, lyt venligst",
+ "{0} von {1} Titeln erkannt.": "{0} af {1} titler genkendt.",
+ "Schlüssel für AcoustID": "Nøgle til AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID accepterer ikke din nøgle. Tjek den i indstillingerne under “Titeldata”."
 }

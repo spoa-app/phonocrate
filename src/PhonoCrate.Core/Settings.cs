@@ -93,6 +93,11 @@ public sealed class Settings
     public string? DiscogsSecret { get; set; }
     [JsonIgnore]
     public string DiscogsToken { get => Secret.Open(DiscogsSecret); set => DiscogsSecret = Secret.Close(value.Trim()); }
+    /// <summary>Der persönliche Schlüssel für AcoustID, gespeichert wie der für Discogs.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SoundSecret { get; set; }
+    [JsonIgnore]
+    public string SoundToken { get => Secret.Open(SoundSecret); set => SoundSecret = Secret.Close(value.Trim()); }
     public int Id3Version { get; set; } = 3;
 
     // Cover

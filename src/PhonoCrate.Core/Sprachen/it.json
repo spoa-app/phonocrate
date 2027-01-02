@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Modifica annullata",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "L’album non si trova più dov’era dopo la modifica.",
  "Das Album wurde seither noch einmal geändert.": "Da allora l’album è stato modificato di nuovo.",
- "Der alte Name ist inzwischen vergeben.": "Il vecchio nome nel frattempo è occupato."
+ "Der alte Name ist inzwischen vergeben.": "Il vecchio nome nel frattempo è occupato.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID richiede a ogni utente una chiave propria. È gratuita: fai clic su «Ottieni chiave», accedi lì e incollala qui. Serve una volta sola.",
+ "Am Klang erkennen": "Riconosci dal suono",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Il programma ascolta i primi due minuti di ogni titolo e invia un’impronta sonora ad AcoustID. La musica in sé non lascia il tuo PC.",
+ "Nicht erkannt": "Non riconosciuto",
+ "Stimmt überein": "Corrisponde",
+ "Bisher": "Finora",
+ "Sicher erkannt": "Riconosciuto con certezza",
+ "Unsicher, bitte anhören": "Incerto, ascoltalo",
+ "{0} von {1} Titeln erkannt.": "{0} titoli su {1} riconosciuti.",
+ "Schlüssel für AcoustID": "Chiave per AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID non accetta la tua chiave. Controllala nelle impostazioni sotto «Dati dei titoli»."
 }

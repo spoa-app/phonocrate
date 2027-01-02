@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.52.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -127,6 +127,8 @@ Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-f
 ## Kif teditja t-tags u l-qxur
 
 Agħżel album fil-**Kollezzjoni**, jew diversi b'Ctrl u Shift, u kklikkja **Editja**. Dan jaħdem ukoll bi traċċi waħidhom jekk taqleb fuq għal **Traċċi waħidhom**.
+
+**Agħraf mill-ħoss:** Jekk it-titli huma nieqsa jew ħżiena, ikklikkja **Agħraf mill-ħoss** fit-tieqa **Editja**. Il-programm jisma’ l-ewwel żewġ minuti ta’ kull titlu u jistaqsi lis-servizz AcoustID. Tara s-suġġerimenti kollha, dawk ċerti huma diġà mmarkati, u tagħżel x’jiġi applikat. Jekk diversi titli jinsabu flimkien fuq album, jissuġġerixxi wkoll l-album. Bħal dejjem, xejn ma jiġi ssejvjat qabel id-dehra minn qabel. AcoustID jitlob ċavetta personali b’xejn minn kull utent, u l-programm jitlobha l-ewwel darba. Is-servizz normalment ma jafx mużika li rrekordjajt int.
 
 **Annulla l-bidla:** Wara bidla tidher il-buttuna **Annulla l-bidla** isfel. Din iġġib lura t-tags, l-ismijiet tal-fajls, il-folders u l-qxur tal-albums kollha ta’ dik il-bidla, anke jekk kienu ħafna. Dan jaħdem għall-aħħar bidla u sakemm il-programm ikun miftuħ.
 
@@ -348,6 +350,7 @@ DVDs bonus ma jingħaddux. Jekk in-numru tas-CD ikun nieqes mid-dejta, iktbu fit
 - MusicBrainz għad-dejta tat-traċċi, Cover Art Archive għall-qxur: mixgħulin, bla ħlas, mingħajr kont. Wikidata biss meta tfittex kitba.
 - GnuDB, is-suċċessur ta' freedb: jiġi mfittex meta MusicBrainz ma jkunx ċert. Is-servizz jitlob indirizz tal-imejl. Iktbu taħt Issettjar, Dejta, inkella jinqabeż.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID: biss meta tikklikkja “Agħraf mill-ħoss”, biċ-ċavetta tiegħek b’xejn.
 - Id-database ta' CUETools biex jitqabblu ċ-checksums: mixgħula, mingħajr kont. Jintbagħat biss l-indiċi tas-CD.
 
 Il-folder `Datenschutz` jispjega liema data tintbagħat (`mt.md`).

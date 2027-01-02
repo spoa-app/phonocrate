@@ -139,6 +139,17 @@ public static class Demo
 
     public sealed class Handler : HttpMessageHandler
     {
+        /// <summary>Erkennt die Lieder der Demo-CD an ihrer Länge.</summary>
+        private static byte[] SoundAnswer(HttpRequestMessage request)
+        {
+            var body = request.Content!.ReadAsStringAsync().GetAwaiter().GetResult();
+            var track = Toc.AudioTracks.FirstOrDefault(t => body.Contains($"duration={(int)Math.Round(Toc.LengthOf(t).TotalSeconds)}&"));
+            return Encoding.UTF8.GetBytes(track == null ? """{"status":"ok","results":[]}""" : $$"""
+                {"status":"ok","results":[{"id":"1","score":{{(track.Number == 4 ? "0.6" : "0.97")}},"recordings":[{"id":"{{track.Number}}","sources":9,"title":"{{Titles[track.Number - 1]}}","artists":[{"name":"Die Demoband"}],
+                "releasegroups":[{"id":"g","title":"Testsignale","type":"Album","artists":[{"name":"Die Demoband"}]}]}]}]}
+                """);
+        }
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             var uri = request.RequestUri!;
@@ -146,6 +157,7 @@ public static class Demo
                 : uri.AbsolutePath == "/ws/2/release" ? MusicBrainzAnswer(1)
                 : uri.AbsolutePath.StartsWith("/ws/2/release/") ? SingleRelease()
                 : uri.Host == "db.cue.tools" ? ChecksumAnswer()
+                : uri.Host == "api.acoustid.org" ? SoundAnswer(request)
                 : uri.Host == "coverartarchive.org" ? CoverImage() : null;
             return Task.FromResult(new HttpResponseMessage(body == null ? HttpStatusCode.NotFound : HttpStatusCode.OK)
             {

@@ -23,7 +23,8 @@ public sealed class EditWindow : Window
         public int Position => track.Number;
         public string Number { get; set; } = track.ShownNumber.ToString();
         public string Album => $"{item.Album.Artist} – {item.Album.Title}{(item.Album.DiscCount > 1 ? T($", CD {item.Album.DiscNumber}") : "")}";
-        public string Title { get; set; } = track.Title;
+        private string _title = track.Title;
+        public string Title { get => _title; set { _title = value; PropertyChanged?.Invoke(this, new(nameof(Title))); } }
         public string Artist { get => _artist; set { _artist = value; Follows = Spellings.Follows(value, AlbumArtist); PropertyChanged?.Invoke(this, new(nameof(Artist))); } }
         private string AlbumArtist { get; set; } = item.Album.Artist;
         private bool Follows { get; set; } = Spellings.Follows(track.Artist, item.Album.Artist);
@@ -159,7 +160,13 @@ public sealed class EditWindow : Window
         var fill = new Button { Content = T("Eintragen") };
         fill.Click += (_, _) => { if ((_performer.Text ?? "").Trim() is { Length: > 0 } name) foreach (var r in _rows) r.Artist = name; };
         Grid.SetColumn(fill, 1);
-        var performer = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Margin = new Thickness(0, 12, 0, 8), Children = { _performer, fill }, IsVisible = _rows.Count > 1 };
+        var performer = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 8, Margin = new Thickness(0, 12, 0, 8), Children = { _performer, fill }, IsVisible = _rows.Count > 1 || OnlineData.KnowsSound };
+        var listen = new Button { Content = T("Am Klang erkennen"), IsVisible = OnlineData.KnowsSound };
+        listen.Click += async (_, _) => await ListenAsync();
+        Help.SetText(listen, SoundWindow.What);
+        Grid.SetColumn(listen, 2);
+        performer.Children.Add(listen);
+        (_performer.IsVisible, fill.IsVisible) = (_rows.Count > 1, _rows.Count > 1);
         var several = items.Count > 1;
         var list = new ItemsControl
         {
@@ -278,6 +285,17 @@ public sealed class EditWindow : Window
         _cover = cover;
         ShowCover();
         _status.Text = T("Cover gefunden. Es wird erst mit dem Speichern übernommen.");
+    }
+
+    /// <summary>Trägt ein, was am Klang erkannt und ausgewählt wurde. Gespeichert wird wie sonst erst nach der Vorschau.</summary>
+    private async Task ListenAsync()
+    {
+        var songs = _rows.Select(r => new SoundWindow.Song(int.TryParse(r.Number, out var n) ? n : r.Position, r.Title, r.Artist, Mp3Maker.FilesOf(r.Item, r.Position))).ToList();
+        var oneAlbum = _wholeAlbums && _items.Count == 1;
+        if (await new SoundWindow(_model, songs, oneAlbum).ShowDialog<SoundWindow.Choice?>(this) is not { } choice) return;
+        if (choice.Album is { } album) (_artist.Text, _album.Text) = (album.Artist, album.Title);
+        foreach (var (at, match) in choice.Songs) (_rows[at].Title, _rows[at].Artist) = (match.Title, match.Artist);
+        _status.Text = T("Noch ist nichts geändert.");
     }
 
     /// <summary>Liest die Eingaben. Bei einem Fehler steht er in der Statuszeile, und das Ergebnis ist null.</summary>

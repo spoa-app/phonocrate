@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "تم التراجع",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "لم يعد الألبوم في المكان الذي كان فيه بعد التغيير.",
  "Das Album wurde seither noch einmal geändert.": "تغيّر الألبوم مرة أخرى منذ ذلك الحين.",
- "Der alte Name ist inzwischen vergeben.": "الاسم القديم مستخدم الآن."
+ "Der alte Name ist inzwischen vergeben.": "الاسم القديم مستخدم الآن.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "يطلب AcoustID من كل مستخدم مفتاحًا خاصًا به. وهو مجاني: انقر على «الحصول على المفتاح»، وسجّل الدخول هناك ثم الصقه هنا. يلزم ذلك مرة واحدة فقط.",
+ "Am Klang erkennen": "التعرف من الصوت",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "يستمع البرنامج إلى أول دقيقتين من كل مقطع ويرسل بصمة صوتية إلى AcoustID. أما الموسيقى نفسها فلا تغادر جهازك.",
+ "Nicht erkannt": "لم يتم التعرف عليه",
+ "Stimmt überein": "مطابق",
+ "Bisher": "حتى الآن",
+ "Sicher erkannt": "تم التعرف عليه بثقة",
+ "Unsicher, bitte anhören": "غير مؤكد، يرجى الاستماع",
+ "{0} von {1} Titeln erkannt.": "تم التعرف على {0} من {1} مقاطع.",
+ "Schlüssel für AcoustID": "مفتاح AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "لا يقبل AcoustID مفتاحك. يرجى التحقق منه في الإعدادات ضمن «بيانات المقاطع»."
 }

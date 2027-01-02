@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Вратено",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Албумот повеќе не е таму каде што беше по промената.",
  "Das Album wurde seither noch einmal geändert.": "Албумот оттогаш е повторно променет.",
- "Der alte Name ist inzwischen vergeben.": "Старото име во меѓувреме е зафатено."
+ "Der alte Name ist inzwischen vergeben.": "Старото име во меѓувреме е зафатено.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID бара сопствен клуч од секој корисник. Бесплатен е: кликни на „Земи клуч“, најави се таму и залепи го тука. Потребно е само еднаш.",
+ "Am Klang erkennen": "Препознај по звук",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Програмата ги слуша првите две минути од секоја песна и испраќа звучен отпечаток до AcoustID. Самата музика не го напушта твојот компјутер.",
+ "Nicht erkannt": "Не е препознаено",
+ "Stimmt überein": "Се совпаѓа",
+ "Bisher": "Досега",
+ "Sicher erkannt": "Сигурно препознаено",
+ "Unsicher, bitte anhören": "Несигурно, преслушај",
+ "{0} von {1} Titeln erkannt.": "Препознаени песни: {0} од {1}.",
+ "Schlüssel für AcoustID": "Клуч за AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID не го прифаќа твојот клуч. Провери го во поставките под „Податоци за нумери“."
 }

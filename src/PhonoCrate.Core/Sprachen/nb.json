@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Angret",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumet ligger ikke lenger der det var etter endringen.",
  "Das Album wurde seither noch einmal geändert.": "Albumet er endret igjen siden da.",
- "Der alte Name ist inzwischen vergeben.": "Det gamle navnet er opptatt nå."
+ "Der alte Name ist inzwischen vergeben.": "Det gamle navnet er opptatt nå.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID krever en egen nøkkel av hver bruker. Den er gratis: klikk på «Hent nøkkel», logg inn der og lim den inn her. Det trengs bare én gang.",
+ "Am Klang erkennen": "Gjenkjenn på lyden",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Programmet lytter til de to første minuttene av hver låt og sender et lydavtrykk til AcoustID. Selve musikken forlater ikke PC-en din.",
+ "Nicht erkannt": "Ikke gjenkjent",
+ "Stimmt überein": "Stemmer overens",
+ "Bisher": "Hittil",
+ "Sicher erkannt": "Sikkert gjenkjent",
+ "Unsicher, bitte anhören": "Usikkert, lytt selv",
+ "{0} von {1} Titeln erkannt.": "{0} av {1} låter gjenkjent.",
+ "Schlüssel für AcoustID": "Nøkkel for AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID godtar ikke nøkkelen din. Sjekk den i innstillingene under «Spordata»."
 }

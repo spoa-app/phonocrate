@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Скасовано",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Альбому вже немає там, де він був після зміни.",
  "Das Album wurde seither noch einmal geändert.": "Відтоді альбом знову змінили.",
- "Der alte Name ist inzwischen vergeben.": "Стара назва вже зайнята."
+ "Der alte Name ist inzwischen vergeben.": "Стара назва вже зайнята.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID вимагає від кожного користувача власний ключ. Він безкоштовний: натисни «Отримати ключ», увійди там і встав його сюди. Це потрібно лише один раз.",
+ "Am Klang erkennen": "Розпізнати за звуком",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Програма прослуховує перші дві хвилини кожної композиції та надсилає звуковий відбиток до AcoustID. Сама музика не залишає твій комп’ютер.",
+ "Nicht erkannt": "Не розпізнано",
+ "Stimmt überein": "Збігається",
+ "Bisher": "Досі",
+ "Sicher erkannt": "Розпізнано впевнено",
+ "Unsicher, bitte anhören": "Непевно, прослухай",
+ "{0} von {1} Titeln erkannt.": "Розпізнано композицій: {0} з {1}.",
+ "Schlüssel für AcoustID": "Ключ для AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID не приймає твій ключ. Перевір його в налаштуваннях у розділі «Дані композицій»."
 }

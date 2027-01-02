@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Vrátené",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Album už nie je tam, kde bol po zmene.",
  "Das Album wurde seither noch einmal geändert.": "Album bol odvtedy znova zmenený.",
- "Der alte Name ist inzwischen vergeben.": "Starý názov je medzičasom obsadený."
+ "Der alte Name ist inzwischen vergeben.": "Starý názov je medzičasom obsadený.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID vyžaduje od každého používateľa vlastný kľúč. Je zadarmo: klikni na „Získať kľúč“, prihlás sa tam a vlož ho sem. Stačí to raz.",
+ "Am Klang erkennen": "Rozpoznať podľa zvuku",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Program si vypočuje prvé dve minúty každej skladby a pošle zvukový odtlačok službe AcoustID. Samotná hudba tvoj počítač neopustí.",
+ "Nicht erkannt": "Nerozpoznané",
+ "Stimmt überein": "Súhlasí",
+ "Bisher": "Doteraz",
+ "Sicher erkannt": "Spoľahlivo rozpoznané",
+ "Unsicher, bitte anhören": "Neisté, prosím vypočuj si",
+ "{0} von {1} Titeln erkannt.": "Rozpoznané skladby: {0} z {1}.",
+ "Schlüssel für AcoustID": "Kľúč pre AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID tvoj kľúč neprijíma. Skontroluj ho v nastaveniach pod „Údaje o skladbách“."
 }

@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Afturkallað",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Platan er ekki lengur þar sem hún var eftir breytinguna.",
  "Das Album wurde seither noch einmal geändert.": "Plötunni hefur verið breytt aftur síðan.",
- "Der alte Name ist inzwischen vergeben.": "Gamla nafnið er nú í notkun."
+ "Der alte Name ist inzwischen vergeben.": "Gamla nafnið er nú í notkun.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID krefst eigin lykils af hverjum notanda. Hann er ókeypis: smelltu á „Sækja lykil“, skráðu þig inn þar og límdu hann hér. Þetta þarf aðeins einu sinni.",
+ "Am Klang erkennen": "Þekkja af hljóði",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Forritið hlustar á fyrstu tvær mínútur hvers lags og sendir hljóðfingrafar til AcoustID. Tónlistin sjálf fer ekki úr tölvunni þinni.",
+ "Nicht erkannt": "Ekki þekkt",
+ "Stimmt überein": "Stemmir",
+ "Bisher": "Hingað til",
+ "Sicher erkannt": "Örugglega þekkt",
+ "Unsicher, bitte anhören": "Óvíst, hlustaðu á það",
+ "{0} von {1} Titeln erkannt.": "{0} af {1} lögum þekkt.",
+ "Schlüssel für AcoustID": "Lykill fyrir AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID tekur ekki við lyklinum þínum. Athugaðu hann í stillingunum undir „Lagaupplýsingar“."
 }

@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Modification annulée",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "L’album n’est plus là où il était après la modification.",
  "Das Album wurde seither noch einmal geändert.": "L’album a été modifié de nouveau depuis.",
- "Der alte Name ist inzwischen vergeben.": "L’ancien nom est déjà pris."
+ "Der alte Name ist inzwischen vergeben.": "L’ancien nom est déjà pris.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID exige une clé personnelle de chaque utilisateur. Elle est gratuite : clique sur « Obtenir la clé », connecte-toi là-bas et colle-la ici. Une seule fois suffit.",
+ "Am Klang erkennen": "Reconnaître au son",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Le programme écoute les deux premières minutes de chaque titre et envoie une empreinte sonore à AcoustID. La musique elle-même ne quitte pas ton PC.",
+ "Nicht erkannt": "Non reconnu",
+ "Stimmt überein": "Identique",
+ "Bisher": "Jusqu’ici",
+ "Sicher erkannt": "Reconnu avec certitude",
+ "Unsicher, bitte anhören": "Incertain, écoute-le",
+ "{0} von {1} Titeln erkannt.": "{0} titres reconnus sur {1}.",
+ "Schlüssel für AcoustID": "Clé pour AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID n’accepte pas ta clé. Vérifie-la dans les paramètres sous « Données »."
 }

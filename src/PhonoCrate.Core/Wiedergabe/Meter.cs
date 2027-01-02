@@ -90,7 +90,7 @@ public sealed class Meter(Func<double>? delay = null)
         return bands;
     }
 
-    private static void Transform(double[] re, double[] im)
+    internal static void Transform(double[] re, double[] im)
     {
         var n = re.Length;
         for (int i = 1, j = 0; i < n; i++)

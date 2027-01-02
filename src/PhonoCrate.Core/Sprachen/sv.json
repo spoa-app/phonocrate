@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Ångrat",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumet ligger inte längre där det var efter ändringen.",
  "Das Album wurde seither noch einmal geändert.": "Albumet har ändrats igen sedan dess.",
- "Der alte Name ist inzwischen vergeben.": "Det gamla namnet är upptaget nu."
+ "Der alte Name ist inzwischen vergeben.": "Det gamla namnet är upptaget nu.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID kräver en egen nyckel av varje användare. Den är gratis: klicka på ”Hämta nyckel”, logga in där och klistra in den här. Det behövs bara en gång.",
+ "Am Klang erkennen": "Känn igen på ljudet",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Programmet lyssnar på de två första minuterna av varje låt och skickar ett ljudavtryck till AcoustID. Själva musiken lämnar inte din dator.",
+ "Nicht erkannt": "Inte igenkänd",
+ "Stimmt überein": "Stämmer överens",
+ "Bisher": "Hittills",
+ "Sicher erkannt": "Säkert igenkänd",
+ "Unsicher, bitte anhören": "Osäkert, lyssna själv",
+ "{0} von {1} Titeln erkannt.": "{0} av {1} låtar igenkända.",
+ "Schlüssel für AcoustID": "Nyckel för AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID godtar inte din nyckel. Kontrollera den i inställningarna under ”Titeldata”."
 }

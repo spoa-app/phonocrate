@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Kumottu",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumi ei ole enää siellä, missä se oli muutoksen jälkeen.",
  "Das Album wurde seither noch einmal geändert.": "Albumia on muutettu sen jälkeen uudelleen.",
- "Der alte Name ist inzwischen vergeben.": "Vanha nimi on jo käytössä."
+ "Der alte Name ist inzwischen vergeben.": "Vanha nimi on jo käytössä.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID vaatii jokaiselta käyttäjältä oman avaimen. Se on ilmainen: napsauta ”Hae avain”, kirjaudu siellä sisään ja liitä avain tähän. Tämä tarvitaan vain kerran.",
+ "Am Klang erkennen": "Tunnista äänestä",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Ohjelma kuuntelee jokaisen kappaleen kaksi ensimmäistä minuuttia ja lähettää äänijäljen AcoustID:lle. Itse musiikki ei poistu tietokoneeltasi.",
+ "Nicht erkannt": "Ei tunnistettu",
+ "Stimmt überein": "Täsmää",
+ "Bisher": "Tähän asti",
+ "Sicher erkannt": "Tunnistettu varmasti",
+ "Unsicher, bitte anhören": "Epävarma, kuuntele itse",
+ "{0} von {1} Titeln erkannt.": "{0}/{1} kappaletta tunnistettu.",
+ "Schlüssel für AcoustID": "AcoustID-avain",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID ei hyväksy avaintasi. Tarkista se asetuksista kohdasta ”Kappaletiedot”."
 }

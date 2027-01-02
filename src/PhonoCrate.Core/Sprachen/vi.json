@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Đã hoàn tác",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Album không còn ở nơi nó nằm sau khi thay đổi.",
  "Das Album wurde seither noch einmal geändert.": "Album đã được thay đổi lần nữa từ đó.",
- "Der alte Name ist inzwischen vergeben.": "Tên cũ hiện đã được dùng."
+ "Der alte Name ist inzwischen vergeben.": "Tên cũ hiện đã được dùng.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID yêu cầu mỗi người dùng có khóa riêng. Khóa miễn phí: nhấp vào “Lấy khóa”, đăng nhập ở đó rồi dán vào đây. Chỉ cần làm một lần.",
+ "Am Klang erkennen": "Nhận dạng qua âm thanh",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Chương trình nghe hai phút đầu của mỗi bài và gửi một dấu vân âm thanh đến AcoustID. Bản thân bản nhạc không rời khỏi máy của bạn.",
+ "Nicht erkannt": "Không nhận dạng được",
+ "Stimmt überein": "Trùng khớp",
+ "Bisher": "Trước đây",
+ "Sicher erkannt": "Nhận dạng chắc chắn",
+ "Unsicher, bitte anhören": "Không chắc, hãy nghe thử",
+ "{0} von {1} Titeln erkannt.": "Đã nhận dạng {0} trên {1} bài.",
+ "Schlüssel für AcoustID": "Khóa cho AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID không chấp nhận khóa của bạn. Hãy kiểm tra trong phần cài đặt, mục “Dữ liệu bài hát”."
 }

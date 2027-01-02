@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "واگرد شد",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "آلبوم دیگر در جایی نیست که پس از تغییر بود.",
  "Das Album wurde seither noch einmal geändert.": "آلبوم از آن زمان دوباره تغییر کرده است.",
- "Der alte Name ist inzwischen vergeben.": "نام قدیمی اکنون در حال استفاده است."
+ "Der alte Name ist inzwischen vergeben.": "نام قدیمی اکنون در حال استفاده است.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID از هر کاربر کلید مخصوص به خود می‌خواهد. این کلید رایگان است: روی «دریافت کلید» کلیک کنید، آنجا وارد شوید و آن را اینجا بچسبانید. این کار فقط یک بار لازم است.",
+ "Am Klang erkennen": "شناسایی از روی صدا",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "برنامه به دو دقیقهٔ اول هر قطعه گوش می‌دهد و یک اثر صوتی به AcoustID می‌فرستد. خود موسیقی از رایانهٔ شما خارج نمی‌شود.",
+ "Nicht erkannt": "شناسایی نشد",
+ "Stimmt überein": "مطابقت دارد",
+ "Bisher": "تاکنون",
+ "Sicher erkannt": "با اطمینان شناسایی شد",
+ "Unsicher, bitte anhören": "نامطمئن، لطفاً گوش دهید",
+ "{0} von {1} Titeln erkannt.": "{0} از {1} قطعه شناسایی شد.",
+ "Schlüssel für AcoustID": "کلید AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID کلید شما را نمی‌پذیرد. لطفاً آن را در تنظیمات، بخش «اطلاعات قطعه» بررسی کنید."
 }

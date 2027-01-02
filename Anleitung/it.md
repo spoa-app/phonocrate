@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.52.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -127,6 +127,8 @@ Il programma divide gli album nei settori **Musica**, **Classica**, **Colonne so
 ## Modificare tag e copertine
 
 Seleziona un album nella **Raccolta**, o più di uno con Ctrl e Maiusc, e fai clic su **Modifica**. Funziona anche con singole tracce, se in alto passi a **Singole tracce**.
+
+**Riconosci dal suono:** se i titoli mancano o sono sbagliati, fai clic su **Riconosci dal suono** nella finestra **Modifica**. Il programma ascolta i primi due minuti di ogni titolo e interroga il servizio AcoustID. Vedi tutte le proposte, quelle sicure sono già spuntate, e scegli che cosa applicare. Se più titoli si trovano insieme in un album, propone anche l’album. Come sempre si salva solo dopo l’anteprima. AcoustID richiede a ogni utente una chiave propria gratuita, il programma la chiede la prima volta. Il servizio di solito non conosce la musica registrata da te.
 
 **Annulla modifica:** Dopo una modifica compare in basso il pulsante **Annulla modifica**. Ripristina tag, nomi dei file, cartelle e copertine di tutti gli album di quella modifica, anche se erano molti. Vale per l’ultima modifica e finché il programma è aperto.
 
@@ -348,6 +350,7 @@ I DVD bonus non contano. Se nei dati manca il numero del CD, scrivilo nella fine
 - MusicBrainz per i dati dei titoli, Cover Art Archive per le copertine: attivi, gratuiti, senza registrazione. Wikidata solo quando controlli una grafia.
 - GnuDB, il successore di freedb: viene consultato quando MusicBrainz non è sicuro. Il servizio richiede un indirizzo e-mail. Scrivilo in Impostazioni, Dati dei titoli, altrimenti viene saltato.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID: solo se fai clic su «Riconosci dal suono», con una tua chiave gratuita.
 - Database CUETools per confrontare i checksum: attivo, senza registrazione. Viene trasmesso solo l'indice del CD.
 
 Quali dati vengono trasmessi è spiegato nella cartella `Datenschutz` (`it.md`).

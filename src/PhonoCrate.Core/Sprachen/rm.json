@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Revocà",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "L’album n’è betg pli là nua ch’el era suenter la midada.",
  "Das Album wurde seither noch einmal geändert.": "L’album è vegnì midà anc ina giada dapi lura.",
- "Der alte Name ist inzwischen vergeben.": "Il num vegl è occupà en il fratemp."
+ "Der alte Name ist inzwischen vergeben.": "Il num vegl è occupà en il fratemp.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID pretenda da mintga utilisader in’atgna clav. Ella è gratuita: clicca sin «Ir per la clav», t’annunzia là ed encolla ella qua. Quai è necessari mo ina giada.",
+ "Am Klang erkennen": "Enconuscher vi dal tun",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "Il program taidla las emprimas duas minutas da mintga titel e trametta in’impronta sonora ad AcoustID. La musica sezza na banduna betg tes PC.",
+ "Nicht erkannt": "Betg enconuschì",
+ "Stimmt überein": "Correspunda",
+ "Bisher": "Fin ussa",
+ "Sicher erkannt": "Enconuschì cun segirezza",
+ "Unsicher, bitte anhören": "Malsegir, taidla p.pl.",
+ "{0} von {1} Titeln erkannt.": "{0} da {1} titels enconuschids.",
+ "Schlüssel für AcoustID": "Clav per AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID n’accepta betg tia clav. Controllescha ella en ils parameters sut «Datas dals titels»."
 }

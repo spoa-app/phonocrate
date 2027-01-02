@@ -1316,5 +1316,16 @@
  "Rückgängig gemacht": "Desfet",
  "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "L’àlbum ja no és on era després del canvi.",
  "Das Album wurde seither noch einmal geändert.": "L’àlbum s’ha tornat a canviar des de llavors.",
- "Der alte Name ist inzwischen vergeben.": "El nom antic ja està ocupat."
+ "Der alte Name ist inzwischen vergeben.": "El nom antic ja està ocupat.",
+ "AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.": "AcoustID demana una clau pròpia a cada usuari. És gratuïta: fes clic a «Obtén la clau», inicia-hi la sessió i enganxa-la aquí. Només cal fer-ho una vegada.",
+ "Am Klang erkennen": "Reconeix pel so",
+ "Das Programm hört die ersten zwei Minuten jedes Titels an und schickt einen Klangabdruck an AcoustID. Die Musik selbst verlässt deinen PC nicht.": "El programa escolta els dos primers minuts de cada pista i envia una empremta sonora a AcoustID. La música mateixa no surt del teu PC.",
+ "Nicht erkannt": "No reconeguda",
+ "Stimmt überein": "Coincideix",
+ "Bisher": "Fins ara",
+ "Sicher erkannt": "Reconeguda amb seguretat",
+ "Unsicher, bitte anhören": "No és segur, escolta-la",
+ "{0} von {1} Titeln erkannt.": "{0} de {1} pistes reconegudes.",
+ "Schlüssel für AcoustID": "Clau per a AcoustID",
+ "AcoustID nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "AcoustID no accepta la teva clau. Comprova-la a la configuració, a «Dades de pistes»."
 }
