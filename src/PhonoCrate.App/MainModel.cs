@@ -103,6 +103,16 @@ public sealed class MainModel : Observable
     /// <summary>Gerippte CDs, die noch nicht in der Sammlung sind.</summary>
     public int Waiting => Collection != null && Ripped != null ? Collection.MissingFrom(Ripped).Count : 0;
     public event Action? CollectionChanged;
+    private (Collection? Of, List<string> Genres) _genres = (null, []);
+    /// <summary>Alle Genres der Sammlung als Vorschläge, die häufigsten zuerst.</summary>
+    public IReadOnlyList<string> KnownGenres
+    {
+        get
+        {
+            if (_genres.Of != Collection) _genres = (Collection, GenreTags.Of(Collection));
+            return _genres.Genres;
+        }
+    }
     private Task _scan = Task.CompletedTask;
     /// <summary>Öffnet sich erst beim Durchsuchen im Hintergrund, damit sie den Start nie aufhält.</summary>
     private Lazy<CollectionDatabase> _database;
@@ -193,7 +203,7 @@ public sealed class MainModel : Observable
         }
         if (found.Offline) Hint(T($"Der Ordner der Sammlung ist nicht erreichbar: {root}. Es gilt der letzte bekannte Stand."));
         else if (_databaseProblem != "") Hint(_databaseProblem);
-        CollectionChanged?.Invoke();
+        CollectionChanged?.Invoke(); Changed(nameof(KnownGenres));
         _ = RefreshPlaylistsAsync();
         _ = RefreshSpellingsAsync();
     }
@@ -212,7 +222,7 @@ public sealed class MainModel : Observable
         // Ein Album von anderswo, zum Beispiel von einem Stick, gehört nicht in die Liste.
         foreach (var group in recordPaths.Where(p => Settings.IsInCollection(p) || Settings.IsInTarget(p)).GroupBy(p => Ripped == null || Settings.IsInCollection(p)))
             if ((group.Key ? Collection : Ripped) is { } c) await c.UpdateAsync(group);
-        CollectionChanged?.Invoke();
+        CollectionChanged?.Invoke(); Changed(nameof(KnownGenres));
         _ = RefreshPlaylistsAsync(TimeSpan.FromSeconds(3));
         _ = RefreshSpellingsAsync();
     }
@@ -257,7 +267,7 @@ public sealed class MainModel : Observable
     {
         (Collection, Ripped) = (null, null);
         ScanCollection();
-        CollectionChanged?.Invoke();
+        CollectionChanged?.Invoke(); Changed(nameof(KnownGenres));
     }
 
     /// <summary>Stellt den Ordner der Sammlung um. Leer heißt: im selben Ordner wie die gerippten CDs.</summary>
@@ -405,7 +415,7 @@ public sealed class MainModel : Observable
         _web?.Close();
     }
 
-    public Importer CreateImporter(Area? area) => new(_online, Settings.ForCollection()) { AllArea = area, Fix = a => Book.Apply(a).Album, Journal = _journal };
+    public Importer CreateImporter(Area? area) => new(_online, Settings.ForCollection()) { AllArea = area, Fix = a => Book.Fix(a, Settings), Journal = _journal };
 
     /// <summary>Ein altes Album ist kopiert. Ohne Titeldaten kommt es auf die Liste zum Nacharbeiten.</summary>
     public void OnImported(Importer.Copied c)
@@ -1097,7 +1107,7 @@ public sealed class MainModel : Observable
         // Hat ein Dienst nicht geantwortet, ist offen, ob die CD dort fehlt.
         _looked = problems.Count == 0;
         Albums.Clear();
-        found = [.. found.Select(a => Book.Apply(a).Album)];
+        found = [.. found.Select(a => Book.Fix(a, Settings))];
         foreach (var a in found) Albums.Add(a);
         Changed(nameof(HasChoice));
         if (found.Count == 0) ShowEmpty();
@@ -1272,7 +1282,7 @@ public sealed class MainModel : Observable
             ReleaseId = _selected?.ReleaseId, ReleaseGroupId = _selected?.ReleaseGroupId, Numbering = _storedNumbering ?? (Numbering)NumberingIndex, Source = _selected?.Source ?? T("von Hand eingetragen"),
             Tracks = Tracks.Select(t => new TrackInfo { Number = t.Number, OwnNumber = t.OwnNumber, Title = t.Title.Trim(), Artist = t.Artist.Trim(), RecordingId = t.RecordingId }).ToList(),
         };
-        album = Book.Apply(album).Album;
+        album = Book.Fix(album, Settings);
         if (_recordPath != null && Renaming) { Status = T("Gerade läuft noch ein anderer Vorgang. Bitte versuch es danach noch einmal."); return; }
         if (_recordPath != null) { await RetagAsync(_recordPath, album); return; }
         if (_drive == null || _toc == null) return;
@@ -1644,8 +1654,8 @@ public sealed class MainModel : Observable
     {
         if (Collection is not { } collection) return;
         var round = ++_spellingRound;
-        var items = collection.Items.ToList();
-        var (open, work) = await Task.Run(() => (SpellingProposal.Find(items).Where(p => !Book.Settled(p)).ToList(), items.Any(Aligns)));
+        var (items, various) = (collection.Items.ToList(), Sampler.NameIn(Settings));
+        var (open, work) = await Task.Run(() => (SpellingProposal.Find(items, various).Where(p => !Book.Settled(p)).ToList(), items.Any(Aligns)));
         if (round != _spellingRound || collection != Collection) return;
         var byItem = open.SelectMany(p => p.Items.Select(i => (i, p))).ToLookup(x => x.i, x => x.p);
         foreach (var i in items) i.OpenSpellings = [.. byItem[i]];
@@ -1701,6 +1711,7 @@ public sealed class MainModel : Observable
         artist = artist.Trim();
         if (artist.Length < 3 || Texts.Is(artist, "Unbekannter Künstler")) return null;
         if (await Task.Run(() => Book.OfArtist(artist), ct) is { } rule) return rule.Name == artist ? null : rule.Name;
+        if (Sampler.Is(artist)) return Sampler.Unify(artist, Settings) is var name && name != artist ? name : null;
         if (sure) return null;
         if (!_checkedArtists.TryGetValue(artist, out var answer))
         {
@@ -1900,7 +1911,7 @@ public sealed class MainModel : Observable
     {
         if (Change(s => s.DuplicateSongs = count) is { Length: > 0 } problem) Status = problem;
         if (Collection != null) Collection.CountSongs = count;
-        CollectionChanged?.Invoke();
+        CollectionChanged?.Invoke(); Changed(nameof(KnownGenres));
     }
 
     /// <summary>Verschiebt und löscht die ausgewählten Fassungen und bringt Sammlung und Wiedergabelisten auf den neuen Stand.</summary>
@@ -1982,7 +1993,9 @@ public sealed class MainModel : Observable
             (s.WebPlayer, s.WebAddress, s.WebDevices) = (Settings.WebPlayer, Settings.WebAddress, Settings.WebDevices);
             s.Save(Program.SettingsPath);
             var moved = (s.EffectiveTargetFolder, s.EffectiveCollectionFolder) != (Settings.EffectiveTargetFolder, Settings.EffectiveCollectionFolder);
+            var (various, before) = (Sampler.NameIn(s), Sampler.NameIn(Settings));
             Settings = s;
+            if (various != before) _ = ChangeBookAsync(b => { if (before != null && various != null) b.VariousRenamed(before); });
             if (!s.KeepLastDisc && IsLast && !Unsaved) Clear();
             UseAreas();
             _autoBackup?.Reset();

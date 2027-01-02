@@ -215,7 +215,7 @@ public partial class MainWindow : Window
     private async void Submit(object? s, RoutedEventArgs e)
     {
         if (_model.ToSubmit() is not { } disc) return;
-        await new SubmitWindow(disc.Album, disc.Toc, disc.Barcode, async page =>
+        await new SubmitWindow(Sampler.ForMusicBrainz(disc.Album, _model.Settings), disc.Toc, disc.Barcode, async page =>
         {
             if (page.StartsWith("https://", StringComparison.Ordinal)) await Launcher.LaunchUriAsync(new Uri(page));
             else await Task.Run(() => _model.OpenFile(page));

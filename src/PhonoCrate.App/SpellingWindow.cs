@@ -138,9 +138,10 @@ public sealed class SpellingWindow : Window
         {
             rows.Children.Clear();
             var found = _found.GetValueOrDefault(p.Id) ?? [];
+            if (p.Wanted is { } wanted && p.Names.All(n => n.Name != wanted)) rows.Children.Add(Row(p, wanted, null, found));
             foreach (var n in p.Names) rows.Children.Add(Row(p, n.Name, n, found));
             // Schreibt es ein Dienst noch einmal anders, steht das zusätzlich zur Wahl.
-            foreach (var other in found.Select(f => f.Name).Distinct().Where(f => p.Names.All(n => n.Name != f))) rows.Children.Add(Row(p, other, null, found));
+            foreach (var other in found.Select(f => f.Name).Distinct().Where(f => f != p.Wanted && p.Names.All(n => n.Name != f))) rows.Children.Add(Row(p, other, null, found));
         }
         ShowNames();
 
@@ -185,7 +186,7 @@ public sealed class SpellingWindow : Window
     {
         var sources = found.Where(f => f.Name == name).Select(f => f.Source).ToList();
         var count = here == null ? "" : here.Albums == 0 ? here.Tracks == 1 ? T("1 Titel") : T($"{here.Tracks} Titel") : here.Albums == 1 ? T("1 Album") : T($"{here.Albums} Alben");
-        var facts = string.Join(", ", new[] { count, sources.Count > 0 ? T($"so bei {string.Join(", ", sources)}") : "" }.Where(t => t != ""));
+        var facts = string.Join(", ", new[] { count, name == p.Wanted ? T("so in den Einstellungen") : "", sources.Count > 0 ? T($"so bei {string.Join(", ", sources)}") : "" }.Where(t => t != ""));
         var choose = new Button { Classes = { "name" }, Content = new TextBlock { Text = name, TextWrapping = TextWrapping.Wrap }, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
         Zugang.Benenne(choose, $"{T("Festlegen")}: {name}{(facts != "" ? $", {facts}" : "")}");
         choose.Click += (_, _) => Decide(p, name);

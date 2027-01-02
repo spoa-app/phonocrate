@@ -96,6 +96,9 @@ public sealed class Settings
     public bool UseMusicBrainz { get; set; } = true;
     public string MusicBrainzServer { get; set; } = "https://musicbrainz.org";
     public string PreferredCountry { get; set; } = "DE";
+    /// <summary>„Various“, „VA“ oder „Diverse“ als Künstler eines Albums durch einen einheitlichen Namen ersetzen.</summary>
+    public bool UnifyVarious { get; set; } = true;
+    public string VariousName { get; set; } = Sampler.Default;
     public bool UseGnuDb { get; set; } = true;
     public string GnuDbServer { get; set; } = "https://gnudb.gnudb.org";
     public string ContactEmail { get; set; } = "";
@@ -354,6 +357,7 @@ public sealed class Settings
         Mp3VbrQuality = Math.Clamp(Mp3VbrQuality, 0, 9);
         Mp3Bitrate = Encoder.Bitrates.MinBy(b => Math.Abs(b - Mp3Bitrate));
         Id3Version = Id3Version == 4 ? 4 : 3;
+        if (string.IsNullOrWhiteSpace(VariousName)) VariousName = Sampler.Default;
         if (!Enum.IsDefined(SpellingRhythm)) SpellingRhythm = SpellingRhythm.Weekly;
         if (!Enum.IsDefined(AlbumOrder)) AlbumOrder = AlbumOrder.Artist;
         if (!Enum.IsDefined(CollectionView)) CollectionView = CollectionView.People;
