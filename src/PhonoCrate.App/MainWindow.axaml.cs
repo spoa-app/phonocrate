@@ -125,6 +125,17 @@ public partial class MainWindow : Window
         if (e.Key == Avalonia.Input.Key.Enter) await _model.SearchAsync();
     }
 
+    private ScanWindow? _scan;
+
+    /// <summary>Bleibt neben dem Hauptfenster offen, damit das Handy auch die nächsten CDs scannen kann.</summary>
+    private void Scan(object? s, RoutedEventArgs e)
+    {
+        if (_scan != null) { _scan.Activate(); return; }
+        _scan = new ScanWindow(_model);
+        _scan.Closed += (_, _) => _scan = null;
+        _scan.Show(this);
+    }
+
     private async void SearchBarcode(object? s, Avalonia.Input.KeyEventArgs e)
     {
         // Manche Handscanner schicken am Ende einen Tabulator statt Enter.

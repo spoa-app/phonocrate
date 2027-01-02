@@ -13,6 +13,8 @@
 | ANGLE | BSD (`ANGLE.txt`) | The ANGLE Project Authors | https://github.com/google/angle |
 | .NET 10, Microsoft.Data.Sqlite | MIT | .NET Foundation and Contributors (`NET-Drittanbieter.txt`) | https://github.com/dotnet |
 | SQLitePCLRaw 2.1.14 | Apache 2.0 (`Apache-2.0.txt`) | 2014-2024 SourceGear, LLC | https://github.com/ericsink/SQLitePCL.raw |
+| ZXing.Net 0.16.11 | Apache 2.0 (`Apache-2.0.txt`) | Michael Jahn, ZXing authors | https://github.com/micjahn/ZXing.Net |
+| FlashCap 1.14.0 | Apache 2.0 (`Apache-2.0.txt`) | Kouji Matsui | https://github.com/kekyo/FlashCap |
 | SQLite | gemeinfrei / public domain | | https://sqlite.org |
 
 ffmpeg gehört nicht dazu. Es ist ein eigenständiges Programm (GPL 3), das PhonoCrate nur auf Wunsch herunterlädt.

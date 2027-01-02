@@ -13,6 +13,8 @@ For the functions below, PhonoCrate contacts third-party services. As with any i
 - GitHub: to look for new versions at startup and to download them if you wish.
 - PyPI: to download ffmpeg if you wish and to look for newer builds of it.
 
+Scanning barcodes: PhonoCrate evaluates camera pictures and photos from the phone only on your PC and does not save them. For the phone, the program opens a page in your own network, at a random address and only while the window is open. The transfer stays in your network and is not encrypted. Only the number is then sent to MusicBrainz.
+
 If you enter an e-mail address, it is sent as contact information with every request to the music services that are turned on. It is optional; only GnuDB requires it.
 
 Every automatic request can be turned off in the settings. Everything else happens only when you click it. The privacy policies of the services explain what they do with the data.

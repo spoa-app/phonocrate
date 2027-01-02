@@ -1,5 +1,11 @@
 # Änderungen an PhonoCrate
 
+## 0.42.0 (02.01.2027)
+
+- Neu: **Scannen** neben dem Feld „Strichcode“ liest die Nummer mit der Webcam.
+- Oder mit dem Handy: QR-Code am Bildschirm scannen, auf der Seite den Strichcode fotografieren, fertig. Ohne App und nur im eigenen Netz. Das Fenster bleibt für die nächsten CDs offen.
+- Der Datenschutztext beschreibt, was dabei mit den Bildern geschieht.
+
 ## 0.41.0 (02.01.2027)
 
 - Neu: Eine CD lässt sich auch über den Strichcode finden. Nummer ins Feld „Strichcode“ tippen oder mit einem Handscanner einlesen, Enter drücken. Passen Titelzahl und Titellängen, läuft der Rest automatisch.

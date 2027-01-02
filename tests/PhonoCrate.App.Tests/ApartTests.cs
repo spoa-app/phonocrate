@@ -1,3 +1,4 @@
+using Avalonia.VisualTree;
 using System.Reflection;
 using System.Text.Json;
 using Avalonia.Controls;
@@ -241,4 +242,73 @@ public partial class AccessTests
         model.ClosePlayer();
         return true;
     }, CancellationToken.None);
+
+    /// <summary>Die Webcam sucht das Album und schließt sich, die Seite fürs Handy bleibt für die nächste CD offen.</summary>
+    [Fact]
+    public Task StrichcodeMitKameraUndHandy() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "scannen"), PlaySound = false, WatchDrives = false, CompareChecksums = false, AutoStart = false });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        var drive = (PhonoCrate.Core.SimulatedDrive)typeof(MainModel).GetField("_demoDrive", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!;
+        drive.Insert(PhonoCrate.Core.Demo.UnknownToc);
+        model.ReadAgain();
+        await Wait(() => model.Status.StartsWith("Diese CD ist nicht bekannt"));
+
+        var file = BarcodePicture("0724352190201");
+        var stopped = 0;
+        var connected = Camera.List;
+        Camera.List = () => [new("Testkamera", async (frame, ct) =>
+        {
+            await Task.Yield();
+            _ = Task.Run(async () => { while (!ct.IsCancellationRequested) { frame(file); await Task.Delay(50); } });
+            return () => { stopped++; return Task.CompletedTask; };
+        })];
+        try
+        {
+            var closed = false;
+            var scan = new ScanWindow(model);
+            scan.Closed += (_, _) => closed = true;
+            scan.Show(main);
+            await Wait(() => closed && stopped == 1 && model.Title == "Testsignale");
+            Assert.Equal("724352190201", model.Barcode.TrimStart('0'));
+            Assert.Equal("Testkamera", model.Settings.Camera);
+
+            model.ReadAgain();
+            await Wait(() => model.Status.StartsWith("Diese CD ist nicht bekannt"));
+            Camera.List = () => [];
+            ScanWindow.OwnAddresses = () => [System.Net.IPAddress.Loopback];
+            scan = new ScanWindow(model);
+            scan.Show(main);
+            string State() => string.Join("|", scan.GetVisualDescendants().OfType<SelectableTextBlock>().Select(t => t.Text));
+            await Wait(() => State().Contains("Keine Kamera gefunden"));
+            scan.GetVisualDescendants().OfType<TabControl>().Single().SelectedIndex = 1;
+            await Wait(() => State().Contains("http://"));
+            await Task.Delay(200);
+            Shoot(scan, "strichcode-handy");
+            var address = State().Split('|').Single(t => t.StartsWith("http://"));
+            using var http = new HttpClient();
+            var answer = await Task.Run(async () => await (await http.PostAsync(address, new ByteArrayContent(file))).Content.ReadAsStringAsync());
+            Assert.Equal("724352190201\nDie Demoband – Testsignale", answer.TrimStart('0'));
+            Assert.Equal("Testsignale", model.Title);
+            Assert.True(scan.IsVisible);
+            Assert.True(model.Settings.ScanByPhone);
+            scan.Close();
+            await Assert.ThrowsAsync<HttpRequestException>(() => Task.Run(() => http.GetAsync(address)));
+        }
+        finally { (Camera.List, ScanWindow.OwnAddresses) = (connected, PhonoCrate.Core.PhoneScan.OwnAddresses); }
+        model.ClosePlayer();
+        return true;
+    }, CancellationToken.None);
+
+    private static byte[] BarcodePicture(string code)
+    {
+        var matrix = new ZXing.BarcodeWriterGeneric { Format = ZXing.BarcodeFormat.EAN_13, Options = new() { Width = 600, Height = 300, Margin = 12 } }.Encode(code);
+        using var picture = new Avalonia.Media.Imaging.WriteableBitmap(new Avalonia.PixelSize(matrix.Width, matrix.Height), new Avalonia.Vector(96, 96), Avalonia.Platform.PixelFormat.Bgra8888, Avalonia.Platform.AlphaFormat.Opaque);
+        using (var frame = picture.Lock())
+            for (var y = 0; y < matrix.Height; y++) for (var x = 0; x < matrix.Width; x++) System.Runtime.InteropServices.Marshal.WriteInt32(frame.Address, y * frame.RowBytes + 4 * x, matrix[x, y] ? unchecked((int)0xFF202020) : unchecked((int)0xFFE0E0E0));
+        using var file = new MemoryStream();
+        picture.Save(file, 100);
+        return file.ToArray();
+    }
 }

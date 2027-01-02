@@ -13,6 +13,8 @@ Für diese Funktionen fragt PhonoCrate fremde Dienste. Wie bei jeder Internetver
 - GitHub: um beim Start nach neuen Versionen zu sehen und sie auf Wunsch zu laden.
 - PyPI: um ffmpeg auf Wunsch zu laden und dafür nach neuen Fassungen zu sehen.
 
+Strichcode scannen: Kamerabilder und Fotos vom Handy wertet PhonoCrate nur auf deinem PC aus und speichert sie nicht. Für das Handy öffnet das Programm eine Seite in deinem eigenen Netz, unter einer zufälligen Adresse und nur, solange das Fenster offen ist. Die Übertragung bleibt in deinem Netz und ist nicht verschlüsselt. An MusicBrainz geht danach nur die Nummer.
+
 Trägst du eine E-Mail-Adresse ein, geht sie als Kontaktangabe bei jeder Abfrage an die eingeschalteten Musikdienste. Die Angabe ist freiwillig, nur GnuDB verlangt sie.
 
 Jede automatische Abfrage lässt sich in den Einstellungen ausschalten. Alles andere geschieht nur, wenn du es anklickst. Was die Dienste mit den Daten machen, steht in deren eigenen Datenschutzhinweisen.

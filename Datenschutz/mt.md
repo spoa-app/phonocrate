@@ -13,6 +13,8 @@ Għal dawn il-funzjonijiet, PhonoCrate jikkuntattja servizzi ta' terzi. Bħal f'
 - GitHub: biex ifittex verżjonijiet ġodda fil-bidu u jniżżilhom jekk trid.
 - PyPI: biex iniżżel ffmpeg jekk trid u jfittex verżjonijiet aktar ġodda tiegħu.
 
+Skennjar tal-barcodes: PhonoCrate jeżamina l-istampi tal-kamera u r-ritratti mill-mowbajl biss fuq il-PC tiegħek u ma jissejvjahomx. Għall-mowbajl il-programm jiftaħ paġna fin-netwerk tiegħek stess, f'indirizz każwali u biss sakemm it-tieqa tkun miftuħa. It-trasferiment jibqa' fin-netwerk tiegħek u mhuwiex kriptat. Lil MusicBrainz imbagħad jintbagħat biss in-numru.
+
 Jekk iddaħħal indirizz elettroniku, dan jintbagħat bħala kuntatt ma' kull talba lis-servizzi tal-mużika mixgħula. Mhux obbligatorju, GnuDB biss jeħtieġu.
 
 Kull talba awtomatika tista' tintefa fis-settings. Il-bqija jsir biss meta tikklikkja. Is-servizzi jispjegaw fil-politiki tal-privatezza tagħhom x'jagħmlu bid-data.

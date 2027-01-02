@@ -13,6 +13,8 @@ Para las siguientes funciones, PhonoCrate consulta servicios de terceros. Como e
 - GitHub: para buscar nuevas versiones al iniciar y descargarlas si quieres.
 - PyPI: para descargar ffmpeg si quieres y buscar versiones más recientes.
 
+Escanear códigos de barras: PhonoCrate analiza las imágenes de la cámara y las fotos del móvil solo en tu PC y no las guarda. Para el móvil, el programa abre una página en tu propia red, en una dirección aleatoria y solo mientras la ventana está abierta. La transferencia se queda en tu red y no está cifrada. Después, a MusicBrainz solo se envía el número.
+
 Si introduces una dirección de correo, se envía como contacto en cada consulta a los servicios de música activados. Es voluntaria, solo GnuDB la exige.
 
 Cada consulta automática se puede desactivar en los ajustes. Todo lo demás ocurre solo cuando haces clic. Los servicios explican en sus propias políticas de privacidad qué hacen con los datos.

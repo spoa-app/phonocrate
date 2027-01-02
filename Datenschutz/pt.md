@@ -13,6 +13,8 @@ Para as funções seguintes, o PhonoCrate contacta serviços de terceiros. Como 
 - GitHub: para procurar novas versões no arranque e, se quiseres, transferi-las.
 - PyPI: para transferir o ffmpeg, se quiseres, e procurar versões mais recentes.
 
+Digitalizar códigos de barras: o PhonoCrate analisa as imagens da câmara e as fotos do telemóvel apenas no teu PC e não as guarda. Para o telemóvel, o programa abre uma página na tua própria rede, num endereço aleatório e só enquanto a janela estiver aberta. A transferência fica na tua rede e não é cifrada. Depois, ao MusicBrainz só é enviado o número.
+
 Se indicares um endereço de e-mail, este é enviado como contacto em cada pedido aos serviços de música ativos. É facultativo: só o GnuDB o exige.
 
 Todos os pedidos automáticos podem ser desativados nas definições. Tudo o resto só acontece quando clicas. O que os serviços fazem com os dados está explicado nas respetivas políticas de privacidade.

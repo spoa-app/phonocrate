@@ -1,4 +1,4 @@
-# PhonoCrate 0.41.0
+# PhonoCrate 0.42.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -37,6 +37,7 @@ The demo saves real files in the folder for ripped CDs and uses invented track d
 - **Clear match:** The program loads track data and cover, saves everything and ejects the CD. Then you can insert the next one. After ejecting, the last CD read stays on screen until you insert a new one. So you can fix things right away: change artist, album, CD number or titles or search the internet, then **Write tags**. This changes tags, file names and folder. While something is unsaved, the next CD waits. To turn this off: Settings, **Drive**.
 - **No match, or no certain one:** Nothing is saved. The program plays a sound instead. Enter artist and/or album and press Enter. If an album is found that fits in number and length of tracks, the rest runs automatically. Otherwise choose the right edition from the list and click **Save**.
 - **Barcode instead of a name:** Type the number below the barcode into the **Barcode** field and press Enter. A handheld scanner that works like a keyboard is fine too, even if the cursor is in the artist or album field. The search uses MusicBrainz. Not every CD has its barcode listed there; in that case search by name.
+- **Scan the barcode:** **Scan** next to the field opens a window with two ways. **Webcam:** Hold the back of the case in front of it; the window closes as soon as the number is recognized. **Phone:** Scan the QR code with the camera app and take a photo of the barcode on the page that opens. The window stays open for the next CDs. You do not have to install anything, but PC and phone must be on the same Wi-Fi. If Windows Firewall asks, allow private networks. The pictures are evaluated only on your PC and are not saved.
 - **Not found anywhere:** Enter the titles by hand and click **Save**.
 - **Read errors:** The CD stays in the drive, and the affected track is marked in the track list and in the log. The album then appears in the **To complete** list. If the drive is stuck on a track for five minutes in total, reading goes on with the next one. **Eject** also works while reading and cancels it.
 - **Copy protection:** From the year 2000 there were CDs with a deliberately wrong table of contents. The program reports them and does not read them.

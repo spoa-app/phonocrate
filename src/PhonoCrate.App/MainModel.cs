@@ -469,6 +469,7 @@ public sealed class MainModel : Observable
     public string Title { get => _title; set => FollowArea(() => Set(ref _title, value)); }
     public string Year { get => _year; set => Set(ref _year, value); }
     private string _barcode = "", _barcodeTried = "";
+    private string? _barcodeAlbum;
     /// <summary>Nur zum Suchen, wird nicht gespeichert.</summary>
     public string Barcode { get => _barcode; set => Set(ref _barcode, value); }
     /// <summary>Die Nummer steht da und ist noch nicht gesucht.</summary>
@@ -1039,6 +1040,17 @@ public sealed class MainModel : Observable
         if (!OnlineData.IsCertain(found)) AttentionNeeded?.Invoke();
     }
 
+    /// <summary>Eine gescannte Nummer. Liefert, was das Handy anzeigen soll, sobald die Suche etwas gefunden hat.</summary>
+    public async Task<string> TakeBarcodeAsync(string code)
+    {
+        if (!HasDisc) return T("Leg zuerst eine CD ein, dann scanne den Strichcode.");
+        for (var i = 0; _searching && i < 200; i++) await Task.Delay(100);
+        (Barcode, _barcodeAlbum) = (code, null);
+        var work = SearchAsync(true);
+        while (!work.IsCompleted && _barcodeAlbum == null) await Task.Delay(100);
+        return _barcodeAlbum ?? Status;
+    }
+
     /// <param name="byBarcode">Im Feld für den Strichcode wurde Enter gedrückt.</param>
     public async Task SearchAsync(bool byBarcode = false)
     {
@@ -1082,6 +1094,7 @@ public sealed class MainModel : Observable
                 return;
             }
             ShowResults(problems, found);
+            if (barcode != null) _barcodeAlbum = $"{found[0].Artist} – {found[0].Title}";
             await ContinueAsync(found, ct);
         }
         catch (OperationCanceledException) { }

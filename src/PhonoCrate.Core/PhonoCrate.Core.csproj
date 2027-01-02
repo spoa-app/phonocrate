@@ -8,6 +8,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
     <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
     <EmbeddedResource Include="demo-cover.jpg" LogicalName="demo-cover.jpg" />
     <EmbeddedResource Include="Sprachen/*.json" LogicalName="Sprachen.%(Filename)%(Extension)" />
   </ItemGroup>
