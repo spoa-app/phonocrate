@@ -33,7 +33,7 @@
   </Border>
   <Panel>
   <TabControl x:Name="Tabs" Padding="0">
-  <TabItem Header="CD" FontSize="18">
+  <TabItem x:Name="CdTab" Header="CD" FontSize="18">
   <DockPanel Margin="16,8,16,16" KeyboardNavigation.TabNavigation="Local">
     <!-- Steht unten und kommt deshalb auch mit der Tabulatortaste zuletzt. -->
     <StackPanel DockPanel.Dock="Bottom" Spacing="12" Margin="0,12,0,0" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="2">
@@ -74,7 +74,7 @@
       </Grid>
       <Panel x:Name="DetailsPart" DockPanel.Dock="Top">
       <Grid ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,0,0,8" IsVisible="{Binding !NoDisc}">
-        <SelectableTextBlock Text="{Binding DiscText}" Classes="hint" VerticalAlignment="Center" />
+        <SelectableTextBlock Text="{Binding DiscText}" TextWrapping="Wrap" Classes="hint" VerticalAlignment="Center" />
         <HyperlinkButton Grid.Column="1" Content="{x:Static l:MainModel.DataCredit}" ToolTip.Tip="{Binding DataPage}" Click="OpenDataPage" IsVisible="{Binding DataPage, Converter={x:Static ObjectConverters.IsNotNull}}" />
         <Button Grid.Column="2" Content="{d:T 'Bei MusicBrainz eintragen'}" Click="Submit" IsVisible="{Binding CanSubmit}" Margin="8,0,0,0" />
         <Button Grid.Column="3" Content="{d:T 'Angaben kopieren'}" Click="CopyDetails" Margin="8,0,0,0"

@@ -6,7 +6,11 @@ namespace PhonoCrate.Core;
 public enum TrackState { Waiting, Reading, Verifying, Encoding, Done, Skipped, Suspicious, Failed }
 
 public sealed record Progress(int Track, TrackState State, double Fraction, string Message = "", int Confirmed = 0);
-public sealed record TrackResult(int Track, TrackState State, IReadOnlyList<string> Files, string Message, string Checksum = "", int Confirmed = 0);
+public sealed record TrackResult(int Track, TrackState State, IReadOnlyList<string> Files, string Message, string Checksum = "", int Confirmed = 0, bool Corrected = false)
+{
+    /// <summary>Zusatz zur Meldung, der auch nach dem Vergleich der Prüfsummen stehen bleibt.</summary>
+    public string Note { get; init; } = "";
+}
 
 public sealed class RipResult
 {
@@ -41,14 +45,14 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
         var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var prints = new Dictionary<int, TrackPrint>();
 
-        foreach (var t in toc.AudioTracks.Where(t => numbers.Contains(t.Number)))
+        foreach (var t in toc.AllAudio.Where(t => numbers.Contains(t.Number)))
         {
             ct.ThrowIfCancellationRequested();
             void Report(TrackState state, double fraction, string message = "") => progress?.Report(new(t.Number, state, fraction, message));
             var info = album.Tracks.First(x => x.Number == t.Number);
             var pcmFile = Path.Combine(Path.GetTempPath(), $"phonocrate-{Guid.NewGuid():N}.pcm");
             var jobs = new List<Job>();
-            var crc = "";
+            var (crc, note, correct) = ("", "", false);
             try
             {
                 jobs = StoredFiles(records, t.Number, redo.Contains(t.Number));
@@ -70,9 +74,14 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
                 using (var pcm = new FileStream(pcmFile, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 1 << 16, FileOptions.DeleteOnClose))
                 {
                     badBlocks = ReadTrack(t, pcm, Report, ct);
+                    if (HasEmphasis(t))
+                    {
+                        correct = settings.CorrectEmphasis;
+                        note = ". " + (correct ? T("Höhen korrigiert (Pre-Emphasis)") : T("Mit angehobenen Höhen (Pre-Emphasis), nicht korrigiert"));
+                    }
                     Report(TrackState.Encoding, 0);
                     var print = new TrackPrint(toc.SectorsOf(t) * SamplesPerSector);
-                    crc = Encode(pcm, open, print, Report, ct);
+                    crc = Encode(pcm, open, print, correct ? new Deemphasis() : null, Report, ct);
                     prints[t.Number] = print;
                 }
                 foreach (var job in open)
@@ -81,7 +90,7 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
                     File.Move(job.TempPath, job.Path, settings.ExistingFiles == ExistingFiles.Overwrite || redo.Contains(t.Number));
                 }
                 Finish(badBlocks == 0 ? TrackState.Done : TrackState.Suspicious,
-                    badBlocks == 0 ? T($"Prüfsumme {crc}") : T($"{badBlocks} Stellen nicht sicher lesbar, Prüfsumme {crc}"));
+                    badBlocks == 0 ? T($"Prüfsumme {crc}") : T($"{badBlocks} Stellen nicht sicher lesbar, Prüfsumme {crc}"), note);
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or TagLib.CorruptFileException)
             {
@@ -96,10 +105,11 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
                 if (ct.IsCancellationRequested) foreach (var job in jobs) RemoveEmpty(Path.GetDirectoryName(job.Path)!, root);
             }
 
-            void Finish(TrackState state, string message)
+            void Finish(TrackState state, string message, string note = "")
             {
+                message += note;
                 Report(state, 1, message);
-                result.Tracks.Add(new(t.Number, state, jobs.Select(j => j.Path).Where(File.Exists).ToList(), message, crc));
+                result.Tracks.Add(new(t.Number, state, jobs.Select(j => j.Path).Where(File.Exists).ToList(), message, crc, 0, correct) { Note = note });
             }
         }
 
@@ -191,6 +201,14 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
     }
 
     // ---- Lesen ----
+
+    /// <summary>Die Daten neben der Musik gelten mehr als das Inhaltsverzeichnis, denn nach ihnen richten sich auch CD-Player.</summary>
+    private bool HasEmphasis(TocTrack t)
+    {
+        var sectors = toc.SectorsOf(t);
+        if (sectors < 60) return t.Emphasis;
+        return drive.ReadEmphasis(t.Offset + sectors / 2) ?? drive.ReadEmphasis(t.Offset + sectors / 4) ?? t.Emphasis;
+    }
 
     /// <summary>Schreibt den Titel in pcm und gibt die Zahl der unsicheren Blöcke zurück.</summary>
     private int ReadTrack(TocTrack t, Stream pcm, Action<TrackState, double, string> report, CancellationToken ct)
@@ -314,7 +332,7 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
 
     // ---- Schreiben ----
 
-    private string Encode(Stream pcm, List<Job> jobs, TrackPrint print, Action<TrackState, double, string> report, CancellationToken ct)
+    private string Encode(Stream pcm, List<Job> jobs, TrackPrint print, Deemphasis? correct, Action<TrackState, double, string> report, CancellationToken ct)
     {
         var encoders = new List<Encoder>();
         var crc = 0xFFFFFFFFu;
@@ -331,6 +349,8 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
                 ct.ThrowIfCancellationRequested();
                 crc = Crc32.Update(crc, buffer.AsSpan(0, n));
                 print.Add(buffer.AsSpan(0, n));
+                // Erst nach der Prüfsumme, sonst ließe sie sich mit niemandem vergleichen.
+                correct?.Apply(buffer.AsSpan(0, n));
                 foreach (var e in encoders) e.Write(buffer.AsSpan(0, n));
                 report(TrackState.Encoding, pcm.Position / (double)pcm.Length, "");
             }
@@ -364,7 +384,7 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
                     var lines = files.SelectMany(f =>
                     {
                         var i = album.Tracks.First(x => x.Number == f.Track);
-                        var seconds = (int)toc.LengthOf(toc.Tracks.First(x => x.Number == f.Track)).TotalSeconds;
+                        var seconds = (int)toc.LengthOf(toc.AllTracks.First(x => x.Number == f.Track)).TotalSeconds;
                         return new[] { $"#EXTINF:{seconds},{i.Artist} - {i.Title}", Path.GetFileName(f.File) };
                     });
                     File.WriteAllLines(Path.Combine(folder, $"{name}{(settings is { WriteFlac: true, WriteMp3: true } ? " (" + ext[1..].ToUpperInvariant() + ")" : "")}.m3u8"), lines.Prepend("#EXTM3U"));

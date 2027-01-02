@@ -141,6 +141,7 @@ public sealed partial class OnlineData
             Source = "Discogs", Match = match, Page = Str(r, "uri") is var uri && uri.StartsWith("https://www.discogs.com/") ? uri : $"https://www.discogs.com/release/{Number(r, "id")}",
         };
         if (album.Area == Area.Classical && composer != "") album.Composer = composer;
+        Areas.Current.Agree(album);
         var details = string.Join(", ", new[] { album.Year, Str(r, "country"), album.DiscCount > 1 ? T($"CD {album.DiscNumber} von {album.DiscCount}") : "", match == Match.LengthsFit ? T("Titellängen passen") : T("Titellängen weichen ab"), "Discogs" }.Where(x => x != ""));
         album.Description = $"{album.Artist} – {album.Title} ({details})";
         for (var i = 0; i < audio.Count; i++)

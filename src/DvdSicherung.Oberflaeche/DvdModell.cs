@@ -79,7 +79,7 @@ public sealed class DvdModell : Beobachtbar
     public bool HatErgebnisse => Ergebnisse.Count > 0;
     public bool Bereit => !Laeuft;
     public bool KannInstallieren => !_wirdInstalliert;
-    private const string InstallVorgabe = "ffmpeg herunterladen (39 MB)";
+    private static string InstallVorgabe => T("ffmpeg herunterladen (39 MB)");
     private string _installText = InstallVorgabe;
     public string InstallText { get => _installText; private set => Setze(ref _installText, value); }
     /// <summary>Solange das Hauptprogramm die Laufwerke selbst braucht, sieht die Überwachung nicht nach.</summary>
@@ -91,7 +91,7 @@ public sealed class DvdModell : Beobachtbar
     public bool Laeuft
     {
         get => _laeuft;
-        private set { if (Setze(ref _laeuft, value)) Melde(nameof(Bereit)); }
+        private set { if (Setze(ref _laeuft, value)) { Melde(nameof(Bereit)); Melde(nameof(LaufwerkFrei)); } }
     }
 
     /// <summary>Der Schalter auf der Startseite wirkt sofort und wird gleich gespeichert.</summary>
@@ -124,7 +124,67 @@ public sealed class DvdModell : Beobachtbar
         if (Pausiert()) Stoerung = PauseText;
         else Beauftrage(_eingelegt);
     }
-    private const string PauseText = "Das Laufwerk gehört gerade den CDs: Es wird eine gelesen, oder der Stapelbetrieb ist an.";
+    private static string PauseText => T("Das Laufwerk wird gerade für CDs gebraucht.");
+
+    // ---- Rückfragen ----
+
+    private TaskCompletionSource<Enum>? _antwort;
+    public Rueckfrage? Frage { get; private set; }
+    public string FrageText => Frage?.Text ?? "";
+    public bool HatFrage => Frage != null;
+    public IReadOnlyList<Wahl> Antworten => Frage == null ? [] : [.. Frage.Antworten.Select(a => EinstellungenModell.VorhandenWahl.Concat(EinstellungenModell.GesichertWahl).First(w => w.Wert.Equals(a)))];
+    /// <summary>Die Sicherung wartet auf eine Antwort.</summary>
+    public event Action? FrageGestellt;
+
+    public void Antworte(object wert) => _antwort?.TrySetResult((Enum)wert);
+
+    private Enum StelleFrage(Rueckfrage frage, CancellationToken abbruch)
+    {
+        var antwort = _antwort = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        void Zeigen(Rueckfrage? f) => Zeige(() =>
+        {
+            Frage = f;
+            foreach (var name in new[] { nameof(FrageText), nameof(HatFrage), nameof(Antworten) }) Melde(name);
+            if (f != null) FrageGestellt?.Invoke();
+        });
+        Zeigen(frage);
+        try { antwort.Task.Wait(abbruch); return antwort.Task.Result; }
+        finally { Zeigen(null); }
+    }
+
+    // ---- Auswerfen und neu einlesen ----
+
+    private bool _auswerfen, _neuLesen, _beschaeftigt;
+    public bool LaufwerkFrei => !Laeuft && !_beschaeftigt;
+
+    public void Auswerfen() => Laufwerksbefehl(ref _auswerfen);
+    public void NeuLesen() => Laufwerksbefehl(ref _neuLesen);
+
+    private void Laufwerksbefehl(ref bool befehl)
+    {
+        if (!LaufwerkFrei) return;
+        if (Pausiert()) { Stoerung = PauseText; return; }
+        lock (_sperre) befehl = true;
+        _beschaeftigt = true;
+        Melde(nameof(LaufwerkFrei));
+        _wecker.Set();
+    }
+
+    /// <summary>Im Hintergrundfaden, denn ein Laufwerk kann auf sich warten lassen.</summary>
+    private void FuehreAus(Waechter waechter)
+    {
+        bool auswerfen, neuLesen;
+        lock (_sperre) (auswerfen, neuLesen, _auswerfen, _neuLesen) = (_auswerfen, _neuLesen, false, false);
+        if (!auswerfen && !neuLesen) return;
+        try
+        {
+            if (neuLesen) { waechter.Vergessen(); _eingelegt = null; }
+            else if ((_eingelegt ?? _laufwerke(_einstellungen).FirstOrDefault()) is { } laufwerk) laufwerk.Auswerfen();
+            else Zeige(() => Stoerung = T("Kein DVD-Laufwerk gefunden"));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or SicherungsFehler) { Zeige(() => Stoerung = T($"Auswerfen hat nicht geklappt: {e.Message}")); }
+        finally { Zeige(() => { _beschaeftigt = false; Melde(nameof(LaufwerkFrei)); }); }
+    }
 
     public void IsoSichern(string pfad) => Beauftrage(new SimuliertesLaufwerk(pfad));
     public void MeldeProblem(string text) { if (text != "") Stoerung = text; }
@@ -212,6 +272,7 @@ public sealed class DvdModell : Beobachtbar
             try
             {
                 if (auftrag != null) Sichere(auftrag);
+                FuehreAus(waechter);
                 if (Pausiert())
                 {
                     if (_eingelegt == null && war != PauseText)
@@ -276,7 +337,7 @@ public sealed class DvdModell : Beobachtbar
         }
         Ueberschrift = a.Bezeichnung;
         Untertitel = T($"{(a.IstVideo ? T("Film-DVD") : T("Daten-DVD"))} in {laufwerk.Name}, {Groesse(a.Groesse)}")
-            + (a.Geschuetzt ? T(". Kopiergeschützt, wird nicht gesichert.") : a.IstVideo ? "" : T($", {a.Dateien} Dateien"));
+            + (a.Geschuetzt ? ". " + Kopierschutz.Meldung : a.IstVideo ? "" : T($", {a.Dateien} Dateien"));
         KannSichern = !a.Geschuetzt;
         DvdErkannt?.Invoke();
         // Die Mindestlänge gilt nur für Filmdateien. Sind alle Titel kürzer, wird der längste gesichert.
@@ -296,7 +357,7 @@ public sealed class DvdModell : Beobachtbar
         Zeige(() => { Laeuft = true; Prozent = 0; Schritt = T("Vorbereiten"); Restzeit = ""; });
         try
         {
-            var ergebnis = new Sicherer(_einstellungen, new Melder(this)).Sichern(laufwerk, abbruch.Token);
+            var ergebnis = new Sicherer(_einstellungen, new Melder(this)) { Fragen = StelleFrage }.Sichern(laufwerk, abbruch.Token);
             Zeige(() => Eintragen(laufwerk, ergebnis));
             string[] zeilen = [$"{laufwerk.Name}: {ergebnis.Status}: {ergebnis.Meldung}", .. ergebnis.Hinweise.Select(h => T("  Hinweis: ") + h), .. ergebnis.Pfade.Select(p => "  " + p)];
             if (Protokoll.Schreiben(_einstellungen, zeilen) is { } fehler) Zeige(() => Stoerung = fehler);

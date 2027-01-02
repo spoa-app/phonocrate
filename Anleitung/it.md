@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.53.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -42,8 +42,12 @@ La demo salva file veri nella cartella dei CD estratti e usa dati inventati.
 - **Introvabile:** scrivi i titoli a mano e fai clic su **Salva**. Se MusicBrainz non conosce ancora il CD, compare **Aggiungi a MusicBrainz**: si apre il browser con i dati già compilati, li controlli e li invii lì tu con un account gratuito. Solo CD originali acquistati, niente CD masterizzati né copie, e solo dati dalla copertina o dal CD. Guarda prima se l'album c'è già.
 - **Errori di lettura:** il CD resta nell'unità e la traccia interessata è segnata nell'elenco delle tracce e nel registro. L'album compare poi nell'elenco **Da completare**. Se l'unità si blocca su una traccia per cinque minuti in tutto, si passa alla successiva. **Espelli** funziona anche durante la lettura e la annulla.
 - **Protezione anticopia:** dal 2000 ci sono stati CD con un indice volutamente sbagliato. Il programma li segnala e non li legge.
+- **Tracce nascoste:** Alcuni CD hanno prima della prima canzone della musica che nessun lettore mostra. Il programma la cerca e la salva come traccia 0. Non tutte le unità riescono a leggere quel punto. Se deselezioni la traccia, poi non risulta mancante.
+- **Vecchi CD con pre-enfasi:** Alcuni CD, soprattutto degli anni ottanta, hanno gli alti esaltati, che solo i lettori CD riabbassano. Il programma lo riconosce e lo corregge al salvataggio. Il confronto avviene prima, con i dati invariati.
 
 In Impostazioni, Unità, puoi disattivare il salvataggio automatico. Lì puoi anche scegliere di salvare senza domande i CD sconosciuti, per aggiungere i tag più tardi.
+
+Quando inserisci un disco, la finestra principale passa alla scheda **CD** o **DVD**, purché nell'altra non ci sia nulla in corso o non salvato. Questo e gli ultimi due punti si disattivano sempre in Impostazioni, Unità.
 
 ## Molti CD di seguito: modalità in serie
 
@@ -116,7 +120,7 @@ Un brano presente in un album e in un best of non conta come doppione. Per veder
 
 ## Musica classica, colonne sonore e audiolibri
 
-Il programma divide gli album nei settori **Musica**, **Classica**, **Colonne sonore**, **Audiolibri**, **Suoni della natura** e **Suoni ed effetti**. Si basa sul genere, per i CD anche su MusicBrainz, e considera audiolibri i file M4B. Tutto resta in una sola raccolta, dove puoi mostrare un singolo settore. Se il programma sbaglia, cambia il **Settore** nella finestra principale o in **Modifica**, anche per più album insieme. Se scegli tu il settore, il programma inserisce anche il genere corrispondente, per esempio «Audiolibro». Va al primo posto, i generi esistenti restano dopo, separati da un punto e virgola, e le voci senza significato come «misc» vengono tolte. Se cambi di nuovo settore, sparisce. In Impostazioni, **Settori**, scegli per ogni settore quale genere inserire e se inserirlo.
+Il programma divide gli album nei settori **Musica**, **Classica**, **Colonne sonore**, **Audiolibri**, **Suoni della natura** e **Suoni ed effetti**. Si basa sul genere, per i CD anche su MusicBrainz, e considera audiolibri i file M4B. Tutto resta in una sola raccolta, dove puoi mostrare un singolo settore. Se il programma sbaglia, cambia il **Settore** nella finestra principale o in **Modifica**, anche per più album insieme. Se scegli tu il settore, il programma inserisce anche il genere corrispondente, per esempio «Audiolibro». Va al primo posto, i generi esistenti restano dopo, separati da un punto e virgola, e le voci senza significato come «misc» vengono tolte. Se cambi di nuovo settore, sparisce. In Impostazioni, **Settori**, scegli per ogni settore quale genere inserire e se inserirlo. Se il programma riconosce da sé il settore e il genere della fonte non corrisponde, quello adatto viene messo davanti: per una colonna sonora «Classical» diventa «Colonne sonore; Classical».
 
 **Settori tuoi:** in Impostazioni, **Settori**, ne crei di tuoi, per esempio per le canzoni per bambini. Puoi rinominare, ordinare e disattivare tutti i settori tranne Musica, e rimuovere i tuoi. Con le **Parole chiave** il programma classifica da solo: contano nel genere e come parole intere nel titolo dell'album. Un genere conosciuto viene prima del titolo, quindi una colonna sonora di «Star Trek» resta tra le colonne sonore. Ciò che imposti a mano resta sempre. Se rimuovi un settore, il programma chiede in quale altro mettere i suoi album. I file restano dove sono.
 
@@ -127,6 +131,8 @@ Il programma divide gli album nei settori **Musica**, **Classica**, **Colonne so
 ## Modificare tag e copertine
 
 Seleziona un album nella **Raccolta**, o più di uno con Ctrl e Maiusc, e fai clic su **Modifica**. Funziona anche con singole tracce, se in alto passi a **Singole tracce**.
+
+**Riconosci dal suono:** se i titoli mancano o sono sbagliati, fai clic su **Riconosci dal suono** nella finestra **Modifica**. Il programma ascolta i primi due minuti di ogni titolo e interroga il servizio AcoustID. Vedi tutte le proposte, quelle sicure sono già spuntate, e scegli che cosa applicare. Se più titoli si trovano insieme in un album, propone anche l’album. Come sempre si salva solo dopo l’anteprima. AcoustID richiede a ogni utente una chiave propria gratuita, il programma la chiede la prima volta. Il servizio di solito non conosce la musica registrata da te.
 
 **Annulla modifica:** Dopo una modifica compare in basso il pulsante **Annulla modifica**. Ripristina tag, nomi dei file, cartelle e copertine di tutti gli album di quella modifica, anche se erano molti. Vale per l’ultima modifica e finché il programma è aperto.
 
@@ -150,6 +156,7 @@ Nella **Raccolta** seleziona album o tracce e fai clic su **Riproduci**. Va bene
 - **Dissolvenza:** imposta fino a 12 secondi nella coda. Se è disattivata, le tracce si susseguono senza pausa, come serve per gli album dal vivo e la musica classica.
 - **Visualizzazione della musica:** sopra la barra nella raccolta, con due lancette come su una piastra a cassette, con barre per altezza dei suoni o come forma d'onda. Verde è normale, arancione forte, rosso vicino al limite. Un clic sul titolo la comprime.
 - **Equalizzatore:** anch'esso sopra la barra, all'inizio compresso e disattivato. Dieci cursori da 31 Hz a 16 kHz, modelli pronti come **Aumenta i bassi** o **Classica** e i tuoi. Un doppio clic riporta un cursore a zero. Con **In base al settore** il modello cambia da solo, per esempio per gli audiolibri. Cambia solo ciò che senti, mai i file, e abbassa il volume perché nulla distorca. Nell’equalizzatore scegli 5, 10, 15 o 31 bande e, se vuoi, inserisci le tue in **Frequenze**.
+- **Di lato invece che in basso:** In Impostazioni, **Vista**, metti l'indicatore e l'equalizzatore a sinistra o a destra, ciascuno per conto suo. Se la finestra è troppo stretta, restano in basso.
 - **Fare spazio:** Un clic sull’intestazione comprime interpreti, album, copertina o brani in una striscia sottile, il clic successivo li ripristina. **Compatto** lascia solo album e brani, **Mostra tutto** ripristina tutto.
 - **Vedere meno:** Nelle impostazioni, in **Visualizza**, togli la spunta a tutto ciò che non ti serve nelle finestre oppure fai clic su **Solo l’indispensabile**. Le funzioni restano, sparisce solo la visualizzazione. Avvisi ed errori li vedi sempre.
 - **Che cosa viene dopo:** nella raccolta e nella coda la traccia in corso è verde e porta un ▶. La successiva è giallo chiaro (+1), quella dopo giallo più scuro (+2), la terza arancione chiaro (+3). Anche l'Auto-DJ stabilisce in anticipo le tre successive, appena ne conosce il tempo. Se sposti qualcosa, l'ordine cambia subito.
@@ -184,7 +191,9 @@ Se le cartelle sono diverse, nella finestra **Raccolta** compare un pulsante per
 
 La scheda **DVD** trasforma i DVD video in file MP4 e i DVD di dati in file ISO. Quando inserisci un DVD, il programma passa a quella scheda e comincia, se «I nuovi DVD vengono salvati subito» è attivo. Cartella di destinazione, formati e qualità si trovano lì, in **Impostazioni**.
 
-- Il programma riconosce i DVD protetti dalla copia e lo segnala. Non li salva.
+- Il programma riconosce i DVD protetti dalla copia e li segnala. Non li salva, nemmeno come ISO o cartella, perché dovrebbe aggirare la protezione.
+- **Leggi DVD** fa ripartire il DVD inserito, **Espelli** apre il cassetto.
+- Se la cartella esiste già o il DVD è già salvato, decide l'impostazione. Con **Chiedi** il programma attende la tua risposta. Alle impostazioni DVD arrivi anche con l'ingranaggio.
 - Finché viene letto un CD o la modalità in serie è attiva, il riconoscimento dei DVD è sospeso. Al contrario, i CD aspettano mentre si salva un DVD.
 - Per MP4 serve ffmpeg, vedi sotto.
 
@@ -323,6 +332,8 @@ Con **Riscrivi i tag** scegli una cartella di album. Il programma cerca di nuovo
 
 Tutte le impostazioni si trovano nella finestra **Impostazioni**. Vengono salvate in `%APPDATA%\PhonoCrate\einstellungen.json`. Se accanto all'EXE c'è un `einstellungen.json`, vale quello. Un clic sul punto interrogativo accanto a un'impostazione la spiega in breve.
 
+**In Esplora file:** Un clic destro su una cartella o su file musicali mostra il menu **PhonoCrate** con **Riproduci**, **Modifica**, **Aggiungi alla raccolta** e **Crea MP3**. In Windows 11 si trova sotto «Mostra altre opzioni». Si disattiva nelle impostazioni e sparisce con la disinstallazione.
+
 Segnaposto per cartelle e nomi dei file:
 
 | Segnaposto | Significato |
@@ -348,6 +359,7 @@ I DVD bonus non contano. Se nei dati manca il numero del CD, scrivilo nella fine
 - MusicBrainz per i dati dei titoli, Cover Art Archive per le copertine: attivi, gratuiti, senza registrazione. Wikidata solo quando controlli una grafia.
 - GnuDB, il successore di freedb: viene consultato quando MusicBrainz non è sicuro. Il servizio richiede un indirizzo e-mail. Scrivilo in Impostazioni, Dati dei titoli, altrimenti viene saltato.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID: solo se fai clic su «Riconosci dal suono», con una tua chiave gratuita.
 - Database CUETools per confrontare i checksum: attivo, senza registrazione. Viene trasmesso solo l'indice del CD.
 
 Quali dati vengono trasmessi è spiegato nella cartella `Datenschutz` (`it.md`).

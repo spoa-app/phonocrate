@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.53.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -42,8 +42,12 @@ The demo saves real files in the folder for ripped CDs and uses invented track d
 - **Not found anywhere:** Enter the titles by hand and click **Save**. If MusicBrainz does not know the CD yet, **Add to MusicBrainz** appears: your browser opens with the details filled in, you check them and submit them there yourself with a free account. Please only original CDs you bought, no home-burned ones, no copies, and only details from the cover or the CD. First check whether the album is already there.
 - **Read errors:** The CD stays in the drive, and the affected track is marked in the track list and in the log. The album then appears in the **To complete** list. If the drive is stuck on a track for five minutes in total, reading goes on with the next one. **Eject** also works while reading and cancels it.
 - **Copy protection:** From the year 2000 there were CDs with a deliberately wrong table of contents. The program reports them and does not read them.
+- **Hidden tracks:** Some CDs have music before the first song that no player shows. The program looks for it and saves it as track 0. Not every drive can read this part. If you deselect the track, it does not count as missing later.
+- **Old CDs with pre-emphasis:** Some CDs, mostly from the eighties, have boosted treble that only CD players lower again. The program detects this and corrects it when saving. The comparison uses the unchanged data before that.
 
 Under Settings, Drive, you can turn off automatic saving. There you can also choose to save unknown CDs without asking, so that you can tag them later.
+
+When you insert a disc, the main window switches to the **CD** or **DVD** tab, as long as nothing is running or unsaved in the other one. You can turn this and the last two points off under Settings, Drive, as well.
 
 ## Many CDs in a row: batch mode
 
@@ -116,7 +120,7 @@ A song that is on an album and on a best-of does not count as a duplicate. To se
 
 ## Classical music, film music and audiobooks
 
-The program sorts albums into the areas **Music**, **Classical**, **Film music**, **Audiobooks**, **Nature sounds** and **Sounds & effects**. It goes by the genre, for CDs also by MusicBrainz, and counts M4B files as audiobooks. Everything stays in one collection, where you can show a single area. If the program gets it wrong, change the **Area** in the main window or under **Edit**, also for several albums at once. If you choose the area yourself, the program also fills in the matching genre, for example “Audiobook”. It then comes first, existing genres stay behind it, separated by a semicolon, and meaningless entries such as “misc” are dropped. If you change the area again, it disappears again. Under Settings, **Areas**, you choose for each area which genre that is and whether it is filled in.
+The program sorts albums into the areas **Music**, **Classical**, **Film music**, **Audiobooks**, **Nature sounds** and **Sounds & effects**. It goes by the genre, for CDs also by MusicBrainz, and counts M4B files as audiobooks. Everything stays in one collection, where you can show a single area. If the program gets it wrong, change the **Area** in the main window or under **Edit**, also for several albums at once. If you choose the area yourself, the program also fills in the matching genre, for example “Audiobook”. It then comes first, existing genres stay behind it, separated by a semicolon, and meaningless entries such as “misc” are dropped. If you change the area again, it disappears again. Under Settings, **Areas**, you choose for each area which genre that is and whether it is filled in. If the program detects the area by itself and the genre from the source does not match it, the matching one goes first: for a soundtrack, “Classical” becomes “Film music; Classical”.
 
 **Your own areas:** Under Settings, **Areas**, you create your own, for example for children's songs. You can rename, reorder and turn off every area except Music, and remove your own ones. With **Keywords** the program sorts albums by itself: they count in the genre and as whole words in the album title. A known genre takes precedence over the title, so a “Star Trek” soundtrack stays film music. What you set by hand always stays. If you remove an area, the program asks which other area its albums should go to. The files stay where they are.
 
@@ -127,6 +131,8 @@ The program sorts albums into the areas **Music**, **Classical**, **Film music**
 ## Editing tags and covers
 
 Select an album in the **Collection**, or several with Ctrl and Shift, and click **Edit**. This also works with single tracks if you switch to **Single tracks** at the top.
+
+**Recognize by sound:** If track titles are missing or wrong, click **Recognize by sound** in the **Edit** window. The program listens to the first two minutes of each track and asks the AcoustID service. You see all suggestions, reliable ones are already ticked, and choose what to apply. If several tracks appear together on one album, it suggests the album too. As always, nothing is saved until after the preview. AcoustID requires every user to have their own free key, and the program asks for it the first time. The service usually does not know music you recorded yourself.
 
 **Undo:** After a change, the **Undo** button appears at the bottom. It restores tags, file names, folders and covers of all albums in that change, even if there were many. This works for the last change and while the program is open.
 
@@ -150,6 +156,7 @@ In the **Collection**, select albums or tracks and click **Play**. A double clic
 - **Crossfade:** Set up to 12 seconds in the queue. When it is off, tracks follow without a gap, which is right for live albums and classical music.
 - **Music display:** Above the bar in the collection, as two needles like on a tape deck, as bars across the pitches or as a waveform. Green is normal, orange loud, red close to the limit. A click on the heading collapses it.
 - **Equalizer:** Also above the bar, collapsed and off at first. Ten sliders from 31 Hz to 16 kHz, ready-made presets such as **Boost bass** or **Classical**, and your own. Double-click a slider to set it to zero. With **Match the area** the preset changes by itself, for example for audiobooks. It only changes what you hear, never the files, and turns the volume down so that nothing clips. In the equalizer you choose 5, 10, 15 or 31 bands and can enter your own under **Frequencies**.
+- **At the side instead of the bottom:** Under Settings, **View**, you place the display and the equalizer on the left or right, each on its own. If the window is too narrow, they stay at the bottom.
 - **Make room:** A click on the heading collapses artists, albums, cover or tracks into a narrow strip, the next click brings them back. **Compact** leaves only albums and tracks, **Show everything** brings everything back.
 - **See less:** In the settings under **View**, untick everything you do not need on the windows, or click **Only the essentials**. The functions stay, only the display disappears. You always see warnings and errors.
 - **What comes next:** In the collection and in the queue, the current track is green and carries a ▶. The next one is light yellow (+1), the one after that darker yellow (+2), the third light orange (+3). Auto-DJ also picks the next three in advance as soon as it knows their tempo. If you move something, the order changes at once.
@@ -184,7 +191,9 @@ If the folders differ, a button to **add ripped CDs** appears in the **Collectio
 
 The **DVD** tab turns film DVDs into MP4 files and data DVDs into ISO files. When you insert a DVD, the program switches there and starts if “New DVDs are backed up immediately” is turned on. Target folder, formats and quality are under **Settings** there.
 
-- The program detects copy-protected DVDs and reports them. It does not back them up.
+- The program detects copy-protected DVDs and reports them. It does not back them up, not even as an ISO or folder, because it would have to bypass the copy protection.
+- **Read DVD** starts the inserted DVD again, **Eject** opens the tray.
+- If the folder already exists or the DVD is already backed up, the setting decides. With **Ask** the program waits for your answer. You also reach the DVD settings through the gear icon.
 - While a CD is being read or batch mode is on, DVD detection pauses. The other way round, CDs pause while a DVD is being backed up.
 - MP4 needs ffmpeg, see below.
 
@@ -323,6 +332,8 @@ With **Retag** you choose an album folder. The program searches again, also by a
 
 All settings are in the **Settings** window. They are saved in `%APPDATA%\PhonoCrate\einstellungen.json`. If there is an `einstellungen.json` next to the EXE, that one is used instead. Click the question mark next to a setting for a short explanation.
 
+**In Explorer:** A right-click on a folder or music files shows the **PhonoCrate** menu with **Play**, **Edit**, **Add to the collection** and **Create MP3**. In Windows 11 it is under “Show more options”. You can turn it off in the settings, and uninstalling removes it.
+
 Placeholders for folders and file names:
 
 | Placeholder | Meaning |
@@ -348,6 +359,7 @@ Bonus DVDs are not counted. If the CD number is missing in the track data, enter
 - MusicBrainz for track data, Cover Art Archive for covers: turned on, free, no account needed. Wikidata only when you look up a spelling.
 - GnuDB, the successor to freedb: asked when MusicBrainz is not certain. The service requires an e-mail address. Enter it under Settings, Track data, otherwise it is skipped.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID: only when you click “Recognize by sound”, with your own free key.
 - CUETools database for comparing checksums: turned on, no account needed. Only the table of contents of the CD is sent.
 
 The `Datenschutz` folder explains which data is sent (privacy policy, `en.md`).

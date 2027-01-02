@@ -13,6 +13,9 @@ public sealed class Waechter(Func<IEnumerable<ILaufwerk>> laufwerke, Action<ILau
         return WindowsLaufwerk.Auswahl(e.Laufwerke);
     }
 
+    /// <summary>Meldet auch die schon eingelegte Disc noch einmal.</summary>
+    public void Vergessen() => _bekannt.Clear();
+
     public void Laufen(TimeSpan abstand, CancellationToken abbruch)
     {
         while (!abbruch.IsCancellationRequested)

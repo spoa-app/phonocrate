@@ -132,7 +132,7 @@ public sealed class CollectionDatabase : IDisposable
                     ("$d", i.Record.Approximate ? "" : i.Record.MusicBrainzDiscId), ("$am", i.Record.SavedAt.ToString("s")), ("$f", string.Join(' ', i.Formats.Order())),
                     ("$v", string.Join(' ', i.CompleteFormats.Order())), ("$daten", i.Record.ToJson()), ("$c", i.HasCover), ("$q", i.Qualities == null ? null : JsonSerializer.Serialize(i.Qualities)))) c.ExecuteNonQuery();
                 var toc = i.Record.Toc;
-                foreach (var t in toc.AudioTracks.DistinctBy(t => t.Number))
+                foreach (var t in toc.AllAudio.DistinctBy(t => t.Number))
                 {
                     var info = a.Tracks.FirstOrDefault(x => x.Number == t.Number);
                     var artist = info?.Artist is { Length: > 0 } own ? own : a.Artist;

@@ -8,7 +8,7 @@ using PhonoCrate.Core;
 
 namespace PhonoCrate.App;
 
-/// <summary>Zwei einklappbare Zeilen über der Abspielleiste: die Anzeige zur Musik und der Equalizer.</summary>
+/// <summary>Die Anzeige zur Musik und der Equalizer, beide einklappbar. Sie stehen über der Abspielleiste oder am linken oder rechten Rand des Fensters.</summary>
 public sealed class SoundPanel : UserControl
 {
     private const string Closed = "M8,4 L16,12 L8,20 Z", Opened = "M4,8 L20,8 L12,16 Z";
@@ -28,6 +28,13 @@ public sealed class SoundPanel : UserControl
     private readonly ComboBox _count = new() { ItemsSource = EqualizerSettings.Layouts.Select(l => T($"Bänder: {l.Length}")).ToArray(), MinWidth = 120 };
     private readonly Button _pitches = new() { Content = T("Frequenzen") };
     private readonly StackPanel _meterRow, _equalizerRow;
+    private readonly StackPanel _below = new() { Spacing = 4, Margin = new(16, 6) };
+    private readonly Panel _shared = new();
+    private readonly Edge _leftEdge, _rightEdge;
+    public Control LeftEdge => _leftEdge;
+    public Control RightEdge => _rightEdge;
+    private (SoundPlace Meter, SoundPlace Equalizer) _places;
+    private bool _placed, _upright;
     private Action _turns = () => { };
     private readonly List<(Slider Bar, TextBlock Value)> _bands = [];
     private double[] _centers = [];
@@ -81,15 +88,119 @@ public sealed class SoundPanel : UserControl
         _same.HorizontalAlignment = HorizontalAlignment.Right;
         _same.VerticalAlignment = VerticalAlignment.Top;
         // Auf niedrigen Fenstern lässt sich dieser Teil rollen, damit die Alben Platz behalten.
-        var scroll = new ScrollViewer { Content = new StackPanel { Spacing = 4, Margin = new(16, 6), Children = { _meterRow, new Panel { Children = { _equalizerRow, _same } } } } };
+        var scroll = new ScrollViewer { Content = _below };
+        (_leftEdge, _rightEdge) = (new(false), new(true));
         var border = new Border { BorderThickness = new(0, 1, 0, 0), Child = scroll };
         border.Bind(Border.BackgroundProperty, border.GetResourceObservable("SystemControlBackgroundChromeMediumLowBrush"));
         border.Bind(Border.BorderBrushProperty, border.GetResourceObservable("SystemControlForegroundBaseMediumLowBrush"));
         Content = border;
+        Put(SoundPlace.Below, SoundPlace.Below);
         AttachedToVisualTree += (_, _) => { _model.PlayerChanged += Show; Show(); };
         DetachedFromVisualTree += (_, _) => _model.PlayerChanged -= Show;
         Show();
     }
+
+    /// <summary>Stellt beide dorthin, wo sie laut Einstellungen hingehören. Bleibt für die Alben zu wenig Platz, stehen sie doch unten.</summary>
+    /// <param name="room">So breit dürfen die Ränder zusammen sein.</param>
+    public void Arrange(double room)
+    {
+        var s = _model.Settings;
+        var meter = s.Shows("player.meter") ? s.MeterPlace : SoundPlace.Below;
+        var equalizer = s.Shows("player.equalizer") ? s.EqualizerPlace : SoundPlace.Below;
+        double Needed()
+        {
+            double Of(SoundPlace place) => meter != place && equalizer != place ? 0 : meter == place && _model.MeterOpen || equalizer == place && _model.EqualizerOpen ? Edge.Wide : Region.Strip;
+            return Of(SoundPlace.Left) + Of(SoundPlace.Right);
+        }
+        if (Needed() > room && meter != equalizer) equalizer = SoundPlace.Below;
+        if (Needed() > room) (meter, equalizer) = (SoundPlace.Below, SoundPlace.Below);
+        if (!_placed || _places != (meter, equalizer)) Put(meter, equalizer);
+        _leftEdge.Show();
+        _rightEdge.Show();
+    }
+
+    private void Put(SoundPlace meter, SoundPlace equalizer)
+    {
+        (_placed, _places) = (true, (meter, equalizer));
+        foreach (var box in new Panel[] { _below, _shared, _leftEdge.Rows, _rightEdge.Rows }) box.Children.Clear();
+        _leftEdge.Strips.Clear();
+        _rightEdge.Strips.Clear();
+        void Add(SoundPlace place, StackPanel row, string title, Func<bool> opened, Action open)
+        {
+            var edge = place == SoundPlace.Left ? _leftEdge : _rightEdge;
+            edge.Rows.Children.Add(row);
+            edge.Strips.Add((title, opened, () => { open(); Show(); }));
+        }
+        // Am Rand steht die Auswahl unter der Überschrift, sonst reicht die Breite nicht.
+        foreach (var (side, place) in new (Control, SoundPlace)[] { (_kind, meter), (_state, equalizer) })
+        {
+            Grid.SetRow(side, place == SoundPlace.Below ? 0 : 1);
+            Grid.SetColumn(side, place == SoundPlace.Below ? 1 : 0);
+            Grid.SetColumnSpan(side, place == SoundPlace.Below ? 1 : 2);
+        }
+        if (meter == SoundPlace.Below) _below.Children.Add(_meterRow);
+        else Add(meter, _meterRow, T("Anzeige zur Musik"), () => _model.MeterOpen, () => _model.MeterOpen = true);
+        if (equalizer == SoundPlace.Below) _shared.Children.Add(_equalizerRow);
+        else Add(equalizer, _equalizerRow, T("Equalizer"), () => _model.EqualizerOpen, () => _model.EqualizerOpen = true);
+        // Das Häkchen steht neben dem Equalizer, und ohne etwas anderes unten geht es mit ihm an den Rand.
+        var alone = meter != SoundPlace.Below && equalizer != SoundPlace.Below;
+        _same.HorizontalAlignment = alone ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        if (alone) (equalizer == SoundPlace.Left ? _leftEdge : _rightEdge).Rows.Children.Add(_same);
+        else
+        {
+            _shared.Children.Add(_same);
+            _below.Children.Add(_shared);
+        }
+        if (_upright == (equalizer != SoundPlace.Below)) return;
+        _upright = !_upright;
+        _centers = [];
+        Show();
+    }
+
+    /// <summary>Ein Rand des Fensters. Ist dort alles eingeklappt, bleibt ein schmaler Streifen zum Anklicken.</summary>
+    private sealed class Edge : Border
+    {
+        public static double Wide => 290 * Math.Min(1.5, Look.TextScale);
+        public readonly StackPanel Rows = new() { Spacing = 10, Margin = new(12, 10) };
+        public readonly List<(string Title, Func<bool> Opened, Action Open)> Strips = [];
+        private readonly ScrollViewer _scroll;
+        private readonly Grid _strip = new();
+
+        public Edge(bool right)
+        {
+            _scroll = new() { Content = Rows };
+            Child = new Panel { Children = { _scroll, _strip } };
+            BorderThickness = right ? new(1, 0, 0, 0) : new(0, 0, 1, 0);
+            Bind(BackgroundProperty, this.GetResourceObservable("SystemControlBackgroundChromeMediumLowBrush"));
+            Bind(BorderBrushProperty, this.GetResourceObservable("SystemControlForegroundBaseMediumLowBrush"));
+            IsVisible = false;
+        }
+
+        public void Show()
+        {
+            IsVisible = Strips.Count > 0;
+            var open = Strips.Any(s => s.Opened());
+            (_scroll.IsVisible, _strip.IsVisible, Width) = (open, !open, open ? Wide : Region.Strip);
+            var names = string.Join('\n', Strips.Select(s => s.Title));
+            if (Equals(_strip.Tag, names)) return;
+            _strip.Tag = names;
+            _strip.Children.Clear();
+            _strip.RowDefinitions = new(string.Join(',', Strips.Select(_ => "*")));
+            foreach (var (s, i) in Strips.Select((s, i) => (s, i)))
+            {
+                var text = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { new PathIcon { Width = 12, Height = 12, Data = Geometry.Parse("M4,16 L20,16 L12,8 Z") }, new TextBlock { Text = s.Title, FontWeight = FontWeight.SemiBold } } };
+                var button = new Button { Content = new LayoutTransformControl { LayoutTransform = new RotateTransform(90), Child = text }, MinWidth = 0, Padding = new(3, 8), Background = Brushes.Transparent, HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Top };
+                Zugang.Benenne(button, $"{s.Title}: {T("Ausklappen")}");
+                ToolTip.SetTip(button, $"{s.Title}: {T("Ausklappen")}");
+                button.Click += (_, _) => s.Open();
+                Grid.SetRow(button, i);
+                _strip.Children.Add(button);
+            }
+        }
+    }
+
+    /// <summary>Etwas ist auf- oder zugeklappt, die Ränder brauchen vielleicht mehr oder weniger Platz.</summary>
+    public event Action? Turned;
 
     private StackPanel Row(string title, Control side, Control body, Func<bool> opened, Action<bool> keep)
     {
@@ -107,11 +218,12 @@ public sealed class SoundPanel : UserControl
             ToolTip.SetTip(head, what);
             Zugang.Benenne(head, $"{title}: {what}");
             if (side == _kind) _kind.IsVisible = body.IsVisible;
+            Turned?.Invoke();
         }
         Turn();
         _turns += Turn;
         head.Click += (_, _) => { keep(!opened()); Show(); };
-        return new() { Spacing = 6, Children = { new Grid { ColumnDefinitions = new("Auto,*,Auto"), ColumnSpacing = 12, Children = { head, side } }, body } };
+        return new() { Spacing = 6, Children = { new Grid { ColumnDefinitions = new("Auto,*"), RowDefinitions = new("Auto,Auto"), ColumnSpacing = 12, Children = { head, side } }, body } };
     }
 
     private void Change(Func<EqualizerSettings, EqualizerSettings> how)
@@ -127,7 +239,7 @@ public sealed class SoundPanel : UserControl
         var (tone, settings) = (_player.Tone, _model.Settings);
         _turns();
         (_meterRow.IsVisible, _equalizerRow.IsVisible, _same.IsVisible) = (settings.Shows("player.meter"), settings.Shows("player.equalizer"), settings.Shows("player.same"));
-        IsVisible = _meterRow.IsVisible || _equalizerRow.IsVisible || _same.IsVisible;
+        IsVisible = _below.Children.Any(c => c == _shared ? _shared.Children.Any(x => x.IsVisible) : c.IsVisible);
         _count.SelectedIndex = Array.FindIndex(EqualizerSettings.Layouts, l => l.Length == tone.Centers.Length);
         _same.IsChecked = _player.SameLoudness;
         _on.IsChecked = tone.On;
@@ -182,21 +294,32 @@ public sealed class SoundPanel : UserControl
         _centers = centers;
         _bands.Clear();
         _sliders.Children.Clear();
-        _sliders.ColumnDefinitions = new(string.Join(',', centers.Select(_ => "*")));
-        _sliders.RowDefinitions = new("Auto,110,Auto");
+        var each = string.Join(',', centers.Select(_ => _upright ? "Auto" : "*"));
+        // Am Rand liegen die Regler untereinander, tiefe Töne oben.
+        _sliders.ColumnDefinitions = new(_upright ? "Auto,*,Auto" : each);
+        _sliders.RowDefinitions = new(_upright ? each : "Auto,110,Auto");
+        _sliders.ColumnSpacing = _upright ? 8 : 0;
         for (var i = 0; i < centers.Length; i++)
         {
             var band = i;
-            var bar = new Slider { Orientation = Orientation.Vertical, Minimum = -EqualizerSettings.Most, Maximum = EqualizerSettings.Most, SmallChange = 0.5, LargeChange = 3, TickFrequency = 0.5, IsSnapToTickEnabled = true, HorizontalAlignment = HorizontalAlignment.Center };
+            var bar = new Slider { Orientation = _upright ? Orientation.Horizontal : Orientation.Vertical, Minimum = -EqualizerSettings.Most, Maximum = EqualizerSettings.Most, SmallChange = 0.5, LargeChange = 3, TickFrequency = 0.5, IsSnapToTickEnabled = true, HorizontalAlignment = _upright ? HorizontalAlignment.Stretch : HorizontalAlignment.Center };
             var value = new TextBlock { HorizontalAlignment = HorizontalAlignment.Center, FontSize = 12 };
-            var pitch = new TextBlock { Text = centers.Length <= 10 ? MeterView.Hertz(centers[i]) : MeterView.Pitch(centers[i]), HorizontalAlignment = HorizontalAlignment.Center, FontSize = 12 };
+            var pitch = new TextBlock { Text = _upright || centers.Length <= 10 ? MeterView.Hertz(centers[i]) : MeterView.Pitch(centers[i]), HorizontalAlignment = HorizontalAlignment.Center, FontSize = 12 };
             Zugang.Benenne(bar, MeterView.Hertz(centers[i]));
             bar.ValueChanged += (_, _) => Change(t => t with { Preset = "", Bands = [.. t.Bands.Select((b, n) => n == band ? Math.Round(bar.Value, 1) : b)] });
             // Doppelklick stellt das Band auf null.
             bar.DoubleTapped += (_, _) => bar.Value = 0;
-            Grid.SetRow(bar, 1);
-            Grid.SetRow(pitch, 2);
-            foreach (var c in new Control[] { value, bar, pitch }) { Grid.SetColumn(c, i); _sliders.Children.Add(c); }
+            if (_upright)
+            {
+                (value.MinWidth, value.TextAlignment) = (32, TextAlignment.Right);
+                (value.VerticalAlignment, pitch.VerticalAlignment, pitch.HorizontalAlignment) = (VerticalAlignment.Center, VerticalAlignment.Center, HorizontalAlignment.Right);
+            }
+            foreach (var (c, n) in new (Control, int)[] { (_upright ? pitch : value, 0), (bar, 1), (_upright ? value : pitch, 2) })
+            {
+                Grid.SetRow(c, _upright ? i : n);
+                Grid.SetColumn(c, _upright ? n : i);
+                _sliders.Children.Add(c);
+            }
             _bands.Add((bar, value));
         }
     }

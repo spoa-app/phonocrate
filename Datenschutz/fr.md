@@ -8,6 +8,7 @@ Pour les fonctions suivantes, PhonoCrate interroge des services tiers. Comme pou
 - Wikidata : artiste et nom d'un album ou d'un titre, uniquement quand tu cliques sur « Vérifier sur Internet ».
 - GnuDB : identifiant et table des matières du CD et ton adresse e-mail, pour trouver les données de l'album. Sans adresse saisie, GnuDB n'est pas interrogé.
 - Discogs : code-barres ou artiste et album, seulement si tu as saisi ta propre clé et que MusicBrainz ne trouve rien de sûr. Grâce à la clé, Discogs peut associer les requêtes à ton compte. La clé est enregistrée chiffrée sur ton PC et n'est envoyée qu'à Discogs.
+- AcoustID : une empreinte sonore et la durée du titre, seulement si tu cliques sur « Reconnaître au son ». L’empreinte ne permet pas de reconstituer la musique. AcoustID peut rattacher les requêtes à ton compte grâce à la clé. La clé est stockée chiffrée sur ton PC et n’est envoyée qu’à AcoustID. PhonoCrate ne transmet pas ton adresse e-mail à ce service.
 - Cover Art Archive (Internet Archive) : identifiant de l'album, pour charger la pochette.
 - Google : seulement si tu cliques sur « Chercher des images sur Google ». Ton navigateur s'ouvre alors avec l'artiste et le titre de l'album comme recherche. Si tu glisses une image du navigateur dans le programme, il la charge au besoin depuis son site web.
 - Base de données CUETools : table des matières du CD, pour comparer les sommes de contrôle.

@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.53.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -42,8 +42,12 @@ A demonstração guarda ficheiros reais na pasta dos CD extraídos e usa dados i
 - **Não se encontra em lado nenhum:** escreve os títulos à mão e clica em **Guardar**. Se o MusicBrainz ainda não conhecer o CD, aparece **Adicionar ao MusicBrainz**: o navegador abre-se com os dados preenchidos, tu verificas e envia-los lá com uma conta gratuita. Só CD originais comprados, nada de gravados em casa nem cópias, e só dados da capa ou do CD. Vê primeiro se o álbum já lá está.
 - **Erros de leitura:** o CD fica na unidade e a faixa afetada fica assinalada na lista de faixas e no registo. O álbum aparece depois na lista **Por completar**. Se a unidade encravar cinco minutos ao todo numa faixa, passa à seguinte. **Ejetar** também funciona durante a leitura e cancela-a.
 - **Proteção anticópia:** a partir do ano 2000 houve CD com um índice propositadamente errado. O programa avisa e não os lê.
+- **Faixas escondidas:** Alguns CD têm, antes da primeira música, música que nenhum leitor mostra. O programa procura-a e guarda-a como faixa 0. Nem todas as unidades conseguem ler essa parte. Se desmarcares a faixa, depois não conta como em falta.
+- **CD antigos com pré-ênfase:** Alguns CD, sobretudo dos anos oitenta, têm agudos reforçados que só os leitores de CD voltam a baixar. O programa deteta isso e corrige ao guardar. A comparação é feita antes, com os dados inalterados.
 
 Em Definições, Unidade, podes desativar a gravação automática. Aí também podes escolher que os CD desconhecidos sejam guardados sem perguntar, para os etiquetares mais tarde.
+
+Ao inserir um disco, a janela principal muda para o separador **CD** ou **DVD**, desde que no outro não haja nada a decorrer nem por guardar. Isto e os dois últimos pontos também se desligam em Definições, Unidade.
 
 ## Muitos CD seguidos: modo em série
 
@@ -116,7 +120,7 @@ Uma canção que está num álbum e num best of não conta como duplicada. Para 
 
 ## Música clássica, bandas sonoras e audiolivros
 
-O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas sonoras**, **Audiolivros**, **Sons da natureza** e **Sons e efeitos**. Guia-se pelo género, nos CD também pelo MusicBrainz, e conta os ficheiros M4B como audiolivros. Tudo fica numa só coleção, onde podes mostrar uma área sozinha. Se o programa se enganar, muda a **Área** na janela principal ou em **Editar**, também para vários álbuns de uma vez. Se escolheres tu a área, o programa preenche também o género correspondente, por exemplo «Audiolivro». Fica em primeiro lugar, os géneros existentes ficam a seguir, separados por ponto e vírgula, e valores sem significado como «misc» desaparecem. Se mudares de novo de área, desaparece. Em Definições, **Áreas**, escolhes para cada área qual é o género e se é preenchido.
+O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas sonoras**, **Audiolivros**, **Sons da natureza** e **Sons e efeitos**. Guia-se pelo género, nos CD também pelo MusicBrainz, e conta os ficheiros M4B como audiolivros. Tudo fica numa só coleção, onde podes mostrar uma área sozinha. Se o programa se enganar, muda a **Área** na janela principal ou em **Editar**, também para vários álbuns de uma vez. Se escolheres tu a área, o programa preenche também o género correspondente, por exemplo «Audiolivro». Fica em primeiro lugar, os géneros existentes ficam a seguir, separados por ponto e vírgula, e valores sem significado como «misc» desaparecem. Se mudares de novo de área, desaparece. Em Definições, **Áreas**, escolhes para cada área qual é o género e se é preenchido. Se o programa reconhecer a área sozinho e o género da fonte não condisser, o adequado fica à frente: numa banda sonora, «Classical» passa a «Bandas sonoras; Classical».
 
 **Áreas tuas:** em Definições, **Áreas**, crias as tuas, por exemplo para canções infantis. Podes mudar o nome, ordenar e desativar todas menos Música, e remover as tuas. Com as **Palavras-chave** o programa classifica sozinho: contam no género e como palavras inteiras no título do álbum. Um género conhecido vem antes do título, por isso uma banda sonora de «Star Trek» continua em Bandas sonoras. O que defines à mão mantém-se sempre. Se removeres uma área, o programa pergunta para que outra vão os seus álbuns. Os ficheiros ficam onde estão.
 
@@ -127,6 +131,8 @@ O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas s
 ## Editar etiquetas e capas
 
 Seleciona um álbum na **Coleção**, ou vários com Ctrl e Shift, e clica em **Editar**. Também funciona com faixas individuais, se mudares no topo para **Faixas individuais**.
+
+**Reconhecer pelo som:** se os títulos faltarem ou estiverem errados, clica em **Reconhecer pelo som** na janela **Editar**. O programa ouve os primeiros dois minutos de cada título e pergunta ao serviço AcoustID. Vês todas as sugestões, as seguras já estão assinaladas, e escolhes o que é aplicado. Se vários títulos estiverem juntos num álbum, sugere também o álbum. Como sempre, só se guarda depois da pré-visualização. O AcoustID exige a cada utilizador uma chave própria gratuita, e o programa pede-a da primeira vez. O serviço normalmente não conhece música gravada por ti.
 
 **Desfazer:** Depois de uma alteração aparece em baixo o botão **Desfazer**. Repõe etiquetas, nomes de ficheiros, pastas e capas de todos os álbuns dessa alteração, mesmo que tenham sido muitos. Funciona para a última alteração e enquanto o programa estiver aberto.
 
@@ -150,6 +156,7 @@ Na **Coleção**, marca álbuns ou faixas e clica em **Reproduzir**. Um duplo cl
 - **Transição:** define até 12 segundos na fila. Desligada, as faixas seguem-se sem pausa, o ideal para álbuns ao vivo e música clássica.
 - **Visualização da música:** por cima da barra na coleção, com dois ponteiros como num leitor de cassetes, com barras por altura do som ou como forma de onda. Verde é normal, laranja alto, vermelho perto do limite. Um clique no título recolhe-a.
 - **Equalizador:** também por cima da barra, no início recolhido e desligado. Dez controlos de 31 Hz a 16 kHz, modelos prontos como **Realçar graves** ou **Clássica** e os teus. Um duplo clique põe um controlo a zero. Com **De acordo com a área** o modelo muda sozinho, por exemplo para audiolivros. Só altera o que ouves, nunca os ficheiros, e baixa o volume para que nada distorça. No equalizador escolhes 5, 10, 15 ou 31 bandas e podes introduzir as tuas em **Frequências**.
+- **Ao lado em vez de em baixo:** Em Definições, **Vista**, colocas o indicador e o equalizador à esquerda ou à direita, cada um por si. Se a janela for demasiado estreita, ficam em baixo.
 - **Ganhar espaço:** Um clique no título recolhe intérpretes, álbuns, capa ou faixas numa tira estreita, o clique seguinte repõe-nos. **Compacto** deixa só álbuns e faixas, **Mostrar tudo** repõe tudo.
 - **Ver menos:** Nas definições, em **Vista**, desmarca tudo o que não precisas nas janelas ou clica em **Só o essencial**. As funções ficam, só desaparece a apresentação. Avisos e erros vês sempre.
 - **O que vem a seguir:** na coleção e na fila, a faixa atual está a verde e tem um ▶. A seguinte é amarelo-claro (+1), a que vem depois amarelo mais escuro (+2) e a terceira laranja-claro (+3). O Auto-DJ também define as três seguintes com antecedência, assim que conhece o tempo delas. Se mudares algo de sítio, a ordem muda logo.
@@ -184,7 +191,9 @@ Se as pastas forem diferentes, na janela **Coleção** aparece um botão para **
 
 O separador **DVD** converte os DVD de filmes em ficheiros MP4 e os DVD de dados em ficheiros ISO. Quando inseres um DVD, o programa muda para esse separador e começa, se «Os novos DVD são guardados de imediato» estiver ativo. A pasta de destino, os formatos e a qualidade estão aí, em **Definições**.
 
-- O programa deteta os DVD com proteção contra cópia e indica-o. Não os guarda.
+- O programa deteta os DVD protegidos contra cópia e avisa. Não os guarda, nem como ISO ou pasta, porque teria de contornar a proteção.
+- **Ler DVD** recomeça com o DVD inserido, **Ejetar** abre a gaveta.
+- Se a pasta já existir ou o DVD já estiver guardado, decide a definição. Com **Perguntar**, o programa espera pela tua resposta. Às definições de DVD também chegas pela roda dentada.
 - Enquanto um CD é lido ou o modo em série está ativo, a deteção de DVD fica parada. Ao contrário, os CD esperam enquanto um DVD é guardado.
 - Para MP4 é preciso o ffmpeg, ver abaixo.
 
@@ -323,6 +332,8 @@ Com **Reescrever etiquetas** escolhes uma pasta de álbum. O programa procura de
 
 Todas as definições estão na janela **Definições**. São guardadas em `%APPDATA%\PhonoCrate\einstellungen.json`. Se houver um `einstellungen.json` junto ao EXE, vale esse. Um clique no ponto de interrogação junto a uma definição explica-a em poucas palavras.
 
+**No Explorador:** Um clique direito numa pasta ou em ficheiros de música mostra o menu **PhonoCrate** com **Reproduzir**, **Editar**, **Adicionar à coleção** e **Criar MP3**. No Windows 11 está em «Mostrar mais opções». Desliga-se nas definições e desaparece ao desinstalar.
+
 Marcadores para pastas e nomes de ficheiro:
 
 | Marcador | Significado |
@@ -348,6 +359,7 @@ Os DVD de bónus não contam. Se faltar o número do CD nos dados, escreve-o na 
 - MusicBrainz para os dados dos títulos, Cover Art Archive para as capas: ativos, gratuitos, sem registo. Wikidata apenas quando consultas uma grafia.
 - GnuDB, o sucessor do freedb: é consultado quando o MusicBrainz não tem a certeza. O serviço exige um endereço de e-mail. Escreve-o em Definições, Dados dos títulos, senão é ignorado.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID: só se clicares em «Reconhecer pelo som», com a tua própria chave gratuita.
 - Base de dados CUETools para comparar somas de verificação: ativa, sem registo. Só é transmitido o índice do CD.
 
 A pasta `Datenschutz` explica que dados são transmitidos (`pt.md`).

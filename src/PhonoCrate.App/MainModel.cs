@@ -514,7 +514,13 @@ public sealed class MainModel : Observable
 
     /// <summary>Kommt der Künstler aus einer sicheren Quelle, muss niemand noch einmal nachsehen.</summary>
     public bool ArtistIsSure => _selected is { ReleaseId: not null } a && a.Artist == Artist;
-    public string Title { get => _title; set => FollowArea(() => Set(ref _title, value)); }
+    public string Title { get => _title; set
+    {
+        var before = _area;
+        FollowArea(() => Set(ref _title, value));
+        // Verrät erst der Titel den Bereich, kommt dessen Genre genauso dazu wie bei einer Wahl von Hand.
+        if (_area != before) Set(ref _genre, _areaGenre.Choose(_genre, before, _area), nameof(Genre));
+    } }
     public string Year { get => _year; set => Set(ref _year, value); }
     private string _barcode = "", _barcodeTried = "";
     private string? _barcodeAlbum;
@@ -626,7 +632,7 @@ public sealed class MainModel : Observable
         Rework = new ReworkList(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "nacharbeiten.json"));
         Startup.Step("Laufwerke vorbereiten");
         _online = new OnlineData(_http, () => Settings);
-        _watcher = new DiscWatcher(FindDrives);
+        _watcher = new DiscWatcher(FindDrives, () => Settings.FindHiddenTrack);
         _watcher.Inserted += (d, t) => Dispatcher.UIThread.Post(() => OnInserted(d, t));
         _watcher.Removed += d => Dispatcher.UIThread.Post(() => OnRemoved(d));
         _watcher.Ignored += (d, m) => Dispatcher.UIThread.Post(() =>
@@ -954,8 +960,10 @@ public sealed class MainModel : Observable
         Changed(nameof(IsStored));
         _drive = drive;
         _toc = toc;
-        var audio = toc.AudioTracks.ToList();
+        var audio = toc.AllAudio.ToList();
         DiscText = Describe(toc, drive != null ? T($"Laufwerk {drive.Name}") : T("Gespeichertes Album"));
+        if (toc.Hidden is { } hidden) DiscText += Environment.NewLine + T($"Vor dem ersten Lied ist ein Titel versteckt ({toc.LengthOf(hidden):m\\:ss} Minuten). Er steht als Nummer 0 in der Liste.");
+        else if (toc.SilentBefore) DiscText += Environment.NewLine + T($"Vor dem ersten Lied liegen {TimeSpan.FromSeconds(toc.SectorsBefore / 75.0):m\\:ss} Minuten ohne Ton. Vielleicht kann dein Laufwerk diese Stelle nicht lesen.");
         foreach (var t in audio)
         {
             var l = toc.LengthOf(t);
@@ -1109,7 +1117,7 @@ public sealed class MainModel : Observable
         Changed(nameof(CanSubmit));
         _cover = null;
         CoverImage = null;
-        foreach (var row in Tracks) { row.Title = T($"Titel {row.Number:00}"); row.Artist = ""; row.RecordingId = null; row.OwnNumber = null; }
+        foreach (var row in Tracks) { row.Title = TocTrack.NameOf(row.Number); row.Artist = ""; row.RecordingId = null; row.OwnNumber = null; }
     }
 
     /// <summary>Speichert von selbst, wenn die Daten sicher sind. Sonst macht das Programm auf sich aufmerksam.</summary>
@@ -1208,7 +1216,9 @@ public sealed class MainModel : Observable
         foreach (var row in Tracks)
         {
             var t = a.Tracks.FirstOrDefault(x => x.Number == row.Number);
-            row.Title = t?.Title ?? T($"Titel {row.Number:00}");
+            // Den versteckten Titel kennt keine Datenbank, sein eingetragener Name bleibt.
+            if (t == null && row.Number == TocTrack.HiddenNumber && row.Title != "") { if (row.Artist == "") row.Artist = a.Artist; continue; }
+            row.Title = t?.Title ?? TocTrack.NameOf(row.Number);
             row.Artist = t?.Artist ?? a.Artist;
             row.RecordingId = t?.RecordingId;
             row.OwnNumber = t?.OwnNumber;
@@ -1418,6 +1428,26 @@ public sealed class MainModel : Observable
         var problems = new List<string>();
         await _online.FindCoversAsync(artist, title, known, found, problems, ct);
         return problems.FirstOrDefault() ?? "";
+    }
+
+    /// <summary>Hört eine Datei an und fragt AcoustID, was es ist.</summary>
+    /// <param name="files">Dasselbe Stück in mehreren Formaten, die erste lesbare zählt.</param>
+    public async Task<List<SoundMatch>> RecognizeAsync(IReadOnlyList<string> files, ICollection<string> problems, CancellationToken ct)
+    {
+        var (print, seconds) = await Task.Run<(string, double)>(() =>
+        {
+            for (var i = 0; ; i++)
+            {
+                try
+                {
+                    using var sound = OpenSound(new PlayItem(files[i], "", "", ""), ct);
+                    var length = sound.Length > 0 ? sound.Length / (double)Sound.Rate : Tagger.Read(files[i], TagLib.ReadStyle.Average, f => f.Properties?.Duration.TotalSeconds ?? 0);
+                    return (SoundPrint.Of(sound, ct), length);
+                }
+                catch (Exception e) when (i + 1 < files.Count && e is IOException or UnauthorizedAccessException) { }
+            }
+        }, ct);
+        return await _online.FindBySoundAsync(print, seconds, problems, ct);
     }
 
     public async Task<(Cover? Cover, string Problem)> LoadCoverAsync(CoverHit hit, CancellationToken ct)

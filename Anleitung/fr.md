@@ -1,4 +1,4 @@
-# PhonoCrate 0.51.0
+# PhonoCrate 0.53.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -42,8 +42,12 @@ La démo enregistre de vrais fichiers dans le dossier des CD extraits et utilise
 - **Introuvable :** saisis les titres à la main et clique sur **Enregistrer**. Si MusicBrainz ne connaît pas encore le CD, **Ajouter à MusicBrainz** apparaît : le navigateur s'ouvre avec les informations remplies, tu les vérifies et tu les envoies là-bas toi-même avec un compte gratuit. Uniquement des CD originaux achetés, pas de CD gravés ni de copies, et seulement des informations de la pochette ou du CD. Regarde d'abord si l'album y est déjà.
 - **Erreurs de lecture :** le CD reste dans le lecteur, et le titre concerné est signalé dans la liste des titres et dans le journal. L'album apparaît ensuite dans la liste **À compléter**. Si le lecteur bloque cinq minutes au total sur un titre, il passe au suivant. **Éjecter** fonctionne aussi pendant la lecture et l'annule.
 - **Protection contre la copie :** à partir de l'an 2000, il y a eu des CD dont la table des matières est volontairement fausse. Le programme les signale et ne les lit pas.
+- **Titres cachés :** certains CD ont, avant la première chanson, de la musique qu'aucun lecteur n'affiche. Le programme la cherche et l'enregistre comme titre 0. Tous les lecteurs ne savent pas lire cet endroit. Si tu décoches ce titre, il ne sera pas compté comme manquant.
+- **Vieux CD avec préaccentuation :** certains CD, surtout des années quatre-vingt, ont des aigus renforcés que seules les platines CD rabaissent. Le programme le détecte et le corrige à l'enregistrement. La comparaison se fait avant, avec les données inchangées.
 
 Dans Réglages, Lecteur, tu peux désactiver l'enregistrement automatique. Tu peux aussi y choisir d'enregistrer les CD inconnus sans question, pour les taguer plus tard.
+
+À l'insertion d'un disque, la fenêtre principale passe à l'onglet **CD** ou **DVD**, tant que rien n'est en cours ni non enregistré dans l'autre. Cela et les deux derniers points se désactivent aussi dans Réglages, Lecteur.
 
 ## Beaucoup de CD à la suite : le mode série
 
@@ -116,7 +120,7 @@ Une chanson présente sur un album et sur un best of ne compte pas comme doublon
 
 ## Classique, musique de film et livres audio
 
-Le programme classe les albums dans les domaines **Musique**, **Classique**, **Musique de film**, **Livres audio**, **Sons de la nature** et **Bruitages et effets**. Il se fie au genre, pour les CD aussi à MusicBrainz, et compte les fichiers M4B parmi les livres audio. Tout reste dans une seule collection, où tu peux afficher un domaine seul. Si le programme se trompe, change le **Domaine** dans la fenêtre principale ou sous **Modifier**, aussi pour plusieurs albums à la fois. Si tu choisis toi-même le domaine, le programme inscrit aussi le genre correspondant, par exemple « Livre audio ». Il vient en premier, les genres existants restent derrière, séparés par un point-virgule, et les valeurs vides de sens comme « misc » disparaissent. Si tu changes encore de domaine, il est retiré. Sous Réglages, **Domaines**, tu choisis pour chaque domaine quel genre est inscrit et s'il l'est.
+Le programme classe les albums dans les domaines **Musique**, **Classique**, **Musique de film**, **Livres audio**, **Sons de la nature** et **Bruitages et effets**. Il se fie au genre, pour les CD aussi à MusicBrainz, et compte les fichiers M4B parmi les livres audio. Tout reste dans une seule collection, où tu peux afficher un domaine seul. Si le programme se trompe, change le **Domaine** dans la fenêtre principale ou sous **Modifier**, aussi pour plusieurs albums à la fois. Si tu choisis toi-même le domaine, le programme inscrit aussi le genre correspondant, par exemple « Livre audio ». Il vient en premier, les genres existants restent derrière, séparés par un point-virgule, et les valeurs vides de sens comme « misc » disparaissent. Si tu changes encore de domaine, il est retiré. Sous Réglages, **Domaines**, tu choisis pour chaque domaine quel genre est inscrit et s'il l'est. Si le programme reconnaît lui-même le domaine et que le genre de la source n'y correspond pas, le bon genre passe devant : pour une bande originale, « Classical » devient « Musique de film; Classical ».
 
 **Tes propres domaines :** sous Réglages, **Domaines**, tu crées les tiens, par exemple pour les chansons pour enfants. Tu peux renommer, ordonner et désactiver tous les domaines sauf Musique, et supprimer les tiens. Avec les **Mots-clés**, le programme classe tout seul : ils comptent dans le genre et comme mots entiers dans le titre de l'album. Un genre connu passe avant le titre, une bande originale de « Star Trek » reste donc de la musique de film. Ce que tu fixes à la main reste toujours. Si tu supprimes un domaine, le programme demande dans quel autre mettre ses albums. Les fichiers restent où ils sont.
 
@@ -127,6 +131,8 @@ Le programme classe les albums dans les domaines **Musique**, **Classique**, **M
 ## Modifier les tags et les pochettes
 
 Sélectionne un album dans la **Collection**, ou plusieurs avec Ctrl et Maj, et clique sur **Modifier**. Cela marche aussi avec des titres isolés si tu passes en haut à **Titres seuls**.
+
+**Reconnaître au son :** si les titres manquent ou sont faux, clique sur **Reconnaître au son** dans la fenêtre **Modifier**. Le programme écoute les deux premières minutes de chaque titre et interroge le service AcoustID. Tu vois toutes les propositions, les plus sûres sont déjà cochées, et tu choisis ce qui est repris. Si plusieurs titres figurent ensemble sur un album, il propose aussi l’album. Comme toujours, rien n’est enregistré avant l’aperçu. AcoustID exige de chaque utilisateur une clé personnelle gratuite, le programme la demande la première fois. Le service ne connaît généralement pas la musique que tu as enregistrée toi-même.
 
 **Annuler la modification :** Après une modification, le bouton **Annuler la modification** apparaît en bas. Il rétablit les tags, noms de fichiers, dossiers et pochettes de tous les albums concernés, même s’ils sont nombreux. Cela vaut pour la dernière modification et tant que le programme est ouvert.
 
@@ -150,6 +156,7 @@ Dans la **Collection**, sélectionne des albums ou des titres et clique sur **Li
 - **Fondu enchaîné :** règle jusqu'à 12 secondes dans la file d'attente. Désactivé, les titres se suivent sans pause, ce qui convient aux albums live et au classique.
 - **Affichage de la musique :** au-dessus de la barre dans la collection, avec deux aiguilles comme sur une platine cassette, des barres selon la hauteur des sons ou la forme d'onde. Vert : normal, orange : fort, rouge : proche de la limite. Un clic sur le titre le replie.
 - **Égaliseur :** lui aussi au-dessus de la barre, replié et désactivé au début. Dix curseurs de 31 Hz à 16 kHz, des modèles comme **Renforcer les graves** ou **Classique**, et les tiens. Un double-clic remet un curseur à zéro. Avec **Selon le domaine**, le modèle change tout seul, par exemple pour les livres audio. Il ne change que ce que tu entends, jamais les fichiers, et baisse le volume pour que rien ne sature. Dans l’égaliseur, tu choisis 5, 10, 15 ou 31 bandes et tu peux saisir les tiennes sous **Fréquences**.
+- **Sur le côté plutôt qu'en bas :** sous Réglages, **Affichage**, tu places l'affichage et l'égaliseur à gauche ou à droite, chacun séparément. Si la fenêtre est trop étroite, ils restent en bas.
 - **Faire de la place :** Un clic sur l’intitulé replie les interprètes, les albums, la pochette ou les titres en une bande étroite, le clic suivant les rétablit. **Compact** ne laisse que les albums et les titres, **Tout afficher** rétablit tout.
 - **Voir moins :** Dans les réglages, sous **Affichage**, décoche tout ce dont tu n’as pas besoin dans les fenêtres, ou clique sur **L’essentiel seulement**. Les fonctions restent, seul l’affichage disparaît. Les avertissements et les erreurs restent toujours visibles.
 - **Ce qui vient ensuite :** dans la collection et dans la file d'attente, le titre en cours est vert et porte un ▶. Le suivant est jaune clair (+1), celui d'après jaune plus foncé (+2), le troisième orange clair (+3). L'Auto-DJ choisit lui aussi les trois suivants à l'avance dès qu'il connaît leur tempo. Si tu déplaces un titre, l'ordre change aussitôt.
@@ -184,7 +191,9 @@ Si les dossiers sont différents, un bouton pour **ajouter les CD extraits** app
 
 L'onglet **DVD** transforme les films en DVD en fichiers MP4 et les DVD de données en fichiers ISO. À l'insertion d'un DVD, le programme passe sur cet onglet et démarre si « Les nouveaux DVD sont sauvegardés aussitôt » est activé. Le dossier cible, les formats et la qualité s'y trouvent sous **Réglages**.
 
-- Le programme détecte les DVD protégés contre la copie et les signale. Il ne les sauvegarde pas.
+- Le programme détecte les DVD protégés contre la copie et les signale. Il ne les sauvegarde pas, même en ISO ou en dossier, car il devrait contourner la protection.
+- **Lire le DVD** relance le DVD inséré, **Éjecter** ouvre le tiroir.
+- Si le dossier existe déjà ou si le DVD est déjà sauvegardé, c'est le réglage qui décide. Avec **Demander**, le programme attend ta réponse. Les réglages DVD s'ouvrent aussi par la roue dentée.
 - Pendant la lecture d'un CD ou en mode série, la détection des DVD est en pause. À l'inverse, les CD sont en pause pendant la sauvegarde d'un DVD.
 - Le MP4 nécessite ffmpeg, voir plus bas.
 
@@ -323,6 +332,8 @@ Avec **Retaguer**, tu choisis un dossier d'album. Le programme cherche de nouvea
 
 Tout se règle dans la fenêtre **Réglages**. Les réglages sont enregistrés dans `%APPDATA%\PhonoCrate\einstellungen.json`. S'il y a un `einstellungen.json` à côté de l'EXE, c'est celui-ci qui compte. Un clic sur le point d'interrogation à côté d'un réglage l'explique brièvement.
 
+**Dans l'Explorateur :** un clic droit sur un dossier ou des fichiers musicaux montre le menu **PhonoCrate** avec **Lire**, **Modifier**, **Ajouter à la collection** et **Créer des MP3**. Sous Windows 11, il se trouve dans « Afficher d'autres options ». Il se désactive dans les réglages et disparaît à la désinstallation.
+
 Paramètres pour les dossiers et les noms de fichiers :
 
 | Paramètre | Signification |
@@ -348,6 +359,7 @@ Les DVD bonus ne sont pas comptés. Si le numéro du CD manque dans les données
 - MusicBrainz pour les titres, Cover Art Archive pour les pochettes : activés, gratuits, sans compte. Wikidata uniquement quand tu vérifies une orthographe.
 - GnuDB, le successeur de freedb : interrogé quand MusicBrainz n'est pas sûr. Le service exige une adresse e-mail. Saisis-la dans Réglages, Données, sinon il est ignoré.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- AcoustID : seulement si tu cliques sur « Reconnaître au son », avec ta propre clé gratuite.
 - Base de données CUETools pour comparer les sommes de contrôle : activée, sans compte. Seule la table des matières du CD est transmise.
 
 Le dossier `Datenschutz` explique quelles données sont transmises (`fr.md`).

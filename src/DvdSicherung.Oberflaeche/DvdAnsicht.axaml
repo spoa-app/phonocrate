@@ -16,7 +16,7 @@
     <Style Selector="StackPanel.feld > ComboBox"><Setter Property="MinWidth" Value="320" /></Style>
     <Style Selector="StackPanel.feld > NumericUpDown"><Setter Property="Width" Value="160" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
   </UserControl.Styles>
-  <TabControl Padding="0" Margin="12,8,12,0">
+  <TabControl x:Name="Reiter" Padding="0" Margin="12,8,12,0">
     <TabItem Header="{l:T 'Sichern'}">
       <ScrollViewer Padding="12,12,12,24">
         <StackPanel Spacing="16" MaxWidth="900">
@@ -62,9 +62,18 @@
                 </DockPanel>
                 <ProgressBar AutomationProperties.Name="{l:T 'Fortschritt'}" Value="{Binding Prozent}" Height="8" />
               </StackPanel>
+              <StackPanel Spacing="10" IsVisible="{Binding HatFrage}">
+                <SelectableTextBlock AutomationProperties.LiveSetting="Assertive" Text="{Binding FrageText}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <ItemsControl ItemsSource="{Binding Antworten}">
+                  <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="8" LineSpacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate><DataTemplate x:DataType="l:Wahl"><Button Content="{Binding Text}" Click="BeiAntwort" /></DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
               <WrapPanel ItemSpacing="8" LineSpacing="8">
                 <Button Classes="accent" Content="{l:T 'Jetzt sichern'}" Click="BeiSichern" IsVisible="{Binding Bereit}" IsEnabled="{Binding KannSichern}" />
                 <Button Content="{l:T 'Abbrechen'}" Click="BeiAbbrechen" IsVisible="{Binding Laeuft}" />
+                <Button Content="{l:T 'DVD einlesen'}" Click="BeiNeuLesen" IsEnabled="{Binding LaufwerkFrei}" />
+                <Button Content="{l:T 'Auswerfen'}" Click="BeiAuswerfen" IsEnabled="{Binding LaufwerkFrei}" />
                 <Button Content="{l:T 'ISO-Datei sichern …'}" Click="BeiIso" IsEnabled="{Binding Bereit}" />
                 <Button Content="{l:T 'Zielordner öffnen'}" Click="BeiZielordner" />
               </WrapPanel>
@@ -110,58 +119,58 @@
         <ScrollViewer Padding="12,0,12,24" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
           <StackPanel Spacing="12" MaxWidth="680">
             <TextBlock Classes="gruppe" Text="{l:T 'Ziel und Namen'}" />
-            <StackPanel Classes="feld">
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'Jede DVD bekommt hier einen eigenen Ordner. Ein Film braucht als MP4 etwa 1 bis 3 GB, eine DVD als ISO bis 8,5 GB.'}">
               <TextBlock Text="{l:T 'Zielordner'}" />
               <DockPanel>
                 <Button DockPanel.Dock="Right" Content="{l:T 'Auswählen …'}" Click="BeiZielWaehlen" Margin="8,0,0,0" />
                 <TextBox Text="{Binding Zielordner}" />
               </DockPanel>
             </StackPanel>
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Ordner je DVD'}" /><TextBox Text="{Binding Ordnermuster}" /></StackPanel>
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Name von ISO und Dateiordner'}" /><TextBox Text="{Binding Dateimuster}" /></StackPanel>
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Name der Filmdateien'}" /><TextBox Text="{Binding Titelmuster}" /></StackPanel>
+            <StackPanel Classes="feld" l:Help.Text="{l:T '\{label\} ist der Name, der auf der Disc steht.'}"><TextBlock Text="{l:T 'Ordner je DVD'}" /><TextBox Text="{Binding Ordnermuster}" /></StackPanel>
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'Für die ISO-Datei und den Ordner mit den einzelnen Dateien.'}"><TextBlock Text="{l:T 'Name von ISO und Dateiordner'}" /><TextBox Text="{Binding Dateimuster}" /></StackPanel>
+            <StackPanel Classes="feld" l:Help.Text="{l:T '\{titel\} muss vorkommen, sonst hießen mehrere Filme einer DVD gleich.'}"><TextBlock Text="{l:T 'Name der Filmdateien'}" /><TextBox Text="{Binding Titelmuster}" /></StackPanel>
             <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="leise" TextWrapping="Wrap" Text="{l:T 'Platzhalter: {label} Name der Disc, {art}, {datum}, {zeit}, bei Filmen auch {titel} und {dauer}. Mit \\ legst du Unterordner an.'}" />
             <StackPanel Classes="feld"><TextBlock Text="{l:T 'So sieht es aus'}" /><SelectableTextBlock Text="{Binding Vorschau}" TextWrapping="Wrap" FontFamily="Consolas, DejaVu Sans Mono, monospace" /></StackPanel>
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Wenn der Ordner schon existiert'}" /><ComboBox ItemsSource="{x:Static l:EinstellungenModell.VorhandenWahl}" SelectedValue="{Binding VorhandenWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Wenn die DVD schon gesichert ist'}" /><ComboBox ItemsSource="{x:Static l:EinstellungenModell.GesichertWahl}" SelectedValue="{Binding GesichertWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'Viele DVDs heißen gleich, etwa DVD_VIDEO. Mit einer Nummer geht nichts verloren.'}"><TextBlock Text="{l:T 'Wenn der Ordner schon existiert'}" /><ComboBox ItemsSource="{x:Static l:EinstellungenModell.VorhandenWahl}" SelectedValue="{Binding VorhandenWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'Das Programm erkennt eine DVD am Inhalt wieder, solange die Dateien noch da sind.'}"><TextBlock Text="{l:T 'Wenn die DVD schon gesichert ist'}" /><ComboBox ItemsSource="{x:Static l:EinstellungenModell.GesichertWahl}" SelectedValue="{Binding GesichertWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
 
             <TextBlock Classes="gruppe" Text="{l:T 'Film-DVDs speichern als'}" />
-            <CheckBox IsChecked="{Binding VideoMp4}" Content="{l:T 'MP4: eine komprimierte Datei pro Film, läuft überall'}" />
-            <CheckBox IsChecked="{Binding VideoMkv}" Content="{l:T 'MKV: Originalqualität mit Untertiteln, größer'}" />
-            <CheckBox IsChecked="{Binding VideoIso}" Content="{l:T 'ISO: vollständige Kopie mit DVD-Menü'}" />
-            <CheckBox IsChecked="{Binding VideoOrdner}" Content="{l:T 'Ordner: die einzelnen Dateien der DVD'}" />
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Kürzere Titel weglassen (Sekunden)'}" /><NumericUpDown Value="{Binding Entwurf.FilmMindestlaengeSekunden}" Minimum="0" Maximum="36000" FormatString="0" /></StackPanel>
+            <CheckBox l:Help.Text="{l:T 'Läuft auf Fernseher, Handy und Tablet. Untertitel und Menüs gehen verloren.'}" IsChecked="{Binding VideoMp4}" Content="{l:T 'MP4: eine komprimierte Datei pro Film, läuft überall'}" />
+            <CheckBox l:Help.Text="{l:T 'Bild und Ton bleiben unverändert. Nicht jeder Fernseher spielt das ab.'}" IsChecked="{Binding VideoMkv}" Content="{l:T 'MKV: Originalqualität mit Untertiteln, größer'}" />
+            <CheckBox l:Help.Text="{l:T 'Enthält alles, auch Menüs und Extras. VLC spielt ein ISO direkt ab.'}" IsChecked="{Binding VideoIso}" Content="{l:T 'ISO: vollständige Kopie mit DVD-Menü'}" />
+            <CheckBox l:Help.Text="{l:T 'Die einzelnen Dateien wie auf der DVD (VIDEO_TS).'}" IsChecked="{Binding VideoOrdner}" Content="{l:T 'Ordner: die einzelnen Dateien der DVD'}" />
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'Lässt Vorspänne und Werbung weg. Für kurze Folgen kleiner stellen.'}"><TextBlock Text="{l:T 'Kürzere Titel weglassen (Sekunden)'}" /><NumericUpDown Value="{Binding Entwurf.FilmMindestlaengeSekunden}" Minimum="0" Maximum="36000" FormatString="0" /></StackPanel>
 
             <TextBlock Classes="gruppe" Text="{l:T 'Daten-DVDs speichern als'}" />
-            <CheckBox IsChecked="{Binding DatenIso}" Content="{l:T 'ISO: vollständige Kopie in einer Datei'}" />
-            <CheckBox IsChecked="{Binding DatenOrdner}" Content="{l:T 'Ordner: die einzelnen Dateien'}" />
+            <CheckBox l:Help.Text="{l:T 'Ein genaues Abbild. Windows öffnet es per Doppelklick.'}" IsChecked="{Binding DatenIso}" Content="{l:T 'ISO: vollständige Kopie in einer Datei'}" />
+            <CheckBox l:Help.Text="{l:T 'Du kommst sofort an jede Datei. Eine genaue Kopie der Disc ist das nicht.'}" IsChecked="{Binding DatenOrdner}" Content="{l:T 'Ordner: die einzelnen Dateien'}" />
 
             <TextBlock Classes="gruppe" Text="{l:T 'MP4-Qualität'}" />
-            <StackPanel Classes="feld">
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'Kleiner heißt besseres Bild und größere Dateien.'}">
               <TextBlock Text="{Binding QualitaetText}" />
               <Slider Value="{Binding Qualitaet}" Minimum="15" Maximum="28" TickFrequency="1" IsSnapToTickEnabled="True" />
             </StackPanel>
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Kompression'}" /><ComboBox ItemsSource="{Binding TempoWahl}" SelectedValue="{Binding TempoWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Bildformat'}" /><ComboBox ItemsSource="{Binding CodecWahl}" SelectedValue="{Binding CodecWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Ton je Spur (kbit/s)'}" /><NumericUpDown Value="{Binding Entwurf.Mp4TonKbit}" Minimum="64" Maximum="640" Increment="32" FormatString="0" /></StackPanel>
-            <CheckBox IsChecked="{Binding Entwurf.Mp4Entflechten}" Content="{l:T 'Zeilenstreifen von Fernsehmaterial entfernen'}" />
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'Gründlich dauert länger und ergibt kleinere Dateien.'}"><TextBlock Text="{l:T 'Kompression'}" /><ComboBox ItemsSource="{Binding TempoWahl}" SelectedValue="{Binding TempoWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'H.264 spielt fast jedes Gerät ab. H.265 braucht weniger Platz.'}"><TextBlock Text="{l:T 'Bildformat'}" /><ComboBox ItemsSource="{Binding CodecWahl}" SelectedValue="{Binding CodecWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
+            <StackPanel Classes="feld" l:Help.Text="{l:T '192 reicht für Stereo, 256 ist besser für Mehrkanalton.'}"><TextBlock Text="{l:T 'Ton je Spur (kbit/s)'}" /><NumericUpDown Value="{Binding Entwurf.Mp4TonKbit}" Minimum="64" Maximum="640" Increment="32" FormatString="0" /></StackPanel>
+            <CheckBox l:Help.Text="{l:T 'Entfernt die waagerechten Streifen, die Fernsehaufnahmen bei Bewegung zeigen.'}" IsChecked="{Binding Entwurf.Mp4Entflechten}" Content="{l:T 'Zeilenstreifen von Fernsehmaterial entfernen'}" />
 
             <TextBlock Classes="gruppe" Text="{l:T 'Laufwerk und Sicherheit'}" />
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Disc auswerfen'}" /><ComboBox ItemsSource="{x:Static l:EinstellungenModell.AuswerfenWahl}" SelectedValue="{Binding AuswerfenWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Bei Lesefehlern'}" /><ComboBox ItemsSource="{x:Static l:EinstellungenModell.LesefehlerWahl}" SelectedValue="{Binding LesefehlerWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
-            <StackPanel Classes="feld"><TextBlock Text="{l:T 'Leseversuche je Stelle'}" /><NumericUpDown Value="{Binding Entwurf.LesefehlerWiederholungen}" Minimum="0" Maximum="100" FormatString="0" /></StackPanel>
-            <CheckBox IsChecked="{Binding Entwurf.NachpruefenNachSchreiben}" Content="{l:T 'ISO nach dem Schreiben nachprüfen'}" />
-            <CheckBox IsChecked="{Binding Entwurf.PruefsummeSpeichern}" Content="{l:T 'Prüfsumme neben dem ISO speichern'}" />
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'Die offene Schublade zeigt, dass die nächste DVD an der Reihe ist.'}"><TextBlock Text="{l:T 'Disc auswerfen'}" /><ComboBox ItemsSource="{x:Static l:EinstellungenModell.AuswerfenWahl}" SelectedValue="{Binding AuswerfenWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'Lücken auffüllen rettet alles Lesbare. Im Film kann es dort ruckeln.'}"><TextBlock Text="{l:T 'Bei Lesefehlern'}" /><ComboBox ItemsSource="{x:Static l:EinstellungenModell.LesefehlerWahl}" SelectedValue="{Binding LesefehlerWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
+            <StackPanel Classes="feld" l:Help.Text="{l:T 'Mehr Versuche retten manchmal eine zerkratzte DVD, kosten aber Zeit.'}"><TextBlock Text="{l:T 'Leseversuche je Stelle'}" /><NumericUpDown Value="{Binding Entwurf.LesefehlerWiederholungen}" Minimum="0" Maximum="100" FormatString="0" /></StackPanel>
+            <CheckBox l:Help.Text="{l:T 'Vergleicht die fertige Datei noch einmal. Das dauert einige Minuten.'}" IsChecked="{Binding Entwurf.NachpruefenNachSchreiben}" Content="{l:T 'ISO nach dem Schreiben nachprüfen'}" />
+            <CheckBox l:Help.Text="{l:T 'Damit lässt sich auch in Jahren prüfen, ob das ISO unverändert ist.'}" IsChecked="{Binding Entwurf.PruefsummeSpeichern}" Content="{l:T 'Prüfsumme neben dem ISO speichern'}" />
 
             <Expander Header="{l:T 'Erweitert'}" HorizontalAlignment="Stretch" Margin="0,16,0,0" IsExpanded="False">
               <StackPanel Spacing="12">
-                <StackPanel Classes="feld"><TextBlock Text="{l:T 'Nur diese Laufwerke, zum Beispiel E:, F: (leer: alle)'}" /><TextBox Text="{Binding Laufwerke}" /></StackPanel>
-                <StackPanel Classes="feld"><TextBlock Text="{l:T 'Laufwerke prüfen alle (Sekunden)'}" /><NumericUpDown Value="{Binding Entwurf.AbfrageSekunden}" Minimum="0.2" Maximum="3600" Increment="0.5" /></StackPanel>
-                <StackPanel Classes="feld"><TextBlock Text="{l:T 'Pfad zu ffmpeg'}" /><TextBox Text="{Binding Entwurf.FfmpegPfad}" /></StackPanel>
-                <CheckBox IsChecked="{Binding Entwurf.MkvUntertitel}" Content="{l:T 'Untertitel in MKV übernehmen'}" />
-                <StackPanel Classes="feld"><TextBlock Text="{l:T 'Weitere ffmpeg-Optionen für MP4, mit Komma getrennt'}" /><TextBox Text="{Binding Mp4Zusatz}" /></StackPanel>
-                <StackPanel Classes="feld"><TextBlock Text="{l:T 'Weitere ffmpeg-Optionen für MKV, mit Komma getrennt'}" /><TextBox Text="{Binding MkvZusatz}" /></StackPanel>
-                <StackPanel Classes="feld"><TextBlock Text="{l:T 'Protokolldatei (leer: aus)'}" /><TextBox Text="{Binding Entwurf.Protokolldatei}" /></StackPanel>
+                <StackPanel Classes="feld" l:Help.Text="{l:T 'Nützlich, wenn du mehrere Laufwerke hast.'}"><TextBlock Text="{l:T 'Nur diese Laufwerke, zum Beispiel E:, F: (leer: alle)'}" /><TextBox Text="{Binding Laufwerke}" /></StackPanel>
+                <StackPanel Classes="feld" l:Help.Text="{l:T 'So oft sieht das Programm nach, ob eine neue DVD im Laufwerk liegt.'}"><TextBlock Text="{l:T 'Laufwerke prüfen alle (Sekunden)'}" /><NumericUpDown Value="{Binding Entwurf.AbfrageSekunden}" Minimum="0.2" Maximum="3600" Increment="0.5" /></StackPanel>
+                <StackPanel Classes="feld" l:Help.Text="{l:T 'Steht hier nur ffmpeg, sucht PhonoCrate das Programm selbst.'}"><TextBlock Text="{l:T 'Pfad zu ffmpeg'}" /><TextBox Text="{Binding Entwurf.FfmpegPfad}" /></StackPanel>
+                <CheckBox l:Help.Text="{l:T 'Die Untertitel lassen sich beim Ansehen ein- und ausschalten.'}" IsChecked="{Binding Entwurf.MkvUntertitel}" Content="{l:T 'Untertitel in MKV übernehmen'}" />
+                <StackPanel Classes="feld" l:Help.Text="{l:T 'Nur für Fachleute. Ein Fehler darin lässt die Umwandlung scheitern.'}"><TextBlock Text="{l:T 'Weitere ffmpeg-Optionen für MP4, mit Komma getrennt'}" /><TextBox Text="{Binding Mp4Zusatz}" /></StackPanel>
+                <StackPanel Classes="feld" l:Help.Text="{l:T 'Nur für Fachleute. Ein Fehler darin lässt die Umwandlung scheitern.'}"><TextBlock Text="{l:T 'Weitere ffmpeg-Optionen für MKV, mit Komma getrennt'}" /><TextBox Text="{Binding MkvZusatz}" /></StackPanel>
+                <StackPanel Classes="feld" l:Help.Text="{l:T 'Hier steht das Ergebnis jeder Sicherung, zum Beispiel für die Fehlersuche.'}"><TextBlock Text="{l:T 'Protokolldatei (leer: aus)'}" /><TextBox Text="{Binding Entwurf.Protokolldatei}" /></StackPanel>
               </StackPanel>
             </Expander>
           </StackPanel>

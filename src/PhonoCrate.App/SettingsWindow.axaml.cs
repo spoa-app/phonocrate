@@ -45,6 +45,7 @@ public partial class SettingsWindow : Window
         AreaBox.SelectionChanged += (_, _) => ShowArea();
         ShowChoices();
         (AutostartBox.IsVisible, AutostartButton.IsVisible) = (!StorePackage.Active, StorePackage.Active);
+        ExplorerBox.IsVisible = !StorePackage.Active;
         AutostartBox.IsChecked = Autostart.Enabled;
         Closed += (_, _) => _closed.Cancel();
         _ = ShowFfmpegAsync();
@@ -87,6 +88,8 @@ public partial class SettingsWindow : Window
 
     /// <summary>Nach dem Schließen soll das Programm neu starten.</summary>
     public bool Restart { get; private set; }
+    /// <summary>Danach sollen die Einstellungen für DVDs erscheinen.</summary>
+    public bool ShowsDvd { get; private set; }
     private AppUpdate.Release? _release;
     /// <summary>Die neue Version, die beim letzten Nachsehen bereitstand.</summary>
     public AppUpdate.Release? Release => _release;
@@ -155,6 +158,7 @@ public partial class SettingsWindow : Window
     private async void OpenAutostart(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri("ms-settings:startupapps"));
     private async void OpenManual(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ManualUrl));
     private async void OpenDiscogs(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(OnlineData.DiscogsTokenPage));
+    private async void OpenSoundKey(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(OnlineData.SoundKeyPage));
     private async void OpenProject(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ProjectUrl));
 
     /// <summary>Öffnet den Ordner für eigene Sprachdateien. Die Vorlage darin ist immer die der laufenden Version.</summary>
@@ -253,6 +257,7 @@ public partial class SettingsWindow : Window
         Size.SelectedIndex = Array.IndexOf(Sizes, _settings.CoverSize);
         Mode.SelectedIndex = (int)_settings.ReadMode;
         Discs.SelectedIndex = _settings.DiscFolders ? 1 : 0;
+        (MeterPlace.SelectedIndex, EqualizerPlace.SelectedIndex) = ((int)_settings.MeterPlace, (int)_settings.EqualizerPlace);
         ShowAreas();
         ShowPreview();
     }
@@ -423,10 +428,19 @@ public partial class SettingsWindow : Window
         _settings.CoverSize = Sizes[Size.SelectedIndex];
         _settings.ReadMode = (ReadMode)Mode.SelectedIndex;
         _settings.DiscFolders = Discs.SelectedIndex == 1;
+        (_settings.MeterPlace, _settings.EqualizerPlace) = ((SoundPlace)MeterPlace.SelectedIndex, (SoundPlace)EqualizerPlace.SelectedIndex);
         Close(_settings);
     }
 
     private void Cancel(object? s, RoutedEventArgs e) => Close(null);
+
+    private void OpenDvd(object? s, RoutedEventArgs e)
+    {
+        ShowsDvd = true;
+        Accept(s, e);
+        // Steht noch etwas Ungültiges in den Feldern, bleibt dieses Fenster offen.
+        if (IsVisible) ShowsDvd = false;
+    }
 
     private void ShowPreview()
     {

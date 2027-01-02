@@ -371,6 +371,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             playlists.Close();
             await Open("Sicherung", Create(typeof(BackupWindow), model, false));
             await Open("Bearbeiten", new EditWindow(model, model.Collection!.Items.ToList()));
+            await SoundWindowsAsync(model, Check);
             var list = Path.Combine(_stage.Folder, "nacharbeiten-test.json");
             await File.WriteAllTextAsync(list, JsonSerializer.Serialize(new[] { new ReworkEntry { DiscId = "1", RecordPath = model.Collection.Items[0].RecordPath, MissingData = true }, new ReworkEntry { DiscId = "2", RecordPath = model.Collection.Items[0].RecordPath, Artist = "Anna Muster", Title = "Kleine Lieder", BadTracks = [2] } }));
             await Open("Nacharbeiten", new ReworkWindow(new ReworkList(list)));

@@ -9,6 +9,7 @@ namespace PhonoCrate.App;
 public static class AlbumDrop
 {
     public const int Most = 100;
+    public static string Nothing => T("Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.");
 
     /// <param name="tell">Zeigt eine Meldung im Fenster.</param>
     public static void Enable(Window window, MainModel model, Action<string> tell)
@@ -29,7 +30,7 @@ public static class AlbumDrop
         List<CollectionItem> items;
         try { items = await Task.Run(() => Find(paths)); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { tell(T($"Album nicht lesbar: {e.Message}")); return; }
-        if (items.Count == 0) { tell(T("Hier liegt keine cd-info.json. Ältere Musik nimmst du zuerst in der Sammlung mit „Alte Musik übernehmen“ auf.")); return; }
+        if (items.Count == 0) { tell(Nothing); return; }
         if (items.Count > Most) { tell(T($"Das sind mehr als {Most} Alben. Zieh weniger auf einmal hierher.")); return; }
         window.Activate();
         await new EditWindow(model, items).ShowDialog(window);

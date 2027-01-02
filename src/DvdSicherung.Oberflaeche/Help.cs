@@ -4,10 +4,8 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
-using DvdSicherung.Oberflaeche;
-using PhonoCrate.Core;
 
-namespace PhonoCrate.App;
+namespace DvdSicherung.Oberflaeche;
 
 /// <summary>Kurze Erklärung zu einer Einstellung hinter einem „?“, zu lesen mit der Maus darüber oder nach einem Klick.</summary>
 public sealed class Help : AvaloniaObject
@@ -22,7 +20,7 @@ public sealed class Help : AvaloniaObject
         foreach (var c in window.GetLogicalDescendants().OfType<Control>().Where(c => GetText(c) is { Length: > 0 }).ToList())
         {
             var text = GetText(c)!;
-            var field = c is Grid row ? row.Children.Skip(1).SelectMany(x => x is Panel p ? p.Children.AsEnumerable() : [x]).First(x => x is not Button) : c;
+            var field = c is StackPanel box ? box.GetLogicalDescendants().OfType<Control>().First(x => x is TextBox or ComboBox or NumericUpDown or Slider) : c is Grid row ? row.Children.Skip(1).SelectMany(x => x is Panel p ? p.Children.AsEnumerable() : [x]).First(x => x is not Button) : c;
             var button = Create(AutomationProperties.GetName(field) is { Length: > 0 } name ? name : (c as ContentControl)?.Content as string ?? "", text);
             // Sprachausgaben lesen die Erklärung direkt am Feld.
             AutomationProperties.SetHelpText(field, text);
@@ -31,6 +29,15 @@ public sealed class Help : AvaloniaObject
                 grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
                 Grid.SetColumn(button, grid.ColumnDefinitions.Count - 1);
                 grid.Children.Add(button);
+            }
+            else if (c is StackPanel stack)
+            {
+                // Die Beschriftung steht über dem Feld, das Fragezeichen neben ihr.
+                var label = stack.Children[0];
+                stack.Children.RemoveAt(0);
+                label.VerticalAlignment = VerticalAlignment.Center;
+                Grid.SetColumn(button, 1);
+                stack.Children.Insert(0, new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { label, button } });
             }
             else if (c.Parent is Panel parent)
             {

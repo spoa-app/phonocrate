@@ -192,8 +192,8 @@ public static class ChecksumCheck
         var samePressing = database.Copies >= 3 && known * 2 > confirmed.Count(c => c != null);
         return results.Select(r =>
         {
-            if (r.State is not (TrackState.Done or TrackState.Suspicious) || confirmed[numbers.IndexOf(r.Track)] is not { } n) return r;
-            if (n > 0) return r with { State = TrackState.Done, Confirmed = n, Message = T($"Bestätigt durch {n} andere {(n == 1 ? T("Kopie") : T("Kopien"))}. Prüfsumme {r.Checksum}") };
+            if (r.State is not (TrackState.Done or TrackState.Suspicious) || numbers.IndexOf(r.Track) is not (>= 0 and var at) || confirmed[at] is not { } n) return r;
+            if (n > 0) return r with { State = TrackState.Done, Confirmed = n, Message = T($"Bestätigt durch {n} andere {(n == 1 ? T("Kopie") : T("Kopien"))}. Prüfsumme {r.Checksum}") + r.Note };
             return samePressing
                 ? r with { State = TrackState.Suspicious, Message = T($"Weicht von allen bekannten Kopien ab. {r.Message}") }
                 : r with { Message = T($"Nicht bestätigt, in der Datenbank fehlt eine passende Kopie. {r.Message}") };
@@ -202,6 +202,8 @@ public static class ChecksumCheck
 
     public static string Summary(IReadOnlyList<TrackResult> results)
     {
+        // Zum versteckten Titel gibt es keine Vergleichswerte.
+        results = [.. results.Where(r => r.Track != TocTrack.HiddenNumber)];
         var confirmed = results.Where(r => r.Confirmed > 0).ToList();
         return confirmed.Count == 0 ? T("Kein Titel durch andere Kopien bestätigt.")
             : confirmed.Count == results.Count ? T($"Alle Titel durch mindestens {confirmed.Min(r => r.Confirmed)} andere Kopien bestätigt.")
@@ -221,6 +223,12 @@ public static class ChecksumCheck
             progress?.Report(new(t.Number, TrackState.Verifying, 0));
             var files = record.Tracks.First(x => x.Number == t.Number).Files.Select(f => Path.Combine(folder, Path.GetFileName(f))).ToList();
             var flac = files.FirstOrDefault(f => f.EndsWith(".flac", StringComparison.OrdinalIgnoreCase) && File.Exists(f));
+            if (record.Tracks.First(x => x.Number == t.Number) is { Corrected: true } corrected)
+            {
+                // Die Dateien weichen absichtlich von der CD ab. Es gilt der Vergleich beim Lesen.
+                results.Add(new(t.Number, TrackState.Skipped, files, T("Höhen korrigiert, Vergleich deshalb nicht mehr möglich. Es gilt das Ergebnis vom Einlesen."), "", corrected.Confirmed, true));
+                continue;
+            }
             if (flac == null) { results.Add(new(t.Number, TrackState.Skipped, files, T("Ohne FLAC-Datei nicht prüfbar"))); continue; }
             try
             {

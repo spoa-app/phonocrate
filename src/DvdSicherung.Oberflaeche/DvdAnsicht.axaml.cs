@@ -11,12 +11,18 @@ public partial class DvdAnsicht : UserControl
     {
         InitializeComponent();
         Zugang.Beschrifte(this);
+        Help.AddButtons(this);
     }
 
     private DvdModell Modell => (DvdModell)DataContext!;
     private TopLevel Fenster => TopLevel.GetTopLevel(this)!;
 
     private void BeiSichern(object? s, RoutedEventArgs e) => Modell.JetztSichern();
+    private void BeiAntwort(object? s, RoutedEventArgs e) => Modell.Antworte(((Wahl)((Button)s!).DataContext!).Wert);
+    private void BeiAuswerfen(object? s, RoutedEventArgs e) => Modell.Auswerfen();
+    private void BeiNeuLesen(object? s, RoutedEventArgs e) => Modell.NeuLesen();
+    public void ZeigeSichern() => Reiter.SelectedIndex = 0;
+    public void ZeigeEinstellungen() => Reiter.SelectedIndex = 1;
     private void BeiAbbrechen(object? s, RoutedEventArgs e) => Modell.Abbrechen();
     private void BeiStoerungSchliessen(object? s, RoutedEventArgs e) => Modell.StoerungSchliessen();
     private void BeiSpeichern(object? s, RoutedEventArgs e) => Modell.Formular.Speichern();

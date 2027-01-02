@@ -61,7 +61,7 @@ public sealed class ImportWindow : Window, IWorking
     private static ImportWindow? _open;
 
     /// <summary>Es gibt nur ein Fenster, damit nie zwei Kopiervorgänge gleichzeitig laufen.</summary>
-    public static void Open(MainModel model, Window owner, bool ripped = false)
+    public static void Open(MainModel model, Window owner, bool ripped = false, IReadOnlyList<string>? sources = null)
     {
         if (_open != null) _open.Activate();
         else
@@ -71,6 +71,15 @@ public sealed class ImportWindow : Window, IWorking
             _open.Show(owner);
         }
         if (ripped) _ = _open.TakeRippedAsync();
+        if (sources != null) _ = _open.TakeAsync(sources);
+    }
+
+    /// <summary>Trägt diese Ordner ein und zeigt gleich die Vorschau.</summary>
+    private async Task TakeAsync(IReadOnlyList<string> sources)
+    {
+        if (_work != null) return;
+        _sources.Text = string.Join(Environment.NewLine, _plan == null ? Sources().Concat(sources).Distinct(StringComparer.OrdinalIgnoreCase) : sources);
+        await ScanAsync();
     }
 
     private ImportWindow(MainModel model)

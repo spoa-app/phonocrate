@@ -233,7 +233,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
             foreach (var t in rest) t.TargetExtension = AudioFormats.TargetFor(t.Extension, t.Lossless, settings.LossyImport);
             foreach (var known in FromRecords(folder.Key, rest))
             {
-                if (AllArea is { } area) known.Album.OwnArea = area;
+                if (AllArea is { } area) { known.Album.OwnArea = area; settings.Areas().Agree(known.Album); }
                 plan.Albums.Add(known);
             }
             plan.Albums.AddRange(Rejoin([.. Split(rest).Select(g => FromTags(folder.Key, g, AllArea))]));
@@ -374,7 +374,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
 
     private static bool Numbered(List<ImportTrack> tracks) => tracks.All(t => t.Number > 0) && tracks.Select(t => t.Number).Distinct().Count() == tracks.Count;
 
-    private static ImportAlbum FromTags(string folder, List<ImportTrack> tracks, Area? area = null)
+    private ImportAlbum FromTags(string folder, List<ImportTrack> tracks, Area? area = null)
     {
         area ??= tracks.All(t => t.Extension == ".m4b") ? Area.Audiobook : tracks.Select(t => t.Area).Distinct().ToList() is [{ } same] ? same : null;
         var book = (area ?? Areas.OfGenre(Most(tracks.Select(t => t.Genre)))) == Area.Audiobook;
@@ -407,7 +407,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         if (title == "") problems.Add(T("Album fehlt"));
         if (tracks.Any(t => t.Title == "")) problems.Add(T("Titelnamen fehlen"));
         var (toc, approximate) = MakeToc(tracks);
-        return new ImportAlbum
+        var album = new ImportAlbum
         {
             Folder = folder, Lossless = tracks[0].Lossless, Tracks = tracks, Toc = toc, Approximate = approximate, Renumbered = renumbered,
             State = problems.Count > 0 ? ImportState.Unclear : ImportState.Ready, Note = string.Join(", ", problems),
@@ -419,6 +419,9 @@ public sealed partial class Importer(OnlineData online, Settings settings)
                 Tracks = tracks.Select(t => new TrackInfo { Number = t.Number, Title = t.Title, Artist = t.Artist != "" ? t.Artist : artist, RecordingId = t.RecordingId }).ToList(),
             },
         };
+        // Wer den Bereich für alle festlegt, bekommt auch sein Genre.
+        if (AllArea != null) settings.Areas().Agree(album.Album);
+        return album;
     }
 
     private static string Most(IEnumerable<string> values) =>
@@ -938,7 +941,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
                     old.Files = [Path.GetFileName(target)];
                     // Prüfsumme und Bestätigung gehörten zu den alten Dateien.
                     (old.Checksum, old.Confirmed, old.Unsure) = (before?.Checksum ?? "", before?.Confirmed ?? 0, before?.Unsure ?? false);
-                    result.Tracks.Add(new(old.Number, old.Unsure ? TrackState.Suspicious : TrackState.Done, [target], "", old.Checksum, old.Confirmed));
+                    result.Tracks.Add(new(old.Number, old.Unsure ? TrackState.Suspicious : TrackState.Done, [target], "", old.Checksum, old.Confirmed, old.Corrected));
                 }
                 if (whole) record.ImportedFrom = history != null ? history.ImportedFrom : a.Folder;
                 record.Save(item.RecordPath);

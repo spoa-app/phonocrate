@@ -185,7 +185,7 @@ public class AreaTests
     public async Task BereichÜberlebtOhneBegleitdatei()
     {
         foreach (var n in new[] { 1, 2 }) Sound($"A/{n}.flac", $"title=Lied {n}", $"track={n}", "artist=Orchester", "album=Werk", "genre=Romantik");
-        await Import(new Settings { TargetFolder = New }, Area.Soundtrack);
+        await Import(new Settings { TargetFolder = New, AreaList = [new() { Id = "Soundtrack", FillGenre = false }] }, Area.Soundtrack);
         Directory.Delete(Old, true);
         Directory.Move(New, Old);
         foreach (var f in Directory.GetFiles(Old, "*.json", SearchOption.AllDirectories)) File.Delete(f);
@@ -203,6 +203,14 @@ public class AreaTests
         Assert.Equal(Area.Soundtrack, Parse("Hans", "Soundtrack", "classical").Area);
         Assert.Equal(Area.Audiobook, Parse("Hans", "Audio drama").Area);
         Assert.Equal((Area.Music, null), (Parse("Hans", "Live", "rock").Area, Parse("Hans; Franz", "", "rock").Composer));
+        // Steht der Bereich durch die Quelle fest, muss das Genre dazu passen.
+        Assert.Equal("Filmmusik; Classical", Parse("Hans", "Soundtrack", "classical").Genre);
+        Assert.Equal("Filmmusik; Ambient", Parse("Hans", "Soundtrack", "ambient").Genre);
+        Assert.Equal("Hörbuch", Parse("Hans", "Audiobook").Genre);
+        Assert.Equal("Rock", Parse("Hans", "Live", "rock").Genre);
+        var silent = new AlbumInfo { Artist = "Hans", Title = "T", Genre = "Classical", OwnArea = Area.Soundtrack };
+        new AreaSet([new() { Id = "Soundtrack", FillGenre = false }]).Agree(silent);
+        Assert.Equal("Classical", silent.Genre);
         var classic = Parse("Mozart; Wiener Philharmoniker", "");
         Assert.Equal((Area.Classical, "Mozart"), (classic.Area, classic.Composer));
     }
@@ -229,6 +237,10 @@ public class AreaTests
     [Fact]
     public void AusprobierenDerBereicheVerliertNichts()
     {
+        // Fehlt einem Album von früher das Genre seines Bereichs, kommt es dazu, wenn der Bereich noch einmal gewählt wird.
+        var wrong = new AreaGenre();
+        Assert.Equal("Classical", wrong.Choose("Classical", Area.Soundtrack, Area.Music));
+        Assert.Equal("Filmmusik; Classical", wrong.Choose("Classical", Area.Music, Area.Soundtrack));
         var choice = new AreaGenre();
         Assert.Equal("Hörbuch", choice.Choose("misc", Area.Music, Area.Audiobook));
         Assert.Equal("Klassik", choice.Choose("Hörbuch", Area.Audiobook, Area.Classical));

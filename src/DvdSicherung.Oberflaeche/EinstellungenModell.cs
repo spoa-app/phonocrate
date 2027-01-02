@@ -26,9 +26,9 @@ public sealed class EinstellungenModell : Beobachtbar
 
     public static IReadOnlyList<Wahl> VorhandenWahl => [
         new(T("Neuen Ordner mit Nummer anlegen"), BeiVorhandenemOrdner.Nummerieren),
-        new(T("Überschreiben"), BeiVorhandenemOrdner.Ueberschreiben), new(T("Nicht sichern"), BeiVorhandenemOrdner.Abbrechen)];
+        new(T("Überschreiben"), BeiVorhandenemOrdner.Ueberschreiben), new(T("Nicht sichern"), BeiVorhandenemOrdner.Abbrechen), new(T("Fragen"), BeiVorhandenemOrdner.Fragen)];
     public static IReadOnlyList<Wahl> GesichertWahl => [
-        new(T("Überspringen"), BeiBereitsGesicherterDisc.Ueberspringen), new(T("Noch einmal sichern"), BeiBereitsGesicherterDisc.ErneutSichern)];
+        new(T("Überspringen"), BeiBereitsGesicherterDisc.Ueberspringen), new(T("Noch einmal sichern"), BeiBereitsGesicherterDisc.ErneutSichern), new(T("Fragen"), BeiBereitsGesicherterDisc.Fragen)];
     public static IReadOnlyList<Wahl> LesefehlerWahl => [
         new(T("Abbrechen"), BeiLesefehler.Abbrechen), new(T("Lücken auffüllen und melden (nur ISO)"), BeiLesefehler.Auffuellen)];
     public static IReadOnlyList<Wahl> AuswerfenWahl => [
@@ -113,6 +113,9 @@ public sealed class EinstellungenModell : Beobachtbar
             catch (Exception e) when (e is SicherungsFehler or ArgumentException or IOException) { return e.Message; }
         }
     }
+
+    /// <summary>Hier steht etwas, das noch nicht übernommen ist.</summary>
+    public bool Geaendert => _entwurf.AlsJson() != _gespeichert.AlsJson();
 
     public void SetzeAutomatik(bool an) => _entwurf.AutomatischSichern = _gespeichert.AutomatischSichern = an;
 
