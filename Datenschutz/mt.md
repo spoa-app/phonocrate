@@ -8,6 +8,7 @@ Għal dawn il-funzjonijiet, PhonoCrate jikkuntattja servizzi ta' terzi. Bħal f'
 - Wikidata: l-artist u l-isem ta' album jew titlu, biss meta tikklikkja “Fittex fuq l-internet”.
 - GnuDB: l-identifikatur u l-werrej tas-CD u l-indirizz elettroniku tiegħek, biex jinstab it-tagħrif tal-album. Mingħajr indirizz, GnuDB ma jiġix ikkuntattjat.
 - Discogs: barcode jew artist u album, biss jekk daħħalt ċavetta tiegħek u MusicBrainz ma jsib xejn ċert. Permezz taċ-ċavetta Discogs jista' jorbot it-talbiet mal-kont tiegħek. Iċ-ċavetta tinżamm kriptata fuq il-PC tiegħek u tintbagħat biss lil Discogs.
+- Librerija Nazzjonali Ġermaniża (Deutsche Nationalbibliothek): l-awtur u t-titlu ta' awdjoktieb, biss meta tfittex in-narraturi. L-istess tagħrif imbagħad jintbagħat lil MusicBrainz u, biċ-ċavetta tiegħek, lil Discogs.
 - AcoustID: marka tal-ħoss u t-tul tat-titlu, biss meta tikklikkja “Agħraf mill-ħoss”. Mill-marka ma tistax terġa’ tinkiseb il-mużika. AcoustID jista’ jorbot it-talbiet mal-kont tiegħek permezz taċ-ċavetta. Iċ-ċavetta tinżamm kriptata fuq il-PC tiegħek u tintbagħat biss lil AcoustID. PhonoCrate ma jibgħatx l-indirizz elettroniku tiegħek lil dan is-servizz.
 - Cover Art Archive (Internet Archive): l-identifikatur tal-album, biex titniżżel il-qoxra.
 - Google: biss meta tikklikkja fuq “Fittex stampi fuq Google”. Il-browser tiegħek imbagħad jinfetaħ bl-artist u t-titlu tal-album bħala tfittxija. Jekk tkaxkar stampa mill-browser fil-programm, dan iniżżilha mis-sit tagħha jekk ikun meħtieġ.
