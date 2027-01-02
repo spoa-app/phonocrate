@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Sonuçları yeniden göster",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Bir sonuç seçersen yazdıklarının yerini alır. “Kendi bilgilerim” altında geri alırsın.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Buraya bir resim sürükle ya da Ctrl+V ile yapıştır",
- "Bild hier ablegen": "Resmi buraya bırak"
+ "Bild hier ablegen": "Resmi buraya bırak",
+ "Zuschneiden": "Kırp",
+ "Cover zuschneiden": "Kapağı kırp",
+ "Ganzes Bild": "Tüm resim",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Kapağın üzerine bir kare çiz. Köşelerden boyutunu değiştirir, içinden taşırsın. Klavyeyle: ok tuşları taşır, artı ve eksi boyutu değiştirir.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Seçim: {0} × {1} piksel, soldan {2}, üstten {3}"
 }

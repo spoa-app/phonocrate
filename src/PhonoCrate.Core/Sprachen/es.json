@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Mostrar de nuevo los resultados",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Si eliges un resultado, sustituye lo que escribiste. En «Datos propios» lo recuperas.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Arrastra una imagen aquí o pégala con Ctrl+V",
- "Bild hier ablegen": "Suelta la imagen aquí"
+ "Bild hier ablegen": "Suelta la imagen aquí",
+ "Zuschneiden": "Recortar",
+ "Cover zuschneiden": "Recortar carátula",
+ "Ganzes Bild": "Imagen completa",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Dibuja un cuadrado sobre la carátula. En las esquinas cambias el tamaño, por dentro lo mueves. Con el teclado: las flechas lo mueven, más y menos cambian el tamaño.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Recorte: {0} × {1} píxeles, {2} desde la izquierda, {3} desde arriba"
 }

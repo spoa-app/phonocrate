@@ -483,6 +483,15 @@ public partial class MainWindow : Window
         if (await new CoverWindow(_model, new AlbumInfo { Artist = _model.Artist.Trim(), Title = _model.Title.Trim() }).ShowDialog<Cover?>(this) is { } cover) _model.UseCover(cover);
     }
 
+    private async void CropCover(object? s, RoutedEventArgs e)
+    {
+        if (_model.CurrentCover is not { } before) return;
+        var (cover, problem) = await CropWindow.AskAsync(this, before);
+        if (problem != "") _model.Status = problem;
+        // Inzwischen kann eine andere CD da sein.
+        if (cover != null && _model.CurrentCover == before) _model.UseCover(cover);
+    }
+
     private async void ChooseCover(object? s, RoutedEventArgs e)
     {
         var choice = await this.DateiAsync(new FilePickerOpenOptions

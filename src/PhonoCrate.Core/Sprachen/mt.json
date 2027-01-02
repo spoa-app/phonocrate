@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Erġa’ uri r-riżultati",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Jekk tagħżel riżultat, jieħu post dak li ktibt. Taħt “Id-dettalji tiegħi” terġa’ ġġibu lura.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Kaxkar stampa hawn jew waħħalha b’Ctrl+V",
- "Bild hier ablegen": "Itlaq l-istampa hawn"
+ "Bild hier ablegen": "Itlaq l-istampa hawn",
+ "Zuschneiden": "Aqta’",
+ "Cover zuschneiden": "Aqta’ l-qoxra",
+ "Ganzes Bild": "Stampa sħiħa",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Iġbed kwadru fuq il-qoxra. Fil-kantunieri tibdel id-daqs, ġewwa tmexxih. Bit-tastiera: il-vleġeġ imexxuh, plus u minus ibiddlu d-daqs.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Qatgħa: {0} × {1} pixels, {2} mix-xellug, {3} minn fuq"
 }

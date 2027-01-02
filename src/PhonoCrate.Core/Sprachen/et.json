@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Näita vasteid uuesti",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Kui valid vaste, asendab see sinu sisestatu. Valikuga „Oma andmed“ saad selle tagasi.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Lohista pilt siia või kleebi klahvidega Ctrl+V",
- "Bild hier ablegen": "Lase pilt siin lahti"
+ "Bild hier ablegen": "Lase pilt siin lahti",
+ "Zuschneiden": "Kärbi",
+ "Cover zuschneiden": "Kärbi kaanepilti",
+ "Ganzes Bild": "Kogu pilt",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Tõmba kaanepildi peale ruut. Nurkadest muudad suurust, seest nihutad. Klaviatuuriga: nooled nihutavad, pluss ja miinus muudavad suurust.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Väljalõige: {0} × {1} pikslit, {2} vasakult, {3} ülalt"
 }

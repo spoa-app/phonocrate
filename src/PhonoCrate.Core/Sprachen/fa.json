@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "نمایش دوبارهٔ نتایج",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "اگر نتیجه‌ای را انتخاب کنید، جای نوشته‌های شما را می‌گیرد. زیر «اطلاعات خودم» آن‌ها را بازمی‌گردانید.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "تصویر را به اینجا بکشید یا با Ctrl+V بچسبانید",
- "Bild hier ablegen": "تصویر را اینجا رها کنید"
+ "Bild hier ablegen": "تصویر را اینجا رها کنید",
+ "Zuschneiden": "برش",
+ "Cover zuschneiden": "برش جلد",
+ "Ganzes Bild": "تصویر کامل",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "مربعی روی جلد بکشید. در گوشه‌ها اندازه را تغییر می‌دهید و از داخل آن را جابه‌جا می‌کنید. با صفحه‌کلید: کلیدهای جهت‌دار جابه‌جا می‌کنند، مثبت و منفی اندازه را تغییر می‌دهند.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "برش: {0} × {1} پیکسل، {2} از چپ، {3} از بالا"
 }

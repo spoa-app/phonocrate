@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Sýna niðurstöður aftur",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Ef þú velur niðurstöðu kemur hún í stað þess sem þú skrifaðir. Undir „Eigin upplýsingar“ færðu það aftur.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Dragðu mynd hingað eða límdu með Ctrl+V",
- "Bild hier ablegen": "Slepptu myndinni hér"
+ "Bild hier ablegen": "Slepptu myndinni hér",
+ "Zuschneiden": "Skera",
+ "Cover zuschneiden": "Skera hulstur",
+ "Ganzes Bild": "Öll myndin",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Dragðu ferning yfir hulstrið. Á hornunum breytir þú stærðinni, inni í færir þú hann. Með lyklaborði: örvar færa, plús og mínus breyta stærð.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Úrklippa: {0} × {1} dílar, {2} frá vinstri, {3} að ofan"
 }

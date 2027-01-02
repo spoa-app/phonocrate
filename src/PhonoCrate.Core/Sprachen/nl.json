@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Treffers weer tonen",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Kies je een treffer, dan vervangt die je invoer. Onder “Eigen gegevens” haal je die terug.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Sleep een afbeelding hierheen of plak met Ctrl+V",
- "Bild hier ablegen": "Laat de afbeelding hier los"
+ "Bild hier ablegen": "Laat de afbeelding hier los",
+ "Zuschneiden": "Bijsnijden",
+ "Cover zuschneiden": "Hoes bijsnijden",
+ "Ganzes Bild": "Hele afbeelding",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Sleep een vierkant over de hoes. Aan de hoeken verander je de grootte, binnenin verplaats je het. Met het toetsenbord: pijltjes verplaatsen, plus en min veranderen de grootte.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Uitsnede: {0} × {1} beeldpunten, {2} van links, {3} van boven"
 }

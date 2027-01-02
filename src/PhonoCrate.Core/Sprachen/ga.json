@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Taispeáin na torthaí arís",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Má roghnaíonn tú toradh, cuirtear é in ionad d’iontrálacha. Faoi “Mo shonraí féin” gheobhaidh tú ar ais iad.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Tarraing pictiúr anseo nó greamaigh le Ctrl+V",
- "Bild hier ablegen": "Scaoil an pictiúr anseo"
+ "Bild hier ablegen": "Scaoil an pictiúr anseo",
+ "Zuschneiden": "Bearr",
+ "Cover zuschneiden": "Bearr an clúdach",
+ "Ganzes Bild": "Pictiúr iomlán",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Tarraing cearnóg thar an gclúdach. Ag na cúinní athraíonn tú an méid, istigh bogann tú í. Leis an méarchlár: bogann na saigheada í, athraíonn plus agus lúide an méid.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Gearrthóg: {0} × {1} picteilín, {2} ón gclé, {3} ón mbarr"
 }

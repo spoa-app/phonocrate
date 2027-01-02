@@ -65,6 +65,7 @@
         </Border>
         <Button Content="{d:T 'Cover suchen'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="SearchCover" IsEnabled="{Binding HasDisc}" ToolTip.Tip="{d:T 'Im Cover Art Archive und bei Google Bilder, oder ein kopiertes Bild einfügen'}" />
         <Button Content="{d:T 'Eigenes Cover wählen'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="ChooseCover" IsEnabled="{Binding HasDisc}" />
+        <Button x:Name="CropButton" Content="{d:T 'Zuschneiden'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="CropCover" IsVisible="{Binding !NoCover}" IsEnabled="{Binding HasDisc}" ToolTip.Tip="{d:T 'Cover zuschneiden'}" />
         <Button Content="{d:T 'Kopie prüfen'}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="CheckStored" IsVisible="{Binding IsStored}" IsEnabled="{Binding HasDisc}"
                 ToolTip.Tip="{d:T 'Vergleicht die FLAC-Dateien mit den Kopien anderer Leute'}" />
       </StackPanel>

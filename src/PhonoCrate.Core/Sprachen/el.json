@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Εμφάνιση αποτελεσμάτων ξανά",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Αν επιλέξεις ένα αποτέλεσμα, αντικαθιστά όσα έγραψες. Στο «Δικά μου στοιχεία» τα παίρνεις πίσω.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Σύρε μια εικόνα εδώ ή επικόλλησε με Ctrl+V",
- "Bild hier ablegen": "Άφησε την εικόνα εδώ"
+ "Bild hier ablegen": "Άφησε την εικόνα εδώ",
+ "Zuschneiden": "Περικοπή",
+ "Cover zuschneiden": "Περικοπή εξωφύλλου",
+ "Ganzes Bild": "Ολόκληρη η εικόνα",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Σύρε ένα τετράγωνο πάνω στο εξώφυλλο. Στις γωνίες αλλάζεις το μέγεθος, μέσα το μετακινείς. Με το πληκτρολόγιο: τα βέλη μετακινούν, το συν και το πλην αλλάζουν το μέγεθος.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Απόσπασμα: {0} × {1} εικονοστοιχεία, {2} από αριστερά, {3} από πάνω"
 }

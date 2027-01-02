@@ -17,6 +17,14 @@ public static class Pictures
         return width > 0 ? Bitmap.DecodeToWidth(stream, width) : new Bitmap(stream);
     }
 
+    /// <returns>Null, wenn es kein lesbares Bild ist.</returns>
+    public static SKBitmap? ForEditing(byte[] data)
+    {
+        if (!Fits(data)) return null;
+        using var codec = SKCodec.Create(new MemoryStream(data));
+        return codec == null ? null : SKBitmap.Decode(codec);
+    }
+
     /// <summary>Liest nur die Angaben am Anfang. Was kein Bild ist, fällt erst beim Öffnen auf.</summary>
     public static bool Fits(byte[] data)
     {

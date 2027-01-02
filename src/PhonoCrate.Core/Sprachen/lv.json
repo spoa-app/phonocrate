@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Rādīt rezultātus vēlreiz",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Ja izvēlies rezultātu, tas aizstāj tevis ievadīto. Ar „Savi dati“ to atgūsi.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Ievelc attēlu šeit vai ielīmē ar Ctrl+V",
- "Bild hier ablegen": "Nomet attēlu šeit"
+ "Bild hier ablegen": "Nomet attēlu šeit",
+ "Zuschneiden": "Apgriezt",
+ "Cover zuschneiden": "Apgriezt vāciņu",
+ "Ganzes Bild": "Viss attēls",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Uzvelc kvadrātu uz vāciņa. Stūros maini izmēru, iekšpusē to pārvieto. Ar tastatūru: bultiņas pārvieto, pluss un mīnuss maina izmēru.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Izgriezums: {0} × {1} pikseļi, {2} no kreisās, {3} no augšas"
 }

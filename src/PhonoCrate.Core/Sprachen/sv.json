@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Visa träffar igen",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Väljer du en träff ersätter den det du skrivit. Under ”Egna uppgifter” får du tillbaka det.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Dra en bild hit eller klistra in med Ctrl+V",
- "Bild hier ablegen": "Släpp bilden här"
+ "Bild hier ablegen": "Släpp bilden här",
+ "Zuschneiden": "Beskär",
+ "Cover zuschneiden": "Beskär omslag",
+ "Ganzes Bild": "Hela bilden",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Dra en kvadrat över omslaget. I hörnen ändrar du storleken, inuti flyttar du den. Med tangentbordet: piltangenter flyttar, plus och minus ändrar storleken.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Utsnitt: {0} × {1} bildpunkter, {2} från vänster, {3} uppifrån"
 }

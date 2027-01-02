@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Találatok újra",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Ha találatot választasz, az lecseréli, amit beírtál. A „Saját adatok” alatt visszakapod.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Húzz ide egy képet, vagy illeszd be: Ctrl+V",
- "Bild hier ablegen": "Itt engedd el a képet"
+ "Bild hier ablegen": "Itt engedd el a képet",
+ "Zuschneiden": "Körbevágás",
+ "Cover zuschneiden": "Borító körbevágása",
+ "Ganzes Bild": "Teljes kép",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Húzz egy négyzetet a borítóra. A sarkoknál átméretezed, belül mozgatod. Billentyűzettel: a nyilak mozgatják, a plusz és a mínusz átméretezi.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Kivágás: {0} × {1} képpont, {2} balról, {3} felülről"
 }

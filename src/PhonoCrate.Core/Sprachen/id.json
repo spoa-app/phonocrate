@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Tampilkan lagi hasilnya",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Jika kamu memilih hasil, isianmu akan diganti. Di “Data sendiri” kamu mendapatkannya kembali.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Seret gambar ke sini atau tempel dengan Ctrl+V",
- "Bild hier ablegen": "Lepaskan gambar di sini"
+ "Bild hier ablegen": "Lepaskan gambar di sini",
+ "Zuschneiden": "Pangkas",
+ "Cover zuschneiden": "Pangkas sampul",
+ "Ganzes Bild": "Gambar penuh",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Tarik persegi di atas sampul. Di sudut kamu mengubah ukuran, di dalam kamu memindahkannya. Dengan papan ketik: panah memindahkan, plus dan minus mengubah ukuran.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Potongan: {0} × {1} piksel, {2} dari kiri, {3} dari atas"
 }

@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Träffer wider zeige",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Wänn en Träffer uswählsch, ersetzt er dini Iigabe. Under „Eigeni Aagabe“ holsch si zrugg.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Bild dahii zieh oder mit Ctrl+V iifüege",
- "Bild hier ablegen": "Bild da loslah"
+ "Bild hier ablegen": "Bild da loslah",
+ "Zuschneiden": "Zueschniide",
+ "Cover zuschneiden": "Cover zueschniide",
+ "Ganzes Bild": "Ganzes Bild",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Zieh es Quadrat über s Cover. A de Egge änderisch d Grössi, ine verschiebsch es. Mit de Tastatur: Pfiiltaste verschiebed, Plus und Minus ändered d Grössi.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Usschnitt: {0} × {1} Bildpünkt, {2} vo links, {3} vo obe"
 }

@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Знову показати збіги",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Якщо вибрати збіг, він замінить введене тобою. У «Власні дані» ти повернеш це назад.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Перетягни зображення сюди або встав через Ctrl+V",
- "Bild hier ablegen": "Відпусти зображення тут"
+ "Bild hier ablegen": "Відпусти зображення тут",
+ "Zuschneiden": "Обрізати",
+ "Cover zuschneiden": "Обрізати обкладинку",
+ "Ganzes Bild": "Усе зображення",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Намалюй квадрат на обкладинці. За кути змінюєш розмір, усередині його переміщуєш. З клавіатури: стрілки переміщують, плюс і мінус змінюють розмір.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Фрагмент: {0} × {1} пікселів, {2} зліва, {3} згори"
 }

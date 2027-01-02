@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Прикажи ги погодоците пак",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Ако избереш погодок, тој го заменува внесеното. Под „Сопствени податоци“ го враќаш.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Повлечи слика овде или вметни со Ctrl+V",
- "Bild hier ablegen": "Пушти ја сликата овде"
+ "Bild hier ablegen": "Пушти ја сликата овде",
+ "Zuschneiden": "Исечи",
+ "Cover zuschneiden": "Исечи ја обвивката",
+ "Ganzes Bild": "Цела слика",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Повлечи квадрат преку обвивката. На аглите ја менуваш големината, внатре го поместуваш. Со тастатура: стрелките поместуваат, плус и минус ја менуваат големината.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Исечок: {0} × {1} пиксели, {2} одлево, {3} одозгора"
 }

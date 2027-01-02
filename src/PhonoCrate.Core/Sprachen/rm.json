@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Mussar puspè ils resultats",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Sche ti tschernas in resultat, remplazza el tias endataziuns. Sut «Atgnas indicaziuns» las survegns ti enavos.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Tira in maletg nà qua u encolla cun Ctrl+V",
- "Bild hier ablegen": "Lascha crudar il maletg qua"
+ "Bild hier ablegen": "Lascha crudar il maletg qua",
+ "Zuschneiden": "Tagliar",
+ "Cover zuschneiden": "Tagliar la cuverta",
+ "Ganzes Bild": "Entir maletg",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Tira in quadrat sur la cuverta. Als chantuns midas ti la grondezza, a l’intern al spustas ti. Cun la tastatura: las frizzas spustan, plus e minus midan la grondezza.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Detagl: {0} × {1} pixels, {2} da sanestra, {3} da sura"
 }

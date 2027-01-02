@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Shfaq sërish rezultatet",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Nëse zgjedh një rezultat, ai zëvendëson çfarë ke shkruar. Te “Të dhënat e mia” e merr prapa.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Tërhiq një figurë këtu ose ngjite me Ctrl+V",
- "Bild hier ablegen": "Lësho figurën këtu"
+ "Bild hier ablegen": "Lësho figurën këtu",
+ "Zuschneiden": "Prit",
+ "Cover zuschneiden": "Prit kopertinën",
+ "Ganzes Bild": "Figura e plotë",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Vizato një katror mbi kopertinë. Te qoshet ndryshon madhësinë, brenda e lëviz. Me tastierë: shigjetat e lëvizin, plus dhe minus ndryshojnë madhësinë.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Prerja: {0} × {1} piksel, {2} nga e majta, {3} nga lart"
 }

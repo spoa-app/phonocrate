@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Réafficher les résultats",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Si tu choisis un résultat, il remplace ta saisie. Sous « Mes propres données », tu la retrouves.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Glisse une image ici ou colle-la avec Ctrl+V",
- "Bild hier ablegen": "Dépose l’image ici"
+ "Bild hier ablegen": "Dépose l’image ici",
+ "Zuschneiden": "Recadrer",
+ "Cover zuschneiden": "Recadrer la pochette",
+ "Ganzes Bild": "Image entière",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Trace un carré sur la pochette. Aux coins tu changes la taille, à l’intérieur tu le déplaces. Au clavier : les flèches déplacent, plus et moins changent la taille.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Cadrage : {0} × {1} pixels, {2} depuis la gauche, {3} depuis le haut"
 }

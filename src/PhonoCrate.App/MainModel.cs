@@ -602,6 +602,7 @@ public sealed class MainModel : Observable
     private string _narrator = "";
     public string Narrator { get => _narrator; set => Set(ref _narrator, value); }
     public Bitmap? CoverImage { get => _coverImage; private set { Set(ref _coverImage, value); Changed(nameof(NoCover)); } }
+    public Cover? CurrentCover => _cover;
     public bool NoCover => _coverImage == null;
     public bool Busy
     {

@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "重新显示结果",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "选择某个结果后，它会替换您填写的内容。在“自己填写的信息”中可以恢复。",
  "Bild hierher ziehen oder mit Strg+V einfügen": "将图片拖到这里，或用 Ctrl+V 粘贴",
- "Bild hier ablegen": "在此放下图片"
+ "Bild hier ablegen": "在此放下图片",
+ "Zuschneiden": "裁剪",
+ "Cover zuschneiden": "裁剪封面",
+ "Ganzes Bild": "整张图片",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "在封面上拖出一个正方形。拖动四角可改变大小，拖动内部可移动。使用键盘：方向键移动，加号和减号改变大小。",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "选区：{0} × {1} 像素，距左 {2}，距上 {3}"
 }

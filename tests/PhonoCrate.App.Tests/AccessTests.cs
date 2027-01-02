@@ -286,7 +286,9 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Check("Cover suchen", covers);
             covers.Close();
             await Open("Cover suchen, Lied", new CoverWindow(model, items[0].Album, items[0].Album.Tracks[0]));
-            var picture = new PictureWindow("Die Demoband Testsignale", Demo.CoverImage);
+            var whole = OnlineData.ToCover(Demo.CoverImage(), "")!;
+            await Open("Cover zuschneiden", new CropWindow(whole, Pictures.Decode(whole.Data), new(10, 10, 100, 100), true));
+            var picture = new PictureWindow("Die Demoband Testsignale", Demo.CoverImage, _ => Task.CompletedTask);
             picture.Show();
             picture.Activate();
             await Task.Delay(300);

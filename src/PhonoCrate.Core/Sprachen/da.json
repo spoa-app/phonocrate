@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Vis fund igen",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Vælger du et fund, erstatter det dine indtastninger. Under „Egne oplysninger“ får du dem tilbage.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Træk et billede hertil, eller indsæt med Ctrl+V",
- "Bild hier ablegen": "Slip billedet her"
+ "Bild hier ablegen": "Slip billedet her",
+ "Zuschneiden": "Beskær",
+ "Cover zuschneiden": "Beskær cover",
+ "Ganzes Bild": "Hele billedet",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Træk et kvadrat hen over coveret. I hjørnerne ændrer du størrelsen, indeni flytter du det. Med tastaturet: piletaster flytter, plus og minus ændrer størrelsen.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Udsnit: {0} × {1} billedpunkter, {2} fra venstre, {3} fra oven"
 }

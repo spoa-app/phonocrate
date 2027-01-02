@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "परिणाम फिर दिखाएँ",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "कोई परिणाम चुनने पर वह आपकी लिखी जानकारी की जगह ले लेता है। “अपनी जानकारी” में वह वापस मिलती है।",
  "Bild hierher ziehen oder mit Strg+V einfügen": "चित्र यहाँ खींचें या Ctrl+V से चिपकाएँ",
- "Bild hier ablegen": "चित्र यहाँ छोड़ें"
+ "Bild hier ablegen": "चित्र यहाँ छोड़ें",
+ "Zuschneiden": "काटें",
+ "Cover zuschneiden": "कवर काटें",
+ "Ganzes Bild": "पूरा चित्र",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "कवर पर एक वर्ग खींचें। कोनों से आकार बदलें, अंदर से उसे खिसकाएँ। कीबोर्ड से: तीर खिसकाते हैं, प्लस और माइनस आकार बदलते हैं।",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "चुना भाग: {0} × {1} पिक्सेल, बाएँ से {2}, ऊपर से {3}"
 }

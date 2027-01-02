@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "إظهار النتائج مجددًا",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "عند اختيار نتيجة تحل محل ما أدخلته. تستعيده تحت «بياناتي الخاصة».",
  "Bild hierher ziehen oder mit Strg+V einfügen": "اسحب صورة إلى هنا أو الصقها بـ Ctrl+V",
- "Bild hier ablegen": "أفلت الصورة هنا"
+ "Bild hier ablegen": "أفلت الصورة هنا",
+ "Zuschneiden": "اقتصاص",
+ "Cover zuschneiden": "اقتصاص الغلاف",
+ "Ganzes Bild": "الصورة كاملة",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "ارسم مربعًا فوق الغلاف. من الزوايا تغيّر الحجم، ومن الداخل تنقله. بلوحة المفاتيح: الأسهم للنقل، وعلامتا الزائد والناقص لتغيير الحجم.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "المقطع: {0} × {1} بكسل، {2} من اليسار، {3} من الأعلى"
 }

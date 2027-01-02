@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Arată din nou rezultatele",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Dacă alegi un rezultat, acesta înlocuiește ce ai scris. La „Date proprii” recuperezi totul.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Trage o imagine aici sau lipește cu Ctrl+V",
- "Bild hier ablegen": "Lasă imaginea aici"
+ "Bild hier ablegen": "Lasă imaginea aici",
+ "Zuschneiden": "Decupează",
+ "Cover zuschneiden": "Decupează coperta",
+ "Ganzes Bild": "Imaginea întreagă",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Trage un pătrat peste copertă. La colțuri schimbi mărimea, în interior îl muți. Cu tastatura: săgețile mută, plus și minus schimbă mărimea.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Decupaj: {0} × {1} pixeli, {2} din stânga, {3} de sus"
 }

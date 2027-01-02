@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Show matches again",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "If you choose a match, it replaces your entries. Under “My own details” you get them back.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Drag a picture here or paste it with Ctrl+V",
- "Bild hier ablegen": "Drop the picture here"
+ "Bild hier ablegen": "Drop the picture here",
+ "Zuschneiden": "Crop",
+ "Cover zuschneiden": "Crop cover",
+ "Ganzes Bild": "Whole picture",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Draw a square over the cover. Drag the corners to resize it, drag inside to move it. With the keyboard: arrow keys move it, plus and minus change the size.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Selection: {0} × {1} pixels, {2} from the left, {3} from the top"
 }

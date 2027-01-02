@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Ponovno prikaži pogotke",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Ako odabereš pogodak, zamijenit će tvoje unose. Pod „Vlastiti podaci“ ih vraćaš.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Povuci sliku ovamo ili zalijepi s Ctrl+V",
- "Bild hier ablegen": "Ispusti sliku ovdje"
+ "Bild hier ablegen": "Ispusti sliku ovdje",
+ "Zuschneiden": "Izreži",
+ "Cover zuschneiden": "Izreži omot",
+ "Ganzes Bild": "Cijela slika",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Povuci kvadrat preko omota. Na kutovima mijenjaš veličinu, iznutra ga pomičeš. Tipkovnicom: strelice pomiču, plus i minus mijenjaju veličinu.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Izrezak: {0} × {1} piksela, {2} slijeva, {3} odozgo"
 }

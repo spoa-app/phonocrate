@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Pokaż trafienia ponownie",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Jeśli wybierzesz trafienie, zastąpi ono twoje wpisy. W „Własne dane” je odzyskasz.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Przeciągnij tu obraz albo wklej go za pomocą Ctrl+V",
- "Bild hier ablegen": "Upuść obraz tutaj"
+ "Bild hier ablegen": "Upuść obraz tutaj",
+ "Zuschneiden": "Przytnij",
+ "Cover zuschneiden": "Przytnij okładkę",
+ "Ganzes Bild": "Cały obraz",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Narysuj kwadrat na okładce. W rogach zmieniasz rozmiar, w środku go przesuwasz. Z klawiatury: strzałki przesuwają, plus i minus zmieniają rozmiar.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Wycinek: {0} × {1} pikseli, {2} od lewej, {3} od góry"
 }

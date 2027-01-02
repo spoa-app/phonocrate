@@ -255,6 +255,92 @@ public partial class AccessTests
     }, CancellationToken.None);
 
     /// <summary>„Gelesen von“ gibt es nur bei Hörbüchern, und ein zweifelhafter Treffer steht nicht ungefragt in den Feldern.</summary>
+    /// <summary>Der Ausschnitt ist immer quadratisch, bleibt im Bild und kommt jedes Mal aus dem ursprünglichen Bild.</summary>
+    [Fact]
+    public Task SprecherUndCoverZuschneiden() => _stage.Session.Dispatch(async () =>
+    {
+        using var drawn = new SkiaSharp.SKBitmap(600, 400);
+        drawn.Erase(SkiaSharp.SKColors.Black);
+        for (var x = 200; x < 400; x++) for (var y = 100; y < 300; y++) drawn.SetPixel(x, y, SkiaSharp.SKColors.Red);
+        using var png = drawn.Encode(SkiaSharp.SKEncodedImageFormat.Png, 100);
+        var full = PhonoCrate.Core.OnlineData.ToCover(png.ToArray(), "")!;
+        var window = new CropWindow(full, Pictures.Decode(full.Data), null, false);
+        window.Show();
+        await Task.Delay(50);
+        var view = window.GetVisualDescendants().OfType<CropView>().Single();
+        Assert.Equal(new PixelRect(100, 0, 400, 400), view.Part);
+        // Bildpunkt im Fenster
+        Point At(double x, double y)
+        {
+            var scale = Math.Min((view.Bounds.Width - 14) / 600, (view.Bounds.Height - 14) / 400);
+            return view.TranslatePoint(new((view.Bounds.Width - 600 * scale) / 2 + x * scale, (view.Bounds.Height - 400 * scale) / 2 + y * scale), window)!.Value;
+        }
+        void Drag(Point a, Point b) { window.MouseDown(a, MouseButton.Left); window.MouseMove(b); window.MouseUp(b, MouseButton.Left); }
+        static bool Near(PixelRect a, PixelRect b) => a.Width == a.Height && Math.Abs(a.X - b.X) < 4 && Math.Abs(a.Y - b.Y) < 4 && Math.Abs(a.Width - b.Width) < 4;
+        // Neu aufziehen, an der Ecke ändern, verschieben, über den Rand hinaus.
+        Drag(At(200, 100), At(400, 290));
+        Assert.True(Near(view.Part, new(200, 100, 200, 200)), view.Part.ToString());
+        await Task.Delay(50);
+        Shoot(window, "zuschneiden");
+        Drag(At(200, 100), At(250, 150));
+        Assert.True(Near(view.Part, new(250, 150, 150, 150)), view.Part.ToString());
+        Drag(At(300, 200), At(900, 900));
+        Assert.Equal((600, 400), (view.Part.Right, view.Part.Bottom));
+        var before = view.Part;
+        window.MouseDown(At(50, 50), MouseButton.Left);
+        window.MouseUp(At(50, 50), MouseButton.Left);
+        Assert.Equal(before, view.Part);
+        Drag(At(400, 300), At(0, 0));
+        Assert.True(Near(view.Part, new(100, 0, 300, 300)), view.Part.ToString());
+        // Tastatur
+        before = view.Part;
+        window.KeyPressQwerty(PhysicalKey.ArrowRight, RawInputModifiers.Control);
+        window.KeyPressQwerty(PhysicalKey.ArrowDown, RawInputModifiers.None);
+        Assert.Equal(new PixelRect(before.X + 1, before.Y + 8, before.Width, before.Height), view.Part);
+        window.KeyPressQwerty(PhysicalKey.NumPadSubtract, RawInputModifiers.None);
+        Assert.Equal((before.Width - 16, before.Height - 16), (view.Part.Width, view.Part.Height));
+        for (var i = 0; i < 60; i++) window.KeyPressQwerty(PhysicalKey.NumPadAdd, RawInputModifiers.None);
+        Assert.Equal((400, 400), (view.Part.Width, view.Part.Height));
+        window.Close();
+
+        var cut = Crop.Cut(full, new(200, 100, 200, 200))!;
+        using (var seen = SkiaSharp.SKBitmap.Decode(cut.Data)) Assert.Equal((200, 200, true), (seen.Width, seen.Height, seen.GetPixel(3, 3).Red > 240 && seen.GetPixel(196, 196).Red > 240));
+        Assert.Equal((full, new PixelRect(200, 100, 200, 200)), Crop.Before(cut));
+        Assert.Same(full, Crop.Cut(full, new(0, 0, 600, 400)));
+        Assert.Null(Crop.Cut(new([1, 2, 3], "", "", ""), new(0, 0, 10, 10)));
+
+        // Vom Hauptfenster aus, mit dem Weg zurück zum ganzen Bild.
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "zuschneiden"), PlaySound = false, WatchDrives = false, CompareChecksums = false, DownloadCover = false, AutoStart = false, CheckForUpdates = false });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        var crop = Inside<Button>(main, "CropButton");
+        model.ReadAgain();
+        await Wait(() => model.HasDisc && model.Artist != "");
+        Assert.False(crop.IsVisible);
+        model.UseCover(full);
+        await Task.Delay(50);
+        Assert.True(crop.IsVisible);
+        async Task<CropWindow> Open()
+        {
+            crop.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            await Wait(() => main.OwnedWindows.OfType<CropWindow>().Any());
+            return main.OwnedWindows.OfType<CropWindow>().Single();
+        }
+        static void Press(Window w, string text) => w.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == text).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        var ask = await Open();
+        await Task.Delay(50);
+        Press(ask, "Übernehmen");
+        await Wait(() => model.CurrentCover != full);
+        Assert.Equal(new PixelSize(400, 400), model.CoverImage!.PixelSize);
+        Shoot(main, "zugeschnitten");
+        ask = await Open();
+        await Task.Delay(50);
+        Press(ask, "Ganzes Bild");
+        await Wait(() => model.CurrentCover == full);
+        main.Close();
+        return true;
+    }, CancellationToken.None);
+
     /// <summary>Bilder aus Browser und Explorer landen auf der Coverfläche, Ordner und Musik weiter im Fenster.</summary>
     [Fact]
     public Task SprecherUndCoverZiehen() => _stage.Session.Dispatch(async () =>

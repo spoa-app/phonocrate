@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Mostra di nuovo i risultati",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Se scegli un risultato, sostituisce quello che hai scritto. Sotto «Dati propri» lo recuperi.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Trascina qui un’immagine o incollala con Ctrl+V",
- "Bild hier ablegen": "Rilascia qui l’immagine"
+ "Bild hier ablegen": "Rilascia qui l’immagine",
+ "Zuschneiden": "Ritaglia",
+ "Cover zuschneiden": "Ritaglia copertina",
+ "Ganzes Bild": "Immagine intera",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Traccia un quadrato sulla copertina. Agli angoli cambi la dimensione, all’interno lo sposti. Con la tastiera: le frecce spostano, più e meno cambiano la dimensione.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Ritaglio: {0} × {1} pixel, {2} da sinistra, {3} dall’alto"
 }

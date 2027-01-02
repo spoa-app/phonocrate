@@ -45,8 +45,7 @@ public static partial class CoverFile
 
     private static byte[]? ToJpeg(byte[] data)
     {
-        if (!Pictures.Fits(data)) return null;
-        using var picture = SKBitmap.Decode(data);
+        using var picture = Pictures.ForEditing(data);
         if (picture == null) return null;
         // JPG kennt keine Durchsichtigkeit, sie würde sonst schwarz.
         using var solid = new SKBitmap(picture.Width, picture.Height, SKColorType.Rgba8888, SKAlphaType.Opaque);

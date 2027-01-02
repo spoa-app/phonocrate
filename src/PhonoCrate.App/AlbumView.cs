@@ -241,8 +241,10 @@ public sealed class AlbumView : DockPanel
         if (_discs.FirstOrDefault(i => i.HasCover == true) is not { } item) { if (First is not { } first) return; item = first; }
         // Bei Einzeltiteln stammt das Bild vom ersten Lied, danach geht auch die Suche.
         var what = Loose && All.Count > 0 ? $"{(All[0].Track.Artist != "" ? All[0].Track.Artist : item.Album.Artist)} {All[0].Track.Title}" : $"{item.Album.Artist} {item.Album.Title}";
-        var settings = _model.Settings;
-        _ = new PictureWindow(what, () => CoverFiles.Load(item, settings)).ShowDialog(Window);
+        var (settings, discs, song) = (_model.Settings, _discs, Loose && All.Count > 0 ? All[0].Track : null);
+        _ = new PictureWindow(what, () => CoverFiles.Load(item, settings), cover =>
+            // Nur die CDs, zu denen dieses Bild gehört. Liegen sie in eigenen Ordnern, hat jede ihr eigenes.
+            SetCoverAsync(song != null ? [item] : [.. discs.Where(d => Folders.Same(d.Folder, item.Folder))], song, cover)).ShowDialog(Window);
     }
 
     /// <summary>Liegen die CDs in eigenen Ordnern nebeneinander, ist es der Ordner darüber.</summary>

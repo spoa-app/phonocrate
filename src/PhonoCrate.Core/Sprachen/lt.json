@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Vėl rodyti atitikmenis",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Jei pasirinksi atitikmenį, jis pakeis tavo įrašus. Pasirinkęs „Savi duomenys“ juos susigrąžinsi.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Nutempk paveikslėlį čia arba įklijuok su Ctrl+V",
- "Bild hier ablegen": "Paleisk paveikslėlį čia"
+ "Bild hier ablegen": "Paleisk paveikslėlį čia",
+ "Zuschneiden": "Apkirpti",
+ "Cover zuschneiden": "Apkirpti viršelį",
+ "Ganzes Bild": "Visas paveikslėlis",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Nubrėžk kvadratą ant viršelio. Kampuose keiti dydį, viduje jį perkeli. Klaviatūra: rodyklės perkelia, pliusas ir minusas keičia dydį.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Iškarpa: {0} × {1} taškų, {2} nuo kairės, {3} nuo viršaus"
 }

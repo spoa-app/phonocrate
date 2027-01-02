@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Dangos y canlyniadau eto",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Os dewisi ganlyniad, mae’n disodli dy gofnodion. Dan “Fy manylion i” cei di nhw yn ôl.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Llusga lun yma neu gludo gyda Ctrl+V",
- "Bild hier ablegen": "Gollwng y llun yma"
+ "Bild hier ablegen": "Gollwng y llun yma",
+ "Zuschneiden": "Tocio",
+ "Cover zuschneiden": "Tocio’r clawr",
+ "Ganzes Bild": "Llun cyfan",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Llusga sgwâr dros y clawr. Wrth y corneli rwyt ti’n newid y maint, y tu mewn rwyt ti’n ei symud. Gyda’r bysellfwrdd: saethau i symud, plws a minws i newid y maint.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Toriad: {0} × {1} picsel, {2} o’r chwith, {3} o’r brig"
 }

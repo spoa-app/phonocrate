@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Näytä osumat uudelleen",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Jos valitset osuman, se korvaa kirjoittamasi tiedot. Kohdasta ”Omat tiedot” saat ne takaisin.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Vedä kuva tähän tai liitä näppäimillä Ctrl+V",
- "Bild hier ablegen": "Pudota kuva tähän"
+ "Bild hier ablegen": "Pudota kuva tähän",
+ "Zuschneiden": "Rajaa",
+ "Cover zuschneiden": "Rajaa kansikuva",
+ "Ganzes Bild": "Koko kuva",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Vedä neliö kansikuvan päälle. Kulmista muutat kokoa, sisältä siirrät. Näppäimistöllä: nuolet siirtävät, plus ja miinus muuttavat kokoa.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Rajaus: {0} × {1} kuvapistettä, {2} vasemmalta, {3} ylhäältä"
 }

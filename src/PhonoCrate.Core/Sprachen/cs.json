@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Znovu zobrazit nálezy",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Když vybereš nález, nahradí tvé údaje. Pod „Vlastní údaje“ je získáš zpět.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Přetáhni sem obrázek nebo ho vlož pomocí Ctrl+V",
- "Bild hier ablegen": "Obrázek pusť sem"
+ "Bild hier ablegen": "Obrázek pusť sem",
+ "Zuschneiden": "Oříznout",
+ "Cover zuschneiden": "Oříznout obal",
+ "Ganzes Bild": "Celý obrázek",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Táhni přes obal čtverec. V rozích měníš velikost, uvnitř ho posouváš. Klávesnicí: šipky posouvají, plus a minus mění velikost.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Výřez: {0} × {1} bodů, {2} zleva, {3} shora"
 }

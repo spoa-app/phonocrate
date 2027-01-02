@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Снова показать совпадения",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Если выбрать совпадение, оно заменит введённое вами. В «Свои данные» вы вернёте это обратно.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Перетащите картинку сюда или вставьте с Ctrl+V",
- "Bild hier ablegen": "Отпустите картинку здесь"
+ "Bild hier ablegen": "Отпустите картинку здесь",
+ "Zuschneiden": "Обрезать",
+ "Cover zuschneiden": "Обрезать обложку",
+ "Ganzes Bild": "Всё изображение",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Нарисуйте квадрат на обложке. За углы меняется размер, внутри он перемещается. С клавиатуры: стрелки перемещают, плюс и минус меняют размер.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Фрагмент: {0} × {1} пикселей, {2} слева, {3} сверху"
 }

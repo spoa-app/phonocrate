@@ -1410,5 +1410,10 @@
  "Treffer wieder zeigen": "Hiện lại kết quả",
  "Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.": "Nếu chọn một kết quả, nó sẽ thay thế nội dung bạn đã nhập. Ở “Thông tin của tôi” bạn lấy lại được.",
  "Bild hierher ziehen oder mit Strg+V einfügen": "Kéo ảnh vào đây hoặc dán bằng Ctrl+V",
- "Bild hier ablegen": "Thả ảnh vào đây"
+ "Bild hier ablegen": "Thả ảnh vào đây",
+ "Zuschneiden": "Cắt",
+ "Cover zuschneiden": "Cắt ảnh bìa",
+ "Ganzes Bild": "Toàn bộ ảnh",
+ "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Kéo một hình vuông trên ảnh bìa. Ở các góc bạn đổi kích thước, bên trong bạn di chuyển nó. Bằng bàn phím: phím mũi tên để di chuyển, cộng và trừ để đổi kích thước.",
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Vùng cắt: {0} × {1} điểm ảnh, {2} từ trái, {3} từ trên"
 }
