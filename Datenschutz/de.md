@@ -7,6 +7,7 @@ Für diese Funktionen fragt PhonoCrate fremde Dienste. Wie bei jeder Internetver
 - MusicBrainz: Kennung und Inhaltsverzeichnis der CD oder Suchbegriffe wie Künstler und Titel, um Titeldaten und Cover zu finden.
 - Wikidata: Künstler und Name eines Albums oder Titels, nur wenn du „Im Internet nachsehen“ anklickst.
 - GnuDB: Kennung und Inhaltsverzeichnis der CD und deine E-Mail-Adresse, um Titeldaten zu finden. Ohne eingetragene Adresse wird GnuDB nicht gefragt.
+- Discogs: Strichcode oder Künstler und Album, nur wenn du einen eigenen Schlüssel eingetragen hast und MusicBrainz nichts Sicheres findet. Discogs kann die Abfragen über den Schlüssel deinem Konto zuordnen. Der Schlüssel liegt verschlüsselt auf deinem PC und geht nur an Discogs.
 - Cover Art Archive (Internet Archive): Kennung des Albums, um das Cover zu laden.
 - Google: nur wenn du auf „Bei Google Bilder suchen“ klickst. Dann öffnet sich dein Browser mit Künstler und Albumtitel als Suchbegriff. Ziehst du ein Bild aus dem Browser ins Programm, lädt es das Bild bei Bedarf von dessen Webseite.
 - CUETools-Datenbank: Inhaltsverzeichnis der CD, um Prüfsummen zu vergleichen.

@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "사진에서 바코드를 찾을 수 없습니다. 더 가까이 가서 휴대폰을 움직이지 마세요.",
  "Strichcode fotografieren": "바코드 촬영",
  "Oder die Nummer eintippen": "또는 번호 입력",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "PC가 응답하지 않습니다. 그곳의 창이 아직 열려 있나요?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "PC가 응답하지 않습니다. 그곳의 창이 아직 열려 있나요?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs가 키를 받아들이지 않습니다. 설정의 “곡 정보”에서 확인하세요.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "MusicBrainz에서 확실한 결과를 찾지 못하면 Discogs가 바코드와 검색을 돕습니다. 그곳의 무료 계정이 필요합니다. “키 받기”를 클릭하고 Discogs에서 “Generate new token”으로 키를 만들어 여기에 붙여 넣으세요. 키가 없으면 Discogs는 꺼져 있습니다.",
+ "Schlüssel für Discogs": "Discogs 키",
+ "Schlüssel holen": "키 받기"
 }

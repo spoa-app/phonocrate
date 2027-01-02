@@ -105,6 +105,7 @@ public partial class SettingsWindow : Window
     }
 
     private async void OpenManual(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ManualUrl));
+    private async void OpenDiscogs(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(OnlineData.DiscogsTokenPage));
     private async void OpenProject(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ProjectUrl));
 
     /// <summary>Öffnet den Ordner für eigene Sprachdateien. Die Vorlage darin ist immer die der laufenden Version.</summary>

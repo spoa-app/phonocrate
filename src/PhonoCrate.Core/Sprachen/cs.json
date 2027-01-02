@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Na snímku není vidět žádný čárový kód. Přibliž se a drž mobil v klidu.",
  "Strichcode fotografieren": "Vyfotit čárový kód",
  "Oder die Nummer eintippen": "Nebo zadej číslo",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Počítač neodpovídá. Je tam okno ještě otevřené?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Počítač neodpovídá. Je tam okno ještě otevřené?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs tvůj klíč nepřijímá. Zkontroluj ho v nastavení pod „Údaje o skladbách“.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs pomáhá s čárovým kódem a hledáním, když MusicBrainz nenajde nic jistého. Potřebuješ tam bezplatný účet. Klikni na „Získat klíč“, vytvoř ho na Discogs pomocí “Generate new token” a vlož ho sem. Bez klíče zůstane Discogs vypnutý.",
+ "Schlüssel für Discogs": "Klíč pro Discogs",
+ "Schlüssel holen": "Získat klíč"
 }

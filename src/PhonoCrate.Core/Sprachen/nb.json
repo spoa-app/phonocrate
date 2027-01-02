@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Det er ingen strekkode å se på bildet. Gå nærmere og hold mobilen i ro.",
  "Strichcode fotografieren": "Ta bilde av strekkoden",
  "Oder die Nummer eintippen": "Eller skriv inn nummeret",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "PC-en svarer ikke. Er vinduet der fortsatt åpent?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "PC-en svarer ikke. Er vinduet der fortsatt åpent?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs godtar ikke nøkkelen din. Sjekk den i innstillingene under «Spordata».",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs hjelper med strekkode og søk når MusicBrainz ikke finner noe sikkert. Du trenger en gratis konto der. Klikk på «Hent nøkkel», lag den hos Discogs med “Generate new token” og lim den inn her. Uten nøkkel er Discogs av.",
+ "Schlüssel für Discogs": "Nøkkel for Discogs",
+ "Schlüssel holen": "Hent nøkkel"
 }

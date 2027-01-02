@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Pildil pole ribakoodi näha. Mine lähemale ja hoia telefoni paigal.",
  "Strichcode fotografieren": "Pildista ribakoodi",
  "Oder die Nummer eintippen": "Või tipi number",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Arvuti ei vasta. Kas aken on seal veel avatud?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Arvuti ei vasta. Kas aken on seal veel avatud?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs ei võta su võtit vastu. Palun kontrolli seda seadetes jaotises „Lugude andmed“.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs aitab ribakoodi ja otsinguga, kui MusicBrainz ei leia midagi kindlat. Selleks on sul vaja seal tasuta kontot. Klõpsa „Hangi võti“, loo see Discogsis nupuga “Generate new token” ja kleebi siia. Ilma võtmeta jääb Discogs välja.",
+ "Schlüssel für Discogs": "Discogsi võti",
+ "Schlüssel holen": "Hangi võti"
 }

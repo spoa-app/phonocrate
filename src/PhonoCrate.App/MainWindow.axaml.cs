@@ -125,6 +125,11 @@ public partial class MainWindow : Window
         if (e.Key == Avalonia.Input.Key.Enter) await _model.SearchAsync();
     }
 
+    private async void OpenDataPage(object? s, RoutedEventArgs e)
+    {
+        if (_model.DataPage is { } page) await Launcher.LaunchUriAsync(new Uri(page));
+    }
+
     private ScanWindow? _scan;
 
     /// <summary>Bleibt neben dem Hauptfenster offen, damit das Handy auch die nächsten CDs scannen kann.</summary>

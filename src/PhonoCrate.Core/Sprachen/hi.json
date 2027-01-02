@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "फ़ोटो में कोई बारकोड नहीं दिख रहा। पास जाएँ और फ़ोन स्थिर रखें।",
  "Strichcode fotografieren": "बारकोड की फ़ोटो लें",
  "Oder die Nummer eintippen": "या संख्या टाइप करें",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "PC जवाब नहीं दे रहा। क्या वहाँ विंडो अब भी खुली है?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "PC जवाब नहीं दे रहा। क्या वहाँ विंडो अब भी खुली है?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs आपकी कुंजी स्वीकार नहीं करता। कृपया उसे सेटिंग्स में “ट्रैक जानकारी” के अंतर्गत जाँचें।",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "जब MusicBrainz को कुछ पक्का नहीं मिलता, तो Discogs बारकोड और खोज में मदद करता है। इसके लिए वहाँ मुफ़्त खाता चाहिए। “कुंजी प्राप्त करें” पर क्लिक करें, Discogs पर “Generate new token” से कुंजी बनाएँ और यहाँ चिपकाएँ। कुंजी के बिना Discogs बंद रहता है।",
+ "Schlüssel für Discogs": "Discogs की कुंजी",
+ "Schlüssel holen": "कुंजी प्राप्त करें"
 }

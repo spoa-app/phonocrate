@@ -29,7 +29,7 @@ public sealed class Help : AvaloniaObject
             if (c is Grid grid)
             {
                 grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-                Grid.SetColumn(button, 2);
+                Grid.SetColumn(button, grid.ColumnDefinitions.Count - 1);
                 grid.Children.Add(button);
             }
             else if (c.Parent is Panel parent)

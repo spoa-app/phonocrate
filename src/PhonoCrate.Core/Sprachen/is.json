@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Ekkert strikamerki sést á myndinni. Farðu nær og haltu símanum kyrrum.",
  "Strichcode fotografieren": "Taka mynd af strikamerki",
  "Oder die Nummer eintippen": "Eða sláðu inn númerið",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Tölvan svarar ekki. Er glugginn enn opinn þar?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Tölvan svarar ekki. Er glugginn enn opinn þar?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs tekur ekki við lyklinum þínum. Athugaðu hann í stillingunum undir „Lagaupplýsingar“.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs hjálpar við strikamerki og leit þegar MusicBrainz finnur ekkert öruggt. Þú þarft ókeypis reikning þar. Smelltu á „Sækja lykil“, búðu hann til hjá Discogs með “Generate new token” og límdu hann hér. Án lykils er slökkt á Discogs.",
+ "Schlüssel für Discogs": "Lykill fyrir Discogs",
+ "Schlüssel holen": "Sækja lykil"
 }

@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "În fotografie nu se vede niciun cod de bare. Apropie-te și ține telefonul nemișcat.",
  "Strichcode fotografieren": "Fotografiază codul de bare",
  "Oder die Nummer eintippen": "Sau scrie numărul",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "PC-ul nu răspunde. Mai este deschisă fereastra acolo?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "PC-ul nu răspunde. Mai este deschisă fereastra acolo?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs nu îți acceptă cheia. Verific-o în setări, la „Datele pieselor”.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs ajută la codul de bare și la căutare când MusicBrainz nu găsește nimic sigur. Ai nevoie de un cont gratuit acolo. Fă clic pe „Obține cheia”, creeaz-o la Discogs cu “Generate new token” și lipește-o aici. Fără cheie, Discogs rămâne oprit.",
+ "Schlüssel für Discogs": "Cheie pentru Discogs",
+ "Schlüssel holen": "Obține cheia"
 }

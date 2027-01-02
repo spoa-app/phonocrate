@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "На слици се не види бар-код. Приближи се и држи телефон мирно.",
  "Strichcode fotografieren": "Сликај бар-код",
  "Oder die Nummer eintippen": "Или укуцај број",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Рачунар не одговара. Да ли је прозор тамо још отворен?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Рачунар не одговара. Да ли је прозор тамо још отворен?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs не прихвата твој кључ. Провери га у подешавањима под „Подаци о нумерама“.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs помаже код бар-кода и тражења кад MusicBrainz не нађе ништа сигурно. За то ти тамо треба бесплатан налог. Кликни на „Набави кључ“, направи га на Discogs-у са “Generate new token” и налепи овде. Без кључа Discogs остаје искључен.",
+ "Schlüssel für Discogs": "Кључ за Discogs",
+ "Schlüssel holen": "Набави кључ"
 }

@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "در عکس بارکدی دیده نمی‌شود. نزدیک‌تر بروید و تلفن را ثابت نگه دارید.",
  "Strichcode fotografieren": "عکس گرفتن از بارکد",
  "Oder die Nummer eintippen": "یا شماره را بنویسید",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "رایانه پاسخ نمی‌دهد. آیا پنجره در آن هنوز باز است؟"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "رایانه پاسخ نمی‌دهد. آیا پنجره در آن هنوز باز است؟",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs کلید شما را نمی‌پذیرد. لطفاً آن را در تنظیمات، بخش «اطلاعات قطعه» بررسی کنید.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "وقتی MusicBrainz چیز مطمئنی پیدا نکند، Discogs در بارکد و جستجو کمک می‌کند. برای آن به یک حساب رایگان در آنجا نیاز دارید. روی «دریافت کلید» کلیک کنید، کلید را در Discogs با “Generate new token” بسازید و اینجا بچسبانید. بدون کلید Discogs خاموش می‌ماند.",
+ "Schlüssel für Discogs": "کلید Discogs",
+ "Schlüssel holen": "دریافت کلید"
 }

@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Sin il maletg na ves’ins nagin code da stritgs. Va pli datiers e tegna il telefonin ruassaivel.",
  "Strichcode fotografieren": "Fotografar il code da stritgs",
  "Oder die Nummer eintippen": "U endatescha il numer",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Il PC na respunda betg. È la fanestra là anc averta?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Il PC na respunda betg. È la fanestra là anc averta?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs n’accepta betg tia clav. Controllescha ella en ils parameters sut «Datas dals titels».",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs gida tar il code da stritgs e tar la tschertga, sche MusicBrainz na chatta nagut segir. Per quai dovras ti là in conto gratuit. Clicca sin «Ir per la clav», crea ella tar Discogs cun “Generate new token” ed encolla ella qua. Senza clav resta Discogs deactivà.",
+ "Schlüssel für Discogs": "Clav per Discogs",
+ "Schlüssel holen": "Ir per la clav"
 }

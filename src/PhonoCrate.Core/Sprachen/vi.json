@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Không thấy mã vạch trong ảnh. Hãy lại gần hơn và giữ yên điện thoại.",
  "Strichcode fotografieren": "Chụp mã vạch",
  "Oder die Nummer eintippen": "Hoặc nhập số",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "PC không phản hồi. Cửa sổ ở đó còn mở không?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "PC không phản hồi. Cửa sổ ở đó còn mở không?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs không chấp nhận khóa của bạn. Hãy kiểm tra trong phần cài đặt, mục “Dữ liệu bài hát”.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs hỗ trợ mã vạch và tìm kiếm khi MusicBrainz không tìm thấy gì chắc chắn. Bạn cần một tài khoản miễn phí ở đó. Nhấp “Lấy khóa”, tạo khóa tại Discogs bằng “Generate new token” rồi dán vào đây. Không có khóa thì Discogs tắt.",
+ "Schlüssel für Discogs": "Khóa cho Discogs",
+ "Schlüssel holen": "Lấy khóa"
 }

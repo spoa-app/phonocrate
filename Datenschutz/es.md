@@ -7,6 +7,7 @@ Para las siguientes funciones, PhonoCrate consulta servicios de terceros. Como e
 - MusicBrainz: identificador e índice del CD, o términos de búsqueda como artista y título, para encontrar los datos y la carátula del álbum.
 - Wikidata: artista y nombre de un álbum o título, solo cuando haces clic en «Consultar en internet».
 - GnuDB: identificador e índice del CD y tu dirección de correo, para encontrar los datos del álbum. Si no introduces una dirección, no se consulta GnuDB.
+- Discogs: código de barras o artista y álbum, solo si has introducido una clave propia y MusicBrainz no encuentra nada seguro. Mediante la clave, Discogs puede asociar las consultas a tu cuenta. La clave se guarda cifrada en tu PC y solo se envía a Discogs.
 - Cover Art Archive (Internet Archive): identificador del álbum, para descargar la carátula.
 - Google: solo si haces clic en «Buscar imágenes en Google». Entonces se abre tu navegador con el artista y el título del álbum como búsqueda. Si arrastras una imagen del navegador al programa, este la descarga de su sitio web si es necesario.
 - Base de datos CUETools: índice del CD, para comparar las sumas de verificación.

@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "照片中看不到条形码。请靠近一些并拿稳手机。",
  "Strichcode fotografieren": "拍摄条形码",
  "Oder die Nummer eintippen": "或输入号码",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "电脑没有响应。那里的窗口还开着吗？"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "电脑没有响应。那里的窗口还开着吗？",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs 不接受您的密钥。请在设置的“曲目信息”中检查。",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "当 MusicBrainz 找不到可靠结果时，Discogs 可协助条形码查询和搜索。您需要在那里注册一个免费账户。点击“获取密钥”，在 Discogs 用 “Generate new token” 创建密钥并粘贴到这里。没有密钥时 Discogs 保持关闭。",
+ "Schlüssel für Discogs": "Discogs 密钥",
+ "Schlüssel holen": "获取密钥"
 }

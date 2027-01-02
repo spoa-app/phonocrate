@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "A képen nem látszik vonalkód. Menj közelebb, és tartsd mozdulatlanul a telefont.",
  "Strichcode fotografieren": "Vonalkód fényképezése",
  "Oder die Nummer eintippen": "Vagy írd be a számot",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "A PC nem válaszol. Nyitva van még ott az ablak?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "A PC nem válaszol. Nyitva van még ott az ablak?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "A Discogs nem fogadja el a kulcsodat. Kérlek, ellenőrizd a beállításokban itt: „Számok adatai”.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "A Discogs a vonalkódnál és a keresésnél segít, ha a MusicBrainz nem talál semmi biztosat. Ehhez ott ingyenes fiók kell. Kattints ide: „Kulcs beszerzése”, hozd létre a Discogson a “Generate new token” gombbal, és illeszd be ide. Kulcs nélkül a Discogs kikapcsolva marad.",
+ "Schlüssel für Discogs": "Discogs-kulcs",
+ "Schlüssel holen": "Kulcs beszerzése"
 }

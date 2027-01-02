@@ -7,6 +7,7 @@ Per le funzioni seguenti PhonoCrate contatta servizi di terzi. Come in ogni conn
 - MusicBrainz: identificativo e indice del CD, oppure termini di ricerca come artista e titolo, per trovare i dati e la copertina dell'album.
 - Wikidata: artista e nome di un album o titolo, solo quando fai clic su «Controlla su internet».
 - GnuDB: identificativo e indice del CD e il tuo indirizzo e-mail, per trovare i dati dell'album. Se non inserisci un indirizzo, GnuDB non viene contattato.
+- Discogs: codice a barre oppure artista e album, solo se hai inserito una chiave personale e MusicBrainz non trova nulla di sicuro. Tramite la chiave Discogs può associare le richieste al tuo account. La chiave è salvata cifrata sul tuo PC e viene inviata solo a Discogs.
 - Cover Art Archive (Internet Archive): identificativo dell'album, per scaricare la copertina.
 - Google: solo se fai clic su «Cerca immagini su Google». Si apre allora il tuo browser con l'artista e il titolo dell'album come ricerca. Se trascini un'immagine dal browser nel programma, questo la scarica se necessario dal suo sito web.
 - Database CUETools: indice del CD, per confrontare i checksum.

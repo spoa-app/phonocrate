@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Attēlā nav redzams svītrkods. Pieej tuvāk un turi tālruni mierīgi.",
  "Strichcode fotografieren": "Fotografēt svītrkodu",
  "Oder die Nummer eintippen": "Vai ieraksti numuru",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Dators neatbild. Vai logs tur vēl ir atvērts?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Dators neatbild. Vai logs tur vēl ir atvērts?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs nepieņem tavu atslēgu. Lūdzu, pārbaudi to iestatījumos sadaļā „Dziesmu dati”.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs palīdz ar svītrkodu un meklēšanu, ja MusicBrainz neatrod neko drošu. Tam tur vajadzīgs bezmaksas konts. Noklikšķini uz „Iegūt atslēgu”, izveido to Discogs vietnē ar “Generate new token” un ielīmē šeit. Bez atslēgas Discogs paliek izslēgts.",
+ "Schlüssel für Discogs": "Discogs atslēga",
+ "Schlüssel holen": "Iegūt atslēgu"
 }

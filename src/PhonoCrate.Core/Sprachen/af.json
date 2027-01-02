@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Geen strepieskode is op die foto te sien nie. Gaan nader en hou die selfoon stil.",
  "Strichcode fotografieren": "Neem foto van strepieskode",
  "Oder die Nummer eintippen": "Of tik die nommer in",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Die rekenaar antwoord nie. Is die venster daar nog oop?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Die rekenaar antwoord nie. Is die venster daar nog oop?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs aanvaar nie jou sleutel nie. Gaan dit asseblief na in die instellings onder “Snitdata”.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs help met die strepieskode en soektog wanneer MusicBrainz niks sekers vind nie. Daarvoor het jy ’n gratis rekening daar nodig. Klik op “Kry sleutel”, skep dit by Discogs met “Generate new token” en plak dit hier in. Sonder ’n sleutel bly Discogs af.",
+ "Schlüssel für Discogs": "Sleutel vir Discogs",
+ "Schlüssel holen": "Kry sleutel"
 }

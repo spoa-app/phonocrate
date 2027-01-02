@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "No se ve ningún código de barras en la foto. Acércate más y mantén quieto el móvil.",
  "Strichcode fotografieren": "Fotografiar el código de barras",
  "Oder die Nummer eintippen": "O escribe el número",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "El PC no responde. ¿Sigue abierta allí la ventana?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "El PC no responde. ¿Sigue abierta allí la ventana?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs no acepta tu clave. Compruébala en los ajustes, en «Datos».",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs ayuda con el código de barras y la búsqueda cuando MusicBrainz no encuentra nada seguro. Necesitas una cuenta gratuita allí. Haz clic en «Obtener clave», créala en Discogs con “Generate new token” y pégala aquí. Sin clave, Discogs queda desactivado.",
+ "Schlüssel für Discogs": "Clave para Discogs",
+ "Schlüssel holen": "Obtener clave"
 }

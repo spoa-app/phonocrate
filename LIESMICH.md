@@ -1,4 +1,4 @@
-# PhonoCrate 0.42.0
+# PhonoCrate 0.43.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -38,6 +38,7 @@ Die Demo speichert echte Dateien im Ordner für gerippte CDs und verwendet erfun
 - **Kein oder kein sicherer Treffer:** Es speichert nichts, sondern meldet sich mit einem Ton. Trag Künstler und/oder Album ein und drücke Enter. Passt ein gefundenes Album in Titelzahl und Titellängen, läuft der Rest automatisch. Sonst wählst du die richtige Ausgabe aus der Liste und klickst auf **Speichern**.
 - **Strichcode statt Name:** Tipp die Nummer unter dem Strichcode ins Feld **Strichcode** und drücke Enter. Ein Handscanner, der wie eine Tastatur arbeitet, geht auch, sogar wenn der Cursor bei Künstler oder Album steht. Gesucht wird bei MusicBrainz. Nicht zu jeder CD ist dort der Strichcode eingetragen, dann hilft die Suche nach dem Namen.
 - **Strichcode scannen:** **Scannen** neben dem Feld öffnet ein Fenster mit zwei Wegen. **Webcam:** Halte die Rückseite der Hülle davor, das Fenster schließt sich, sobald die Nummer erkannt ist. **Handy:** Scanne den QR-Code mit der Kamera-App und fotografiere auf der Seite, die sich öffnet, den Strichcode. Das Fenster bleibt für die nächsten CDs offen. Installieren musst du nichts, PC und Handy müssen aber im selben WLAN sein. Fragt die Windows-Firewall, erlaube private Netzwerke. Die Bilder werden nur auf deinem PC ausgewertet und nicht gespeichert.
+- **Discogs als zweite Quelle:** Findet MusicBrainz zu Strichcode oder Namen nichts Sicheres, fragt das Programm Discogs. Dafür brauchst du dort ein kostenloses Konto und einen eigenen Schlüssel: **Einstellungen > Titeldaten > Schlüssel holen**, bei Discogs auf „Generate new token“ klicken und ihn einfügen. Eine Anwendung musst du dort nicht anlegen. Ohne Schlüssel bleibt Discogs aus. Von dort kommen nur Albumdaten, keine Cover. Ein Verweis über der Titelliste zeigt, wenn die Angaben von Discogs stammen.
 - **Nirgends zu finden:** Titel von Hand eintragen und **Speichern** klicken.
 - **Lesefehler:** Die CD bleibt im Laufwerk, und der betroffene Titel ist in der Titelliste und im Protokoll markiert. Das Album steht dann auf der Liste **Nacharbeiten**. Hängt das Laufwerk bei einem Titel insgesamt fünf Minuten, geht es mit dem nächsten weiter. **Auswerfen** geht auch während des Einlesens und bricht es ab.
 - **Kopierschutz:** Ab dem Jahr 2000 gab es CDs mit absichtlich falschem Inhaltsverzeichnis. Das Programm meldet sie und liest sie nicht.
@@ -332,6 +333,7 @@ Bonus-DVDs zählen nicht mit. Fehlt die CD-Nummer in den Titeldaten, trag sie im
 
 - MusicBrainz für Titeldaten, Cover Art Archive für Cover: eingeschaltet, kostenlos, ohne Anmeldung. Wikidata nur, wenn du nach einer Schreibweise fragst.
 - GnuDB, der Nachfolger von freedb: wird gefragt, wenn MusicBrainz unsicher ist. Der Dienst verlangt eine E-Mail-Adresse. Trag sie unter Einstellungen, Titeldaten, ein, sonst wird er übersprungen.
+- Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
 - CUETools-Datenbank für den Vergleich der Prüfsummen: eingeschaltet, ohne Anmeldung. Übertragen wird nur das Inhaltsverzeichnis der CD.
 
 Welche Daten dabei übertragen werden, steht im Ordner `Datenschutz`.

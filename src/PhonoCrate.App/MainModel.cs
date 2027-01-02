@@ -547,7 +547,7 @@ public sealed class MainModel : Observable
     public AlbumInfo? SelectedAlbum
     {
         get => _selected;
-        set { if (Set(ref _selected, value) && value != null) Show(value); }
+        set { if (!Set(ref _selected, value)) return; Changed(nameof(DataPage)); if (value != null) Show(value); }
     }
 
     public MainModel()
@@ -719,6 +719,7 @@ public sealed class MainModel : Observable
         Tracks.Clear();
         _selected = null;
         Changed(nameof(SelectedAlbum));
+        Changed(nameof(DataPage));
         Artist = Title = Year = Genre = DiscText = Barcode = _barcodeTried = "";
         (AreaIndex, Composer) = (0, "");
         DiscNumber = DiscCount = "1";
@@ -994,6 +995,10 @@ public sealed class MainModel : Observable
         finally { Busy = false; }
     }
 
+    /// <summary>Discogs verlangt neben seinen Angaben einen Hinweis mit Verweis auf die Seite.</summary>
+    public string? DataPage => _selected?.Page;
+    public static string DataCredit => OnlineData.DiscogsCredit;
+
     private void ShowResults(List<string> problems, List<AlbumInfo> found)
     {
         Albums.Clear();
@@ -1013,6 +1018,7 @@ public sealed class MainModel : Observable
     {
         _selected = null;
         Changed(nameof(SelectedAlbum));
+        Changed(nameof(DataPage));
         _cover = null;
         CoverImage = null;
         foreach (var row in Tracks) { row.Title = T($"Titel {row.Number:00}"); row.Artist = ""; row.RecordingId = null; row.OwnNumber = null; }
@@ -1074,7 +1080,7 @@ public sealed class MainModel : Observable
         try
         {
             var problems = new List<string>();
-            var (found, other) = barcode != null ? await _online.FindBarcodeAsync(barcode, toc, problems, ct) : (await _online.SearchAsync(Artist, Title, toc, problems, ct), null);
+            var (found, other) = barcode != null ? await _online.FindBarcodeAsync(barcode, toc, problems, ct) : (await _online.SearchAsync(Artist, Title, toc, problems, ct, true), null);
             if (ct.IsCancellationRequested) return;
             if (barcode != null && problems.Count == 0) _barcodeTried = barcode;
             if (barcode != null && found.Count == 0 && problems.Count == 0)

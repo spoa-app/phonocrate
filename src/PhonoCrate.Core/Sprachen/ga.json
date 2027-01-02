@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Níl aon bharrachód le feiceáil sa ghrianghraf. Téigh níos gaire agus coinnigh an fón socair.",
  "Strichcode fotografieren": "Glac grianghraf den bharrachód",
  "Oder die Nummer eintippen": "Nó clóscríobh an uimhir",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Níl an ríomhaire ag freagairt. An bhfuil an fhuinneog fós ar oscailt ansin?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Níl an ríomhaire ag freagairt. An bhfuil an fhuinneog fós ar oscailt ansin?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Ní ghlacann Discogs le d’eochair. Seiceáil í sna socruithe faoi “Sonraí na rianta”.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Cabhraíonn Discogs leis an mbarrachód agus leis an gcuardach nuair nach n-aimsíonn MusicBrainz aon rud cinnte. Teastaíonn cuntas saor in aisce uait ansin. Cliceáil ar “Faigh eochair”, cruthaigh í ag Discogs le “Generate new token” agus greamaigh anseo í. Gan eochair fanann Discogs múchta.",
+ "Schlüssel für Discogs": "Eochair do Discogs",
+ "Schlüssel holen": "Faigh eochair"
 }

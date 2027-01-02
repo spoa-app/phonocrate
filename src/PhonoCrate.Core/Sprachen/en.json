@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "No barcode can be seen in the photo. Move closer and hold the phone still.",
  "Strichcode fotografieren": "Take a photo of the barcode",
  "Oder die Nummer eintippen": "Or type the number",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "The PC does not respond. Is the window there still open?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "The PC does not respond. Is the window there still open?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs does not accept your token. Please check it in the settings under “Track data”.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs helps with barcode and search when MusicBrainz finds nothing certain. You need a free account there. Click “Get token”, create it at Discogs with “Generate new token” and paste it here. Without a token, Discogs stays off.",
+ "Schlüssel für Discogs": "Token for Discogs",
+ "Schlüssel holen": "Get token"
 }

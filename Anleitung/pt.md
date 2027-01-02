@@ -1,4 +1,4 @@
-# PhonoCrate 0.42.0
+# PhonoCrate 0.43.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -38,6 +38,7 @@ A demonstração guarda ficheiros reais na pasta dos CD extraídos e usa dados i
 - **Nenhuma correspondência, ou nenhuma segura:** não guarda nada e avisa-te com um som. Escreve o artista e/ou o álbum e prime Enter. Se um álbum encontrado corresponder no número e na duração das faixas, o resto é automático. Caso contrário, escolhe a edição certa na lista e clica em **Guardar**.
 - **Código de barras em vez do nome:** escreve o número sob o código de barras no campo **Código de barras** e prime Enter. Um leitor de mão que funcione como teclado também serve, mesmo com o cursor em artista ou álbum. A procura usa o MusicBrainz. Nem todos os CD têm lá o código de barras; nesse caso, procura pelo nome.
 - **Digitalizar o código de barras:** **Digitalizar**, ao lado do campo, abre uma janela com duas opções. **Webcam:** segura a parte de trás da caixa à frente dela; a janela fecha-se logo que o número é reconhecido. **Telemóvel:** digitaliza o código QR com a aplicação da câmara e, na página que se abre, fotografa o código de barras. A janela fica aberta para os CD seguintes. Não precisas de instalar nada, mas o PC e o telemóvel têm de estar no mesmo Wi-Fi. Se a firewall do Windows perguntar, permite redes privadas. As imagens são analisadas apenas no teu PC e não são guardadas.
+- **Discogs como segunda fonte:** se o MusicBrainz não encontrar nada seguro para um código de barras ou um nome, o programa pergunta ao Discogs. Precisas lá de uma conta gratuita e de uma chave própria: **Definições > Dados dos títulos > Obter chave**, clica em “Generate new token” no Discogs e cola-a. Não precisas de criar uma aplicação. Sem chave, o Discogs fica desligado. De lá vêm apenas dados do álbum, não capas. Uma ligação por cima da lista de faixas mostra quando os dados são do Discogs.
 - **Não se encontra em lado nenhum:** escreve os títulos à mão e clica em **Guardar**.
 - **Erros de leitura:** o CD fica na unidade e a faixa afetada fica assinalada na lista de faixas e no registo. O álbum aparece depois na lista **Por completar**. Se a unidade encravar cinco minutos ao todo numa faixa, passa à seguinte. **Ejetar** também funciona durante a leitura e cancela-a.
 - **Proteção anticópia:** a partir do ano 2000 houve CD com um índice propositadamente errado. O programa avisa e não os lê.
@@ -332,6 +333,7 @@ Os DVD de bónus não contam. Se faltar o número do CD nos dados, escreve-o na 
 
 - MusicBrainz para os dados dos títulos, Cover Art Archive para as capas: ativos, gratuitos, sem registo. Wikidata apenas quando consultas uma grafia.
 - GnuDB, o sucessor do freedb: é consultado quando o MusicBrainz não tem a certeza. O serviço exige um endereço de e-mail. Escreve-o em Definições, Dados dos títulos, senão é ignorado.
+- Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
 - Base de dados CUETools para comparar somas de verificação: ativa, sem registo. Só é transmitido o índice do CD.
 
 A pasta `Datenschutz` explica que dados são transmitidos (`pt.md`).

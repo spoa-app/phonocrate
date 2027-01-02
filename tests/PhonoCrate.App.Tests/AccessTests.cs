@@ -188,6 +188,11 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Task.Delay(50);
             foreach (var e in main.GetVisualDescendants().OfType<Expander>()) e.IsExpanded = true;
             await Check("DVD-Einstellungen", main);
+            // Der Verweis auf Discogs steht nur da, wenn die Angaben von dort kommen.
+            tabs[0].SelectedIndex = 0;
+            var credit = main.GetVisualDescendants().OfType<HyperlinkButton>().Single(h => h.Content as string == MainModel.DataCredit);
+            credit.IsVisible = ((Control)credit.Parent!).IsVisible = true;
+            await Check("Hauptfenster mit Herkunft", main);
             main.Hide();
 
             var settings = new SettingsWindow(model.Settings.Clone());

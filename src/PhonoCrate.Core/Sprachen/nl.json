@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Er is geen streepjescode op de foto te zien. Ga dichterbij en houd de telefoon stil.",
  "Strichcode fotografieren": "Streepjescode fotograferen",
  "Oder die Nummer eintippen": "Of typ het nummer",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "De pc reageert niet. Is het venster daar nog open?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "De pc reageert niet. Is het venster daar nog open?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs accepteert je sleutel niet. Controleer hem in de instellingen onder ‘Titelgegevens’.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs helpt bij streepjescode en zoeken als MusicBrainz niets zekers vindt. Daarvoor heb je daar een gratis account nodig. Klik op ‘Sleutel ophalen’, maak hem bij Discogs met “Generate new token” en plak hem hier. Zonder sleutel blijft Discogs uit.",
+ "Schlüssel für Discogs": "Sleutel voor Discogs",
+ "Schlüssel holen": "Sleutel ophalen"
 }

@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Ma jidher l-ebda barcode fir-ritratt. Ersaq eqreb u żomm il-mowbajl sod.",
  "Strichcode fotografieren": "Ħu ritratt tal-barcode",
  "Oder die Nummer eintippen": "Jew ikteb in-numru",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Il-PC mhux qed jirrispondi. It-tieqa għadha miftuħa hemm?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Il-PC mhux qed jirrispondi. It-tieqa għadha miftuħa hemm?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs ma jaċċettax iċ-ċavetta tiegħek. Jekk jogħġbok iċċekkjaha fis-settings taħt “Dejta”.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs jgħin bil-barcode u t-tiftix meta MusicBrainz ma jsib xejn ċert. Għal dan għandek bżonn kont b’xejn hemmhekk. Ikklikkja “Ġib iċ-ċavetta”, oħloqha f’Discogs b’“Generate new token” u waħħalha hawn. Mingħajr ċavetta Discogs jibqa’ mitfi.",
+ "Schlüssel für Discogs": "Ċavetta għal Discogs",
+ "Schlüssel holen": "Ġib iċ-ċavetta"
 }

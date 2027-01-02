@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Does dim cod bar i’w weld yn y llun. Dos yn nes a dal y ffôn yn llonydd.",
  "Strichcode fotografieren": "Tynnu llun o’r cod bar",
  "Oder die Nummer eintippen": "Neu deipio’r rhif",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Nid yw’r cyfrifiadur yn ateb. Ydy’r ffenestr yn dal ar agor yno?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Nid yw’r cyfrifiadur yn ateb. Ydy’r ffenestr yn dal ar agor yno?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Nid yw Discogs yn derbyn dy allwedd. Gwiria hi yn y gosodiadau dan “Data traciau”.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Mae Discogs yn helpu gyda’r cod bar a chwilio pan nad yw MusicBrainz yn dod o hyd i ddim sicr. Mae angen cyfrif am ddim arnat yno. Clicia ar “Cael allwedd”, crea hi yn Discogs gyda “Generate new token” a’i gludo yma. Heb allwedd mae Discogs yn aros i ffwrdd.",
+ "Schlüssel für Discogs": "Allwedd ar gyfer Discogs",
+ "Schlüssel holen": "Cael allwedd"
 }

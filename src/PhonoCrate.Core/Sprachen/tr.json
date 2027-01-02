@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Fotoğrafta barkod görünmüyor. Yaklaş ve telefonu sabit tut.",
  "Strichcode fotografieren": "Barkodun fotoğrafını çek",
  "Oder die Nummer eintippen": "Ya da numarayı yaz",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Bilgisayar yanıt vermiyor. Pencere orada hâlâ açık mı?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Bilgisayar yanıt vermiyor. Pencere orada hâlâ açık mı?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs anahtarını kabul etmiyor. Lütfen ayarlarda “Parça bilgileri” altında kontrol et.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "MusicBrainz kesin bir şey bulamadığında Discogs barkod ve aramada yardım eder. Bunun için orada ücretsiz bir hesap gerekir. “Anahtar al” düğmesine tıkla, Discogs’ta “Generate new token” ile oluştur ve buraya yapıştır. Anahtar yoksa Discogs kapalı kalır.",
+ "Schlüssel für Discogs": "Discogs anahtarı",
+ "Schlüssel holen": "Anahtar al"
 }

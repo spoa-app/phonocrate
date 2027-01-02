@@ -76,6 +76,11 @@ public sealed class Settings
     public bool UseGnuDb { get; set; } = true;
     public string GnuDbServer { get; set; } = "https://gnudb.gnudb.org";
     public string ContactEmail { get; set; } = "";
+    /// <summary>Der Zugangsschlüssel für Discogs, unter Windows nur mit dem eigenen Benutzerkonto lesbar.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DiscogsSecret { get; set; }
+    [JsonIgnore]
+    public string DiscogsToken { get => Secret.Open(DiscogsSecret); set => DiscogsSecret = Secret.Close(value.Trim()); }
     public int Id3Version { get; set; } = 3;
 
     // Cover

@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "На снимката не се вижда баркод. Приближи се и дръж телефона неподвижно.",
  "Strichcode fotografieren": "Снимай баркода",
  "Oder die Nummer eintippen": "Или въведи номера",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Компютърът не отговаря. Отворен ли е още прозорецът там?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "Компютърът не отговаря. Отворен ли е още прозорецът там?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs не приема ключа ти. Провери го в настройките под „Данни за песните“.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs помага при баркод и търсене, когато MusicBrainz не намери нищо сигурно. За това ти трябва безплатен профил там. Щракни върху „Вземи ключ“, създай ключа в Discogs с “Generate new token” и го постави тук. Без ключ Discogs остава изключен.",
+ "Schlüssel für Discogs": "Ключ за Discogs",
+ "Schlüssel holen": "Вземи ключ"
 }

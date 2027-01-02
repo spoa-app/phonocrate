@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.43.0 (02.01.2027)
+
+- Neu: Discogs als zweite Quelle für Albumdaten, wenn MusicBrainz zu Strichcode oder Namen nichts Sicheres findet. Dafür trägst du einen eigenen kostenlosen Schlüssel ein (Einstellungen, Titeldaten). Ohne Schlüssel bleibt Discogs aus.
+
 ## 0.42.0 (02.01.2027)
 
 - Neu: **Scannen** neben dem Feld „Strichcode“ liest die Nummer mit der Webcam.

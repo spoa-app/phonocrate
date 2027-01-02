@@ -1230,5 +1230,9 @@
  "Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.": "Um Bild ass kee Strichcode ze erkennen. Géi méi no drun an hal den Handy roueg.",
  "Strichcode fotografieren": "Strichcode fotograféieren",
  "Oder die Nummer eintippen": "Oder d’Nummer antippen",
- "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "De PC äntwert net. Ass d’Fënster do nach op?"
+ "Der PC antwortet nicht. Ist das Fenster dort noch offen?": "De PC äntwert net. Ass d’Fënster do nach op?",
+ "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs hëlt däi Schlëssel net un. Kuck en w.e.g. an den Astellungen ënner „Titeldaten“ no.",
+ "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs hëlleft beim Strichcode a bei der Sich, wa MusicBrainz näischt Sécheres fënnt. Dofir brauchs du do e gratis Kont. Klick op „Schlëssel huelen“, maach en bei Discogs mat “Generate new token” a setz en hei an. Ouni Schlëssel bleift Discogs aus.",
+ "Schlüssel für Discogs": "Schlëssel fir Discogs",
+ "Schlüssel holen": "Schlëssel huelen"
 }
