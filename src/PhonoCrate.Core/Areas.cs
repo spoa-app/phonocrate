@@ -38,6 +38,10 @@ public sealed record AreaSettings
     public string Name { get; set; } = "";
     /// <summary>Abgeschaltet: wird weder erkannt noch angeboten.</summary>
     public bool Hidden { get; set; }
+    /// <summary>Wer den Bereich auswählt, bekommt dessen Genre eingetragen.</summary>
+    public bool FillGenre { get; set; } = true;
+    /// <summary>Leer: die Vorgabe in der eingestellten Sprache.</summary>
+    public string Genre { get; set; } = "";
     /// <summary>Durch Komma getrennt.</summary>
     public string Keywords { get; set; } = "";
     public bool Separate { get; set; }
@@ -48,6 +52,7 @@ public sealed record AreaSettings
     [JsonIgnore] public Area Area => new(Id);
     [JsonIgnore] public bool IsBuiltIn => Area.BuiltIn.Contains(Area);
     [JsonIgnore] public string DisplayName => Name.Trim() is { Length: > 0 } own ? own : IsBuiltIn ? Areas.BuiltInName(Area) : Id;
+    [JsonIgnore] public string DefaultGenre => Id == Area.Audiobook.Id ? T("Hörbuch") : IsBuiltIn ? Areas.BuiltInName(Area) : DisplayName;
     [JsonIgnore] public string DefaultFolder => $"{NameTemplate.Clean(DisplayName.Replace('{', '(').Replace('}', ')'), new Settings())}/"
         + (Id == Area.Classical.Id ? "{komponist}/{album}" : Id == Area.Soundtrack.Id ? "{album} ({jahr})" : "{albumkuenstler}/{album}");
 }
@@ -83,6 +88,23 @@ public sealed class AreaSet
     public AreaSettings? Find(Area area) => _all.FirstOrDefault(a => a.Id == area.Id);
     public bool Knows(Area area) => All.Contains(area);
     public string NameOf(Area area) => Find(area)?.DisplayName ?? T("Musik");
+
+    /// <summary>Das Genre, nachdem jemand den Bereich gewechselt hat: das des neuen Bereichs vorn, das des alten entfällt.</summary>
+    public string GenreFor(string genre, Area from, Area to)
+    {
+        if (from == to) return genre;
+        var parts = Areas.Genres(genre);
+        // „Audiobook“ und „Hörbuch“ meinen dasselbe, „Barock“ sagt mehr als „Klassik“ und bleibt.
+        bool Names(string part, Area area) => area != Area.Music && Find(area) is { } s
+            && (Areas.Key(part) == Areas.Key(s.Genre) || Areas.Key(part) == Areas.Key(s.DefaultGenre) || Areas.IsNameOf(part, area));
+        parts.RemoveAll(p => Names(p, from));
+        if (Find(to) is { FillGenre: true } settings)
+        {
+            parts.RemoveAll(p => Names(p, to) || Areas.SaysNothing(p));
+            parts.InsertRange(0, Areas.Genres(settings.Genre.Trim() != "" ? settings.Genre : settings.DefaultGenre));
+        }
+        return string.Join("; ", parts.DistinctBy(Areas.Key));
+    }
 
     /// <summary>Was von Hand oder durch die Quelle feststeht, geht vor. Gibt es diesen Bereich nicht mehr, wird das Album neu eingeordnet.</summary>
     public Area Of(AlbumInfo album)
@@ -135,13 +157,32 @@ public static class Areas
     private static readonly string[] SoundEffects = Keys("soundeffekt", "toneffekt", "klangeffekt", "sound effect", "sound fx", "effets sonores", "bruitages", "efectos de sonido", "efectos sonoros", "effetti sonori", "efeitos sonoros", "geluidseffect", "ljudeffekt", "lydeffekt", "äänitehost", "efekty dźwiękowe",
         "zvukové efekty", "zvučni efekti", "hangeffekt", "efecte sonore", "звуковые эффекты", "звукові ефекти", "звукови ефекти", "ηχητικά εφέ", "効果音", "ses efekt");
     private static string[] Keys(params string[] words) => [.. words.Select(Key)];
-    private static string Key(string text) => ImportAlbum.Key(CollectionDatabase.Fold(text));
+    internal static string Key(string text) => ImportAlbum.Key(CollectionDatabase.Fold(text));
     /// <summary>Die Wörter ohne Akzente und Satzzeichen, jedes von Leerzeichen umgeben. So steckt „Meer“ nicht in „Meerschaum“.</summary>
     internal static string Words(string text) => new string([.. CollectionDatabase.Fold(text ?? "").Select(c => char.IsLetterOrDigit(c) ? c : ' ')]).Split(' ', StringSplitOptions.RemoveEmptyEntries) is { Length: > 0 } w ? $" {string.Join(' ', w)} " : "";
+
+    /// <summary>Mehrere Genres stehen mit Strichpunkt hintereinander. Ein Komma gehört dagegen oft zum Namen: „Folk, World, & Country“.</summary>
+    public static List<string> Genres(string genre) => [.. genre.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)];
+
+    private static readonly string[] Nothing = Keys("misc", "miscellaneous", "other", "others", "unknown", "undefined", "none", "data", "genre", "various", "unbekannt", "sonstige", "sonstiges", "andere", "anderes", "verschiedenes", "diverses", "keine", "autre", "autres", "inconnu", "otros", "desconocido", "altro", "sconosciuto", "outros", "overig", "onbekend");
+    /// <summary>„misc“ oder „Other“ steht bei vielen CDs nur da, weil das Feld nicht leer bleiben durfte.</summary>
+    internal static bool SaysNothing(string genre) => Nothing.Contains(Key(genre));
+
+    /// <summary>Nennt dieses Genre nur den Bereich selbst, egal in welcher Sprache?</summary>
+    internal static bool IsNameOf(string genre, Area area) => area.Id switch
+    {
+        "Audiobook" => Key(genre) is "audiobook" or "audiobooks" || Texts.Is(genre, "Hörbuch") || Texts.Is(genre, "Hörbücher"),
+        "Classical" => Key(genre) is "classical" or "classicalmusic" || Texts.Is(genre, "Klassik"),
+        "Soundtrack" => Key(genre) is "soundtrack" or "soundtracks" or "ost" || Texts.Is(genre, "Filmmusik"),
+        "Nature" => Key(genre) is "nature" or "naturesounds" || Texts.Is(genre, "Naturgeräusche"),
+        "Effects" => Key(genre) is "soundeffects" or "effects" || Texts.Is(genre, "Geräusche & Effekte"),
+        _ => false,
+    };
 
     public static Area OfGenre(string genre)
     {
         if (string.IsNullOrWhiteSpace(genre)) return Area.Music;
+        if (Genres(genre) is { Count: > 1 } several) return several.Select(OfGenre).FirstOrDefault(a => a != Area.Music) ?? Area.Music;
         var key = Key(genre);
         if (Books.Any(key.Contains)) return Area.Audiobook;
         if (OfTitle(genre) is { } sounds) return sounds;
@@ -156,4 +197,20 @@ public static class Areas
 
     /// <summary>Unter diesem Namen steht ein festgelegter Bereich auch in den Musikdateien. Das Genre bleibt davon unberührt.</summary>
     public const string TagName = "PHONOCRATE_AREA";
+}
+
+/// <summary>Merkt sich beim Hin- und Herschalten zwischen Bereichen, was vorher im Genre stand. So geht durch Ausprobieren nichts verloren.</summary>
+public sealed class AreaGenre
+{
+    private (string Genre, Area Area, string Filled)? _before;
+
+    /// <param name="genre">Was gerade im Feld steht.</param>
+    public string Choose(string genre, Area from, Area to)
+    {
+        // Seit dem letzten Wechsel von Hand geändert: Dann gilt das als neuer Ausgangspunkt.
+        if (_before is not { } b || b.Filled != genre) b = (genre, from, "");
+        var filled = Areas.Current.GenreFor(b.Genre, b.Area, to);
+        _before = (b.Genre, b.Area, filled);
+        return filled;
+    }
 }

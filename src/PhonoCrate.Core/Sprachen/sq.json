@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs nuk e pranon çelësin tënd. Kontrolloje te cilësimet nën “Të dhënat e këngëve”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs ndihmon me barkodin dhe kërkimin kur MusicBrainz nuk gjen asgjë të sigurt. Për këtë të duhet një llogari falas atje. Kliko “Merr çelësin”, krijoje te Discogs me “Generate new token” dhe ngjite këtu. Pa çelës Discogs mbetet i fikur.",
  "Schlüssel für Discogs": "Çelësi për Discogs",
- "Schlüssel holen": "Merr çelësin"
+ "Schlüssel holen": "Merr çelësin",
+ "Hörbuch": "Libër audio",
+ "Genre eintragen, wenn du den Bereich auswählst": "Plotëso zhanrin kur zgjedh fushën",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Vjen në vendin e parë, zhanret ekzistuese mbeten pas tij. Vlerat pa kuptim si “misc” hiqen. Ndaji disa me pikëpresje."
 }

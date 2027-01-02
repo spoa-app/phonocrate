@@ -498,7 +498,17 @@ public sealed class MainModel : Observable
         Changed(nameof(AreaIndex));
         Changed(nameof(IsClassical));
     }
-    public int AreaIndex { get => Math.Max(0, Array.IndexOf(Areas.All, _area)); set { if (value >= 0 && value < Areas.All.Length && value != AreaIndex) ChooseArea(Areas.All[value]); } }
+    public int AreaIndex { get => Math.Max(0, Array.IndexOf(Areas.All, _area)); set { if (value >= 0 && value < Areas.All.Length && value != AreaIndex && !_areaNamesChange) PickArea(Areas.All[value]); } }
+    private AreaGenre _areaGenre = new();
+    private bool _areaNamesChange;
+    /// <summary>Von Hand gewählt. Dann kommt das Genre des Bereichs nach vorn.</summary>
+    private void PickArea(Area area)
+    {
+        var before = _area;
+        ChooseArea(area);
+        var genre = _areaGenre.Choose(_genre, before, area);
+        Set(ref _genre, genre, nameof(Genre));
+    }
     public bool IsClassical => _area == Area.Classical;
     public string[] AreaNames => [.. Areas.All.Select(Areas.NameOf)];
     /// <summary>Nach einer Änderung der Bereiche.</summary>
@@ -511,7 +521,10 @@ public sealed class MainModel : Observable
         var follows = _area == Areas.Current.Recognize(_genre, _title);
         Areas.Use(Settings);
         if (follows || !Areas.Current.Knows(_area)) _area = Areas.Current.Recognize(_genre, _title);
+        // Die Auswahlliste meldet beim Austausch ihrer Namen kurz eine falsche Stelle.
+        _areaNamesChange = true;
         if (!before.SequenceEqual(AreaNames)) Changed(nameof(AreaNames));
+        _areaNamesChange = false;
         ChooseArea(_area);
         AreasChanged?.Invoke();
     }
@@ -721,7 +734,7 @@ public sealed class MainModel : Observable
         Changed(nameof(SelectedAlbum));
         Changed(nameof(DataPage));
         Artist = Title = Year = Genre = DiscText = Barcode = _barcodeTried = "";
-        (AreaIndex, Composer) = (0, "");
+        (AreaIndex, Composer, _areaGenre) = (0, "", new());
         DiscNumber = DiscCount = "1";
         DiscChanged();
     }
@@ -1115,7 +1128,7 @@ public sealed class MainModel : Observable
 
     private void Fill(AlbumInfo a)
     {
-        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; ChooseArea(a.Area); Composer = a.Composer ?? "";
+        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; ChooseArea(a.Area); _areaGenre = new(); Composer = a.Composer ?? "";
         DiscNumber = a.DiscNumber.ToString(); DiscCount = a.DiscCount.ToString();
         foreach (var row in Tracks)
         {

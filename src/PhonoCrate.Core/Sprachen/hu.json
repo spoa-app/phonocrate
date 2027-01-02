@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "A Discogs nem fogadja el a kulcsodat. Kérlek, ellenőrizd a beállításokban itt: „Számok adatai”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "A Discogs a vonalkódnál és a keresésnél segít, ha a MusicBrainz nem talál semmi biztosat. Ehhez ott ingyenes fiók kell. Kattints ide: „Kulcs beszerzése”, hozd létre a Discogson a “Generate new token” gombbal, és illeszd be ide. Kulcs nélkül a Discogs kikapcsolva marad.",
  "Schlüssel für Discogs": "Discogs-kulcs",
- "Schlüssel holen": "Kulcs beszerzése"
+ "Schlüssel holen": "Kulcs beszerzése",
+ "Hörbuch": "Hangoskönyv",
+ "Genre eintragen, wenn du den Bereich auswählst": "Műfaj kitöltése a terület kiválasztásakor",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Az első helyre kerül, a meglévő műfajok mögötte maradnak. A semmitmondó adatok, mint a „misc”, kimaradnak. Többet pontosvesszővel válassz el."
 }

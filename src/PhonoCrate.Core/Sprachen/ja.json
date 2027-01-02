@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogsがキーを受け付けません。設定の「曲情報」で確認してください。",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "MusicBrainzで確かな結果が見つからないとき、Discogsがバーコードと検索を補います。Discogsの無料アカウントが必要です。「キーを取得」をクリックし、Discogsの “Generate new token” でキーを作り、ここに貼り付けてください。キーがなければDiscogsは使いません。",
  "Schlüssel für Discogs": "Discogsのキー",
- "Schlüssel holen": "キーを取得"
+ "Schlüssel holen": "キーを取得",
+ "Hörbuch": "オーディオブック",
+ "Genre eintragen, wenn du den Bereich auswählst": "分野を選んだときにジャンルを入力する",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "先頭に入り、既存のジャンルはその後ろに残ります。「misc」のような意味のない値は消えます。複数のジャンルはセミコロン（;）で区切ってください。"
 }

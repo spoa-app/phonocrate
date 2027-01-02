@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs आपकी कुंजी स्वीकार नहीं करता। कृपया उसे सेटिंग्स में “ट्रैक जानकारी” के अंतर्गत जाँचें।",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "जब MusicBrainz को कुछ पक्का नहीं मिलता, तो Discogs बारकोड और खोज में मदद करता है। इसके लिए वहाँ मुफ़्त खाता चाहिए। “कुंजी प्राप्त करें” पर क्लिक करें, Discogs पर “Generate new token” से कुंजी बनाएँ और यहाँ चिपकाएँ। कुंजी के बिना Discogs बंद रहता है।",
  "Schlüssel für Discogs": "Discogs की कुंजी",
- "Schlüssel holen": "कुंजी प्राप्त करें"
+ "Schlüssel holen": "कुंजी प्राप्त करें",
+ "Hörbuch": "ऑडियोबुक",
+ "Genre eintragen, wenn du den Bereich auswählst": "विभाग चुनने पर शैली भरें",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "यह सबसे पहले आती है, मौजूदा शैलियाँ उसके बाद रहती हैं। “misc” जैसी निरर्थक प्रविष्टियाँ हट जाती हैं। कई शैलियों को अर्धविराम (;) से अलग करें।"
 }

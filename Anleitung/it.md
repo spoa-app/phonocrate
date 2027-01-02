@@ -1,4 +1,4 @@
-# PhonoCrate 0.43.0
+# PhonoCrate 0.44.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -116,7 +116,7 @@ Un brano presente in un album e in un best of non conta come doppione. Per veder
 
 ## Musica classica, colonne sonore e audiolibri
 
-Il programma divide gli album nei settori **Musica**, **Classica**, **Colonne sonore**, **Audiolibri**, **Suoni della natura** e **Suoni ed effetti**. Si basa sul genere, per i CD anche su MusicBrainz, e considera audiolibri i file M4B. Tutto resta in una sola raccolta, dove puoi mostrare un singolo settore. Se il programma sbaglia, cambia il **Settore** nella finestra principale o in **Modifica**, anche per più album insieme. Il genere resta com'è.
+Il programma divide gli album nei settori **Musica**, **Classica**, **Colonne sonore**, **Audiolibri**, **Suoni della natura** e **Suoni ed effetti**. Si basa sul genere, per i CD anche su MusicBrainz, e considera audiolibri i file M4B. Tutto resta in una sola raccolta, dove puoi mostrare un singolo settore. Se il programma sbaglia, cambia il **Settore** nella finestra principale o in **Modifica**, anche per più album insieme. Se scegli tu il settore, il programma inserisce anche il genere corrispondente, per esempio «Audiolibro». Va al primo posto, i generi esistenti restano dopo, separati da un punto e virgola, e le voci senza significato come «misc» vengono tolte. Se cambi di nuovo settore, sparisce. In Impostazioni, **Settori**, scegli per ogni settore quale genere inserire e se inserirlo.
 
 **Settori tuoi:** in Impostazioni, **Settori**, ne crei di tuoi, per esempio per le canzoni per bambini. Puoi rinominare, ordinare e disattivare tutti i settori tranne Musica, e rimuovere i tuoi. Con le **Parole chiave** il programma classifica da solo: contano nel genere e come parole intere nel titolo dell'album. Un genere conosciuto viene prima del titolo, quindi una colonna sonora di «Star Trek» resta tra le colonne sonore. Ciò che imposti a mano resta sempre. Se rimuovi un settore, il programma chiede in quale altro mettere i suoi album. I file restano dove sono.
 

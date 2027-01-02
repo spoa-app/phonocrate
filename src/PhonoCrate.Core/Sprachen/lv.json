@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs nepieņem tavu atslēgu. Lūdzu, pārbaudi to iestatījumos sadaļā „Dziesmu dati”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs palīdz ar svītrkodu un meklēšanu, ja MusicBrainz neatrod neko drošu. Tam tur vajadzīgs bezmaksas konts. Noklikšķini uz „Iegūt atslēgu”, izveido to Discogs vietnē ar “Generate new token” un ielīmē šeit. Bez atslēgas Discogs paliek izslēgts.",
  "Schlüssel für Discogs": "Discogs atslēga",
- "Schlüssel holen": "Iegūt atslēgu"
+ "Schlüssel holen": "Iegūt atslēgu",
+ "Hörbuch": "Audiogrāmata",
+ "Genre eintragen, wenn du den Bereich auswählst": "Ierakstīt žanru, kad izvēlies jomu",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Tas nonāk pirmajā vietā, esošie žanri paliek aiz tā. Neko neizsakošas vērtības kā „misc” pazūd. Vairākus atdali ar semikolu."
 }

@@ -1,4 +1,4 @@
-# PhonoCrate 0.43.0
+# PhonoCrate 0.44.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -116,7 +116,7 @@ Une chanson présente sur un album et sur un best of ne compte pas comme doublon
 
 ## Classique, musique de film et livres audio
 
-Le programme classe les albums dans les domaines **Musique**, **Classique**, **Musique de film**, **Livres audio**, **Sons de la nature** et **Bruitages et effets**. Il se fie au genre, pour les CD aussi à MusicBrainz, et compte les fichiers M4B parmi les livres audio. Tout reste dans une seule collection, où tu peux afficher un domaine seul. Si le programme se trompe, change le **Domaine** dans la fenêtre principale ou sous **Modifier**, aussi pour plusieurs albums à la fois. Le genre reste tel quel.
+Le programme classe les albums dans les domaines **Musique**, **Classique**, **Musique de film**, **Livres audio**, **Sons de la nature** et **Bruitages et effets**. Il se fie au genre, pour les CD aussi à MusicBrainz, et compte les fichiers M4B parmi les livres audio. Tout reste dans une seule collection, où tu peux afficher un domaine seul. Si le programme se trompe, change le **Domaine** dans la fenêtre principale ou sous **Modifier**, aussi pour plusieurs albums à la fois. Si tu choisis toi-même le domaine, le programme inscrit aussi le genre correspondant, par exemple « Livre audio ». Il vient en premier, les genres existants restent derrière, séparés par un point-virgule, et les valeurs vides de sens comme « misc » disparaissent. Si tu changes encore de domaine, il est retiré. Sous Réglages, **Domaines**, tu choisis pour chaque domaine quel genre est inscrit et s'il l'est.
 
 **Tes propres domaines :** sous Réglages, **Domaines**, tu crées les tiens, par exemple pour les chansons pour enfants. Tu peux renommer, ordonner et désactiver tous les domaines sauf Musique, et supprimer les tiens. Avec les **Mots-clés**, le programme classe tout seul : ils comptent dans le genre et comme mots entiers dans le titre de l'album. Un genre connu passe avant le titre, une bande originale de « Star Trek » reste donc de la musique de film. Ce que tu fixes à la main reste toujours. Si tu supprimes un domaine, le programme demande dans quel autre mettre ses albums. Les fichiers restent où ils sont.
 

@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs ei võta su võtit vastu. Palun kontrolli seda seadetes jaotises „Lugude andmed“.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs aitab ribakoodi ja otsinguga, kui MusicBrainz ei leia midagi kindlat. Selleks on sul vaja seal tasuta kontot. Klõpsa „Hangi võti“, loo see Discogsis nupuga “Generate new token” ja kleebi siia. Ilma võtmeta jääb Discogs välja.",
  "Schlüssel für Discogs": "Discogsi võti",
- "Schlüssel holen": "Hangi võti"
+ "Schlüssel holen": "Hangi võti",
+ "Hörbuch": "Audioraamat",
+ "Genre eintragen, wenn du den Bereich auswählst": "Täida žanr, kui valid valdkonna",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "See tuleb esimeseks, olemasolevad žanrid jäävad selle järele. Mitteütlevad väärtused nagu „misc“ kaovad. Mitu žanri eralda semikooloniga."
 }

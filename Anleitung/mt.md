@@ -1,4 +1,4 @@
-# PhonoCrate 0.43.0
+# PhonoCrate 0.44.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -116,7 +116,7 @@ Kanzunetta li tinsab f'album u f'best-of ma tgħoddx bħala doppja. Biex tara wk
 
 ## Mużika klassika, mużika tal-films u awdjokotba
 
-Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-films**, **Awdjokotba**, **Ħsejjes tan-natura** u **Ħsejjes u effetti**. Jimxi mal-ġeneru, għas-CDs anke ma' MusicBrainz, u jgħodd il-fajls M4B bħala awdjokotba. Kollox jibqa' f'kollezzjoni waħda, fejn tista' turi qasam wieħed biss. Jekk il-programm jiżbalja, ibdel il-**Qasam** fit-tieqa ewlenija jew taħt **Editja**, anke għal diversi albums f'daqqa. Il-ġeneru jibqa' kif inhu.
+Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-films**, **Awdjokotba**, **Ħsejjes tan-natura** u **Ħsejjes u effetti**. Jimxi mal-ġeneru, għas-CDs anke ma' MusicBrainz, u jgħodd il-fajls M4B bħala awdjokotba. Kollox jibqa' f'kollezzjoni waħda, fejn tista' turi qasam wieħed biss. Jekk il-programm jiżbalja, ibdel il-**Qasam** fit-tieqa ewlenija jew taħt **Editja**, anke għal diversi albums f'daqqa. Jekk tagħżel il-qasam int stess, il-programm jimla wkoll il-ġeneru li jaqbel, pereżempju “Awdjoktieb”. Jiġi l-ewwel, il-ġeneri eżistenti jibqgħu warajh, mifrudin b'punt u virgola, u valuri bla sens bħal “misc” jitneħħew. Jekk terġa' tibdel il-qasam, jisparixxi. Taħt Issettjar, **Oqsma**, tagħżel għal kull qasam liema ġeneru hu u jekk jimtliex.
 
 **Oqsma tiegħek:** Taħt Issettjar, **Oqsma**, toħloq tiegħek, pereżempju għall-kanzunetti tat-tfal. Tista' tibdel l-isem, tordna u titfi l-oqsma kollha ħlief Mużika, u tneħħi dawk tiegħek. Bil-**Kliem ewlieni** l-programm jikklassifika waħdu: jgħoddu fil-ġeneru u bħala kliem sħiħ fit-titlu tal-album. Ġeneru magħruf jiġi qabel it-titlu, għalhekk soundtrack ta' “Star Trek” jibqa' mużika tal-films. Dak li tissettja bl-idejn jibqa' dejjem. Jekk tneħħi qasam, il-programm jistaqsi f'liema qasam ieħor għandhom imorru l-albums tiegħu. Il-fajls jibqgħu fejn huma.
 

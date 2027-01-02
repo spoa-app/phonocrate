@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.44.0 (02.01.2027)
+
+- Neu: Wählst du bei einer CD oder einem Album den Bereich, steht das passende Genre gleich vorn, zum Beispiel „Hörbuch“. Vorhandene Genres bleiben dahinter, „misc“ und Ähnliches entfällt. Für jeden Bereich einstellbar, auch für eigene.
+- Mehrere Genres trennt ein Strichpunkt. Beim Übernehmen alter Musik bleiben jetzt alle Genres erhalten, nicht nur das erste.
+
 ## 0.43.0 (02.01.2027)
 
 - Neu: Discogs als zweite Quelle für Albumdaten, wenn MusicBrainz zu Strichcode oder Namen nichts Sicheres findet. Dafür trägst du einen eigenen kostenlosen Schlüssel ein (Einstellungen, Titeldaten). Ohne Schlüssel bleibt Discogs aus.

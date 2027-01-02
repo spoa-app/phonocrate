@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs tekur ekki við lyklinum þínum. Athugaðu hann í stillingunum undir „Lagaupplýsingar“.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs hjálpar við strikamerki og leit þegar MusicBrainz finnur ekkert öruggt. Þú þarft ókeypis reikning þar. Smelltu á „Sækja lykil“, búðu hann til hjá Discogs með “Generate new token” og límdu hann hér. Án lykils er slökkt á Discogs.",
  "Schlüssel für Discogs": "Lykill fyrir Discogs",
- "Schlüssel holen": "Sækja lykil"
+ "Schlüssel holen": "Sækja lykil",
+ "Hörbuch": "Hljóðbók",
+ "Genre eintragen, wenn du den Bereich auswählst": "Fylla út tegund þegar þú velur svæðið",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Hún kemur fremst og þær tegundir sem fyrir eru halda sér á eftir. Merkingarlaus gildi eins og „misc“ falla brott. Aðgreindu fleiri með semíkommu."
 }

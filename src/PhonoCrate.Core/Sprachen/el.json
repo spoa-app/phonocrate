@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Το Discogs δεν δέχεται το κλειδί σου. Έλεγξέ το στις ρυθμίσεις, στο «Στοιχεία κομματιών».",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Το Discogs βοηθά με τον γραμμωτό κώδικα και την αναζήτηση όταν το MusicBrainz δεν βρίσκει κάτι σίγουρο. Χρειάζεσαι εκεί έναν δωρεάν λογαριασμό. Κάνε κλικ στο «Λήψη κλειδιού», δημιούργησέ το στο Discogs με “Generate new token” και επικόλλησέ το εδώ. Χωρίς κλειδί το Discogs μένει ανενεργό.",
  "Schlüssel für Discogs": "Κλειδί για το Discogs",
- "Schlüssel holen": "Λήψη κλειδιού"
+ "Schlüssel holen": "Λήψη κλειδιού",
+ "Hörbuch": "Ηχητικό βιβλίο",
+ "Genre eintragen, wenn du den Bereich auswählst": "Συμπλήρωση είδους όταν επιλέγεις τον τομέα",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Μπαίνει πρώτο και τα υπάρχοντα είδη μένουν μετά. Τιμές χωρίς νόημα όπως «misc» αφαιρούνται. Χώρισε περισσότερα με αγγλικό ερωτηματικό (;)."
 }

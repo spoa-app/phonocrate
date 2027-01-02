@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs tidak menerima kuncimu. Silakan periksa di pengaturan pada “Data lagu”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs membantu kode batang dan pencarian saat MusicBrainz tidak menemukan hasil yang pasti. Kamu perlu akun gratis di sana. Klik “Ambil kunci”, buat kuncinya di Discogs dengan “Generate new token”, lalu tempel di sini. Tanpa kunci, Discogs tetap nonaktif.",
  "Schlüssel für Discogs": "Kunci untuk Discogs",
- "Schlüssel holen": "Ambil kunci"
+ "Schlüssel holen": "Ambil kunci",
+ "Hörbuch": "Buku audio",
+ "Genre eintragen, wenn du den Bereich auswählst": "Isi genre saat kamu memilih bagian",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Genre ini berada di depan, genre yang ada tetap di belakangnya. Isian tanpa arti seperti “misc” dihapus. Pisahkan beberapa genre dengan titik koma."
 }

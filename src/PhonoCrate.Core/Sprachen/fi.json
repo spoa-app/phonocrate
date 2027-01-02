@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs ei hyväksy avaintasi. Tarkista se asetuksista kohdasta ”Kappaletiedot”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs auttaa viivakoodin ja haun kanssa, kun MusicBrainz ei löydä mitään varmaa. Tarvitset siellä ilmaisen tilin. Napsauta ”Hae avain”, luo avain Discogsissa painikkeella “Generate new token” ja liitä se tähän. Ilman avainta Discogs pysyy pois päältä.",
  "Schlüssel für Discogs": "Discogs-avain",
- "Schlüssel holen": "Hae avain"
+ "Schlüssel holen": "Hae avain",
+ "Hörbuch": "Äänikirja",
+ "Genre eintragen, wenn du den Bereich auswählst": "Täytä tyylilaji, kun valitset osa-alueen",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Se tulee ensimmäiseksi, ja nykyiset tyylilajit jäävät sen jälkeen. Mitäänsanomattomat arvot kuten ”misc” poistuvat. Erota useat puolipisteellä."
 }

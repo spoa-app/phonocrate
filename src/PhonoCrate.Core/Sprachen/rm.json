@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs n’accepta betg tia clav. Controllescha ella en ils parameters sut «Datas dals titels».",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs gida tar il code da stritgs e tar la tschertga, sche MusicBrainz na chatta nagut segir. Per quai dovras ti là in conto gratuit. Clicca sin «Ir per la clav», crea ella tar Discogs cun “Generate new token” ed encolla ella qua. Senza clav resta Discogs deactivà.",
  "Schlüssel für Discogs": "Clav per Discogs",
- "Schlüssel holen": "Ir per la clav"
+ "Schlüssel holen": "Ir per la clav",
+ "Hörbuch": "Cudesch auditiv",
+ "Genre eintragen, wenn du den Bereich auswählst": "Endatar il gener cun tscherner il sectur",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "El vegn a l’emprima plazza, ils geners existents restan suenter. Indicaziuns senza significat sco «misc» crodan davent. Separescha plirs cun in punct-comma."
 }

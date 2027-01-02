@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs godtar inte din nyckel. Kontrollera den i inställningarna under ”Titeldata”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs hjälper till med streckkod och sökning när MusicBrainz inte hittar något säkert. Du behöver ett gratis konto där. Klicka på ”Hämta nyckel”, skapa den hos Discogs med “Generate new token” och klistra in den här. Utan nyckel är Discogs avstängt.",
  "Schlüssel für Discogs": "Nyckel för Discogs",
- "Schlüssel holen": "Hämta nyckel"
+ "Schlüssel holen": "Hämta nyckel",
+ "Hörbuch": "Ljudbok",
+ "Genre eintragen, wenn du den Bereich auswählst": "Fyll i genre när du väljer området",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Den hamnar först och befintliga genrer blir kvar efter den. Intetsägande värden som ”misc” tas bort. Skilj flera åt med semikolon."
 }

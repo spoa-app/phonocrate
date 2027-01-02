@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs non accetta la tua chiave. Controllala nelle impostazioni sotto «Dati dei titoli».",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs aiuta con il codice a barre e la ricerca quando MusicBrainz non trova nulla di sicuro. Ti serve un account gratuito lì. Fai clic su «Ottieni chiave», creala su Discogs con “Generate new token” e incollala qui. Senza chiave Discogs resta disattivato.",
  "Schlüssel für Discogs": "Chiave per Discogs",
- "Schlüssel holen": "Ottieni chiave"
+ "Schlüssel holen": "Ottieni chiave",
+ "Hörbuch": "Audiolibro",
+ "Genre eintragen, wenn du den Bereich auswählst": "Compila il genere quando scegli il settore",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Va al primo posto, i generi esistenti restano dopo. Le voci senza significato come «misc» vengono tolte. Separane più d’uno con un punto e virgola."
 }

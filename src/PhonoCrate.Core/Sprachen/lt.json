@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "„Discogs“ nepriima tavo rakto. Patikrink jį nustatymuose, skiltyje „Dainų duomenys“.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "„Discogs“ padeda su brūkšniniu kodu ir paieška, kai „MusicBrainz“ neranda nieko tikro. Tam ten reikia nemokamos paskyros. Spustelėk „Gauti raktą“, sukurk jį „Discogs“ svetainėje su “Generate new token” ir įklijuok čia. Be rakto „Discogs“ lieka išjungtas.",
  "Schlüssel für Discogs": "„Discogs“ raktas",
- "Schlüssel holen": "Gauti raktą"
+ "Schlüssel holen": "Gauti raktą",
+ "Hörbuch": "Garsinė knyga",
+ "Genre eintragen, wenn du den Bereich auswählst": "Įrašyti žanrą pasirinkus sritį",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Jis atsiduria pirmas, esami žanrai lieka po jo. Nieko nesakančios reikšmės, pvz., „misc“, pašalinamos. Kelis žanrus atskirk kabliataškiu."
 }

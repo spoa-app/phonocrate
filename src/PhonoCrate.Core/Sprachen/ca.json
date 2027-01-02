@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs no accepta la teva clau. Comprova-la a la configuració, a «Dades de pistes».",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs ajuda amb el codi de barres i la cerca quan MusicBrainz no troba res segur. Hi necessites un compte gratuït. Fes clic a «Obtén la clau», crea-la a Discogs amb “Generate new token” i enganxa-la aquí. Sense clau, Discogs queda desactivat.",
  "Schlüssel für Discogs": "Clau per a Discogs",
- "Schlüssel holen": "Obtén la clau"
+ "Schlüssel holen": "Obtén la clau",
+ "Hörbuch": "Audiollibre",
+ "Genre eintragen, wenn du den Bereich auswählst": "Omple el gènere en triar l’àrea",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Es posa en primer lloc i els gèneres existents queden al darrere. Els valors sense sentit com «misc» desapareixen. Separa’n diversos amb un punt i coma."
 }

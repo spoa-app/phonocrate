@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs n’accepte pas ta clé. Vérifie-la dans les paramètres sous « Données ».",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs aide pour le code-barres et la recherche quand MusicBrainz ne trouve rien de sûr. Il te faut un compte gratuit là-bas. Clique sur « Obtenir la clé », crée-la chez Discogs avec “Generate new token” et colle-la ici. Sans clé, Discogs reste désactivé.",
  "Schlüssel für Discogs": "Clé pour Discogs",
- "Schlüssel holen": "Obtenir la clé"
+ "Schlüssel holen": "Obtenir la clé",
+ "Hörbuch": "Livre audio",
+ "Genre eintragen, wenn du den Bereich auswählst": "Remplir le genre quand tu choisis le domaine",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Il vient en premier, les genres existants restent derrière. Les valeurs vides de sens comme « misc » disparaissent. Sépare plusieurs genres par un point-virgule."
 }

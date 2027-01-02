@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Nid yw Discogs yn derbyn dy allwedd. Gwiria hi yn y gosodiadau dan “Data traciau”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Mae Discogs yn helpu gyda’r cod bar a chwilio pan nad yw MusicBrainz yn dod o hyd i ddim sicr. Mae angen cyfrif am ddim arnat yno. Clicia ar “Cael allwedd”, crea hi yn Discogs gyda “Generate new token” a’i gludo yma. Heb allwedd mae Discogs yn aros i ffwrdd.",
  "Schlüssel für Discogs": "Allwedd ar gyfer Discogs",
- "Schlüssel holen": "Cael allwedd"
+ "Schlüssel holen": "Cael allwedd",
+ "Hörbuch": "Llyfr llafar",
+ "Genre eintragen, wenn du den Bereich auswählst": "Llenwi’r genre pan fyddi’n dewis yr maes",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Mae’n dod yn gyntaf, ac mae’r genres presennol yn aros ar ei ôl. Mae gwerthoedd diystyr fel “misc” yn diflannu. Gwahana sawl un â hanner colon."
 }

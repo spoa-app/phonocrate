@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs לא מקבל את המפתח שלך. נא לבדוק אותו בהגדרות תחת «נתוני רצועות».",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs עוזר בברקוד ובחיפוש כש‑MusicBrainz לא מוצא משהו ודאי. לשם כך נדרש שם חשבון חינם. יש ללחוץ על «קבלת מפתח», ליצור את המפתח ב‑Discogs עם “Generate new token” ולהדביק אותו כאן. בלי מפתח Discogs נשאר כבוי.",
  "Schlüssel für Discogs": "מפתח ל‑Discogs",
- "Schlüssel holen": "קבלת מפתח"
+ "Schlüssel holen": "קבלת מפתח",
+ "Hörbuch": "ספר שמע",
+ "Genre eintragen, wenn du den Bereich auswählst": "מילוי הז'אנר בעת בחירת התחום",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "הוא מופיע ראשון, והז'אנרים הקיימים נשארים אחריו. ערכים חסרי משמעות כמו «misc» מוסרים. יש להפריד בין כמה ז'אנרים בנקודה‑פסיק."
 }

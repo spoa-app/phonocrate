@@ -82,6 +82,14 @@ public sealed class EditWindow : Window
         _areas = areas.Count > 1 ? [null, .. Areas.All.Cast<Area?>()] : [.. Areas.All.Cast<Area?>()];
         _area.ItemsSource = _areas.Select(a => a is { } known ? Areas.NameOf(known) : Keep).ToList();
         _area.SelectedIndex = _areaBefore = areas.Count > 1 ? 0 : _areas.IndexOf(areas[0]);
+        var (shown, filling) = (_area.SelectedIndex, new AreaGenre());
+        _area.SelectionChanged += (_, _) =>
+        {
+            var at = _area.SelectedIndex;
+            // Bei verschiedenen Genres oder Bereichen rechnet erst das Speichern für jedes Album.
+            if (at >= 0 && shown >= 0 && Value(_genre) is { } genre && _areas[shown] is { } from && _areas[at] is { } to) _genre.Text = filling.Choose(genre, from, to);
+            shown = at;
+        };
         _number.IsVisible = items.Count > 1;
         _number.IsCheckedChanged += (_, _) => _disc.IsEnabled = _discs.IsEnabled = _number.IsChecked != true;
 
@@ -257,7 +265,7 @@ public sealed class EditWindow : Window
         if (!_wholeAlbums) return edit;
         (edit.Artist, edit.Title, edit.Year, edit.Genre, edit.NumberDiscs) = (Value(_artist), Value(_album), Value(_year), Value(_genre), _number.IsChecked == true);
         edit.Composer = Value(_composer);
-        if (_area.SelectedIndex != _areaBefore) edit.Area = _areas[_area.SelectedIndex];
+        if (_area.SelectedIndex != _areaBefore) (edit.Area, edit.FillGenre) = (_areas[_area.SelectedIndex], true);
         if (edit.Artist == "" || edit.Title == "") { _status.Text = T("Künstler und Album dürfen nicht leer sein."); return null; }
         if (edit.Year is { Length: > 0 } year && !(year.Length >= 4 && year[..4].All(char.IsAsciiDigit))) { _status.Text = T("Das Jahr braucht vier Ziffern."); return null; }
         if (edit.NumberDiscs) return edit;

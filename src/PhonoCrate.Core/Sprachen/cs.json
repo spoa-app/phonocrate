@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs tvůj klíč nepřijímá. Zkontroluj ho v nastavení pod „Údaje o skladbách“.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs pomáhá s čárovým kódem a hledáním, když MusicBrainz nenajde nic jistého. Potřebuješ tam bezplatný účet. Klikni na „Získat klíč“, vytvoř ho na Discogs pomocí “Generate new token” a vlož ho sem. Bez klíče zůstane Discogs vypnutý.",
  "Schlüssel für Discogs": "Klíč pro Discogs",
- "Schlüssel holen": "Získat klíč"
+ "Schlüssel holen": "Získat klíč",
+ "Hörbuch": "Audiokniha",
+ "Genre eintragen, wenn du den Bereich auswählst": "Vyplnit žánr při výběru oblasti",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Přijde na první místo, stávající žánry zůstanou za ním. Nic neříkající údaje jako „misc“ odpadnou. Více žánrů odděl středníkem."
 }

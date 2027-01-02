@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs کلید شما را نمی‌پذیرد. لطفاً آن را در تنظیمات، بخش «اطلاعات قطعه» بررسی کنید.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "وقتی MusicBrainz چیز مطمئنی پیدا نکند، Discogs در بارکد و جستجو کمک می‌کند. برای آن به یک حساب رایگان در آنجا نیاز دارید. روی «دریافت کلید» کلیک کنید، کلید را در Discogs با “Generate new token” بسازید و اینجا بچسبانید. بدون کلید Discogs خاموش می‌ماند.",
  "Schlüssel für Discogs": "کلید Discogs",
- "Schlüssel holen": "دریافت کلید"
+ "Schlüssel holen": "دریافت کلید",
+ "Hörbuch": "کتاب صوتی",
+ "Genre eintragen, wenn du den Bereich auswählst": "پر کردن سبک هنگام انتخاب بخش",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "در ابتدا قرار می‌گیرد و سبک‌های موجود پس از آن می‌مانند. مقادیر بی‌معنی مانند «misc» حذف می‌شوند. چند سبک را با نقطه‌ویرگول لاتین (;) جدا کنید."
 }

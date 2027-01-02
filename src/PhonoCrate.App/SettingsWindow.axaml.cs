@@ -255,15 +255,23 @@ public partial class SettingsWindow : Window
         var use = new CheckBox { Content = T("Bereich verwenden"), IsChecked = !area.Hidden };
         use.IsCheckedChanged += (_, _) => { area.Hidden = use.IsChecked != true; fields.IsEnabled = !area.Hidden; line.Changed(); ShowPreview(); };
         var places = new StackPanel { Spacing = 8, IsEnabled = area.Separate };
-        TextBox? folder = null;
+        TextBox? folder = null, genreBox = null;
         Field(fields, T("Name des Bereichs"), area.Name, area.IsBuiltIn ? Areas.BuiltInName(area.Area) : area.Id, v =>
         {
             area.Name = v;
             line.Changed();
             if (folder != null) folder.PlaceholderText = area.DefaultFolder;
+            if (genreBox != null) genreBox.PlaceholderText = area.DefaultGenre;
         });
         Field(fields, T("Stichwörter"), area.Keywords, "", v => area.Keywords = v);
         fields.Children.Add(new TextBlock { Classes = { "hint" }, Text = T("Durch Komma getrennt. Kommt eines im Genre oder als Wort im Albumtitel vor, gehört das Album hierher. Was du von Hand festlegst, bleibt.") });
+        var fill = new CheckBox { Content = T("Genre eintragen, wenn du den Bereich auswählst"), IsChecked = area.FillGenre };
+        var genre = new StackPanel { IsEnabled = area.FillGenre };
+        fill.IsCheckedChanged += (_, _) => area.FillGenre = genre.IsEnabled = fill.IsChecked == true;
+        fields.Children.Add(fill);
+        genreBox = Field(genre, T("Genre"), area.Genre, area.DefaultGenre, v => area.Genre = v);
+        fields.Children.Add(genre);
+        fields.Children.Add(new TextBlock { Classes = { "hint" }, Text = T("Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.") });
         var own = new CheckBox { Content = T("Eigener Ordner"), IsChecked = area.Separate };
         own.IsCheckedChanged += (_, _) => { area.Separate = places.IsEnabled = own.IsChecked == true; ShowPreview(); };
         folder = Field(places, T("Ordner"), area.FolderPattern, area.DefaultFolder, v => area.FolderPattern = v);

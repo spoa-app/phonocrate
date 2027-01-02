@@ -273,7 +273,7 @@ public sealed partial class Importer(OnlineData online, Settings settings)
         {
             Path = path, Title = title, Number = number, Disc = (int)tag.Disc, DiscCount = (int)tag.DiscCount,
             Artist = artist, AlbumArtist = Clean(string.Join(", ", tag.AlbumArtists), UnknownArtist()), Album = album,
-            Year = tag.Year is >= 1000 and <= 9999 ? tag.Year.ToString() : "", Genre = Clean(tag.FirstGenre), Composer = Clean(tag.FirstComposer), Area = Tagger.ReadArea(file),
+            Year = tag.Year is >= 1000 and <= 9999 ? tag.Year.ToString() : "", Genre = string.Join("; ", tag.Genres.Select(g => Clean(g)).Where(g => g != "").Distinct()), Composer = Clean(tag.FirstComposer), Area = Tagger.ReadArea(file),
             ReleaseId = Guid.TryParse(tag.MusicBrainzReleaseId, out _) ? tag.MusicBrainzReleaseId : null,
             RecordingId = Guid.TryParse(tag.MusicBrainzTrackId, out _) ? tag.MusicBrainzTrackId : null,
             Length = length, Lossless = lossless, Bits = bits, Sectors = info != null ? info.IsCdAudio ? (int)(info.Samples / 588) : null : lossless ? CdSectors(properties, length) : null,

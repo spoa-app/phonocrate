@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs ma jaċċettax iċ-ċavetta tiegħek. Jekk jogħġbok iċċekkjaha fis-settings taħt “Dejta”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs jgħin bil-barcode u t-tiftix meta MusicBrainz ma jsib xejn ċert. Għal dan għandek bżonn kont b’xejn hemmhekk. Ikklikkja “Ġib iċ-ċavetta”, oħloqha f’Discogs b’“Generate new token” u waħħalha hawn. Mingħajr ċavetta Discogs jibqa’ mitfi.",
  "Schlüssel für Discogs": "Ċavetta għal Discogs",
- "Schlüssel holen": "Ġib iċ-ċavetta"
+ "Schlüssel holen": "Ġib iċ-ċavetta",
+ "Hörbuch": "Awdjoktieb",
+ "Genre eintragen, wenn du den Bereich auswählst": "Imla l-ġeneru meta tagħżel il-qasam",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Jiġi l-ewwel, u l-ġeneri eżistenti jibqgħu warajh. Valuri bla sens bħal “misc” jitneħħew. Ifred diversi ġeneri b’punt u virgola."
 }

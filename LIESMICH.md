@@ -1,4 +1,4 @@
-# PhonoCrate 0.43.0
+# PhonoCrate 0.44.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -116,7 +116,7 @@ Ein Lied, das auf einem Album und auf einem Best-of liegt, gilt nicht als doppel
 
 ## Klassik, Filmmusik und Hörbücher
 
-Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, **Hörbücher**, **Naturgeräusche** und **Geräusche & Effekte** ein. Es richtet sich nach dem Genre, bei CDs auch nach MusicBrainz, und zählt M4B-Dateien zu den Hörbüchern. Alles bleibt in einer Sammlung, dort zeigst du einen Bereich allein an. Liegt das Programm falsch, änderst du den **Bereich** im Hauptfenster oder unter **Bearbeiten**, auch für mehrere Alben auf einmal. Das Genre bleibt dabei, wie es ist.
+Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, **Hörbücher**, **Naturgeräusche** und **Geräusche & Effekte** ein. Es richtet sich nach dem Genre, bei CDs auch nach MusicBrainz, und zählt M4B-Dateien zu den Hörbüchern. Alles bleibt in einer Sammlung, dort zeigst du einen Bereich allein an. Liegt das Programm falsch, änderst du den **Bereich** im Hauptfenster oder unter **Bearbeiten**, auch für mehrere Alben auf einmal. Wählst du den Bereich selbst, trägt das Programm auch das passende Genre ein, zum Beispiel „Hörbuch“. Es steht dann vorn, vorhandene Genres bleiben dahinter, getrennt durch einen Strichpunkt, und Nichtssagendes wie „misc“ entfällt. Wechselst du den Bereich noch einmal, verschwindet es wieder. Welches Genre das ist und ob es eingetragen wird, stellst du unter Einstellungen, **Bereiche**, für jeden Bereich ein.
 
 **Eigene Bereiche:** Unter Einstellungen, **Bereiche**, legst du eigene an, etwa für Kinderlieder. Alle außer Musik kannst du umbenennen, ordnen und abschalten, eigene auch entfernen. Mit **Stichwörter** ordnet das Programm selbst ein: Sie zählen im Genre und als ganzes Wort im Albumtitel. Ein bekanntes Genre geht dabei dem Titel vor, ein Soundtrack zu „Star Trek“ bleibt also Filmmusik. Was du von Hand festlegst, bleibt immer. Entfernst du einen Bereich, fragt das Programm, in welchen anderen seine Alben kommen. Die Dateien bleiben, wo sie sind.
 

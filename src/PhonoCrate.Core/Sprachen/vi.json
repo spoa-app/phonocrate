@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs không chấp nhận khóa của bạn. Hãy kiểm tra trong phần cài đặt, mục “Dữ liệu bài hát”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs hỗ trợ mã vạch và tìm kiếm khi MusicBrainz không tìm thấy gì chắc chắn. Bạn cần một tài khoản miễn phí ở đó. Nhấp “Lấy khóa”, tạo khóa tại Discogs bằng “Generate new token” rồi dán vào đây. Không có khóa thì Discogs tắt.",
  "Schlüssel für Discogs": "Khóa cho Discogs",
- "Schlüssel holen": "Lấy khóa"
+ "Schlüssel holen": "Lấy khóa",
+ "Hörbuch": "Sách nói",
+ "Genre eintragen, wenn du den Bereich auswählst": "Điền thể loại khi chọn phân khu",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Thể loại này đứng đầu, các thể loại có sẵn nằm sau. Các mục vô nghĩa như “misc” bị bỏ. Phân cách nhiều thể loại bằng dấu chấm phẩy."
 }

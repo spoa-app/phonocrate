@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "لا يقبل Discogs مفتاحك. يرجى التحقق منه في الإعدادات ضمن «بيانات المقاطع».",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "يساعد Discogs في الباركود والبحث عندما لا يجد MusicBrainz نتيجة مؤكدة. تحتاج إلى حساب مجاني هناك. انقر على «الحصول على المفتاح»، وأنشئ المفتاح في Discogs باستخدام “Generate new token” ثم الصقه هنا. بدون مفتاح يبقى Discogs متوقفًا.",
  "Schlüssel für Discogs": "مفتاح Discogs",
- "Schlüssel holen": "الحصول على المفتاح"
+ "Schlüssel holen": "الحصول على المفتاح",
+ "Hörbuch": "كتاب صوتي",
+ "Genre eintragen, wenn du den Bereich auswählst": "إدخال النوع عند اختيار القسم",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "يأتي في المقدمة، وتبقى الأنواع الموجودة بعده. تُحذف القيم عديمة المعنى مثل «misc». افصل بين عدة أنواع بفاصلة منقوطة (;)."
 }

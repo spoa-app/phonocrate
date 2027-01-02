@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Ní ghlacann Discogs le d’eochair. Seiceáil í sna socruithe faoi “Sonraí na rianta”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Cabhraíonn Discogs leis an mbarrachód agus leis an gcuardach nuair nach n-aimsíonn MusicBrainz aon rud cinnte. Teastaíonn cuntas saor in aisce uait ansin. Cliceáil ar “Faigh eochair”, cruthaigh í ag Discogs le “Generate new token” agus greamaigh anseo í. Gan eochair fanann Discogs múchta.",
  "Schlüssel für Discogs": "Eochair do Discogs",
- "Schlüssel holen": "Faigh eochair"
+ "Schlüssel holen": "Faigh eochair",
+ "Hörbuch": "Closleabhar",
+ "Genre eintragen, wenn du den Bereich auswählst": "Líon isteach an seánra nuair a roghnaíonn tú an réimse",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Tagann sé chun tosaigh, agus fanann na seánraí atá ann ina dhiaidh. Baintear luachanna gan bhrí ar nós “misc”. Scar roinnt acu le leathstad."
 }

@@ -229,6 +229,16 @@ public partial class AccessTests
         await model.SearchAsync(true);
         Assert.Equal(("Testsignale", "724352190201", false), (model.Title, model.Barcode, model.BarcodeReady));
 
+        // Wer den Bereich wählt, bekommt dessen Genre, und beim Zurückschalten das alte.
+        var areas = main.GetVisualDescendants().OfType<ComboBox>().Single(c => c.ItemsSource is string[] names && names.Contains("Hörbücher"));
+        model.Genre = "misc";
+        areas.SelectedItem = "Hörbücher";
+        Assert.Equal("Hörbuch", model.Genre);
+        areas.SelectedItem = "Klassik";
+        Assert.Equal("Klassik", model.Genre);
+        areas.SelectedItem = "Musik";
+        Assert.Equal(("misc", 0), (model.Genre, model.AreaIndex));
+
         model.ReadAgain();
         await Wait(() => model.Status.StartsWith("Diese CD ist nicht bekannt"));
         Assert.Equal("", model.Barcode);

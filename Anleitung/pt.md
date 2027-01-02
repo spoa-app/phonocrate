@@ -1,4 +1,4 @@
-# PhonoCrate 0.43.0
+# PhonoCrate 0.44.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -116,7 +116,7 @@ Uma canção que está num álbum e num best of não conta como duplicada. Para 
 
 ## Música clássica, bandas sonoras e audiolivros
 
-O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas sonoras**, **Audiolivros**, **Sons da natureza** e **Sons e efeitos**. Guia-se pelo género, nos CD também pelo MusicBrainz, e conta os ficheiros M4B como audiolivros. Tudo fica numa só coleção, onde podes mostrar uma área sozinha. Se o programa se enganar, muda a **Área** na janela principal ou em **Editar**, também para vários álbuns de uma vez. O género fica como está.
+O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas sonoras**, **Audiolivros**, **Sons da natureza** e **Sons e efeitos**. Guia-se pelo género, nos CD também pelo MusicBrainz, e conta os ficheiros M4B como audiolivros. Tudo fica numa só coleção, onde podes mostrar uma área sozinha. Se o programa se enganar, muda a **Área** na janela principal ou em **Editar**, também para vários álbuns de uma vez. Se escolheres tu a área, o programa preenche também o género correspondente, por exemplo «Audiolivro». Fica em primeiro lugar, os géneros existentes ficam a seguir, separados por ponto e vírgula, e valores sem significado como «misc» desaparecem. Se mudares de novo de área, desaparece. Em Definições, **Áreas**, escolhes para cada área qual é o género e se é preenchido.
 
 **Áreas tuas:** em Definições, **Áreas**, crias as tuas, por exemplo para canções infantis. Podes mudar o nome, ordenar e desativar todas menos Música, e remover as tuas. Com as **Palavras-chave** o programa classifica sozinho: contam no género e como palavras inteiras no título do álbum. Um género conhecido vem antes do título, por isso uma banda sonora de «Star Trek» continua em Bandas sonoras. O que defines à mão mantém-se sempre. Se removeres uma área, o programa pergunta para que outra vão os seus álbuns. Os ficheiros ficam onde estão.
 

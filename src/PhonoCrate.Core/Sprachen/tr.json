@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs anahtarını kabul etmiyor. Lütfen ayarlarda “Parça bilgileri” altında kontrol et.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "MusicBrainz kesin bir şey bulamadığında Discogs barkod ve aramada yardım eder. Bunun için orada ücretsiz bir hesap gerekir. “Anahtar al” düğmesine tıkla, Discogs’ta “Generate new token” ile oluştur ve buraya yapıştır. Anahtar yoksa Discogs kapalı kalır.",
  "Schlüssel für Discogs": "Discogs anahtarı",
- "Schlüssel holen": "Anahtar al"
+ "Schlüssel holen": "Anahtar al",
+ "Hörbuch": "Sesli kitap",
+ "Genre eintragen, wenn du den Bereich auswählst": "Alanı seçince türü doldur",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "En başa gelir, mevcut türler arkasında kalır. “misc” gibi anlamsız değerler silinir. Birden fazlasını noktalı virgülle ayır."
 }

@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Hindi tinatanggap ng Discogs ang susi mo. Pakisuri ito sa settings sa ilalim ng “Datos ng kanta”.",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Tumutulong ang Discogs sa barcode at paghahanap kapag walang tiyak na nahanap ang MusicBrainz. Kailangan mo ng libreng account doon. I-click ang “Kunin ang susi”, gawin ito sa Discogs gamit ang “Generate new token” at i-paste dito. Kung walang susi, naka-off ang Discogs.",
  "Schlüssel für Discogs": "Susi para sa Discogs",
- "Schlüssel holen": "Kunin ang susi"
+ "Schlüssel holen": "Kunin ang susi",
+ "Hörbuch": "Audiobook",
+ "Genre eintragen, wenn du den Bereich auswählst": "Ilagay ang genre kapag pinili mo ang seksyon",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Ito ang mauuna, at mananatili ang mga kasalukuyang genre sa likod nito. Aalisin ang mga walang kahulugan tulad ng “misc”. Paghiwalayin ang marami gamit ang semicolon."
 }

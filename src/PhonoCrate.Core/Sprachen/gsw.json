@@ -1234,5 +1234,8 @@
  "Discogs nimmt deinen Schlüssel nicht an. Bitte prüf ihn in den Einstellungen unter „Titeldaten“.": "Discogs nimmt din Schlüssel nöd aa. Bitte prüef en i de Iistellige under «Titeldate».",
  "Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.": "Discogs hilft bim Strichcode und bi de Suechi, wänn MusicBrainz nüt Sichers findt. Defür bruuchsch det es gratis Konto. Klick uf «Schlüssel hole», mach en bi Discogs mit “Generate new token” und füeg en da ii. Ohni Schlüssel bliibt Discogs us.",
  "Schlüssel für Discogs": "Schlüssel für Discogs",
- "Schlüssel holen": "Schlüssel hole"
+ "Schlüssel holen": "Schlüssel hole",
+ "Hörbuch": "Hörbuech",
+ "Genre eintragen, wenn du den Bereich auswählst": "Genre iiträge, wänn de Beriich uswählsch",
+ "Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.": "Es chunt a di erscht Stell, vorhandeni Genre bliibed dehinder. Nüütsägends wie «misc» gheit use. Mehreri tränt en Strichpunkt."
 }
