@@ -454,7 +454,7 @@ public sealed class MainModel : Observable
             await Task.Run(() =>
             {
                 var drives = FindDrives().ToList();
-                if (drives.All(d => d.MediaState() == null)) drives.FirstOrDefault()?.Eject();
+                if (drives.All(d => d.MediaState() == null)) drives.Find(IsFree)?.Eject();
             });
         }
         // Nicht jedes Laufwerk kann das, zum Beispiel ohne Schublade. Einlegen geht trotzdem.
@@ -616,6 +616,16 @@ public sealed class MainModel : Observable
     public bool CanChange => !_busy && !Renaming;
     /// <summary>Wird gerade eine DVD gelesen? Dann bleibt das Laufwerk in Ruhe.</summary>
     public Func<bool> DriveInUse { get; set; } = () => false;
+    /// <summary>Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt auf jeden Fall zu.</summary>
+    public Func<string?> DvdDrive { get; set; } = () => null;
+    private bool IsFree(IDiscDrive d) => DvdDrive() is not { } busy || !Same(d.Name, busy);
+    private static bool Same(string a, string b) => a.TrimEnd(':', '\\').Equals(b.TrimEnd(':', '\\'), StringComparison.OrdinalIgnoreCase);
+    /// <summary>Hier lag schon eine CD, während eine andere gelesen wurde.</summary>
+    private readonly HashSet<string> _waited = [];
+    private string _lastDrive = "";
+    /// <summary>Solange gelesen wird, sieht niemand nach den anderen Laufwerken. Was dort in der Runde danach auftaucht, lag schon.</summary>
+    private volatile bool _afterWork;
+    private bool _worked, _asked;
     /// <summary>Wird aus dem Hintergrund abgefragt.</summary>
     public bool NeedsDrive => _busy || Settings.BatchMode;
     public bool CanRead => !_busy;
@@ -742,7 +752,11 @@ public sealed class MainModel : Observable
         Startup.Step("Laufwerke vorbereiten");
         _online = new OnlineData(_http, () => Settings);
         _watcher = new DiscWatcher(FindDrives, () => Settings.FindHiddenTrack);
-        _watcher.Inserted += (d, t) => Dispatcher.UIThread.Post(() => OnInserted(d, t));
+        _watcher.Inserted += (d, t) =>
+        {
+            var late = _afterWork;
+            Dispatcher.UIThread.Post(() => { if (late && d.Name != _lastDrive) _waited.Add(d.Name); OnInserted(d, t); });
+        };
         _watcher.Removed += d => Dispatcher.UIThread.Post(() => OnRemoved(d));
         _watcher.Unreadable += (d, m, sure) => Dispatcher.UIThread.Post(() => DiscProblem?.Invoke(d.Name, m, sure));
         _watcher.Removed += d => Dispatcher.UIThread.Post(() => DiscGone?.Invoke(d.Name));
@@ -853,9 +867,12 @@ public sealed class MainModel : Observable
     private string IdleText() => BatchMode ? T("Stapelbetrieb: Leg eine CD nach der anderen ein. Unklare CDs kommen auf die Liste „Nacharbeiten“.")
         : Settings.WatchDrives ? T("Leg eine Audio-CD ein. Sie wird automatisch erkannt.") : T("Leg eine Audio-CD ein und klicke auf „CD einlesen“.");
 
+    /// <summary>Weitere simulierte Laufwerke für die Tests.</summary>
+    public static List<IDiscDrive> MoreDrives { get; } = [];
+
     private IEnumerable<IDiscDrive> FindDrives()
     {
-        if (Program.DemoMode) return [_demoDrive];
+        if (Program.DemoMode) return [_demoDrive, .. MoreDrives];
         var wanted = Settings.Drive.Trim().TrimEnd('\\');
         return WindowsDrive.FindAll().Where(d => wanted == "" || d.Name.Equals(wanted, StringComparison.OrdinalIgnoreCase));
     }
@@ -865,6 +882,7 @@ public sealed class MainModel : Observable
     {
         if (_checking || Busy || DriveInUse()) return;
         _checking = true;
+        (_afterWork, _worked) = (_worked, false);
         try { await Task.Run(_watcher.Check); }
         catch (Exception e) { Status = T($"Laufwerke nicht abfragbar: {e.Message}"); }
         finally { _checking = false; }
@@ -876,7 +894,8 @@ public sealed class MainModel : Observable
         if (Program.DemoMode && _demoDrive.MediaState() == null) _demoDrive.Insert(_demoDrive.Toc);
         if (_last == null || _waiting) Clear();
         Status = T("Suche nach einer Audio-CD …");
-        _watcher.Reset();
+        _asked = true;
+        _watcher.Reset(true);
         Check();
     }
 
@@ -922,6 +941,7 @@ public sealed class MainModel : Observable
     private void OnRemoved(IDiscDrive drive)
     {
         _waiting = false;
+        _waited.Remove(drive.Name);
         if (_drive?.Name != drive.Name || Busy) return;
         if (_ripped && Settings.KeepLastDisc) KeepLast(); else Clear();
         // Nach dem Auswerfen soll das Ergebnis stehen bleiben.
@@ -979,7 +999,16 @@ public sealed class MainModel : Observable
 
     private async void OnInserted(IDiscDrive drive, Toc toc)
     {
-        if (_toc != null || Busy) return;
+        if (_toc != null || Busy) { _waited.Add(drive.Name); return; }
+        // Die CD im zweiten Laufwerk ist längst gespeichert: liegen lassen und auf die nächste warten.
+        var asked = _asked;
+        if (!asked && _waited.Contains(drive.Name) && (BatchMode || Settings is { AutoStart: true, EjectWhenDone: true }))
+        {
+            await Task.WhenAny(_scan, Task.Delay(60_000));
+            if (await Task.Run(() => IsDone(toc))) return;
+            if (_toc != null || Busy) return;
+        }
+        _asked = false;
         if (_last != null)
         {
             if (Unsaved)
@@ -1013,7 +1042,8 @@ public sealed class MainModel : Observable
             if (_toc != null || Busy) return;
             if (owned == null) { await StartAsync(drive, toc, null); return; }
             var known = T($"Diese CD hast du schon: {owned.Album.Artist} – {owned.Album.Title}, gespeichert am {owned.Record.SavedAt:dd.MM.yyyy} in {owned.Folder}.");
-            if (BatchMode || Settings is { AutoStart: true, EjectWhenDone: true })
+            // Wer auf „CD einlesen“ klickt, will sie sehen und nicht in der Hand haben.
+            if (!asked && (BatchMode || Settings is { AutoStart: true, EjectWhenDone: true }))
             {
                 ShowResult(T("Fertig. ") + known);
                 LastFolder = owned.Folder;
@@ -1024,7 +1054,7 @@ public sealed class MainModel : Observable
             else await StartAsync(drive, toc, null, known);
         }
         else if (entry!.BadTracks.Count > 0) await RedoAsync(drive, toc, entry, record);
-        else if (BatchMode)
+        else if (BatchMode && !asked)
         {
             ShowResult(T("Fertig. Diese CD ist schon gelesen und steht auf der Liste „Nacharbeiten“."));
             try { await Task.Run(drive.Eject); }
@@ -1032,6 +1062,17 @@ public sealed class MainModel : Observable
             Finished?.Invoke();
         }
         else await OpenRecordAsync(entry.RecordPath);
+    }
+
+    /// <summary>Gespeichert, und es gibt nichts daran nachzuholen.</summary>
+    private bool IsDone(Toc toc)
+    {
+        try
+        {
+            if (Rework.Find(toc.MusicBrainzId) is { } e) return e.BadTracks.Count == 0;
+            return Settings.ExistingFiles == ExistingFiles.Skip && (Collection?.FindComplete(toc.MusicBrainzId, Settings) ?? Ripped?.FindComplete(toc.MusicBrainzId, Settings)) != null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return false; }
     }
 
     /// <summary>Liest nur die unsicheren Titel einer schon gespeicherten CD noch einmal.</summary>
@@ -1073,6 +1114,7 @@ public sealed class MainModel : Observable
         Changed(nameof(SaveText));
         Changed(nameof(IsStored));
         _drive = drive;
+        if (drive != null) _lastDrive = drive.Name;
         _toc = toc;
         var audio = toc.AllAudio.ToList();
         DiscText = Describe(toc, drive != null ? T($"Laufwerk {drive.Name}") : T("Gespeichertes Album"));
@@ -1462,7 +1504,7 @@ public sealed class MainModel : Observable
             var (redo, places) = await Task.Run(() => (Rework.BadTracksOf(_toc.MusicBrainzId), Rework.RecordsOf(_toc.MusicBrainzId)));
             if (redo.Count > 0) settings.ExistingFiles = ExistingFiles.Skip;
             var checksums = await _checksums;
-            (Reading, _moved) = (true, Environment.TickCount64);
+            (Reading, _moved, _worked) = (true, Environment.TickCount64, true);
             var run = new Ripper(_drive, _toc, settings).RunAsync(album, numbers, _cover, progress, _ripping.Token, checksums, redo, redo.Count > 0 ? places : []);
             await EndedOrStuckAsync(run, _ripping.Token);
             var result = await run;
@@ -2113,8 +2155,11 @@ public sealed class MainModel : Observable
     public async Task EjectAsync(string? name = null)
     {
         if (!CanEject) return;
-        var drive = name != null ? FindDrives().FirstOrDefault(d => d.Name.TrimEnd(':') == name) : _drive ?? FindDrives().FirstOrDefault();
+        // Ist die CD schon draußen, ist weiter ihr Laufwerk gemeint und nicht irgendeines.
+        var drives = FindDrives().ToList();
+        var drive = name != null ? drives.Find(d => Same(d.Name, name)) : _drive ?? drives.Find(d => d.Name == _lastDrive) ?? drives.Find(IsFree) ?? drives.FirstOrDefault();
         if (drive == null) { Status = T("Kein CD-Laufwerk gefunden."); return; }
+        if (!IsFree(drive)) { Status = T("Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu."); return; }
         if (_reading && (name == null || drive.Name == _drive?.Name))
         {
             Cancel();

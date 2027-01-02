@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Borító körbevágása",
  "Ganzes Bild": "Teljes kép",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Húzz egy négyzetet a borítóra. A sarkoknál átméretezed, belül mozgatod. Billentyűzettel: a nyilak mozgatják, a plusz és a mínusz átméretezi.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Kivágás: {0} × {1} képpont, {2} balról, {3} felülről"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Kivágás: {0} × {1} képpont, {2} balról, {3} felülről",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Erről a meghajtóról éppen egy DVD mentése folyik. Ezért zárva marad."
 }

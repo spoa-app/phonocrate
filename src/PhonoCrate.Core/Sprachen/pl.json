@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Przytnij okładkę",
  "Ganzes Bild": "Cały obraz",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Narysuj kwadrat na okładce. W rogach zmieniasz rozmiar, w środku go przesuwasz. Z klawiatury: strzałki przesuwają, plus i minus zmieniają rozmiar.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Wycinek: {0} × {1} pikseli, {2} od lewej, {3} od góry"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Wycinek: {0} × {1} pikseli, {2} od lewej, {3} od góry",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Z tego napędu jest właśnie zapisywane DVD. Dlatego pozostaje zamknięty."
 }

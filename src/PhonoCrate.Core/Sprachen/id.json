@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Pangkas sampul",
  "Ganzes Bild": "Gambar penuh",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Tarik persegi di atas sampul. Di sudut kamu mengubah ukuran, di dalam kamu memindahkannya. Dengan papan ketik: panah memindahkan, plus dan minus mengubah ukuran.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Potongan: {0} × {1} piksel, {2} dari kiri, {3} dari atas"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Potongan: {0} × {1} piksel, {2} dari kiri, {3} dari atas",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "DVD sedang disimpan dari drive ini. Karena itu drive tetap tertutup."
 }

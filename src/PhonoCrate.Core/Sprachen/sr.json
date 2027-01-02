@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Исеци омот",
  "Ganzes Bild": "Цела слика",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Повуци квадрат преко омота. На угловима мењаш величину, унутра га помераш. Тастатуром: стрелице померају, плус и минус мењају величину.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Исечак: {0} × {1} пиксела, {2} слева, {3} одозго"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Исечак: {0} × {1} пиксела, {2} слева, {3} одозго",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Са овог уређаја се управо снима DVD. Зато остаје затворен."
 }

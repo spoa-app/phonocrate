@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Prit kopertinën",
  "Ganzes Bild": "Figura e plotë",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Vizato një katror mbi kopertinë. Te qoshet ndryshon madhësinë, brenda e lëviz. Me tastierë: shigjetat e lëvizin, plus dhe minus ndryshojnë madhësinë.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Prerja: {0} × {1} piksel, {2} nga e majta, {3} nga lart"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Prerja: {0} × {1} piksel, {2} nga e majta, {3} nga lart",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Nga kjo njësi po ruhet tani një DVD. Prandaj qëndron e mbyllur."
 }

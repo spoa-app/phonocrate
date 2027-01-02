@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "커버 자르기",
  "Ganzes Bild": "전체 그림",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "커버 위에 정사각형을 그리세요. 모서리에서 크기를 바꾸고 안쪽에서 옮깁니다. 키보드: 화살표 키로 옮기고 더하기와 빼기로 크기를 바꿉니다.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "선택 영역: {0} × {1}픽셀, 왼쪽에서 {2}, 위에서 {3}"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "선택 영역: {0} × {1}픽셀, 왼쪽에서 {2}, 위에서 {3}",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "지금 이 드라이브에서 DVD를 저장하고 있습니다. 그래서 열리지 않습니다."
 }

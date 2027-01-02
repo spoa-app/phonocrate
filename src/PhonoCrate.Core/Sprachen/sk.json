@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Orezať obal",
  "Ganzes Bild": "Celý obrázok",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Potiahni cez obal štvorec. V rohoch meníš veľkosť, vnútri ho posúvaš. Klávesnicou: šípky posúvajú, plus a mínus menia veľkosť.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Výrez: {0} × {1} bodov, {2} zľava, {3} zhora"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Výrez: {0} × {1} bodov, {2} zľava, {3} zhora",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Z tejto mechaniky sa práve ukladá DVD. Preto zostane zatvorená."
 }

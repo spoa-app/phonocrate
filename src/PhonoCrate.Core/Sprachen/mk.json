@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Исечи ја обвивката",
  "Ganzes Bild": "Цела слика",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Повлечи квадрат преку обвивката. На аглите ја менуваш големината, внатре го поместуваш. Со тастатура: стрелките поместуваат, плус и минус ја менуваат големината.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Исечок: {0} × {1} пиксели, {2} одлево, {3} одозгора"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Исечок: {0} × {1} пиксели, {2} одлево, {3} одозгора",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Од овој уред во моментов се зачувува DVD. Затоа останува затворен."
 }

@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "I-crop ang cover",
  "Ganzes Bild": "Buong larawan",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Gumuhit ng parisukat sa ibabaw ng cover. Sa mga sulok binabago ang laki, sa loob inililipat ito. Sa keyboard: inililipat ng mga arrow, binabago ng plus at minus ang laki.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Bahagi: {0} × {1} pixel, {2} mula sa kaliwa, {3} mula sa itaas"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Bahagi: {0} × {1} pixel, {2} mula sa kaliwa, {3} mula sa itaas",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "May DVD na sine-save mula sa drive na ito ngayon. Kaya mananatili itong sarado."
 }

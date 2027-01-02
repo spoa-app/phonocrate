@@ -40,7 +40,7 @@ public sealed class DvdModell : Beobachtbar
     private readonly AutoResetEvent _wecker = new(false);
     private readonly Lock _sperre = new();
     private CancellationTokenSource? _abbruch;
-    private ILaufwerk? _auftrag, _eingelegt;
+    private ILaufwerk? _auftrag, _eingelegt, _zuletzt;
     private Task _arbeit = Task.CompletedTask;
     private volatile Einstellungen _einstellungen;
 
@@ -90,6 +90,10 @@ public sealed class DvdModell : Beobachtbar
     public event Action<string, string?>? DiscGelesen;
     public event Action<string>? DiscEntnommen;
     public string Zielordner => _einstellungen.ZielordnerPfad();
+
+    /// <summary>Name des Laufwerks, aus dem gerade gesichert wird. Gilt schon, bevor das Fenster davon weiß.</summary>
+    public string? Sichert => _sichert;
+    private volatile string? _sichert;
 
     public bool Laeuft
     {
@@ -182,7 +186,7 @@ public sealed class DvdModell : Beobachtbar
         try
         {
             if (neuLesen) { waechter.Vergessen(); _eingelegt = null; }
-            else if ((_eingelegt ?? _laufwerke(_einstellungen).FirstOrDefault()) is { } laufwerk) laufwerk.Auswerfen();
+            else if ((_eingelegt ?? _zuletzt ?? _laufwerke(_einstellungen).FirstOrDefault()) is { } laufwerk) laufwerk.Auswerfen();
             else Zeige(() => Stoerung = T("Kein DVD-Laufwerk gefunden"));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or SicherungsFehler) { Zeige(() => Stoerung = T($"Auswerfen hat nicht geklappt: {e.Message}")); }
@@ -316,7 +320,7 @@ public sealed class DvdModell : Beobachtbar
 
     private void BeiNeuerDisc(ILaufwerk laufwerk)
     {
-        _eingelegt = laufwerk;
+        _eingelegt = _zuletzt = laufwerk;
         Zeige(() => { Ueberschrift = T("Disc wird gelesen …"); Untertitel = laufwerk.Name; KannSichern = false; Titel.Clear(); Melde(nameof(HatTitel)); });
         DiscAuskunft a;
         try { a = DiscAuskunft.Lesen(laufwerk); }
@@ -359,6 +363,7 @@ public sealed class DvdModell : Beobachtbar
     {
         using var abbruch = CancellationTokenSource.CreateLinkedTokenSource(_ende.Token);
         lock (_sperre) _abbruch = abbruch;
+        _sichert = laufwerk.Name;
         Zeige(() => { Laeuft = true; Prozent = 0; Schritt = T("Vorbereiten"); Restzeit = ""; });
         try
         {
@@ -369,6 +374,7 @@ public sealed class DvdModell : Beobachtbar
         }
         finally
         {
+            _sichert = null;
             lock (_sperre) _abbruch = null;
             Zeige(() => { Laeuft = false; Schritt = ""; Restzeit = ""; });
         }

@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "裁剪封面",
  "Ganzes Bild": "整张图片",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "在封面上拖出一个正方形。拖动四角可改变大小，拖动内部可移动。使用键盘：方向键移动，加号和减号改变大小。",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "选区：{0} × {1} 像素，距左 {2}，距上 {3}"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "选区：{0} × {1} 像素，距左 {2}，距上 {3}",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "正在从此光驱保存 DVD，因此光驱保持关闭。"
 }

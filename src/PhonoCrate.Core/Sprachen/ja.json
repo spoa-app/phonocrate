@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "カバーを切り抜く",
  "Ganzes Bild": "画像全体",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "カバーの上で正方形をドラッグして描きます。角で大きさを変え、内側で動かします。キーボードでは矢印キーで移動、プラスとマイナスで大きさを変えます。",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "選択範囲: {0} × {1} ピクセル、左から {2}、上から {3}"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "選択範囲: {0} × {1} ピクセル、左から {2}、上から {3}",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "このドライブから DVD を保存しているため、トレイは開きません。"
 }

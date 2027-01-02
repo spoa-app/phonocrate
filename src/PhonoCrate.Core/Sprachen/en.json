@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Crop cover",
  "Ganzes Bild": "Whole picture",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Draw a square over the cover. Drag the corners to resize it, drag inside to move it. With the keyboard: arrow keys move it, plus and minus change the size.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Selection: {0} × {1} pixels, {2} from the left, {3} from the top"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Selection: {0} × {1} pixels, {2} from the left, {3} from the top",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "A DVD is being saved from this drive right now. It therefore stays closed."
 }

@@ -39,6 +39,7 @@ public partial class MainWindow : Window
             Pausiert = () => _model.NeedsDrive,
         };
         _model.DriveInUse = () => _dvd.Laeuft;
+        _model.DvdDrive = () => _dvd.Sichert;
         _dvd.DvdErkannt += () => { DvdTab.IsVisible = true; Follow(DvdTab); ComeBack(); };
         _dvd.FrageGestellt += () => { ShowDvd(); DvdView.ZeigeSichern(); Sound(0x30); };
         _model.DiscFound += () => { Follow(CdTab); ComeBack(); };

@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Kapağı kırp",
  "Ganzes Bild": "Tüm resim",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Kapağın üzerine bir kare çiz. Köşelerden boyutunu değiştirir, içinden taşırsın. Klavyeyle: ok tuşları taşır, artı ve eksi boyutu değiştirir.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Seçim: {0} × {1} piksel, soldan {2}, üstten {3}"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Seçim: {0} × {1} piksel, soldan {2}, üstten {3}",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Şu anda bu sürücüden bir DVD kaydediliyor. Bu yüzden kapalı kalıyor."
 }

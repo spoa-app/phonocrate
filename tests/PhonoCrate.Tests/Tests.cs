@@ -233,6 +233,21 @@ public class WatcherTests
         drive.Insert(new Toc([new TocTrack(1, 150, false)], 5000)); w.Check();
         Assert.Equal(["ein 4", "aus", "Das ist keine Audio-CD."], log);
     }
+
+    /// <summary>Eine liegende CD wird auf Wunsch noch einmal gemeldet, eine inzwischen entnommene geht nicht verloren.</summary>
+    [Fact]
+    public void NochEinmalMeldenVergisstNichts()
+    {
+        var drive = new SimulatedDrive(Demo.Toc);
+        var log = new List<string>();
+        var w = new DiscWatcher(() => [drive]);
+        w.Inserted += (_, t) => log.Add($"ein {t.Tracks.Count}");
+        w.Removed += _ => log.Add("aus");
+        w.Check(); w.Reset(); w.Check(); w.Check();
+        w.Reset(); drive.Eject(); w.Check(); w.Check();
+        drive.Insert(Demo.UnknownToc); w.Check();
+        Assert.Equal(["ein 4", "ein 4", "aus", $"ein {Demo.UnknownToc.Tracks.Count}"], log);
+    }
 }
 
 public class DifficultDiscTests : IDisposable

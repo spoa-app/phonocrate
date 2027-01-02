@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Ritaglia copertina",
  "Ganzes Bild": "Immagine intera",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Traccia un quadrato sulla copertina. Agli angoli cambi la dimensione, all’interno lo sposti. Con la tastiera: le frecce spostano, più e meno cambiano la dimensione.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Ritaglio: {0} × {1} pixel, {2} da sinistra, {3} dall’alto"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Ritaglio: {0} × {1} pixel, {2} da sinistra, {3} dall’alto",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Si sta salvando un DVD da questa unità. Per questo resta chiusa."
 }

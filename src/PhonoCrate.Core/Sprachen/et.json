@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Kärbi kaanepilti",
  "Ganzes Bild": "Kogu pilt",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Tõmba kaanepildi peale ruut. Nurkadest muudad suurust, seest nihutad. Klaviatuuriga: nooled nihutavad, pluss ja miinus muudavad suurust.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Väljalõige: {0} × {1} pikslit, {2} vasakult, {3} ülalt"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Väljalõige: {0} × {1} pikslit, {2} vasakult, {3} ülalt",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Sellest seadmest salvestatakse praegu DVD-d. Seetõttu jääb see kinni."
 }

@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Apkirpti viršelį",
  "Ganzes Bild": "Visas paveikslėlis",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Nubrėžk kvadratą ant viršelio. Kampuose keiti dydį, viduje jį perkeli. Klaviatūra: rodyklės perkelia, pliusas ir minusas keičia dydį.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Iškarpa: {0} × {1} taškų, {2} nuo kairės, {3} nuo viršaus"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Iškarpa: {0} × {1} taškų, {2} nuo kairės, {3} nuo viršaus",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Iš šio įrenginio dabar išsaugomas DVD. Todėl jis lieka uždarytas."
 }

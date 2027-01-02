@@ -8,6 +8,7 @@
 - Neu: **Bilder auf die Coverfläche ziehen**, aus dem Browser oder dem Explorer, oder mit Strg+V einfügen.
 - Neu: **Cover zuschneiden.** Du ziehst ein Quadrat über das Bild, zum Beispiel bei einem Foto der ganzen Hülle. Das geht im Hauptfenster, unter „Bearbeiten“ und im großen Cover der Sammlung. Im Hauptfenster und unter „Bearbeiten“ holt „Ganzes Bild“ bis zum Speichern das ursprüngliche zurück.
 - Neu: Änderst du selbst etwas an den Angaben, verschwindet die Zeile **Edition**. **Treffer wieder zeigen** holt sie zurück, und deine Eingaben stehen dort als „Eigene Angaben“.
+- Behoben: Mit zwei Laufwerken konnten am Ende beide aufgehen, wenn im zweiten eine CD lag, die schon in der Sammlung ist. Jetzt geht nur das Laufwerk auf, aus dem gelesen wurde, die andere CD bleibt liegen. „CD einlesen“ zeigt sie an. Ein Laufwerk, aus dem gerade eine DVD gesichert wird, bleibt immer zu.
 - Geändert: Bei CDs mit weniger als vier Titeln sind Treffer von GnuDB nur noch ein Vorschlag, weil die Kennung dort oft zu einer anderen CD gehört.
 - Geändert: **Bei MusicBrainz eintragen** ist auch da, wenn MusicBrainz beim Einlegen nicht geantwortet hat. Vorher sieht das Programm auf Wunsch noch einmal nach.
 

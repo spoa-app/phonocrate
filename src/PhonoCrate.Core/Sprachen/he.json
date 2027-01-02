@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "חיתוך העטיפה",
  "Ganzes Bild": "התמונה כולה",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "ציירו ריבוע על העטיפה. בפינות משנים את הגודל, מבפנים מזיזים אותו. במקלדת: החצים מזיזים, פלוס ומינוס משנים את הגודל.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "קטע: {0} × {1} פיקסלים, {2} משמאל, {3} מלמעלה"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "קטע: {0} × {1} פיקסלים, {2} משמאל, {3} מלמעלה",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "כרגע נשמר DVD מהכונן הזה, ולכן הוא נשאר סגור."
 }

@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Decupează coperta",
  "Ganzes Bild": "Imaginea întreagă",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Trage un pătrat peste copertă. La colțuri schimbi mărimea, în interior îl muți. Cu tastatura: săgețile mută, plus și minus schimbă mărimea.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Decupaj: {0} × {1} pixeli, {2} din stânga, {3} de sus"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Decupaj: {0} × {1} pixeli, {2} din stânga, {3} de sus",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Din această unitate se salvează acum un DVD. De aceea rămâne închisă."
 }

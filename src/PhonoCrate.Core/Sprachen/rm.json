@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Tagliar la cuverta",
  "Ganzes Bild": "Entir maletg",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Tira in quadrat sur la cuverta. Als chantuns midas ti la grondezza, a l’intern al spustas ti. Cun la tastatura: las frizzas spustan, plus e minus midan la grondezza.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Detagl: {0} × {1} pixels, {2} da sanestra, {3} da sura"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Detagl: {0} × {1} pixels, {2} da sanestra, {3} da sura",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Or da quest drive vegn gist segirà in DVD. Perquai resta el serrà."
 }

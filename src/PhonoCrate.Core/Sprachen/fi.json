@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Rajaa kansikuva",
  "Ganzes Bild": "Koko kuva",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Vedä neliö kansikuvan päälle. Kulmista muutat kokoa, sisältä siirrät. Näppäimistöllä: nuolet siirtävät, plus ja miinus muuttavat kokoa.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Rajaus: {0} × {1} kuvapistettä, {2} vasemmalta, {3} ylhäältä"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Rajaus: {0} × {1} kuvapistettä, {2} vasemmalta, {3} ylhäältä",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Tästä asemasta tallennetaan juuri DVD-levyä. Siksi se pysyy kiinni."
 }

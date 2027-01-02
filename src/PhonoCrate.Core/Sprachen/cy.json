@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Tocio’r clawr",
  "Ganzes Bild": "Llun cyfan",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Llusga sgwâr dros y clawr. Wrth y corneli rwyt ti’n newid y maint, y tu mewn rwyt ti’n ei symud. Gyda’r bysellfwrdd: saethau i symud, plws a minws i newid y maint.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Toriad: {0} × {1} picsel, {2} o’r chwith, {3} o’r brig"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Toriad: {0} × {1} picsel, {2} o’r chwith, {3} o’r brig",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Mae DVD yn cael ei gadw o’r gyriant hwn nawr. Felly mae’n aros ar gau."
 }

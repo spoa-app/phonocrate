@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Beskär omslag",
  "Ganzes Bild": "Hela bilden",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Dra en kvadrat över omslaget. I hörnen ändrar du storleken, inuti flyttar du den. Med tangentbordet: piltangenter flyttar, plus och minus ändrar storleken.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Utsnitt: {0} × {1} bildpunkter, {2} från vänster, {3} uppifrån"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Utsnitt: {0} × {1} bildpunkter, {2} från vänster, {3} uppifrån",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "En dvd sparas just nu från den här enheten. Därför förblir den stängd."
 }

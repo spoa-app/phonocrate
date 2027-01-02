@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "برش جلد",
  "Ganzes Bild": "تصویر کامل",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "مربعی روی جلد بکشید. در گوشه‌ها اندازه را تغییر می‌دهید و از داخل آن را جابه‌جا می‌کنید. با صفحه‌کلید: کلیدهای جهت‌دار جابه‌جا می‌کنند، مثبت و منفی اندازه را تغییر می‌دهند.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "برش: {0} × {1} پیکسل، {2} از چپ، {3} از بالا"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "برش: {0} × {1} پیکسل، {2} از چپ، {3} از بالا",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "هم‌اکنون یک DVD از این درایو ذخیره می‌شود. به همین دلیل بسته می‌ماند."
 }

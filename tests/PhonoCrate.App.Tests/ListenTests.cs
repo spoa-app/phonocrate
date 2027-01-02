@@ -255,6 +255,66 @@ public partial class AccessTests
     }, CancellationToken.None);
 
     /// <summary>„Gelesen von“ gibt es nur bei Hörbüchern, und ein zweifelhafter Treffer steht nicht ungefragt in den Feldern.</summary>
+    /// <summary>Nach dem Lesen geht nur das Laufwerk auf, aus dem gelesen wurde, und nie eines, aus dem eine DVD gesichert wird.</summary>
+    [Fact]
+    public Task SprecherUndZweiLaufwerke() => _stage.Session.Dispatch(async () =>
+    {
+        var folder = Path.Combine(_stage.Folder, "zweilaufwerke");
+        var other = new PhonoCrate.Core.SimulatedDrive(PhonoCrate.Core.Demo.UnknownToc, "F:");
+        other.Eject();
+        try
+        {
+            var main = await SecondAsync(new { Language = "de", TargetFolder = folder, PlaySound = false, WatchDrives = true, CompareChecksums = false, DownloadCover = false, AutoStart = true, AutoSaveUnknown = true, EjectWhenDone = true, WriteMp3 = false, CheckForUpdates = false, KeepLastDisc = true });
+            MainModel.MoreDrives.Add(other);
+            var model = (MainModel)main.DataContext!;
+            var first = Inside<PhonoCrate.Core.SimulatedDrive>(model, "_demoDrive");
+            main.Show();
+            // Die zweite CD ist schon gesichert.
+            var album = PhonoCrate.Core.AlbumInfo.Unknown(PhonoCrate.Core.Demo.UnknownToc);
+            await new PhonoCrate.Core.Ripper(new PhonoCrate.Core.SimulatedDrive(PhonoCrate.Core.Demo.UnknownToc), PhonoCrate.Core.Demo.UnknownToc, new PhonoCrate.Core.Settings { TargetFolder = folder, WriteMp3 = false })
+                .RunAsync(album, [.. PhonoCrate.Core.Demo.UnknownToc.Tracks.Select(t => t.Number)], null);
+            typeof(MainModel).GetMethod("RescanCollection", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(model, null);
+            for (var i = 0; i < 200 && !model.Busy && first.Ejected == 0; i++) await Task.Delay(50);
+            Assert.True(model.Busy || first.Ejected > 0, $"{model.Status} | {model.DiscText} | {model.Albums.Count} {model.Settings.AutoStart} {model.Settings.AutoSaveUnknown}");
+            other.Insert(PhonoCrate.Core.Demo.UnknownToc);
+            for (var i = 0; i < 800 && (first.Ejected == 0 || model.Busy); i++) await Task.Delay(50);
+            Assert.True(first.Ejected == 1 && !model.Busy, $"{first.Ejected} {model.Busy} {model.Status} | {string.Join(", ", model.Tracks.Select(t => t.State))}");
+            // Die zweite CD bleibt liegen, und im ersten Laufwerk geht es weiter.
+            await Task.Delay(5000);
+            Assert.Equal((1, 1), (first.Ejected, other.Ejected));
+            Assert.DoesNotContain("Laufwerk F:", model.DiscText);
+            first.Insert(first.Toc);
+            await Wait(() => first.Ejected == 2);
+            await Task.Delay(2500);
+            Assert.Equal(1, other.Ejected);
+            // Erst auf Wunsch wird sie gezeigt.
+            model.ReadAgain();
+            first.Eject();
+            await Wait(() => model.DiscText.Contains("Laufwerk F:"));
+            await Task.Delay(300);
+            Assert.Equal(1, other.Ejected);
+
+            // Auswerfen trifft das Laufwerk mit der CD, aber nie eines mit laufender DVD-Sicherung.
+            string? dvd = "F:";
+            model.DvdDrive = () => dvd;
+            await model.EjectAsync();
+            Assert.Equal((3, 1), (first.Ejected, other.Ejected));
+            Assert.Contains("DVD gesichert", model.Status);
+            await model.EjectAsync("F");
+            Assert.Equal(1, other.Ejected);
+            dvd = null;
+            await model.EjectAsync();
+            Assert.Equal((3, 2), (first.Ejected, other.Ejected));
+            // Auch danach ist noch dieses Laufwerk gemeint.
+            await Wait(() => !model.DiscText.Contains("Laufwerk F:"));
+            await model.EjectAsync();
+            Assert.Equal((3, 3), (first.Ejected, other.Ejected));
+            main.Close();
+        }
+        finally { MainModel.MoreDrives.Clear(); }
+        return true;
+    }, CancellationToken.None);
+
     /// <summary>Der Ausschnitt ist immer quadratisch, bleibt im Bild und kommt jedes Mal aus dem ursprünglichen Bild.</summary>
     [Fact]
     public Task SprecherUndCoverZuschneiden() => _stage.Session.Dispatch(async () =>

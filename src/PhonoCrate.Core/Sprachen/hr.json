@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Izreži omot",
  "Ganzes Bild": "Cijela slika",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Povuci kvadrat preko omota. Na kutovima mijenjaš veličinu, iznutra ga pomičeš. Tipkovnicom: strelice pomiču, plus i minus mijenjaju veličinu.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Izrezak: {0} × {1} piksela, {2} slijeva, {3} odozgo"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Izrezak: {0} × {1} piksela, {2} slijeva, {3} odozgo",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "S ovog se pogona upravo sprema DVD. Zato ostaje zatvoren."
 }

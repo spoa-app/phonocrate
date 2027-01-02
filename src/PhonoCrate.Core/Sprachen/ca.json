@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Retalla la caràtula",
  "Ganzes Bild": "Imatge sencera",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Dibuixa un quadrat sobre la caràtula. A les cantonades canvies la mida, a dins el mous. Amb el teclat: les fletxes el mouen, més i menys canvien la mida.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Retall: {0} × {1} píxels, {2} des de l’esquerra, {3} des de dalt"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Retall: {0} × {1} píxels, {2} des de l’esquerra, {3} des de dalt",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Ara mateix s’està desant un DVD d’aquesta unitat. Per això es queda tancada."
 }

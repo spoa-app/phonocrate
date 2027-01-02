@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Beskær cover",
  "Ganzes Bild": "Hele billedet",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Træk et kvadrat hen over coveret. I hjørnerne ændrer du størrelsen, indeni flytter du det. Med tastaturet: piletaster flytter, plus og minus ændrer størrelsen.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Udsnit: {0} × {1} billedpunkter, {2} fra venstre, {3} fra oven"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Udsnit: {0} × {1} billedpunkter, {2} fra venstre, {3} fra oven",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Der gemmes netop en dvd fra dette drev. Derfor forbliver det lukket."
 }

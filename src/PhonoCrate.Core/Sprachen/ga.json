@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Bearr an clúdach",
  "Ganzes Bild": "Pictiúr iomlán",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Tarraing cearnóg thar an gclúdach. Ag na cúinní athraíonn tú an méid, istigh bogann tú í. Leis an méarchlár: bogann na saigheada í, athraíonn plus agus lúide an méid.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Gearrthóg: {0} × {1} picteilín, {2} ón gclé, {3} ón mbarr"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Gearrthóg: {0} × {1} picteilín, {2} ón gclé, {3} ón mbarr",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Tá DVD á shábháil ón tiomántán seo faoi láthair. Mar sin fanann sé dúnta."
 }

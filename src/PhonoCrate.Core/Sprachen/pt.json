@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Recortar capa",
  "Ganzes Bild": "Imagem inteira",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Desenha um quadrado sobre a capa. Nos cantos mudas o tamanho, por dentro move-lo. Com o teclado: as setas movem, mais e menos mudam o tamanho.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Recorte: {0} × {1} píxeis, {2} da esquerda, {3} de cima"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Recorte: {0} × {1} píxeis, {2} da esquerda, {3} de cima",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Está a ser guardado um DVD desta unidade. Por isso fica fechada."
 }

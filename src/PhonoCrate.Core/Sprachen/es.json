@@ -1415,5 +1415,6 @@
  "Cover zuschneiden": "Recortar carátula",
  "Ganzes Bild": "Imagen completa",
  "Zieh ein Quadrat über das Cover. An den Ecken änderst du die Größe, innen verschiebst du es. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe.": "Dibuja un cuadrado sobre la carátula. En las esquinas cambias el tamaño, por dentro lo mueves. Con el teclado: las flechas lo mueven, más y menos cambian el tamaño.",
- "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Recorte: {0} × {1} píxeles, {2} desde la izquierda, {3} desde arriba"
+ "Ausschnitt: {0} × {1} Bildpunkte, {2} von links, {3} von oben": "Recorte: {0} × {1} píxeles, {2} desde la izquierda, {3} desde arriba",
+ "Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt deshalb zu.": "Ahora mismo se está guardando un DVD de esta unidad. Por eso permanece cerrada."
 }
