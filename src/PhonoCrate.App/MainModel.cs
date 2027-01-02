@@ -284,6 +284,9 @@ public sealed class MainModel : Observable
 
     // ---- Wiedergabe ----
 
+    private WebHost? _web;
+    /// <summary>Die Seite zum Hören auf Handy und Tablet.</summary>
+    public WebHost Web => _web ??= new(this);
     private Player? _player;
     private Decks? _decks;
     private LoudnessStore? _loudness;
@@ -371,6 +374,7 @@ public sealed class MainModel : Observable
         if (_playerSave is { IsEnabled: true }) StorePlayer(true);
         CloseDecks();
         _player?.Dispose();
+        _web?.Close();
     }
 
     public Importer CreateImporter(Area? area) => new(_online, Settings.ForCollection()) { AllArea = area, Fix = a => Book.Apply(a).Album, Journal = _journal };
@@ -1831,6 +1835,7 @@ public sealed class MainModel : Observable
             s.LastBackup = s.BackupFolder == Settings.BackupFolder ? Settings.LastBackup : null;
             s.DatabaseCurrent = Settings.DatabaseCurrent;
             s.Player = Settings.Player;
+            (s.WebPlayer, s.WebAddress, s.WebDevices) = (Settings.WebPlayer, Settings.WebAddress, Settings.WebDevices);
             s.Save(Program.SettingsPath);
             var moved = (s.EffectiveTargetFolder, s.EffectiveCollectionFolder) != (Settings.EffectiveTargetFolder, Settings.EffectiveCollectionFolder);
             Settings = s;

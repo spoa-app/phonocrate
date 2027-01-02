@@ -16,6 +16,8 @@ Per le funzioni seguenti PhonoCrate contatta servizi di terzi. Come in ogni conn
 
 Scansione dei codici a barre: PhonoCrate analizza le immagini della videocamera e le foto del telefono solo sul tuo PC e non le salva. Per il telefono il programma apre una pagina nella tua rete, a un indirizzo casuale e solo finché la finestra è aperta. Il trasferimento resta nella tua rete e non è cifrato. A MusicBrainz viene poi inviato solo il numero.
 
+Ascolto nel browser: disattivato all’inizio. Se lo attivi, PhonoCrate rende disponibile la raccolta nella tua rete, in sola lettura e solo per i dispositivi che hai collegato con il codice QR. Per questo la pagina salva sul dispositivo un cookie con una chiave casuale. Il PC ne conserva solo la somma di controllo, insieme al tipo di dispositivo (per esempio «iPhone») e alla data, finché non rimuovi il dispositivo. Nulla va su Internet. La trasmissione nella rete non è cifrata.
+
 Se inserisci un indirizzo e-mail, viene inviato come contatto con ogni richiesta ai servizi musicali attivi. È facoltativo: solo GnuDB lo richiede.
 
 Ogni richiesta automatica si può disattivare nelle impostazioni. Tutto il resto avviene solo quando fai clic. Che cosa fanno i servizi con i dati è spiegato nelle loro informative sulla privacy.

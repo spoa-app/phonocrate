@@ -117,6 +117,9 @@ public class DiscogsTests
     public void SchlüsselStehtNichtLesbarInDenEinstellungen()
     {
         var s = new Settings { DiscogsToken = " abcDEF123 " };
+        // Ein Schlüssel aus der Zeit vor dem Häkchen wirkt weiter.
+        Assert.True(OnlineData.DiscogsReady(s));
+        Assert.False(OnlineData.DiscogsReady(new Settings { DiscogsToken = "abc", UseDiscogs = false }));
         Assert.Equal("abcDEF123", s.Clone().DiscogsToken);
         Assert.DoesNotContain("abcDEF123", System.Text.Json.JsonSerializer.Serialize(s));
         s.DiscogsToken = "";

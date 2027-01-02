@@ -17,9 +17,6 @@ public partial class MainWindow : Window
         Startup.Step("Fensterinhalt laden");
         InitializeComponent();
         Look.Size(this, Width, Height);
-        // Ein Zahnrad allein sagt nicht jedem etwas: Der Hinweis erscheint auch bei der Bedienung mit der Tastatur.
-        SettingsButton.GotFocus += (_, e) => { if (e.NavigationMethod is Avalonia.Input.NavigationMethod.Tab or Avalonia.Input.NavigationMethod.Directional) ToolTip.SetIsOpen(SettingsButton, true); };
-        SettingsButton.LostFocus += (_, _) => ToolTip.SetIsOpen(SettingsButton, false);
         Startup.Step("DVD-Teil vorbereiten");
         DockPanel.SetDock(_bar = new PlayerBar(_model, false), Dock.Bottom);
         Root.Children.Insert(Root.Children.Count - 1, _bar);
@@ -50,6 +47,7 @@ public partial class MainWindow : Window
         DvdView.DataContext = _dvd;
         _dvd.Starten();
         if (!Program.DemoMode || Program.ForceBackup) _model.StartAutoBackup();
+        if (_model.Settings.WebPlayer) _ = _model.Web.RefreshAsync();
         if (Program.Minimized) WindowState = WindowState.Minimized;
         SingleInstance.OnSecondStart(() => Avalonia.Threading.Dispatcher.UIThread.Post(ShowMain));
         Opened += async (_, _) =>
@@ -178,6 +176,15 @@ public partial class MainWindow : Window
         }
         var apart = _model.Settings.CollectionApart;
         _collection = new CollectionWindow(_model, apart ? ShowMain : null);
+        _collection.Settings.Mark(_newVersion);
+        _collection.Settings.Click += async (_, _) =>
+        {
+            if (_collection is not { } from) return;
+            var before = _model.Status;
+            await OpenSettingsAsync(false, from);
+            // Ohne Hauptfenster stünde die Antwort sonst nirgends.
+            if (_model.Status != before) from.Say(_model.Status);
+        };
         // Die Leiste steht immer nur in einem Fenster: in der Sammlung, solange sie zu sehen ist.
         _collection.Closed += (_, _) =>
         {
@@ -224,15 +231,24 @@ public partial class MainWindow : Window
 
     private async void OpenSettings(object? s, RoutedEventArgs e) => await OpenSettingsAsync(false);
 
-    private async Task OpenSettingsAsync(bool updates)
+    private SettingsWindow? _settings;
+
+    /// <param name="from">Das Fenster, aus dem der Klick kam. Das Hauptfenster kann gerade geschlossen sein.</param>
+    private async Task OpenSettingsAsync(bool updates, Window? from = null)
     {
-        var window = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea, _newVersion);
-        var changed = await window.ShowDialog<Settings?>(this);
+        // Zwei offene Fassungen würden sich gegenseitig überschreiben.
+        if (_settings != null) { _settings.Activate(); return; }
+        var owner = from ?? this;
+        var window = _settings = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea, _newVersion);
+        Settings? changed;
+        try { changed = await window.ShowDialog<Settings?>(owner); }
+        finally { _settings = null; }
+        if (_ending) return;
         var databaseFolder = _model.DatabaseFolder;
         var renumber = changed != null && changed.DiscFolders != _model.Settings.DiscFolders;
         if (changed != null) _model.Apply(changed);
         ShowNewVersion(_model.Settings.CheckForUpdates ? window.Release : null, false);
-        if (renumber) await RenumberAsync(_model, this, true);
+        if (renumber) await RenumberAsync(_model, owner, true);
         var moving = !Folders.Same(databaseFolder, _model.DatabaseFolder);
         var newLanguage = changed != null && Texts.Find(changed.Language) != Texts.Language;
         if (!window.Restart && !newLanguage && !moving) return;
@@ -303,10 +319,8 @@ public partial class MainWindow : Window
         if (release == null) UpdateNote.IsVisible = false;
         else if (tell && release.Version != _newVersion?.Version) (UpdateText.Text, UpdateNote.IsVisible) = (text, true);
         _newVersion = release;
-        SettingsButton.Classes.Set("accent", release != null);
-        var name = release == null ? T("Einstellungen") : $"{T("Einstellungen")}. {text}";
-        Zugang.Benenne(SettingsButton, name);
-        ToolTip.SetTip(SettingsButton, name);
+        SettingsButton.Mark(release);
+        _collection?.Settings.Mark(release);
     }
 
     /// <summary>Der Zugangsschlüssel stammt aus der Zeit, als das Projekt privat war, die Grafikdatei aus 0.15.3.</summary>

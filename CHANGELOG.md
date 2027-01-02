@@ -1,5 +1,13 @@
 # Änderungen an PhonoCrate
 
+## 0.47.0 (02.01.2027)
+
+- Neu: **Im Browser hören.** Scanne einen QR-Code mit Handy, Tablet oder iPod, und du siehst dort deine Sammlung mit Covern, Suche und Player. Ohne App, nur im eigenen Netz und nur, solange PhonoCrate läuft.
+- Ab Werk ist das aus. Nur verbundene Geräte kommen hinein, sie können nichts ändern und lassen sich jederzeit entfernen.
+- Kann der Browser ein Format nicht abspielen, kommt das Stück als MP3.
+- Das Zahnrad für die Einstellungen steht jetzt auch in der Sammlung oben rechts, auch bei geschlossenem Hauptfenster.
+- Einstellungen, Titeldaten: MusicBrainz, GnuDB und Discogs stehen jetzt in eigenen Abschnitten, und Discogs hat ein eigenes Häkchen. Ein eingetragener Schlüssel wirkt weiter. „Schlüssel holen“ steht nur da, solange keiner eingetragen ist.
+
 ## 0.46.0 (02.01.2027)
 
 - Neu: Ist ein Künstler wohl vertippt, fragt das Programm gleich unter dem Feld, zum Beispiel „Meintest du „Alanis Morissette“?“. Im Hauptfenster und unter „Bearbeiten“, geändert wird nur auf Klick.

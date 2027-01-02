@@ -16,6 +16,8 @@ Pour les fonctions suivantes, PhonoCrate interroge des services tiers. Comme pou
 
 Scanner les codes-barres : PhonoCrate analyse les images de la caméra et les photos du téléphone uniquement sur ton PC et ne les enregistre pas. Pour le téléphone, le programme ouvre une page dans ton propre réseau, à une adresse aléatoire et seulement tant que la fenêtre est ouverte. Le transfert reste dans ton réseau et n'est pas chiffré. Ensuite, seul le numéro est envoyé à MusicBrainz.
 
+Écoute dans le navigateur : désactivée au départ. Si tu l’actives, PhonoCrate propose ta collection sur ton propre réseau, en lecture seule et uniquement aux appareils que tu as connectés avec le code QR. Pour cela, la page enregistre sur l’appareil un cookie avec une clé aléatoire. Le PC n’en garde que la somme de contrôle, avec le type d’appareil (par exemple « iPhone ») et la date, jusqu’à ce que tu retires l’appareil. Rien ne part sur Internet. La transmission sur le réseau n’est pas chiffrée.
+
 Si tu saisis une adresse e-mail, elle est transmise comme contact à chaque requête aux services musicaux activés. Elle est facultative, seul GnuDB l'exige.
 
 Chaque requête automatique peut être désactivée dans les réglages. Tout le reste n'a lieu que si tu cliques dessus. Les services expliquent dans leur propre politique de confidentialité ce qu'ils font des données.

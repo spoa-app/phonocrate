@@ -1,4 +1,4 @@
-# PhonoCrate 0.46.0
+# PhonoCrate 0.47.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -38,7 +38,7 @@ The demo saves real files in the folder for ripped CDs and uses invented track d
 - **No match, or no certain one:** Nothing is saved. The program plays a sound instead. Enter artist and/or album and press Enter. If an album is found that fits in number and length of tracks, the rest runs automatically. Otherwise choose the right edition from the list and click **Save**.
 - **Barcode instead of a name:** Type the number below the barcode into the **Barcode** field and press Enter. A handheld scanner that works like a keyboard is fine too, even if the cursor is in the artist or album field. The search uses MusicBrainz. Not every CD has its barcode listed there; in that case search by name.
 - **Scan the barcode:** **Scan** next to the field opens a window with two ways. **Webcam:** Hold the back of the case in front of it; the window closes as soon as the number is recognized. **Phone:** Scan the QR code with the camera app and take a photo of the barcode on the page that opens. The window stays open for the next CDs. You do not have to install anything, but PC and phone must be on the same Wi-Fi. If Windows Firewall asks, allow private networks. The pictures are evaluated only on your PC and are not saved.
-- **Discogs as a second source:** If MusicBrainz finds nothing certain for a barcode or name, the program asks Discogs. You need a free account there and your own token: **Settings > Track data > Get token**, click “Generate new token” at Discogs and paste it in. You do not have to create an application there. Without a token, Discogs stays off. Only album data comes from there, no covers. A link above the track list shows when the data is from Discogs.
+- **Discogs as a second source:** If MusicBrainz finds nothing certain for a barcode or name, the program asks Discogs. You need a free account there and your own token: **Settings > Track data > Get token**, click “Generate new token” at Discogs and paste it in. You do not have to create an application there. Without a token or without the tick, Discogs stays off. Only album data comes from there, no covers. A link above the track list shows when the data is from Discogs.
 - **Not found anywhere:** Enter the titles by hand and click **Save**.
 - **Read errors:** The CD stays in the drive, and the affected track is marked in the track list and in the log. The album then appears in the **To complete** list. If the drive is stuck on a track for five minutes in total, reading goes on with the next one. **Eject** also works while reading and cancels it.
 - **Copy protection:** From the year 2000 there were CDs with a deliberately wrong table of contents. The program reports them and does not read them.
@@ -64,7 +64,7 @@ The artists are on the left with their albums beside them, and the chosen album 
 
 Click an artist on the left to see only their albums, or **All artists** to see everything again. Above the list you can switch to **Composers**, for example for the Classical area. The program remembers this for each area. Albums without one are listed under **No composer**; enter it there under **Edit**, also for several albums at once. To see only the albums, choose **Albums** instead of **Artists and albums** at the top right. The collection opens the same way next time.
 
-The collection is a window of its own with its own place in the taskbar. If you close the main window, the collection stays open and the music keeps playing. **More actions**, **Show main window** brings it back, and so does inserting a CD or DVD. The program ends when both windows are closed. You can change this under Settings, Output, with **Collection as its own window**. With **Open collection at startup** it is there right away.
+The collection is a window of its own with its own place in the taskbar. If you close the main window, the collection stays open and the music keeps playing. **More actions**, **Show main window** brings it back, and so does inserting a CD or DVD. The program ends when both windows are closed. You can change this under Settings, Output, with **Collection as its own window**. With **Open collection at startup** it is there right away. You open the **settings** here with the gear at the top right, as in the main window.
 
 The **Collection** button shows all CDs in the collection folder. The search also finds parts of words in title, artist, album, genre and year. Several words narrow it down further, accents do not matter. You can also set a range of years and switch between **Albums** and **Single tracks**. The **All CDs** list below the search shows what is missing and on how many CDs. Choose an entry to see only those, **Select all** and **Edit** changes them in one go:
 
@@ -298,6 +298,14 @@ Select albums or tracks in the collection and click **Create MP3** at the bottom
 - **iPhone and iPod touch:** The easiest way is the free app [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Copy the music to a folder on the PC here, switch on sharing via Wi-Fi under Network in VLC, open the address it shows in the browser on the PC and drag the files onto the page. Both devices must be on the same Wi-Fi, and VLC has to stay open meanwhile. The music is then in VLC, not in Apple's music app. The steps are also in the window under **iPhone and iPod touch: how it works**. For Apple's music app, add the folder in Apple's program on the PC; iTunes does not support FLAC.
 
 Eject the stick or card in Windows before you remove it. **Transfer to player** is something else: it keeps a device such as the Bluesound Vault in step with the whole collection.
+
+## Listen in the browser
+
+**Listen in the browser** in the collection shows your albums on a phone, tablet or iPod, with covers, search and player. You do not need an app. It is off by default.
+
+- Switch it on in the window and scan the QR code with the camera app. Each code works for one device. Afterwards, save the page as a bookmark.
+- The PC must be on and PhonoCrate running, and both must be on the same network. You can remove connected devices at any time. They cannot change or delete anything.
+- Whatever the browser cannot play is converted to MP3 during playback, so the first track starts a little later. For formats other than FLAC and MP3 this needs ffmpeg.
 
 ## Retagging later
 

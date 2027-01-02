@@ -265,6 +265,14 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Task.Delay(300);
             await Check("Strichcode, Handy", scan);
             scan.Close();
+            await model.Web.SwitchAsync(true);
+            var web = Create(typeof(WebWindow), model);
+            web.Show();
+            web.Activate();
+            await Task.Delay(300);
+            await Check("Im Browser hören", web);
+            web.Close();
+            await model.Web.SwitchAsync(false);
             (Camera.List, ScanWindow.OwnAddresses) = (connected, PhoneScan.OwnAddresses);
             await Open("Auswahl wird geöffnet", DvdSicherung.Oberflaeche.Auswahl.Hinweis(new()));
             await Open("Alte Musik", Create(typeof(ImportWindow), model));

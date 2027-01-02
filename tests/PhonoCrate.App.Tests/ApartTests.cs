@@ -48,6 +48,17 @@ public partial class AccessTests
 
         main.Close();
         Assert.False(main.IsVisible);
+        // Die Einstellungen gehen auch von der Sammlung aus auf, aber nur einmal.
+        await Wait(() => ((MainModel)main.DataContext!).Collection != null);
+        main.ShowNewVersion(new AppUpdate.Release(new Version(99, 0, 0), "", "", "", 0), false);
+        Assert.Contains("accent", collection.Settings.Classes);
+        void Press() => collection.Settings.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        Press();
+        Press();
+        var settings = Assert.Single(collection.OwnedWindows.OfType<SettingsWindow>());
+        settings.Close(new Settings { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "leer"), PlaySound = false, WatchDrives = false, CheckForUpdates = false });
+        await Wait(() => collection.GetVisualDescendants().OfType<SelectableTextBlock>().Any(t => t.Text == "Einstellungen gespeichert."));
+        Assert.True(!main.IsVisible && collection.IsVisible && !collection.Settings.Classes.Contains("accent"));
         collection.Close();
         await Wait(() => closed);
         Assert.Null(Shown(main));
@@ -75,6 +86,13 @@ public partial class AccessTests
         settings.Show();
         Assert.Equal("Updates. Version 99.0.0 ist da.", Spoken(settings.FindControl<TabItem>("UpdatesTab")!));
         Assert.Contains("new", settings.FindControl<Border>("UpdatesMark")!.Classes);
+        // „Schlüssel holen“ braucht nur, wer noch keinen hat.
+        var (key, get) = (settings.FindControl<TextBox>("DiscogsKey")!, settings.FindControl<Button>("GetKey")!);
+        Assert.True(get.IsVisible);
+        key.Text = "abc";
+        Assert.False(get.IsVisible);
+        key.Text = "";
+        Assert.True(get.IsVisible);
         settings.Close();
 
         main.ShowNewVersion(null, true);

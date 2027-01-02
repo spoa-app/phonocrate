@@ -5,6 +5,7 @@
     <Style Selector="TabItem"><Setter Property="FontSize" Value="16" /></Style>
     <Style Selector="Border#UpdatesMark.new"><Setter Property="Background" Value="{DynamicResource AccentButtonBackground}" /></Style>
     <Style Selector="Border#UpdatesMark.new > TextBlock"><Setter Property="Foreground" Value="{DynamicResource AccentButtonForeground}" /></Style>
+    <Style Selector="TextBlock.section"><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,12,0,0" /></Style>
     <Style Selector="StackPanel.page"><Setter Property="Spacing" Value="8" /><Setter Property="Margin" Value="4,12,20,12" /></Style>
     <Style Selector="Grid.row > ComboBox, Grid.row > TextBox, Grid.row > NumericUpDown, Grid.row > DockPanel"><Setter Property="Grid.Column" Value="1" /></Style>
     <Style Selector="Grid.row > ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch" /></Style>
@@ -91,15 +92,20 @@
       </TabItem>
       <TabItem Header="{d:T 'Titeldaten'}">
         <ScrollViewer><StackPanel Classes="page">
+          <TextBlock Classes="section" Text="MusicBrainz" Margin="0" />
           <CheckBox a:Help.Text="{d:T 'Eine freie Datenbank im Internet. Von dort kommen Künstler, Album und Titel.'}" Content="{d:T 'MusicBrainz abfragen'}" IsChecked="{Binding UseMusicBrainz}" />
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'MusicBrainz-Server'}" Classes="label" /><TextBox Text="{Binding MusicBrainzServer}" /></Grid>
           <Grid a:Help.Text="{d:T 'Zwei Buchstaben, etwa DE. Gibt es ein Album in mehreren Ausgaben, nimmt das Programm zuerst die aus diesem Land.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Bevorzugtes Land'}" Classes="label" /><TextBox Text="{Binding PreferredCountry}" MaxLength="2" /></Grid>
+          <TextBlock Classes="section" Text="GnuDB" />
           <CheckBox Content="{d:T 'freedb-Nachfolger GnuDB fragen, wenn MusicBrainz unsicher ist (braucht E-Mail-Adresse)'}" IsChecked="{Binding UseGnuDb}" />
-          <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'GnuDB-Server'}" Classes="label" /><TextBox Text="{Binding GnuDbServer}" /></Grid>
+          <Grid Classes="row" ColumnDefinitions="260,*" IsEnabled="{Binding UseGnuDb}"><TextBlock Text="{d:T 'GnuDB-Server'}" Classes="label" /><TextBox Text="{Binding GnuDbServer}" /></Grid>
+          <TextBlock Classes="section" Text="Discogs" />
+          <CheckBox Content="{d:T 'Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)'}" IsChecked="{Binding UseDiscogs}" />
           <Grid a:Help.Text="{d:T 'Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.'}" Classes="row" ColumnDefinitions="260,*,Auto"><TextBlock Text="{d:T 'Schlüssel für Discogs'}" Classes="label" />
-            <TextBox Grid.Column="1" Text="{Binding DiscogsToken}" PasswordChar="•" /><Button Grid.Column="2" Margin="8,0,0,0" Content="{d:T 'Schlüssel holen'}" Click="OpenDiscogs" /></Grid>
+            <TextBox x:Name="DiscogsKey" Grid.Column="1" Text="{Binding DiscogsToken}" PasswordChar="•" /><Button Grid.Column="2" Margin="8,0,0,0" Content="{d:T 'Schlüssel holen'}" Click="OpenDiscogs" x:Name="GetKey" IsVisible="{Binding #DiscogsKey.Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" /></Grid>
           <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="hint" Text="{x:Static c:OnlineData.DiscogsNotice}" />
-          <Grid a:Help.Text="{d:T 'Wenn du eine Adresse einträgst, geht sie bei jeder Abfrage an MusicBrainz, das Cover Art Archive und die anderen eingeschalteten Dienste. MusicBrainz bittet darum, GnuDB verlangt sie.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'E-Mail-Adresse für die Dienste'}" Classes="label" /><TextBox Text="{Binding ContactEmail}" /></Grid>
+          <TextBlock Classes="section" Text="{d:T 'Allgemein'}" />
+          <Grid a:Help.Text="{d:T 'Wenn du eine Adresse einträgst, geht sie bei jeder Abfrage an MusicBrainz, das Cover Art Archive und die anderen eingeschalteten Dienste. MusicBrainz bittet darum, GnuDB verlangt sie. Discogs bekommt sie nicht.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'E-Mail-Adresse für die Dienste'}" Classes="label" /><TextBox Text="{Binding ContactEmail}" /></Grid>
           <Grid a:Help.Text="{d:T 'Das Programm gleicht festgelegte Schreibweisen an und meldet neue Unterschiede. Von selbst ändert es nur, was du festgelegt hast.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Schreibweisen prüfen'}" Classes="label" />
             <ComboBox x:Name="Spelling"><ComboBoxItem Content="{d:T 'Aus'}" /><ComboBoxItem Content="{d:T 'Täglich'}" /><ComboBoxItem Content="{d:T 'Wöchentlich'}" /><ComboBoxItem Content="{d:T 'Monatlich'}" /></ComboBox></Grid>
           <Grid a:Help.Text="{d:T 'Tags sind die Angaben in der Datei, etwa Titel und Künstler. ID3v2.3 verstehen auch ältere Geräte.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'MP3-Tags'}" Classes="label" />

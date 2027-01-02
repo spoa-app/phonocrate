@@ -1,4 +1,4 @@
-# PhonoCrate 0.46.0
+# PhonoCrate 0.47.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -38,7 +38,7 @@ Die Demo speichert echte Dateien im Ordner für gerippte CDs und verwendet erfun
 - **Kein oder kein sicherer Treffer:** Es speichert nichts, sondern meldet sich mit einem Ton. Trag Künstler und/oder Album ein und drücke Enter. Passt ein gefundenes Album in Titelzahl und Titellängen, läuft der Rest automatisch. Sonst wählst du die richtige Ausgabe aus der Liste und klickst auf **Speichern**.
 - **Strichcode statt Name:** Tipp die Nummer unter dem Strichcode ins Feld **Strichcode** und drücke Enter. Ein Handscanner, der wie eine Tastatur arbeitet, geht auch, sogar wenn der Cursor bei Künstler oder Album steht. Gesucht wird bei MusicBrainz. Nicht zu jeder CD ist dort der Strichcode eingetragen, dann hilft die Suche nach dem Namen.
 - **Strichcode scannen:** **Scannen** neben dem Feld öffnet ein Fenster mit zwei Wegen. **Webcam:** Halte die Rückseite der Hülle davor, das Fenster schließt sich, sobald die Nummer erkannt ist. **Handy:** Scanne den QR-Code mit der Kamera-App und fotografiere auf der Seite, die sich öffnet, den Strichcode. Das Fenster bleibt für die nächsten CDs offen. Installieren musst du nichts, PC und Handy müssen aber im selben WLAN sein. Fragt die Windows-Firewall, erlaube private Netzwerke. Die Bilder werden nur auf deinem PC ausgewertet und nicht gespeichert.
-- **Discogs als zweite Quelle:** Findet MusicBrainz zu Strichcode oder Namen nichts Sicheres, fragt das Programm Discogs. Dafür brauchst du dort ein kostenloses Konto und einen eigenen Schlüssel: **Einstellungen > Titeldaten > Schlüssel holen**, bei Discogs auf „Generate new token“ klicken und ihn einfügen. Eine Anwendung musst du dort nicht anlegen. Ohne Schlüssel bleibt Discogs aus. Von dort kommen nur Albumdaten, keine Cover. Ein Verweis über der Titelliste zeigt, wenn die Angaben von Discogs stammen.
+- **Discogs als zweite Quelle:** Findet MusicBrainz zu Strichcode oder Namen nichts Sicheres, fragt das Programm Discogs. Dafür brauchst du dort ein kostenloses Konto und einen eigenen Schlüssel: **Einstellungen > Titeldaten > Schlüssel holen**, bei Discogs auf „Generate new token“ klicken und ihn einfügen. Eine Anwendung musst du dort nicht anlegen. Ohne Schlüssel oder ohne Häkchen bleibt Discogs aus. Von dort kommen nur Albumdaten, keine Cover. Ein Verweis über der Titelliste zeigt, wenn die Angaben von Discogs stammen.
 - **Nirgends zu finden:** Titel von Hand eintragen und **Speichern** klicken.
 - **Lesefehler:** Die CD bleibt im Laufwerk, und der betroffene Titel ist in der Titelliste und im Protokoll markiert. Das Album steht dann auf der Liste **Nacharbeiten**. Hängt das Laufwerk bei einem Titel insgesamt fünf Minuten, geht es mit dem nächsten weiter. **Auswerfen** geht auch während des Einlesens und bricht es ab.
 - **Kopierschutz:** Ab dem Jahr 2000 gab es CDs mit absichtlich falschem Inhaltsverzeichnis. Das Programm meldet sie und liest sie nicht.
@@ -64,7 +64,7 @@ Links stehen die Interpreten, daneben ihre Alben und rechts das gewählte Album 
 
 Ein Klick links zeigt nur die Alben dieses Interpreten, **Alle Interpreten** wieder alle. Über der Liste wechselst du zu **Komponisten**, zum Beispiel für den Bereich Klassik. Das merkt sich das Programm für jeden Bereich. Alben ohne Angabe stehen unter **Ohne Komponist**, dort trägst du ihn unter **Bearbeiten** ein, auch für mehrere Alben auf einmal. Willst du nur die Alben sehen, wähl oben rechts **Alben** statt **Interpreten und Alben**. Beim nächsten Mal geht die Sammlung wieder so auf.
 
-Die Sammlung ist ein eigenes Fenster mit eigenem Platz in der Taskleiste. Schließt du das Hauptfenster, bleibt sie offen und die Musik läuft weiter. **Weitere Aktionen**, **Hauptfenster zeigen** holt es zurück, und auch eine eingelegte CD oder DVD bringt es wieder. Das Programm endet, wenn beide Fenster zu sind. Unter Einstellungen, Ausgabe, schaltest du das mit **Sammlung als eigenes Fenster** um. Mit **Sammlung beim Start öffnen** ist sie gleich da.
+Die Sammlung ist ein eigenes Fenster mit eigenem Platz in der Taskleiste. Schließt du das Hauptfenster, bleibt sie offen und die Musik läuft weiter. **Weitere Aktionen**, **Hauptfenster zeigen** holt es zurück, und auch eine eingelegte CD oder DVD bringt es wieder. Das Programm endet, wenn beide Fenster zu sind. Unter Einstellungen, Ausgabe, schaltest du das mit **Sammlung als eigenes Fenster** um. Mit **Sammlung beim Start öffnen** ist sie gleich da. Die **Einstellungen** öffnest du hier wie im Hauptfenster über das Zahnrad oben rechts.
 
 Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet auch Wortteile in Titel, Künstler, Album, Genre und Jahr. Mehrere Wörter grenzen weiter ein, Akzente spielen keine Rolle. Zusätzlich kannst du Jahre von bis angeben und zwischen **Alben** und **Einzelne Titel** umschalten. Die Auswahl **Alle CDs** unter der Suche zeigt, wo etwas fehlt und bei wie vielen CDs. Wähle einen Punkt, dann siehst du nur diese, **Alle markieren** und **Bearbeiten** ändert sie auf einmal:
 
@@ -298,6 +298,14 @@ Markier in der Sammlung Alben oder Titel und klick unten auf **MP3 erstellen**. 
 - **iPhone und iPod touch:** Am einfachsten geht es mit der kostenlosen App [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Kopier die Musik hier in einen Ordner auf dem PC, schalte in VLC unter Netzwerk das Teilen über WLAN ein, öffne die angezeigte Adresse am PC im Browser und zieh die Dateien auf die Seite. Beide Geräte müssen im selben WLAN sein, und VLC muss dabei offen bleiben. Die Musik liegt danach in VLC, nicht in der Musik-App von Apple. Die Schritte stehen auch im Fenster unter **iPhone und iPod touch: So geht es**. Für Apples Musik-App nimm den Ordner in Apples Programm am PC auf; FLAC kennt iTunes nicht.
 
 Wirf Stick oder Karte in Windows aus, bevor du sie abziehst. **Auf Player übertragen** ist etwas anderes: Es hält ein Gerät wie den Bluesound Vault auf dem Stand der ganzen Sammlung.
+
+## Im Browser hören
+
+**Im Browser hören** in der Sammlung zeigt deine Alben auf Handy, Tablet oder iPod, mit Covern, Suche und Player. Eine App brauchst du nicht. Ab Werk ist das aus.
+
+- Schalte es im Fenster ein und scanne den QR-Code mit der Kamera-App. Jeder Code gilt für ein Gerät. Speichere die Seite danach als Lesezeichen.
+- Der PC muss an sein und PhonoCrate laufen, und beide müssen im selben Netz sein. Verbundene Geräte kannst du jederzeit entfernen. Ändern oder löschen können sie nichts.
+- Was der Browser nicht abspielen kann, wandelt das Programm beim Abspielen in MP3 um, das erste Stück beginnt dann etwas später. Für andere Formate als FLAC und MP3 braucht es dafür ffmpeg.
 
 ## Später neu taggen
 

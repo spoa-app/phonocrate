@@ -16,6 +16,8 @@ Für diese Funktionen fragt PhonoCrate fremde Dienste. Wie bei jeder Internetver
 
 Strichcode scannen: Kamerabilder und Fotos vom Handy wertet PhonoCrate nur auf deinem PC aus und speichert sie nicht. Für das Handy öffnet das Programm eine Seite in deinem eigenen Netz, unter einer zufälligen Adresse und nur, solange das Fenster offen ist. Die Übertragung bleibt in deinem Netz und ist nicht verschlüsselt. An MusicBrainz geht danach nur die Nummer.
 
+Im Browser hören: Ab Werk aus. Schaltest du es ein, stellt PhonoCrate deine Sammlung in deinem eigenen Netz bereit, nur lesend und nur für Geräte, die du mit dem QR-Code verbunden hast. Dafür legt die Seite auf dem Gerät ein Cookie mit einem zufälligen Schlüssel ab. Der PC speichert davon nur die Prüfsumme, dazu die Art des Geräts (zum Beispiel „iPhone“) und das Datum, bis du das Gerät entfernst. Ins Internet geht nichts. Die Übertragung im Netz ist nicht verschlüsselt.
+
 Trägst du eine E-Mail-Adresse ein, geht sie als Kontaktangabe bei jeder Abfrage an die eingeschalteten Musikdienste. Die Angabe ist freiwillig, nur GnuDB verlangt sie.
 
 Jede automatische Abfrage lässt sich in den Einstellungen ausschalten. Alles andere geschieht nur, wenn du es anklickst. Was die Dienste mit den Daten machen, steht in deren eigenen Datenschutzhinweisen.

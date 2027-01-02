@@ -1,4 +1,4 @@
-# PhonoCrate 0.46.0
+# PhonoCrate 0.47.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -38,7 +38,7 @@ La demo salva file veri nella cartella dei CD estratti e usa dati inventati.
 - **Nessuna corrispondenza, o nessuna sicura:** non salva nulla e ti avvisa con un suono. Scrivi l'artista e/o l'album e premi Invio. Se un album trovato corrisponde per numero e durata delle tracce, il resto è automatico. Altrimenti scegli l'edizione giusta dall'elenco e fai clic su **Salva**.
 - **Codice a barre invece del nome:** scrivi il numero sotto il codice a barre nel campo **Codice a barre** e premi Invio. Va bene anche un lettore portatile che funziona come una tastiera, persino se il cursore è su artista o album. La ricerca usa MusicBrainz. Non tutti i CD hanno lì il codice a barre; in quel caso cerca per nome.
 - **Scansionare il codice a barre:** **Scansiona**, accanto al campo, apre una finestra con due possibilità. **Webcam:** tieni davanti il retro della custodia; la finestra si chiude appena il numero è riconosciuto. **Telefono:** scansiona il codice QR con l'app fotocamera e, nella pagina che si apre, fotografa il codice a barre. La finestra resta aperta per i CD successivi. Non devi installare nulla, ma PC e telefono devono essere nello stesso Wi-Fi. Se il firewall di Windows lo chiede, consenti le reti private. Le immagini vengono analizzate solo sul tuo PC e non vengono salvate.
-- **Discogs come seconda fonte:** se MusicBrainz non trova nulla di sicuro per un codice a barre o un nome, il programma chiede a Discogs. Ti servono un account gratuito e una chiave personale: **Impostazioni > Dati dei titoli > Ottieni chiave**, fai clic su “Generate new token” su Discogs e incollala. Non devi creare un'applicazione. Senza chiave Discogs resta disattivato. Da lì arrivano solo i dati dell'album, non le copertine. Un link sopra l'elenco delle tracce indica quando i dati vengono da Discogs.
+- **Discogs come seconda fonte:** se MusicBrainz non trova nulla di sicuro per un codice a barre o un nome, il programma chiede a Discogs. Ti servono un account gratuito e una chiave personale: **Impostazioni > Dati dei titoli > Ottieni chiave**, fai clic su “Generate new token” su Discogs e incollala. Non devi creare un'applicazione. Senza chiave o senza la spunta Discogs resta disattivato. Da lì arrivano solo i dati dell'album, non le copertine. Un link sopra l'elenco delle tracce indica quando i dati vengono da Discogs.
 - **Introvabile:** scrivi i titoli a mano e fai clic su **Salva**.
 - **Errori di lettura:** il CD resta nell'unità e la traccia interessata è segnata nell'elenco delle tracce e nel registro. L'album compare poi nell'elenco **Da completare**. Se l'unità si blocca su una traccia per cinque minuti in tutto, si passa alla successiva. **Espelli** funziona anche durante la lettura e la annulla.
 - **Protezione anticopia:** dal 2000 ci sono stati CD con un indice volutamente sbagliato. Il programma li segnala e non li legge.
@@ -64,7 +64,7 @@ Gli artisti sono a sinistra, con i loro album accanto; l'album scelto, con coper
 
 Fai clic su un artista a sinistra per vedere solo i suoi album, o su **Tutti gli artisti** per rivederli tutti. Sopra l'elenco puoi passare a **Compositori**, per esempio per la musica classica. Il programma lo ricorda per ogni categoria. Gli album senza questo dato sono sotto **Senza compositore**; inseriscilo lì con **Modifica**, anche per più album alla volta. Per vedere solo gli album, scegli in alto a destra **Album** invece di **Artisti e album**. La volta dopo la raccolta si apre allo stesso modo.
 
-La raccolta è una finestra a sé, con un suo posto nella barra delle applicazioni. Se chiudi la finestra principale, la raccolta resta aperta e la musica continua. **Mostra la finestra principale**, tra le altre azioni, la riporta, e così anche l'inserimento di un CD o DVD. Il programma termina quando entrambe le finestre sono chiuse. Lo cambi nelle impostazioni, prima scheda, con **Raccolta in una finestra propria**. Con **Apri la raccolta all'avvio** è subito presente.
+La raccolta è una finestra a sé, con un suo posto nella barra delle applicazioni. Se chiudi la finestra principale, la raccolta resta aperta e la musica continua. **Mostra la finestra principale**, tra le altre azioni, la riporta, e così anche l'inserimento di un CD o DVD. Il programma termina quando entrambe le finestre sono chiuse. Lo cambi nelle impostazioni, prima scheda, con **Raccolta in una finestra propria**. Con **Apri la raccolta all'avvio** è subito presente. Le **impostazioni** si aprono qui con la rotella in alto a destra, come nella finestra principale.
 
 Il pulsante **Raccolta** mostra tutti i CD nella cartella della raccolta. La ricerca trova anche parti di parole in titolo, artista, album, genere e anno. Più parole restringono il risultato, gli accenti non contano. Puoi anche limitare gli anni e passare da **Album** a **Singole tracce**. L'elenco **Tutti i CD** sotto la ricerca mostra che cosa manca e in quanti CD. Scegli una voce per vedere solo quelli; con **Seleziona tutto** e **Modifica** li cambi in una volta:
 
@@ -298,6 +298,14 @@ Seleziona album o brani nella raccolta e fai clic in basso su **Crea MP3**. I fi
 - **iPhone e iPod touch:** Il modo più semplice è l'app gratuita [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Copia qui la musica in una cartella del PC, attiva in VLC, alla voce Rete, la condivisione via Wi-Fi, apri l'indirizzo mostrato nel browser del PC e trascina i file sulla pagina. Entrambi i dispositivi devono essere nello stesso Wi-Fi e VLC deve restare aperto. La musica si trova poi in VLC, non nell'app di musica di Apple. I passaggi sono anche nella finestra, in **iPhone e iPod touch: ecco come**. Per l'app di musica di Apple, aggiungi la cartella nel programma di Apple sul PC; iTunes non supporta il FLAC.
 
 Espelli la chiavetta o la scheda in Windows prima di rimuoverla. **Trasferisci sul lettore** è un’altra cosa: tiene un dispositivo come il Bluesound Vault allineato a tutta la raccolta.
+
+## Ascolta nel browser
+
+**Ascolta nel browser** nella raccolta mostra i tuoi album su telefono, tablet o iPod, con copertine, ricerca e lettore. Non serve alcuna app. All’inizio è disattivato.
+
+- Attivalo nella finestra e scansiona il codice QR con l’app fotocamera. Ogni codice vale per un dispositivo. Poi salva la pagina tra i preferiti.
+- Il PC deve essere acceso con PhonoCrate in esecuzione, ed entrambi devono essere nella stessa rete. Puoi rimuovere i dispositivi collegati in qualsiasi momento. Non possono modificare né eliminare nulla.
+- Ciò che il browser non sa riprodurre viene convertito in MP3 durante l’ascolto, quindi il primo brano parte un po’ più tardi. Per formati diversi da FLAC e MP3 serve ffmpeg.
 
 ## Riscrivere i tag più tardi
 

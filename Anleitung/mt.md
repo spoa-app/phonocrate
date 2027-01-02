@@ -1,4 +1,4 @@
-# PhonoCrate 0.46.0
+# PhonoCrate 0.47.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -38,7 +38,7 @@ Id-demo jissejvja fajls veri fil-fowlder tas-CDs estratti u juża dejta ivvintat
 - **Ma jinstabx, jew mhux b'ċertezza:** Ma jiġi ssejvjat xejn. Il-programm idoqq ħoss. Ikteb l-artist u/jew l-album u agħfas Enter. Jekk jinstab album li jaqbel fin-numru u fit-tul tat-traċċi, il-bqija jsir waħdu. Inkella agħżel l-edizzjoni t-tajba mil-lista u kklikkja **Issejvja**.
 - **Barcode minflok isem:** Ikteb in-numru taħt il-barcode fil-kaxxa **Barcode** u agħfas Enter. Jaħdem ukoll scanner tal-idejn li jaġixxi bħal tastiera, anke jekk il-cursor ikun fl-artist jew fl-album. It-tiftix isir f’MusicBrainz. Mhux kull CD għandu l-barcode tiegħu mniżżel hemm; f’dak il-każ fittex bl-isem.
 - **Skennja l-barcode:** **Skennja** ħdejn il-kaxxa jiftaħ tieqa b'żewġ modi. **Webcam:** Żomm in-naħa ta' wara tal-kaxxa quddiemha; it-tieqa tingħalaq hekk kif in-numru jingħaraf. **Mowbajl:** Skennja l-kodiċi QR bl-app tal-kamera u ħu ritratt tal-barcode fil-paġna li tinfetaħ. It-tieqa tibqa' miftuħa għas-CDs li jmiss. M'għandek tinstalla xejn, iżda l-PC u l-mowbajl iridu jkunu fl-istess Wi-Fi. Jekk isaqsi l-firewall tal-Windows, ippermetti n-netwerks privati. L-istampi jiġu eżaminati biss fuq il-PC tiegħek u ma jiġux issejvjati.
-- **Discogs bħala t-tieni sors:** Jekk MusicBrainz ma jsib xejn ċert għal barcode jew isem, il-programm jistaqsi lil Discogs. Għandek bżonn kont b'xejn hemmhekk u ċavetta tiegħek: **Issettjar > Dejta > Ġib iċ-ċavetta**, ikklikkja “Generate new token” f'Discogs u waħħalha. M'għandekx għalfejn toħloq applikazzjoni. Mingħajr ċavetta Discogs jibqa' mitfi. Minn hemm jiġi biss it-tagħrif tal-album, mhux il-qxur. Link fuq il-lista tat-traċċi juri meta t-tagħrif ikun minn Discogs.
+- **Discogs bħala t-tieni sors:** Jekk MusicBrainz ma jsib xejn ċert għal barcode jew isem, il-programm jistaqsi lil Discogs. Għandek bżonn kont b'xejn hemmhekk u ċavetta tiegħek: **Issettjar > Dejta > Ġib iċ-ċavetta**, ikklikkja “Generate new token” f'Discogs u waħħalha. M'għandekx għalfejn toħloq applikazzjoni. Mingħajr ċavetta jew mingħajr il-marka fil-kaxxa Discogs jibqa' mitfi. Minn hemm jiġi biss it-tagħrif tal-album, mhux il-qxur. Link fuq il-lista tat-traċċi juri meta t-tagħrif ikun minn Discogs.
 - **Ma jinstab imkien:** Ikteb it-titli bl-idejn u kklikkja **Issejvja**.
 - **Żbalji fil-qari:** Is-CD jibqa' fid-drajv, u t-traċċa kkonċernata tkun immarkata fil-lista tat-traċċi u fir-reġistru. L-album imbagħad jidher fil-lista **X'jitlesta**. Jekk id-drajv jeħel fuq traċċa għal ħames minuti b'kollox, ikompli bit-traċċa li jmiss. **Oħroġ is-CD** jaħdem ukoll waqt il-qari u jikkanċellah.
 - **Protezzjoni kontra l-ikkupjar:** Mis-sena 2000 kien hemm CDs b'werrej ħażin apposta. Il-programm jgħid bihom u ma jaqrahomx.
@@ -64,7 +64,7 @@ L-artisti qegħdin fuq ix-xellug bl-albums tagħhom ħdejhom, u l-album magħżu
 
 Ikklikkja artist fuq ix-xellug biex tara l-albums tiegħu biss, jew **L-artisti kollha** biex terġa’ tara kollox. Fuq il-lista tista’ taqleb għal **Kompożituri**, pereżempju għall-mużika klassika. Il-programm jiftakar dan għal kull qasam. L-albums mingħajru jinsabu taħt **Mingħajr kompożitur**; daħħlu hemm b’**Editja**, anke għal diversi albums f’daqqa. Biex tara l-albums biss, agħżel **Albums** minflok **Artisti u albums** fuq il-lemin. Il-kollezzjoni terġa’ tinfetaħ hekk id-darba li jmiss.
 
-Il-kollezzjoni hija tieqa għaliha, b'postha fit-taskbar. Jekk tagħlaq it-tieqa prinċipali, il-kollezzjoni tibqa' miftuħa u l-mużika tkompli. **Uri t-tieqa prinċipali**, fost l-azzjonijiet l-oħra, iġġibha lura, u l-istess meta ddaħħal CD jew DVD. Il-programm jintemm meta ż-żewġ twieqi jkunu magħluqa. Tibdel dan fis-settings, l-ewwel tab, b'**Kollezzjoni f'tieqa għaliha**. B'**Iftaħ il-kollezzjoni fil-bidu** tkun hemm mill-ewwel.
+Il-kollezzjoni hija tieqa għaliha, b'postha fit-taskbar. Jekk tagħlaq it-tieqa prinċipali, il-kollezzjoni tibqa' miftuħa u l-mużika tkompli. **Uri t-tieqa prinċipali**, fost l-azzjonijiet l-oħra, iġġibha lura, u l-istess meta ddaħħal CD jew DVD. Il-programm jintemm meta ż-żewġ twieqi jkunu magħluqa. Tibdel dan fis-settings, l-ewwel tab, b'**Kollezzjoni f'tieqa għaliha**. B'**Iftaħ il-kollezzjoni fil-bidu** tkun hemm mill-ewwel. Is-**settings** tiftaħhom hawn bir-rota fuq fil-lemin, bħal fit-tieqa prinċipali.
 
 Il-buttuna **Kollezzjoni** turi s-CDs kollha fil-fowlder tal-kollezzjoni. It-tfittxija ssib ukoll partijiet minn kliem fit-titlu, l-artist, l-album, il-ġeneru u s-sena. Aktar kliem idejqu t-tfittxija, l-aċċenti ma jgħoddux. Tista' wkoll tillimita s-snin u taqleb bejn **Albums** u **Traċċi waħidhom**. Il-lista **Is-CDs kollha** taħt it-tfittxija turi x'hemm nieqes u f'kemm CDs. Agħżel waħda biex tara dawk biss, u b'**Agħżel kollox** u **Editja** tibdilhom f'daqqa:
 
@@ -298,6 +298,14 @@ Immarka albums jew traċċi fil-kollezzjoni u kklikkja **Oħloq MP3** isfel. Il-
 - **iPhone u iPod touch:** L-eħfef mod hu l-app b'xejn [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Ikkopja l-mużika hawn f'fowlder fuq il-PC, ixgħel il-qsim bil-Wi-Fi taħt Netwerk f'VLC, iftaħ l-indirizz li jidher fil-browser tal-PC u kaxkar il-fajls għal fuq il-paġna. Iż-żewġ apparati jridu jkunu fl-istess Wi-Fi, u VLC irid jibqa' miftuħ. Il-mużika mbagħad tkun f'VLC, mhux fl-app tal-mużika ta' Apple. Il-passi jinsabu wkoll fit-tieqa, taħt **iPhone u iPod touch: hekk taħdem**. Għall-app tal-mużika ta' Apple, żid il-fowlder fil-programm ta' Apple fuq il-PC; iTunes ma jappoġġjax FLAC.
 
 Oħroġ l-istick jew il-kard minn Windows qabel ma taqlagħha. **Ittrasferixxi għall-plejer** hija ħaġa oħra: iżżomm apparat bħall-Bluesound Vault aġġornat mal-kollezzjoni kollha.
+
+## Isma’ fil-browser
+
+**Isma’ fil-browser** fil-kollezzjoni juri l-albums tiegħek fuq mowbajl, tablet jew iPod, bil-qoxriet, tiftix u plejer. M’għandekx bżonn app. Fil-bidu huwa mitfi.
+
+- Ixgħelu fit-tieqa u skennja l-kodiċi QR bl-app tal-kamera. Kull kodiċi jgħodd għal apparat wieħed. Wara, issejvja l-paġna bħala bookmark.
+- Il-PC irid ikun mixgħul u PhonoCrate qed jaħdem, u t-tnejn iridu jkunu fl-istess netwerk. Tista’ tneħħi l-apparati konnessi meta trid. Ma jistgħu jbiddlu jew iħassru xejn.
+- Dak li l-browser ma jistax idoqq jinbidel f’MP3 waqt id-daqq, u għalhekk l-ewwel diska tibda ftit aktar tard. Għal formati oħra minbarra FLAC u MP3 hemm bżonn ffmpeg.
 
 ## Ittaggjar aktar tard
 

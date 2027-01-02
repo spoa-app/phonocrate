@@ -55,6 +55,11 @@ public sealed class Settings
     /// <summary>Strichcode scannen: zuletzt mit dem Handy statt der Webcam.</summary>
     public bool ScanByPhone { get; set; }
     public string Camera { get; set; } = "";
+    /// <summary>Die Sammlung lässt sich im eigenen Netz im Browser hören.</summary>
+    public bool WebPlayer { get; set; }
+    /// <summary>Bei mehreren Netzen die gewählte Adresse dieses PCs.</summary>
+    public string WebAddress { get; set; } = "";
+    public List<WebDevice> WebDevices { get; set; } = [];
     /// <summary>Die Bereiche neben der Musik in ihrer Reihenfolge, auf Wunsch mit eigenen Ordnern und Namen.</summary>
     public List<AreaSettings> AreaList { get; set; } = [];
     /// <summary>Bis 0.27.0 standen hier die Ordner der Bereiche.</summary>
@@ -76,6 +81,8 @@ public sealed class Settings
     public bool UseGnuDb { get; set; } = true;
     public string GnuDbServer { get; set; } = "https://gnudb.gnudb.org";
     public string ContactEmail { get; set; } = "";
+    /// <summary>Wirkt nur zusammen mit einem Schlüssel.</summary>
+    public bool UseDiscogs { get; set; } = true;
     /// <summary>Der Zugangsschlüssel für Discogs, unter Windows nur mit dem eigenen Benutzerkonto lesbar.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? DiscogsSecret { get; set; }

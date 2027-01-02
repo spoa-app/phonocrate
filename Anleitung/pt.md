@@ -1,4 +1,4 @@
-# PhonoCrate 0.46.0
+# PhonoCrate 0.47.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -38,7 +38,7 @@ A demonstração guarda ficheiros reais na pasta dos CD extraídos e usa dados i
 - **Nenhuma correspondência, ou nenhuma segura:** não guarda nada e avisa-te com um som. Escreve o artista e/ou o álbum e prime Enter. Se um álbum encontrado corresponder no número e na duração das faixas, o resto é automático. Caso contrário, escolhe a edição certa na lista e clica em **Guardar**.
 - **Código de barras em vez do nome:** escreve o número sob o código de barras no campo **Código de barras** e prime Enter. Um leitor de mão que funcione como teclado também serve, mesmo com o cursor em artista ou álbum. A procura usa o MusicBrainz. Nem todos os CD têm lá o código de barras; nesse caso, procura pelo nome.
 - **Digitalizar o código de barras:** **Digitalizar**, ao lado do campo, abre uma janela com duas opções. **Webcam:** segura a parte de trás da caixa à frente dela; a janela fecha-se logo que o número é reconhecido. **Telemóvel:** digitaliza o código QR com a aplicação da câmara e, na página que se abre, fotografa o código de barras. A janela fica aberta para os CD seguintes. Não precisas de instalar nada, mas o PC e o telemóvel têm de estar no mesmo Wi-Fi. Se a firewall do Windows perguntar, permite redes privadas. As imagens são analisadas apenas no teu PC e não são guardadas.
-- **Discogs como segunda fonte:** se o MusicBrainz não encontrar nada seguro para um código de barras ou um nome, o programa pergunta ao Discogs. Precisas lá de uma conta gratuita e de uma chave própria: **Definições > Dados dos títulos > Obter chave**, clica em “Generate new token” no Discogs e cola-a. Não precisas de criar uma aplicação. Sem chave, o Discogs fica desligado. De lá vêm apenas dados do álbum, não capas. Uma ligação por cima da lista de faixas mostra quando os dados são do Discogs.
+- **Discogs como segunda fonte:** se o MusicBrainz não encontrar nada seguro para um código de barras ou um nome, o programa pergunta ao Discogs. Precisas lá de uma conta gratuita e de uma chave própria: **Definições > Dados dos títulos > Obter chave**, clica em “Generate new token” no Discogs e cola-a. Não precisas de criar uma aplicação. Sem chave ou sem a caixa marcada, o Discogs fica desligado. De lá vêm apenas dados do álbum, não capas. Uma ligação por cima da lista de faixas mostra quando os dados são do Discogs.
 - **Não se encontra em lado nenhum:** escreve os títulos à mão e clica em **Guardar**.
 - **Erros de leitura:** o CD fica na unidade e a faixa afetada fica assinalada na lista de faixas e no registo. O álbum aparece depois na lista **Por completar**. Se a unidade encravar cinco minutos ao todo numa faixa, passa à seguinte. **Ejetar** também funciona durante a leitura e cancela-a.
 - **Proteção anticópia:** a partir do ano 2000 houve CD com um índice propositadamente errado. O programa avisa e não os lê.
@@ -64,7 +64,7 @@ Os artistas estão à esquerda, com os seus álbuns ao lado; o álbum escolhido,
 
 Clica num artista à esquerda para ver só os seus álbuns, ou em **Todos os artistas** para voltar a ver tudo. Por cima da lista podes mudar para **Compositores**, por exemplo para a música clássica. O programa memoriza isso para cada área. Os álbuns sem essa indicação estão em **Sem compositor**; preenche-a aí com **Editar**, também para vários álbuns de uma vez. Para ver só os álbuns, escolhe em cima à direita **Álbuns** em vez de **Artistas e álbuns**. Da próxima vez, a coleção abre da mesma forma.
 
-A coleção é uma janela própria, com o seu lugar na barra de tarefas. Se fechares a janela principal, a coleção continua aberta e a música não para. **Mostrar a janela principal**, entre as outras ações, trá-la de volta, e também a inserção de um CD ou DVD. O programa termina quando as duas janelas estão fechadas. Mudas isto nas definições, no primeiro separador, com **Coleção numa janela própria**. Com **Abrir a coleção ao iniciar** aparece logo.
+A coleção é uma janela própria, com o seu lugar na barra de tarefas. Se fechares a janela principal, a coleção continua aberta e a música não para. **Mostrar a janela principal**, entre as outras ações, trá-la de volta, e também a inserção de um CD ou DVD. O programa termina quando as duas janelas estão fechadas. Mudas isto nas definições, no primeiro separador, com **Coleção numa janela própria**. Com **Abrir a coleção ao iniciar** aparece logo. As **definições** abrem-se aqui com a roda dentada em cima à direita, como na janela principal.
 
 O botão **Coleção** mostra todos os CD da pasta da coleção. A pesquisa também encontra partes de palavras em título, artista, álbum, género e ano. Várias palavras restringem mais o resultado, os acentos não contam. Também podes limitar os anos e alternar entre **Álbuns** e **Faixas individuais**. A lista **Todos os CD** por baixo da pesquisa mostra o que falta e em quantos CD. Escolhe uma entrada para veres só esses; com **Selecionar tudo** e **Editar** mudas todos de uma vez:
 
@@ -298,6 +298,14 @@ Marca álbuns ou faixas na coleção e clica em baixo em **Criar MP3**. Os fiche
 - **iPhone e iPod touch:** O mais simples é a aplicação gratuita [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Copia aqui a música para uma pasta do PC, ativa no VLC, em Rede, a partilha por Wi-Fi, abre no navegador do PC o endereço mostrado e arrasta os ficheiros para a página. Os dois aparelhos têm de estar no mesmo Wi-Fi e o VLC tem de ficar aberto. A música fica depois no VLC, não na aplicação de música da Apple. Os passos estão também na janela, em **iPhone e iPod touch: como fazer**. Para a aplicação de música da Apple, adiciona a pasta no programa da Apple no PC; o iTunes não suporta FLAC.
 
 Ejeta a pen ou o cartão no Windows antes de os retirares. **Transferir para o leitor** é outra coisa: mantém um aparelho como o Bluesound Vault a par de toda a coleção.
+
+## Ouvir no navegador
+
+**Ouvir no navegador** na coleção mostra os teus álbuns no telemóvel, tablet ou iPod, com capas, pesquisa e leitor. Não precisas de nenhuma aplicação. De início está desligado.
+
+- Liga-o na janela e digitaliza o código QR com a aplicação da câmara. Cada código serve para um dispositivo. Depois guarda a página como marcador.
+- O PC tem de estar ligado com o PhonoCrate a funcionar, e ambos na mesma rede. Podes remover os dispositivos ligados em qualquer altura. Não podem alterar nem apagar nada.
+- O que o navegador não consegue reproduzir é convertido para MP3 durante a reprodução, por isso a primeira faixa começa um pouco mais tarde. Para formatos diferentes de FLAC e MP3 é preciso o ffmpeg.
 
 ## Reescrever as etiquetas mais tarde
 

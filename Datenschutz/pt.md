@@ -16,6 +16,8 @@ Para as funções seguintes, o PhonoCrate contacta serviços de terceiros. Como 
 
 Digitalizar códigos de barras: o PhonoCrate analisa as imagens da câmara e as fotos do telemóvel apenas no teu PC e não as guarda. Para o telemóvel, o programa abre uma página na tua própria rede, num endereço aleatório e só enquanto a janela estiver aberta. A transferência fica na tua rede e não é cifrada. Depois, ao MusicBrainz só é enviado o número.
 
+Ouvir no navegador: desligado de início. Se o ligares, o PhonoCrate disponibiliza a tua coleção na tua própria rede, só para leitura e só para os dispositivos que ligaste com o código QR. Para isso, a página guarda no dispositivo um cookie com uma chave aleatória. O PC guarda apenas a soma de verificação, juntamente com o tipo de dispositivo (por exemplo «iPhone») e a data, até removeres o dispositivo. Nada vai para a Internet. A transmissão na rede não é encriptada.
+
 Se indicares um endereço de e-mail, este é enviado como contacto em cada pedido aos serviços de música ativos. É facultativo: só o GnuDB o exige.
 
 Todos os pedidos automáticos podem ser desativados nas definições. Tudo o resto só acontece quando clicas. O que os serviços fazem com os dados está explicado nas respetivas políticas de privacidade.

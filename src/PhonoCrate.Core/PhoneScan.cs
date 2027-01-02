@@ -10,29 +10,23 @@ namespace PhonoCrate.Core;
 /// Eine kleine Seite im eigenen Netz, mit der das Handy den Strichcode fotografiert. Es gibt sie nur, solange das Fenster offen ist,
 /// und nur unter der zufälligen Adresse aus dem QR-Code. Bilder bleiben im Arbeitsspeicher.
 /// </summary>
-public sealed class PhoneScan : IDisposable
+public sealed class PhoneScan : LanServer
 {
-    private const int LargestPicture = 15 << 20, LargestHead = 16 << 10;
-    private readonly TcpListener _listener;
-    private readonly CancellationTokenSource _end = new();
-    private readonly SemaphoreSlim _places = new(8);
+    private const int LargestPicture = 15 << 20;
     // Ein Bild nach dem anderen, sonst kostet das Entpacken viel Speicher.
     private readonly SemaphoreSlim _one = new(1);
     private readonly string _key = RandomNumberGenerator.GetString("abcdefghjkmnpqrstuvwxyz23456789", 12);
     private readonly Func<byte[], string?> _read;
     private readonly Func<string, Task<string>> _take;
 
-    public string Address { get; }
+    public string Address => $"{Root}/{_key}";
 
     /// <param name="read">Findet den Strichcode in einer Bilddatei.</param>
     /// <param name="take">Übernimmt die Nummer und liefert, was das Handy anzeigen soll.</param>
-    public PhoneScan(IPAddress own, Func<byte[], string?> read, Func<string, Task<string>> take)
+    public PhoneScan(IPAddress own, Func<byte[], string?> read, Func<string, Task<string>> take) : base(own, 0, 8)
     {
         (_read, _take) = (read, take);
-        _listener = new TcpListener(own, 0);
-        _listener.Start(16);
-        Address = $"http://{own}:{((IPEndPoint)_listener.LocalEndpoint).Port}/{_key}";
-        _ = Task.Run(AcceptAsync);
+        Begin();
     }
 
     /// <summary>Die Adressen dieses PCs im eigenen Netz, die wahrscheinlichste zuerst.</summary>
@@ -48,56 +42,22 @@ public sealed class PhoneScan : IDisposable
     public static bool IsPrivate(IPAddress a) => a.AddressFamily == AddressFamily.InterNetwork && a.GetAddressBytes() is var b
         && (b[0] == 10 || b[0] == 192 && b[1] == 168 || b[0] == 172 && b[1] is >= 16 and < 32);
 
-    private async Task AcceptAsync()
+    protected override async Task AnswerAsync(Request r, NetworkStream stream, CancellationTokenSource patience)
     {
-        while (!_end.IsCancellationRequested)
-        {
-            try
-            {
-                await _places.WaitAsync(_end.Token);
-                var client = await _listener.AcceptTcpClientAsync(_end.Token);
-                _ = Task.Run(async () =>
-                {
-                    try { using (client) await AnswerAsync(client.GetStream()); }
-                    catch (Exception e) when (e is IOException or SocketException or OperationCanceledException or ObjectDisposedException) { }
-                    finally { _places.Release(); }
-                });
-            }
-            catch (Exception e) when (e is OperationCanceledException or ObjectDisposedException) { return; }
-            catch (SocketException) { _places.Release(); await Task.Delay(200); }
-        }
-    }
-
-    private async Task AnswerAsync(NetworkStream stream)
-    {
-        using var patience = CancellationTokenSource.CreateLinkedTokenSource(_end.Token);
-        patience.CancelAfter(TimeSpan.FromSeconds(30));
         var ct = patience.Token;
-        var buffer = new byte[LargestHead];
-        int length = 0, end;
-        while ((end = buffer.AsSpan(0, length).IndexOf("\r\n\r\n"u8)) < 0)
-        {
-            if (length == buffer.Length) return;
-            var n = await stream.ReadAsync(buffer.AsMemory(length), ct);
-            if (n == 0) return;
-            length += n;
-        }
-        var lines = Encoding.Latin1.GetString(buffer, 0, end).Split("\r\n");
-        string Head(string name) => lines.Skip(1).FirstOrDefault(l => l.StartsWith(name + ":", StringComparison.OrdinalIgnoreCase))?[(name.Length + 1)..].Trim() ?? "";
-        var request = lines[0].Split(' ');
-        if (request.Length != 3 || !CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(request[1]), Encoding.UTF8.GetBytes("/" + _key))) { await SendAsync(stream, "404 Not Found", "text/plain", "", ct); return; }
-        if (request[0] == "GET") { await SendAsync(stream, "200 OK", "text/html", Page(), ct); return; }
-        if (request[0] != "POST" || !int.TryParse(Head("Content-Length"), out var size) || size is < 0 or > LargestPicture) { await SendAsync(stream, "400 Bad Request", "text/plain", "", ct); return; }
+        if (!CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(r.Target), Encoding.UTF8.GetBytes("/" + _key))) { await SendAsync(stream, "404 Not Found", "text/plain", "", ct); return; }
+        if (r.Method == "GET") { await SendAsync(stream, "200 OK", "text/html", Page(), ct); return; }
+        if (r.Method != "POST" || !int.TryParse(r.Head("Content-Length"), out var size) || size is < 0 or > LargestPicture) { await SendAsync(stream, "400 Bad Request", "text/plain", "", ct); return; }
 
         var body = new byte[size];
-        var there = Math.Min(length - end - 4, size);
-        buffer.AsSpan(end + 4, there).CopyTo(body);
+        var there = Math.Min(r.Rest.Length, size);
+        r.Rest.AsSpan(0, there).CopyTo(body);
         await stream.ReadExactlyAsync(body.AsMemory(there), ct);
 
         // Das Suchen darf länger dauern als die Übertragung.
         patience.CancelAfter(TimeSpan.FromSeconds(60));
         string answer;
-        if (Head("Content-Type").StartsWith("text/plain"))
+        if (r.Head("Content-Type").StartsWith("text/plain"))
             answer = Barcode.Parse(Encoding.UTF8.GetString(body)) is { } typed ? await _take(typed) : T("Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie.");
         else
         {
@@ -107,14 +67,6 @@ public sealed class PhoneScan : IDisposable
             answer = code != null ? $"{code}\n{await _take(code)}" : T("Auf dem Bild ist kein Strichcode zu erkennen. Geh näher heran und halte das Handy ruhig.");
         }
         await SendAsync(stream, "200 OK", "text/plain", answer, ct);
-    }
-
-    private static async Task SendAsync(NetworkStream stream, string status, string type, string text, CancellationToken ct)
-    {
-        var body = Encoding.UTF8.GetBytes(text);
-        await stream.WriteAsync(Encoding.ASCII.GetBytes($"HTTP/1.1 {status}\r\nContent-Type: {type}; charset=utf-8\r\nContent-Length: {body.Length}\r\nConnection: close\r\nCache-Control: no-store\r\n"
-            + "Referrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nContent-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:\r\n\r\n"), ct);
-        await stream.WriteAsync(body, ct);
     }
 
     private static string Page()
@@ -180,11 +132,5 @@ public sealed class PhoneScan : IDisposable
             });
             </script></body></html>
             """;
-    }
-
-    public void Dispose()
-    {
-        _end.Cancel();
-        _listener.Stop();
     }
 }

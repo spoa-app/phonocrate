@@ -16,6 +16,8 @@ Għal dawn il-funzjonijiet, PhonoCrate jikkuntattja servizzi ta' terzi. Bħal f'
 
 Skennjar tal-barcodes: PhonoCrate jeżamina l-istampi tal-kamera u r-ritratti mill-mowbajl biss fuq il-PC tiegħek u ma jissejvjahomx. Għall-mowbajl il-programm jiftaħ paġna fin-netwerk tiegħek stess, f'indirizz każwali u biss sakemm it-tieqa tkun miftuħa. It-trasferiment jibqa' fin-netwerk tiegħek u mhuwiex kriptat. Lil MusicBrainz imbagħad jintbagħat biss in-numru.
 
+Smigħ fil-browser: mitfi fil-bidu. Jekk tixgħelu, PhonoCrate jagħmel il-kollezzjoni disponibbli fin-netwerk tiegħek, għall-qari biss u biss għall-apparati li qabbadt bil-kodiċi QR. Għal dan il-paġna tissejvja fuq l-apparat cookie b’ċavetta każwali. Il-PC iżomm biss iċ-checksum tagħha, flimkien mat-tip ta’ apparat (pereżempju “iPhone”) u d-data, sakemm tneħħi l-apparat. Xejn ma jmur fuq l-internet. It-trasferiment fin-netwerk mhux kriptat.
+
 Jekk iddaħħal indirizz elettroniku, dan jintbagħat bħala kuntatt ma' kull talba lis-servizzi tal-mużika mixgħula. Mhux obbligatorju, GnuDB biss jeħtieġu.
 
 Kull talba awtomatika tista' tintefa fis-settings. Il-bqija jsir biss meta tikklikkja. Is-servizzi jispjegaw fil-politiki tal-privatezza tagħhom x'jagħmlu bid-data.

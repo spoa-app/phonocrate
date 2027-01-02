@@ -82,6 +82,10 @@ public sealed class CollectionWindow : Window
     private readonly Button _folder = new() { Content = T("Ordner öffnen") };
     private readonly Button _mp3 = new() { Content = T("MP3 erstellen") };
     private readonly Button _device = new() { Content = T("Auf Stick oder Handy") };
+    /// <summary>Was ein Klick tut, legt das Hauptfenster fest.</summary>
+    public GearButton Settings { get; } = new();
+    public void Say(string text) => _summary.Text = text;
+    private readonly Button _web = new() { Content = T("Im Browser hören") };
     private readonly Covers _pictures;
     /// <summary>Das gewählte Album mit seinen Titeln, rechts neben den Alben oder darunter.</summary>
     private readonly AlbumView _album;
@@ -219,6 +223,8 @@ public sealed class CollectionWindow : Window
         _mp3.Click += (_, _) => Mp3Window.Open(_model, Home, Marked());
         _device.Click += (_, _) => DeviceWindow.Open(_model, Home, Marked(), [.. (_list.ItemsSource as IEnumerable<Entry> ?? []).SelectMany(e => e.Discs.Select(i => (i, e.Track?.Number)))]);
         ToolTip.SetTip(_mp3, Mp3Window.What);
+        _web.Click += (_, _) => WebWindow.Open(_model, Home);
+        ToolTip.SetTip(_web, T("Hör deine Sammlung auf Handy, Tablet oder iPod im Browser, ohne App. Die Geräte können nur suchen und abspielen, nichts ändern."));
         ToolTip.SetTip(_device, T("Kopiert Musik auf einen USB-Stick, eine Speicherkarte, einen MP3-Player oder für das Handy, auf Wunsch als MP3"));
         _renumber.Click += async (_, _) => { if (_model.CanChange) await MainWindow.RenumberAsync(_model, this, false); };
         _spellings.Click += (_, _) => SpellingWindow.Open(_model, Home);
@@ -265,6 +271,7 @@ public sealed class CollectionWindow : Window
         static TextBlock Label(string text) => new() { Text = text, VerticalAlignment = VerticalAlignment.Center };
         var limits = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _kind, _view, Label(T("Jahr von")), _from, Label(T("bis")), _to } };
         Grid.SetColumn(limits, 1);
+        Grid.SetColumn(Settings, 2);
         _more.Flyout = new MenuFlyout { Items = { _import, _player, new Separator(), _covers, _renumber, new Separator(), _export } };
         if (showMain != null)
         {
@@ -279,10 +286,10 @@ public sealed class CollectionWindow : Window
         var top = new StackPanel
         {
             Spacing = 8, Margin = new Thickness(0, 0, 0, 12),
-            Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _search, limits } }, new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Children = { filters, tools } } },
+            Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 8, Children = { _search, limits, Settings } }, new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Children = { filters, tools } } },
         };
         // Mit langen Beschriftungen stehen die Knöpfe in zwei Zeilen.
-        var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _play, _queue, _enlist, _edit, _retag, _mp3, _device, _folder } };
+        var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _play, _queue, _enlist, _edit, _retag, _mp3, _device, _web, _folder } };
         Grid.SetColumn(_all, 1);
         var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 8, 0, 0), Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _summary, _all } }, buttons } };
         _split = new Grid { Children = { _left, _list, _album } };
@@ -325,7 +332,7 @@ public sealed class CollectionWindow : Window
         {
             // Wie breit die Knöpfe sind, hängt von der Sprache ab.
             limits.Measure(Size.Infinity);
-            MinWidth = Math.Max(MinWidth, limits.DesiredSize.Width + 240);
+            MinWidth = Math.Max(MinWidth, limits.DesiredSize.Width + 288);
             Width = Math.Max(Width, MinWidth);
         };
         Fill();
@@ -498,6 +505,7 @@ public sealed class CollectionWindow : Window
         var albums = chosen.Select(e => e.Item).Distinct().Count();
         var one = albums == 1 || ShowsAlbums && _album.Selected.Count == 0 && Rows().Count == 1;
         _folder.IsEnabled = one;
+        Settings.IsEnabled = _model.CanChange;
         _mp3.IsEnabled = albums > 0 && _model.CanChange && _model.Collection is { Offline: false };
         _device.IsEnabled = _model.Collection is { Offline: false, Items.Count: > 0 };
         _retag.IsEnabled = one && _model.CanChange;

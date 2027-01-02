@@ -18,7 +18,7 @@ public sealed partial class OnlineData
     private static readonly SemaphoreSlim DiscogsGate = new(1, 1);
     private static DateTime _lastDiscogsCall = DateTime.MinValue;
 
-    public static bool DiscogsReady(Settings s) => s.DiscogsToken != "";
+    public static bool DiscogsReady(Settings s) => s.UseDiscogs && s.DiscogsToken != "";
 
     /// <param name="searches">Suchbegriffe, von denen der erste mit Treffern zählt.</param>
     private async Task<(List<AlbumInfo> Fitting, (string Artist, string Title)? Other)> DiscogsAsync(Settings s, IEnumerable<string> searches, Toc toc, ICollection<string> problems, CancellationToken ct)
