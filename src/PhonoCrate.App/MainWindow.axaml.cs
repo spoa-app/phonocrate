@@ -58,6 +58,8 @@ public partial class MainWindow : Window
         _dvd.DiscGelesen += (drive, problem) => { if (problem != null) _ = _problems.TellAsync(drive, problem, true); else _problems.Recognized(drive); };
         DvdView.DataContext = _dvd;
         _dvd.Starten();
+        Updater.Changed += ShowUpdater;
+        Closed += (_, _) => { Updater.Changed -= ShowUpdater; _restart?.Stop(); };
         if (!Program.DemoMode || Program.ForceBackup) _model.StartAutoBackup();
         if (_model.Settings.WebPlayer) _ = _model.Web.RefreshAsync();
         if (Program.Minimized) WindowState = WindowState.Minimized;
@@ -380,15 +382,54 @@ public partial class MainWindow : Window
         var moving = !Folders.Same(databaseFolder, _model.DatabaseFolder);
         var newLanguage = changed != null && Texts.Find(changed.Language) != Texts.Language;
         if (!window.Restart && !newLanguage && !moving) return;
+        if (window.Restart) { await RestartAsync(); return; }
         // Inzwischen kann eine Disc eingelegt worden sein.
-        if (_model.Busy || _model.BackupRunning || _model.Renaming || _dvd.Laeuft)
+        if (Working)
         {
-            _model.Status = window.Restart ? T("Die neue Version startet, wenn du das Programm das nächste Mal öffnest.")
-                : moving ? T("Die Datenbank zieht um, wenn du das Programm das nächste Mal öffnest.") : T("Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.");
+            _model.Status = moving ? T("Die Datenbank zieht um, wenn du das Programm das nächste Mal öffnest.") : T("Die neue Sprache gilt, wenn du das Programm das nächste Mal öffnest.");
             return;
         }
-        Program.Restart();
+        Updater.Restart();
         await CloseAsync();
+    }
+
+    private bool Working => _model.Busy || _model.BackupRunning || _model.Renaming || _model.Aligning || _dvd.Laeuft;
+
+    // ---- Neustart nach einem Update ----
+
+    private Avalonia.Threading.DispatcherTimer? _restart;
+
+    private async void RestartNow(object? s, RoutedEventArgs e) => await RestartAsync();
+
+    /// <summary>Startet neu. Läuft noch etwas, wartet das Programm, bis es fertig ist. Abgebrochen wird nichts.</summary>
+    private async Task RestartAsync()
+    {
+        if (_ending) return;
+        if (!Working) { _restart?.Stop(); Updater.Restart(); await CloseAsync(); return; }
+        if (_restart is { IsEnabled: true }) return;
+        var quiet = 0;
+        _restart = new() { Interval = TimeSpan.FromSeconds(1) };
+        _restart.Tick += async (_, _) =>
+        {
+            // Auch wer gerade etwas eintippt, ein Fenster offen hat oder CDs im Stapel liest, wird nicht unterbrochen.
+            var free = !Working && !_model.NeedsDrive && !_model.NeedsAnswer && OwnedWindows.Count == 0 && _collection is not { OwnedWindows.Count: > 0 };
+            quiet = free ? quiet + 1 : 0;
+            if (quiet >= 3) await RestartAsync();
+        };
+        _restart.Start();
+        ShowUpdater();
+    }
+
+    /// <summary>Ist die neue Version installiert, bleibt das mit dem Knopf stehen, egal was sonst läuft.</summary>
+    private void ShowUpdater()
+    {
+        if (Updater.Installed is not { } release) return;
+        var waiting = _restart is { IsEnabled: true };
+        (UpdateLook.IsVisible, UpdateRestart.IsVisible, UpdateNote.IsVisible) = (false, !waiting, true);
+        UpdateText.Text = waiting ? T("PhonoCrate startet von selbst neu, sobald alles fertig ist.") : Updater.InstalledText;
+        _newVersion = release;
+        SettingsButton.Mark(release);
+        _collection?.Settings.Mark(release);
     }
 
     /// <summary>Bietet an, vorhandene Alben mit mehreren CDs so zu benennen, wie es eingestellt ist. Ohne Zustimmung bleibt alles, wie es ist.</summary>
@@ -444,6 +485,8 @@ public partial class MainWindow : Window
     /// <param name="tell">Auch die Zeile oben zeigen.</param>
     public void ShowNewVersion(AppUpdate.Release? release, bool tell)
     {
+        // Erst neu starten, dann gegebenenfalls noch eine neuere holen.
+        if (Updater.Installed != null) return;
         var text = release == null ? "" : T($"Version {release.Version} ist da.");
         if (release == null) UpdateNote.IsVisible = false;
         else if (tell && release.Version != _newVersion?.Version) (UpdateText.Text, UpdateNote.IsVisible) = (text, true);
@@ -465,7 +508,11 @@ public partial class MainWindow : Window
         await OpenSettingsAsync(true);
     }
 
-    private void HideUpdate(object? s, RoutedEventArgs e) => UpdateNote.IsVisible = false;
+    private void HideUpdate(object? s, RoutedEventArgs e)
+    {
+        _restart?.Stop();
+        UpdateNote.IsVisible = false;
+    }
 
     private async void SaveVideos(object? s, RoutedEventArgs e) => await _model.SaveVideosAsync();
 

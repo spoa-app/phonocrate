@@ -1,4 +1,4 @@
-# PhonoCrate 0.56.0
+# PhonoCrate 0.57.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -131,7 +131,7 @@ Le programme classe les albums dans les domaines **Musique**, **Classique**, **M
 
 **Dossiers à part :** par défaut, tous les domaines partagent les mêmes dossiers. Sous Réglages, **Domaines**, tu donnes à chaque domaine le sien, par exemple `Classique/{komponist}/{album}`. Il se trouve dans la collection. Cela vaut pour les nouveaux albums. Les autres déménagent quand tu les sélectionnes et les enregistres sous **Modifier** ; tu vois d'abord un aperçu.
 
-**Les livres audio** s'importent comme l'ancienne musique. Les fichiers M4B restent inchangés et gardent leurs chapitres. S'il manque des numéros de titre, l'ordre des noms de fichiers compte. Les listes de lecture remplies par des règles ne contiennent des livres audio que si tu indiques leur genre. Le champ **Lu par** contient les narrateurs, séparés par des virgules. Il n'apparaît que pour les livres audio, dans la fenêtre principale, sous **Modifier** et dans la collection, et la recherche les trouve. L'artiste reste l'auteur. C'est enregistré dans un champ à part du fichier (`NARRATOR`) et, s'il est libre, dans le champ compositeur, car certains lecteurs de livres audio ne regardent que là.
+**Les livres audio** s'importent comme l'ancienne musique. Les fichiers M4B restent inchangés et gardent leurs chapitres. S'il manque des numéros de titre, l'ordre des noms de fichiers compte. Les listes de lecture remplies par des règles ne contiennent des livres audio que si tu indiques leur genre. Le champ **Lu par** contient les narrateurs, séparés par des virgules. Il n'apparaît que pour les livres audio, dans la fenêtre principale, sous **Modifier** et dans la collection, et la recherche les trouve. L'artiste reste l'auteur. C'est enregistré dans un champ à part du fichier (`NARRATOR`) et, s'il est libre, dans le champ compositeur, car certains lecteurs de livres audio ne regardent que là. S'il manque le narrateur pour des albums de la collection, **Chercher les narrateurs** aide, près de l'album ou sous **Autres actions** pour tous. Choisis une proposition trouvée sur Internet ou lis le nom sur la grande pochette. Rien n'est enregistré avant l'aperçu.
 
 ## Modifier les tags et les pochettes
 
@@ -206,7 +206,7 @@ L'onglet **DVD** transforme les films en DVD en fichiers MP4 et les DVD de donn�
 
 ## Mises à jour
 
-Dans Réglages, **Mises à jour**, tu vois s'il existe une nouvelle version et ce qui change. Le bouton de mise à jour la télécharge depuis GitHub, vérifie la somme de contrôle et remplace `PhonoCrate.exe`. Les réglages et la collection restent. Le programme vérifie au démarrage, puis toutes les six heures. Tant qu'une nouvelle version est disponible, la roue dentée et l'onglet **Mises à jour** sont en couleur. Il n'installe rien de lui-même. Le programme ne tourne qu'une seule fois : un second démarrage ramène la fenêtre ouverte au premier plan.
+Dans Réglages, **Mises à jour**, tu vois s'il existe une nouvelle version et ce qui change. Le bouton de mise à jour la télécharge depuis GitHub, vérifie la somme de contrôle et remplace `PhonoCrate.exe`. Les réglages et la collection restent. Le programme vérifie au démarrage, puis toutes les six heures. Tant qu'une nouvelle version est disponible, la roue dentée et l'onglet **Mises à jour** sont en couleur. Il n'installe rien de lui-même. Le programme ne tourne qu'une seule fois : un second démarrage ramène la fenêtre ouverte au premier plan. Après une mise à jour, **Redémarrer maintenant** apparaît en haut de la fenêtre principale. Si quelque chose est encore en cours, le programme attend la fin.
 
 Si une nouvelle version ne démarre pas, la précédente se trouve à côté, sous le nom `PhonoCrate.alt.exe`.
 
@@ -367,6 +367,7 @@ Les DVD bonus ne sont pas comptés. Si le numéro du CD manque dans les données
 - MusicBrainz pour les titres, Cover Art Archive pour les pochettes : activés, gratuits, sans compte. Wikidata uniquement quand tu vérifies une orthographe.
 - GnuDB, le successeur de freedb : interrogé quand MusicBrainz n'est pas sûr. Le service exige une adresse e-mail. Saisis-la dans Réglages, Données, sinon il est ignoré.
 - Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
+- Bibliothèque nationale allemande (Deutsche Nationalbibliothek) : uniquement quand tu cherches les narrateurs de livres audio, sans compte. L'auteur et le titre sont transmis.
 - AcoustID : seulement si tu cliques sur « Reconnaître au son », avec ta propre clé gratuite.
 - Base de données CUETools pour comparer les sommes de contrôle : activée, sans compte. Seule la table des matières du CD est transmise.
 

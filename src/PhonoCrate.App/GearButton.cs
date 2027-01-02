@@ -29,7 +29,7 @@ public sealed class GearButton : Button
     public void Mark(AppUpdate.Release? release)
     {
         Classes.Set("accent", release != null);
-        var name = release == null ? T("Einstellungen") : $"{T("Einstellungen")}. {T($"Version {release.Version} ist da.")}";
+        var name = release == null ? T("Einstellungen") : $"{T("Einstellungen")}. {(Updater.Installed != null ? Updater.InstalledText : T($"Version {release.Version} ist da."))}";
         Zugang.Benenne(this, name);
         ToolTip.SetTip(this, name);
     }

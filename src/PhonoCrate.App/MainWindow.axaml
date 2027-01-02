@@ -15,7 +15,8 @@
   <Border x:Name="UpdateNote" DockPanel.Dock="Top" IsVisible="False" Padding="16,12" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
     <DockPanel>
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
-        <Button Content="{d:T 'Ansehen'}" Click="ShowUpdate" IsEnabled="{Binding CanEdit}" />
+        <Button x:Name="UpdateLook" Content="{d:T 'Ansehen'}" Click="ShowUpdate" IsEnabled="{Binding CanEdit}" />
+        <Button x:Name="UpdateRestart" Classes="accent" IsVisible="False" Content="{d:T 'Jetzt neu starten'}" Click="RestartNow" />
         <Button Content="{d:T 'Später'}" Click="HideUpdate" />
       </StackPanel>
       <SelectableTextBlock KeyboardNavigation.IsTabStop="False" x:Name="UpdateText" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />
@@ -102,7 +103,8 @@
         </ComboBox>
         <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Text="{d:T 'Wählst du einen Treffer, ersetzt er deine Eingaben. Unter „Eigene Angaben“ holst du sie zurück.'}" Classes="hint" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" IsVisible="{Binding EditionReopened}" />
         </StackPanel>
-        <TextBlock Grid.Row="2" Text="{d:T 'Künstler'}" Classes="label" />
+        <!-- Wächst eine Zeile durch Hinweise oder Schildchen, bleiben Beschriftung und Felder oben auf gleicher Höhe. -->
+        <Panel Grid.Row="2" Height="{Binding #ArtistBox.Bounds.Height}" VerticalAlignment="Top"><TextBlock Text="{d:T 'Künstler'}" Classes="label" /></Panel>
         <StackPanel Grid.Row="2" Grid.Column="1">
           <TextBox IsReadOnly="{Binding IsLocked}" x:Name="ArtistBox" AutomationProperties.Name="{d:T 'Künstler'}" Text="{Binding Artist}" KeyDown="SearchOnEnter" />
           <l:ArtistHint x:Name="Hint" />
@@ -116,9 +118,9 @@
                    PlaceholderText="{d:T 'Nummer unter dem Strichcode, mit Enter suchen'}" />
           <Button Grid.Column="1" VerticalAlignment="Stretch" Content="{d:T 'Scannen'}" Click="Scan" />
         </Grid>
-        <TextBlock x:Name="GenreLabel" Grid.Row="5" Text="{d:T 'Genre'}" Classes="label" />
+        <Panel x:Name="GenreLabel" Grid.Row="5" Height="{Binding #ArtistBox.Bounds.Height}" VerticalAlignment="Top"><TextBlock Text="{d:T 'Genre'}" Classes="label" /></Panel>
         <l:GenreTags x:Name="GenrePart" IsReadOnly="{Binding IsLocked}" Grid.Row="5" Grid.Column="1" Text="{Binding Genre}" Known="{Binding KnownGenres}" />
-        <StackPanel Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" Margin="16,0,0,0">
+        <StackPanel Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="2" VerticalAlignment="Top" Orientation="Horizontal" Spacing="8" Margin="16,0,0,0">
           <TextBlock x:Name="YearLabel" Text="{d:T 'Jahr'}" VerticalAlignment="Center" />
           <TextBox x:Name="YearPart" IsReadOnly="{Binding IsLocked}" AutomationProperties.Name="{d:T 'Jahr'}" Text="{Binding Year}" MaxLength="4" Width="64" />
           <StackPanel x:Name="DiscsPart" Orientation="Horizontal" Spacing="8">

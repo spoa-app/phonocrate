@@ -991,6 +991,8 @@ public sealed partial class MainModel : Observable
     /// <summary>Alles, was sich im Fenster ändern lässt.</summary>
     private string Entered() => $"{_cover?.Data.Length}\n{Fields()}";
     private string Fields() => string.Join('\n', [Artist, Title, Year, Genre, Composer, Narrator, DiscNumber, DiscCount, _area.ToString(), .. Tracks.Select(t => $"{t.Title}\n{t.Artist}\n{t.OwnNumber}")]);
+    /// <summary>Hier fehlt noch etwas vom Benutzer: ungespeicherte Änderungen oder Angaben zu einer neuen CD.</summary>
+    public bool NeedsAnswer => Unsaved || _toc != null && _recordPath == null;
     private bool Unsaved => _recordPath != null && Entered() != _stored;
     /// <summary>Diese CD hat das Programm gerade gelesen, im Unterschied zu einem Album, das zum Taggen geöffnet wurde.</summary>
     private bool FromDisc => _records.Count > 0;
@@ -1953,6 +1955,13 @@ public sealed partial class MainModel : Observable
     {
         var problems = new List<string>();
         var found = await _online.FindSpellingsAsync(p, problems, ct);
+        return (found, string.Join(" ", problems.Distinct()));
+    }
+
+    public async Task<(List<NarratorHit> Found, string Problem)> LookUpNarratorAsync(AlbumInfo book, CancellationToken ct)
+    {
+        var problems = new List<string>();
+        var found = await _online.FindNarratorsAsync(book, problems, ct);
         return (found, string.Join(" ", problems.Distinct()));
     }
 

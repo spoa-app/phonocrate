@@ -158,12 +158,20 @@ public static class Demo
                 """);
         }
 
+        private static byte[] LibraryAnswer() => """
+            <searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><records><record><recordData><record xmlns="http://www.loc.gov/MARC21/slim">
+            <controlfield tag="001">123456789</controlfield><datafield tag="245"><subfield code="a">Testsignale</subfield><subfield code="c">Die Demoband. Gelesen von Otto Muster</subfield></datafield>
+            <datafield tag="264"><subfield code="b">Hörprobe</subfield><subfield code="c">[2011]</subfield></datafield>
+            <datafield tag="700"><subfield code="a">Beispiel, Eva</subfield><subfield code="e">Sprecher</subfield><subfield code="4">nrt</subfield></datafield></record></recordData></record></records></searchRetrieveResponse>
+            """u8.ToArray();
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             var uri = request.RequestUri!;
             byte[]? body = uri.AbsolutePath.Contains("/discid/") ? MusicBrainzAnswer(uri.AbsolutePath.EndsWith(UnknownToc.MusicBrainzId) ? 0 : 2)
                 : uri.AbsolutePath == "/ws/2/release" ? MusicBrainzAnswer(1)
                 : uri.AbsolutePath.StartsWith("/ws/2/release/") ? SingleRelease()
+                : uri.Host == "services.dnb.de" ? LibraryAnswer()
                 : uri.Host == "db.cue.tools" ? ChecksumAnswer()
                 : uri.Host == "api.acoustid.org" ? SoundAnswer(request)
                 : uri.Host == "coverartarchive.org" ? CoverImage() : null;

@@ -125,6 +125,8 @@
           <Grid d:Help.Text="{d:T 'Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.'}" Classes="row" ColumnDefinitions="260,*,Auto"><TextBlock Text="{d:T 'Schlüssel für Discogs'}" Classes="label" />
             <TextBox x:Name="DiscogsKey" Grid.Column="1" Text="{Binding DiscogsToken}" PasswordChar="•" /><Button Grid.Column="2" Margin="8,0,0,0" Content="{d:T 'Schlüssel holen'}" Click="OpenDiscogs" x:Name="GetKey" IsVisible="{Binding #DiscogsKey.Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" /></Grid>
           <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="hint" Text="{x:Static c:OnlineData.DiscogsNotice}" />
+          <TextBlock Classes="section" Text="Deutsche Nationalbibliothek" />
+          <CheckBox d:Help.Text="{d:T 'Gefragt wird nur, wenn du in der Sammlung auf „Sprecher nachschlagen“ klickst. Übertragen werden Autor und Titel.'}" Content="{d:T 'Nach Sprechern von Hörbüchern fragen'}" IsChecked="{Binding UseLibrary}" />
           <StackPanel Spacing="8" IsVisible="{x:Static c:OnlineData.KnowsSound}">
             <TextBlock Classes="section" Text="AcoustID" />
             <Grid d:Help.Text="{d:T 'AcoustID verlangt von jedem Nutzer einen eigenen Schlüssel. Er ist kostenlos: Klick auf „Schlüssel holen“, melde dich dort an und füg ihn hier ein. Das ist nur einmal nötig.'}" Classes="row" ColumnDefinitions="260,*,Auto"><TextBlock Text="{d:T 'Schlüssel für AcoustID'}" Classes="label" />

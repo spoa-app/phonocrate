@@ -8,6 +8,7 @@ For the functions below, PhonoCrate contacts third-party services. As with any i
 - Wikidata: artist and name of an album or title, only when you click “Look it up online”.
 - GnuDB: ID and table of contents of the CD and your e-mail address, to find album data. GnuDB is not contacted unless you enter an address.
 - Discogs: barcode or artist and album, only if you have entered your own token and MusicBrainz finds nothing certain. Through the token, Discogs can link the requests to your account. The token is stored encrypted on your PC and is sent only to Discogs.
+- German National Library (Deutsche Nationalbibliothek): author and title of an audiobook, only when you look up narrators. The same details then go to MusicBrainz and, with your token, to Discogs.
 - AcoustID: an acoustic fingerprint and the length of the track, only when you click “Recognize by sound”. The music cannot be restored from the fingerprint. AcoustID can link the queries to your account through your key. The key is stored encrypted on your PC and is sent only to AcoustID. PhonoCrate does not send the service your e-mail address.
 - Cover Art Archive (Internet Archive): ID of the album, to load the cover.
 - Google: only when you click “Search images on Google”. Your browser then opens with the artist and album title as the search term. If you drag an image from the browser into the program, it loads the image from its website if necessary.

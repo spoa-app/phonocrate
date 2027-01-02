@@ -24,7 +24,7 @@ public sealed class GenreTags : StackPanel
     public IReadOnlyList<string>? Known { get => GetValue(KnownProperty); set => SetValue(KnownProperty, value); }
 
     private const int Offers = 5;
-    private readonly TextBox _input = new() { MinWidth = 130, BorderThickness = new Thickness(0), Background = Brushes.Transparent, PlaceholderText = T("Genre, dann Enter") };
+    private readonly TextBox _input = new() { MinWidth = 130, MinHeight = 30, BorderThickness = new Thickness(0), Background = Brushes.Transparent, PlaceholderText = T("Genre, dann Enter") };
     private readonly WrapPanel _chips = new() { ItemSpacing = 6, LineSpacing = 4 };
     private readonly WrapPanel _offers = new() { ItemSpacing = 6, LineSpacing = 4 };
 
@@ -32,7 +32,7 @@ public sealed class GenreTags : StackPanel
     {
         Spacing = 4;
         Zugang.Benenne(_input, T("Genre"));
-        var box = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(3), Padding = new Thickness(4, 2), Child = _chips };
+        var box = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(3), Padding = new Thickness(4, 0), Child = _chips };
         box.Bind(Border.BorderBrushProperty, box.GetResourceObservable("TextControlBorderBrush"));
         box.Bind(Border.BackgroundProperty, box.GetResourceObservable("TextControlBackground"));
         // Neben den Schildchen geklickt, geht es mit dem Tippen los.
@@ -96,7 +96,7 @@ public sealed class GenreTags : StackPanel
         Zugang.Benenne(gone, $"{T("Entfernen")}: {genre}");
         ToolTip.SetTip(gone, T("Entfernen"));
         gone.Click += (_, _) => { remove(); _input.Focus(); };
-        return new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Children = { name, gone } };
+        return new StackPanel { Margin = new Thickness(0, 3), Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Children = { name, gone } };
     }
 
     private static Button Look(Button b, bool main)

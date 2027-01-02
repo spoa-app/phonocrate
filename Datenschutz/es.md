@@ -8,6 +8,7 @@ Para las siguientes funciones, PhonoCrate consulta servicios de terceros. Como e
 - Wikidata: artista y nombre de un álbum o título, solo cuando haces clic en «Consultar en internet».
 - GnuDB: identificador e índice del CD y tu dirección de correo, para encontrar los datos del álbum. Si no introduces una dirección, no se consulta GnuDB.
 - Discogs: código de barras o artista y álbum, solo si has introducido una clave propia y MusicBrainz no encuentra nada seguro. Mediante la clave, Discogs puede asociar las consultas a tu cuenta. La clave se guarda cifrada en tu PC y solo se envía a Discogs.
+- Biblioteca Nacional de Alemania (Deutsche Nationalbibliothek): autor y título de un audiolibro, solo cuando buscas narradores. Los mismos datos se envían entonces a MusicBrainz y, con tu clave, a Discogs.
 - AcoustID: una huella sonora y la duración del título, solo si haces clic en «Reconocer por el sonido». A partir de la huella no se puede recuperar la música. AcoustID puede relacionar las consultas con tu cuenta mediante la clave. La clave se guarda cifrada en tu PC y solo se envía a AcoustID. PhonoCrate no envía tu correo electrónico a este servicio.
 - Cover Art Archive (Internet Archive): identificador del álbum, para descargar la carátula.
 - Google: solo si haces clic en «Buscar imágenes en Google». Entonces se abre tu navegador con el artista y el título del álbum como búsqueda. Si arrastras una imagen del navegador al programa, este la descarga de su sitio web si es necesario.

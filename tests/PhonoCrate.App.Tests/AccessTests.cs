@@ -344,6 +344,16 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             renamed.Save(twinRecord);
             await model.Collection.UpdateAsync([twinRecord]);
             await model.RefreshSpellingsAsync();
+            var (book, was) = (model.Collection.Items[0], model.Collection.Items[0].Album.OwnArea);
+            book.Album.OwnArea = PhonoCrate.Core.Area.Audiobook;
+            var readers = Create(typeof(NarratorWindow), model, book);
+            readers.Show();
+            readers.Activate();
+            readers.GetVisualDescendants().OfType<Button>().First(b => b.Content as string == PhonoCrate.Core.Texts.T("Im Internet nachsehen")).RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            for (var i = 0; i < 100 && !readers.GetVisualDescendants().OfType<Button>().Any(b => b.Classes.Contains("name")); i++) await Task.Delay(50);
+            await Check("Sprecher nachschlagen", readers);
+            readers.Close();
+            book.Album.OwnArea = was;
             var names = Create(typeof(SpellingWindow), model, null!);
             names.Show();
             names.Activate();

@@ -126,11 +126,14 @@ public sealed class EditWindow : Window
         void Line(int row, string label, Control control)
         {
             var text = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center };
-            Grid.SetRow(text, row);
+            // Hinweise und Vorschläge unter dem Feld ziehen die Beschriftung nicht mit nach unten.
+            var head = new Panel { IsVisible = label != "", VerticalAlignment = VerticalAlignment.Top, Children = { text } };
+            _album.SizeChanged += (_, e) => head.Height = e.NewSize.Height;
+            Grid.SetRow(head, row);
             Grid.SetRow(control, row);
             Grid.SetColumn(control, 1);
             if (control is ComboBox) Zugang.Benenne(control, label);
-            fields.Children.Add(text);
+            fields.Children.Add(head);
             fields.Children.Add(control);
         }
         var hintLine = new ArtistHint { Take = name => _artist.Text = name };
