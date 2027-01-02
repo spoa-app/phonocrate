@@ -1,4 +1,4 @@
-# PhonoCrate 0.45.0
+# PhonoCrate 0.46.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -89,7 +89,7 @@ Si no se puede acceder a la carpeta de la colección, por ejemplo porque el NAS 
 
 **Buscar carátula:** si falta la carátula, junto al álbum elegido aparecen **Buscar carátula** y **Elegir imagen del PC**. La búsqueda muestra carátulas de Internet para el artista y el álbum, también de distintas ediciones. Si no encuentra nada, acorta el título. La imagen elegida se guarda en la carpeta y en los archivos de música, todo lo demás queda como está. Si ninguna encaja, **Buscar imágenes en Google** abre tu navegador con el artista y el álbum. Haz allí clic derecho en la imagen, elige «Copiar imagen» y haz clic en **Pegar imagen** en el programa o pulsa Ctrl+V. También puedes arrastrar a la ventana la imagen desde el navegador o un archivo de imagen. Las imágenes de la red pueden estar protegidas por derechos de autor.
 
-**Unificar grafías:** si un artista, álbum o título aparece en la colección con distintas grafías, como «AC-DC» y «ACDC», el botón **Grafías** sobre la lista muestra el número de propuestas. Ahí ves las grafías con la carátula y el número de álbumes. Un clic fija la correcta, o escribes otra, por ejemplo «AC/DC». En caso de duda vale lo que pone en la portada. **Consultar en internet** pregunta a MusicBrainz y Wikidata. Después el programa unifica todos los álbumes en segundo plano, y la grafía vale también para los CD nuevos y la música incorporada. En **Fijadas** la cambias o la eliminas y deshaces los cambios. Cada cuánto busca el programa nuevas diferencias se ajusta en Ajustes, Datos, en **Comprobar grafías**, también «Nunca». Por su cuenta solo cambia lo que has fijado. Los archivos y carpetas conservan su nombre, salvo que marques **Renombrar archivos y carpetas según el patrón**.
+**Unificar grafías:** si un artista, álbum o título aparece en la colección con distintas grafías, como «AC-DC» y «ACDC», el botón **Grafías** sobre la lista muestra el número de propuestas. Ahí ves las grafías con la carátula y el número de álbumes. Un clic fija la correcta, o escribes otra, por ejemplo «AC/DC». En caso de duda vale lo que pone en la portada. **Consultar en internet** pregunta a MusicBrainz y Wikidata. Después el programa unifica todos los álbumes en segundo plano, y la grafía vale también para los CD nuevos y la música incorporada. En **Fijadas** la cambias o la eliminas y deshaces los cambios. Cada cuánto busca el programa nuevas diferencias se ajusta en Ajustes, Datos, en **Comprobar grafías**, también «Nunca». Por su cuenta solo cambia lo que has fijado. Los archivos y carpetas conservan su nombre, salvo que marques **Renombrar archivos y carpetas según el patrón**. También se comprueban las erratas, como «Alanis Morrisette», y el compositor. En la ventana principal y al editar, el programa ya pregunta debajo del campo del artista, por ejemplo: ¿Querías decir «Alanis Morissette»? Para ello envía el nombre a MusicBrainz, si está activado. Solo cambia algo si lo aceptas. Si cambias el artista del álbum, las pistas con el mismo nombre cambian también.
 
 **Carpeta:** junto al álbum elegido aparece la carpeta donde están los archivos. Un clic la abre.
 
@@ -360,7 +360,7 @@ Nadie lo ha probado todavía con un lector de pantalla. Si usas uno, cuéntanos 
 
 ## Si algo no funciona
 
-Puedes seleccionar los mensajes con el ratón y copiarlos con Ctrl+C, y las líneas de las listas también con el botón derecho. **Copiar datos** en la ventana principal pone en el portapapeles todo lo relativo al CD insertado.
+Puedes seleccionar los textos con el ratón y copiarlos con Ctrl+C. En listas, botones y etiquetas, usa el botón derecho. **Copiar datos** en la ventana principal pone en el portapapeles todo lo relativo al CD insertado.
 
 - La ventana se queda vacía o el programa no se inicia: envía `start.log`, `fehler.log` y, si existe, `haenger.dmp` desde `%APPDATA%\PhonoCrate`. Los archivos permanecen en tu PC hasta que los envíes.
 - No se reconoce un CD: haz clic en **Leer CD** y comprueba el campo «Unidad» en Ajustes, Unidad.

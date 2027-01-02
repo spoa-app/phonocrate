@@ -37,7 +37,11 @@ public sealed class TrackRow(int number, string length) : Observable
     public int? OwnNumber { get; set; }
     public bool Selected { get => _selected; set => Set(ref _selected, value); }
     public string Title { get => _title; set => Set(ref _title, value); }
-    public string Artist { get => _artist; set => Set(ref _artist, value); }
+    public string Artist { get => _artist; set { Set(ref _artist, value); Follows = Spellings.Follows(value, AlbumArtist()); } }
+    /// <summary>Ändert sich der Künstler oben, geht dieser Titel mit.</summary>
+    public bool Follows { get; private set; } = true;
+    public required Func<string> AlbumArtist { get; init; }
+    public void Follow(string artist) { if (Follows) Set(ref _artist, artist, nameof(Artist)); }
     public string State { get => _state; set => Set(ref _state, value); }
     public double Fraction { get => _fraction; set => Set(ref _fraction, value); }
 }
@@ -465,7 +469,19 @@ public sealed class MainModel : Observable
     private bool _keepStatus;
     private void ShowResult(string text) => (Status, _keepStatus) = (text, true);
     public string DiscText { get => _discText; set => Set(ref _discText, value); }
-    public string Artist { get => _artist; set => Set(ref _artist, value); }
+    public string Artist
+    {
+        get => _artist;
+        set
+        {
+            if (_artist == value) return;
+            Set(ref _artist, value);
+            foreach (var row in Tracks) row.Follow(value);
+        }
+    }
+
+    /// <summary>Kommt der Künstler aus einer sicheren Quelle, muss niemand noch einmal nachsehen.</summary>
+    public bool ArtistIsSure => _selected is { ReleaseId: not null } a && a.Artist == Artist;
     public string Title { get => _title; set => FollowArea(() => Set(ref _title, value)); }
     public string Year { get => _year; set => Set(ref _year, value); }
     private string _barcode = "", _barcodeTried = "";
@@ -909,7 +925,7 @@ public sealed class MainModel : Observable
         foreach (var t in audio)
         {
             var l = toc.LengthOf(t);
-            Tracks.Add(new TrackRow(t.Number, $"{(int)l.TotalMinutes}:{l.Seconds:00}"));
+            Tracks.Add(new TrackRow(t.Number, $"{(int)l.TotalMinutes}:{l.Seconds:00}") { AlbumArtist = () => Artist });
         }
         DiscChanged();
         _loading = new CancellationTokenSource();
@@ -1534,6 +1550,27 @@ public sealed class MainModel : Observable
         var problems = new List<string>();
         var found = await _online.FindSpellingsAsync(p, problems, ct);
         return (found, string.Join(" ", problems.Distinct()));
+    }
+
+    private readonly Dictionary<string, (bool Known, string? Name)> _checkedArtists = [];
+
+    /// <summary>Wie der Künstler wohl richtig heißt. Zuerst gilt, was festgelegt ist, dann MusicBrainz, dann die eigene Sammlung.</summary>
+    /// <param name="sure">Die Schreibweise stammt schon von MusicBrainz.</param>
+    /// <returns>Null, wenn nichts dagegen spricht.</returns>
+    public async Task<string?> SuggestArtistAsync(string artist, bool sure, CancellationToken ct)
+    {
+        artist = artist.Trim();
+        if (artist.Length < 3 || Texts.Is(artist, "Unbekannter Künstler")) return null;
+        if (await Task.Run(() => Book.OfArtist(artist), ct) is { } rule) return rule.Name == artist ? null : rule.Name;
+        if (sure) return null;
+        if (!_checkedArtists.TryGetValue(artist, out var answer))
+        {
+            answer = await _online.CheckArtistAsync(artist, ct);
+            if (answer.Known) _checkedArtists[artist] = answer;
+        }
+        if (answer.Name != null || answer.Known) return answer.Name;
+        var own = (Collection?.Items ?? []).Select(i => i.Album.Artist.Trim()).ToList();
+        return own.Contains(artist) ? null : await Task.Run(() => own.Where(n => Spellings.Alike(n, artist)).GroupBy(n => n).OrderByDescending(g => g.Count()).FirstOrDefault()?.Key, ct);
     }
 
     public bool Aligning => _aligning;

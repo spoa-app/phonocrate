@@ -1239,5 +1239,8 @@
  "Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.": "安卓手机：如果 Windows 没有为它显示盘符，请在这里选择电脑上的一个文件夹，然后在资源管理器中把它拖到手机的“Music”文件夹。",
  "Nach neuen Versionen sehen": "查找新版本",
  "iPhone und iPod touch: So geht es": "iPhone 和 iPod touch 的做法",
- "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. 在设备上从 App Store 安装免费应用“VLC”。\n2. 在上方选择电脑上的文件夹，把音乐复制进去，最好用 MP3。\n3. 在 VLC 的网络中打开 Wi-Fi 共享，VLC 会显示一个地址。两台设备必须在同一个 Wi-Fi 中。\n4. 在电脑浏览器中打开该地址，把文件从文件夹拖到页面上。期间 VLC 必须保持打开。\n5. 之后在 VLC 中播放音乐。它不会出现在 Apple 的音乐应用中。"
+ "1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht.": "1. 在设备上从 App Store 安装免费应用“VLC”。\n2. 在上方选择电脑上的文件夹，把音乐复制进去，最好用 MP3。\n3. 在 VLC 的网络中打开 Wi-Fi 共享，VLC 会显示一个地址。两台设备必须在同一个 Wi-Fi 中。\n4. 在电脑浏览器中打开该地址，把文件从文件夹拖到页面上。期间 VLC 必须保持打开。\n5. 之后在 VLC 中播放音乐。它不会出现在 Apple 的音乐应用中。",
+ "Meintest du „{0}“?": "您是指“{0}”吗？",
+ "Ausschneiden": "剪切",
+ "Einfügen": "粘贴"
 }

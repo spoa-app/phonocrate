@@ -64,7 +64,7 @@ public sealed class SpellingWindow : Window
         Zugang.Benenne(_kind, T("Anzeigen"));
         Zugang.Meldung(_status);
 
-        var hint = new TextBlock
+        var hint = new SelectableTextBlock
         {
             Classes = { "hint" }, TextWrapping = TextWrapping.Wrap,
             Text = T("Ein Klick legt eine Schreibweise fest. Das Programm gleicht danach alle Alben im Hintergrund an, und sie gilt auch für neue Alben. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß."),
@@ -189,7 +189,7 @@ public sealed class SpellingWindow : Window
         var choose = new Button { Classes = { "name" }, Content = new TextBlock { Text = name, TextWrapping = TextWrapping.Wrap }, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
         Zugang.Benenne(choose, $"{T("Festlegen")}: {name}{(facts != "" ? $", {facts}" : "")}");
         choose.Click += (_, _) => Decide(p, name);
-        var where = new TextBlock { Text = facts, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+        var where = new SelectableTextBlock { Text = facts, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(choose, 1);
         Grid.SetColumn(where, 2);
         var row = new Grid { ColumnDefinitions = new ColumnDefinitions("64,Auto,*"), ColumnSpacing = 12, Children = { choose, where } };
@@ -244,7 +244,7 @@ public sealed class SpellingWindow : Window
         }
         var others = r.Variants.Where(v => v != r.Name).ToList();
         if (others.Count > 0) view.Children.Add(new SelectableTextBlock { Text = r.Name == null ? T($"Bleibt verschieden: {string.Join(", ", others)}") : T($"Statt: {string.Join(", ", others)}"), TextWrapping = TextWrapping.Wrap });
-        if (changed > 0) view.Children.Add(new TextBlock { Text = T($"Geänderte Alben: {changed}"), TextWrapping = TextWrapping.Wrap });
+        if (changed > 0) view.Children.Add(new SelectableTextBlock { Text = T($"Geänderte Alben: {changed}"), TextWrapping = TextWrapping.Wrap });
         var delete = new Button { Content = T("Löschen") };
         Zugang.Benenne(delete, $"{label}: {T("Löschen")}");
         delete.Click += async (_, _) => _status.Text = await _model.ChangeBookAsync(b => b.Remove(r, false));

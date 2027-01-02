@@ -278,14 +278,14 @@ public partial class SettingsWindow : Window
             if (genreBox != null) genreBox.PlaceholderText = area.DefaultGenre;
         });
         Field(fields, T("Stichwörter"), area.Keywords, "", v => area.Keywords = v);
-        fields.Children.Add(new TextBlock { Classes = { "hint" }, Text = T("Durch Komma getrennt. Kommt eines im Genre oder als Wort im Albumtitel vor, gehört das Album hierher. Was du von Hand festlegst, bleibt.") });
+        fields.Children.Add(new SelectableTextBlock { Classes = { "hint" }, Text = T("Durch Komma getrennt. Kommt eines im Genre oder als Wort im Albumtitel vor, gehört das Album hierher. Was du von Hand festlegst, bleibt.") });
         var fill = new CheckBox { Content = T("Genre eintragen, wenn du den Bereich auswählst"), IsChecked = area.FillGenre };
         var genre = new StackPanel { IsEnabled = area.FillGenre };
         fill.IsCheckedChanged += (_, _) => area.FillGenre = genre.IsEnabled = fill.IsChecked == true;
         fields.Children.Add(fill);
         genreBox = Field(genre, T("Genre"), area.Genre, area.DefaultGenre, v => area.Genre = v);
         fields.Children.Add(genre);
-        fields.Children.Add(new TextBlock { Classes = { "hint" }, Text = T("Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.") });
+        fields.Children.Add(new SelectableTextBlock { Classes = { "hint" }, Text = T("Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.") });
         var own = new CheckBox { Content = T("Eigener Ordner"), IsChecked = area.Separate };
         own.IsCheckedChanged += (_, _) => { area.Separate = places.IsEnabled = own.IsChecked == true; ShowPreview(); };
         folder = Field(places, T("Ordner"), area.FolderPattern, area.DefaultFolder, v => area.FolderPattern = v);

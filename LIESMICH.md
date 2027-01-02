@@ -1,4 +1,4 @@
-# PhonoCrate 0.45.0
+# PhonoCrate 0.46.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -89,7 +89,7 @@ Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt d
 
 **Cover suchen:** Fehlt das Cover, stehen neben dem gewählten Album **Cover suchen** und **Bild vom PC wählen**. Die Suche zeigt Cover aus dem Internet zu Künstler und Album, auch von verschiedenen Ausgaben. Findet sie nichts, kürze den Titel. Das gewählte Bild kommt in den Ordner und in die Musikdateien, alles andere bleibt, wie es ist. Passt keines, öffnet **Bei Google Bilder suchen** deinen Browser mit Künstler und Album. Klick dort mit der rechten Maustaste auf das Bild, wähl „Bild kopieren“ und klick im Programm auf **Bild einfügen** oder drück Strg+V. Du kannst das Bild auch aus dem Browser oder als Datei ins Fenster ziehen. Bilder aus dem Netz können urheberrechtlich geschützt sein.
 
-**Schreibweisen angleichen:** Steht ein Künstler, Album oder Titel in verschiedenen Schreibweisen in der Sammlung, etwa „AC-DC“ und „ACDC“, zeigt der Knopf **Schreibweisen** über der Liste die Zahl der Vorschläge. Darin siehst du die Schreibweisen mit Cover und der Zahl der Alben. Ein Klick legt die richtige fest, oder du tippst eine andere ein, zum Beispiel „AC/DC“. Im Zweifel gilt, was auf dem Cover steht. **Im Internet nachsehen** fragt MusicBrainz und Wikidata. Das Programm gleicht dann alle Alben im Hintergrund an, und die Festlegung gilt auch für neue CDs und übernommene Musik. Unter **Festgelegt** änderst oder löschst du sie und nimmst die Änderungen zurück. Wie oft das Programm nach neuen Unterschieden sucht, stellst du unter Einstellungen, Titeldaten, bei **Schreibweisen prüfen** ein, auch „Nie“. Von selbst ändert es nur, was du festgelegt hast. Dateien und Ordner behalten ihre Namen, außer du setzt den Haken bei **Dateien und Ordner nach dem Muster umbenennen**.
+**Schreibweisen angleichen:** Steht ein Künstler, Album oder Titel in verschiedenen Schreibweisen in der Sammlung, etwa „AC-DC“ und „ACDC“, zeigt der Knopf **Schreibweisen** über der Liste die Zahl der Vorschläge. Darin siehst du die Schreibweisen mit Cover und der Zahl der Alben. Ein Klick legt die richtige fest, oder du tippst eine andere ein, zum Beispiel „AC/DC“. Im Zweifel gilt, was auf dem Cover steht. **Im Internet nachsehen** fragt MusicBrainz und Wikidata. Das Programm gleicht dann alle Alben im Hintergrund an, und die Festlegung gilt auch für neue CDs und übernommene Musik. Unter **Festgelegt** änderst oder löschst du sie und nimmst die Änderungen zurück. Wie oft das Programm nach neuen Unterschieden sucht, stellst du unter Einstellungen, Titeldaten, bei **Schreibweisen prüfen** ein, auch „Nie“. Von selbst ändert es nur, was du festgelegt hast. Dateien und Ordner behalten ihre Namen, außer du setzt den Haken bei **Dateien und Ordner nach dem Muster umbenennen**. Auch Tippfehler wie „Alanis Morrisette“ und der Komponist werden geprüft. Schon im Hauptfenster und unter **Bearbeiten** fragt das Programm unter dem Feld „Künstler“ zum Beispiel „Meintest du „Alanis Morissette“?“. Dafür schickt es den Namen an MusicBrainz, sofern eingeschaltet. Geändert wird nur, wenn du auf **Übernehmen** klickst. Änderst du den Künstler des Albums, gehen die Titel mit demselben Namen gleich mit.
 
 **Ordner:** Beim gewählten Album steht der Ordner, in dem die Dateien liegen. Ein Klick darauf öffnet ihn.
 
@@ -360,7 +360,7 @@ Mit einem Bildschirmleseprogramm ausprobiert hat das noch niemand. Wenn du eins 
 
 ## Wenn etwas klemmt
 
-Meldungen kannst du mit der Maus markieren und mit Strg+C kopieren, Zeilen in Listen auch per Rechtsklick. **Angaben kopieren** im Hauptfenster legt alles zur eingelegten CD in die Zwischenablage.
+Texte kannst du mit der Maus markieren und mit Strg+C kopieren. In Listen, auf Knöpfen und Beschriftungen geht es per Rechtsklick. **Angaben kopieren** im Hauptfenster legt alles zur eingelegten CD in die Zwischenablage.
 
 - Das Fenster bleibt leer oder das Programm startet nicht: Schick `start.log`, `fehler.log` und, falls vorhanden, `haenger.dmp` aus `%APPDATA%\PhonoCrate`. Die Dateien bleiben auf deinem PC, bis du sie verschickst.
 - CD wird nicht erkannt: auf **CD einlesen** klicken und unter Einstellungen, Laufwerk, das Feld „Laufwerk“ prüfen.

@@ -23,7 +23,7 @@ public sealed class SpellingRule
     public DateTime Since { get; set; } = DateTime.Now;
 }
 
-public enum SpellingField { Artist, Title, TrackTitle, TrackArtist }
+public enum SpellingField { Artist, Title, TrackTitle, TrackArtist, Composer }
 
 /// <param name="Number">Stelle des Titels auf der CD, bei Künstler und Album 0.</param>
 /// <param name="Rule">Wegen dieser Festlegung.</param>
@@ -163,6 +163,13 @@ public sealed class SpellingBook
         }
     }
 
+    /// <summary>Die Festlegung zu diesem Künstler, auch wenn sie nur sagt, dass alles so bleibt.</summary>
+    public SpellingRule? OfArtist(string name)
+    {
+        var key = Spellings.Key(name);
+        lock (_lock) return _content.Rules.FirstOrDefault(r => r.Kind == SpellingKind.Artist && r.Keys.Contains(key));
+    }
+
     // ---- Anwenden ----
 
     /// <summary>Das Album, wie es nach den Festlegungen heißt, und was sich dafür ändert. Ohne Änderung kommt dasselbe Album zurück.</summary>
@@ -187,7 +194,8 @@ public sealed class SpellingBook
                 var by = Fix(SpellingKind.Artist, "", t.Artist, SpellingField.TrackArtist, t.Number);
                 return (Fix(SpellingKind.Track, by.Trim() != "" ? by : artist, t.Title, SpellingField.TrackTitle, t.Number), by);
             });
-            return changes.Count == 0 ? (album, changes) : (new TagEdit { Artist = artist, Title = title }.Apply(album, tracks), changes);
+            var composer = Fix(SpellingKind.Artist, "", album.Composer ?? "", SpellingField.Composer, 0);
+            return changes.Count == 0 ? (album, changes) : (new TagEdit { Artist = artist, Title = title, Composer = composer != "" ? composer : null }.Apply(album, tracks), changes);
         }
     }
 
@@ -197,16 +205,17 @@ public sealed class SpellingBook
         List<SpellingChange> back;
         lock (_lock) back = [.. _content.Restore.Where(e => Same(e.Record, record)).OrderBy(e => e.When).SelectMany(e => e.Changes).Reverse()];
         if (back.Count == 0) return null;
-        var (artist, title, tracks) = (album.Artist, album.Title, album.Tracks.ToDictionary(t => t.Number, t => (t.Title, t.Artist)));
+        var (artist, title, composer, tracks) = (album.Artist, album.Title, album.Composer, album.Tracks.ToDictionary(t => t.Number, t => (t.Title, t.Artist)));
         foreach (var c in back)
             switch (c.Field)
             {
                 case SpellingField.Artist when artist == c.New: artist = c.Old; break;
                 case SpellingField.Title when title == c.New: title = c.Old; break;
+                case SpellingField.Composer when composer == c.New: composer = c.Old; break;
                 case SpellingField.TrackTitle when tracks.TryGetValue(c.Number, out var t) && t.Title == c.New: tracks[c.Number] = (c.Old, t.Artist); break;
                 case SpellingField.TrackArtist when tracks.TryGetValue(c.Number, out var t) && t.Artist == c.New: tracks[c.Number] = (t.Title, c.Old); break;
             }
-        var now = new TagEdit { Artist = artist, Title = title }.Apply(album, tracks);
+        var now = new TagEdit { Artist = artist, Title = title, Composer = composer }.Apply(album, tracks);
         // Genau die alten Künstler der Titel, auch wo sie sonst dem Album folgen würden.
         foreach (var t in now.Tracks) t.Artist = tracks[t.Number].Artist;
         return TagEdit.Changes(album, now).Count > 0 ? now : null;
@@ -268,6 +277,7 @@ public sealed record SpellingProposal(SpellingKind Kind, string Artist, string A
         {
             var artist = i.Album.Artist.Trim();
             if (artist != "") artists.Add((artist, true, i));
+            if (i.Album.Composer?.Trim() is { Length: > 0 } composer && composer != artist) artists.Add((composer, false, i));
             foreach (var t in i.Album.Tracks)
             {
                 var by = t.Artist.Trim();
@@ -277,8 +287,9 @@ public sealed record SpellingProposal(SpellingKind Kind, string Artist, string A
             }
         }
         var found = new List<SpellingProposal>();
-        foreach (var g in artists.GroupBy(a => Spellings.Key(a.Name)))
-            if (Collect(g.Select(a => (a.Name, a.Album, a.Item))) is { Count: > 1 } names) found.Add(new(SpellingKind.Artist, "", "", [g.Key], names));
+        var people = artists.GroupBy(a => Spellings.Key(a.Name)).ToDictionary(g => g.Key, g => g.ToList());
+        foreach (var keys in Spellings.Cluster(people.Select(p => (p.Key, p.Value[0].Name))))
+            if (Collect(keys.SelectMany(k => people[k])) is { Count: > 1 } names) found.Add(new(SpellingKind.Artist, "", "", keys, names));
 
         var albums = items.Where(i => !i.Album.IsUnknown && i.Album.Title.Trim() != "" && !Importer.IsLoose(i.Album.Title)).ToList();
         foreach (var by in albums.GroupBy(i => Spellings.Key(i.Album.Artist)))
@@ -303,7 +314,7 @@ public sealed record SpellingProposal(SpellingKind Kind, string Artist, string A
         return [.. found.OrderBy(p => p.Kind).ThenBy(p => p.Artist, StringComparer.CurrentCultureIgnoreCase).ThenBy(p => p.Names[0].Name, StringComparer.CurrentCultureIgnoreCase)];
     }
 
-    private static string Plain(string text) => string.Concat(text.Select(c => c switch { '’' or '‘' or '´' or '`' => '\'', '“' or '”' or '„' or '«' or '»' => '"', '‐' or '‑' or '–' or '—' => '-', '\u00a0' => ' ', _ => c })).Replace("...", "…");
+    internal static string Plain(string text) => string.Concat(text.Select(c => c switch { '’' or '‘' or '´' or '`' => '\'', '“' or '”' or '„' or '«' or '»' => '"', '‐' or '‑' or '–' or '—' => '-', '\u00a0' => ' ', _ => c })).Replace("...", "…");
 
     private static List<SpellingName> Collect(IEnumerable<(string Name, bool Album, CollectionItem Item)> uses) =>
         [.. uses.GroupBy(u => u.Name).Select(g => new SpellingName(g.Key, g.Count(u => u.Album), g.Count(u => !u.Album), [.. g.Select(u => u.Item).Distinct()]))

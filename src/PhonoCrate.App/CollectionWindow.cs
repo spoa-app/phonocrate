@@ -165,6 +165,7 @@ public sealed class CollectionWindow : Window
             ToolTip.SetTip(row, p.Name);
             return row;
         });
+        CopyText.Enable(_people, o => o is Person p ? p.Name : "", o => o.ToString()!);
         _people.SelectionChanged += (_, _) =>
         {
             if (_filling) return;

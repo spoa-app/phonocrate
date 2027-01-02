@@ -9,7 +9,7 @@
         <Button Content="{d:T 'Weiterlaufen lassen'}" Click="KeepRunning" />
         <Button Content="{d:T 'Abbrechen und beenden'}" Click="CloseAnyway" />
       </StackPanel>
-      <TextBlock x:Name="CloseText" AutomationProperties.LiveSetting="Assertive" VerticalAlignment="Center" TextWrapping="Wrap" />
+      <SelectableTextBlock KeyboardNavigation.IsTabStop="False" x:Name="CloseText" AutomationProperties.LiveSetting="Assertive" VerticalAlignment="Center" TextWrapping="Wrap" />
     </DockPanel>
   </Border>
   <Border x:Name="UpdateNote" DockPanel.Dock="Top" IsVisible="False" Padding="16,12" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
@@ -18,7 +18,7 @@
         <Button Content="{d:T 'Ansehen'}" Click="ShowUpdate" IsEnabled="{Binding CanEdit}" />
         <Button Content="{d:T 'Später'}" Click="HideUpdate" />
       </StackPanel>
-      <TextBlock x:Name="UpdateText" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />
+      <SelectableTextBlock KeyboardNavigation.IsTabStop="False" x:Name="UpdateText" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />
     </DockPanel>
   </Border>
   <Border DockPanel.Dock="Top" IsVisible="{Binding HasBackupText}" Padding="16,12" Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
@@ -28,7 +28,7 @@
         <Button Content="{d:T 'Abbrechen'}" Click="CancelBackup" IsVisible="{Binding BackupRunning}" />
         <Button Content="{d:T 'Ausblenden'}" Click="HideBackup" IsVisible="{Binding BackupIdle}" />
       </StackPanel>
-      <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite" Text="{Binding BackupText}" ToolTip.Tip="{Binding BackupText}" />
+      <SelectableTextBlock KeyboardNavigation.IsTabStop="False" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite" Text="{Binding BackupText}" ToolTip.Tip="{Binding BackupText}" />
     </DockPanel>
   </Border>
   <Panel>
@@ -87,7 +87,10 @@
           </ComboBox.ItemTemplate>
         </ComboBox>
         <TextBlock Grid.Row="2" Text="{d:T 'Künstler'}" Classes="label" />
-        <TextBox IsReadOnly="{Binding IsLocked}" x:Name="ArtistBox" Grid.Row="2" Grid.Column="1" AutomationProperties.Name="{d:T 'Künstler'}" Text="{Binding Artist}" KeyDown="SearchOnEnter" />
+        <StackPanel Grid.Row="2" Grid.Column="1">
+          <TextBox IsReadOnly="{Binding IsLocked}" x:Name="ArtistBox" AutomationProperties.Name="{d:T 'Künstler'}" Text="{Binding Artist}" KeyDown="SearchOnEnter" />
+          <l:ArtistHint x:Name="Hint" />
+        </StackPanel>
         <Button IsEnabled="{Binding HasDisc}" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Grid.RowSpan="3" Margin="16,0,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{d:T 'Im Internet suchen'}" Click="Search" />
         <TextBlock Grid.Row="3" Text="{d:T 'Album'}" Classes="label" />
         <TextBox IsReadOnly="{Binding IsLocked}" Grid.Row="3" Grid.Column="1" AutomationProperties.Name="{d:T 'Album'}" Text="{Binding Title}" KeyDown="SearchOnEnter" />
@@ -121,7 +124,7 @@
     <Panel KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" IsVisible="{Binding NoDisc}">
         <TextBlock Text="{d:T 'Keine CD eingelegt'}" FontSize="18" Opacity="{DynamicResource HintOpacity}" HorizontalAlignment="Center" />
-        <TextBlock Text="{d:T 'Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.'}" Classes="hint" TextWrapping="Wrap" TextAlignment="Center" />
+        <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Text="{d:T 'Zum Bearbeiten kannst du auch einen gespeicherten Albumordner hierher ziehen.'}" Classes="hint" TextWrapping="Wrap" TextAlignment="Center" />
       </StackPanel>
       <DockPanel IsVisible="{Binding !NoDisc}">
         <Grid DockPanel.Dock="Top" ColumnDefinitions="36,48,3*,2*,100,2*" ColumnSpacing="8" Margin="0,0,16,6">
@@ -138,10 +141,10 @@
               <DataTemplate x:DataType="l:TrackRow">
                 <Grid ColumnDefinitions="36,48,3*,2*,100,2*" ColumnSpacing="8" Margin="0,2">
                   <CheckBox AutomationProperties.Name="{Binding SelectName}" IsChecked="{Binding Selected}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).HasDisc}" />
-                  <TextBlock Grid.Column="1" Text="{Binding Number}" VerticalAlignment="Center" />
+                  <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Grid.Column="1" Text="{Binding Number}" VerticalAlignment="Center" />
                   <TextBox IsReadOnly="{Binding $parent[Window].((l:MainModel)DataContext).IsLocked}" Grid.Column="2" AutomationProperties.Name="{Binding TitleName}" Text="{Binding Title}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
                   <TextBox IsReadOnly="{Binding $parent[Window].((l:MainModel)DataContext).IsLocked}" Grid.Column="3" AutomationProperties.Name="{Binding ArtistName}" Text="{Binding Artist}" IsEnabled="{Binding $parent[Window].((l:MainModel)DataContext).CanEdit}" />
-                  <TextBlock Grid.Column="4" Text="{Binding Length}" VerticalAlignment="Center" />
+                  <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Grid.Column="4" Text="{Binding Length}" VerticalAlignment="Center" />
                   <StackPanel Grid.Column="5" VerticalAlignment="Center" Spacing="3">
                     <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Text="{Binding State}" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding State}" />
                     <ProgressBar AutomationProperties.Name="{Binding ProgressName}" Value="{Binding Fraction}" Maximum="100" Height="3" MinWidth="40" />

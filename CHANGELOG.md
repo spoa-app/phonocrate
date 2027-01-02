@@ -1,5 +1,12 @@
 # Änderungen an PhonoCrate
 
+## 0.46.0 (02.01.2027)
+
+- Neu: Ist ein Künstler wohl vertippt, fragt das Programm gleich unter dem Feld, zum Beispiel „Meintest du „Alanis Morissette“?“. Im Hauptfenster und unter „Bearbeiten“, geändert wird nur auf Klick.
+- Änderst du den Künstler eines Albums, gehen die Titel mit demselben Namen sofort mit.
+- „Schreibweisen“ findet jetzt auch Tippfehler wie „Morrisette“ und prüft den Komponisten mit.
+- Texte lassen sich fast überall mit der Maus markieren. In Listen, auf Knöpfen und Beschriftungen kopiert ein Rechtsklick.
+
 ## 0.45.0 (02.01.2027)
 
 - Neu: **Musik auf iPhone und iPod touch.** Das Fenster „Auf Stick oder Handy“ zeigt Schritt für Schritt, wie sie mit der kostenlosen App VLC über WLAN dorthin kommt.

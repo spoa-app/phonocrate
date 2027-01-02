@@ -64,15 +64,15 @@
           <Grid a:Help.Text="{d:T 'Windows erlaubt Zeichen wie Fragezeichen und Doppelpunkt nicht in Dateinamen. Dort steht dann dieses Zeichen.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Ersatz für verbotene Zeichen'}" Classes="label" /><TextBox x:Name="Replacement" Text="{Binding InvalidCharReplacement}" /></Grid>
           <CheckBox x:Name="Spaces" Content="{d:T 'Leerzeichen durch Unterstriche ersetzen'}" IsChecked="{Binding ReplaceSpaces}" />
           <TextBlock Text="{d:T 'Vorschau'}" FontWeight="SemiBold" />
-          <TextBlock Classes="hint" Text="{d:T 'Die fertige Nummer ist {cdnr}: 01, 02 und bei mehreren CDs 101, 201. {nr} muss nicht zusätzlich dahinter.'}" />
-          <TextBlock x:Name="PreviewText" TextWrapping="Wrap" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="hint" Text="{d:T 'Die fertige Nummer ist {cdnr}: 01, 02 und bei mehreren CDs 101, 201. {nr} muss nicht zusätzlich dahinter.'}" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" x:Name="PreviewText" TextWrapping="Wrap" />
           <TextBlock Text="{d:T 'Platzhalter'}" FontWeight="SemiBold" />
-          <TextBlock x:Name="PlaceholderText" Classes="hint" LineHeight="20" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" x:Name="PlaceholderText" Classes="hint" LineHeight="20" />
         </StackPanel></ScrollViewer>
       </TabItem>
       <TabItem Header="{d:T 'Bereiche'}">
         <ScrollViewer><StackPanel Classes="page">
-          <TextBlock Classes="hint" Text="{d:T 'Alle Bereiche liegen in derselben Sammlung und lassen sich dort einzeln anzeigen. Du kannst eigene anlegen, sie umbenennen, ordnen und abschalten. Was nirgends hingehört, zählt zur Musik.'}" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="hint" Text="{d:T 'Alle Bereiche liegen in derselben Sammlung und lassen sich dort einzeln anzeigen. Du kannst eigene anlegen, sie umbenennen, ordnen und abschalten. Was nirgends hingehört, zählt zur Musik.'}" />
           <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" KeyboardNavigation.TabNavigation="Local">
             <ListBox x:Name="AreaBox" AutomationProperties.Name="{d:T 'Bereiche'}" MinHeight="190" MaxHeight="270" />
             <StackPanel Grid.Column="1" Spacing="8">
@@ -85,8 +85,8 @@
           </Grid>
           <StackPanel x:Name="AreaPanel" Spacing="8" />
           <TextBlock Text="{d:T 'Vorschau'}" FontWeight="SemiBold" />
-          <TextBlock x:Name="AreaPreview" TextWrapping="Wrap" />
-          <TextBlock Classes="hint" Text="{d:T 'Das gilt für neue Alben. Vorhandene ziehen um, wenn du sie in der Sammlung markierst und unter „Bearbeiten“ speicherst. Vorher siehst du eine Vorschau.'}" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" x:Name="AreaPreview" TextWrapping="Wrap" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="hint" Text="{d:T 'Das gilt für neue Alben. Vorhandene ziehen um, wenn du sie in der Sammlung markierst und unter „Bearbeiten“ speicherst. Vorher siehst du eine Vorschau.'}" />
         </StackPanel></ScrollViewer>
       </TabItem>
       <TabItem Header="{d:T 'Titeldaten'}">
@@ -98,7 +98,7 @@
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'GnuDB-Server'}" Classes="label" /><TextBox Text="{Binding GnuDbServer}" /></Grid>
           <Grid a:Help.Text="{d:T 'Discogs hilft bei Strichcode und Suche, wenn MusicBrainz nichts Sicheres findet. Dafür brauchst du dort ein kostenloses Konto. Klick auf „Schlüssel holen“, erzeuge ihn bei Discogs mit „Generate new token“ und füg ihn hier ein. Ohne Schlüssel bleibt Discogs aus.'}" Classes="row" ColumnDefinitions="260,*,Auto"><TextBlock Text="{d:T 'Schlüssel für Discogs'}" Classes="label" />
             <TextBox Grid.Column="1" Text="{Binding DiscogsToken}" PasswordChar="•" /><Button Grid.Column="2" Margin="8,0,0,0" Content="{d:T 'Schlüssel holen'}" Click="OpenDiscogs" /></Grid>
-          <TextBlock Classes="hint" Text="{x:Static c:OnlineData.DiscogsNotice}" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="hint" Text="{x:Static c:OnlineData.DiscogsNotice}" />
           <Grid a:Help.Text="{d:T 'Wenn du eine Adresse einträgst, geht sie bei jeder Abfrage an MusicBrainz, das Cover Art Archive und die anderen eingeschalteten Dienste. MusicBrainz bittet darum, GnuDB verlangt sie.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'E-Mail-Adresse für die Dienste'}" Classes="label" /><TextBox Text="{Binding ContactEmail}" /></Grid>
           <Grid a:Help.Text="{d:T 'Das Programm gleicht festgelegte Schreibweisen an und meldet neue Unterschiede. Von selbst ändert es nur, was du festgelegt hast.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Schreibweisen prüfen'}" Classes="label" />
             <ComboBox x:Name="Spelling"><ComboBoxItem Content="{d:T 'Aus'}" /><ComboBoxItem Content="{d:T 'Täglich'}" /><ComboBoxItem Content="{d:T 'Wöchentlich'}" /><ComboBoxItem Content="{d:T 'Monatlich'}" /></ComboBox></Grid>
@@ -143,9 +143,9 @@
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Automatisch sichern'}" Classes="label" />
             <ComboBox x:Name="Rhythm"><ComboBoxItem Content="{d:T 'Aus'}" /><ComboBoxItem Content="{d:T 'Immer beim Anstecken der Platte'}" /><ComboBoxItem Content="{d:T 'Täglich'}" /><ComboBoxItem Content="{d:T 'Wöchentlich'}" /><ComboBoxItem Content="{d:T 'Monatlich'}" /></ComboBox></Grid>
           <Grid x:Name="HourRow" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Frühestens ab (Uhr)'}" Classes="label" /><NumericUpDown Value="{Binding BackupFromHour}" Minimum="0" Maximum="23" /></Grid>
-          <TextBlock Classes="hint" Text="{d:T 'Ist die Platte zum Termin nicht da, wird gesichert, sobald du sie anschließt. Die erste Sicherung startest du selbst: Sammlung, „Sammlung sichern“.'}" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="hint" Text="{d:T 'Ist die Platte zum Termin nicht da, wird gesichert, sobald du sie anschließt. Die erste Sicherung startest du selbst: Sammlung, „Sammlung sichern“.'}" />
           <CheckBox x:Name="AutostartBox" Content="{d:T 'PhonoCrate minimiert mit Windows starten'}" />
-          <TextBlock Classes="hint" Text="{d:T 'Automatisch gesichert wird nur, solange das Programm läuft.'}" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="hint" Text="{d:T 'Automatisch gesichert wird nur, solange das Programm läuft.'}" />
           <SelectableTextBlock x:Name="LastBackupText" TextWrapping="Wrap" />
         </StackPanel></ScrollViewer>
       </TabItem>
@@ -166,7 +166,7 @@
           </WrapPanel>
           <CheckBox Content="{d:T 'Nach neuen Versionen sehen'}" IsChecked="{Binding CheckForUpdates}" />
           <TextBlock Text="ffmpeg" FontWeight="SemiBold" />
-          <TextBlock TextWrapping="Wrap" Text="{d:T 'Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.'}" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" TextWrapping="Wrap" Text="{d:T 'Das kostenlose Programm wandelt alte Musikformate und DVD-Filme um. Ist es schon auf dem PC, wird es mitbenutzt.'}" />
           <SelectableTextBlock x:Name="FfmpegState" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
           <ProgressBar x:Name="FfmpegBar" AutomationProperties.Name="{d:T 'Fortschritt'}" Maximum="1" IsVisible="False" />
           <WrapPanel ItemSpacing="8" LineSpacing="8">
@@ -174,7 +174,7 @@
             <Button Content="{d:T 'Andere ffmpeg.exe wählen'}" Click="ChooseFfmpeg" />
             <Button Content="{d:T 'Automatisch suchen'}" Click="SearchFfmpeg" />
           </WrapPanel>
-          <TextBlock Classes="hint" Text="{d:T 'Geladen wird die Windows-Fassung von gyan.dev über den Paketdienst pypi.org. Die Prüfsumme wird kontrolliert. ffmpeg steht unter der GPL 3.'}" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="hint" Text="{d:T 'Geladen wird die Windows-Fassung von gyan.dev über den Paketdienst pypi.org. Die Prüfsumme wird kontrolliert. ffmpeg steht unter der GPL 3.'}" />
         </StackPanel></ScrollViewer>
       </TabItem>
       <TabItem Header="{d:T 'Hilfe und Info'}">
@@ -210,7 +210,7 @@
           <TextBlock Text="{d:T 'Lizenz und Quellcode'}" FontWeight="SemiBold" />
           <SelectableTextBlock TextWrapping="Wrap" Text="{d:T 'PhonoCrate ist Open Source unter der EUPL 1.2. Du darfst es im Rahmen dieser Lizenz frei nutzen, verändern und weitergeben. Die Nutzung geschieht auf eigene Gefahr. Es gibt keine Garantie, und die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt.'}" />
           <Button Content="{d:T 'Projekt auf GitHub öffnen'}" Click="OpenProject" />
-          <TextBlock Classes="hint" Text="{d:T 'Verwendet Avalonia, Microsoft.Data.Sqlite (beide MIT), SQLite (gemeinfrei), TagLibSharp und libsndfile (beide LGPL 2.1). Zum Umwandeln nutzt es das eigenständige Programm ffmpeg (GPL 3).'}" />
+          <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="hint" Text="{d:T 'Verwendet Avalonia, Microsoft.Data.Sqlite (beide MIT), SQLite (gemeinfrei), TagLibSharp und libsndfile (beide LGPL 2.1). Zum Umwandeln nutzt es das eigenständige Programm ffmpeg (GPL 3).'}" />
         </StackPanel></ScrollViewer>
       </TabItem>
     </TabControl>

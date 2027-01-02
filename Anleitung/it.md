@@ -1,4 +1,4 @@
-# PhonoCrate 0.45.0
+# PhonoCrate 0.46.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -89,7 +89,7 @@ Se la cartella della raccolta non è raggiungibile, per esempio perché il NAS �
 
 **Cerca copertina:** se manca la copertina, accanto all'album scelto compaiono **Cerca copertina** e **Scegli immagine dal PC**. La ricerca mostra copertine da Internet per l'artista e l'album, anche di edizioni diverse. Se non trova nulla, accorcia il titolo. L'immagine scelta va nella cartella e nei file musicali, tutto il resto non cambia. Se nessuna va bene, **Cerca immagini su Google** apre il browser con artista e album. Lì fai clic destro sull'immagine, scegli «Copia immagine» e fai clic nel programma su **Incolla immagine** oppure premi Ctrl+V. Puoi anche trascinare nella finestra l'immagine dal browser o un file immagine. Le immagini della rete possono essere protette dal diritto d'autore.
 
-**Unifica le grafie:** se un artista, un album o un titolo compare nella raccolta con grafie diverse, come «AC-DC» e «ACDC», il pulsante **Grafie** sopra l'elenco mostra il numero di proposte. Lì vedi le grafie con la copertina e il numero di album. Un clic fissa quella giusta, oppure ne scrivi un'altra, per esempio «AC/DC». Nel dubbio vale ciò che c'è scritto sulla copertina. **Controlla su internet** chiede a MusicBrainz e Wikidata. Poi il programma unifica tutti gli album in background, e la grafia vale anche per i nuovi CD e la musica importata. In **Fissate** la modifichi o la elimini e annulli le modifiche. Ogni quanto il programma cerca nuove differenze si imposta in Impostazioni, Dati dei titoli, alla voce **Controlla le grafie**, anche «Mai». Da solo cambia soltanto ciò che hai fissato. File e cartelle mantengono il nome, a meno che tu non spunti **Rinomina file e cartelle secondo lo schema**.
+**Unifica le grafie:** se un artista, un album o un titolo compare nella raccolta con grafie diverse, come «AC-DC» e «ACDC», il pulsante **Grafie** sopra l'elenco mostra il numero di proposte. Lì vedi le grafie con la copertina e il numero di album. Un clic fissa quella giusta, oppure ne scrivi un'altra, per esempio «AC/DC». Nel dubbio vale ciò che c'è scritto sulla copertina. **Controlla su internet** chiede a MusicBrainz e Wikidata. Poi il programma unifica tutti gli album in background, e la grafia vale anche per i nuovi CD e la musica importata. In **Fissate** la modifichi o la elimini e annulli le modifiche. Ogni quanto il programma cerca nuove differenze si imposta in Impostazioni, Dati dei titoli, alla voce **Controlla le grafie**, anche «Mai». Da solo cambia soltanto ciò che hai fissato. File e cartelle mantengono il nome, a meno che tu non spunti **Rinomina file e cartelle secondo lo schema**. Vengono controllati anche gli errori di battitura come «Alanis Morrisette» e il compositore. Nella finestra principale e durante la modifica, il programma chiede già sotto il campo dell'artista, per esempio: Intendevi «Alanis Morissette»? Per farlo invia il nome a MusicBrainz, se attivato. Cambia qualcosa solo se confermi. Se cambi l'artista dell'album, i brani con lo stesso nome lo seguono.
 
 **Cartella:** accanto all'album scelto c'è la cartella in cui si trovano i file. Un clic la apre.
 
@@ -360,7 +360,7 @@ Nessuno lo ha ancora provato con un'utilità di lettura dello schermo. Se ne usi
 
 ## Se qualcosa non funziona
 
-Puoi selezionare i messaggi con il mouse e copiarli con Ctrl+C, le righe degli elenchi anche con il tasto destro. **Copia dati** nella finestra principale mette negli appunti tutto ciò che riguarda il CD inserito.
+Puoi selezionare i testi con il mouse e copiarli con Ctrl+C. In elenchi, pulsanti ed etichette usa il tasto destro. **Copia dati** nella finestra principale mette negli appunti tutto ciò che riguarda il CD inserito.
 
 - La finestra resta vuota o il programma non parte: invia `start.log`, `fehler.log` e, se c'è, `haenger.dmp` da `%APPDATA%\PhonoCrate`. I file restano sul tuo PC finché non li invii.
 - Un CD non viene riconosciuto: fai clic su **Leggi CD** e controlla il campo «Unità» in Impostazioni, Unità.

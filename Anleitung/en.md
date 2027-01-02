@@ -1,4 +1,4 @@
-# PhonoCrate 0.45.0
+# PhonoCrate 0.46.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -89,7 +89,7 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 
 **Find cover:** If the cover is missing, **Find cover** and **Choose picture from PC** appear next to the selected album. The search shows covers from the Internet for the artist and album, including different editions. If it finds nothing, shorten the title. The chosen picture goes into the folder and the music files, everything else stays as it is. If none fits, **Search images on Google** opens your browser with the artist and album. Right-click the image there, choose “Copy image” and click **Paste image** in the program or press Ctrl+V. You can also drag the image from the browser, or an image file, into the window. Images from the web may be protected by copyright.
 
-**Unify spellings:** If an artist, album or title appears in the collection in different spellings, such as “AC-DC” and “ACDC”, the button **Spellings** above the list shows the number of suggestions. There you see the spellings with the cover and the number of albums. One click sets the right one, or you type another, for example “AC/DC”. When in doubt, go by the cover. **Look it up online** asks MusicBrainz and Wikidata. The program then unifies all albums in the background, and the spelling also applies to new CDs and imported music. Under **Set** you change or delete it and undo the changes. How often the program looks for new differences is set under Settings, Track data, at **Check spellings**, including “Never”. On its own it only changes what you have set. Files and folders keep their names unless you tick **Rename files and folders by the pattern**.
+**Unify spellings:** If an artist, album or title appears in the collection in different spellings, such as “AC-DC” and “ACDC”, the button **Spellings** above the list shows the number of suggestions. There you see the spellings with the cover and the number of albums. One click sets the right one, or you type another, for example “AC/DC”. When in doubt, go by the cover. **Look it up online** asks MusicBrainz and Wikidata. The program then unifies all albums in the background, and the spelling also applies to new CDs and imported music. Under **Set** you change or delete it and undo the changes. How often the program looks for new differences is set under Settings, Track data, at **Check spellings**, including “Never”. On its own it only changes what you have set. Files and folders keep their names unless you tick **Rename files and folders by the pattern**. Typing errors such as “Alanis Morrisette” and the composer are checked too. In the main window and under **Edit**, the program already asks below the “Artist” field, for example, “Did you mean “Alanis Morissette”?”. For this it sends the name to MusicBrainz if that is switched on. Nothing changes unless you click **Apply**. If you change the album artist, tracks with the same name change along with it.
 
 **Folder:** The folder that holds the files is shown with the selected album. A click opens it.
 
@@ -360,7 +360,7 @@ Nobody has tried this with a screen reader yet. If you use one, we would be glad
 
 ## If something does not work
 
-You can select messages with the mouse and copy them with Ctrl+C, and lines in lists with a right-click too. **Copy details** in the main window puts everything about the inserted CD on the clipboard.
+You can select text with the mouse and copy it with Ctrl+C. In lists, on buttons and labels, use the right mouse button. **Copy details** in the main window puts everything about the inserted CD on the clipboard.
 
 - The window stays empty or the program does not start: send `start.log`, `fehler.log` and, if it exists, `haenger.dmp` from `%APPDATA%\PhonoCrate`. The files stay on your PC until you send them.
 - A CD is not recognised: click **Read CD** and check the “Drive” field under Settings, Drive.

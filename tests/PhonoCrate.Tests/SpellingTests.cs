@@ -36,6 +36,58 @@ public sealed class SpellingTests : IDisposable
     [InlineData("Hits", "Hits (Deluxe Edition)", false)]
     public void GleicheTitel(string a, string b, bool same) => Assert.Equal(same, SpellingBook.TitleKey(a) == SpellingBook.TitleKey(b));
 
+    [Theory]
+    [InlineData("Alanis Morissette", "Alanis Morrisette", true)]
+    [InlineData("Peter Maffay", "Peter Maffey", true)]
+    [InlineData("Depeche Mode", "Depeche Mdoe", false)] // zu kurz, um sicher zu sein
+    [InlineData("Metallica", "Metalica", true)]
+    [InlineData("Tom Jones", "Tim Jones", false)]
+    [InlineData("Johann Strauss", "Johanna Strauss", false)]
+    [InlineData("Ali Farka Touré", "Ali Farka Touré with Ry Cooder", false)]
+    [InlineData("Johann Christian Bach", "Johann Christoph Bach", false)]
+    [InlineData("Apollo 440", "Apollo 441", false)]
+    public void Tippfehler(string a, string b, bool near) => Assert.Equal((near, near), (Spellings.Near(a, b), Spellings.Near(b, a)));
+
+    [Fact]
+    public void TippfehlerUndKomponistenWerdenGefundenUndAngeglichen()
+    {
+        Album("Alanis Morissette", "Jagged Little Pill", 1, "Ironic");
+        Album("Alanis Morrisette", "Supposed Former Infatuation Junkie", 1, "Baba");
+        Album("Ali Farka Touré", "Niafunké", 1, "Ali's Here");
+        var composed = Album("Ali Farka Touré", "Talking Timbuktu", 1, "Bonde");
+        composed.Record.Album.Composer = "Ali Farka Toure";
+        composed.Record.Save(composed.RecordPath);
+
+        var open = Find();
+        Assert.Equal(["Alanis Morissette, Alanis Morrisette", "Ali Farka Touré, Ali Farka Toure"], open.Select(p => string.Join(", ", p.Names.Select(n => n.Name))));
+        Assert.All(open, p => Assert.Equal(SpellingKind.Artist, p.Kind));
+        var book = Book();
+        book.Set(open[0], "Alanis Morissette");
+        var rule = book.Set(open[1], "Ali Farka Touré");
+        Assert.All(open, p => Assert.True(book.Settled(p)));
+        Assert.Equal("Alanis Morissette", book.OfArtist("alanis morrisette")!.Name);
+        var (fixedOne, changes) = book.Apply(composed.Record.Album);
+        Assert.Equal(("Ali Farka Touré", SpellingField.Composer), (fixedOne.Composer, Assert.Single(changes).Field));
+        // Auch das lässt sich zurücknehmen.
+        book.Log(composed.RecordPath, changes);
+        book.Remove(rule, true);
+        Assert.Equal("Ali Farka Toure", book.Restored(composed.RecordPath, fixedOne)!.Composer);
+        // Ein Album ohne Komponist bleibt ohne.
+        Assert.Null(book.Apply(new() { Artist = "Alanis Morrisette", Title = "Neu" }).Album.Composer);
+    }
+
+    [Fact]
+    public void VorschlagNurBeiAndererSchreibweise()
+    {
+        Assert.Equal((true, "Alanis Morissette"), OnlineData.ParseArtists(["Alanis Morissette", "Alanish"], "Alanis Morrisette"));
+        Assert.Equal((true, null), OnlineData.ParseArtists(["Alanish", "Alanis Morissette"], "Alanis Morissette"));
+        Assert.Equal((true, "AC/DC"), OnlineData.ParseArtists(["AC/DC"], "ACDC"));
+        // Andere Anführungszeichen sind kein Fehler.
+        Assert.Equal((true, null), OnlineData.ParseArtists(["Guns N’ Roses"], "Guns N' Roses"));
+        Assert.Equal((true, null), OnlineData.ParseArtists(["Ganz Andere"], "Unbekannte Band"));
+        Assert.Equal((false, null), OnlineData.ParseArtists([], "Unbekannte Band"));
+    }
+
     [Fact]
     public void ZweiCdsEinesAlbumsMitVerschiedenenTiteln()
     {

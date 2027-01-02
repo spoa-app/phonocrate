@@ -25,7 +25,7 @@ public static class Zugang
         // Leere Meldungen sind kein Halt für die Tabulatortaste.
         TextBlock.TextProperty.Changed.AddClassHandler<SelectableTextBlock, string?>((t, _) => Halt(t));
         Control.LoadedEvent.AddClassHandler<SelectableTextBlock>((t, _) => Halt(t));
-        static void Halt(SelectableTextBlock t) => t.Focusable = !string.IsNullOrEmpty(t.Text);
+        static void Halt(SelectableTextBlock t) => t.Focusable = !string.IsNullOrEmpty(t.Text) || t.Inlines is { Count: > 0 };
     }
 
     private static void Weitergeben(Control feld, TextBox? innen)

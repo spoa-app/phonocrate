@@ -1,4 +1,4 @@
-# PhonoCrate 0.45.0
+# PhonoCrate 0.46.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -89,7 +89,7 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 
 **Chercher une pochette :** si la pochette manque, **Chercher une pochette** et **Choisir une image du PC** apparaissent à côté de l'album choisi. La recherche montre des pochettes trouvées sur Internet pour l'artiste et l'album, aussi de différentes éditions. Si elle ne trouve rien, raccourcis le titre. L'image choisie va dans le dossier et dans les fichiers de musique, tout le reste ne change pas. Si aucune ne convient, **Chercher des images sur Google** ouvre ton navigateur avec l'artiste et l'album. Fais-y un clic droit sur l'image, choisis « Copier l'image » et clique dans le programme sur **Coller une image** ou appuie sur Ctrl+V. Tu peux aussi glisser dans la fenêtre l'image du navigateur ou un fichier image. Les images trouvées sur le web peuvent être protégées par le droit d'auteur.
 
-**Unifier les noms :** si un artiste, un album ou un titre apparaît dans la collection sous différentes orthographes, comme « AC-DC » et « ACDC », le bouton **Orthographes** au-dessus de la liste indique le nombre de propositions. Tu y vois les orthographes avec la pochette et le nombre d'albums. Un clic fixe la bonne, ou tu en saisis une autre, par exemple « AC/DC ». En cas de doute, c'est la pochette qui compte. **Vérifier sur Internet** interroge MusicBrainz et Wikidata. Le programme unifie ensuite tous les albums en arrière-plan, et l'orthographe vaut aussi pour les nouveaux CD et la musique importée. Sous **Fixées**, tu la modifies ou la supprimes et tu annules les modifications. La fréquence de recherche de nouvelles différences se règle sous Réglages, Données, à **Vérifier les orthographes**, y compris « Jamais ». De lui-même, le programme ne change que ce que tu as fixé. Les fichiers et dossiers gardent leur nom, sauf si tu coches **Renommer fichiers et dossiers selon le modèle**.
+**Unifier les noms :** si un artiste, un album ou un titre apparaît dans la collection sous différentes orthographes, comme « AC-DC » et « ACDC », le bouton **Orthographes** au-dessus de la liste indique le nombre de propositions. Tu y vois les orthographes avec la pochette et le nombre d'albums. Un clic fixe la bonne, ou tu en saisis une autre, par exemple « AC/DC ». En cas de doute, c'est la pochette qui compte. **Vérifier sur Internet** interroge MusicBrainz et Wikidata. Le programme unifie ensuite tous les albums en arrière-plan, et l'orthographe vaut aussi pour les nouveaux CD et la musique importée. Sous **Fixées**, tu la modifies ou la supprimes et tu annules les modifications. La fréquence de recherche de nouvelles différences se règle sous Réglages, Données, à **Vérifier les orthographes**, y compris « Jamais ». De lui-même, le programme ne change que ce que tu as fixé. Les fichiers et dossiers gardent leur nom, sauf si tu coches **Renommer fichiers et dossiers selon le modèle**. Les fautes de frappe comme « Alanis Morrisette » et le compositeur sont aussi vérifiés. Dans la fenêtre principale et lors de la modification, le programme demande déjà sous le champ de l'artiste, par exemple : Voulais-tu dire « Alanis Morissette » ? Pour cela, il envoie le nom à MusicBrainz, si ce service est activé. Rien ne change sans ton clic. Si tu changes l'artiste de l'album, les titres portant le même nom suivent.
 
 **Dossier :** le dossier où se trouvent les fichiers est indiqué avec l'album choisi. Un clic l'ouvre.
 
@@ -360,7 +360,7 @@ Personne n'a encore essayé avec un lecteur d'écran. Si tu en utilises un, ton 
 
 ## Si quelque chose ne marche pas
 
-Tu peux sélectionner les messages à la souris et les copier avec Ctrl+C, et les lignes des listes aussi par un clic droit. **Copier les infos** dans la fenêtre principale met tout ce qui concerne le CD inséré dans le presse-papiers.
+Tu peux sélectionner les textes à la souris et les copier avec Ctrl+C. Dans les listes, sur les boutons et les étiquettes, utilise le clic droit. **Copier les infos** dans la fenêtre principale met tout ce qui concerne le CD inséré dans le presse-papiers.
 
 - La fenêtre reste vide ou le programme ne démarre pas : envoie `start.log`, `fehler.log` et, s'il existe, `haenger.dmp` depuis `%APPDATA%\PhonoCrate`. Ces fichiers restent sur ton PC tant que tu ne les envoies pas.
 - Un CD n'est pas reconnu : clique sur **Lire le CD** et vérifie le champ « Lecteur » dans Réglages, Lecteur.

@@ -37,7 +37,7 @@ public sealed class ScanWindow : Window
         (Width, Height, MinWidth, MinHeight) = (640, 620, 440, 420);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
-        var hint = new TextBlock { Text = T("Halte die Rückseite der Hülle so vor die Kamera, dass der Strichcode scharf ist und etwa die halbe Breite füllt."), TextWrapping = TextWrapping.Wrap };
+        var hint = new SelectableTextBlock { Text = T("Halte die Rückseite der Hülle so vor die Kamera, dass der Strichcode scharf ist und etwa die halbe Breite füllt."), TextWrapping = TextWrapping.Wrap };
         var head = new StackPanel { Spacing = 8, Margin = new Thickness(0, 12, 0, 12), Children = { hint, _cameras } };
         DockPanel.SetDock(head, Dock.Top);
         var webcam = new TabItem { Header = T("Webcam"), Content = new DockPanel { Children = { head, new Border { Background = Brushes.Black, MinHeight = 160, Child = _picture } } } };
@@ -51,9 +51,9 @@ public sealed class ScanWindow : Window
                     Spacing = 12, Margin = new Thickness(0, 12, 0, 0),
                     Children =
                     {
-                        new TextBlock { Text = T("Scanne diesen QR-Code mit der Kamera-App und öffne die Seite. Dort fotografierst du den Strichcode jeder CD. Installieren musst du nichts."), TextWrapping = TextWrapping.Wrap },
+                        new SelectableTextBlock { Text = T("Scanne diesen QR-Code mit der Kamera-App und öffne die Seite. Dort fotografierst du den Strichcode jeder CD. Installieren musst du nichts."), TextWrapping = TextWrapping.Wrap },
                         _qr, _address, _addresses,
-                        new TextBlock { Text = T("PC und Handy müssen im selben Netz (WLAN) sein. Fragt die Windows-Firewall, erlaube private Netzwerke. Die Seite gibt es nur, solange dieses Fenster offen ist."), TextWrapping = TextWrapping.Wrap },
+                        new SelectableTextBlock { Text = T("PC und Handy müssen im selben Netz (WLAN) sein. Fragt die Windows-Firewall, erlaube private Netzwerke. Die Seite gibt es nur, solange dieses Fenster offen ist."), TextWrapping = TextWrapping.Wrap },
                     },
                 },
             },

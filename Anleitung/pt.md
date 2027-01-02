@@ -1,4 +1,4 @@
-# PhonoCrate 0.45.0
+# PhonoCrate 0.46.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -89,7 +89,7 @@ Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está 
 
 **Procurar capa:** se faltar a capa, ao lado do álbum escolhido aparecem **Procurar capa** e **Escolher imagem do PC**. A procura mostra capas da Internet para o artista e o álbum, também de edições diferentes. Se não encontrar nada, encurta o título. A imagem escolhida vai para a pasta e para os ficheiros de música, tudo o resto fica como está. Se nenhuma servir, **Procurar imagens no Google** abre o teu navegador com o artista e o álbum. Aí, clica com o botão direito na imagem, escolhe «Copiar imagem» e clica no programa em **Colar imagem** ou prime Ctrl+V. Também podes arrastar para a janela a imagem do navegador ou um ficheiro de imagem. As imagens da rede podem estar protegidas por direitos de autor.
 
-**Uniformizar grafias:** se um artista, álbum ou título aparecer na coleção com grafias diferentes, como «AC-DC» e «ACDC», o botão **Grafias** por cima da lista mostra o número de propostas. Aí vês as grafias com a capa e o número de álbuns. Um clique fixa a certa, ou escreves outra, por exemplo «AC/DC». Em caso de dúvida vale o que está na capa. **Ver na internet** pergunta ao MusicBrainz e ao Wikidata. Depois o programa uniformiza todos os álbuns em segundo plano, e a grafia vale também para CD novos e música importada. Em **Fixadas** alteras ou eliminas a grafia e anulas as alterações. A frequência com que o programa procura novas diferenças define-se em Definições, Dados dos títulos, em **Verificar grafias**, incluindo «Nunca». Por si só, altera apenas o que fixaste. Os ficheiros e as pastas mantêm o nome, a não ser que marques **Mudar os nomes de ficheiros e pastas segundo o padrão**.
+**Uniformizar grafias:** se um artista, álbum ou título aparecer na coleção com grafias diferentes, como «AC-DC» e «ACDC», o botão **Grafias** por cima da lista mostra o número de propostas. Aí vês as grafias com a capa e o número de álbuns. Um clique fixa a certa, ou escreves outra, por exemplo «AC/DC». Em caso de dúvida vale o que está na capa. **Ver na internet** pergunta ao MusicBrainz e ao Wikidata. Depois o programa uniformiza todos os álbuns em segundo plano, e a grafia vale também para CD novos e música importada. Em **Fixadas** alteras ou eliminas a grafia e anulas as alterações. A frequência com que o programa procura novas diferenças define-se em Definições, Dados dos títulos, em **Verificar grafias**, incluindo «Nunca». Por si só, altera apenas o que fixaste. Os ficheiros e as pastas mantêm o nome, a não ser que marques **Mudar os nomes de ficheiros e pastas segundo o padrão**. Também são verificados erros de escrita como «Alanis Morrisette» e o compositor. Na janela principal e ao editar, o programa pergunta logo por baixo do campo do artista, por exemplo: Querias dizer «Alanis Morissette»? Para isso envia o nome ao MusicBrainz, se estiver ligado. Só muda alguma coisa se aceitares. Se mudares o artista do álbum, as faixas com o mesmo nome mudam também.
 
 **Pasta:** junto ao álbum escolhido aparece a pasta onde estão os ficheiros. Um clique abre-a.
 
@@ -360,7 +360,7 @@ Ainda ninguém o experimentou com um leitor de ecrã. Se usas um, conta-nos no G
 
 ## Se algo não funcionar
 
-Podes selecionar as mensagens com o rato e copiá-las com Ctrl+C, e as linhas das listas também com o botão direito. **Copiar dados** na janela principal põe na área de transferência tudo sobre o CD inserido.
+Podes selecionar os textos com o rato e copiá-los com Ctrl+C. Em listas, botões e etiquetas, usa o botão direito. **Copiar dados** na janela principal põe na área de transferência tudo sobre o CD inserido.
 
 - A janela fica vazia ou o programa não arranca: envia `start.log`, `fehler.log` e, se existir, `haenger.dmp` de `%APPDATA%\PhonoCrate`. Os ficheiros ficam no teu PC até os enviares.
 - Um CD não é reconhecido: clica em **Ler CD** e verifica o campo «Unidade» em Definições, Unidade.

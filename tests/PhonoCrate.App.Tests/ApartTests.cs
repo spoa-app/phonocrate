@@ -2,6 +2,8 @@ using PhonoCrate.Core;
 using Avalonia.VisualTree;
 using System.Reflection;
 using System.Text.Json;
+using Avalonia;
+using Avalonia.Headless;
 using Avalonia.Controls;
 using PhonoCrate.App;
 
@@ -83,6 +85,58 @@ public partial class AccessTests
         Assert.Equal("1.0\n\n•  Neu: Fett und mehr\n•  2 ** 3", Spoken(box));
         Assert.Equal(["1.0", "Fett"], box.Inlines!.OfType<Avalonia.Controls.Documents.Run>().Where(r => r.FontWeight == Avalonia.Media.FontWeight.SemiBold).Select(r => r.Text));
         main.Close();
+        return true;
+    }, CancellationToken.None);
+
+    private static readonly List<MenuItem> _opened = [];
+    static AccessTests() => Control.LoadedEvent.AddClassHandler<MenuItem>((m, _) => _opened.Add(m));
+
+    /// <summary>Unter dem Künstler steht eine Rückfrage, wenn er in der Sammlung anders heißt. Ein Klick übernimmt ihn samt Titeln.</summary>
+    [Fact]
+    public Task KünstlerVertippt() => _stage.Session.Dispatch(async () =>
+    {
+        var model = (MainModel)(await StartAsync()).DataContext!;
+        var delay = ArtistHint.Delay;
+        ArtistHint.Delay = TimeSpan.Zero;
+        try
+        {
+            var item = model.Collection!.Items.First(i => i.Album.Artist.Split(' ').Any(w => w.Length > 6) && i.Album.Tracks.Any(t => t.Artist == i.Album.Artist));
+            var right = item.Album.Artist;
+            var word = right.Split(' ').First(w => w.Length > 6);
+            var wrong = right.Replace(word, word[..3] + word[2] + word[3..]);
+            var edit = new EditWindow(model, [item]);
+            edit.Show();
+            await Task.Delay(100);
+            var box = edit.GetVisualDescendants().OfType<ComboBox>().First(c => c.IsEditable && c.Text == right);
+            var hint = edit.GetVisualDescendants().OfType<ArtistHint>().Single();
+            Assert.False(hint.IsVisible);
+            int Named(string name) => edit.GetVisualDescendants().OfType<TextBox>().Count(t => t.Text == name);
+            var before = Named(right);
+            box.Text = wrong;
+            Assert.Equal(before, Named(wrong));
+            await Wait(() => hint.IsVisible);
+            Assert.Contains($"„{right}“", hint.Children.OfType<SelectableTextBlock>().Single().Text);
+            hint.Children.OfType<Button>().Single().RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.Equal((false, right, before), (hint.IsVisible, box.Text, Named(right)));
+
+            // Ein Rechtsklick auf eine Beschriftung oder einen Knopf kopiert den Text.
+            Assert.Equal("Kopieren", Avalonia.Application.Current!.FindResource("StringTextFlyoutCopyText"));
+            await Task.Delay(100);
+            foreach (var text in new[] { "Album", "Vorschau" })
+            {
+                var label = edit.GetVisualDescendants().OfType<TextBlock>().First(t => t.Text == text && t.IsEffectivelyVisible);
+                var at = label.TranslatePoint(new Avalonia.Point(5, 5), edit)!.Value;
+                edit.MouseDown(at, Avalonia.Input.MouseButton.Right);
+                edit.MouseUp(at, Avalonia.Input.MouseButton.Right);
+                await Task.Delay(100);
+                var menu = _opened.Last(m => m.Header as string == "Kopieren");
+                menu.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+                await Task.Delay(50);
+                Assert.Equal(text, await Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync(edit.Clipboard!));
+            }
+            edit.Close();
+        }
+        finally { ArtistHint.Delay = delay; }
         return true;
     }, CancellationToken.None);
 
@@ -263,6 +317,16 @@ public partial class AccessTests
         model.Barcode = "724352190201";
         await model.SearchAsync(true);
         Assert.Equal(("Testsignale", "724352190201", false), (model.Title, model.Barcode, model.BarcodeReady));
+
+        // Der Künstler oben zieht die Titel mit, die genauso oder nur vertippt heißen. Gäste bleiben.
+        var was = (model.Artist, model.Tracks.Select(t => t.Artist).ToList());
+        model.Artist = "Alanis Morrisette";
+        Assert.All(model.Tracks, t => Assert.Equal("Alanis Morrisette", t.Artist));
+        (model.Tracks[1].Artist, model.Tracks[2].Artist) = ("Ein Gast", "Alanis Morisette");
+        model.Artist = "Alanis Morissette";
+        Assert.Equal(["Alanis Morissette", "Ein Gast", "Alanis Morissette"], model.Tracks.Take(3).Select(t => t.Artist));
+        model.Artist = was.Item1;
+        for (var n = 0; n < model.Tracks.Count; n++) model.Tracks[n].Artist = was.Item2[n];
 
         // Wer den Bereich wählt, bekommt dessen Genre, und beim Zurückschalten das alte.
         var areas = main.GetVisualDescendants().OfType<ComboBox>().Single(c => c.ItemsSource is string[] names && names.Contains("Hörbücher"));

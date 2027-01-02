@@ -123,7 +123,7 @@ public sealed class ImportWindow : Window, IWorking
         _missing = new StackPanel
         {
             Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 0, 0, 8), IsVisible = false,
-            Children = { new TextBlock { Text = T("Zum Umwandeln fehlt das kostenlose Programm ffmpeg."), VerticalAlignment = VerticalAlignment.Center }, _install, _choose },
+            Children = { new SelectableTextBlock { Text = T("Zum Umwandeln fehlt das kostenlose Programm ffmpeg."), VerticalAlignment = VerticalAlignment.Center }, _install, _choose },
         };
         Grid.SetColumn(_lossy, 1);
         Grid.SetColumn(_filter, 2);

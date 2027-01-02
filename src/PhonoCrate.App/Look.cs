@@ -34,6 +34,9 @@ public static class Look
             Apply(app, platform.GetColorValues());
             platform.ColorValuesChanged += (_, values) => Apply(app, values);
         }
+        // Das Menü der Textfelder wäre sonst englisch.
+        foreach (var (key, text) in new[] { ("Cut", T("Ausschneiden")), ("Copy", T("Kopieren")), ("Paste", T("Einfügen")) }) app.Resources[$"StringTextFlyout{key}Text"] = text;
+        CopyText.EverywhereElse();
         Window.WindowOpenedEvent.AddClassHandler<Window>((w, _) =>
         {
             w.FlowDirection = Texts.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;

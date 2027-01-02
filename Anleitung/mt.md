@@ -1,4 +1,4 @@
-# PhonoCrate 0.45.0
+# PhonoCrate 0.46.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -89,7 +89,7 @@ Jekk il-fowlder tal-kollezzjoni ma jistax jintlaħaq, pereżempju għax in-NAS m
 
 **Fittex qoxra:** Jekk il-qoxra tkun nieqsa, ħdejn l-album magħżul jidhru **Fittex qoxra** u **Agħżel stampa mill-PC**. It-tiftix juri qxur mill-Internet għall-artist u l-album, anke ta' edizzjonijiet differenti. Jekk ma jsib xejn, qassar it-titlu. L-istampa magħżula tmur fil-fowlder u fil-fajls tal-mużika, il-bqija jibqa' kif inhu. Jekk l-ebda waħda ma tkun tajba, **Fittex stampi fuq Google** jiftaħ il-browser tiegħek bl-artist u l-album. Hemm ikklikkja bil-lemin fuq l-istampa, agħżel “Ikkopja l-istampa” u kklikkja fil-programm fuq **Waħħal stampa** jew agħfas Ctrl+V. Tista' wkoll tkaxkar l-istampa mill-browser, jew fajl ta' stampa, fit-tieqa. Stampi mill-web jistgħu jkunu protetti bid-drittijiet tal-awtur.
 
-**Għaqqad il-kitbiet:** Jekk artist, album jew titlu jidher fil-kollezzjoni b'kitbiet differenti, bħal “AC-DC” u “ACDC”, il-buttuna **Kitbiet tal-isem** fuq il-lista turi n-numru ta' suġġerimenti. Hemm tara l-kitbiet bil-qoxra u n-numru ta' albums. Klikk waħda tistabbilixxi dik it-tajba, jew tikteb oħra, pereżempju “AC/DC”. F'każ ta' dubju jgħodd dak li hemm fuq il-qoxra. **Fittex fuq l-internet** jistaqsi lil MusicBrainz u Wikidata. Imbagħad il-programm jgħaqqad l-albums kollha fl-isfond, u l-kitba tgħodd ukoll għal CDs ġodda u mużika meħuda. Taħt **Stabbiliti** tibdilha jew tħassarha u treġġa' lura l-bidliet. Kemm-il darba l-programm ifittex differenzi ġodda tissettjah taħt Issettjar, Dejta, f'**Iċċekkja l-kitbiet**, anke “Qatt”. Waħdu jibdel biss dak li stabbilixxejt int. Il-fajls u l-fowlders iżommu isimhom, sakemm ma timmarkax **Semmi mill-ġdid il-fajls u l-fowlders skont il-mudell**.
+**Għaqqad il-kitbiet:** Jekk artist, album jew titlu jidher fil-kollezzjoni b'kitbiet differenti, bħal “AC-DC” u “ACDC”, il-buttuna **Kitbiet tal-isem** fuq il-lista turi n-numru ta' suġġerimenti. Hemm tara l-kitbiet bil-qoxra u n-numru ta' albums. Klikk waħda tistabbilixxi dik it-tajba, jew tikteb oħra, pereżempju “AC/DC”. F'każ ta' dubju jgħodd dak li hemm fuq il-qoxra. **Fittex fuq l-internet** jistaqsi lil MusicBrainz u Wikidata. Imbagħad il-programm jgħaqqad l-albums kollha fl-isfond, u l-kitba tgħodd ukoll għal CDs ġodda u mużika meħuda. Taħt **Stabbiliti** tibdilha jew tħassarha u treġġa' lura l-bidliet. Kemm-il darba l-programm ifittex differenzi ġodda tissettjah taħt Issettjar, Dejta, f'**Iċċekkja l-kitbiet**, anke “Qatt”. Waħdu jibdel biss dak li stabbilixxejt int. Il-fajls u l-fowlders iżommu isimhom, sakemm ma timmarkax **Semmi mill-ġdid il-fajls u l-fowlders skont il-mudell**. Jiġu ċċekkjati wkoll żbalji tat-tajpjar bħal “Alanis Morrisette” u l-kompożitur. Fit-tieqa ewlenija u waqt l-editjar, il-programm diġà jistaqsi taħt il-qasam tal-artist, pereżempju: Ridt tgħid “Alanis Morissette”? Għal dan jibgħat l-isem lil MusicBrainz, jekk ikun mixgħul. Ma jinbidel xejn jekk ma tikklikkjax int. Jekk tibdel l-artist tal-album, it-traċċi bl-istess isem jinbidlu miegħu.
 
 **Fowlder:** Mal-album magħżul jidher il-fowlder fejn jinsabu l-fajls. Klikk tiftħu.
 
@@ -360,7 +360,7 @@ Għadu ħadd ma pprova dan bi screen reader. Jekk tuża wieħed, nieħdu pjaċir
 
 ## Jekk xi ħaġa ma taħdimx
 
-Tista' tagħżel il-messaġġi bil-maws u tikkopjahom b'Ctrl+C, u r-ringieli fil-listi anke bi klikk tal-lemin. **Ikkopja d-dettalji** fit-tieqa prinċipali jpoġġi fil-clipboard dak kollu dwar is-CD li hemm fid-drajv.
+Tista' tagħżel it-testi bil-maws u tikkopjahom b'Ctrl+C. Fil-listi, fuq il-buttuni u t-tikketti uża l-buttuna tal-lemin. **Ikkopja d-dettalji** fit-tieqa prinċipali jpoġġi fil-clipboard dak kollu dwar is-CD li hemm fid-drajv.
 
 - It-tieqa tibqa' vojta jew il-programm ma jinfetaħx: ibgħat `start.log`, `fehler.log` u, jekk jeżisti, `haenger.dmp` minn `%APPDATA%\PhonoCrate`. Il-fajls jibqgħu fuq il-PC tiegħek sakemm tibgħathom int.
 - CD ma jintgħarafx: ikklikkja **Aqra s-CD** u ara l-qasam “Drajv” taħt Issettjar, Drajv.

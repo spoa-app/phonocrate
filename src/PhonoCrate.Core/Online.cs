@@ -16,7 +16,7 @@ public sealed record CoverHit(string Kind, string Id, string Text, byte[] Previe
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.45.0";
+    public static readonly string Version = "0.46.0";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
     private static DateTime _musicBrainzPause = DateTime.MinValue;
@@ -169,6 +169,33 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
             Take("Wikidata", answers);
         }, problems, ct);
         return result;
+    }
+
+    /// <summary>Prüft bei MusicBrainz, ob ein Künstler anders geschrieben wird. Die Suche findet auch Tippfehler.</summary>
+    /// <returns>Ob es eine Antwort gab, und die andere Schreibweise. Ohne sie stimmt der Name oder ist dort unbekannt.</returns>
+    public async Task<(bool Known, string? Name)> CheckArtistAsync(string artist, CancellationToken ct = default)
+    {
+        var s = settings();
+        var words = artist.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(Escape).Where(w => w != "").ToList();
+        if (!s.UseMusicBrainz || words.Count == 0) return (false, null);
+        (bool, string?) result = (false, null);
+        await Try("MusicBrainz", async () =>
+        {
+            // Kurze Wörter mit Ungenauigkeit träfen zu viel.
+            var query = string.Join(" AND ", words.Select(w => w.Length < 4 ? w : w + "~"));
+            if (await MusicBrainzCallAsync(s, $"{s.MusicBrainzServer.TrimEnd('/')}/ws/2/artist?query={Uri.EscapeDataString(query)}&limit=25&fmt=json", ct) is not { } json) return;
+            using var doc = JsonDocument.Parse(json);
+            result = ParseArtists([.. Items(doc.RootElement, "artists").Select(a => Str(a, "name"))], artist);
+        }, [], ct);
+        return result;
+    }
+
+    public static (bool Known, string? Name) ParseArtists(IReadOnlyList<string> found, string artist)
+    {
+        static string Plain(string name) => SpellingProposal.Plain(name.Trim());
+        if (found.Any(n => Plain(n) == Plain(artist))) return (true, null);
+        // Zuerst dieselben Buchstaben, dann ein Tippfehler. Die Liste beginnt mit dem besten Treffer.
+        return found.FirstOrDefault(n => Spellings.Key(n) == Spellings.Key(artist)) is { } same ? (true, same) : (found.Count > 0, found.FirstOrDefault(n => Spellings.Near(n, artist)));
     }
 
     private const string Wikidata = "https://www.wikidata.org";

@@ -43,6 +43,9 @@ public partial class MainWindow : Window
         _model.DriveInUse = () => _dvd.Laeuft;
         _dvd.DvdErkannt += () => { Tabs.SelectedItem = DvdTab; ComeBack(); };
         _model.DiscFound += ComeBack;
+        void AskArtist() => Hint.Ask(_model, _model is { HasView: true, IsLocked: false, BatchMode: false } ? _model.Artist : "", _model.ArtistIsSure);
+        Hint.Take = name => _model.Artist = name;
+        _model.PropertyChanged += (_, e) => { if (e.PropertyName is nameof(MainModel.Artist) or nameof(MainModel.HasView) or nameof(MainModel.IsLocked)) AskArtist(); };
         _model.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainModel.BackupNeedsLook) && _model.BackupNeedsLook) ComeBack(); };
         DvdView.DataContext = _dvd;
         _dvd.Starten();
