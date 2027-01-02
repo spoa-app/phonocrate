@@ -1,4 +1,4 @@
-# PhonoCrate 0.39.0
+# PhonoCrate 0.40.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -57,7 +57,9 @@ Si le programme ne peut pas écrire, par exemple parce que le disque est plein, 
 
 ## Collection
 
-Les albums sont à gauche, l'album choisi avec sa pochette et ses titres est à droite, ou en dessous dans une fenêtre étroite. Si plusieurs albums sont sélectionnés, les titres de tous ces albums s'affichent à droite, les uns sous les autres. Les boutons du bas valent pour les albums sélectionnés ou, si tu sélectionnes des titres à droite, seulement pour ceux-ci. Tout ce qui concerne la collection entière se trouve sous **Autres actions** : Importer l'ancienne musique, Transférer vers le lecteur, Comparer les doublons, Compléter les pochettes, Exporter la liste. Au-dessus de la liste, tu choisis l'ordre : **Par artiste**, **Par titre d'album** ou **Par année**.
+Les artistes sont à gauche, leurs albums à côté ; l'album choisi avec sa pochette et ses titres est à droite, ou en dessous dans une fenêtre étroite. Si plusieurs albums sont sélectionnés, les titres de tous ces albums s'affichent à droite, les uns sous les autres. Les boutons du bas valent pour les albums sélectionnés ou, si tu sélectionnes des titres à droite, seulement pour ceux-ci. Tout ce qui concerne la collection entière se trouve sous **Autres actions** : Importer l'ancienne musique, Transférer vers le lecteur, Comparer les doublons, Compléter les pochettes, Exporter la liste. Au-dessus de la liste, tu choisis l'ordre : **Par artiste**, **Par titre d'album** ou **Par année**.
+
+Clique sur un artiste à gauche pour ne voir que ses albums, ou sur **Tous les artistes** pour tout revoir. Au-dessus de la liste, tu peux passer aux **Compositeurs**, par exemple pour le classique. Le programme le retient pour chaque catégorie. Les albums sans cette indication se trouvent sous **Sans compositeur** ; ajoute-la avec **Modifier**, même pour plusieurs albums à la fois. Pour ne voir que les albums, choisis en haut à droite **Albums** au lieu de **Artistes et albums**. La collection s'ouvrira de la même façon la prochaine fois.
 
 La collection est une fenêtre à part, avec sa propre place dans la barre des tâches. Si tu fermes la fenêtre principale, la collection reste ouverte et la musique continue. **Afficher la fenêtre principale**, parmi les autres actions, la fait revenir, tout comme l'insertion d'un CD ou d'un DVD. Le programme se termine quand les deux fenêtres sont fermées. Tu changes cela dans les réglages, premier onglet, avec **Collection dans sa propre fenêtre**. Avec **Ouvrir la collection au démarrage**, elle est là tout de suite.
 

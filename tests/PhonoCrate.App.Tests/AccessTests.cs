@@ -238,7 +238,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             var single = new CollectionWindow(model);
             single.Show();
             single.Activate();
-            single.GetVisualDescendants().OfType<ComboBox>().First(c => c.SelectedItem is string s && s == Texts.T("Alben")).SelectedIndex = 1;
+            single.GetVisualDescendants().OfType<ComboBox>().First(c => c.ItemCount == 3 && c.Items[2] is string s && s == Texts.T("Einzelne Titel")).SelectedIndex = 2;
             await Check("Sammlung, einzelne Titel", single);
             single.Close();
             await Open("Auswahl wird geöffnet", DvdSicherung.Oberflaeche.Auswahl.Hinweis(new()));
@@ -359,7 +359,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         var collection = new CollectionWindow(model);
         collection.Show();
         collection.Activate();
-        Field<ComboBox>(collection, "_view").SelectedIndex = 1;
+        Field<ComboBox>(collection, "_view").SelectedIndex = 2;
         var titles = Field<ListBox>(collection, "_list");
         titles.SelectedIndex = 1;
         Click(Field<Button>(collection, "_play"));
@@ -558,7 +558,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             queue.CaptureRenderedFrame()!.Save(Path.Combine(folder, "warteschlange.png"));
             queue.Close();
         }
-        Field<ComboBox>(window, "_view").SelectedIndex = 1;
+        Field<ComboBox>(window, "_view").SelectedIndex = 2;
         for (var i = 0; i < 100 && Badges(window).Count < 4; i++) await Task.Delay(50);
         Assert.Equal(4, Badges(window).Count);
         if (Environment.GetEnvironmentVariable("PHONOCRATE_BILDER") is { } place) { AvaloniaHeadlessPlatform.ForceRenderTimerTick(); window.CaptureRenderedFrame()!.Save(Path.Combine(place, "einzeln.png")); }

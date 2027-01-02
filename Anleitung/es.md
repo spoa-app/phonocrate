@@ -1,4 +1,4 @@
-# PhonoCrate 0.39.0
+# PhonoCrate 0.40.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -57,7 +57,9 @@ Si el programa no puede escribir, por ejemplo porque el disco está lleno, el CD
 
 ## Colección
 
-Los álbumes están a la izquierda; el álbum elegido, con su carátula y sus pistas, a la derecha, o debajo en ventanas estrechas. Si hay varios álbumes marcados, a la derecha aparecen las pistas de todos ellos, un álbum debajo de otro. Los botones de abajo valen para los álbumes marcados o, si marcas pistas a la derecha, solo para ellas. Todo lo que afecta a la colección entera está en **Más acciones**: Importar música antigua, Transferir al reproductor, Comparar duplicados, Completar carátulas, Exportar lista. Encima de la lista eliges el orden: **Por artista**, **Por título del álbum** o **Por año**.
+Los artistas están a la izquierda, con sus álbumes al lado; el álbum elegido, con su carátula y sus pistas, a la derecha, o debajo en ventanas estrechas. Si hay varios álbumes marcados, a la derecha aparecen las pistas de todos ellos, un álbum debajo de otro. Los botones de abajo valen para los álbumes marcados o, si marcas pistas a la derecha, solo para ellas. Todo lo que afecta a la colección entera está en **Más acciones**: Importar música antigua, Transferir al reproductor, Comparar duplicados, Completar carátulas, Exportar lista. Encima de la lista eliges el orden: **Por artista**, **Por título del álbum** o **Por año**.
+
+Haz clic en un artista a la izquierda para ver solo sus álbumes, o en **Todos los artistas** para volver a verlos todos. Encima de la lista puedes cambiar a **Compositores**, por ejemplo para la música clásica. El programa lo recuerda para cada categoría. Los álbumes sin ese dato están en **Sin compositor**; indícalo ahí con **Editar**, también para varios álbumes a la vez. Si solo quieres ver los álbumes, elige arriba a la derecha **Álbumes** en lugar de **Artistas y álbumes**. La colección se abrirá así la próxima vez.
 
 La colección es una ventana propia con su sitio en la barra de tareas. Si cierras la ventana principal, la colección sigue abierta y la música continúa. **Mostrar la ventana principal**, entre las demás acciones, la recupera, y también al insertar un CD o DVD. El programa termina cuando las dos ventanas están cerradas. Lo cambias en los ajustes, en la primera pestaña, con **Colección en su propia ventana**. Con **Abrir la colección al iniciar** aparece enseguida.
 

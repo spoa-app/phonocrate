@@ -1,5 +1,11 @@
 # Änderungen an PhonoCrate
 
+## 0.40.0 (02.01.2027)
+
+- Neu: Die Sammlung geht mit den Interpreten links auf, daneben stehen die Alben des gewählten. Die Suche und die Bereiche grenzen beide Listen ein.
+- Neu: Links lässt sich auf Komponisten umschalten, zum Beispiel für Klassik. Das Programm merkt es sich für jeden Bereich. „Ohne Komponist“ zeigt die Alben, bei denen er noch fehlt.
+- Die bisherige Ansicht gibt es weiter: oben rechts „Alben“ wählen, dann geht die Sammlung auch beim nächsten Mal so auf.
+
 ## 0.39.0 (01.01.2027)
 
 - Neu: Die zuletzt gelesene CD lässt sich nach dem Auswerfen gleich bearbeiten. Künstler, Album, CD-Nummer und Titel ändern oder im Internet suchen, dann „Tags schreiben“: Tags, Dateinamen und Ordner der gespeicherten Dateien ziehen mit. Legst du vorher schon die nächste CD ein, wartet sie, bis gespeichert ist.

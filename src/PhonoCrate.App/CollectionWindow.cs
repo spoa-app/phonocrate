@@ -15,7 +15,14 @@ public sealed class CollectionWindow : Window
 {
     private readonly MainModel _model;
     private readonly TextBox _search = new() { PlaceholderText = T("Suchen, auch Wortteile: Titel, Künstler, Album, Genre, Jahr") };
-    private readonly ComboBox _view = new() { ItemsSource = new[] { T("Alben"), T("Einzelne Titel") }, SelectedIndex = 0, MinWidth = 140 };
+    private readonly ComboBox _view = new() { ItemsSource = new[] { T("Interpreten und Alben"), T("Alben"), T("Einzelne Titel") }, MinWidth = 140 };
+    private const int TrackView = 2;
+    /// <summary>Alben in der Mitte, mit oder ohne die Interpreten links davon.</summary>
+    private bool ShowsAlbums => _view.SelectedIndex != TrackView;
+    private bool ShowsPeople => _view.SelectedIndex == 0;
+    private readonly ComboBox _role = new() { ItemsSource = new[] { T("Interpreten"), T("Komponisten") }, HorizontalAlignment = HorizontalAlignment.Stretch };
+    private readonly ListBox _people = new() { IsTextSearchEnabled = true };
+    private readonly DockPanel _left;
     private readonly ComboBox _kind = new();
     private Area[] _areas = [];
     private readonly ComboBox _order = new() { ItemsSource = new[] { T("Nach Interpret"), T("Nach Albumtitel"), T("Nach Jahr") } };
@@ -90,6 +97,12 @@ public sealed class CollectionWindow : Window
         public Entry(CollectionItem item, TrackHit? track) : this(item, track, [item]) { }
     }
 
+    /// <summary>Eine Zeile links. Ohne Namen stehen dahinter die Alben, bei denen er fehlt, und ohne Schlüssel alle.</summary>
+    private sealed record Person(string? Key, string Name, int Albums)
+    {
+        public override string ToString() => $"{Name}: {Albums}";
+    }
+
     /// <summary>Zu diesem Fenster gehören die Fenster, die von hier aus aufgehen.</summary>
     public Window Home => Owner as Window ?? this;
 
@@ -125,8 +138,47 @@ public sealed class CollectionWindow : Window
         _search.TextChanged += (_, _) => Fill();
         _from.TextChanged += (_, _) => Fill();
         _to.TextChanged += (_, _) => Fill();
-        _view.SelectionChanged += (_, _) => Fill();
-        _kind.SelectionChanged += (_, _) => Fill();
+        _view.SelectedIndex = (int)_model.Settings.CollectionView;
+        _view.SelectionChanged += (_, _) =>
+        {
+            // Einzelne Titel sucht man zwischendurch, das nächste Mal geht wieder die gewohnte Ansicht auf.
+            var problem = ShowsAlbums ? _model.Change(s => s.CollectionView = (CollectionView)Math.Max(0, _view.SelectedIndex)) : "";
+            Fill();
+            if (problem != "") _summary.Text = problem;
+        };
+        _kind.SelectionChanged += (_, _) => { ShowRole(); Fill(); };
+        _role.SelectionChanged += (_, _) =>
+        {
+            if (_filling) return;
+            var (id, composers) = (AreaId, _role.SelectedIndex == 1);
+            var problem = _model.Change(s => { s.ComposerAreas.RemoveAll(a => a == id); if (composers) s.ComposerAreas.Add(id); });
+            Fill();
+            if (problem != "") _summary.Text = problem;
+        };
+        _people.ItemTemplate = new FuncDataTemplate<Person>((p, _) =>
+        {
+            if (p == null) return null;
+            var name = new TextBlock { Text = p.Name, TextTrimming = TextTrimming.CharacterEllipsis, FontWeight = string.IsNullOrEmpty(p.Key) ? FontWeight.SemiBold : FontWeight.Normal };
+            var albums = new TextBlock { Text = p.Albums.ToString(), Classes = { "hint" }, TextWrapping = TextWrapping.NoWrap, VerticalAlignment = VerticalAlignment.Center };
+            Grid.SetColumn(albums, 1);
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { name, albums } };
+            ToolTip.SetTip(row, p.Name);
+            return row;
+        });
+        _people.SelectionChanged += (_, _) =>
+        {
+            if (_filling) return;
+            Fill();
+            // Erst wenn die neuen Zeilen stehen, sonst bleibt die oberste angeschnitten.
+            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            {
+                if (_list.SelectedIndex > 0) _list.ScrollIntoView(_list.SelectedIndex);
+                else if (_list.Scroll is { } scroll) scroll.Offset = default;
+            }, Avalonia.Threading.DispatcherPriority.Background);
+        };
+        DockPanel.SetDock(_role, Dock.Top);
+        _role.Margin = new Thickness(0, 0, 0, 8);
+        _left = new DockPanel { Children = { _role, _people } };
         _order.SelectedIndex = (int)_model.Settings.AlbumOrder;
         _order.SelectionChanged += (_, _) =>
         {
@@ -147,7 +199,7 @@ public sealed class CollectionWindow : Window
         _list.KeyDown += (_, e) => { if (e.Key != Avalonia.Input.Key.Tab) _album.Tracks.UnselectAll(); };
         _album.Unselect += () => { if (_list.SelectedIndex is >= 0 and var first) { _list.Choose([_list.Items[first]!]); _list.ScrollIntoView(first); } };
         _album.Tracks.SelectionChanged += (_, _) => UpdateButtons();
-        _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : item.Track is { } t ? new TrackLine(TrackRow(item.Item, t), _model.PlayItems(item.Item, t.Number).FirstOrDefault()?.Path, _places) : new AlbumLine(item.Discs, _pictures, AlbumRow(item.Discs, _model.Settings.AlbumOrder), _running));
+        _list.ItemTemplate = new FuncDataTemplate<Entry>((item, _) => item == null ? null : item.Track is { } t ? new TrackLine(TrackRow(item.Item, t), _model.PlayItems(item.Item, t.Number).FirstOrDefault()?.Path, _places) : new AlbumLine(item.Discs, _pictures, AlbumRow(item.Discs, _model.Settings.AlbumOrder, ChosenPerson is { Length: > 0 } ? _role.SelectedIndex == 1 ? Head.Composer : Head.Artist : Head.None), _running));
         CopyText.Enable(_list, o => o is Entry e ? Text(e) : "");
         CopyText.Enable(_album.Tracks, o => o is AlbumTrack t ? Text(ToEntry(t)) : "");
         static string Text(Entry e) => e is { Item: var i, Track: var t }
@@ -232,7 +284,7 @@ public sealed class CollectionWindow : Window
         var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _play, _queue, _enlist, _edit, _retag, _mp3, _device, _folder } };
         Grid.SetColumn(_all, 1);
         var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 8, 0, 0), Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _summary, _all } }, buttons } };
-        _split = new Grid { Children = { _list, _album } };
+        _split = new Grid { Children = { _left, _list, _album } };
         _split.SizeChanged += (_, _) => Arrange();
         Zugang.Benenne(_search, _search.PlaceholderText);
         Zugang.Benenne(_kind, T("Bereich"));
@@ -242,8 +294,10 @@ public sealed class CollectionWindow : Window
         Zugang.Benenne(_to, T("Jahr bis"));
         Zugang.Benenne(_checkBox, T("Anzeigen"));
         Zugang.Benenne(_list, T("Sammlung"));
+        Zugang.Benenne(_role, T("Interpreten oder Komponisten"));
+        Zugang.Benenne(_people, T("Interpreten oder Komponisten"));
         Zugang.Meldung(_summary);
-        Zugang.Reihenfolge(_list, _album);
+        Zugang.Reihenfolge(_left, _list, _album);
         Zugang.Reihenfolge(top, _split, bottom);
         DockPanel.SetDock(top, Dock.Top);
         DockPanel.SetDock(bottom, Dock.Bottom);
@@ -276,19 +330,67 @@ public sealed class CollectionWindow : Window
         Fill();
     }
 
-    /// <summary>Nebeneinander, solange genug Platz ist, sonst stehen die Titel unter den Alben.</summary>
+    private bool _composers;
+    private string _layout = "";
+    /// <summary>Nebeneinander, solange genug Platz ist, sonst stehen die Titel unter den Alben. Die Interpreten bleiben immer links.</summary>
     private void Arrange()
     {
-        var below = _split.Bounds.Width < 780;
-        _album.IsVisible = _order.IsVisible = _view.SelectedIndex == 0;
-        var columns = !_album.IsVisible || below ? "*" : "5*,6*";
-        var rows = _album.IsVisible && below ? "*,*" : "*";
-        if (_split.ColumnDefinitions.Count != columns.Split(',').Length || _split.RowDefinitions.Count != rows.Split(',').Length)
+        const int width = 230;
+        var first = ShowsPeople ? 1 : 0;
+        var below = _split.Bounds.Width - first * (width + 12) < 780;
+        _left.IsVisible = ShowsPeople;
+        _album.IsVisible = _order.IsVisible = ShowsAlbums;
+        var columns = (first == 1 ? width + "," : "") + (!ShowsAlbums || below ? "*" : "5*,6*");
+        var rows = ShowsAlbums && below ? "*,*" : "*";
+        if (_layout != columns + rows)
+        {
+            _layout = columns + rows;
             (_split.ColumnDefinitions, _split.RowDefinitions) = (new ColumnDefinitions(columns), new RowDefinitions(rows));
-        (_split.ColumnSpacing, _split.RowSpacing) = (below ? 0 : 12, below ? 8 : 0);
-        Grid.SetColumn(_album, _album.IsVisible && !below ? 1 : 0);
-        Grid.SetRow(_album, _album.IsVisible && below ? 1 : 0);
+        }
+        (_split.ColumnSpacing, _split.RowSpacing) = (12, below ? 8 : 0);
+        Grid.SetRowSpan(_left, ShowsAlbums && below ? 2 : 1);
+        Grid.SetColumn(_list, first);
+        Grid.SetColumn(_album, ShowsAlbums && !below ? first + 1 : first);
+        Grid.SetRow(_album, ShowsAlbums && below ? 1 : 0);
         _album.Small = below;
+    }
+
+    /// <summary>Leer für alle Bereiche.</summary>
+    private string AreaId => _kind.SelectedIndex > 0 ? _areas[_kind.SelectedIndex - 1].Id : "";
+
+    /// <summary>Ob links Interpreten oder Komponisten stehen, merkt sich das Programm für jeden Bereich.</summary>
+    private void ShowRole()
+    {
+        var before = _filling;
+        _filling = true;
+        _role.SelectedIndex = _model.Settings.ComposerAreas.Contains(AreaId) ? 1 : 0;
+        _filling = before;
+    }
+
+    /// <summary>Null, wenn alle Alben zu sehen sind. Leer bei Alben ohne Komponist.</summary>
+    private string? ChosenPerson => ShowsPeople ? (_people.SelectedItem as Person)?.Key : null;
+    private string PersonOf(CollectionItem i) => ((_role.SelectedIndex == 1 ? i.Album.Composer : i.Album.Artist) ?? "").Trim();
+
+    /// <summary>Füllt die Liste links und lässt von den Alben nur die des gewählten Eintrags übrig.</summary>
+    private List<CollectionItem> OfPerson(List<CollectionItem> found, HashSet<string> selected)
+    {
+        var names = StringComparer.CurrentCultureIgnoreCase;
+        var composers = _role.SelectedIndex == 1;
+        var groups = found.GroupBy(PersonOf, names)
+            // Kommt ein Name mal groß und mal klein geschrieben vor, zählt die häufigere Schreibweise.
+            .ToDictionary(g => g.GroupBy(PersonOf).OrderByDescending(n => n.Count()).ThenByDescending(n => n.Key.Count(char.IsUpper)).First().Key, g => AlbumSets.Discs(g).Count, names);
+        var people = groups.OrderBy(g => g.Key == "").ThenBy(g => g.Key, names)
+            .Select(g => new Person(g.Key, g.Key != "" ? g.Key : composers ? T("Ohne Komponist") : T("Unbekannter Künstler"), g.Value)).ToList();
+        people.Insert(0, new(null, composers ? T("Alle Komponisten") : T("Alle Interpreten"), groups.Values.Sum()));
+        // Ein Interpret ist als Komponist meist nicht dabei, deshalb beginnt die andere Liste bei allen.
+        var wanted = composers == _composers ? ChosenPerson : null;
+        // Heißt der Gewählte nach dem Bearbeiten anders, geht es beim markierten Album weiter.
+        if (wanted != null && !groups.ContainsKey(wanted)) wanted = found.FirstOrDefault(i => selected.Contains(i.RecordPath)) is { } moved ? PersonOf(moved) : null;
+        _composers = composers;
+        var now = people.First(p => wanted == null ? p.Key == null : p.Key != null && names.Equals(p.Key, wanted));
+        if (_people.ItemsSource is not List<Person> old || !old.SequenceEqual(people)) _people.ItemsSource = people;
+        if (!now.Equals(_people.SelectedItem)) { _people.SelectedItem = now; _people.ScrollIntoView(now); }
+        return now.Key == null ? found : [.. found.Where(i => names.Equals(PersonOf(i), now.Key))];
     }
 
     private void ShowAreas()
@@ -299,6 +401,7 @@ public sealed class CollectionWindow : Window
         _album.Show([]);
         _kind.ItemsSource = _areas.Select(Areas.NameOf).Prepend(T("Alle Bereiche")).ToArray();
         _kind.SelectedIndex = chosen == null ? 0 : Array.IndexOf(_areas, chosen) + 1;
+        ShowRole();
         _filling = false;
         Fill();
     }
@@ -306,7 +409,7 @@ public sealed class CollectionWindow : Window
     /// <summary>Zeigt das zuerst markierte Album, bei mehreren nur ihre Zahl.</summary>
     private void ShowAlbum()
     {
-        if (_view.SelectedIndex == 0) _album.Show([.. Rows().Select(e => e.Discs)]);
+        if (ShowsAlbums) _album.Show([.. Rows().Select(e => e.Discs)]);
         UpdateButtons();
     }
 
@@ -392,7 +495,7 @@ public sealed class CollectionWindow : Window
     {
         var chosen = Selection();
         var albums = chosen.Select(e => e.Item).Distinct().Count();
-        var one = albums == 1 || _view.SelectedIndex == 0 && _album.Selected.Count == 0 && Rows().Count == 1;
+        var one = albums == 1 || ShowsAlbums && _album.Selected.Count == 0 && Rows().Count == 1;
         _folder.IsEnabled = one;
         _mp3.IsEnabled = albums > 0 && _model.CanChange && _model.Collection is { Offline: false };
         _device.IsEnabled = _model.Collection is { Offline: false, Items.Count: > 0 };
@@ -404,7 +507,7 @@ public sealed class CollectionWindow : Window
     }
 
     /// <summary>Worauf sich die Knöpfe beziehen: die markierten Titel des gezeigten Albums, sonst die markierten Zeilen der Liste.</summary>
-    private List<Entry> Selection() => _album.Selected is { Count: > 0 } tracks && _view.SelectedIndex == 0 ? [.. tracks.Select(ToEntry)] : ListSelection();
+    private List<Entry> Selection() => _album.Selected is { Count: > 0 } tracks && ShowsAlbums ? [.. tracks.Select(ToEntry)] : ListSelection();
 
     /// <summary>Die markierten Zeilen, Alben aus mehreren CDs einzeln je CD.</summary>
     private List<Entry> ListSelection() => [.. Rows().SelectMany(e => e.Track != null ? [e] : e.Discs.Select(i => new Entry(i, null)))];
@@ -427,7 +530,7 @@ public sealed class CollectionWindow : Window
         // Ein einzelner Titel nimmt sein Album oder die übrige Liste mit, damit es danach weitergeht.
         if (Selection() is [{ Track: not null }])
         {
-            var all = _view.SelectedIndex == 0 ? [.. _album.All.Select(t => t.Play).OfType<PlayItem>()] : (_list.ItemsSource as IEnumerable<Entry> ?? []).SelectMany(e => _model.PlayItems(e.Item, e.Track?.Number)).ToList();
+            var all = ShowsAlbums ? [.. _album.All.Select(t => t.Play).OfType<PlayItem>()] : (_list.ItemsSource as IEnumerable<Entry> ?? []).SelectMany(e => _model.PlayItems(e.Item, e.Track?.Number)).ToList();
             _model.Player.Play(all, all.FirstOrDefault(i => i.Path == chosen[0].Path));
         }
         else _model.Player.Play(chosen);
@@ -484,7 +587,7 @@ public sealed class CollectionWindow : Window
         for (var n = 0; n < Checks.Length; n++) _checks[n].Count(items.Count(Checks[n].Applies));
         List<Entry> shown;
         string count;
-        if (_view.SelectedIndex == 1)
+        if (!ShowsAlbums)
         {
             const int limit = 1000;
             var byPath = chosen.ToDictionary(i => i.RecordPath, StringComparer.OrdinalIgnoreCase);
@@ -496,7 +599,8 @@ public sealed class CollectionWindow : Window
         else
         {
             var matches = query.IsEmpty ? null : collection.FindAlbums(query);
-            var found = chosen.Where(i => matches == null || matches.Contains(i.RecordPath));
+            var found = chosen.Where(i => matches == null || matches.Contains(i.RecordPath)).ToList();
+            if (ShowsPeople) found = OfPerson(found, [.. selected.Select(x => x.Item1)]);
             var names = StringComparer.CurrentCultureIgnoreCase;
             shown = [.. AlbumSets.Discs((_model.Settings.AlbumOrder switch
                 {
@@ -512,8 +616,9 @@ public sealed class CollectionWindow : Window
         _list.ItemsSource = shown;
         _list.Choose(shown.Where(e => e.Discs.Any(i => selected.Contains((i.RecordPath, e.Track?.Number)))));
         // Beim Öffnen und nach einer Suche ist gleich ein Album zu sehen.
-        if (_view.SelectedIndex == 0 && _list.Selection.Count == 0 && shown.Count > 0) _list.SelectedIndex = 0;
-        _summary.Text = collection.Items.Count == 0 ? T($"In der Sammlung ist noch keine CD: {_model.Settings.EffectiveCollectionFolder}") : count + (collection.Offline ? T(". Der Ordner der Sammlung ist nicht erreichbar, das ist der letzte bekannte Stand.") : "") + (check > 0 && shown.Count > 0 ? $". {Checks[check].Advice}" : "");
+        if (ShowsAlbums && _list.Selection.Count == 0 && shown.Count > 0) _list.SelectedIndex = 0;
+        _summary.Text = collection.Items.Count == 0 ? T($"In der Sammlung ist noch keine CD: {_model.Settings.EffectiveCollectionFolder}") : count + (collection.Offline ? T(". Der Ordner der Sammlung ist nicht erreichbar, das ist der letzte bekannte Stand.") : "") + (check > 0 && shown.Count > 0 ? $". {Checks[check].Advice}" : "")
+            + (ChosenPerson == "" && _role.SelectedIndex == 1 ? " " + T("Den Komponisten trägst du unter „Bearbeiten“ ein, auch für mehrere Alben auf einmal.") : "");
         _all.IsEnabled = shown.Count > 0;
     }
 
@@ -593,16 +698,20 @@ public sealed class CollectionWindow : Window
         return hints;
     }
 
+    /// <summary>Wer links gewählt ist und deshalb nicht in jeder Zeile stehen muss.</summary>
+    private enum Head { None, Artist, Composer }
+
     /// <summary>Kurz gehalten, alles Weitere steht beim gewählten Album.</summary>
-    private static StackPanel AlbumRow(IReadOnlyList<CollectionItem> discs, AlbumOrder order)
+    private static StackPanel AlbumRow(IReadOnlyList<CollectionItem> discs, AlbumOrder order, Head head)
     {
         var i = discs[0];
         var a = i.Album;
         var panel = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
         // Fett steht, wonach die Liste geordnet ist.
-        var byArtist = order == AlbumOrder.Artist && !a.IsUnknown;
+        var byArtist = order == AlbumOrder.Artist && !a.IsUnknown && head == Head.None;
         panel.Children.Add(new TextBlock { Text = byArtist ? a.Artist : a.Title, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
         var second = $"{(a.IsUnknown ? Facts(i) : byArtist ? a.Title : a.Artist)}{(a.Year != "" ? $", {a.Year}" : "")}{DiscText(discs)}";
+        if (head == Head.Artist && !a.IsUnknown && second.Length > a.Artist.Length + 2) second = second[(a.Artist.Length + 2)..];
         panel.Children.Add(new TextBlock { Text = second, Classes = { "hint" }, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis });
         if (Hints(discs) is { Count: > 0 } hints) panel.Children.Add(new TextBlock { Text = string.Join(". ", hints) + ".", Classes = { "hint" }, TextWrapping = TextWrapping.Wrap });
         ToolTip.SetTip(panel, QualityTip(discs));
