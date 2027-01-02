@@ -1,4 +1,4 @@
-# PhonoCrate 0.54.0
+# PhonoCrate 0.55.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -41,7 +41,7 @@ La demostración guarda archivos reales en la carpeta de los CD extraídos y usa
 - **Discogs como segunda fuente:** si MusicBrainz no encuentra nada seguro para un código de barras o un nombre, el programa pregunta a Discogs. Necesitas allí una cuenta gratuita y una clave propia: **Ajustes > Datos > Obtener clave**, haz clic en “Generate new token” en Discogs y pégala. No hace falta crear una aplicación. Sin clave o sin la casilla marcada, Discogs queda desactivado. De allí solo vienen datos del álbum, no carátulas. Un enlace sobre la lista de pistas indica cuándo los datos son de Discogs.
 - **No aparece en ningún sitio:** escribe los títulos a mano y haz clic en **Guardar**. Si MusicBrainz aún no conoce el CD, aparece **Añadir a MusicBrainz**: se abre el navegador con los datos rellenados, los revisas y los envías allí tú mediante una cuenta gratuita. Por favor, solo CD originales comprados, nada de grabados en casa ni copias, y solo datos de la carátula o del CD. Mira antes si el álbum ya está allí.
 - **Errores de lectura:** el CD se queda en la unidad, y la pista afectada queda marcada en la lista de pistas y en el registro. El álbum aparece después en la lista **Por completar**. Si la unidad se atasca cinco minutos en total en una pista, sigue con la siguiente. **Expulsar** también funciona durante la lectura y la cancela.
-- **Protección anticopia:** a partir del año 2000 hubo CD con un índice falso a propósito. El programa avisa y no los lee.
+- **Protección anticopia:** a partir del año 2000 hubo CD con un índice falso a propósito. El programa avisa y no los lee. Si un CD o DVD no se puede leer, se abre una ventana con el motivo y el botón **Expulsar**. No detiene nada ni quita el teclado a otros programas. Se desactiva en los ajustes, en la pestaña de la unidad.
 - **Pistas ocultas:** Algunos CD tienen antes de la primera canción música que ningún reproductor muestra. El programa la busca y la guarda como pista 0. No todas las unidades pueden leer esa parte. Si desmarcas la pista, después no cuenta como ausente.
 - **CD antiguos con preénfasis:** Algunos CD, sobre todo de los años ochenta, tienen agudos realzados que solo los reproductores de CD vuelven a bajar. El programa lo detecta y lo corrige al guardar. Antes se comparan los datos sin cambios.
 

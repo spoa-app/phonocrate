@@ -1,4 +1,4 @@
-# PhonoCrate 0.54.0
+# PhonoCrate 0.55.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -41,7 +41,7 @@ A demonstração guarda ficheiros reais na pasta dos CD extraídos e usa dados i
 - **Discogs como segunda fonte:** se o MusicBrainz não encontrar nada seguro para um código de barras ou um nome, o programa pergunta ao Discogs. Precisas lá de uma conta gratuita e de uma chave própria: **Definições > Dados dos títulos > Obter chave**, clica em “Generate new token” no Discogs e cola-a. Não precisas de criar uma aplicação. Sem chave ou sem a caixa marcada, o Discogs fica desligado. De lá vêm apenas dados do álbum, não capas. Uma ligação por cima da lista de faixas mostra quando os dados são do Discogs.
 - **Não se encontra em lado nenhum:** escreve os títulos à mão e clica em **Guardar**. Se o MusicBrainz ainda não conhecer o CD, aparece **Adicionar ao MusicBrainz**: o navegador abre-se com os dados preenchidos, tu verificas e envia-los lá com uma conta gratuita. Só CD originais comprados, nada de gravados em casa nem cópias, e só dados da capa ou do CD. Vê primeiro se o álbum já lá está.
 - **Erros de leitura:** o CD fica na unidade e a faixa afetada fica assinalada na lista de faixas e no registo. O álbum aparece depois na lista **Por completar**. Se a unidade encravar cinco minutos ao todo numa faixa, passa à seguinte. **Ejetar** também funciona durante a leitura e cancela-a.
-- **Proteção anticópia:** a partir do ano 2000 houve CD com um índice propositadamente errado. O programa avisa e não os lê.
+- **Proteção anticópia:** a partir do ano 2000 houve CD com um índice propositadamente errado. O programa avisa e não os lê. Se um CD ou DVD não for legível, abre-se uma janela com o motivo e o botão **Ejetar**. Não interrompe nada nem tira o teclado a outros programas. Desativa-se nas definições, no separador da unidade.
 - **Faixas escondidas:** Alguns CD têm, antes da primeira música, música que nenhum leitor mostra. O programa procura-a e guarda-a como faixa 0. Nem todas as unidades conseguem ler essa parte. Se desmarcares a faixa, depois não conta como em falta.
 - **CD antigos com pré-ênfase:** Alguns CD, sobretudo dos anos oitenta, têm agudos reforçados que só os leitores de CD voltam a baixar. O programa deteta isso e corrige ao guardar. A comparação é feita antes, com os dados inalterados.
 

@@ -86,6 +86,9 @@ public sealed class DvdModell : Beobachtbar
     public Func<bool> Pausiert { get; init; } = () => false;
     /// <summary>Eine DVD wurde eingelegt.</summary>
     public event Action? DvdErkannt;
+    /// <summary>Name des Laufwerks und warum sich die Disc nicht lesen oder sichern lässt. Null heißt: erkannt, alles in Ordnung.</summary>
+    public event Action<string, string?>? DiscGelesen;
+    public event Action<string>? DiscEntnommen;
     public string Zielordner => _einstellungen.ZielordnerPfad();
 
     public bool Laeuft
@@ -284,7 +287,7 @@ public sealed class DvdModell : Beobachtbar
                     continue;
                 }
                 waechter.Runde(_ende.Token);
-                if (_eingelegt != null && _eingelegt.MediumKennung() == null) { _eingelegt = null; war = ""; }
+                if (_eingelegt is { } weg && weg.MediumKennung() == null) { Zeige(() => DiscEntnommen?.Invoke(weg.Name)); _eingelegt = null; war = ""; }
                 if (_eingelegt == null)
                 {
                     var namen = string.Join(", ", _laufwerke(_einstellungen).Select(l => l.Name));
@@ -319,7 +322,7 @@ public sealed class DvdModell : Beobachtbar
         try { a = DiscAuskunft.Lesen(laufwerk); }
         catch (Exception e) when (e is SicherungsFehler or IOException or UnauthorizedAccessException)
         {
-            Zeige(() => { Ueberschrift = T("Disc nicht lesbar"); Untertitel = e.Message; });
+            Zeige(() => { Ueberschrift = T("Disc nicht lesbar"); Untertitel = e.Message; DiscGelesen?.Invoke(laufwerk.Name, e.Message); });
             return;
         }
         var dvd = a.Art == MedienArt.Dvd;
@@ -329,6 +332,8 @@ public sealed class DvdModell : Beobachtbar
 
     private void ZeigeDisc(ILaufwerk laufwerk, DiscAuskunft a)
     {
+        // Ob eine CD lesbar ist, weiß der Reiter „CD“.
+        if (a.Art is MedienArt.Dvd or MedienArt.BluRay) DiscGelesen?.Invoke(laufwerk.Name, a.Geschuetzt ? Kopierschutz.Meldung : null);
         if (a.Art != MedienArt.Dvd)
         {
             Ueberschrift = a.Art switch { MedienArt.Cd => T("Das ist eine CD"), MedienArt.BluRay => T("Das ist eine Blu-ray"), _ => T("Disc nicht erkannt") };

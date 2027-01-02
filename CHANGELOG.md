@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.55.0 (02.01.2027)
+
+- Neu: **Hinweisfenster**, wenn sich eine CD oder DVD nicht lesen lässt, etwa wegen Kopierschutz. Es nennt den Grund und hat einen Knopf zum Auswerfen. Es hält nichts an, erscheint je Disc nur einmal und lässt sich in den Einstellungen unter „Laufwerk“ abschalten.
+
 ## 0.54.0 (02.01.2027)
 
 - Neu: **Genres als Schildchen**, im Hauptfenster und unter „Bearbeiten“. Eintippen und Enter fügt hinzu, das ✕ entfernt, darunter stehen Vorschläge aus deiner Sammlung. Das erste ist das Hauptgenre. In der Sammlung zeigt ein Klick auf ein Genre alle Alben damit.

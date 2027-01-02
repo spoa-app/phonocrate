@@ -1395,5 +1395,6 @@
  "Sampler einheitlich nennen": "Un seul nom pour les compilations",
  "Künstlername für Sampler": "Nom d’artiste pour les compilations",
  "so in den Einstellungen": "comme dans les réglages",
- "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Si l’artiste d’un album est « Various », « VA », « Diverse » ou semblable, l’album reçoit le nom du champ à l’enregistrement. Les artistes de chaque titre restent. Tu trouves les albums déjà dans la collection sous « Orthographes »."
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Si l’artiste d’un album est « Various », « VA », « Diverse » ou semblable, l’album reçoit le nom du champ à l’enregistrement. Les artistes de chaque titre restent. Tu trouves les albums déjà dans la collection sous « Orthographes ».",
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Fenêtre d’avis si un disque est illisible"
 }

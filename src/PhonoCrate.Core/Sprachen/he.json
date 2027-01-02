@@ -1395,5 +1395,6 @@
  "Sampler einheitlich nennen": "שם אחיד לאלבומי אוסף",
  "Künstlername für Sampler": "שם האמן לאלבומי אוסף",
  "so in den Einstellungen": "כך בהגדרות",
- "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "אם האמן של אלבום הוא \"Various\",‏ \"VA\",‏ \"Diverse\" או דומה, האלבום מקבל בשמירה את השם שבשדה. האמנים של הרצועות הבודדות נשארים. אלבומים שכבר נמצאים באוסף מופיעים תחת \"צורות כתיב\"."
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "אם האמן של אלבום הוא \"Various\",‏ \"VA\",‏ \"Diverse\" או דומה, האלבום מקבל בשמירה את השם שבשדה. האמנים של הרצועות הבודדות נשארים. אלבומים שכבר נמצאים באוסף מופיעים תחת \"צורות כתיב\".",
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "חלון הודעה כשאי אפשר לקרוא תקליטור"
 }

@@ -1395,5 +1395,6 @@
  "Sampler einheitlich nennen": "컴필레이션 이름 통일",
  "Künstlername für Sampler": "컴필레이션의 아티스트 이름",
  "so in den Einstellungen": "설정에 있는 이름",
- "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "앨범 아티스트가 ‘Various’, ‘VA’, ‘Diverse’ 등이면 저장할 때 이 칸의 이름으로 바뀝니다. 각 곡의 아티스트는 그대로입니다. 이미 컬렉션에 있는 앨범은 ‘표기’에서 찾을 수 있습니다."
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "앨범 아티스트가 ‘Various’, ‘VA’, ‘Diverse’ 등이면 저장할 때 이 칸의 이름으로 바뀝니다. 각 곡의 아티스트는 그대로입니다. 이미 컬렉션에 있는 앨범은 ‘표기’에서 찾을 수 있습니다.",
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "디스크를 읽을 수 없으면 알림 창 표시"
 }

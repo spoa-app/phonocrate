@@ -645,6 +645,8 @@ public sealed class MainModel : Observable
         _watcher = new DiscWatcher(FindDrives, () => Settings.FindHiddenTrack);
         _watcher.Inserted += (d, t) => Dispatcher.UIThread.Post(() => OnInserted(d, t));
         _watcher.Removed += d => Dispatcher.UIThread.Post(() => OnRemoved(d));
+        _watcher.Unreadable += (d, m, sure) => Dispatcher.UIThread.Post(() => DiscProblem?.Invoke(d.Name, m, sure));
+        _watcher.Removed += d => Dispatcher.UIThread.Post(() => DiscGone?.Invoke(d.Name));
         _watcher.Ignored += (d, m) => Dispatcher.UIThread.Post(() =>
         {
             if (_toc != null) return;
@@ -1948,12 +1950,17 @@ public sealed class MainModel : Observable
 
     public void Cancel() => _ripping?.Cancel();
 
-    public async Task EjectAsync()
+    /// <summary>Eine Disc ließ sich nicht lesen: Laufwerk, Begründung und ob es bestimmt eine CD ist.</summary>
+    public event Action<string, string, bool>? DiscProblem;
+    public event Action<string>? DiscGone;
+
+    /// <param name="name">Buchstabe des Laufwerks, sonst das mit der gelesenen CD.</param>
+    public async Task EjectAsync(string? name = null)
     {
         if (!CanEject) return;
-        var drive = _drive ?? FindDrives().FirstOrDefault();
+        var drive = name != null ? FindDrives().FirstOrDefault(d => d.Name.TrimEnd(':') == name) : _drive ?? FindDrives().FirstOrDefault();
         if (drive == null) { Status = T("Kein CD-Laufwerk gefunden."); return; }
-        if (_reading)
+        if (_reading && (name == null || drive.Name == _drive?.Name))
         {
             Cancel();
             // Hängt das Laufwerk, gibt das Einlesen nach zehn Sekunden auf.

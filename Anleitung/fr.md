@@ -1,4 +1,4 @@
-# PhonoCrate 0.54.0
+# PhonoCrate 0.55.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -41,7 +41,7 @@ La démo enregistre de vrais fichiers dans le dossier des CD extraits et utilise
 - **Discogs comme seconde source :** si MusicBrainz ne trouve rien de sûr pour un code-barres ou un nom, le programme interroge Discogs. Il te faut un compte gratuit là-bas et ta propre clé : **Réglages > Données > Obtenir la clé**, clique sur “Generate new token” chez Discogs et colle-la. Pas besoin d'y créer une application. Sans clé ou si la case n’est pas cochée, Discogs reste désactivé. Seules les données d'album viennent de là, pas les pochettes. Un lien au-dessus de la liste des titres indique quand les données viennent de Discogs.
 - **Introuvable :** saisis les titres à la main et clique sur **Enregistrer**. Si MusicBrainz ne connaît pas encore le CD, **Ajouter à MusicBrainz** apparaît : le navigateur s'ouvre avec les informations remplies, tu les vérifies et tu les envoies là-bas toi-même avec un compte gratuit. Uniquement des CD originaux achetés, pas de CD gravés ni de copies, et seulement des informations de la pochette ou du CD. Regarde d'abord si l'album y est déjà.
 - **Erreurs de lecture :** le CD reste dans le lecteur, et le titre concerné est signalé dans la liste des titres et dans le journal. L'album apparaît ensuite dans la liste **À compléter**. Si le lecteur bloque cinq minutes au total sur un titre, il passe au suivant. **Éjecter** fonctionne aussi pendant la lecture et l'annule.
-- **Protection contre la copie :** à partir de l'an 2000, il y a eu des CD dont la table des matières est volontairement fausse. Le programme les signale et ne les lit pas.
+- **Protection contre la copie :** à partir de l'an 2000, il y a eu des CD dont la table des matières est volontairement fausse. Le programme les signale et ne les lit pas. Si un CD ou un DVD est illisible, une fenêtre s’ouvre avec la raison et le bouton **Éjecter**. Elle n’arrête rien et ne prend pas le clavier aux autres programmes. Tu la désactives dans les réglages, onglet du lecteur.
 - **Titres cachés :** certains CD ont, avant la première chanson, de la musique qu'aucun lecteur n'affiche. Le programme la cherche et l'enregistre comme titre 0. Tous les lecteurs ne savent pas lire cet endroit. Si tu décoches ce titre, il ne sera pas compté comme manquant.
 - **Vieux CD avec préaccentuation :** certains CD, surtout des années quatre-vingt, ont des aigus renforcés que seules les platines CD rabaissent. Le programme le détecte et le corrige à l'enregistrement. La comparaison se fait avant, avec les données inchangées.
 

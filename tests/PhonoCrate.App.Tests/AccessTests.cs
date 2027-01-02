@@ -349,6 +349,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Open("Vorschau der Schreibweisen", new EditWindow(model, [new(items[0], new TagEdit { Artist = "ACDC" }.Apply(items[0].Album, new Dictionary<int, (string, string)>()))], false));
             Directory.Delete(twin, true);
             await model.Collection.UpdateAsync([Path.Combine(twin, "cd-info.json")]);
+            await Open("Disc nicht lesbar", new DiscProblemWindow("G", PhonoCrate.Core.Toc.ContradictoryText, () => Task.CompletedTask));
             await Open("Rückfrage", new AskWindow(Texts.T("Quelle löschen?"), Texts.T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg."), Texts.T("Löschen"), Texts.T("Behalten")));
             await model.WithPlaylistsAsync(s =>
             {

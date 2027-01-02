@@ -1395,5 +1395,6 @@
  "Sampler einheitlich nennen": "Одна назва для збірок",
  "Künstlername für Sampler": "Ім’я виконавця для збірок",
  "so in den Einstellungen": "так у налаштуваннях",
- "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Якщо виконавець альбому — «Various», «VA», «Diverse» або подібне, під час збереження альбом отримує ім’я з поля. Виконавці окремих композицій лишаються. Альбоми, які вже є в колекції, ти знайдеш у «Написання»."
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Якщо виконавець альбому — «Various», «VA», «Diverse» або подібне, під час збереження альбом отримує ім’я з поля. Виконавці окремих композицій лишаються. Альбоми, які вже є в колекції, ти знайдеш у «Написання».",
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Вікно з повідомленням, якщо диск не читається"
 }

@@ -226,6 +226,8 @@ public class WatcherTests
         w.Inserted += (_, t) => log.Add($"ein {t.Tracks.Count}");
         w.Removed += _ => log.Add("aus");
         w.Ignored += (_, m) => log.Add(m);
+        // Eine Daten-CD ist nicht unlesbar.
+        w.Unreadable += (_, m, _) => log.Add("unlesbar");
         w.Check(); w.Check();
         drive.Eject(); w.Check(); w.Check();
         drive.Insert(new Toc([new TocTrack(1, 150, false)], 5000)); w.Check();
@@ -250,8 +252,11 @@ public class DifficultDiscTests : IDisposable
         var w = new DiscWatcher(() => [drive]);
         w.Inserted += (_, _) => inserted++;
         w.Ignored += (_, m) => told.Add(m);
+        var unreadable = new List<(string, bool)>();
+        w.Unreadable += (_, m, sure) => unreadable.Add((m, sure));
         w.Check(); w.Check();
         Assert.Equal((0, Toc.ContradictoryText), (inserted, Assert.Single(told)));
+        Assert.Equal((Toc.ContradictoryText, true), Assert.Single(unreadable));
         await Assert.ThrowsAsync<InvalidOperationException>(() => new Ripper(drive, toc, new Settings { TargetFolder = _dir }).RunAsync(AlbumInfo.Unknown(toc), [1], null));
         Assert.Equal(0, drive.Reads);
     }

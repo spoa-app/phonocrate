@@ -45,6 +45,11 @@ public partial class MainWindow : Window
         Hint.Take = name => _model.Artist = name;
         _model.PropertyChanged += (_, e) => { if (e.PropertyName is nameof(MainModel.Artist) or nameof(MainModel.HasView) or nameof(MainModel.IsLocked)) AskArtist(); };
         _model.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainModel.BackupNeedsLook) && _model.BackupNeedsLook) ComeBack(); };
+        _problems = new(() => _model.Settings.ShowDiscProblems, name => _model.EjectAsync(name), ShowDiscProblem);
+        _model.DiscProblem += (drive, text, sure) => _ = _problems.TellAsync(drive, text, sure);
+        _model.DiscGone += _problems.Forget;
+        _dvd.DiscEntnommen += _problems.Forget;
+        _dvd.DiscGelesen += (drive, problem) => { if (problem != null) _ = _problems.TellAsync(drive, problem, true); else _problems.Recognized(drive); };
         DvdView.DataContext = _dvd;
         _dvd.Starten();
         if (!Program.DemoMode || Program.ForceBackup) _model.StartAutoBackup();
@@ -179,6 +184,42 @@ public partial class MainWindow : Window
     }
 
     private async void Rip(object? s, RoutedEventArgs e) => await _model.RipAsync();
+    private readonly DiscProblems _problems;
+
+    /// <summary>Ist gerade ein anderes Programm vorn, erscheint der Hinweis, ohne dort die Tastatur wegzunehmen.</summary>
+    private void ShowDiscProblem(Window window)
+    {
+        var inFront = IsActive || OwnedWindows.Any(w => w.IsActive) || _collection is { IsActive: true };
+        // Wer gerade in einem anderen Fenster des Programms tippt, soll es auch weiter können.
+        window.ShowActivated = IsActive;
+        if (IsVisible && WindowState != WindowState.Minimized)
+        {
+            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            window.Show(this);
+        }
+        else
+        {
+            window.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            window.Show();
+        }
+        if (!inFront) Flash(window);
+        if (!_model.BatchMode) Sound(0x30);
+    }
+
+    /// <summary>Lässt das Fenster in der Taskleiste blinken, bis es nach vorn geholt wird.</summary>
+    private static void Flash(Window window)
+    {
+        if (!OperatingSystem.IsWindows() || window.TryGetPlatformHandle() is not { } handle) return;
+        var info = new FlashInfo { Size = (uint)System.Runtime.InteropServices.Marshal.SizeOf<FlashInfo>(), Window = handle.Handle, Flags = 3 | 12, Count = uint.MaxValue };
+        FlashWindowEx(ref info);
+    }
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct FlashInfo { public uint Size; public nint Window; public uint Flags; public uint Count; public uint Timeout; }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool FlashWindowEx(ref FlashInfo info);
+
     private void Sound(uint type)
     {
         if (_model.Settings.PlaySound && OperatingSystem.IsWindows()) MessageBeep(type);

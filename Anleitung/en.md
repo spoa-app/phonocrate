@@ -1,4 +1,4 @@
-# PhonoCrate 0.54.0
+# PhonoCrate 0.55.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -41,7 +41,7 @@ The demo saves real files in the folder for ripped CDs and uses invented track d
 - **Discogs as a second source:** If MusicBrainz finds nothing certain for a barcode or name, the program asks Discogs. You need a free account there and your own token: **Settings > Track data > Get token**, click “Generate new token” at Discogs and paste it in. You do not have to create an application there. Without a token or without the tick, Discogs stays off. Only album data comes from there, no covers. A link above the track list shows when the data is from Discogs.
 - **Not found anywhere:** Enter the titles by hand and click **Save**. If MusicBrainz does not know the CD yet, **Add to MusicBrainz** appears: your browser opens with the details filled in, you check them and submit them there yourself with a free account. Please only original CDs you bought, no home-burned ones, no copies, and only details from the cover or the CD. First check whether the album is already there.
 - **Read errors:** The CD stays in the drive, and the affected track is marked in the track list and in the log. The album then appears in the **To complete** list. If the drive is stuck on a track for five minutes in total, reading goes on with the next one. **Eject** also works while reading and cancels it.
-- **Copy protection:** From the year 2000 there were CDs with a deliberately wrong table of contents. The program reports them and does not read them.
+- **Copy protection:** From the year 2000 there were CDs with a deliberately wrong table of contents. The program reports them and does not read them. If a CD or DVD cannot be read, a separate window opens with the reason and the button **Eject**. It does not hold anything up and does not take the keyboard away from other programs. You can turn it off under Settings, Drive.
 - **Hidden tracks:** Some CDs have music before the first song that no player shows. The program looks for it and saves it as track 0. Not every drive can read this part. If you deselect the track, it does not count as missing later.
 - **Old CDs with pre-emphasis:** Some CDs, mostly from the eighties, have boosted treble that only CD players lower again. The program detects this and corrects it when saving. The comparison uses the unchanged data before that.
 

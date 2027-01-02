@@ -1395,5 +1395,6 @@
  "Sampler einheitlich nennen": "统一合辑名称",
  "Künstlername für Sampler": "合辑的艺术家名称",
  "so in den Einstellungen": "设置中的名称",
- "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "如果专辑的艺术家是“Various”“VA”“Diverse”或类似名称，保存时会改用此框中的名称。各曲目的艺术家保持不变。已在收藏中的专辑可在“写法”中找到。"
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "如果专辑的艺术家是“Various”“VA”“Diverse”或类似名称，保存时会改用此框中的名称。各曲目的艺术家保持不变。已在收藏中的专辑可在“写法”中找到。",
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "光盘无法读取时显示提示窗口"
 }

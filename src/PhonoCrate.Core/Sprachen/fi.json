@@ -1395,5 +1395,6 @@
  "Sampler einheitlich nennen": "Kokoelmalevyille yksi nimi",
  "Künstlername für Sampler": "Kokoelmalevyjen esittäjän nimi",
  "so in den Einstellungen": "näin asetuksissa",
- "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Jos albumin esittäjä on ”Various”, ”VA”, ”Diverse” tai vastaava, se saa tallennettaessa kentän nimen. Yksittäisten kappaleiden esittäjät säilyvät. Kokoelmassa jo olevat albumit löydät kohdasta ”Kirjoitusasut”."
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "Jos albumin esittäjä on ”Various”, ”VA”, ”Diverse” tai vastaava, se saa tallennettaessa kentän nimen. Yksittäisten kappaleiden esittäjät säilyvät. Kokoelmassa jo olevat albumit löydät kohdasta ”Kirjoitusasut”.",
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "Ilmoitusikkuna, kun levyä ei voi lukea"
 }

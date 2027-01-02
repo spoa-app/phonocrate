@@ -67,6 +67,8 @@ public sealed class Settings
     public bool CollectionApart { get; set; } = true;
     public bool CollectionAtStart { get; set; }
     /// <summary>Beim Einlegen zeigt das Hauptfenster den Reiter, der zur Disc passt.</summary>
+    /// <summary>Ein eigenes Fenster, wenn sich eine CD oder DVD nicht lesen lässt.</summary>
+    public bool ShowDiscProblems { get; set; } = true;
     public bool FollowDisc { get; set; } = true;
     /// <summary>PhonoCrate im Kontextmenü von Ordnern und Musikdateien.</summary>
     public bool ExplorerMenu { get; set; } = true;

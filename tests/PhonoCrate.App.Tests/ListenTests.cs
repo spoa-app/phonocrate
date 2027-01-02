@@ -204,6 +204,52 @@ public partial class AccessTests
         return true;
     }, CancellationToken.None);
 
+    /// <summary>Lässt sich eine Disc nicht lesen, sagt das je Disc genau ein Fenster, ohne etwas anzuhalten.</summary>
+    [Fact]
+    public async Task UnlesbareDiscBekommtEinFenster() => await _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "unlesbar"), PlaySound = false, WatchDrives = false, CheckForUpdates = false, CollectionAtStart = false });
+        main.Show();
+        var (model, dvd) = (Inside<MainModel>(main, "_model"), Inside<DvdSicherung.Oberflaeche.DvdModell>(main, "_dvd"));
+        Inside<DiscProblems>(main, "_problems").Patience = TimeSpan.FromMilliseconds(300);
+        List<DiscProblemWindow> Open() => [.. main.OwnedWindows.OfType<DiscProblemWindow>()];
+        void Cd(string text, bool sure) => Inside<Action<string, string, bool>>(model, "DiscProblem")("G:", text, sure);
+        void Gone() => Inside<Action<string>>(model, "DiscGone")("G:");
+        void Dvd(string? problem) => Inside<Action<string, string?>>(dvd, "DiscGelesen")("G:", problem);
+
+        Cd(PhonoCrate.Core.Toc.ContradictoryText, true);
+        var window = Assert.Single(Open());
+        Assert.StartsWith("Laufwerk G: Diese CD lässt sich nicht einlesen.", window.Text);
+        Assert.True(main.IsEnabled);
+        Shoot(window, "unlesbar");
+        // Dieselbe Disc meldet sich nicht noch einmal, auch nicht nach dem Schließen.
+        Dvd("auch nicht");
+        window.Close();
+        Cd("noch einmal", true);
+        Assert.Empty(Open());
+        // Nach dem Entnehmen zählt die nächste wieder.
+        Gone();
+        Dvd("Kopierschutz");
+        Assert.Single(Open());
+        Gone();
+        Assert.Empty(Open());
+        // Was der CD-Teil nicht kennt, kann eine DVD sein.
+        Cd("unbekannt", false);
+        Dvd(null);
+        Cd("zu spät", false);
+        await Task.Delay(500);
+        Assert.Empty(Open());
+        Gone();
+        Cd("unbekannt", false);
+        await Wait(() => Open().Count == 1);
+        Gone();
+        model.Change(s => s.ShowDiscProblems = false);
+        Cd("aus", true);
+        Assert.Empty(Open());
+        main.Close();
+        return true;
+    }, CancellationToken.None);
+
     /// <summary>Genres als Schildchen: eintippen, entfernen, Vorschläge, nach vorn stellen, und in der Sammlung danach filtern.</summary>
     [Fact]
     public Task GenresAlsSchildchen() => _stage.Session.Dispatch(async () =>

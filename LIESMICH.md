@@ -1,4 +1,4 @@
-# PhonoCrate 0.54.0
+# PhonoCrate 0.55.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -41,7 +41,7 @@ Die Demo speichert echte Dateien im Ordner für gerippte CDs und verwendet erfun
 - **Discogs als zweite Quelle:** Findet MusicBrainz zu Strichcode oder Namen nichts Sicheres, fragt das Programm Discogs. Dafür brauchst du dort ein kostenloses Konto und einen eigenen Schlüssel: **Einstellungen > Titeldaten > Schlüssel holen**, bei Discogs auf „Generate new token“ klicken und ihn einfügen. Eine Anwendung musst du dort nicht anlegen. Ohne Schlüssel oder ohne Häkchen bleibt Discogs aus. Von dort kommen nur Albumdaten, keine Cover. Ein Verweis über der Titelliste zeigt, wenn die Angaben von Discogs stammen.
 - **Nirgends zu finden:** Titel von Hand eintragen und **Speichern** klicken. Kennt MusicBrainz die CD noch nicht, erscheint **Bei MusicBrainz eintragen**: Der Browser öffnet sich mit den ausgefüllten Angaben, du prüfst sie und schickst sie dort mit einem kostenlosen Konto selbst ab. Bitte nur gekaufte Original-CDs, keine selbst gebrannten, keine Kopien, und nur Angaben von der Hülle oder der CD. Sieh vorher nach, ob es das Album dort schon gibt.
 - **Lesefehler:** Die CD bleibt im Laufwerk, und der betroffene Titel ist in der Titelliste und im Protokoll markiert. Das Album steht dann auf der Liste **Nacharbeiten**. Hängt das Laufwerk bei einem Titel insgesamt fünf Minuten, geht es mit dem nächsten weiter. **Auswerfen** geht auch während des Einlesens und bricht es ab.
-- **Kopierschutz:** Ab dem Jahr 2000 gab es CDs mit absichtlich falschem Inhaltsverzeichnis. Das Programm meldet sie und liest sie nicht.
+- **Kopierschutz:** Ab dem Jahr 2000 gab es CDs mit absichtlich falschem Inhaltsverzeichnis. Das Programm meldet sie und liest sie nicht. Lässt sich eine CD oder DVD nicht lesen, öffnet sich dafür ein eigenes Fenster mit dem Grund und dem Knopf **Auswerfen**. Es hält nichts an und nimmt anderen Programmen nicht die Tastatur weg. Abschalten geht unter Einstellungen, Laufwerk.
 - **Versteckte Titel:** Manche CDs haben vor dem ersten Lied noch Musik, die kein Player anzeigt. Das Programm sucht danach und speichert sie als Titel 0. Nicht jedes Laufwerk kann diese Stelle lesen. Wählst du den Titel ab, fehlt er später nicht.
 - **Alte CDs mit Pre-Emphasis:** Einige CDs, vor allem aus den achtziger Jahren, haben angehobene Höhen, die nur CD-Player wieder absenken. Das Programm erkennt das und korrigiert es beim Speichern. Verglichen wird vorher mit den unveränderten Daten.
 

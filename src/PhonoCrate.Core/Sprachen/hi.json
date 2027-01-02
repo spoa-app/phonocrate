@@ -1395,5 +1395,6 @@
  "Sampler einheitlich nennen": "संकलनों के लिए एक ही नाम",
  "Künstlername für Sampler": "संकलनों के लिए कलाकार का नाम",
  "so in den Einstellungen": "सेटिंग में ऐसा है",
- "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "यदि एल्बम का कलाकार “Various”, “VA”, “Diverse” या ऐसा कुछ है, तो सहेजते समय उसे इस फ़ील्ड का नाम मिलता है। अलग-अलग गीतों के कलाकार वही रहते हैं। संग्रह में पहले से मौजूद एल्बम आपको “वर्तनियाँ” में मिलेंगे।"
+ "Steht bei einem Album „Various“, „VA“, „Diverse“ oder Ähnliches als Künstler, bekommt es beim Speichern den Namen aus dem Feld. Die Künstler der einzelnen Titel bleiben. Alben, die schon in der Sammlung sind, findest du unter „Schreibweisen“.": "यदि एल्बम का कलाकार “Various”, “VA”, “Diverse” या ऐसा कुछ है, तो सहेजते समय उसे इस फ़ील्ड का नाम मिलता है। अलग-अलग गीतों के कलाकार वही रहते हैं। संग्रह में पहले से मौजूद एल्बम आपको “वर्तनियाँ” में मिलेंगे।",
+ "Hinweisfenster, wenn eine Disc nicht lesbar ist": "डिस्क न पढ़ी जा सके तो सूचना विंडो दिखाएँ"
 }
