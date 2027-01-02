@@ -286,7 +286,9 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Check("Cover suchen", covers);
             covers.Close();
             await Open("Cover suchen, Lied", new CoverWindow(model, items[0].Album, items[0].Album.Tracks[0]));
-            var picture = new PictureWindow("Die Demoband Testsignale", Demo.CoverImage);
+            var whole = OnlineData.ToCover(Demo.CoverImage(), "")!;
+            await Open("Cover zuschneiden", new CropWindow(whole, Pictures.Decode(whole.Data), new(10, 10, 100, 100), true));
+            var picture = new PictureWindow("Die Demoband Testsignale", Demo.CoverImage, _ => Task.CompletedTask);
             picture.Show();
             picture.Activate();
             await Task.Delay(300);
@@ -349,6 +351,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Open("Vorschau der Schreibweisen", new EditWindow(model, [new(items[0], new TagEdit { Artist = "ACDC" }.Apply(items[0].Album, new Dictionary<int, (string, string)>()))], false));
             Directory.Delete(twin, true);
             await model.Collection.UpdateAsync([Path.Combine(twin, "cd-info.json")]);
+            await Open("Disc nicht lesbar", new DiscProblemWindow("G", PhonoCrate.Core.Toc.ContradictoryText, () => Task.CompletedTask));
             await Open("Rückfrage", new AskWindow(Texts.T("Quelle löschen?"), Texts.T("Dieses Laufwerk hat keinen Papierkorb. Die Dateien sind danach endgültig weg."), Texts.T("Löschen"), Texts.T("Behalten")));
             await model.WithPlaylistsAsync(s =>
             {
@@ -1000,6 +1003,12 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         var web = new Web(picture);
         Assert.Equal(picture, (await CoverFile.FromDropAsync(Html("<img src=\"https://example.com/a.jpg?b=1&amp;c=2\">"), web))!.Data);
         Assert.Equal("https://example.com/a.jpg?b=1&c=2", web.Asked);
+        Assert.Equal(picture, (await CoverFile.FromDropAsync(Html("<img src=\"//example.com/b.webp\">"), web))!.Data);
+        Assert.Equal("https://example.com/b.webp", web.Asked);
+        var address = new DataTransfer();
+        address.Add(DataTransferItem.Create(DataFormat.CreateBytesPlatformFormat("UniformResourceLocatorW"), System.Text.Encoding.Unicode.GetBytes("https://example.com/c.jpg\0\0")));
+        Assert.Equal(picture, (await CoverFile.FromDropAsync(address, web))!.Data);
+        Assert.Equal("https://example.com/c.jpg", web.Asked);
         Assert.Null(await CoverFile.FromDropAsync(Html("<img src=\"file:///C:/geheim.jpg\">")));
         Assert.Null(await CoverFile.FromDropAsync(Html("<b>Text</b>")));
         return true;

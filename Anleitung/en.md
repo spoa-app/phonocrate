@@ -1,4 +1,4 @@
-# PhonoCrate 0.54.0
+# PhonoCrate 0.55.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -39,9 +39,9 @@ The demo saves real files in the folder for ripped CDs and uses invented track d
 - **Barcode instead of a name:** Type the number below the barcode into the **Barcode** field and press Enter. A handheld scanner that works like a keyboard is fine too, even if the cursor is in the artist or album field. The search uses MusicBrainz. Not every CD has its barcode listed there; in that case search by name.
 - **Scan the barcode:** **Scan** next to the field opens a window with two ways. **Webcam:** Hold the back of the case in front of it; the window closes as soon as the number is recognized. **Phone:** Scan the QR code with the camera app and take a photo of the barcode on the page that opens. The window stays open for the next CDs. You do not have to install anything, but PC and phone must be on the same Wi-Fi. If Windows Firewall asks, allow private networks. The pictures are evaluated only on your PC and are not saved.
 - **Discogs as a second source:** If MusicBrainz finds nothing certain for a barcode or name, the program asks Discogs. You need a free account there and your own token: **Settings > Track data > Get token**, click “Generate new token” at Discogs and paste it in. You do not have to create an application there. Without a token or without the tick, Discogs stays off. Only album data comes from there, no covers. A link above the track list shows when the data is from Discogs.
-- **Not found anywhere:** Enter the titles by hand and click **Save**. If MusicBrainz does not know the CD yet, **Add to MusicBrainz** appears: your browser opens with the details filled in, you check them and submit them there yourself with a free account. Please only original CDs you bought, no home-burned ones, no copies, and only details from the cover or the CD. First check whether the album is already there.
+- **Not found anywhere:** Enter the titles by hand and click **Save**. If MusicBrainz does not know the CD yet, **Add to MusicBrainz** appears: your browser opens with the details filled in, you check them and submit them there yourself with a free account. Please only original CDs you bought, no home-burned ones, no copies, and only details from the cover or the CD. First check whether the album is already there. If MusicBrainz is not answering, the window offers **Check again**. As soon as you change something, the **Release** line disappears. **Show matches again** brings it back, with your entries listed there as **My own details**. If the cover is missing, **Find cover** opens the Cover Art Archive and Google Images with your details. Or drag a picture from the browser or Explorer onto the cover area, **Ctrl+V** works too. **Crop** turns it into a square without borders; in the collection you find it in the large cover and under **Edit**.
 - **Read errors:** The CD stays in the drive, and the affected track is marked in the track list and in the log. The album then appears in the **To complete** list. If the drive is stuck on a track for five minutes in total, reading goes on with the next one. **Eject** also works while reading and cancels it.
-- **Copy protection:** From the year 2000 there were CDs with a deliberately wrong table of contents. The program reports them and does not read them.
+- **Copy protection:** From the year 2000 there were CDs with a deliberately wrong table of contents. The program reports them and does not read them. If a CD or DVD cannot be read, a separate window opens with the reason and the button **Eject**. It does not hold anything up and does not take the keyboard away from other programs. You can turn it off under Settings, Drive.
 - **Hidden tracks:** Some CDs have music before the first song that no player shows. The program looks for it and saves it as track 0. Not every drive can read this part. If you deselect the track, it does not count as missing later.
 - **Old CDs with pre-emphasis:** Some CDs, mostly from the eighties, have boosted treble that only CD players lower again. The program detects this and corrects it when saving. The comparison uses the unchanged data before that.
 
@@ -130,7 +130,7 @@ The program sorts albums into the areas **Music**, **Classical**, **Film music**
 
 **Own folders:** By default all areas share the same folders. Under Settings, **Areas**, you give each area its own, for example `Classical/{komponist}/{album}`. It is inside the collection. This applies to new albums. Existing ones move when you select them and save them under **Edit**; you see a preview first.
 
-**Audiobooks** are imported like old music. M4B files stay unchanged and keep their chapters. If track numbers are missing, the order of the file names applies. Playlists filled by rules contain audiobooks only if you enter their genre.
+**Audiobooks** are imported like old music. M4B files stay unchanged and keep their chapters. If track numbers are missing, the order of the file names applies. Playlists filled by rules contain audiobooks only if you enter their genre. The field **Read by** holds the narrators, several separated by commas. It appears only for audiobooks, in the main window, under **Edit** and in the collection, and the search finds them. The artist stays the author. It is saved in its own field of the file (`NARRATOR`) and, if that is free, in the composer field, because some audiobook players only look there.
 
 ## Editing tags and covers
 
@@ -348,6 +348,7 @@ Placeholders for folders and file names:
 | `{albumkuenstler}`, `{album}` | Artist and name of the album |
 | `{jahr}`, `{genre}` | Year, genre |
 | `{komponist}` | Composer, otherwise album artist |
+| `{sprecher}` | Narrator of an audiobook, otherwise empty |
 | `{cd}`, `{cds}` | Number of the CD, number of CDs |
 | `{cdordner}` | “CD 1” with several CDs, otherwise empty |
 | `{format}` | FLAC or MP3 |

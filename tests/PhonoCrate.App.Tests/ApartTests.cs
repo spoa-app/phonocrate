@@ -335,7 +335,7 @@ public partial class AccessTests
             var (album, toc, code) = model.ToSubmit()!.Value;
             (window = new(album, toc, code, page => { opened.Add(page); return Task.CompletedTask; })).Show();
             var on = window.GetVisualDescendants().OfType<CheckBox>().Single();
-            var ways = window.GetVisualDescendants().OfType<Button>().Where(b => b.Content is string t && t != "Schließen").ToArray();
+            var ways = window.GetVisualDescendants().OfType<Button>().Where(b => b.IsVisible && b.Content is string t && t != "Schließen").ToArray();
             Assert.All(ways, b => Assert.False(b.IsEnabled));
             on.IsChecked = true;
             return ways;

@@ -208,7 +208,7 @@ public static class Retagger
         foreach (var m in moves) File.Open(m.From, FileMode.Open, FileAccess.ReadWrite, FileShare.Read).Dispose();
         if (!onlyNames)
             foreach (var m in moves)
-                Tagger.Update(m.From, album, album.Tracks.First(x => x.Number == m.Track.Number), cover, settings, record.Approximate ? null : toc, (record.Album.Composer ?? "") != (album.Composer ?? ""));
+                Tagger.Update(m.From, album, album.Tracks.First(x => x.Number == m.Track.Number), cover, settings, record.Approximate ? null : toc, (record.Album.Composer ?? "") != (album.Composer ?? ""), (record.Album.Narrator ?? "") != (album.Narrator ?? ""));
         return journal != null && moves.Any(m => m.From != m.To) ? journal.Guard(recordPath, moves, Rest) : Rest();
 
         List<string> Rest() => Move(recordPath, record, album, cover, settings, moves);

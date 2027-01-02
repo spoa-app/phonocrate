@@ -40,7 +40,7 @@ public sealed class DvdModell : Beobachtbar
     private readonly AutoResetEvent _wecker = new(false);
     private readonly Lock _sperre = new();
     private CancellationTokenSource? _abbruch;
-    private ILaufwerk? _auftrag, _eingelegt;
+    private ILaufwerk? _auftrag, _eingelegt, _zuletzt;
     private Task _arbeit = Task.CompletedTask;
     private volatile Einstellungen _einstellungen;
 
@@ -86,7 +86,14 @@ public sealed class DvdModell : Beobachtbar
     public Func<bool> Pausiert { get; init; } = () => false;
     /// <summary>Eine DVD wurde eingelegt.</summary>
     public event Action? DvdErkannt;
+    /// <summary>Name des Laufwerks und warum sich die Disc nicht lesen oder sichern lässt. Null heißt: erkannt, alles in Ordnung.</summary>
+    public event Action<string, string?>? DiscGelesen;
+    public event Action<string>? DiscEntnommen;
     public string Zielordner => _einstellungen.ZielordnerPfad();
+
+    /// <summary>Name des Laufwerks, aus dem gerade gesichert wird. Gilt schon, bevor das Fenster davon weiß.</summary>
+    public string? Sichert => _sichert;
+    private volatile string? _sichert;
 
     public bool Laeuft
     {
@@ -179,7 +186,7 @@ public sealed class DvdModell : Beobachtbar
         try
         {
             if (neuLesen) { waechter.Vergessen(); _eingelegt = null; }
-            else if ((_eingelegt ?? _laufwerke(_einstellungen).FirstOrDefault()) is { } laufwerk) laufwerk.Auswerfen();
+            else if ((_eingelegt ?? _zuletzt ?? _laufwerke(_einstellungen).FirstOrDefault()) is { } laufwerk) laufwerk.Auswerfen();
             else Zeige(() => Stoerung = T("Kein DVD-Laufwerk gefunden"));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or SicherungsFehler) { Zeige(() => Stoerung = T($"Auswerfen hat nicht geklappt: {e.Message}")); }
@@ -284,7 +291,7 @@ public sealed class DvdModell : Beobachtbar
                     continue;
                 }
                 waechter.Runde(_ende.Token);
-                if (_eingelegt != null && _eingelegt.MediumKennung() == null) { _eingelegt = null; war = ""; }
+                if (_eingelegt is { } weg && weg.MediumKennung() == null) { Zeige(() => DiscEntnommen?.Invoke(weg.Name)); _eingelegt = null; war = ""; }
                 if (_eingelegt == null)
                 {
                     var namen = string.Join(", ", _laufwerke(_einstellungen).Select(l => l.Name));
@@ -313,13 +320,13 @@ public sealed class DvdModell : Beobachtbar
 
     private void BeiNeuerDisc(ILaufwerk laufwerk)
     {
-        _eingelegt = laufwerk;
+        _eingelegt = _zuletzt = laufwerk;
         Zeige(() => { Ueberschrift = T("Disc wird gelesen …"); Untertitel = laufwerk.Name; KannSichern = false; Titel.Clear(); Melde(nameof(HatTitel)); });
         DiscAuskunft a;
         try { a = DiscAuskunft.Lesen(laufwerk); }
         catch (Exception e) when (e is SicherungsFehler or IOException or UnauthorizedAccessException)
         {
-            Zeige(() => { Ueberschrift = T("Disc nicht lesbar"); Untertitel = e.Message; });
+            Zeige(() => { Ueberschrift = T("Disc nicht lesbar"); Untertitel = e.Message; DiscGelesen?.Invoke(laufwerk.Name, e.Message); });
             return;
         }
         var dvd = a.Art == MedienArt.Dvd;
@@ -329,6 +336,8 @@ public sealed class DvdModell : Beobachtbar
 
     private void ZeigeDisc(ILaufwerk laufwerk, DiscAuskunft a)
     {
+        // Ob eine CD lesbar ist, weiß der Reiter „CD“.
+        if (a.Art is MedienArt.Dvd or MedienArt.BluRay) DiscGelesen?.Invoke(laufwerk.Name, a.Geschuetzt ? Kopierschutz.Meldung : null);
         if (a.Art != MedienArt.Dvd)
         {
             Ueberschrift = a.Art switch { MedienArt.Cd => T("Das ist eine CD"), MedienArt.BluRay => T("Das ist eine Blu-ray"), _ => T("Disc nicht erkannt") };
@@ -354,6 +363,7 @@ public sealed class DvdModell : Beobachtbar
     {
         using var abbruch = CancellationTokenSource.CreateLinkedTokenSource(_ende.Token);
         lock (_sperre) _abbruch = abbruch;
+        _sichert = laufwerk.Name;
         Zeige(() => { Laeuft = true; Prozent = 0; Schritt = T("Vorbereiten"); Restzeit = ""; });
         try
         {
@@ -364,6 +374,7 @@ public sealed class DvdModell : Beobachtbar
         }
         finally
         {
+            _sichert = null;
             lock (_sperre) _abbruch = null;
             Zeige(() => { Laeuft = false; Schritt = ""; Restzeit = ""; });
         }

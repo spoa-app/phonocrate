@@ -1,4 +1,4 @@
-# PhonoCrate 0.54.0
+# PhonoCrate 0.55.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -39,9 +39,9 @@ La démo enregistre de vrais fichiers dans le dossier des CD extraits et utilise
 - **Code-barres au lieu du nom :** tape le numéro sous le code-barres dans le champ **Code-barres** et appuie sur Entrée. Un lecteur à main qui fonctionne comme un clavier convient aussi, même si le curseur se trouve dans artiste ou album. La recherche passe par MusicBrainz. Le code-barres n'y est pas indiqué pour tous les CD ; cherche alors par nom.
 - **Scanner le code-barres :** **Scanner**, à côté du champ, ouvre une fenêtre avec deux possibilités. **Webcam :** tiens le dos du boîtier devant elle ; la fenêtre se ferme dès que le numéro est reconnu. **Téléphone :** scanne le code QR avec l'application appareil photo et photographie le code-barres sur la page qui s'ouvre. La fenêtre reste ouverte pour les CD suivants. Il n'y a rien à installer, mais le PC et le téléphone doivent être sur le même Wi-Fi. Si le pare-feu Windows demande, autorise les réseaux privés. Les images sont analysées uniquement sur ton PC et ne sont pas enregistrées.
 - **Discogs comme seconde source :** si MusicBrainz ne trouve rien de sûr pour un code-barres ou un nom, le programme interroge Discogs. Il te faut un compte gratuit là-bas et ta propre clé : **Réglages > Données > Obtenir la clé**, clique sur “Generate new token” chez Discogs et colle-la. Pas besoin d'y créer une application. Sans clé ou si la case n’est pas cochée, Discogs reste désactivé. Seules les données d'album viennent de là, pas les pochettes. Un lien au-dessus de la liste des titres indique quand les données viennent de Discogs.
-- **Introuvable :** saisis les titres à la main et clique sur **Enregistrer**. Si MusicBrainz ne connaît pas encore le CD, **Ajouter à MusicBrainz** apparaît : le navigateur s'ouvre avec les informations remplies, tu les vérifies et tu les envoies là-bas toi-même avec un compte gratuit. Uniquement des CD originaux achetés, pas de CD gravés ni de copies, et seulement des informations de la pochette ou du CD. Regarde d'abord si l'album y est déjà.
+- **Introuvable :** saisis les titres à la main et clique sur **Enregistrer**. Si MusicBrainz ne connaît pas encore le CD, **Ajouter à MusicBrainz** apparaît : le navigateur s'ouvre avec les informations remplies, tu les vérifies et tu les envoies là-bas toi-même avec un compte gratuit. Uniquement des CD originaux achetés, pas de CD gravés ni de copies, et seulement des informations de la pochette ou du CD. Regarde d'abord si l'album y est déjà. Si MusicBrainz ne répond pas, la fenêtre propose **Vérifier à nouveau**. Dès que tu modifies quelque chose, la ligne **Édition** disparaît. **Réafficher les résultats** la ramène, ta saisie y figure sous **Mes propres données**. Si la pochette manque, **Chercher une pochette** ouvre Cover Art Archive et Google Images avec tes données. Ou glisse une image du navigateur ou de l'Explorateur sur la zone de la pochette, **Ctrl+V** marche aussi. **Recadrer** en fait un carré sans bords ; dans la collection, c'est dans la grande pochette et sous **Modifier**.
 - **Erreurs de lecture :** le CD reste dans le lecteur, et le titre concerné est signalé dans la liste des titres et dans le journal. L'album apparaît ensuite dans la liste **À compléter**. Si le lecteur bloque cinq minutes au total sur un titre, il passe au suivant. **Éjecter** fonctionne aussi pendant la lecture et l'annule.
-- **Protection contre la copie :** à partir de l'an 2000, il y a eu des CD dont la table des matières est volontairement fausse. Le programme les signale et ne les lit pas.
+- **Protection contre la copie :** à partir de l'an 2000, il y a eu des CD dont la table des matières est volontairement fausse. Le programme les signale et ne les lit pas. Si un CD ou un DVD est illisible, une fenêtre s’ouvre avec la raison et le bouton **Éjecter**. Elle n’arrête rien et ne prend pas le clavier aux autres programmes. Tu la désactives dans les réglages, onglet du lecteur.
 - **Titres cachés :** certains CD ont, avant la première chanson, de la musique qu'aucun lecteur n'affiche. Le programme la cherche et l'enregistre comme titre 0. Tous les lecteurs ne savent pas lire cet endroit. Si tu décoches ce titre, il ne sera pas compté comme manquant.
 - **Vieux CD avec préaccentuation :** certains CD, surtout des années quatre-vingt, ont des aigus renforcés que seules les platines CD rabaissent. Le programme le détecte et le corrige à l'enregistrement. La comparaison se fait avant, avec les données inchangées.
 
@@ -130,7 +130,7 @@ Le programme classe les albums dans les domaines **Musique**, **Classique**, **M
 
 **Dossiers à part :** par défaut, tous les domaines partagent les mêmes dossiers. Sous Réglages, **Domaines**, tu donnes à chaque domaine le sien, par exemple `Classique/{komponist}/{album}`. Il se trouve dans la collection. Cela vaut pour les nouveaux albums. Les autres déménagent quand tu les sélectionnes et les enregistres sous **Modifier** ; tu vois d'abord un aperçu.
 
-**Les livres audio** s'importent comme l'ancienne musique. Les fichiers M4B restent inchangés et gardent leurs chapitres. S'il manque des numéros de titre, l'ordre des noms de fichiers compte. Les listes de lecture remplies par des règles ne contiennent des livres audio que si tu indiques leur genre.
+**Les livres audio** s'importent comme l'ancienne musique. Les fichiers M4B restent inchangés et gardent leurs chapitres. S'il manque des numéros de titre, l'ordre des noms de fichiers compte. Les listes de lecture remplies par des règles ne contiennent des livres audio que si tu indiques leur genre. Le champ **Lu par** contient les narrateurs, séparés par des virgules. Il n'apparaît que pour les livres audio, dans la fenêtre principale, sous **Modifier** et dans la collection, et la recherche les trouve. L'artiste reste l'auteur. C'est enregistré dans un champ à part du fichier (`NARRATOR`) et, s'il est libre, dans le champ compositeur, car certains lecteurs de livres audio ne regardent que là.
 
 ## Modifier les tags et les pochettes
 
@@ -348,6 +348,7 @@ Paramètres pour les dossiers et les noms de fichiers :
 | `{albumkuenstler}`, `{album}` | Artiste et nom de l'album |
 | `{jahr}`, `{genre}` | Année, genre |
 | `{komponist}` | Compositeur, sinon artiste de l'album |
+| `{sprecher}` | Narrateur d'un livre audio, sinon vide |
 | `{cd}`, `{cds}` | Numéro du CD, nombre de CD |
 | `{cdordner}` | « CD 1 » s'il y a plusieurs CD, sinon vide |
 | `{format}` | FLAC ou MP3 |

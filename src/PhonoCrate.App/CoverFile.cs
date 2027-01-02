@@ -18,7 +18,9 @@ public static partial class CoverFile
 {
     private const long Limit = 50_000_000;
 
-    public static FilePickerFileType Types => new(T("Bilder")) { Patterns = ["*.jpg", "*.jpeg", "*.png", "*.gif", "*.webp"] };
+    private static readonly string[] Endings = [".jpg", ".jpeg", ".png", ".gif", ".webp"];
+    public static FilePickerFileType Types => new(T("Bilder")) { Patterns = [.. Endings.Select(e => "*" + e)] };
+    public static bool HasEnding(string path) => Endings.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase);
 
     /// <returns>Beides leer, wenn die Auswahl abgebrochen wurde.</returns>
     public static async Task<(Cover? Cover, string Problem)> ChooseAsync(Window window)
@@ -43,8 +45,7 @@ public static partial class CoverFile
 
     private static byte[]? ToJpeg(byte[] data)
     {
-        if (!Pictures.Fits(data)) return null;
-        using var picture = SKBitmap.Decode(data);
+        using var picture = Pictures.ForEditing(data);
         if (picture == null) return null;
         // JPG kennt keine Durchsichtigkeit, sie würde sonst schwarz.
         using var solid = new SKBitmap(picture.Width, picture.Height, SKColorType.Rgba8888, SKAlphaType.Opaque);
@@ -65,9 +66,12 @@ public static partial class CoverFile
     }
 
     private static readonly DataFormat<byte[]> Html = DataFormat.CreateBytesPlatformFormat("HTML Format");
+    /// <summary>Die Adresse, mit Nullzeichen am Ende.</summary>
+    private static readonly DataFormat<byte[]> Address = DataFormat.CreateBytesPlatformFormat("UniformResourceLocatorW");
     [GeneratedRegex(@"<img\b[^>]*?\ssrc\s*=\s*[""']([^""']+)", RegexOptions.IgnoreCase)] private static partial Regex Source();
 
-    public static bool CanDrop(IDataTransfer data) => data.Contains(DataFormat.File) || data.Contains(Html);
+    public static bool CanDrop(IDataTransfer data) => data.Contains(DataFormat.File) || FromBrowser(data);
+    public static bool FromBrowser(IDataTransfer data) => data.Contains(Html) || data.Contains(Address);
 
     /// <summary>Eine Datei aus dem Explorer oder ein Bild aus dem Browser. Browser liefern eine Datei ohne Pfad oder nur die Adresse des Bildes.</summary>
     public static Task<Cover?> FromDropAsync(IDataTransfer data, HttpMessageHandler? handler = null)
@@ -81,7 +85,8 @@ public static partial class CoverFile
         finally { file?.Dispose(); }
         if (cover != null) return Task.FromResult<Cover?>(cover);
         var html = data.TryGetValue(Html) is { } bytes ? Encoding.UTF8.GetString(bytes) : "";
-        return Source().Match(html) is { Success: true } m ? FromAddressAsync(WebUtility.HtmlDecode(m.Groups[1].Value), handler) : Task.FromResult<Cover?>(null);
+        if (Source().Match(html) is { Success: true } m) return FromAddressAsync(WebUtility.HtmlDecode(m.Groups[1].Value), handler);
+        return data.TryGetValue(Address) is { } wide ? FromAddressAsync(Encoding.Unicode.GetString(wide).Split('\0')[0], handler) : Task.FromResult<Cover?>(null);
     }
 
     private static byte[] Bytes(Stream stream)
@@ -99,6 +104,7 @@ public static partial class CoverFile
             try { return Read(Convert.FromBase64String(address[(at + 8)..])); }
             catch (FormatException) { return null; }
         }
+        if (address.StartsWith("//", StringComparison.Ordinal)) address = "https:" + address;
         if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) || uri.Scheme is not ("https" or "http")) return null;
         using var http = OnlineData.CreateClient(handler);
         return Read(await http.GetByteArrayAsync(uri));

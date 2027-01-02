@@ -207,36 +207,52 @@ public static class HiddenTrack
 public sealed class DiscWatcher(Func<IEnumerable<IDiscDrive>> drives, Func<bool>? findHidden = null)
 {
     private readonly Dictionary<string, uint?> _known = [];
+    private readonly Dictionary<string, Toc> _read = [];
+    private volatile bool _again, _fresh;
 
     public event Action<IDiscDrive, Toc>? Inserted;
     public event Action<IDiscDrive>? Removed;
     /// <summary>Medium ohne Musik oder nicht lesbar, mit Begründung.</summary>
     public event Action<IDiscDrive, string>? Ignored;
+    /// <summary>Die Disc ließ sich nicht lesen, mit Begründung. True heißt, dass sie bestimmt eine CD ist, sonst kann es noch eine DVD sein.</summary>
+    public event Action<IDiscDrive, string, bool>? Unreadable;
 
     /// <summary>Prüft einmal alle Laufwerke. Das Programm ruft das regelmäßig auf.</summary>
     public void Check()
     {
+        var again = _again;
+        _again = false;
+        if (_fresh) { _fresh = false; _read.Clear(); }
         foreach (var drive in drives())
         {
             var state = drive.MediaState();
             var before = _known.GetValueOrDefault(drive.Name);
-            if (state == before) continue;
+            if (state == before && !again) continue;
             _known[drive.Name] = state;
-            if (before != null) Removed?.Invoke(drive);
+            if (before != null && state != before) Removed?.Invoke(drive);
+            // Eine CD, die nur noch einmal gemeldet wird, stört niemanden, der gerade selbst von ihr liest.
+            if (state != null && state == before && _read.TryGetValue(drive.Name, out var same)) { Inserted?.Invoke(drive, same); continue; }
+            _read.Remove(drive.Name);
             if (state == null) continue;
             Toc toc;
             try { toc = drive.ReadToc(); }
-            catch (IOException e) { Ignored?.Invoke(drive, e.Message); continue; }
-            if (toc.HasAudio && toc.IsContradictory) Ignored?.Invoke(drive, Toc.ContradictoryText);
+            catch (IOException e) { Ignored?.Invoke(drive, e.Message); Unreadable?.Invoke(drive, e.Message, false); continue; }
+            if (toc.HasAudio && toc.IsContradictory) { Ignored?.Invoke(drive, Toc.ContradictoryText); Unreadable?.Invoke(drive, Toc.ContradictoryText, true); }
             else if (toc.HasAudio)
             {
                 if (findHidden?.Invoke() == true) toc = HiddenTrack.Find(drive, toc);
+                _read[drive.Name] = toc;
                 Inserted?.Invoke(drive, toc);
             }
             else Ignored?.Invoke(drive, T("Das ist keine Audio-CD."));
         }
     }
 
-    /// <summary>Vergisst den Stand, damit eine liegende CD neu erkannt wird.</summary>
-    public void Reset() => _known.Clear();
+    /// <summary>Meldet in der nächsten Runde auch die CDs noch einmal, die schon liegen. Entnommene gehen dabei nicht verloren.</summary>
+    /// <param name="fresh">Liest auch das Inhaltsverzeichnis neu.</param>
+    public void Reset(bool fresh = false)
+    {
+        if (fresh) _fresh = true;
+        _again = true;
+    }
 }

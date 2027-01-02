@@ -22,6 +22,7 @@ public partial class MainWindow : Window
         Root.Children.Insert(Root.Children.Count - 1, _bar);
         Program.ErrorShown = t => _model.Status = t;
         AlbumDrop.Enable(this, _model, t => _model.Status = t);
+        CoverDrop.Enable(this, CoverPlace, () => _model.HasDisc, over => CoverHere.IsVisible = over, _model.UseCover, t => _model.Status = t);
         _model.AttentionNeeded += () =>
         {
             ShowMain();
@@ -38,6 +39,7 @@ public partial class MainWindow : Window
             Pausiert = () => _model.NeedsDrive,
         };
         _model.DriveInUse = () => _dvd.Laeuft;
+        _model.DvdDrive = () => _dvd.Sichert;
         _dvd.DvdErkannt += () => { DvdTab.IsVisible = true; Follow(DvdTab); ComeBack(); };
         _dvd.FrageGestellt += () => { ShowDvd(); DvdView.ZeigeSichern(); Sound(0x30); };
         _model.DiscFound += () => { Follow(CdTab); ComeBack(); };
@@ -45,6 +47,11 @@ public partial class MainWindow : Window
         Hint.Take = name => _model.Artist = name;
         _model.PropertyChanged += (_, e) => { if (e.PropertyName is nameof(MainModel.Artist) or nameof(MainModel.HasView) or nameof(MainModel.IsLocked)) AskArtist(); };
         _model.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainModel.BackupNeedsLook) && _model.BackupNeedsLook) ComeBack(); };
+        _problems = new(() => _model.Settings.ShowDiscProblems, name => _model.EjectAsync(name), ShowDiscProblem);
+        _model.DiscProblem += (drive, text, sure) => _ = _problems.TellAsync(drive, text, sure);
+        _model.DiscGone += _problems.Forget;
+        _dvd.DiscEntnommen += _problems.Forget;
+        _dvd.DiscGelesen += (drive, problem) => { if (problem != null) _ = _problems.TellAsync(drive, problem, true); else _problems.Recognized(drive); };
         DvdView.DataContext = _dvd;
         _dvd.Starten();
         if (!Program.DemoMode || Program.ForceBackup) _model.StartAutoBackup();
@@ -87,7 +94,7 @@ public partial class MainWindow : Window
     private void ShowParts()
     {
         foreach (var (part, controls) in new (string, Control[])[] { ("cover", [CoverPart]), ("batch", [BatchPart]), ("numbering", [NumberingLabel, NumberingPart]), ("details", [DetailsPart]), ("barcode", [BarcodeLabel, BarcodePart]),
-            ("genre", [GenreLabel, GenrePart]), ("year", [YearLabel, YearPart]), ("discs", [DiscsPart]), ("area", [AreaLabel, AreaPart, ComposerPart]), ("folder", [FolderPart]), ("retag", [RetagPart]), ("read", [ReadPart]) })
+            ("genre", [GenreLabel, GenrePart]), ("year", [YearLabel, YearPart]), ("discs", [DiscsPart]), ("area", [AreaLabel, AreaPart, ComposerPart]), ("narrator", [NarratorPart]), ("folder", [FolderPart]), ("retag", [RetagPart]), ("read", [ReadPart]) })
             foreach (var c in controls) c.IsVisible = _model.Settings.Shows("main." + part);
         // Liegt gerade eine DVD im Laufwerk, bleibt ihr Reiter bis zum Wechsel.
         DvdTab.IsVisible = _model.Settings.Shows("main.dvd") || Tabs.SelectedItem == DvdTab;
@@ -181,6 +188,42 @@ public partial class MainWindow : Window
     }
 
     private async void Rip(object? s, RoutedEventArgs e) => await _model.RipAsync();
+    private readonly DiscProblems _problems;
+
+    /// <summary>Ist gerade ein anderes Programm vorn, erscheint der Hinweis, ohne dort die Tastatur wegzunehmen.</summary>
+    private void ShowDiscProblem(Window window)
+    {
+        var inFront = IsActive || OwnedWindows.Any(w => w.IsActive) || _collection is { IsActive: true };
+        // Wer gerade in einem anderen Fenster des Programms tippt, soll es auch weiter können.
+        window.ShowActivated = IsActive;
+        if (IsVisible && WindowState != WindowState.Minimized)
+        {
+            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            window.Show(this);
+        }
+        else
+        {
+            window.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            window.Show();
+        }
+        if (!inFront) Flash(window);
+        if (!_model.BatchMode) Sound(0x30);
+    }
+
+    /// <summary>Lässt das Fenster in der Taskleiste blinken, bis es nach vorn geholt wird.</summary>
+    private static void Flash(Window window)
+    {
+        if (!OperatingSystem.IsWindows() || window.TryGetPlatformHandle() is not { } handle) return;
+        var info = new FlashInfo { Size = (uint)System.Runtime.InteropServices.Marshal.SizeOf<FlashInfo>(), Window = handle.Handle, Flags = 3 | 12, Count = uint.MaxValue };
+        FlashWindowEx(ref info);
+    }
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct FlashInfo { public uint Size; public nint Window; public uint Flags; public uint Count; public uint Timeout; }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool FlashWindowEx(ref FlashInfo info);
+
     private void Sound(uint type)
     {
         if (_model.Settings.PlaySound && OperatingSystem.IsWindows()) MessageBeep(type);
@@ -219,7 +262,7 @@ public partial class MainWindow : Window
         {
             if (page.StartsWith("https://", StringComparison.Ordinal)) await Launcher.LaunchUriAsync(new Uri(page));
             else await Task.Run(() => _model.OpenFile(page));
-        }).ShowDialog(this);
+        }, _model.LookFailed ? _model.LookAgainAsync : null).ShowDialog(this);
     }
 
     private async void SearchBarcode(object? s, Avalonia.Input.KeyEventArgs e)
@@ -430,6 +473,26 @@ public partial class MainWindow : Window
             _model.ShowFolder(folder);
         }
         catch (Exception x) { _model.Status = T($"Ordner lässt sich nicht öffnen: {x.Message}"); }
+    }
+
+    private void ReopenEdition(object? s, RoutedEventArgs e)
+    {
+        _model.ReopenEdition();
+        EditionBox.Focus();
+    }
+
+    private async void SearchCover(object? s, RoutedEventArgs e)
+    {
+        if (await new CoverWindow(_model, new AlbumInfo { Artist = _model.Artist.Trim(), Title = _model.Title.Trim() }).ShowDialog<Cover?>(this) is { } cover) _model.UseCover(cover);
+    }
+
+    private async void CropCover(object? s, RoutedEventArgs e)
+    {
+        if (_model.CurrentCover is not { } before) return;
+        var (cover, problem) = await CropWindow.AskAsync(this, before);
+        if (problem != "") _model.Status = problem;
+        // Inzwischen kann eine andere CD da sein.
+        if (cover != null && _model.CurrentCover == before) _model.UseCover(cover);
     }
 
     private async void ChooseCover(object? s, RoutedEventArgs e)

@@ -16,7 +16,7 @@ public sealed record CoverHit(string Kind, string Id, string Text, byte[] Previe
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.54.0";
+    public static readonly string Version = "0.55.0";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
     private static DateTime _musicBrainzPause = DateTime.MinValue;
@@ -34,6 +34,14 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         if (s.UseMusicBrainz) await Try("MusicBrainz", async () => result = await MusicBrainzAsync(s, toc, ct), problems, ct);
         if (!IsCertain(result) && GnuDbReady(s))
             await Try("GnuDB", async () => result = [.. result.Concat(await GnuDbAsync(s, toc, ct)).OrderByDescending(a => a.Match)], problems, ct);
+        return result;
+    }
+
+    /// <summary>Kennt MusicBrainz diese CD? Andere Dienste werden nicht gefragt.</summary>
+    public async Task<List<AlbumInfo>> AskMusicBrainzAsync(Toc toc, ICollection<string> problems, CancellationToken ct = default)
+    {
+        var result = new List<AlbumInfo>();
+        await Try("MusicBrainz", async () => result = await MusicBrainzAsync(settings(), toc, ct), problems, ct);
         return result;
     }
 
@@ -447,6 +455,7 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
                     RecordingId = has && x.TryGetProperty("recording", out var rec) ? Str(rec, "id") : null,
                 });
             }
+            Narrator.Take(album);
             var hasCover = r.TryGetProperty("cover-art-archive", out var caa) && caa.TryGetProperty("front", out var f) && f.ValueKind == JsonValueKind.True;
             var score = (int)match * 100 + (country.Equals(preferredCountry, StringComparison.OrdinalIgnoreCase) ? 10 : 0)
                         + (hasCover ? 5 : 0) + (Str(r, "status") == "Official" ? 20 : 0);
@@ -516,7 +525,8 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
                 var album = ParseCddb(entry.Skip(1), toc);
                 // Auch bei "exakten" Treffern liefert der Dienst ähnliche CDs mit. Entscheidend ist die Kennung im Eintrag.
                 var ids = entry.Where(l => l.StartsWith("DISCID=")).SelectMany(l => l[7..].Split(',')).Append(parts[1]);
-                album.Match = ids.Contains(toc.FreedbId, StringComparer.OrdinalIgnoreCase) ? Match.LengthsFit : Match.Weak;
+                // Die Kennung besteht fast nur aus der Länge. Bei wenigen Titeln haben ganz verschiedene CDs dieselbe.
+                album.Match = toc.AudioTracks.Count() < 4 ? Match.None : ids.Contains(toc.FreedbId, StringComparer.OrdinalIgnoreCase) ? Match.LengthsFit : Match.Weak;
                 result.Add(album);
             }
         }
@@ -576,6 +586,7 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
             }).ToList(),
         };
         Areas.Current.Agree(album);
+        Narrator.Take(album);
         return album;
     }
 

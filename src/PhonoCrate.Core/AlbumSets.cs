@@ -114,6 +114,7 @@ public static class AlbumSets
             if (album.Year == "") album.Year = other.Year;
             if (album.Genre == "") album.Genre = other.Genre;
             album.Composer ??= other.Composer;
+            album.Narrator ??= other.Narrator;
             album.ReleaseId ??= other.ReleaseId;
             album.ReleaseGroupId ??= other.ReleaseGroupId;
             album.DiscCount = Math.Max(album.DiscCount, other.DiscCount);

@@ -226,10 +226,27 @@ public class WatcherTests
         w.Inserted += (_, t) => log.Add($"ein {t.Tracks.Count}");
         w.Removed += _ => log.Add("aus");
         w.Ignored += (_, m) => log.Add(m);
+        // Eine Daten-CD ist nicht unlesbar.
+        w.Unreadable += (_, m, _) => log.Add("unlesbar");
         w.Check(); w.Check();
         drive.Eject(); w.Check(); w.Check();
         drive.Insert(new Toc([new TocTrack(1, 150, false)], 5000)); w.Check();
         Assert.Equal(["ein 4", "aus", "Das ist keine Audio-CD."], log);
+    }
+
+    /// <summary>Eine liegende CD wird auf Wunsch noch einmal gemeldet, eine inzwischen entnommene geht nicht verloren.</summary>
+    [Fact]
+    public void NochEinmalMeldenVergisstNichts()
+    {
+        var drive = new SimulatedDrive(Demo.Toc);
+        var log = new List<string>();
+        var w = new DiscWatcher(() => [drive]);
+        w.Inserted += (_, t) => log.Add($"ein {t.Tracks.Count}");
+        w.Removed += _ => log.Add("aus");
+        w.Check(); w.Reset(); w.Check(); w.Check();
+        w.Reset(); drive.Eject(); w.Check(); w.Check();
+        drive.Insert(Demo.UnknownToc); w.Check();
+        Assert.Equal(["ein 4", "ein 4", "aus", $"ein {Demo.UnknownToc.Tracks.Count}"], log);
     }
 }
 
@@ -250,8 +267,11 @@ public class DifficultDiscTests : IDisposable
         var w = new DiscWatcher(() => [drive]);
         w.Inserted += (_, _) => inserted++;
         w.Ignored += (_, m) => told.Add(m);
+        var unreadable = new List<(string, bool)>();
+        w.Unreadable += (_, m, sure) => unreadable.Add((m, sure));
         w.Check(); w.Check();
         Assert.Equal((0, Toc.ContradictoryText), (inserted, Assert.Single(told)));
+        Assert.Equal((Toc.ContradictoryText, true), Assert.Single(unreadable));
         await Assert.ThrowsAsync<InvalidOperationException>(() => new Ripper(drive, toc, new Settings { TargetFolder = _dir }).RunAsync(AlbumInfo.Unknown(toc), [1], null));
         Assert.Equal(0, drive.Reads);
     }
@@ -451,6 +471,18 @@ public class OnlineTests
         var a = Assert.Single(await Online(fake, new Settings { UseGnuDb = true, ContactEmail = "test@example.com" }).FindAlbumsAsync(Demo.Toc, new List<string>()));
         Assert.Equal(("Band", "Platte", "1988"), (a.Artist, a.Title, a.Year));
         Assert.Equal(["Band - Eins", "Gast - Zwei", "Band - Drei", "Band - Titel 04"], a.Tracks.Select(t => $"{t.Artist} - {t.Title}"));
+    }
+
+    /// <summary>Bei einer CD mit einem Titel besagt die Kennung nur, wie lang sie ist. Das reicht nicht, um sie zu speichern.</summary>
+    [Theory]
+    [InlineData(1, Match.None), InlineData(3, Match.None), InlineData(4, Match.LengthsFit)]
+    public async Task GnuDbIstBeiWenigenTitelnNurEinVorschlag(int count, Match match)
+    {
+        var toc = new Toc([.. Demo.Toc.Tracks.Take(count)], count < Demo.Toc.Tracks.Count ? Demo.Toc.Tracks[count].Offset : Demo.Toc.LeadOut);
+        var fake = new Fake(r => (HttpStatusCode.OK, Encoding.UTF8.GetBytes(r.RequestUri!.AbsolutePath.StartsWith("/ws/2") ? "{\"releases\":[]}"
+            : r.RequestUri.Query.Contains("query") ? $"200 rock {toc.FreedbId} Band / Platte\r\n" : $"210 rock {toc.FreedbId} ok\r\nDISCID={toc.FreedbId}\r\nDTITLE=Band / Platte\r\nTTITLE0=Eins\r\n.\r\n")));
+        var found = await Online(fake, new Settings { UseGnuDb = true, ContactEmail = "test@example.com" }).FindAlbumsAsync(toc, new List<string>());
+        Assert.Equal((match, match == Match.LengthsFit), (Assert.Single(found).Match, OnlineData.IsCertain(found)));
     }
 
     [Theory]

@@ -1,4 +1,4 @@
-# PhonoCrate 0.54.0
+# PhonoCrate 0.55.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -39,9 +39,9 @@ Id-demo jissejvja fajls veri fil-fowlder tas-CDs estratti u juża dejta ivvintat
 - **Barcode minflok isem:** Ikteb in-numru taħt il-barcode fil-kaxxa **Barcode** u agħfas Enter. Jaħdem ukoll scanner tal-idejn li jaġixxi bħal tastiera, anke jekk il-cursor ikun fl-artist jew fl-album. It-tiftix isir f’MusicBrainz. Mhux kull CD għandu l-barcode tiegħu mniżżel hemm; f’dak il-każ fittex bl-isem.
 - **Skennja l-barcode:** **Skennja** ħdejn il-kaxxa jiftaħ tieqa b'żewġ modi. **Webcam:** Żomm in-naħa ta' wara tal-kaxxa quddiemha; it-tieqa tingħalaq hekk kif in-numru jingħaraf. **Mowbajl:** Skennja l-kodiċi QR bl-app tal-kamera u ħu ritratt tal-barcode fil-paġna li tinfetaħ. It-tieqa tibqa' miftuħa għas-CDs li jmiss. M'għandek tinstalla xejn, iżda l-PC u l-mowbajl iridu jkunu fl-istess Wi-Fi. Jekk isaqsi l-firewall tal-Windows, ippermetti n-netwerks privati. L-istampi jiġu eżaminati biss fuq il-PC tiegħek u ma jiġux issejvjati.
 - **Discogs bħala t-tieni sors:** Jekk MusicBrainz ma jsib xejn ċert għal barcode jew isem, il-programm jistaqsi lil Discogs. Għandek bżonn kont b'xejn hemmhekk u ċavetta tiegħek: **Issettjar > Dejta > Ġib iċ-ċavetta**, ikklikkja “Generate new token” f'Discogs u waħħalha. M'għandekx għalfejn toħloq applikazzjoni. Mingħajr ċavetta jew mingħajr il-marka fil-kaxxa Discogs jibqa' mitfi. Minn hemm jiġi biss it-tagħrif tal-album, mhux il-qxur. Link fuq il-lista tat-traċċi juri meta t-tagħrif ikun minn Discogs.
-- **Ma jinstab imkien:** Ikteb it-titli bl-idejn u kklikkja **Issejvja**. Jekk MusicBrainz għadu ma jafx is-CD, tidher **Żid f'MusicBrainz**: jinfetaħ il-browser bid-dettalji mimlija, tiċċekkjahom u tibgħathom hemm int stess b'kont b'xejn. CDs oriġinali mixtrija biss, l-ebda CD maħruq id-dar u l-ebda kopja, u dettalji mill-qoxra jew mis-CD biss. L-ewwel ara jekk l-album diġà hemmx.
+- **Ma jinstab imkien:** Ikteb it-titli bl-idejn u kklikkja **Issejvja**. Jekk MusicBrainz għadu ma jafx is-CD, tidher **Żid f'MusicBrainz**: jinfetaħ il-browser bid-dettalji mimlija, tiċċekkjahom u tibgħathom hemm int stess b'kont b'xejn. CDs oriġinali mixtrija biss, l-ebda CD maħruq id-dar u l-ebda kopja, u dettalji mill-qoxra jew mis-CD biss. L-ewwel ara jekk l-album diġà hemmx. Jekk MusicBrainz ma jirrispondix, it-tieqa toffri **Erġa' ċċekkja**. Hekk kif tibdel xi ħaġa, ir-ringiela **Edizzjoni** tisparixxi. **Erġa' uri r-riżultati** iġġibha lura, u dak li ktibt ikun hemm bħala **Id-dettalji tiegħi**. Jekk il-qoxra tkun nieqsa, **Fittex qoxra** tiftaħ Cover Art Archive u Google Images bid-dettalji tiegħek. Jew kaxkar stampa mill-browser jew mill-Explorer fuq il-post tal-qoxra, **Ctrl+V** jaħdem ukoll. **Aqta'** tagħmilha kwadru mingħajr bordura; fil-kollezzjoni ssibha fil-qoxra l-kbira u taħt **Editja**.
 - **Żbalji fil-qari:** Is-CD jibqa' fid-drajv, u t-traċċa kkonċernata tkun immarkata fil-lista tat-traċċi u fir-reġistru. L-album imbagħad jidher fil-lista **X'jitlesta**. Jekk id-drajv jeħel fuq traċċa għal ħames minuti b'kollox, ikompli bit-traċċa li jmiss. **Oħroġ is-CD** jaħdem ukoll waqt il-qari u jikkanċellah.
-- **Protezzjoni kontra l-ikkupjar:** Mis-sena 2000 kien hemm CDs b'werrej ħażin apposta. Il-programm jgħid bihom u ma jaqrahomx.
+- **Protezzjoni kontra l-ikkupjar:** Mis-sena 2000 kien hemm CDs b'werrej ħażin apposta. Il-programm jgħid bihom u ma jaqrahomx. Jekk CD jew DVD ma tistax tinqara, tinfetaħ tieqa bir-raġuni u l-buttuna **Oħroġ is-CD**. Ma twaqqaf xejn u ma teħux it-tastiera minn programmi oħra. Titfiha fis-settings, fit-tab tad-drive.
 - **Traċki moħbija:** Xi CDs għandhom qabel l-ewwel kanzunetta mużika li l-ebda plejer ma juri. Il-programm ifittixha u jissejvjaha bħala traċka 0. Mhux kull drajv jista’ jaqra dan il-post. Jekk tneħħi l-għażla tat-traċka, wara ma tgħoddx bħala nieqsa.
 - **CDs qodma b’pre-emphasis:** Xi CDs, l-aktar mis-snin tmenin, għandhom it-trebble imsaħħaħ, li l-plejers tas-CD biss ibaxxu lura. Il-programm jagħraf dan u jikkoreġih waqt l-issejvjar. It-tqabbil isir qabel, bid-data mhux mibdula.
 
@@ -130,7 +130,7 @@ Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-f
 
 **Fowlders separati:** Mill-bidu l-oqsma kollha jużaw l-istess fowlders. Taħt Issettjar, **Oqsma**, tagħti lil kull qasam tiegħu, pereżempju `Klassika/{komponist}/{album}`. Ikun ġewwa l-kollezzjoni. Dan jgħodd għal albums ġodda. Dawk eżistenti jiċċaqalqu meta tagħżilhom u ssejvjahom taħt **Editja**; l-ewwel tara previżjoni.
 
-**L-awdjokotba** jiġu importati bħall-mużika antika. Il-fajls M4B jibqgħu kif inhuma u jżommu l-kapitli. Jekk in-numri tat-traċċi jkunu neqsin, tgħodd l-ordni tal-ismijiet tal-fajls. Playlists mimlija skont regoli jinkludu awdjokotba biss jekk tikteb il-ġeneru tagħhom.
+**L-awdjokotba** jiġu importati bħall-mużika antika. Il-fajls M4B jibqgħu kif inhuma u jżommu l-kapitli. Jekk in-numri tat-traċċi jkunu neqsin, tgħodd l-ordni tal-ismijiet tal-fajls. Playlists mimlija skont regoli jinkludu awdjokotba biss jekk tikteb il-ġeneru tagħhom. Fil-qasam **Moqri minn** hemm il-qarrejja, mifrudin b'virgola. Jidher biss għall-awdjokotba, fit-tieqa prinċipali, taħt **Editja** u fil-kollezzjoni, u t-tfittxija ssibhom. L-artist jibqa' l-awtur. Jinżamm f'qasam għalih fil-fajl (`NARRATOR`) u, jekk ikun vojt, fil-qasam tal-kompożitur, għax xi plejers tal-awdjokotba jħarsu hemm biss.
 
 ## Kif teditja t-tags u l-qxur
 
@@ -348,6 +348,7 @@ Kodiċijiet għall-fowlders u l-ismijiet tal-fajls:
 | `{albumkuenstler}`, `{album}` | Artist u isem tal-album |
 | `{jahr}`, `{genre}` | Sena, ġeneru |
 | `{komponist}` | Kompożitur, inkella l-artist tal-album |
+| `{sprecher}` | Qarrej ta' awdjoktieb, inkella vojt |
 | `{cd}`, `{cds}` | Numru tas-CD, għadd ta' CDs |
 | `{cdordner}` | “CD 1” b'diversi CDs, inkella vojt |
 | `{format}` | FLAC jew MP3 |

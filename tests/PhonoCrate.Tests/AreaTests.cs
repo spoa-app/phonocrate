@@ -193,6 +193,66 @@ public class AreaTests
         Assert.Equal((Area.Soundtrack, "Romantik"), (Assert.Single(c.Items).Album.Area, c.Items[0].Album.Genre));
     }
 
+    [Theory]
+    [InlineData("Thomas Mann gelesen von Gert Westphal", "Thomas Mann", "Gert Westphal")]
+    [InlineData("Thomas Mann, gelesen von: Gert Westphal", "Thomas Mann", "Gert Westphal")]
+    [InlineData("Jules Verne (read by A. Reader)", "Jules Verne", "A. Reader")]
+    [InlineData("Jules Verne lu par X & Y", "Jules Verne", "X & Y")]
+    [InlineData("Die Gelesenen von Rom", "Die Gelesenen von Rom", null)]
+    [InlineData("Gelesen von Hans", "Gelesen von Hans", null)]
+    public void TrenntAutorUndSprecher(string artist, string author, string? reader) => Assert.Equal((author, reader), Narrator.Split(artist));
+
+    [Fact]
+    public void SprecherGibtEsNurBeiHörbüchern()
+    {
+        AlbumInfo Book(Area area) => new() { Artist = "Mann read by Frau", Title = "T", OwnArea = area, Tracks = [new() { Number = 1, Title = "a", Artist = "Mann read by Frau" }, new() { Number = 2, Title = "b", Artist = "Mann" }] };
+        var (book, song) = (Book(Area.Audiobook), Book(Area.Music));
+        Narrator.Take(book); Narrator.Take(song);
+        Assert.Equal(("Mann", "Frau", "Mann", false), (book.Artist, book.Narrator, book.Tracks[0].Artist, book.IsCompilation));
+        Assert.Equal(("Mann read by Frau", null), (song.Artist, song.Narrator));
+    }
+
+    [Theory]
+    [InlineData(".mp3"), InlineData(".flac"), InlineData(".m4a"), InlineData(".ogg")]
+    public async Task SprecherStehtInDerDateiUndKommtZurück(string extension)
+    {
+        foreach (var n in new[] { 1, 2 }) Sound($"A/{n}{extension}", $"title=Kapitel {n}", $"track={n}", "artist=Autor", "album=Buch", "genre=Hörbuch");
+        var s = new Settings { TargetFolder = New };
+        var (_, c) = await Import(s);
+        var item = Assert.Single(c.Items);
+        (string?, string?, string?, string?) Tags(string folder) { using var f = TagLib.File.Create(Directory.GetFiles(folder, "02*" + extension).Single()); return (f.Tag.FirstPerformer, f.Tag.FirstAlbumArtist, f.Tag.FirstComposer, Tagger.ReadText(f, Narrator.TagName)); }
+        string Change(string path, TagEdit edit) => Path.Combine(Retagger.Run(path, edit.Apply(AlbumRecord.Load(path).Album, new Dictionary<int, (string, string)>()), null, s), "cd-info.json");
+        var before = new EditUndo(item.RecordPath, false, s);
+        var path = Change(item.RecordPath, new TagEdit { Narrator = "Eva Eins, Zoe Zwei" });
+        before.Done([path]);
+        // Der Autor bleibt. Im Feld für den Komponisten suchen viele Hörbuchprogramme den Sprecher.
+        Assert.Equal(("Autor", "Autor", "Eva Eins, Zoe Zwei", "Eva Eins, Zoe Zwei"), Tags(Path.GetDirectoryName(path)!));
+        Assert.Single(Collection.Scan(New).FindAlbums(new("zoe", null, null)));
+        // Beim Übernehmen wird daraus wieder der Sprecher und kein Komponist.
+        var other = new Settings { TargetFolder = Path.Combine(New, "..", "zweite") };
+        var plan = await new Importer(new OnlineData(new HttpClient(), () => other), other).ScanAsync([Path.GetDirectoryName(path)!], Collection.Scan(other.TargetFolder), false);
+        Assert.Equal(("Eva Eins, Zoe Zwei", null), (Assert.Single(plan.Albums).Album.Narrator, plan.Albums[0].Album.Composer));
+        path = Change(path, new TagEdit { Narrator = "Nur Eine" });
+        Assert.Equal(("Autor", "Autor", "Nur Eine", "Nur Eine"), Tags(Path.GetDirectoryName(path)!));
+        path = Change(path, new TagEdit { Narrator = "" });
+        Assert.Equal(("Autor", "Autor", null, null), Tags(Path.GetDirectoryName(path)!));
+        // Ein echter Komponist, etwa der Musik im Hörspiel, bleibt stehen.
+        path = Change(path, new TagEdit { Composer = "Carl Komponist" });
+        path = Change(path, new TagEdit { Narrator = "Eva Eins" });
+        Assert.Equal(("Autor", "Autor", "Carl Komponist", "Eva Eins"), Tags(Path.GetDirectoryName(path)!));
+    }
+
+    [Fact]
+    public void SprecherAlsPlatzhalter()
+    {
+        var album = new AlbumInfo { Artist = "A", Title = "B", Narrator = "Eva", Tracks = [new() { Number = 1, Title = "C" }] };
+        var s = new Settings { FolderPattern = "{albumkuenstler}/{album} ({sprecher})" };
+        Assert.Empty(NameTemplate.UnknownPlaceholders(s.FolderPattern));
+        Assert.StartsWith(Path.Combine("A", "B (Eva)"), NameTemplate.BuildPath(s, album, album.Tracks[0], "MP3"));
+        album.Narrator = null;
+        Assert.StartsWith(Path.Combine("A", "B") + Path.DirectorySeparatorChar, NameTemplate.BuildPath(s, album, album.Tracks[0], "MP3"));
+    }
+
     [Fact]
     public void MusicBrainzKenntFilmmusikUndKomponisten()
     {

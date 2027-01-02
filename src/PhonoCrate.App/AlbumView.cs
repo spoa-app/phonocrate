@@ -241,8 +241,10 @@ public sealed class AlbumView : DockPanel
         if (_discs.FirstOrDefault(i => i.HasCover == true) is not { } item) { if (First is not { } first) return; item = first; }
         // Bei Einzeltiteln stammt das Bild vom ersten Lied, danach geht auch die Suche.
         var what = Loose && All.Count > 0 ? $"{(All[0].Track.Artist != "" ? All[0].Track.Artist : item.Album.Artist)} {All[0].Track.Title}" : $"{item.Album.Artist} {item.Album.Title}";
-        var settings = _model.Settings;
-        _ = new PictureWindow(what, () => CoverFiles.Load(item, settings)).ShowDialog(Window);
+        var (settings, discs, song) = (_model.Settings, _discs, Loose && All.Count > 0 ? All[0].Track : null);
+        _ = new PictureWindow(what, () => CoverFiles.Load(item, settings), cover =>
+            // Nur die CDs, zu denen dieses Bild gehört. Liegen sie in eigenen Ordnern, hat jede ihr eigenes.
+            SetCoverAsync(song != null ? [item] : [.. discs.Where(d => Folders.Same(d.Folder, item.Folder))], song, cover)).ShowDialog(Window);
     }
 
     /// <summary>Liegen die CDs in eigenen Ordnern nebeneinander, ist es der Ordner darüber.</summary>
@@ -322,7 +324,8 @@ public sealed class AlbumView : DockPanel
         var a = item.Album;
         _cover.Show(discs.FirstOrDefault(i => i.HasCover == true) ?? item);
         _title.Text = a.Title;
-        _artist.Text = $"{a.Artist}{(a.Year != "" ? $" ({a.Year})" : "")}{CollectionWindow.DiscText(discs)}";
+        _artist.Text = $"{a.Artist}{(a.Year != "" ? $" ({a.Year})" : "")}{CollectionWindow.DiscText(discs)}"
+            + (_model.Settings.Shows("col.narrator") && string.Join(", ", discs.Select(i => i.Album.Narrator).OfType<string>().Distinct()) is { Length: > 0 } reader ? $"\n{T("Gelesen von")}: {reader}" : "");
         _genres.Children.Clear();
         foreach (var g in discs.SelectMany(i => Areas.Genres(i.Album.Genre)).Distinct(StringComparer.CurrentCultureIgnoreCase)) _genres.Children.Add(GenreTags.Link(g, () => PickGenre?.Invoke(g)));
         FitGenres();

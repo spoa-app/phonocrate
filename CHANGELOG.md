@@ -1,5 +1,17 @@
 # Änderungen an PhonoCrate
 
+## 0.55.0 (02.01.2027)
+
+- Neu: **Hinweisfenster**, wenn sich eine CD oder DVD nicht lesen lässt, etwa wegen Kopierschutz. Es nennt den Grund und hat einen Knopf zum Auswerfen. Es hält nichts an, erscheint je Disc nur einmal und lässt sich in den Einstellungen unter „Laufwerk“ abschalten.
+- Neu: Feld **Gelesen von** bei Hörbüchern, im Hauptfenster, unter „Bearbeiten“ und in der Sammlung, auch für die Suche und als Platzhalter `{sprecher}` in Datei- und Ordnernamen. Der Autor bleibt als Künstler stehen.
+- Neu: **Cover suchen** auch im Hauptfenster, im Cover Art Archive und bei Google Bilder.
+- Neu: **Bilder auf die Coverfläche ziehen**, aus dem Browser oder dem Explorer, oder mit Strg+V einfügen.
+- Neu: **Cover zuschneiden.** Du ziehst ein Quadrat über das Bild, zum Beispiel bei einem Foto der ganzen Hülle. Das geht im Hauptfenster, unter „Bearbeiten“ und im großen Cover der Sammlung. Im Hauptfenster und unter „Bearbeiten“ holt „Ganzes Bild“ bis zum Speichern das ursprüngliche zurück.
+- Neu: Änderst du selbst etwas an den Angaben, verschwindet die Zeile **Edition**. **Treffer wieder zeigen** holt sie zurück, und deine Eingaben stehen dort als „Eigene Angaben“.
+- Behoben: Mit zwei Laufwerken konnten am Ende beide aufgehen, wenn im zweiten eine CD lag, die schon in der Sammlung ist. Jetzt geht nur das Laufwerk auf, aus dem gelesen wurde, die andere CD bleibt liegen. „CD einlesen“ zeigt sie an. Ein Laufwerk, aus dem gerade eine DVD gesichert wird, bleibt immer zu.
+- Geändert: Bei CDs mit weniger als vier Titeln sind Treffer von GnuDB nur noch ein Vorschlag, weil die Kennung dort oft zu einer anderen CD gehört.
+- Geändert: **Bei MusicBrainz eintragen** ist auch da, wenn MusicBrainz beim Einlegen nicht geantwortet hat. Vorher sieht das Programm auf Wunsch noch einmal nach.
+
 ## 0.54.0 (02.01.2027)
 
 - Neu: **Genres als Schildchen**, im Hauptfenster und unter „Bearbeiten“. Eintippen und Enter fügt hinzu, das ✕ entfernt, darunter stehen Vorschläge aus deiner Sammlung. Das erste ist das Hauptgenre. In der Sammlung zeigt ein Klick auf ein Genre alle Alben damit.

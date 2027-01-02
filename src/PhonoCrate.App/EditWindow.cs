@@ -45,7 +45,7 @@ public sealed class EditWindow : Window
     private readonly List<CollectionItem> _items;
     private readonly List<Row> _rows;
     private readonly bool _wholeAlbums;
-    private readonly ComboBox _artist, _album, _year, _disc, _discs, _composer;
+    private readonly ComboBox _artist, _album, _year, _disc, _discs, _composer, _narrator;
     private readonly GenreTags _genre;
     private readonly ComboBox _area = new() { MinWidth = 150 };
     private readonly CheckBox _number = new() { Content = T("CDs in dieser Reihenfolge durchnummerieren") };
@@ -61,6 +61,7 @@ public sealed class EditWindow : Window
     private readonly SelectableTextBlock _preview = new() { TextWrapping = TextWrapping.Wrap };
     private readonly Control _editor, _previewPage;
     private Cover? _cover;
+    private readonly Button _crop = new() { Content = T("Zuschneiden"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center, IsVisible = false };
     private readonly List<Area?> _areas;
     private readonly int _areaBefore;
     private List<MainModel.AlbumChange>? _changes;
@@ -95,6 +96,7 @@ public sealed class EditWindow : Window
         _disc = Field(a => a.DiscNumber.ToString(), false);
         _discs = Field(a => a.DiscCount.ToString(), false);
         _composer = Field(a => a.Composer ?? "", true);
+        _narrator = Field(a => a.Narrator ?? "", true);
         // Bei gemischter Auswahl bleibt ohne Eingabe jedes Album in seinem Bereich.
         var areas = items.Select(i => i.Album.Area).Distinct().ToList();
         _areas = areas.Count > 1 ? [null, .. Areas.All.Cast<Area?>()] : [.. Areas.All.Cast<Area?>()];
@@ -114,11 +116,13 @@ public sealed class EditWindow : Window
         var choose = new Button { Content = T("Cover wählen"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
         choose.Click += async (_, _) => await ChooseCoverAsync();
         _search.Click += async (_, _) => await SearchCoverAsync();
+        _crop.Click += async (_, _) => await CropAsync();
+        ToolTip.SetTip(_crop, T("Cover zuschneiden"));
         // Je Album ein anderes Bild ungesehen zu übernehmen, wäre zu unsicher.
         _search.IsVisible = items.Select(i => i.Folder).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 1;
         ShowCover();
 
-        var fields = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,Auto,Auto"), RowSpacing = 8, ColumnSpacing = 12 };
+        var fields = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"), RowSpacing = 8, ColumnSpacing = 12 };
         void Line(int row, string label, Control control)
         {
             var text = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center };
@@ -154,11 +158,21 @@ public sealed class EditWindow : Window
         Line(5, T("Bereich"), new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*"), ColumnSpacing = 12, Children = { _area, composerLabel, _composer } });
         Zugang.Benenne(_area, T("Bereich"));
         Zugang.Benenne(_composer, T("Komponist"));
-        Line(6, "", _number);
+        Line(6, T("Gelesen von"), _narrator);
+        ToolTip.SetTip(_narrator, T("Bei mehreren Sprechern mit Komma trennen"));
+        // Nur bei Hörbüchern. Bei verschiedenen Bereichen genügt es, wenn eines dabei ist.
+        void ShowNarrator()
+        {
+            var books = _area.SelectedIndex >= 0 && _areas[_area.SelectedIndex] is { } area ? area == Area.Audiobook : _items.Any(i => i.Album.IsAudiobook);
+            foreach (var c in fields.Children.Where(c => Grid.GetRow(c) == 6)) c.IsVisible = books;
+        }
+        _area.SelectionChanged += (_, _) => ShowNarrator();
+        ShowNarrator();
+        Line(7, "", _number);
         var picture = new StackPanel
         {
             Spacing = 8, MinWidth = 180,
-            Children = { new Border { Height = 132, Background = new SolidColorBrush(Color.Parse("#207F7F7F")), BackgroundSizing = BackgroundSizing.InnerBorderEdge, Child = new Panel { Children = { _picture, _pictureText } } }, choose, _search },
+            Children = { new Border { Height = 132, Background = new SolidColorBrush(Color.Parse("#207F7F7F")), BackgroundSizing = BackgroundSizing.InnerBorderEdge, Child = new Panel { Children = { _picture, _pictureText } } }, choose, _search, _crop },
         };
         Grid.SetColumn(picture, 1);
         var album = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 16, Children = { fields, picture }, IsVisible = _wholeAlbums };
@@ -265,6 +279,7 @@ public sealed class EditWindow : Window
     private async void ShowCover()
     {
         _picture.Source = null;
+        _crop.IsVisible = false;
         _pictureText.Text = "";
         var (cover, folder, settings) = (_cover, _items[0].Folder, _model.SettingsFor(_items[0].RecordPath));
         if (cover == null && !_search.IsVisible) { _pictureText.Text = T("Jedes Album behält sein Cover"); return; }
@@ -276,6 +291,7 @@ public sealed class EditWindow : Window
         // Inzwischen kann ein anderes Bild gewählt sein.
         if (cover != _cover) return;
         _picture.Source = picture;
+        _crop.IsVisible = picture != null;
         if (picture == null) _pictureText.Text = T("Kein Cover");
     }
 
@@ -284,6 +300,21 @@ public sealed class EditWindow : Window
         var (cover, problem) = await CoverFile.ChooseAsync(this);
         if (problem != "") _status.Text = problem;
         if (cover != null) { _cover = cover; ShowCover(); }
+    }
+
+    private async Task CropAsync()
+    {
+        var (folder, settings) = (_items[0].Folder, _model.SettingsFor(_items[0].RecordPath));
+        Cover? before;
+        try { before = _cover ?? await Task.Run(() => CoverFiles.Find(folder, settings) is { } file ? OnlineData.ToCover(File.ReadAllBytes(file), T("Albumordner")) : null); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _status.Text = T($"Bild lässt sich nicht öffnen: {e.Message}"); return; }
+        if (before == null) return;
+        var (cover, problem) = await CropWindow.AskAsync(this, before);
+        if (problem != "") _status.Text = problem;
+        if (cover == null) return;
+        _cover = cover;
+        ShowCover();
+        _status.Text = T("Noch ist nichts geändert.");
     }
 
     private async Task SearchCoverAsync()
@@ -313,6 +344,7 @@ public sealed class EditWindow : Window
         if (!_wholeAlbums) return edit;
         (edit.Artist, edit.Title, edit.Year, edit.Genre, edit.NumberDiscs) = (Value(_artist), Value(_album), Value(_year), _genre.Text?.Trim(), _number.IsChecked == true);
         edit.Composer = Value(_composer);
+        if (_narrator.IsVisible) edit.Narrator = Value(_narrator);
         if (_area.SelectedIndex != _areaBefore) (edit.Area, edit.FillGenre) = (_areas[_area.SelectedIndex], true);
         if (edit.Artist == "" || edit.Title == "") { _status.Text = T("Künstler und Album dürfen nicht leer sein."); return null; }
         if (edit.Year is { Length: > 0 } year && !(year.Length >= 4 && year[..4].All(char.IsAsciiDigit))) { _status.Text = T("Das Jahr braucht vier Ziffern."); return null; }

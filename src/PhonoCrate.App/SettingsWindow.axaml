@@ -153,6 +153,7 @@
         <ScrollViewer><StackPanel Classes="page">
           <CheckBox Content="{d:T 'Eingelegte CDs automatisch erkennen'}" IsChecked="{Binding WatchDrives}" />
           <CheckBox d:Help.Text="{d:T 'Nicht, solange im anderen Reiter etwas läuft oder noch nicht übernommen ist.'}" Content="{d:T 'Beim Einlegen zu „CD“ oder „DVD“ wechseln'}" IsChecked="{Binding FollowDisc}" />
+          <CheckBox Content="{d:T 'Hinweisfenster, wenn eine Disc nicht lesbar ist'}" IsChecked="{Binding ShowDiscProblems}" />
           <CheckBox Content="{d:T 'Sofort speichern, wenn die Titeldaten sicher sind'}" IsChecked="{Binding AutoStart}" />
           <CheckBox Content="{d:T 'Unsichere und unbekannte CDs ohne Nachfrage speichern (zum späteren Taggen)'}" IsChecked="{Binding AutoSaveUnknown}" IsEnabled="{Binding AutoStart}" />
           <CheckBox d:Help.Text="{d:T 'Manche CDs haben dort Musik, die kein Player anzeigt. Sie wird Titel 0. Nicht jedes Laufwerk kann das lesen.'}" Content="{d:T 'Versteckte Titel vor dem ersten Lied suchen'}" IsChecked="{Binding FindHiddenTrack}" />

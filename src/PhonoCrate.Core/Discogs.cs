@@ -142,10 +142,13 @@ public sealed partial class OnlineData
         };
         if (album.Area == Area.Classical && composer != "") album.Composer = composer;
         Areas.Current.Agree(album);
+        if (album.IsAudiobook && string.Join(", ", Items(r, "extraartists").Where(a => Str(a, "role").Split(',').Any(x => x.Split('[')[0].Trim() is "Read By" or "Narrator")).Select(a => PlainName(Str(a, "name"))).Distinct()) is { Length: > 0 } reader)
+            album.Narrator = reader;
         var details = string.Join(", ", new[] { album.Year, Str(r, "country"), album.DiscCount > 1 ? T($"CD {album.DiscNumber} von {album.DiscCount}") : "", match == Match.LengthsFit ? T("Titellängen passen") : T("Titellängen weichen ab"), "Discogs" }.Where(x => x != ""));
         album.Description = $"{album.Artist} – {album.Title} ({details})";
         for (var i = 0; i < audio.Count; i++)
             album.Tracks.Add(new() { Number = audio[i].Number, Title = string.Join(" / ", list[i].Titles.Distinct()), Artist = list[i].Artist != "" ? list[i].Artist : album.Artist });
+        Narrator.Take(album);
         return album;
     }
 
