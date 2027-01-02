@@ -312,8 +312,14 @@ public sealed class CollectionWindow : Window
         var main = new DockPanel { Margin = new Thickness(16), Children = { top, bottom, _split } };
         var bar = new PlayerBar(_model, true);
         DockPanel.SetDock(bar, Dock.Bottom);
-        Content = new DockPanel { Children = { bar, main } };
-        Zugang.Reihenfolge(main, bar);
+        var sound = new SoundPanel(_model);
+        DockPanel.SetDock(sound, Dock.Bottom);
+        var whole = new DockPanel { Children = { bar, sound, main } };
+        Content = whole;
+        // Auf niedrigen Fenstern und mit großer Schrift rollt dieser Teil, damit die Alben Platz behalten.
+        void Fit() => sound.MaxHeight = Math.Max(46, whole.Bounds.Height - bar.Bounds.Height - top.Bounds.Height - bottom.Bounds.Height - 32 - 20 - 130);
+        foreach (var part in new Control[] { whole, bar, top, bottom }) part.SizeChanged += (_, _) => Fit();
+        Zugang.Reihenfolge(main, sound, bar);
 
         // Solange die Maustaste gedrückt ist, bleibt die Liste stehen. Sonst ginge der Klick ins Leere.
         AddHandler(PointerPressedEvent, (_, _) => _held = true, Avalonia.Interactivity.RoutingStrategies.Tunnel, true);

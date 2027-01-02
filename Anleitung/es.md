@@ -1,4 +1,4 @@
-# PhonoCrate 0.48.0
+# PhonoCrate 0.49.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -146,6 +146,8 @@ En la **Colección**, marca álbumes o pistas y haz clic en **Reproducir**. Tamb
 
 - **Cola de reproducción:** la abre el botón con las líneas de la barra. Arrastra a ella álbumes o pistas con el ratón y cambia allí el orden, o usa los botones y la tecla Alt con las flechas.
 - **Fundido:** ajusta hasta 12 segundos en la cola. Desactivado, las pistas se siguen sin pausa, lo adecuado para discos en directo y música clásica.
+- **Visualización de la música:** encima de la barra, en la colección, como dos agujas de pletina, como barras por tonos o como forma de onda. Verde es normal, naranja fuerte, rojo cerca del límite. Un clic en el título la contrae.
+- **Ecualizador:** también encima de la barra, al principio contraído y desactivado. Diez controles de 31 Hz a 16 kHz, plantillas como **Realzar graves** o **Clásica** y las tuyas. Un doble clic pone un control a cero. Con **Según el área** la plantilla cambia sola, por ejemplo para audiolibros. Solo cambia lo que oyes, nunca los archivos, y baja el volumen para que nada se sature.
 - **Qué suena después:** en la colección y en la cola, la pista actual aparece en verde con un ▶. La siguiente es amarillo claro (+1), la de después amarillo más oscuro (+2) y la tercera naranja claro (+3). El Auto-DJ también fija las tres siguientes de antemano en cuanto conoce su tempo. Si mueves algo, el orden cambia enseguida.
 - **Auto-DJ:** se activa con el botón de los auriculares de la barra. Elige de la cola la pista cuyo tempo encaja mejor, ajusta el tempo hasta un 8 % sin cambiar el tono y mezcla las dos al compás. Después, la pista vuelve a su propio tempo. Lo que mueves tú se queda en su sitio. Si ningún tempo encaja o no hay un ritmo claro, hace un fundido normal. La primera vez calcula el tempo en segundo plano, unos segundos por pista. No cambia tus archivos de música, solo el orden de la cola.
 - **Dos platos:** el botón con los dos discos en la barra los abre, para mezclar tú mismo. Arrastra canciones de la colección o de la cola al plato A y al plato B. Al cargar una canción por primera vez, el programa calcula tempo, compás y forma de onda. Arriba corren las dos formas de onda, una sobre otra: azul es el bajo, gris el resto, las líneas completas marcan el inicio de cada compás y las rayas cortas los demás golpes. **A compás** toma el tempo y el compás del otro plato, el tono no cambia. A mano cambias el tempo hasta un 16 %, un doble clic en el control lo restablece. Con el control de fundido pasas de un plato a otro, **Pasar al otro** lo hace en 8 segundos. Los platos y el reproductor normal nunca suenan a la vez. Si cierras la ventana, la música se detiene. No hay preescucha con auriculares.

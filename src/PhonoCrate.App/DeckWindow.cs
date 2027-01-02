@@ -46,11 +46,11 @@ public sealed class DeckWindow : Window
         (_model, _decks) = (model, model.OpenDecks());
         Title = T("DJ-Decks");
         MinWidth = 780;
-        MinHeight = 660;
+        MinHeight = 720;
         // So viele Regler übereinander brauchen flachere Zeilen.
         Resources["SliderPreContentMargin"] = Resources["SliderPostContentMargin"] = new GridLength(6);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        Look.Size(this, 1040, 780);
+        Look.Size(this, 1040, 860);
         _sides = [new(this, 0, "A"), new(this, 1, "B")];
 
         _cross.ValueChanged += (_, _) => { if (!_showing) _decks.Cross = _cross.Value / 100; };
@@ -170,6 +170,7 @@ public sealed class DeckWindow : Window
         public Border Box { get; }
         public Button Load { get; }
         private readonly WaveView _whole = new(true) { Height = 40, Cursor = new Cursor(StandardCursorType.Hand) };
+        private readonly MeterView _meter;
         private readonly TextBlock _title = new() { TextTrimming = TextTrimming.CharacterEllipsis };
         private readonly TextBlock _status = new() { TextTrimming = TextTrimming.CharacterEllipsis, Classes = { "hint" } };
         private readonly TextBlock _now = new() { VerticalAlignment = VerticalAlignment.Center, MinWidth = 36, TextAlignment = TextAlignment.Right };
@@ -184,6 +185,7 @@ public sealed class DeckWindow : Window
         public Side(DeckWindow window, int side, string name)
         {
             (_decks, _side, _name) = (window._decks, side, name);
+            _meter = new(_decks.MeterOf(side), window._model.Player.MeterKind) { Height = 72, IsVisible = window._model.MeterOpen };
             _play = PlayerBar.Icon(new Button { Classes = { "accent" } }, PlayerBar.PlayShape, T($"Deck {name}") + ": " + T("Abspielen"));
             _back = PlayerBar.Icon(new Button(), BackShape, T($"Deck {name}") + ": " + T("Zum ersten Schlag"));
             Load = new Button { Content = T($"Auf Deck {name} legen") };
@@ -225,7 +227,7 @@ public sealed class DeckWindow : Window
                 Child = new StackPanel
                 {
                     Spacing = 4,
-                    Children = { Row(heading, _title), _status, _whole, line, Row(buttons, _tempoText), Row(new TextBlock { Text = T("Tempo"), VerticalAlignment = VerticalAlignment.Center }, _tempo), Row(new TextBlock { Text = T("Lautstärke"), VerticalAlignment = VerticalAlignment.Center }, _volume) },
+                    Children = { Row(heading, _title), _status, _whole, line, _meter, Row(buttons, _tempoText), Row(new TextBlock { Text = T("Tempo"), VerticalAlignment = VerticalAlignment.Center }, _tempo), Row(new TextBlock { Text = T("Lautstärke"), VerticalAlignment = VerticalAlignment.Center }, _volume) },
                 },
             };
             Box.Bind(Border.BackgroundProperty, Box.GetResourceObservable("SystemControlBackgroundAltHighBrush"));

@@ -1,4 +1,4 @@
-# PhonoCrate 0.48.0
+# PhonoCrate 0.49.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -146,6 +146,8 @@ Fil-**Kollezzjoni** agħżel albums jew traċċi u kklikkja fuq **Daqq**. Taħde
 
 - **Kju:** tiftaħha l-buttuna bil-linji fl-istrixxa. Iġbed fiha albums jew traċċi bil-maws u ibdel l-ordni hemm, jew uża l-buttuni u t-tasta Alt mal-vleġeġ.
 - **Taħlit bejn it-traċċi:** issettja sa 12-il sekonda fil-kju. Meta jkun mitfi, it-traċċi jindaqqu wara xulxin bla waqfa, kif jixraq għal albums live u mużika klassika.
+- **Wiri tal-mużika:** Fuq il-bar fil-kollezzjoni, b'żewġ labar bħal fuq tape deck, bi vireg skont it-toni jew bħala forma tal-mewġa. Aħdar huwa normali, oranġjo għoli, aħmar qrib il-limitu. Klikk fuq it-titlu jagħlqu.
+- **Ekwalizzatur:** Ukoll fuq il-bar, fil-bidu magħluq u mitfi. Għaxar slajders minn 31 Hz sa 16 kHz, mudelli lesti bħal **Għolli l-baxx** jew **Klassika** u tiegħek. Klikk doppja ġġib slajder għal żero. B'**Skont il-qasam** il-mudell jinbidel waħdu, pereżempju għall-awdjokotba. Ibiddel biss dak li tisma', qatt il-fajls, u jbaxxi l-volum biex xejn ma jitgħawweġ.
 - **X'jiġi wara:** fil-kollezzjoni u fil-kju, it-traċċa li qed tindaqq hija ħadra u għandha ▶. Dik li jmiss hija safra ċara (+1), ta' warajha safra aktar skura (+2), u t-tielet waħda oranġjo ċar (+3). Anke l-Auto-DJ jagħżel it-tlieta li jmiss minn qabel, hekk kif ikun jaf it-tempo tagħhom. Jekk iċċaqlaq xi ħaġa, l-ordni tinbidel mill-ewwel.
 - **Auto-DJ:** il-buttuna bil-headphones fil-barra tixgħelu. Jagħżel mill-kju t-traċċa li t-tempo tagħha jaqbel l-aktar, jaġġusta t-tempo sa 8% mingħajr ma jbiddel it-ton, u jħallat it-tnejn mar-ritmu. Wara, it-traċċa terġa' lura għat-tempo tagħha. Dak li ċċaqlaq int jibqa' f'postu. Jekk l-ebda tempo ma jaqbel jew ma jkunx hemm ritmu ċar, isir taħlit sempliċi bejn it-traċċi. L-ewwel darba jsib it-tempo fl-isfond, u dan jieħu ftit sekondi għal kull traċċa. Ma jbiddilx il-fajls tal-mużika tiegħek, iżda biss l-ordni tal-kju.
 - **Żewġ decks:** il-buttuna biż-żewġ diski fil-barra tiftaħhom, biex tħallat int stess. Kaxkar traċċi mill-kollezzjoni jew mill-kju fuq deck A u deck B. Meta traċċa titgħabba l-ewwel darba, il-programm isib it-tempo, ir-ritmu u l-forma tal-mewġa. Fuq, iż-żewġ forom jimxu waħda fuq l-oħra: il-blu huwa l-bass, il-griż il-bqija, linji sħaħ juru l-bidu ta' kull miżura, sinjali qosra t-taħbitiet l-oħra. **Fit-tempo** jieħu t-tempo u r-ritmu mid-deck l-ieħor, l-għoli tal-ħoss ma jinbidilx. Bl-idejn tista' tbiddel it-tempo sa 16 %, klikk doppja fuq il-kontroll treġġgħu lura. Bil-kontroll tat-tranżizzjoni taqleb bejn id-decks, **Għaddi għall-ieħor** jagħmilha fi 8 sekondi. Id-decks u l-plejer normali qatt ma jdoqqu flimkien. Jekk tagħlaq it-tieqa, il-mużika tieqaf. M'hemmx smigħ minn qabel bil-headphones.

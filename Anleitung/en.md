@@ -1,4 +1,4 @@
-# PhonoCrate 0.48.0
+# PhonoCrate 0.49.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -146,6 +146,8 @@ In the **Collection**, select albums or tracks and click **Play**. A double clic
 
 - **Queue:** The button with the lines in the bar opens it. Drag albums or tracks into it with the mouse and rearrange them there, or use the buttons and the Alt key with the arrow keys.
 - **Crossfade:** Set up to 12 seconds in the queue. When it is off, tracks follow without a gap, which is right for live albums and classical music.
+- **Music display:** Above the bar in the collection, as two needles like on a tape deck, as bars across the pitches or as a waveform. Green is normal, orange loud, red close to the limit. A click on the heading collapses it.
+- **Equalizer:** Also above the bar, collapsed and off at first. Ten sliders from 31 Hz to 16 kHz, ready-made presets such as **Boost bass** or **Classical**, and your own. Double-click a slider to set it to zero. With **Match the area** the preset changes by itself, for example for audiobooks. It only changes what you hear, never the files, and turns the volume down so that nothing clips.
 - **What comes next:** In the collection and in the queue, the current track is green and carries a ▶. The next one is light yellow (+1), the one after that darker yellow (+2), the third light orange (+3). Auto-DJ also picks the next three in advance as soon as it knows their tempo. If you move something, the order changes at once.
 - **Auto-DJ:** The headphones button in the bar turns it on. It picks the track from the queue whose tempo fits best, adjusts the tempo by up to 8% without changing the pitch, and mixes both on the beat. After that the track returns to its own tempo. Anything you move yourself stays where it is. If no tempo fits or there is no clear beat, it simply crossfades. The first time, it works out the tempo in the background, which takes a few seconds per track. It does not change your music files, only the order of the queue.
 - **Two decks:** The button with the two records in the bar opens them, for mixing yourself. Drag tracks from the collection or the queue onto deck A and deck B. When a track is first loaded, the program works out tempo, beat and waveform. At the top, both waveforms run one above the other: blue is the bass, grey the rest, full lines mark the start of each bar, short ticks the other beats. **In sync** takes over tempo and beat from the other deck, the pitch stays the same. By hand you can change the tempo by up to 16%, a double-click on the slider resets it. The crossfader moves between the decks, **Fade across** does it in 8 seconds. The decks and the normal player never play at the same time. Closing the window stops the music. There is no headphone cueing.

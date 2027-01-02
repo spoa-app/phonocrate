@@ -1,4 +1,4 @@
-# PhonoCrate 0.48.0
+# PhonoCrate 0.49.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -146,6 +146,8 @@ Nella **Raccolta** seleziona album o tracce e fai clic su **Riproduci**. Va bene
 
 - **Coda:** la apre il pulsante con le linee nella barra. Trascinaci album o tracce con il mouse e cambiane l'ordine, oppure usa i pulsanti e il tasto Alt con le frecce.
 - **Dissolvenza:** imposta fino a 12 secondi nella coda. Se è disattivata, le tracce si susseguono senza pausa, come serve per gli album dal vivo e la musica classica.
+- **Visualizzazione della musica:** sopra la barra nella raccolta, con due lancette come su una piastra a cassette, con barre per altezza dei suoni o come forma d'onda. Verde è normale, arancione forte, rosso vicino al limite. Un clic sul titolo la comprime.
+- **Equalizzatore:** anch'esso sopra la barra, all'inizio compresso e disattivato. Dieci cursori da 31 Hz a 16 kHz, modelli pronti come **Aumenta i bassi** o **Classica** e i tuoi. Un doppio clic riporta un cursore a zero. Con **In base al settore** il modello cambia da solo, per esempio per gli audiolibri. Cambia solo ciò che senti, mai i file, e abbassa il volume perché nulla distorca.
 - **Che cosa viene dopo:** nella raccolta e nella coda la traccia in corso è verde e porta un ▶. La successiva è giallo chiaro (+1), quella dopo giallo più scuro (+2), la terza arancione chiaro (+3). Anche l'Auto-DJ stabilisce in anticipo le tre successive, appena ne conosce il tempo. Se sposti qualcosa, l'ordine cambia subito.
 - **Auto-DJ:** si attiva con il pulsante delle cuffie nella barra. Sceglie dalla coda la traccia con il tempo più adatto, regola il tempo fino all'8 % senza cambiare l'intonazione e mixa le due a ritmo. Poi la traccia torna al proprio tempo. Ciò che sposti tu resta al suo posto. Se nessun tempo è adatto o il ritmo non è chiaro, fa una semplice dissolvenza. La prima volta determina il tempo in background, pochi secondi per traccia. Non modifica i file musicali, solo l'ordine della coda.
 - **Due piatti:** il pulsante con i due dischi nella barra li apre, per mixare da te. Trascina brani dalla raccolta o dalla coda sul piatto A e sul piatto B. Al primo caricamento il programma calcola tempo, battuta e forma d'onda. In alto le due forme d'onda scorrono una sopra l'altra: il blu è il basso, il grigio il resto, le linee intere segnano l'inizio di ogni battuta, i trattini gli altri colpi. **A tempo** prende tempo e battuta dall'altro piatto, l'altezza del suono non cambia. A mano cambi il tempo fino al 16 %, un doppio clic sul cursore lo ripristina. Con il cursore di dissolvenza passi da un piatto all'altro, **Passa all’altro** lo fa in 8 secondi. I piatti e il lettore normale non suonano mai insieme. Se chiudi la finestra, la musica si ferma. Non c'è il preascolto in cuffia.

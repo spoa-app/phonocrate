@@ -320,9 +320,37 @@ public sealed class MainModel : Observable
     public Decks OpenDecks()
     {
         if (_decks != null) return _decks;
-        _decks = new(OpenSound, NewOutput(), Loudnesses) { Volume = Player.Volume };
+        _decks = new(OpenSound, NewOutput(), Loudnesses) { Volume = Player.Volume, Tone = Player.Tone };
         _decks.Started += Player.Pause;
         return _decks;
+    }
+
+    /// <summary>Was über der Abspielleiste aufgeklappt ist.</summary>
+    public bool MeterOpen { get => Settings.Player.MeterOpen; set { Settings.Player.MeterOpen = value; SavePlayer(); } }
+    public bool EqualizerOpen { get => Settings.Player.EqualizerOpen; set { Settings.Player.EqualizerOpen = value; SavePlayer(); } }
+
+    /// <summary>Gilt sofort für Player und Decks.</summary>
+    public void SetTone(EqualizerSettings tone)
+    {
+        Player.Tone = tone;
+        if (_decks != null) _decks.Tone = tone;
+        SavePlayer();
+    }
+
+    private (Collection? Of, Dictionary<string, Area> Places) _areas = (null, []);
+    /// <summary>Bereich des Albums, in dessen Ordner ein Listeneintrag liegt.</summary>
+    private Area? AreaAt(string path)
+    {
+        if (Collection is not { } all) return null;
+        if (_areas.Of != all)
+        {
+            var places = new Dictionary<string, Area>(StringComparer.OrdinalIgnoreCase);
+            foreach (var i in all.Items) places.TryAdd(Path.GetRelativePath(Settings.EffectiveCollectionFolder, i.Folder).Replace(Path.DirectorySeparatorChar, '/'), i.Album.Area);
+            _areas = (all, places);
+        }
+        for (var at = path.LastIndexOf('/'); at > 0; at = path.LastIndexOf('/', at - 1))
+            if (_areas.Places.TryGetValue(path[..at], out var area)) return area;
+        return null;
     }
 
     public void CloseDecks()
@@ -340,11 +368,11 @@ public sealed class MainModel : Observable
         var root = Settings.EffectiveCollectionFolder;
         var lists = new Playlists(root);
         var numbers = number is { } one ? [one] : item.Album.Tracks.OrderBy(t => t.ShownNumber).Select(t => t.Number);
-        return numbers.Select(n => lists.Entry(item, n)).OfType<PlaylistEntry>().DistinctBy(e => e.Path).Select(e => PlayItem(e, item.Album.Title));
+        return numbers.Select(n => lists.Entry(item, n)).OfType<PlaylistEntry>().DistinctBy(e => e.Path).Select(e => PlayItem(e, item.Album.Title, item.Album.Area));
     }
 
-    public PlayItem PlayItem(PlaylistEntry e, string album = "") =>
-        new(Path.GetFullPath(Path.Combine(Settings.EffectiveCollectionFolder, e.Path.Replace('/', Path.DirectorySeparatorChar))), e.Artist, e.Title, album, e.Seconds);
+    public PlayItem PlayItem(PlaylistEntry e, string album = "", Area? area = null) =>
+        new(Path.GetFullPath(Path.Combine(Settings.EffectiveCollectionFolder, e.Path.Replace('/', Path.DirectorySeparatorChar))), e.Artist, e.Title, album, e.Seconds) { Area = area ?? AreaAt(e.Path) };
 
     /// <summary>Speichert Lautstärke, Überblenden und Schalter, sobald eine Sekunde lang nichts mehr daran gedreht wurde.</summary>
     public void SavePlayer()
@@ -363,7 +391,7 @@ public sealed class MainModel : Observable
     {
         _playerSave?.Stop();
         var p = Player;
-        Settings.Player = new() { Volume = p.Volume, FadeSeconds = p.FadeSeconds, SameLoudness = p.SameLoudness, Shuffle = p.Shuffle, Repeat = p.Repeat, AutoDj = p.AutoDj };
+        Settings.Player = Settings.Player with { Volume = p.Volume, FadeSeconds = p.FadeSeconds, SameLoudness = p.SameLoudness, Shuffle = p.Shuffle, Repeat = p.Repeat, AutoDj = p.AutoDj, Equalizer = p.Tone, Meter = p.MeterKind };
         var save = Settings.Snapshot(Program.SettingsPath);
         try { if (wait) save(); else await Task.Run(save); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Status = T($"Einstellung nicht gespeichert: {e.Message}"); }

@@ -1,5 +1,13 @@
 # Änderungen an PhonoCrate
 
+## 0.49.0 (02.01.2027)
+
+- Neu: **Anzeige zur Musik** über der Abspielleiste der Sammlung, wahlweise zwei Zeiger wie am Tapedeck, Balken mit Frequenzen oder die Schwingung. Grün ist normal, orange laut, rot nah an der Grenze. Auch in den DJ-Decks, je Deck eine.
+- Neu: **Equalizer** mit zehn Bändern von 31 Hz bis 16 kHz, fertigen und eigenen Vorlagen. Ab Werk ist er aus. Er ändert nur, was du hörst, nie die Dateien, und senkt die Lautstärke so weit, dass nichts übersteuert.
+- Auf Wunsch wechselt die Vorlage passend zum Bereich, zum Beispiel für Hörbücher. Auch das ist ab Werk aus.
+- „Gleiche Lautstärke für alle Stücke“ steht jetzt auch direkt über der Abspielleiste.
+- Beide Teile lassen sich mit einem Klick auf die Überschrift einklappen, das Programm merkt es sich.
+
 ## 0.48.0 (02.01.2027)
 
 - Neu: **Bei MusicBrainz eintragen.** Kennt MusicBrainz deine CD noch nicht, öffnet der Knopf dort die passende Seite, und alles ist schon ausgefüllt. Du prüfst die Angaben und schickst sie mit deinem kostenlosen Konto selbst ab. Danach erkennt jeder diese CD.

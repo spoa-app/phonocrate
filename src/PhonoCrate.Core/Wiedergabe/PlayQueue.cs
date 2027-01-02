@@ -11,6 +11,8 @@ public sealed class PlayItem(string path, string artist, string title, string al
     public string Title => title;
     public string Album => album;
     public int Seconds => seconds;
+    /// <summary>Null, wenn das Album nicht bekannt ist.</summary>
+    public Area? Area { get; init; }
     public string Name => Artist != "" ? $"{Artist} – {Title}" : Title;
     /// <summary>Warum sich das Stück nicht abspielen ließ. Es wird dann übersprungen.</summary>
     public string Problem { get; internal set; } = "";

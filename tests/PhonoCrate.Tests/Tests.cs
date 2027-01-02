@@ -181,7 +181,9 @@ public class SettingsTests
         foreach (var p in typeof(Settings).GetProperties().Where(p => p.CanWrite).Where(p => p.PropertyType == typeof(bool))) p.SetValue(s, !(bool)p.GetValue(s)!);
         s.Save(path);
         var l = Settings.Load(path);
-        foreach (var p in typeof(Settings).GetProperties().Where(p => p.SetMethod is { IsPublic: true })) Assert.Equal(p.GetValue(s), p.GetValue(l));
+        foreach (var p in typeof(Settings).GetProperties().Where(p => p.SetMethod is { IsPublic: true })) Assert.Equal(Text(p, s), Text(p, l));
+        // Ein Datensatz mit Listen darin gleicht nur sich selbst.
+        static object? Text(System.Reflection.PropertyInfo p, Settings s) => p.PropertyType == typeof(PlayerSettings) ? System.Text.Json.JsonSerializer.Serialize(s.Player) : p.GetValue(s);
     }
 
     /// <summary>Windows gibt einen Schreibaufruf nie zurück. Das hält weder den Aufrufer noch spätere Stände auf.</summary>
