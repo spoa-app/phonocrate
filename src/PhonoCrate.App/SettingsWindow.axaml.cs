@@ -53,6 +53,10 @@ public partial class SettingsWindow : Window
         else AppState.Text = T($"Du hast Version {OnlineData.Version}. {""}").TrimEnd();
     }
 
+    /// <summary>Öffnet den Laufwerkstest über diesem Fenster.</summary>
+    public Func<Window, Task>? OpenDriveTest { get; init; }
+    private async void TestDrives(object? s, RoutedEventArgs e) { if (OpenDriveTest is { } open) await open(this); }
+
     private readonly List<(string Id, CheckBox Box)> _parts = [];
 
     /// <summary>Ein Häkchen je Teil der Fenster, in Spalten.</summary>

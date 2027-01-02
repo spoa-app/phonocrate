@@ -867,6 +867,28 @@ public sealed class MainModel : Observable
     private string IdleText() => BatchMode ? T("Stapelbetrieb: Leg eine CD nach der anderen ein. Unklare CDs kommen auf die Liste „Nacharbeiten“.")
         : Settings.WatchDrives ? T("Leg eine Audio-CD ein. Sie wird automatisch erkannt.") : T("Leg eine Audio-CD ein und klicke auf „CD einlesen“.");
 
+    /// <summary>Hält die Laufwerke frei, etwa für den Laufwerkstest: Eine eingelegte CD wird so lange nicht gelesen.</summary>
+    /// <returns>Gibt sie beim Entsorgen wieder her. Null mit Begründung, wenn sie gerade gebraucht werden.</returns>
+    public async Task<(IDisposable? Hold, string Problem)> HoldDrivesAsync()
+    {
+        if (Busy || DriveInUse()) return (null, T("Gerade wird eine CD oder DVD gelesen. Bitte versuch es danach noch einmal."));
+        Busy = true;
+        for (var i = 0; _checking && i < 300; i++) await Task.Delay(100);
+        return (new Held(() => { _worked = true; Busy = false; }), "");
+    }
+    private sealed class Held(Action release) : IDisposable
+    {
+        private Action? _release = release;
+        public void Dispose() => Interlocked.Exchange(ref _release, null)?.Invoke();
+    }
+
+    /// <summary>Alle Laufwerke mit dem Inhaltsverzeichnis ihrer Musik-CD, auch wenn in den Einstellungen nur eines gewählt ist.</summary>
+    public Task<List<(IDiscDrive Drive, Toc? Toc)>> LookIntoDrivesAsync() => Task.Run(() => (Program.DemoMode ? FindDrives() : WindowsDrive.FindAll()).Select(d =>
+    {
+        try { return (d, d.MediaState() != null && d.ReadToc() is { HasAudio: true, IsContradictory: false } toc ? toc : null); }
+        catch (IOException) { return (d, (Toc?)null); }
+    }).ToList());
+
     /// <summary>Weitere simulierte Laufwerke für die Tests.</summary>
     public static List<IDiscDrive> MoreDrives { get; } = [];
 

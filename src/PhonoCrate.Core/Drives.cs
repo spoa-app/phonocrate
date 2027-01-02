@@ -16,12 +16,14 @@ public interface IDiscDrive
     bool? ReadEmphasis(int sector) => null;
     void SetSpeed(int factor);
     void Eject();
+    /// <summary>Modell und Anschluss. Null, wenn das Laufwerk nichts verrät.</summary>
+    DriveDetails? Details() => null;
 }
 
 /// <summary>Zugriff auf ein echtes Laufwerk über die Windows-Schnittstelle. Braucht keine Administratorrechte.</summary>
 public sealed unsafe partial class WindowsDrive(string letter) : IDiscDrive, IDisposable
 {
-    private const uint CheckVerify2 = 0x2D0800, ReadTocCode = 0x24000, RawRead = 0x2403E, SetSpeedCode = 0x24060, EjectMedia = 0x2D4808;
+    private const uint CheckVerify2 = 0x2D0800, ReadTocCode = 0x24000, RawRead = 0x2403E, SetSpeedCode = 0x24060, EjectMedia = 0x2D4808, QueryProperty = 0x2D1400, ScsiAddress = 0x41018;
     private const uint GenericRead = 0x80000000;
     private SafeFileHandle? _reader;
 
@@ -100,6 +102,39 @@ public sealed unsafe partial class WindowsDrive(string letter) : IDiscDrive, IDi
         CloseReader();
         using var h = Open();
         Control(h, EjectMedia, null, 0, null, 0);
+    }
+
+    public DriveDetails? Details()
+    {
+        using var h = CreateFileW($@"\\.\{Name}", 0, 3, 0, 3, 0, 0);
+        if (h.IsInvalid) return null;
+        // Zwei Nullen fragen nach der Beschreibung des Geräts.
+        var query = stackalloc byte[12];
+        new Span<byte>(query, 12).Clear();
+        var buffer = stackalloc byte[1024];
+        if (!DeviceIoControl(h, QueryProperty, query, 12, buffer, 1024, out var size, 0)) return null;
+        var address = stackalloc byte[8];
+        var place = DeviceIoControl(h, ScsiAddress, null, 0, address, 8, out var got, 0) && got == 8 ? $"{address[4]}.{address[5]}" : "";
+        return ParseDetails(new ReadOnlySpan<byte>(buffer, (int)size), place);
+    }
+
+    /// <summary>Aufbau: ab Byte 12 die Stellen von Hersteller, Modell und Firmware, ab Byte 28 die Art des Anschlusses. Die Seriennummer bleibt außen vor.</summary>
+    /// <param name="place">Anschluss und Kanal. Zwei Laufwerke an derselben Stelle hängen bei IDE am selben Kabel.</param>
+    public static DriveDetails? ParseDetails(ReadOnlySpan<byte> data, string place)
+    {
+        if (data.Length < 32) return null;
+        var parts = new List<string>();
+        for (var i = 12; i <= 20; i += 4)
+        {
+            var at = BitConverter.ToInt32(data[i..]);
+            if (at <= 0 || at >= data.Length) continue;
+            var rest = data[at..];
+            var end = rest.IndexOf((byte)0);
+            if (System.Text.Encoding.ASCII.GetString(end < 0 ? rest : rest[..end]).Trim() is { Length: > 0 } part) parts.Add(part);
+        }
+        var bus = BitConverter.ToInt32(data[28..]);
+        var connection = bus switch { 1 => "SCSI", 2 or 3 => "IDE/ATAPI", 4 => "FireWire", 7 => "USB", 8 => "RAID", 11 => "SATA", _ => T("Anschluss unbekannt") };
+        return new(string.Join(' ', parts), connection, bus is 2 or 3 ? place : "");
     }
 
     public void Dispose() => CloseReader();

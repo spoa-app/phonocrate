@@ -164,6 +164,7 @@
           <CheckBox Content="{d:T 'Zuletzt gelesene CD anzeigen, bis eine neue eingelegt wird'}" IsChecked="{Binding KeepLastDisc}" />
           <CheckBox Content="{d:T 'Ton bei Rückfragen und am Ende'}" IsChecked="{Binding PlaySound}" />
           <Grid Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Laufwerk, leer für alle'}" Classes="label" /><TextBox Text="{Binding Drive}" PlaceholderText="D:" /></Grid>
+          <Button x:Name="DriveTestButton" d:Help.Text="{d:T 'Zeigt, ob dein PC aus zwei Laufwerken gleichzeitig schneller liest als nacheinander und ob sie sich dabei stören.'}" Content="{d:T 'Laufwerke testen …'}" Click="TestDrives" />
           <Grid d:Help.Text="{d:T 'Sicher dauert länger, findet aber Lesefehler, die du sonst erst beim Hören bemerkst.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Lesemodus'}" Classes="label" />
             <ComboBox x:Name="Mode"><ComboBoxItem Content="{d:T 'Schnell (einmal lesen)'}" /><ComboBoxItem Content="{d:T 'Sicher (zweimal lesen und vergleichen)'}" /></ComboBox></Grid>
           <Grid d:Help.Text="{d:T 'So oft liest das Laufwerk eine schwierige Stelle erneut. Mehr hilft bei Kratzern, dauert aber länger.'}" Classes="row" ColumnDefinitions="260,*"><TextBlock Text="{d:T 'Versuche bei Lesefehlern'}" Classes="label" /><NumericUpDown Value="{Binding ReadRetries}" Minimum="1" Maximum="100" /></Grid>

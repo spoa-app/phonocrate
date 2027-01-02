@@ -20,6 +20,9 @@ public sealed class SimulatedDrive(Toc toc, string name = "Demo") : IDiscDrive
     public bool? Emphasis { get; set; }
     public bool? ReadEmphasis(int sector) => Emphasis;
 
+    public DriveDetails? About { get; set; }
+    public DriveDetails? Details() => About;
+
     public uint? MediaState() => _state;
     public Toc ReadToc() => Toc;
     public void SetSpeed(int factor) { }

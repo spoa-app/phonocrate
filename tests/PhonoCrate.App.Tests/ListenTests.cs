@@ -315,6 +315,48 @@ public partial class AccessTests
         return true;
     }, CancellationToken.None);
 
+    [Fact]
+    public Task SprecherUndLaufwerkstest() => _stage.Session.Dispatch(async () =>
+    {
+        try
+        {
+            var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "laufwerkstest"), PlaySound = false, WatchDrives = false, CompareChecksums = false, DownloadCover = false, AutoStart = false, CheckForUpdates = false });
+            main.Show();
+            var model = (MainModel)main.DataContext!;
+            var first = Inside<PhonoCrate.Core.SimulatedDrive>(model, "_demoDrive");
+            var window = new DriveTestWindow(model, TimeSpan.FromMilliseconds(400));
+            window.Show(main);
+            string Said() => Inside<SelectableTextBlock>(window, "Status").Text ?? "";
+            var start = Inside<Button>(window, "Start");
+            Button By(string text) => window.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == text);
+            void Click(Button b) => b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            await Wait(() => Said().Contains("Neu suchen"));
+            // Solange das Fenster offen ist, liest sonst niemand. Ein zweites bekommt nichts.
+            Assert.True(model.Busy && !start.IsEnabled);
+            Assert.Null((await model.HoldDrivesAsync()).Hold);
+
+            var other = new PhonoCrate.Core.SimulatedDrive(PhonoCrate.Core.Demo.UnknownToc, "F:") { About = new("BD-RE Beispiel 1.05", "SATA"), Disturb = (_, _) => Thread.Sleep(1) };
+            (first.About, first.Disturb) = (new("DVD-RW Beispiel 2.01", "IDE/ATAPI", "0.0"), (_, _) => Thread.Sleep(1));
+            MainModel.MoreDrives.Add(other);
+            Click(By("Neu suchen"));
+            await Wait(() => start.IsEnabled);
+            Shoot(window, "laufwerkstest-bereit");
+            Click(start);
+            await Wait(() => Said() == "Fertig.");
+            Shoot(window, "laufwerkstest-fertig");
+            var report = Inside<SelectableTextBlock>(window, "_report").Text!;
+            Assert.Contains("F: BD-RE Beispiel 1.05, SATA", report);
+            Assert.Contains("F: Nur dieses Laufwerk ging auf.", report);
+            Assert.Equal((1, 1), (first.Ejected, other.Ejected));
+            Assert.False(start.IsEnabled);
+            window.Close();
+            Assert.False(model.Busy);
+            main.Close();
+        }
+        finally { MainModel.MoreDrives.Clear(); }
+        return true;
+    }, CancellationToken.None);
+
     /// <summary>Der Ausschnitt ist immer quadratisch, bleibt im Bild und kommt jedes Mal aus dem ursprünglichen Bild.</summary>
     [Fact]
     public Task SprecherUndCoverZuschneiden() => _stage.Session.Dispatch(async () =>

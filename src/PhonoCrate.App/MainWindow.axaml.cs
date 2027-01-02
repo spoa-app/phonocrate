@@ -360,7 +360,7 @@ public partial class MainWindow : Window
         // Zwei offene Fassungen würden sich gegenseitig überschreiben.
         if (_settings != null) { _settings.Activate(); return; }
         var owner = from ?? this;
-        var window = _settings = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea, _newVersion);
+        var window = _settings = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea, _newVersion) { OpenDriveTest = w => new DriveTestWindow(_model).ShowDialog(w) };
         Settings? changed;
         try { changed = await window.ShowDialog<Settings?>(owner); }
         finally { _settings = null; }
