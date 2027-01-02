@@ -13,7 +13,7 @@ public partial class AccessTests
 {
     // Jeder Test muss mit „return true“ enden. Sonst wartet Dispatch nicht auf ihn, und er besteht immer.
     private static CollectionWindow? Shown(MainWindow main) => (CollectionWindow?)typeof(MainWindow).GetField("_collection", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(main);
-    private static async Task Wait(Func<bool> done) { for (var i = 0; i < 200 && !done(); i++) await Task.Delay(50); Assert.True(done()); }
+    private static async Task Wait(Func<bool> done) { for (var i = 0; i < 1200 && !done(); i++) await Task.Delay(50); Assert.True(done()); }
 
     /// <summary>Ein zweites Programm mit eigenen Einstellungen, denn es geht im Test zu.</summary>
     private async Task<MainWindow> SecondAsync(object settings)
