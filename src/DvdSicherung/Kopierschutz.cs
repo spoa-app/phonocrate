@@ -25,6 +25,8 @@ public static class Kopierschutz
         var sektor = new byte[Sektor.Groesse];
         foreach (var vob in inhalt.Dateien.Where(IstVob))
         {
+            // Kam nach so vielen Versuchen noch nichts, kostet jeder weitere nur Minuten.
+            if (gelesen == 0 && fehler >= 6) break;
             using var strom = inhalt.Oeffnen(vob);
             var anzahl = vob.Groesse / Sektor.Groesse;
             // Stichprobe: höchstens 100 gleichmäßig verteilte Sektoren pro Datei. Beim Kopieren wird jeder Sektor geprüft.

@@ -177,6 +177,9 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             var main = new MainWindow();
             main.Show();
             main.Activate();
+            // Kommt die Antwort aus dem Netz erst während der Prüfung, springt die Tastatur mittendrin zu „Künstler“.
+            var own = (MainModel)main.DataContext!;
+            for (var i = 0; i < 300 && !(own.IsStored || own.LookFailed || Inside<bool>(own, "_looked")); i++) await Task.Delay(100);
             await Check("Hauptfenster", main);
             // Der Kopf der Titelliste erscheint sonst nur mit einer CD im Laufwerk.
             main.FindControl<CheckBox>("AllTracks")!.GetLogicalAncestors().OfType<DockPanel>().First().IsVisible = true;

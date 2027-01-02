@@ -210,6 +210,8 @@ public sealed class Settings
     public bool KeepLastDisc { get; set; } = true;
     public ReadMode ReadMode { get; set; } = ReadMode.Secure;
     public int ReadRetries { get; set; } = 10;
+    /// <summary>Fertige FLAC-Dateien zurücklesen und mit dem Gelesenen vergleichen.</summary>
+    public bool VerifyFiles { get; set; } = true;
     public int ReadOffsetSamples { get; set; }
     /// <summary>Lesegeschwindigkeit als Vielfaches, 0 für die höchste.</summary>
     public int ReadSpeed { get; set; }

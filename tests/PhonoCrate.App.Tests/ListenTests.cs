@@ -405,7 +405,7 @@ public partial class AccessTests
         await Wait(() => model.Collection?.Items.Any(i => i.Record.Videos != null) == true);
         var view = new AlbumView(model, new Covers(model.Settings.ForCollection), _ => { });
         view.Show([[.. model.Collection!.Items.Where(i => i.Record.Videos != null)]]);
-        Assert.Contains(Inside<WrapPanel>(view, "_videos").Children.OfType<Button>(), b => (b.Content as string)!.EndsWith("Ein Lied"));
+        Assert.Contains(Inside<WrapPanel>(view, "_videos").Children.OfType<Button>(), b => (b.Content as string)!.Contains("Ein Lied"));
         main.Close();
         return true;
     }, CancellationToken.None);

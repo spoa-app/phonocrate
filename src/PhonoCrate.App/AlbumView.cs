@@ -348,8 +348,7 @@ public sealed class AlbumView : DockPanel
         {
             // MP4 spielt jedes Programm, das Original nicht unbedingt.
             var file = Path.Combine(item.Folder, video.Files.Find(f => f.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase)) ?? video.Files[0]);
-            var play = new Button { Content = $"▶ {T("Video")}: {video.Title}" };
-            Zugang.Benenne(play, T($"Video ansehen: {video.Title}"));
+            var play = new Button { Content = T($"Video ansehen: {video.Title}") };
             play.Click += (_, _) => _model.OpenFile(file);
             _videos.Children.Add(play);
         }

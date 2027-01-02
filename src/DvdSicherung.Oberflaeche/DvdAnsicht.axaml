@@ -71,7 +71,7 @@
               </StackPanel>
               <WrapPanel ItemSpacing="8" LineSpacing="8">
                 <Button Classes="accent" Content="{l:T 'Jetzt sichern'}" Click="BeiSichern" IsVisible="{Binding Bereit}" IsEnabled="{Binding KannSichern}" />
-                <Button Content="{l:T 'Abbrechen'}" Click="BeiAbbrechen" IsVisible="{Binding Laeuft}" />
+                <Button Content="{l:T 'Abbrechen'}" Click="BeiAbbrechen" IsVisible="{Binding KannAbbrechen}" />
                 <Button Content="{l:T 'DVD einlesen'}" Click="BeiNeuLesen" IsEnabled="{Binding LaufwerkFrei}" />
                 <Button Content="{l:T 'Auswerfen'}" Click="BeiAuswerfen" IsEnabled="{Binding LaufwerkFrei}" />
                 <Button Content="{l:T 'ISO-Datei sichern …'}" Click="BeiIso" IsEnabled="{Binding Bereit}" />
@@ -166,6 +166,7 @@
               <StackPanel Spacing="12">
                 <StackPanel Classes="feld" l:Help.Text="{l:T 'Nützlich, wenn du mehrere Laufwerke hast.'}"><TextBlock Text="{l:T 'Nur diese Laufwerke, zum Beispiel E:, F: (leer: alle)'}" /><TextBox Text="{Binding Laufwerke}" /></StackPanel>
                 <StackPanel Classes="feld" l:Help.Text="{l:T 'So oft sieht das Programm nach, ob eine neue DVD im Laufwerk liegt.'}"><TextBlock Text="{l:T 'Laufwerke prüfen alle (Sekunden)'}" /><NumericUpDown Value="{Binding Entwurf.AbfrageSekunden}" Minimum="0.2" Maximum="3600" Increment="0.5" /></StackPanel>
+                <StackPanel Classes="feld" l:Help.Text="{l:T 'Kommt beim Einlesen so lange nichts von der Disc, hört das Programm auf und sagt dir Bescheid.'}"><TextBlock Text="{l:T 'Einlesen aufgeben nach (Sekunden)'}" /><NumericUpDown Value="{Binding Entwurf.EinlesenSekunden}" Minimum="10" Maximum="3600" Increment="10" /></StackPanel>
                 <StackPanel Classes="feld" l:Help.Text="{l:T 'Steht hier nur ffmpeg, sucht PhonoCrate das Programm selbst.'}"><TextBlock Text="{l:T 'Pfad zu ffmpeg'}" /><TextBox Text="{Binding Entwurf.FfmpegPfad}" /></StackPanel>
                 <CheckBox l:Help.Text="{l:T 'Die Untertitel lassen sich beim Ansehen ein- und ausschalten.'}" IsChecked="{Binding Entwurf.MkvUntertitel}" Content="{l:T 'Untertitel in MKV übernehmen'}" />
                 <StackPanel Classes="feld" l:Help.Text="{l:T 'Nur für Fachleute. Ein Fehler darin lässt die Umwandlung scheitern.'}"><TextBlock Text="{l:T 'Weitere ffmpeg-Optionen für MP4, mit Komma getrennt'}" /><TextBox Text="{Binding Mp4Zusatz}" /></StackPanel>

@@ -26,7 +26,7 @@ public sealed class DriveTestWindow : JobWindow
     public DriveTestWindow(MainModel model, TimeSpan? duration = null)
     {
         (_model, _duration) = (model, duration ?? TimeSpan.FromSeconds(30));
-        Zugang.Benenne(_report, T("Bericht"));
+        Zugang.Benenne(_report, T("Laufwerkstest"));
         Zugang.Meldung(_advice);
         _result.Children.AddRange([_advice, new ScrollViewer { MaxHeight = 260, Content = _report, Padding = new Thickness(0, 0, 12, 0) }, _copy]);
         _copy.Click += async (_, _) => { if (Clipboard is { } c) { await c.SetTextAsync(Texts.Plain(_report.Text ?? "")); Status.Text = T("Der Bericht liegt in der Zwischenablage."); } };
@@ -67,7 +67,7 @@ public sealed class DriveTestWindow : JobWindow
         (Status.Text, _look.IsEnabled, Start.IsEnabled) = (T("Laufwerke werden gesucht …"), false, false);
         _found = await _model.LookIntoDrivesAsync();
         _drives.Text = _found.Count == 0 ? T("Kein CD-Laufwerk gefunden.")
-            : string.Join('\n', _found.Select(f => $"{f.Drive.Name} " + (f.Toc is { } t ? T($"Musik-CD mit {t.AudioTracks.Count()} Titeln") : T("keine Musik-CD"))));
+            : string.Join('\n', _found.Select(f => $"{f.Drive.Name} " + (f.Toc is { } t ? Songs(t.AudioTracks.Count()) : T("keine Musik-CD"))));
         Status.Text = Ready ? T($"Bereit. Der Test dauert etwa {Math.Ceiling(_duration.TotalMinutes * (_found.Count(f => f.Toc != null) + 1)):0} Minuten.") : T("Leg in zwei Laufwerke je eine Musik-CD ein und klick auf „Neu suchen“.");
         Lock(false);
     }
@@ -85,7 +85,7 @@ public sealed class DriveTestWindow : JobWindow
             // Das Ergebnis bleibt, auch wenn beim Auswerfen etwas schiefgeht.
             Show([]);
             if (_eject.IsChecked == true) { done = true; Show(await test.EjectAsync(s => Status.Text = s, ct)); }
-            Status.Text = T("Fertig.");
+            Status.Text = T("Fertig. ").Trim();
         });
         foreach (var (drive, _) in _found) (drive as IDisposable)?.Dispose();
         if (done) { _found = []; Start.IsEnabled = false; }

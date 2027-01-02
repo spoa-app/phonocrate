@@ -618,6 +618,8 @@ public sealed partial class MainModel : Observable
     public Func<bool> DriveInUse { get; set; } = () => false;
     /// <summary>Aus diesem Laufwerk wird gerade eine DVD gesichert. Es bleibt auf jeden Fall zu.</summary>
     public Func<string?> DvdDrive { get; set; } = () => null;
+    /// <summary>Dieses Laufwerk antwortet dem DVD-Teil nicht. Wer es fragt, hinge selbst fest.</summary>
+    public Func<string, bool> IsStuck { get; set; } = _ => false;
     private bool IsFree(IDiscDrive d) => DvdDrive() is not { } busy || !Same(d.Name, busy);
     private static bool Same(string a, string b) => a.TrimEnd(':', '\\').Equals(b.TrimEnd(':', '\\'), StringComparison.OrdinalIgnoreCase);
     /// <summary>Hier lag schon eine CD, während eine andere gelesen wurde.</summary>
@@ -751,7 +753,7 @@ public sealed partial class MainModel : Observable
         Rework = new ReworkList(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Program.SettingsPath))!, "nacharbeiten.json"));
         Startup.Step("Laufwerke vorbereiten");
         _online = new OnlineData(_http, () => Settings);
-        _watcher = new DiscWatcher(FindDrives, () => Settings.FindHiddenTrack);
+        _watcher = new DiscWatcher(() => FindDrives().Where(d => !IsStuck(d.Name)), () => Settings.FindHiddenTrack);
         _watcher.Inserted += (d, t) =>
         {
             var late = _afterWork;

@@ -15,8 +15,11 @@ sealed class TestLaufwerk(string? iso) : ILaufwerk
     public bool? MeldetSchutz;
     public int Auswuerfe;
     public int Bremse;
+    /// <summary>Solange geschlossen, kehrt kein Lesezugriff zurück.</summary>
+    public readonly ManualResetEventSlim Antwortet = new(true);
+    public string Buchstabe = "Test";
 
-    public string Name => "Test";
+    public string Name => Buchstabe;
     public string? MediumKennung() => Iso;
     public MedienArt ErmittleMedienArt() => Art;
     public IDiscQuelle Oeffnen() => new Quelle(this, new AbbildQuelle(Iso!));
@@ -32,6 +35,7 @@ sealed class TestLaufwerk(string? iso) : ILaufwerk
 
         public void Lesen(long position, Span<byte> puffer)
         {
+            l.Antwortet.Wait();
             Assert.Equal(0, position % 2048);
             Assert.Equal(0, puffer.Length % 2048);
             for (var s = position / 2048; s < (position + puffer.Length) / 2048; s++)

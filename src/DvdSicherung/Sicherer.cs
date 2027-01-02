@@ -76,6 +76,8 @@ public sealed class Sicherer(Einstellungen einstellungen, IProgress<Fortschritt>
         }
 
         using var quelle = laufwerk.Oeffnen();
+        // Sonst wartet das Abbrechen, bis das Laufwerk eine schlechte Stelle aufgibt.
+        using var zurueck = abbruch.Register(quelle.LesenAbbrechen);
         Melde(T("Disc lesen"), 0);
         var inhalt = DiscInhalt.Lesen(quelle);
         if (!inhalt.HatIso9660 && !inhalt.HatUdf)

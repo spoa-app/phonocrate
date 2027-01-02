@@ -72,7 +72,7 @@ public sealed partial class MainModel
             var problem = await SaveVideosAsync(path, _ripping.Token);
             LastFolder = Path.GetDirectoryName(path)!;
             Changed(nameof(LastFolder));
-            ShowResult(problem ? T("Fertig, aber nicht jedes Video ließ sich speichern. Der Grund steht beim Video.") : T($"Fertig. Gespeichert in {LastFolder}."));
+            ShowResult(problem ? T("Fertig. ") + T("Nicht jedes Video ließ sich speichern. Der Grund steht beim Video.") : T($"Fertig. Gespeichert in {LastFolder}. {""}").TrimEnd());
             _ = UpdateCollectionAsync(path);
         }
         catch (OperationCanceledException) { Status = T("Abgebrochen. Fertige Videos bleiben erhalten."); }

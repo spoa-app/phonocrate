@@ -38,6 +38,7 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
     {
         if (!settings.WriteFlac && !settings.WriteMp3) throw new InvalidOperationException(T("Es ist kein Ausgabeformat gewählt."));
         if (toc.IsContradictory) throw new InvalidOperationException(Toc.ContradictoryText);
+        using var awake = new Awake();
         var result = new RipResult();
         var root = settings.EffectiveTargetFolder;
         Directory.CreateDirectory(root);
@@ -53,6 +54,7 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
             var pcmFile = Path.Combine(Path.GetTempPath(), $"phonocrate-{Guid.NewGuid():N}.pcm");
             var jobs = new List<Job>();
             var (crc, note, correct) = ("", "", false);
+            var written = 0u;
             try
             {
                 jobs = StoredFiles(records, t.Number, redo.Contains(t.Number));
@@ -81,12 +83,14 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
                     }
                     Report(TrackState.Encoding, 0);
                     var print = new TrackPrint(toc.SectorsOf(t) * SamplesPerSector);
-                    crc = Encode(pcm, open, print, correct ? new Deemphasis() : null, Report, ct);
+                    (crc, written) = Encode(pcm, open, print, correct ? new Deemphasis() : null, Report, ct);
                     prints[t.Number] = print;
                 }
                 foreach (var job in open)
                 {
                     Tagger.Write(job.TempPath, job.Flac ? ".flac" : ".mp3", album, info, cover, settings, toc);
+                    // Fehler im Speicher oder auf der Festplatte sollen auffallen, solange die CD noch da ist.
+                    if (job.Flac && settings.VerifyFiles && !Holds(job.TempPath, written)) throw new IOException(T("Die geschriebene Datei weicht von der CD ab. Lies den Titel noch einmal ein."));
                     File.Move(job.TempPath, job.Path, settings.ExistingFiles == ExistingFiles.Overwrite || redo.Contains(t.Number));
                 }
                 Finish(badBlocks == 0 ? TrackState.Done : TrackState.Suspicious,
@@ -332,10 +336,19 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
 
     // ---- Schreiben ----
 
-    private string Encode(Stream pcm, List<Job> jobs, TrackPrint print, Deemphasis? correct, Action<TrackState, double, string> report, CancellationToken ct)
+    /// <summary>Liest eine FLAC-Datei zurück. Enthält sie genau diese Musik?</summary>
+    public static bool Holds(string flac, uint crc)
+    {
+        var found = 0xFFFFFFFFu;
+        FlacReader.Read(flac, pcm => found = Crc32.Update(found, pcm));
+        return found == crc;
+    }
+
+    /// <returns>Prüfsumme der CD für den Vergleich mit anderen, und die der geschriebenen Musik.</returns>
+    private (string Disc, uint Written) Encode(Stream pcm, List<Job> jobs, TrackPrint print, Deemphasis? correct, Action<TrackState, double, string> report, CancellationToken ct)
     {
         var encoders = new List<Encoder>();
-        var crc = 0xFFFFFFFFu;
+        var (crc, written) = (0xFFFFFFFFu, 0xFFFFFFFFu);
         try
         {
             foreach (var j in jobs)
@@ -351,11 +364,12 @@ public sealed class Ripper(IDiscDrive drive, Toc toc, Settings settings)
                 print.Add(buffer.AsSpan(0, n));
                 // Erst nach der Prüfsumme, sonst ließe sie sich mit niemandem vergleichen.
                 correct?.Apply(buffer.AsSpan(0, n));
+                written = Crc32.Update(written, buffer.AsSpan(0, n));
                 foreach (var e in encoders) e.Write(buffer.AsSpan(0, n));
                 report(TrackState.Encoding, pcm.Position / (double)pcm.Length, "");
             }
             foreach (var e in encoders) e.Finish();
-            return (~crc).ToString("X8");
+            return ((~crc).ToString("X8"), written);
         }
         finally { foreach (var e in encoders) e.Dispose(); }
     }

@@ -163,6 +163,12 @@ internal sealed unsafe class WindowsDiscQuelle : IDiscQuelle
         }
     }
 
+    public void LesenAbbrechen()
+    {
+        try { CancelIoEx(_handle, 0); }
+        catch (ObjectDisposedException) { }
+    }
+
     public void Dispose()
     {
         _handle.Dispose();
@@ -171,6 +177,9 @@ internal sealed unsafe class WindowsDiscQuelle : IDiscQuelle
 
     [DllImport("kernel32", SetLastError = true)]
     private static extern bool SetFilePointerEx(SafeFileHandle handle, long position, nint neu, uint methode);
+
+    [DllImport("kernel32", SetLastError = true)]
+    private static extern bool CancelIoEx(SafeFileHandle handle, nint overlapped);
 
     [DllImport("kernel32", SetLastError = true)]
     private static extern bool ReadFile(SafeFileHandle handle, byte* puffer, int laenge, out int gelesen, nint overlapped);

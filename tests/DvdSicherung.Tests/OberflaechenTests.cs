@@ -171,6 +171,52 @@ public sealed class OberflaechenTests : IDisposable
         return true;
     }, default);
 
+    /// <summary>Ein Laufwerk, das beim Einlesen schweigt, hält weder das Fenster noch die anderen Laufwerke auf.</summary>
+    [Fact]
+    public Task HaengendesLaufwerk() => Sitzung.Dispatch(async () =>
+    {
+        Grundlage(e => (e.FormateDatenDvd, e.EinlesenSekunden, e.AutomatischSichern) = ([Format.Iso], 3, false));
+        var (stumm, gut) = (new TestLaufwerk(Path.Combine(Beispiele, "Video-DVD.iso")) { Buchstabe = "G:" }, new TestLaufwerk(null) { Buchstabe = "F:" });
+        stumm.Antwortet.Reset();
+        var (log, gemeldet) = (new System.Collections.Concurrent.ConcurrentQueue<string>(), new List<string?>());
+        var m = new DvdModell(Datei, _ => [stumm, gut]) { Notiere = log.Enqueue };
+        m.DiscGelesen += (_, grund) => gemeldet.Add(grund);
+        var f = new TestFenster(m);
+        f.Show();
+        m.Starten();
+        // Abbrechen gilt sofort.
+        await WarteAuf(() => m.KannAbbrechen);
+        Foto(f, "9-einlesen");
+        Klick(Suche<Button>(f, b => b.Content as string == "Abbrechen"));
+        await WarteAuf(() => m.Ueberschrift == "Einlesen abgebrochen" && !m.KannAbbrechen);
+        Assert.True(m.Haengt("g"));
+        Assert.Contains(log, z => z.Contains("Inhaltsverzeichnis lesen") && z.Contains("antwortet weiter nicht"));
+        // Solange der alte Zugriff hängt, gibt es keinen zweiten. Das andere Laufwerk geht.
+        m.NeuLesen();
+        await WarteAuf(() => m.Stoerung?.Contains("G: antwortet noch nicht") == true);
+        gut.Iso = Path.Combine(Beispiele, "Daten-DVD.iso");
+        await WarteAuf(() => m.Untertitel.Contains("F:"));
+        gut.Iso = null;
+        // Auswerfen geht trotzdem. Danach ist das Laufwerk wieder wie neu.
+        stumm.Antwortet.Set();
+        await WarteAuf(() => !m.Haengt("G:"));
+        stumm.Antwortet.Reset();
+        m.NeuLesen();
+        // Ohne Zutun greift die Zeitgrenze, mit Begründung.
+        await WarteAuf(() => m.Ueberschrift == "Disc nicht lesbar");
+        Assert.Contains("nicht einlesen", m.Untertitel);
+        Assert.Equal(m.Untertitel, gemeldet[^1]);
+        Assert.Contains(log, z => z.Contains("Zeitgrenze"));
+        Assert.True(m.LaufwerkFrei);
+        Klick(Suche<Button>(f, b => b.Content as string == "Auswerfen"));
+        await WarteAuf(() => stumm.Auswuerfe + gut.Auswuerfe == 1 && m.LaufwerkFrei);
+        Assert.Equal(1, stumm.Auswuerfe);
+        // Auch das Beenden wartet nicht auf das Laufwerk.
+        await m.Beenden().WaitAsync(TimeSpan.FromSeconds(3));
+        stumm.Antwortet.Set();
+        return true;
+    }, default);
+
     [Fact]
     public Task PausiertSolangeCdsDasLaufwerkBrauchen() => Sitzung.Dispatch(async () =>
     {

@@ -247,7 +247,11 @@ public sealed class DiscWatcher(Func<IEnumerable<IDiscDrive>> drives, Func<bool>
 {
     private readonly Dictionary<string, uint?> _known = [];
     private readonly Dictionary<string, Toc> _read = [];
+    private readonly Dictionary<string, Task<uint?>> _open = [];
+    private readonly HashSet<string> _late = [];
     private volatile bool _again, _fresh;
+    /// <summary>So lange wartet eine Runde höchstens auf ein Laufwerk.</summary>
+    public TimeSpan Patience { get; init; } = TimeSpan.FromSeconds(5);
 
     public event Action<IDiscDrive, Toc>? Inserted;
     public event Action<IDiscDrive>? Removed;
@@ -264,9 +268,13 @@ public sealed class DiscWatcher(Func<IEnumerable<IDiscDrive>> drives, Func<bool>
         if (_fresh) { _fresh = false; _read.Clear(); }
         foreach (var drive in drives())
         {
-            var state = drive.MediaState();
+            // Ein Laufwerk, das nicht antwortet, soll die anderen nicht aufhalten.
+            if (!_open.TryGetValue(drive.Name, out var ask)) _open[drive.Name] = ask = Task.Run(drive.MediaState);
+            if (Task.WaitAny([ask], Patience) < 0) { if (again) _late.Add(drive.Name); continue; }
+            _open.Remove(drive.Name);
+            var state = ask.GetAwaiter().GetResult();
             var before = _known.GetValueOrDefault(drive.Name);
-            if (state == before && !again) continue;
+            if (!_late.Remove(drive.Name) && state == before && !again) continue;
             _known[drive.Name] = state;
             if (before != null && state != before) Removed?.Invoke(drive);
             // Eine CD, die nur noch einmal gemeldet wird, stört niemanden, der gerade selbst von ihr liest.

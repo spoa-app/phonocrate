@@ -2,8 +2,15 @@ using PhonoCrate.Core;
 
 namespace PhonoCrate.Tests;
 
+[CollectionDefinition("Einzeln", DisableParallelization = true)]
+public class Alone;
+
+/// <summary>Misst Zeiten, deshalb läuft daneben nichts anderes.</summary>
+[Collection("Einzeln")]
 public class DriveTestTests
 {
+    private sealed class Steps(Action<string> now) : IProgress<(string Step, double Fraction)> { public void Report((string Step, double Fraction) p) => now(p.Step); }
+
     private static SimulatedDrive Drive(string name, string cable = "") => new(Demo.Toc, name) { About = new("Modell " + name, "SATA", cable) };
     private static DriveTest Test(params SimulatedDrive[] drives) => new([.. drives.Select(d => ((IDiscDrive)d, d.Toc))]) { Duration = TimeSpan.FromMilliseconds(400), Patience = TimeSpan.FromSeconds(1), Settle = TimeSpan.Zero };
     /// <summary>Jeder Befehl dauert. Teilen sich die Laufwerke ein Kabel, muss eines auf das andere warten.</summary>
@@ -22,7 +29,7 @@ public class DriveTestTests
         var steps = new List<(string Step, double Fraction)>();
         var r = await Test(a, b).RunAsync(new Inline(steps));
         Assert.True(r.Advice == DriveTest.Advice.Worth && !r.Disturbs && !r.SameCable, $"{r.Gain}");
-        Assert.Equal(["Laufwerk F: liest allein", "Laufwerk G: liest allein", "Alle Laufwerke lesen gleichzeitig", "Daten werden verglichen"], steps.Select(s => s.Step).Distinct());
+        Assert.Equal(["Laufwerk F: liest allein", "Laufwerk G: liest allein", "Alle Laufwerke lesen gleichzeitig", "prüft"], steps.Select(s => s.Step).Distinct());
         Assert.All(steps.Zip(steps.Skip(1)), p => Assert.True(p.Second.Fraction >= p.First.Fraction - 0.05));
         var report = DriveTest.Report(r, "1.2.3", ["F: Nur dieses Laufwerk ging auf."]);
         Assert.Contains("F: Modell F:, SATA", report);
@@ -46,16 +53,15 @@ public class DriveTestTests
     public async Task StörungenWerdenDemRichtigenZugeordnet()
     {
         var (a, b) = (Drive("F:"), Drive("G:"));
-        var both = 0;
-        b.Disturb = (_, data) => { Volatile.Write(ref both, Environment.TickCount | 1); Thread.Sleep(0); };
+        var together = false;
         var first = Demo.Toc.AudioTracks.First().Offset + 52;
         a.Disturb = (sector, data) =>
         {
             Slow()(sector, data);
             // Während das andere Laufwerk liest, kommt eine Stelle falsch an.
-            if (sector == first && Environment.TickCount - Volatile.Read(ref both) < 100 && Volatile.Read(ref both) != 0) data.Span[5] ^= 1;
+            if (sector == first && Volatile.Read(ref together)) data.Span[5] ^= 1;
         };
-        var r = await Test(a, b).RunAsync(null);
+        var r = await Test(a, b).RunAsync(new Steps(s => Volatile.Write(ref together, s == "Alle Laufwerke lesen gleichzeitig")));
         Assert.Equal((1, 0), (r.Lines[0].Disturbed, r.Lines[0].Unsure));
         Assert.Equal(DriveTest.Advice.No, r.Advice);
 
@@ -64,8 +70,7 @@ public class DriveTestTests
         a.Disturb = (sector, data) => { Slow()(sector, data); if (sector == first) data.Span[5] ^= ++n; };
         b.Disturb = Slow();
         r = await Test(a, b).RunAsync(null);
-        Assert.Equal((0, 1), (r.Lines[0].Disturbed, r.Lines[0].Unsure));
-        Assert.Equal(DriveTest.Advice.Worth, r.Advice);
+        Assert.Equal((0, 1, false), (r.Lines[0].Disturbed, r.Lines[0].Unsure, r.Disturbs));
     }
 
     [Fact]

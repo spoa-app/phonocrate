@@ -1,5 +1,14 @@
 # Änderungen an PhonoCrate
 
+## 0.56.0 (02.01.2027)
+
+- Neu: **Laufwerke testen**, unter Einstellungen, Laufwerk. Der Test liest aus jedem Laufwerk einzeln, dann aus allen gleichzeitig, vergleicht Tempo, Lesefehler und Daten und sagt, ob sich gleichzeitiges Lesen lohnt. Auf Wunsch prüft er, ob beim Auswerfen nur das richtige Laufwerk aufgeht. Den Bericht kannst du kopieren.
+- Neu: **Musikvideos speichern.** Enthält eine Musik-CD auch Videos, kommen sie neben die Musik, als Original, als MP4 oder beides. Der Name lässt sich vorher ändern, abschalten geht unter Einstellungen, Ausgabe. Bei CDs, die schon in der Sammlung sind, holt **Nur Videos speichern** sie nach.
+- Neu: Jede fertige **FLAC-Datei wird zurückgelesen** und mit dem verglichen, was von der CD kam. Abschalten geht unter Einstellungen, Laufwerk.
+- Neu: Solange eine CD gelesen wird, geht der PC nicht von selbst in den Ruhezustand.
+- Behoben: Bei einer DVD, die sich nicht lesen ließ, blieb „Disc wird gelesen …“ stehen. Jetzt gibt es dabei **Abbrechen** und **Auswerfen**, und nach 60 Sekunden ohne Daten hört das Programm von selbst auf und nennt den Grund. Die Zeit ist einstellbar. Das andere Laufwerk geht währenddessen weiter.
+- Geändert: Wird eine CD nicht sicher erkannt, springt die Tastatur nicht mehr zu „Künstler“, während du gerade woanders tippst.
+
 ## 0.55.0 (02.01.2027)
 
 - Neu: **Hinweisfenster**, wenn sich eine CD oder DVD nicht lesen lässt, etwa wegen Kopierschutz. Es nennt den Grund und hat einen Knopf zum Auswerfen. Es hält nichts an, erscheint je Disc nur einmal und lässt sich in den Einstellungen unter „Laufwerk“ abschalten.

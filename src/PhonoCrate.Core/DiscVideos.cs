@@ -49,6 +49,7 @@ public static partial class DiscVideos
     /// <param name="ffmpeg">Null, wenn keines da ist. Dann wird das Original gespeichert.</param>
     public static Saved Save(DiscVideo video, string folder, string title, AlbumInfo album, Settings settings, string? ffmpeg, IProgress<double>? progress = null, CancellationToken ct = default)
     {
+        using var awake = new Awake();
         var mode = settings.Videos;
         var extension = Path.GetExtension(video.Path).ToLowerInvariant();
         // Eine MP4-Datei noch einmal als MP4 zu speichern, bringt nichts.

@@ -1,4 +1,4 @@
-# PhonoCrate 0.55.0
+# PhonoCrate 0.56.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -44,6 +44,7 @@ The demo saves real files in the folder for ripped CDs and uses invented track d
 - **Copy protection:** From the year 2000 there were CDs with a deliberately wrong table of contents. The program reports them and does not read them. If a CD or DVD cannot be read, a separate window opens with the reason and the button **Eject**. It does not hold anything up and does not take the keyboard away from other programs. You can turn it off under Settings, Drive.
 - **Hidden tracks:** Some CDs have music before the first song that no player shows. The program looks for it and saves it as track 0. Not every drive can read this part. If you deselect the track, it does not count as missing later.
 - **Old CDs with pre-emphasis:** Some CDs, mostly from the eighties, have boosted treble that only CD players lower again. The program detects this and corrects it when saving. The comparison uses the unchanged data before that.
+- **Music videos:** Some music CDs also contain videos. The program saves them next to the music, as the original, as MP4 or both. You can change the name first, and **Watch video** in the collection plays it. You choose this under Settings, Output. MP4 needs ffmpeg.
 
 Under Settings, Drive, you can turn off automatic saving. There you can also choose to save unknown CDs without asking, so that you can tag them later.
 
@@ -197,6 +198,7 @@ The **DVD** tab turns film DVDs into MP4 files and data DVDs into ISO files. Whe
 
 - The program detects copy-protected DVDs and reports them. It does not back them up, not even as an ISO or folder, because it would have to bypass the copy protection.
 - **Read DVD** starts the inserted DVD again, **Eject** opens the tray.
+- If the drive does not respond while reading, you can **Cancel** or **Eject** at any time. If nothing comes from the disc for 60 seconds, the program stops by itself and gives the reason. You set the time in the DVD settings under “Advanced”.
 - If the folder already exists or the DVD is already backed up, the setting decides. With **Ask** the program waits for your answer. You also reach the DVD settings through the gear icon.
 - While a CD is being read or batch mode is on, DVD detection pauses. The other way round, CDs pause while a DVD is being backed up.
 - MP4 needs ffmpeg, see below.
@@ -377,7 +379,7 @@ After reading, the program compares every track with the checksums of other peop
 - **Saved, but uncertain:** The rest of the CD matches other copies, this track does not. Clean the CD and insert it again, then only this track is read again. Outside batch mode it is not ejected by itself.
 - **Not confirmed:** The database does not know this pressing. This does not point to an error.
 
-The checksums of your copy are in `cd-info.json` and in the log. To check albums already saved, without the CD: **Retag**, choose the album folder, **Verify copy**. This works with FLAC files only. If a track differs, the album goes to the **To complete** list.
+The checksums of your copy are in `cd-info.json` and in the log. To check albums already saved, without the CD: **Retag**, choose the album folder, **Verify copy**. This works with FLAC files only. If a track differs, the album goes to the **To complete** list. The program also reads every finished FLAC file back and compares it with what came from the CD. While it is reading, the PC does not go to sleep by itself.
 
 AccurateRip is not built in, because it requires permission from its operators.
 
@@ -395,6 +397,7 @@ You can select text with the mouse and copy it with Ctrl+C. In lists, on buttons
 
 - The window stays empty or the program does not start: send `start.log`, `fehler.log` and, if it exists, `haenger.dmp` from `%APPDATA%\PhonoCrate`. The files stay on your PC until you send them.
 - A CD is not recognised: click **Read CD** and check the “Drive” field under Settings, Drive.
+- Two drives disturb each other or are slow: **Test drives** under Settings, Drive, reads from each one first, then from all at once, and tells you what pays off for you. Nothing is saved. You can copy the report.
 
 ## Building it yourself
 

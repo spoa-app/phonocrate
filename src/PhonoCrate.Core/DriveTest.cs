@@ -44,7 +44,7 @@ public sealed class DriveTest(IReadOnlyList<(IDiscDrive Drive, Toc Toc)> discs, 
     /// <param name="progress">Was gerade geschieht, und der Anteil am Ganzen.</param>
     public async Task<Result> RunAsync(IProgress<(string Step, double Fraction)>? progress, CancellationToken ct = default)
     {
-        if (discs.Count < 2) throw new InvalidOperationException(T("Leg in zwei Laufwerke je eine Musik-CD ein."));
+        if (discs.Count < 2) throw new InvalidOperationException("Der Test braucht zwei Laufwerke mit CD.");
         var steps = discs.Count + 1.0;
         var details = await Task.Run(() => discs.Select(d => d.Drive.Details()).ToList(), ct);
         var alone = new List<Pass>();
@@ -61,7 +61,7 @@ public sealed class DriveTest(IReadOnlyList<(IDiscDrive Drive, Toc Toc)> discs, 
             Volatile.Write(ref fractions[i], f);
             progress?.Report((all, (discs.Count + fractions.Min()) / steps));
         }, ct))], ct);
-        progress?.Report((T("Daten werden verglichen"), 1));
+        progress?.Report((T("prüft"), 1));
         var lines = new List<Line>();
         for (var i = 0; i < discs.Count; i++)
         {
@@ -103,6 +103,7 @@ public sealed class DriveTest(IReadOnlyList<(IDiscDrive Drive, Toc Toc)> discs, 
 
     private Pass Read(IDiscDrive drive, Toc toc, Action<double> progress, CancellationToken ct)
     {
+        using var awake = new Awake();
         var (sector, end) = Area(toc);
         var buffer = new byte[Block * 2352];
         drive.SetSpeed(speed);
@@ -145,7 +146,7 @@ public sealed class DriveTest(IReadOnlyList<(IDiscDrive Drive, Toc Toc)> discs, 
         {
             ct.ThrowIfCancellationRequested();
             var drive = discs[i].Drive;
-            step?.Invoke(T($"Laufwerk {drive.Name} wird geöffnet"));
+            step?.Invoke($"{T("Auswerfen")}: {drive.Name}");
             var rest = discs.Skip(i + 1).Select(d => d.Drive).ToList();
             var work = Task.Run(async () =>
             {
@@ -166,7 +167,7 @@ public sealed class DriveTest(IReadOnlyList<(IDiscDrive Drive, Toc Toc)> discs, 
     public static string Report(Result r, string version, IEnumerable<string> eject)
     {
         var text = new StringBuilder();
-        text.AppendLine(T($"PhonoCrate {version}, Laufwerkstest")).AppendLine(r.Recommendation).AppendLine();
+        text.AppendLine($"PhonoCrate {version}, {T("Laufwerkstest")}").AppendLine(r.Recommendation).AppendLine();
         foreach (var l in r.Lines)
         {
             text.AppendLine(l.Details is { } d ? $"{l.Drive} {d.Model}, {d.Connection}" : l.Drive);
