@@ -1,4 +1,4 @@
-# PhonoCrate 0.47.0
+# PhonoCrate 0.48.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -39,7 +39,7 @@ La demo salva file veri nella cartella dei CD estratti e usa dati inventati.
 - **Codice a barre invece del nome:** scrivi il numero sotto il codice a barre nel campo **Codice a barre** e premi Invio. Va bene anche un lettore portatile che funziona come una tastiera, persino se il cursore è su artista o album. La ricerca usa MusicBrainz. Non tutti i CD hanno lì il codice a barre; in quel caso cerca per nome.
 - **Scansionare il codice a barre:** **Scansiona**, accanto al campo, apre una finestra con due possibilità. **Webcam:** tieni davanti il retro della custodia; la finestra si chiude appena il numero è riconosciuto. **Telefono:** scansiona il codice QR con l'app fotocamera e, nella pagina che si apre, fotografa il codice a barre. La finestra resta aperta per i CD successivi. Non devi installare nulla, ma PC e telefono devono essere nello stesso Wi-Fi. Se il firewall di Windows lo chiede, consenti le reti private. Le immagini vengono analizzate solo sul tuo PC e non vengono salvate.
 - **Discogs come seconda fonte:** se MusicBrainz non trova nulla di sicuro per un codice a barre o un nome, il programma chiede a Discogs. Ti servono un account gratuito e una chiave personale: **Impostazioni > Dati dei titoli > Ottieni chiave**, fai clic su “Generate new token” su Discogs e incollala. Non devi creare un'applicazione. Senza chiave o senza la spunta Discogs resta disattivato. Da lì arrivano solo i dati dell'album, non le copertine. Un link sopra l'elenco delle tracce indica quando i dati vengono da Discogs.
-- **Introvabile:** scrivi i titoli a mano e fai clic su **Salva**.
+- **Introvabile:** scrivi i titoli a mano e fai clic su **Salva**. Se MusicBrainz non conosce ancora il CD, compare **Aggiungi a MusicBrainz**: si apre il browser con i dati già compilati, li controlli e li invii lì tu con un account gratuito. Solo CD originali acquistati, niente CD masterizzati né copie, e solo dati dalla copertina o dal CD. Guarda prima se l'album c'è già.
 - **Errori di lettura:** il CD resta nell'unità e la traccia interessata è segnata nell'elenco delle tracce e nel registro. L'album compare poi nell'elenco **Da completare**. Se l'unità si blocca su una traccia per cinque minuti in tutto, si passa alla successiva. **Espelli** funziona anche durante la lettura e la annulla.
 - **Protezione anticopia:** dal 2000 ci sono stati CD con un indice volutamente sbagliato. Il programma li segnala e non li legge.
 

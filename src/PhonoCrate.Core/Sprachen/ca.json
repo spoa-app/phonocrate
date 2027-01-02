@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "El PC no respon. Encara hi ha el PhonoCrate en marxa?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Aquesta peça no es pot reproduir aquí.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Consulta Discogs si MusicBrainz no és segur (cal una clau)",
- "Allgemein": "General"
+ "Allgemein": "General",
+ "Bei MusicBrainz eintragen": "Afegeix a MusicBrainz",
+ "Bitte beachten": "Tingues en compte",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Només CD originals comprats. Cap CD gravat a casa, cap còpia ni cap recopilació pròpia.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Només dades que surtin a la caràtula o al CD. Deixa en blanc el que no sàpigues.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Mira primer si l’àlbum ja hi és. Llavors només cal que hi assignis el teu CD.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "És un CD original, i les dades surten de la caràtula o del CD.",
+ "Nachsehen und CD zuordnen": "Mira-ho i assigna el CD",
+ "Neues Album eintragen": "Afegeix un àlbum nou",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Per a un àlbum nou, escriu primer l’artista, l’àlbum i totes les pistes a la finestra principal.",
+ "Der Browser ist offen. Dort geht es weiter.": "El navegador és obert. Continua allà.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz és una base de dades lliure on tothom pot col·laborar. Si hi afegeixes el teu CD, després es reconeixerà a tothom. Les dades són públiques.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "S’obre el navegador amb tot ja emplenat. Hi necessites un compte gratuït, revises les dades i les envies tu. El PhonoCrate no envia res."
 }

@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Il-PC mhux jirrispondi. PhonoCrate għadu jaħdem hemm?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Din id-diska ma tistax tindaqq hawn.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Staqsi lil Discogs jekk MusicBrainz ma jkunx ċert (jeħtieġ ċavetta)",
- "Allgemein": "Ġenerali"
+ "Allgemein": "Ġenerali",
+ "Bei MusicBrainz eintragen": "Żid f’MusicBrainz",
+ "Bitte beachten": "Jekk jogħġbok innota",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "CDs oriġinali mixtrija biss. L-ebda CD maħruq id-dar, l-ebda kopja u l-ebda ġabra tiegħek.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Dettalji li jinsabu fuq il-qoxra jew is-CD biss. Ħalli vojt dak li ma tafx.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "L-ewwel ara jekk l-album diġà hemmx. F’dak il-każ torbot biss is-CD tiegħek miegħu.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Dan huwa CD oriġinali, u d-dettalji ġejjin mill-qoxra jew mis-CD.",
+ "Nachsehen und CD zuordnen": "Ara u orbot is-CD",
+ "Neues Album eintragen": "Żid album ġdid",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Għal album ġdid, l-ewwel daħħal l-artist, l-album u d-diski kollha fit-tieqa prinċipali.",
+ "Der Browser ist offen. Dort geht es weiter.": "Il-browser miftuħ. Kompli hemm.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz hija database ħielsa li kulħadd jista’ jikkontribwixxi għaliha. Jekk iżżid is-CD tiegħek hemm, wara jingħaraf għal kulħadd. Id-dettalji huma pubbliċi.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Jinfetaħ il-browser b’kollox diġà mimli. Hemm għandek bżonn kont b’xejn, tiċċekkja d-dettalji u tibgħathom int stess. PhonoCrate ma jibgħat xejn."
 }

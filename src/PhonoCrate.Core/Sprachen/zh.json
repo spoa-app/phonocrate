@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "电脑没有响应。PhonoCrate 还在运行吗？",
  "Dieses Stück lässt sich hier nicht abspielen.": "此曲目无法在这里播放。",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "MusicBrainz 不确定时查询 Discogs（需要密钥）",
- "Allgemein": "常规"
+ "Allgemein": "常规",
+ "Bei MusicBrainz eintragen": "添加到 MusicBrainz",
+ "Bitte beachten": "请注意",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "仅限购买的正版 CD。不要添加自己刻录的 CD、复制品或自制合集。",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "仅填写封面或 CD 上印有的信息。不知道的请留空。",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "请先查看该专辑是否已存在。如果已有，只需将您的 CD 关联到它。",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "这是正版 CD，信息来自封面或 CD。",
+ "Nachsehen und CD zuordnen": "查看并关联 CD",
+ "Neues Album eintragen": "添加新专辑",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "要添加新专辑，请先在主窗口中填写艺术家、专辑和所有曲目。",
+ "Der Browser ist offen. Dort geht es weiter.": "浏览器已打开，请在那里继续。",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz 是人人可参与的自由数据库。如果您在那里添加自己的 CD，之后所有人都能识别它。信息是公开的。",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "浏览器会打开，所有内容均已填好。您需要在那里拥有免费账户，检查信息后自行提交。PhonoCrate 不会发送任何内容。"
 }

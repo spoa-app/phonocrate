@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "PC-en svarer ikke. Kjører PhonoCrate der fortsatt?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Dette sporet kan ikke spilles av her.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Spør Discogs hvis MusicBrainz er usikker (krever en nøkkel)",
- "Allgemein": "Generelt"
+ "Allgemein": "Generelt",
+ "Bei MusicBrainz eintragen": "Legg til i MusicBrainz",
+ "Bitte beachten": "Vær oppmerksom på",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Bare kjøpte original-CD-er. Ingen hjemmebrente CD-er, kopier eller egne samlinger.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Bare opplysninger som står på omslaget eller CD-en. La det stå tomt som du ikke vet.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Se først om albumet allerede finnes der. Da knytter du bare CD-en din til det.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Dette er en original-CD, og opplysningene er fra omslaget eller CD-en.",
+ "Nachsehen und CD zuordnen": "Se etter og knytt til CD",
+ "Neues Album eintragen": "Legg til nytt album",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "For et nytt album fyller du først inn artist, album og alle spor i hovedvinduet.",
+ "Der Browser ist offen. Dort geht es weiter.": "Nettleseren er åpen. Fortsett der.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz er en fri database som alle kan bidra til. Legger du til CD-en din der, blir den deretter gjenkjent hos alle. Opplysningene er offentlige.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Nettleseren åpnes med alt ferdig utfylt. Du trenger en gratis konto der, kontrollerer opplysningene og sender dem inn selv. PhonoCrate sender ingenting."
 }

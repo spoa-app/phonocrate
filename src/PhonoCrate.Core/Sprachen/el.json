@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Ο υπολογιστής δεν απαντά. Εκτελείται ακόμα εκεί το PhonoCrate;",
  "Dieses Stück lässt sich hier nicht abspielen.": "Αυτό το κομμάτι δεν μπορεί να αναπαραχθεί εδώ.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Ερώτηση στο Discogs, αν το MusicBrainz δεν είναι βέβαιο (χρειάζεται κλειδί)",
- "Allgemein": "Γενικά"
+ "Allgemein": "Γενικά",
+ "Bei MusicBrainz eintragen": "Καταχώριση στο MusicBrainz",
+ "Bitte beachten": "Πρόσεξε",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Μόνο αγορασμένα πρωτότυπα CD. Όχι CD γραμμένα στο σπίτι, όχι αντίγραφα και όχι δικές σου συλλογές.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Μόνο στοιχεία που γράφονται στο εξώφυλλο ή στο CD. Άφησε κενό ό,τι δεν ξέρεις.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Δες πρώτα αν υπάρχει ήδη εκεί το άλμπουμ. Τότε απλώς αντιστοιχίζεις σε αυτό το CD σου.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Είναι πρωτότυπο CD και τα στοιχεία προέρχονται από το εξώφυλλο ή το CD.",
+ "Nachsehen und CD zuordnen": "Έλεγχος και αντιστοίχιση CD",
+ "Neues Album eintragen": "Καταχώριση νέου άλμπουμ",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Για νέο άλμπουμ συμπλήρωσε πρώτα καλλιτέχνη, άλμπουμ και όλα τα κομμάτια στο κύριο παράθυρο.",
+ "Der Browser ist offen. Dort geht es weiter.": "Ο περιηγητής άνοιξε. Συνέχισε εκεί.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "Το MusicBrainz είναι μια ελεύθερη βάση δεδομένων όπου συνεισφέρουν όλοι. Αν καταχωρίσεις εκεί το CD σου, θα αναγνωρίζεται έπειτα για όλους. Τα στοιχεία είναι δημόσια.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Ανοίγει ο περιηγητής σου με όλα ήδη συμπληρωμένα. Χρειάζεσαι εκεί δωρεάν λογαριασμό, ελέγχεις τα στοιχεία και τα υποβάλλεις εσύ. Το PhonoCrate δεν στέλνει τίποτα."
 }

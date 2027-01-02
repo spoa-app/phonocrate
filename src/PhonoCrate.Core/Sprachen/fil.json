@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Hindi sumasagot ang PC. Tumatakbo pa ba roon ang PhonoCrate?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Hindi ma-play dito ang track na ito.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Magtanong sa Discogs kapag hindi tiyak ang MusicBrainz (kailangan ng susi)",
- "Allgemein": "Pangkalahatan"
+ "Allgemein": "Pangkalahatan",
+ "Bei MusicBrainz eintragen": "Idagdag sa MusicBrainz",
+ "Bitte beachten": "Pakitandaan",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Mga orihinal na CD lang na binili. Walang CD na sinunog sa bahay, walang kopya at walang sariling koleksyon ng mga kanta.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Mga detalye lang na nakasulat sa pabalat o sa CD. Iwanang blangko ang hindi mo alam.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Tingnan muna kung naroon na ang album. Kung oo, iuugnay mo lang dito ang CD mo.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Orihinal na CD ito, at galing sa pabalat o sa CD ang mga detalye.",
+ "Nachsehen und CD zuordnen": "Tingnan at iugnay ang CD",
+ "Neues Album eintragen": "Magdagdag ng bagong album",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Para sa bagong album, ilagay muna ang artist, album at lahat ng track sa pangunahing window.",
+ "Der Browser ist offen. Dort geht es weiter.": "Bukas na ang browser. Magpatuloy doon.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "Ang MusicBrainz ay malayang database na maaaring ambagan ng lahat. Kapag idinagdag mo roon ang CD mo, makikilala na ito para sa lahat. Pampubliko ang mga detalye.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Bubukas ang browser mo na napunan na ang lahat. Kailangan mo roon ng libreng account, at ikaw mismo ang susuri at magpapadala ng mga detalye. Walang ipinapadala ang PhonoCrate."
 }

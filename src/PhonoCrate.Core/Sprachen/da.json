@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Pc’en svarer ikke. Kører PhonoCrate stadig der?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Dette nummer kan ikke afspilles her.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Spørg Discogs, hvis MusicBrainz ikke er sikker (kræver en nøgle)",
- "Allgemein": "Generelt"
+ "Allgemein": "Generelt",
+ "Bei MusicBrainz eintragen": "Tilføj til MusicBrainz",
+ "Bitte beachten": "Bemærk",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Kun originale cd’er, du har købt. Ingen hjemmebrændte cd’er, ingen kopier og ingen egne opsamlinger.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Kun oplysninger, der står på omslaget eller cd’en. Lad det stå tomt, du ikke ved.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Se først efter, om albummet allerede findes der. Så knytter du bare din cd til det.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Det er en original cd, og oplysningerne stammer fra omslaget eller cd’en.",
+ "Nachsehen und CD zuordnen": "Se efter og tilknyt cd",
+ "Neues Album eintragen": "Tilføj nyt album",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Til et nyt album skal du først skrive kunstner, album og alle numre i hovedvinduet.",
+ "Der Browser ist offen. Dort geht es weiter.": "Browseren er åben. Fortsæt dér.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz er en fri database, som alle kan bidrage til. Tilføjer du din cd der, bliver den bagefter genkendt hos alle. Oplysningerne er offentlige.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Din browser åbner med alt udfyldt. Du skal have en gratis konto der, kontrollerer oplysningerne og sender dem selv. PhonoCrate sender ikke noget."
 }

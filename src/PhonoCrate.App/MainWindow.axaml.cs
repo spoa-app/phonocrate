@@ -142,6 +142,16 @@ public partial class MainWindow : Window
         _scan.Show(this);
     }
 
+    private async void Submit(object? s, RoutedEventArgs e)
+    {
+        if (_model.ToSubmit() is not { } disc) return;
+        await new SubmitWindow(disc.Album, disc.Toc, disc.Barcode, async page =>
+        {
+            if (page.StartsWith("https://", StringComparison.Ordinal)) await Launcher.LaunchUriAsync(new Uri(page));
+            else await Task.Run(() => _model.OpenFile(page));
+        }).ShowDialog(this);
+    }
+
     private async void SearchBarcode(object? s, Avalonia.Input.KeyEventArgs e)
     {
         // Manche Handscanner schicken am Ende einen Tabulator statt Enter.

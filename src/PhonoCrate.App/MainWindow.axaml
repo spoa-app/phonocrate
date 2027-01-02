@@ -72,10 +72,11 @@
           <ComboBoxItem Content="{d:T 'Automatisch'}" /><ComboBoxItem Content="{d:T 'Immer 01, 02, 03'}" /><ComboBoxItem Content="{d:T 'Immer 101, 102, 201'}" />
         </ComboBox>
       </Grid>
-      <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,8" IsVisible="{Binding !NoDisc}">
+      <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,0,0,8" IsVisible="{Binding !NoDisc}">
         <SelectableTextBlock Text="{Binding DiscText}" Classes="hint" VerticalAlignment="Center" />
         <HyperlinkButton Grid.Column="1" Content="{x:Static l:MainModel.DataCredit}" ToolTip.Tip="{Binding DataPage}" Click="OpenDataPage" IsVisible="{Binding DataPage, Converter={x:Static ObjectConverters.IsNotNull}}" />
-        <Button Grid.Column="2" Content="{d:T 'Angaben kopieren'}" Click="CopyDetails" Margin="8,0,0,0"
+        <Button Grid.Column="2" Content="{d:T 'Bei MusicBrainz eintragen'}" Click="Submit" IsVisible="{Binding CanSubmit}" Margin="8,0,0,0" />
+        <Button Grid.Column="3" Content="{d:T 'Angaben kopieren'}" Click="CopyDetails" Margin="8,0,0,0"
                 ToolTip.Tip="{d:T 'Kopiert Kennungen, Titelliste und Meldung, zum Beispiel für eine Rückfrage'}" />
       </Grid>
       <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" IsEnabled="{Binding HasView}">

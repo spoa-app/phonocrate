@@ -4,7 +4,7 @@ PhonoCrate has no telemetry and shows no advertising. SPoA.app does not operate 
 
 For the functions below, PhonoCrate contacts third-party services. As with any internet connection, they can see your IP address.
 
-- MusicBrainz: ID and table of contents of the CD, or search terms such as artist and title, to find album data and covers.
+- MusicBrainz: ID and table of contents of the CD, or search terms such as artist and title, to find album data and covers. If you click “Add to MusicBrainz”, your browser opens and MusicBrainz receives the filled-in album details. They are only published once you submit them there with your account.
 - Wikidata: artist and name of an album or title, only when you click “Look it up online”.
 - GnuDB: ID and table of contents of the CD and your e-mail address, to find album data. GnuDB is not contacted unless you enter an address.
 - Discogs: barcode or artist and album, only if you have entered your own token and MusicBrainz finds nothing certain. Through the token, Discogs can link the requests to your account. The token is stored encrypted on your PC and is sent only to Discogs.

@@ -4,7 +4,7 @@ PhonoCrate ne collecte aucune donnée d'utilisation et n'affiche pas de publicit
 
 Pour les fonctions suivantes, PhonoCrate interroge des services tiers. Comme pour toute connexion Internet, ils voient ton adresse IP.
 
-- MusicBrainz : identifiant et table des matières du CD, ou termes de recherche comme l'artiste et le titre, pour trouver les données et la pochette de l'album.
+- MusicBrainz : identifiant et table des matières du CD, ou termes de recherche comme l'artiste et le titre, pour trouver les données et la pochette de l'album. Si tu cliques sur « Ajouter à MusicBrainz », ton navigateur s'ouvre et MusicBrainz reçoit les informations remplies sur l'album. Elles ne sont publiées que lorsque tu les envoies là-bas avec ton compte.
 - Wikidata : artiste et nom d'un album ou d'un titre, uniquement quand tu cliques sur « Vérifier sur Internet ».
 - GnuDB : identifiant et table des matières du CD et ton adresse e-mail, pour trouver les données de l'album. Sans adresse saisie, GnuDB n'est pas interrogé.
 - Discogs : code-barres ou artiste et album, seulement si tu as saisi ta propre clé et que MusicBrainz ne trouve rien de sûr. Grâce à la clé, Discogs peut associer les requêtes à ton compte. La clé est enregistrée chiffrée sur ton PC et n'est envoyée qu'à Discogs.

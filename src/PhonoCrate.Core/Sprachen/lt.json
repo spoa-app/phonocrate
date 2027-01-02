@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Kompiuteris neatsako. Ar „PhonoCrate“ ten dar veikia?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Šio kūrinio čia groti negalima.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Klausti „Discogs“, jei MusicBrainz nėra tikras (reikia rakto)",
- "Allgemein": "Bendra"
+ "Allgemein": "Bendra",
+ "Bei MusicBrainz eintragen": "Įtraukti į „MusicBrainz“",
+ "Bitte beachten": "Atkreipk dėmesį",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Tik pirkti originalūs CD. Jokių namuose įrašytų CD, kopijų ar savų rinkinių.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Tik duomenys, esantys ant viršelio ar CD. Ko nežinai, palik tuščia.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Pirmiausia pažiūrėk, ar albumas ten jau yra. Tada tik priskirsi jam savo CD.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Tai originalus CD, o duomenys paimti nuo viršelio ar CD.",
+ "Nachsehen und CD zuordnen": "Patikrinti ir priskirti CD",
+ "Neues Album eintragen": "Įtraukti naują albumą",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Naujam albumui pirmiausia pagrindiniame lange įrašyk atlikėją, albumą ir visus kūrinius.",
+ "Der Browser ist offen. Dort geht es weiter.": "Naršyklė atidaryta. Tęsk ten.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "„MusicBrainz“ yra laisva duomenų bazė, kurią pildo visi. Jei ten įtrauksi savo CD, vėliau jis bus atpažįstamas visiems. Duomenys yra vieši.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Atsidaro naršyklė, kurioje viskas jau užpildyta. Ten reikia nemokamos paskyros, patikrini duomenis ir juos pateiki. „PhonoCrate“ nieko nesiunčia."
 }

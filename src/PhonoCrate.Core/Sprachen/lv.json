@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Dators neatbild. Vai PhonoCrate tur vēl darbojas?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Šo ierakstu šeit nevar atskaņot.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Vaicāt Discogs, ja MusicBrainz nav drošs (vajadzīga atslēga)",
- "Allgemein": "Vispārīgi"
+ "Allgemein": "Vispārīgi",
+ "Bei MusicBrainz eintragen": "Pievienot MusicBrainz",
+ "Bitte beachten": "Lūdzu, ievēro",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Tikai pirkti oriģinālie CD. Nekādu mājās ierakstītu CD, kopiju vai pašu veidotu izlašu.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Tikai dati, kas ir uz vāka vai CD. Ko nezini, atstāj tukšu.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Vispirms paskaties, vai albums tur jau ir. Tad tam tikai piesaisti savu CD.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Tas ir oriģināls CD, un dati ir no vāka vai CD.",
+ "Nachsehen und CD zuordnen": "Pārbaudīt un piesaistīt CD",
+ "Neues Album eintragen": "Pievienot jaunu albumu",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Jaunam albumam vispirms galvenajā logā ievadi izpildītāju, albumu un visus ierakstus.",
+ "Der Browser ist offen. Dort geht es weiter.": "Pārlūks ir atvērts. Turpini tur.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz ir brīva datubāze, kuru papildina visi. Ja tur pievienosi savu CD, pēc tam to atpazīs visiem. Dati ir publiski.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Atveras pārlūks, un viss jau ir aizpildīts. Tur vajadzīgs bezmaksas konts, tu pārbaudi datus un iesniedz tos. PhonoCrate neko nesūta."
 }

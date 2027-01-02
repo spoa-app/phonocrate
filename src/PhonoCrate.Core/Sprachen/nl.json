@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "De pc reageert niet. Is PhonoCrate daar nog actief?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Dit nummer kan hier niet worden afgespeeld.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Discogs raadplegen als MusicBrainz niet zeker is (sleutel nodig)",
- "Allgemein": "Algemeen"
+ "Allgemein": "Algemeen",
+ "Bei MusicBrainz eintragen": "Aan MusicBrainz toevoegen",
+ "Bitte beachten": "Let op",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Alleen gekochte originele cd’s. Geen zelfgebrande cd’s, geen kopieën en geen eigen verzamelingen.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Alleen gegevens die op de hoes of de cd staan. Laat leeg wat je niet weet.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Kijk eerst of het album er al is. Dan koppel je er alleen je cd aan.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Het is een originele cd, en de gegevens komen van de hoes of de cd.",
+ "Nachsehen und CD zuordnen": "Kijken en cd koppelen",
+ "Neues Album eintragen": "Nieuw album toevoegen",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Vul voor een nieuw album eerst artiest, album en alle nummers in het hoofdvenster in.",
+ "Der Browser ist offen. Dort geht es weiter.": "De browser is open. Ga daar verder.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz is een vrije databank waaraan iedereen meeschrijft. Voeg je je cd daar toe, dan wordt die daarna bij iedereen herkend. De gegevens zijn openbaar.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Je browser opent en alles is al ingevuld. Je hebt daar een gratis account nodig, controleert de gegevens en dient ze zelf in. PhonoCrate verstuurt niets."
 }

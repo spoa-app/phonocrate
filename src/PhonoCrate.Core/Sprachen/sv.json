@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Datorn svarar inte. Är PhonoCrate fortfarande igång där?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Det här spåret går inte att spela här.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Fråga Discogs om MusicBrainz är osäker (nyckel krävs)",
- "Allgemein": "Allmänt"
+ "Allgemein": "Allmänt",
+ "Bei MusicBrainz eintragen": "Lägg till i MusicBrainz",
+ "Bitte beachten": "Observera",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Bara köpta original-cd. Inga hemmabrända skivor, inga kopior och inga egna samlingar.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Bara uppgifter som står på omslaget eller skivan. Lämna tomt det du inte vet.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Se först efter om albumet redan finns där. Då kopplar du bara din cd till det.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Det är en original-cd, och uppgifterna kommer från omslaget eller skivan.",
+ "Nachsehen und CD zuordnen": "Se efter och koppla cd",
+ "Neues Album eintragen": "Lägg till nytt album",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "För ett nytt album fyller du först i artist, album och alla spår i huvudfönstret.",
+ "Der Browser ist offen. Dort geht es weiter.": "Webbläsaren är öppen. Fortsätt där.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz är en fri databas som alla kan bidra till. Lägger du till din cd där känns den sedan igen hos alla. Uppgifterna är offentliga.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Din webbläsare öppnas med allt redan ifyllt. Du behöver ett gratis konto där, kontrollerar uppgifterna och skickar in dem själv. PhonoCrate skickar ingenting."
 }

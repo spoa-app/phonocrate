@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Комп’ютер не відповідає. PhonoCrate там ще працює?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Цю композицію тут не можна відтворити.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Якщо MusicBrainz не певен, запитувати Discogs (потрібен ключ)",
- "Allgemein": "Загальне"
+ "Allgemein": "Загальне",
+ "Bei MusicBrainz eintragen": "Додати до MusicBrainz",
+ "Bitte beachten": "Зверни увагу",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Лише куплені оригінальні CD. Жодних записаних удома дисків, копій чи власних збірок.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Лише дані з обкладинки або диска. Чого не знаєш, залиш порожнім.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Спершу подивися, чи альбом уже там є. Тоді потрібно лише прив’язати до нього свій диск.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Це оригінальний CD, а дані взято з обкладинки або диска.",
+ "Nachsehen und CD zuordnen": "Подивитися й прив’язати CD",
+ "Neues Album eintragen": "Додати новий альбом",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Для нового альбому спершу введи в головному вікні виконавця, альбом і всі композиції.",
+ "Der Browser ist offen. Dort geht es weiter.": "Браузер відкрито. Продовжуй там.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz — вільна база даних, яку доповнюють усі. Якщо додати туди свій CD, потім його розпізнаватимуть у всіх. Дані загальнодоступні.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Відкриється браузер, де все вже заповнено. Там потрібен безкоштовний обліковий запис, ти перевіряєш дані й надсилаєш їх власноруч. PhonoCrate нічого не надсилає."
 }

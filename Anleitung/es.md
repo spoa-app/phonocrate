@@ -1,4 +1,4 @@
-# PhonoCrate 0.47.0
+# PhonoCrate 0.48.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -39,7 +39,7 @@ La demostración guarda archivos reales en la carpeta de los CD extraídos y usa
 - **Código de barras en vez de nombre:** escribe el número bajo el código de barras en el campo **Código de barras** y pulsa Intro. También sirve un lector de mano que funcione como teclado, aunque el cursor esté en artista o álbum. Se busca en MusicBrainz. No todos los CD tienen allí su código de barras; en ese caso, busca por nombre.
 - **Escanear el código de barras:** **Escanear**, junto al campo, abre una ventana con dos opciones. **Cámara web:** pon delante la parte trasera de la caja; la ventana se cierra en cuanto reconoce el número. **Móvil:** escanea el código QR con la app de cámara y, en la página que se abre, haz una foto del código de barras. La ventana sigue abierta para los siguientes CD. No hace falta instalar nada, pero el PC y el móvil deben estar en la misma wifi. Si pregunta el firewall de Windows, permite las redes privadas. Las imágenes solo se analizan en tu PC y no se guardan.
 - **Discogs como segunda fuente:** si MusicBrainz no encuentra nada seguro para un código de barras o un nombre, el programa pregunta a Discogs. Necesitas allí una cuenta gratuita y una clave propia: **Ajustes > Datos > Obtener clave**, haz clic en “Generate new token” en Discogs y pégala. No hace falta crear una aplicación. Sin clave o sin la casilla marcada, Discogs queda desactivado. De allí solo vienen datos del álbum, no carátulas. Un enlace sobre la lista de pistas indica cuándo los datos son de Discogs.
-- **No aparece en ningún sitio:** escribe los títulos a mano y haz clic en **Guardar**.
+- **No aparece en ningún sitio:** escribe los títulos a mano y haz clic en **Guardar**. Si MusicBrainz aún no conoce el CD, aparece **Añadir a MusicBrainz**: se abre el navegador con los datos rellenados, los revisas y los envías allí tú mediante una cuenta gratuita. Por favor, solo CD originales comprados, nada de grabados en casa ni copias, y solo datos de la carátula o del CD. Mira antes si el álbum ya está allí.
 - **Errores de lectura:** el CD se queda en la unidad, y la pista afectada queda marcada en la lista de pistas y en el registro. El álbum aparece después en la lista **Por completar**. Si la unidad se atasca cinco minutos en total en una pista, sigue con la siguiente. **Expulsar** también funciona durante la lectura y la cancela.
 - **Protección anticopia:** a partir del año 2000 hubo CD con un índice falso a propósito. El programa avisa y no los lee.
 

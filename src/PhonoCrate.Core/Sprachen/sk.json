@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Počítač neodpovedá. Beží tam ešte PhonoCrate?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Túto skladbu tu nemožno prehrať.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Opýtať sa Discogs, keď si MusicBrainz nie je istý (vyžaduje kľúč)",
- "Allgemein": "Všeobecné"
+ "Allgemein": "Všeobecné",
+ "Bei MusicBrainz eintragen": "Pridať do MusicBrainz",
+ "Bitte beachten": "Pamätaj",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Iba kúpené originálne CD. Žiadne doma napálené CD, žiadne kópie ani vlastné výbery.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Iba údaje, ktoré sú na obale alebo na CD. Čo nevieš, nechaj prázdne.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Najprv sa pozri, či tam album už nie je. Potom k nemu len priradíš svoje CD.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Je to originálne CD a údaje pochádzajú z obalu alebo z CD.",
+ "Nachsehen und CD zuordnen": "Skontrolovať a priradiť CD",
+ "Neues Album eintragen": "Pridať nový album",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Pre nový album najprv zadaj v hlavnom okne interpreta, album a všetky skladby.",
+ "Der Browser ist offen. Dort geht es weiter.": "Prehliadač je otvorený. Pokračuj tam.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz je slobodná databáza, do ktorej prispievajú všetci. Ak tam svoje CD pridáš, potom sa rozpozná u všetkých. Údaje sú verejné.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Otvorí sa prehliadač a všetko je už vyplnené. Potrebuješ tam bezplatný účet, údaje skontroluješ a odošleš ich priamo ty. PhonoCrate nič neposiela."
 }

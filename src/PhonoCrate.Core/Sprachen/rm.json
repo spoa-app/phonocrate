@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Il PC na respunda betg. È PhonoCrate anc avert là?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Quest toc na sa lascha betg far ir qua.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Dumandar Discogs, sche MusicBrainz è malsegir (dovra ina clav)",
- "Allgemein": "General"
+ "Allgemein": "General",
+ "Bei MusicBrainz eintragen": "Endatar tar MusicBrainz",
+ "Bitte beachten": "Fa stim",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Mo CDs originals cumprads. Naginas CDs arsas a chasa, naginas copias e naginas atgnas compilaziuns.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Mo indicaziuns che stattan sin la cuverta u sin il CD. Lascha vid quai che ti na sas betg.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Guarda l’emprim sche l’album exista gia là. Alura attribueschas ti mo tes CD ad el.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Igl è in CD original, e las indicaziuns derivan da la cuverta u dal CD.",
+ "Nachsehen und CD zuordnen": "Guardar ed attribuir il CD",
+ "Neues Album eintragen": "Endatar in nov album",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Per in nov album endatescha l’emprim l’artist, l’album e tut ils tocs en la fanestra principala.",
+ "Der Browser ist offen. Dort geht es weiter.": "Il navigatur è avert. Cuntinuescha là.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz è ina banca da datas libra, a la quala tuts contribueschan. Sche ti endateschas là tes CD, vegn el suenter enconuschì tar tuts. Las indicaziuns èn publicas.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Tes navigatur s’avra, e tut è gia emplenì. Ti dovras là in conto gratuit, controlleschas las indicaziuns e las tramettas sez. PhonoCrate na trametta nagut."
 }

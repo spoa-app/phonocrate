@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "PC जवाब नहीं दे रहा। क्या PhonoCrate वहाँ अब भी चल रहा है?",
  "Dieses Stück lässt sich hier nicht abspielen.": "यह ट्रैक यहाँ नहीं चलाया जा सकता।",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "MusicBrainz अनिश्चित हो तो Discogs से पूछें (कुंजी चाहिए)",
- "Allgemein": "सामान्य"
+ "Allgemein": "सामान्य",
+ "Bei MusicBrainz eintragen": "MusicBrainz में जोड़ें",
+ "Bitte beachten": "कृपया ध्यान दें",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "केवल ख़रीदी हुई मूल CD। घर पर बर्न की गई CD, कॉपी या अपने संकलन नहीं।",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "केवल वही जानकारी जो कवर या CD पर लिखी है। जो न पता हो, उसे ख़ाली छोड़ें।",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "पहले देखें कि एल्बम वहाँ मौजूद है या नहीं। तब आपको उसमें केवल अपनी CD जोड़नी है।",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "यह मूल CD है, और जानकारी कवर या CD से ली गई है।",
+ "Nachsehen und CD zuordnen": "देखें और CD जोड़ें",
+ "Neues Album eintragen": "नया एल्बम जोड़ें",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "नए एल्बम के लिए पहले मुख्य विंडो में कलाकार, एल्बम और सभी ट्रैक भरें।",
+ "Der Browser ist offen. Dort geht es weiter.": "ब्राउज़र खुल गया है। वहीं आगे बढ़ें।",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz एक मुक्त डेटाबेस है, जिसमें सभी योगदान देते हैं। अगर आप अपनी CD वहाँ जोड़ते हैं, तो वह बाद में सबके लिए पहचानी जाएगी। जानकारी सार्वजनिक होती है।",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "आपका ब्राउज़र खुलता है और सब कुछ पहले से भरा होता है। वहाँ आपको मुफ़्त खाता चाहिए, आप जानकारी जाँचते हैं और ख़ुद भेजते हैं। PhonoCrate कुछ नहीं भेजता।"
 }

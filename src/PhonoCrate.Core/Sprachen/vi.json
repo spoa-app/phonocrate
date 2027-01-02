@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "PC không phản hồi. PhonoCrate còn chạy ở đó không?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Không thể phát bài này ở đây.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Hỏi Discogs khi MusicBrainz không chắc (cần khóa)",
- "Allgemein": "Chung"
+ "Allgemein": "Chung",
+ "Bei MusicBrainz eintragen": "Thêm vào MusicBrainz",
+ "Bitte beachten": "Xin lưu ý",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Chỉ CD gốc đã mua. Không CD tự ghi, không bản sao và không tuyển tập tự làm.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Chỉ thông tin có trên bìa hoặc CD. Điều bạn không biết thì để trống.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Trước tiên hãy xem album đã có ở đó chưa. Nếu có, bạn chỉ cần gắn CD của mình vào.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Đây là CD gốc và thông tin lấy từ bìa hoặc CD.",
+ "Nachsehen und CD zuordnen": "Xem và gắn CD",
+ "Neues Album eintragen": "Thêm album mới",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Để thêm album mới, trước hết hãy nhập nghệ sĩ, album và tất cả bài hát trong cửa sổ chính.",
+ "Der Browser ist offen. Dort geht es weiter.": "Trình duyệt đã mở. Hãy tiếp tục ở đó.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz là cơ sở dữ liệu tự do mà mọi người cùng đóng góp. Nếu bạn thêm CD của mình vào đó, sau này ai cũng nhận ra được. Thông tin là công khai.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Trình duyệt mở ra với mọi thứ đã điền sẵn. Ở đó bạn cần một tài khoản miễn phí, kiểm tra thông tin rồi tự gửi. PhonoCrate không gửi gì cả."
 }

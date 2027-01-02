@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "PC가 응답하지 않습니다. PhonoCrate가 아직 실행 중인가요?",
  "Dieses Stück lässt sich hier nicht abspielen.": "이 곡은 여기서 재생할 수 없습니다.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "MusicBrainz가 불확실하면 Discogs에 묻기 (키 필요)",
- "Allgemein": "일반"
+ "Allgemein": "일반",
+ "Bei MusicBrainz eintragen": "MusicBrainz에 등록",
+ "Bitte beachten": "주의해 주세요",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "구입한 정품 CD만 가능합니다. 직접 구운 CD, 복사본, 직접 만든 모음집은 안 됩니다.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "커버나 CD에 적힌 정보만 입력하세요. 모르는 것은 비워 두세요.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "먼저 앨범이 이미 있는지 확인하세요. 있다면 CD만 연결하면 됩니다.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "정품 CD이며, 정보는 커버나 CD에서 가져왔습니다.",
+ "Nachsehen und CD zuordnen": "확인하고 CD 연결",
+ "Neues Album eintragen": "새 앨범 등록",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "새 앨범을 등록하려면 먼저 기본 창에 아티스트, 앨범, 모든 곡명을 입력하세요.",
+ "Der Browser ist offen. Dort geht es weiter.": "브라우저가 열렸습니다. 거기서 계속하세요.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz는 누구나 참여하는 자유 데이터베이스입니다. CD를 등록하면 이후 모두에게 인식됩니다. 정보는 공개됩니다.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "모든 항목이 채워진 상태로 브라우저가 열립니다. 무료 계정이 필요하며, 정보를 확인한 뒤 직접 제출합니다. PhonoCrate는 아무것도 보내지 않습니다."
 }

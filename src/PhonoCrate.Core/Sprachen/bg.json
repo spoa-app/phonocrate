@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Компютърът не отговаря. Работи ли още PhonoCrate там?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Това изпълнение не може да се пусне тук.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Питай Discogs, ако MusicBrainz не е сигурен (нужен е ключ)",
- "Allgemein": "Общи"
+ "Allgemein": "Общи",
+ "Bei MusicBrainz eintragen": "Добави в MusicBrainz",
+ "Bitte beachten": "Моля, обърни внимание",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Само купени оригинални дискове. Без домашно записани дискове, без копия и без собствени компилации.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Само данни, които са на обложката или на диска. Каквото не знаеш, остави празно.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Първо провери дали албумът вече е там. Тогава само свързваш своя диск с него.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Това е оригинален диск и данните са от обложката или от диска.",
+ "Nachsehen und CD zuordnen": "Провери и свържи диска",
+ "Neues Album eintragen": "Добави нов албум",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "За нов албум първо въведи изпълнителя, албума и всички заглавия в главния прозорец.",
+ "Der Browser ist offen. Dort geht es weiter.": "Браузърът е отворен. Продължи там.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz е свободна база данни, в която всички допринасят. Ако добавиш диска си там, след това той се разпознава при всички. Данните са публични.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Браузърът ти се отваря с вече попълнени данни. Там ти трябва безплатен профил, проверяваш данните и ги изпращаш собственоръчно. PhonoCrate не изпраща нищо."
 }

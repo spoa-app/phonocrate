@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "A PC nem válaszol. Fut ott még a PhonoCrate?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Ez a szám itt nem játszható le.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Discogs megkérdezése, ha a MusicBrainz nem biztos (kulcs kell hozzá)",
- "Allgemein": "Általános"
+ "Allgemein": "Általános",
+ "Bei MusicBrainz eintragen": "Felvétel a MusicBrainzbe",
+ "Bitte beachten": "Kérjük, vedd figyelembe",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Csak megvásárolt eredeti CD-k. Otthon írt CD, másolat és saját válogatás nem.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Csak olyan adatok, amelyek a borítón vagy a CD-n szerepelnek. Amit nem tudsz, hagyd üresen.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Először nézd meg, megvan-e már ott az album. Akkor csak a CD-det kell hozzárendelned.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Ez eredeti CD, és az adatok a borítóról vagy a CD-ről származnak.",
+ "Nachsehen und CD zuordnen": "Megnézés és CD hozzárendelése",
+ "Neues Album eintragen": "Új album felvétele",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Új albumhoz előbb írd be a főablakban az előadót, az albumot és az összes számot.",
+ "Der Browser ist offen. Dort geht es weiter.": "A böngésző nyitva van. Ott folytasd.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "A MusicBrainz szabad adatbázis, amelyet mindenki bővíthet. Ha felveszed oda a CD-det, utána mindenkinél felismerhető lesz. Az adatok nyilvánosak.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Megnyílik a böngésződ, és már minden ki van töltve. Ott ingyenes fiókra van szükséged, ellenőrzöd az adatokat, és te küldöd el őket. A PhonoCrate semmit sem küld el."
 }

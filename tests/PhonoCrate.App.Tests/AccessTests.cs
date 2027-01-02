@@ -265,6 +265,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Task.Delay(300);
             await Check("Strichcode, Handy", scan);
             scan.Close();
+            await Open("Bei MusicBrainz eintragen", new SubmitWindow(new() { Artist = "Die Demoband", Title = "Testsignale" }, PhonoCrate.Core.Demo.Toc, "", _ => Task.CompletedTask));
             await model.Web.SwitchAsync(true);
             var web = Create(typeof(WebWindow), model);
             web.Show();

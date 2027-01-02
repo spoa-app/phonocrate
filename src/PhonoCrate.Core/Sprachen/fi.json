@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Tietokone ei vastaa. Onko PhonoCrate siellä yhä käynnissä?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Tätä kappaletta ei voi toistaa täällä.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Kysy Discogsilta, jos MusicBrainz ei ole varma (vaatii avaimen)",
- "Allgemein": "Yleiset"
+ "Allgemein": "Yleiset",
+ "Bei MusicBrainz eintragen": "Lisää MusicBrainziin",
+ "Bitte beachten": "Huomaa",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Vain ostettuja alkuperäisiä CD-levyjä. Ei itse poltettuja levyjä, kopioita eikä omia kokoelmia.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Vain tietoja, jotka lukevat kannessa tai levyssä. Jätä tyhjäksi se, mitä et tiedä.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Katso ensin, onko albumi siellä jo. Silloin liität siihen vain oman levysi.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Tämä on alkuperäinen CD, ja tiedot ovat kannesta tai levystä.",
+ "Nachsehen und CD zuordnen": "Katso ja liitä CD",
+ "Neues Album eintragen": "Lisää uusi albumi",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Täytä uutta albumia varten ensin esittäjä, albumi ja kaikki kappaleet pääikkunassa.",
+ "Der Browser ist offen. Dort geht es weiter.": "Selain on auki. Jatka siellä.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz on vapaa tietokanta, johon kaikki voivat osallistua. Jos lisäät levysi sinne, se tunnistetaan sen jälkeen kaikilla. Tiedot ovat julkisia.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Selaimesi avautuu, ja kaikki on jo täytetty. Tarvitset siellä ilmaisen tilin, tarkistat tiedot ja lähetät ne itse. PhonoCrate ei lähetä mitään."
 }

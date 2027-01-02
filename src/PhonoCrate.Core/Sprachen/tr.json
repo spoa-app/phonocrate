@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Bilgisayar yanıt vermiyor. PhonoCrate orada hâlâ çalışıyor mu?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Bu parça burada çalınamıyor.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "MusicBrainz kararsızsa Discogs’a sor (anahtar gerekir)",
- "Allgemein": "Genel"
+ "Allgemein": "Genel",
+ "Bei MusicBrainz eintragen": "MusicBrainz’e ekle",
+ "Bitte beachten": "Lütfen dikkat et",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Yalnızca satın alınmış orijinal CD’ler. Evde yazılmış CD, kopya veya kendi derlemelerin olmaz.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Yalnızca kapakta veya CD’de yazan bilgiler. Bilmediğini boş bırak.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Önce albümün orada olup olmadığına bak. Varsa yalnızca CD’ni ona bağlarsın.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Bu orijinal bir CD ve bilgiler kapaktan ya da CD’den alındı.",
+ "Nachsehen und CD zuordnen": "Bak ve CD’yi bağla",
+ "Neues Album eintragen": "Yeni albüm ekle",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Yeni albüm için önce ana pencerede sanatçıyı, albümü ve tüm parçaları gir.",
+ "Der Browser ist offen. Dort geht es weiter.": "Tarayıcı açıldı. Orada devam et.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz, herkesin katkıda bulunduğu özgür bir veritabanıdır. CD’ni oraya eklersen sonrasında herkeste tanınır. Bilgiler herkese açıktır.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Tarayıcın her şey doldurulmuş olarak açılır. Orada ücretsiz bir hesap gerekir, bilgileri kontrol edip kendin gönderirsin. PhonoCrate hiçbir şey göndermez."
 }

@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "PCが応答しません。PhonoCrateはまだ起動していますか？",
  "Dieses Stück lässt sich hier nicht abspielen.": "この曲はここでは再生できません。",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "MusicBrainz で不確かなときは Discogs に問い合わせる（キーが必要）",
- "Allgemein": "全般"
+ "Allgemein": "全般",
+ "Bei MusicBrainz eintragen": "MusicBrainzに登録",
+ "Bitte beachten": "ご注意ください",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "購入したオリジナルのCDだけにしてください。自分で焼いたCD、コピー、自作の編集盤は登録できません。",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "ジャケットまたはCDに書かれている情報だけにしてください。わからないものは空欄にしてください。",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "まず、そのアルバムが既に登録されているか確認してください。その場合は、CDを関連付けるだけです。",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "これはオリジナルのCDで、情報はジャケットまたはCDに基づいています。",
+ "Nachsehen und CD zuordnen": "確認してCDを関連付ける",
+ "Neues Album eintragen": "新しいアルバムを登録",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "新しいアルバムには、先にメインウィンドウでアーティスト、アルバム、すべての曲名を入力してください。",
+ "Der Browser ist offen. Dort geht es weiter.": "ブラウザーが開きました。続きはそちらで行ってください。",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainzは、誰でも参加できる自由なデータベースです。CDを登録すると、その後は誰のところでも認識されます。情報は公開されます。",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "すべて入力済みの状態でブラウザーが開きます。無料のアカウントが必要です。内容を確認し、ご自分で送信してください。PhonoCrateは何も送信しません。"
 }

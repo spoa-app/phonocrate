@@ -1,4 +1,4 @@
-# PhonoCrate 0.47.0
+# PhonoCrate 0.48.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -39,7 +39,7 @@ Id-demo jissejvja fajls veri fil-fowlder tas-CDs estratti u juża dejta ivvintat
 - **Barcode minflok isem:** Ikteb in-numru taħt il-barcode fil-kaxxa **Barcode** u agħfas Enter. Jaħdem ukoll scanner tal-idejn li jaġixxi bħal tastiera, anke jekk il-cursor ikun fl-artist jew fl-album. It-tiftix isir f’MusicBrainz. Mhux kull CD għandu l-barcode tiegħu mniżżel hemm; f’dak il-każ fittex bl-isem.
 - **Skennja l-barcode:** **Skennja** ħdejn il-kaxxa jiftaħ tieqa b'żewġ modi. **Webcam:** Żomm in-naħa ta' wara tal-kaxxa quddiemha; it-tieqa tingħalaq hekk kif in-numru jingħaraf. **Mowbajl:** Skennja l-kodiċi QR bl-app tal-kamera u ħu ritratt tal-barcode fil-paġna li tinfetaħ. It-tieqa tibqa' miftuħa għas-CDs li jmiss. M'għandek tinstalla xejn, iżda l-PC u l-mowbajl iridu jkunu fl-istess Wi-Fi. Jekk isaqsi l-firewall tal-Windows, ippermetti n-netwerks privati. L-istampi jiġu eżaminati biss fuq il-PC tiegħek u ma jiġux issejvjati.
 - **Discogs bħala t-tieni sors:** Jekk MusicBrainz ma jsib xejn ċert għal barcode jew isem, il-programm jistaqsi lil Discogs. Għandek bżonn kont b'xejn hemmhekk u ċavetta tiegħek: **Issettjar > Dejta > Ġib iċ-ċavetta**, ikklikkja “Generate new token” f'Discogs u waħħalha. M'għandekx għalfejn toħloq applikazzjoni. Mingħajr ċavetta jew mingħajr il-marka fil-kaxxa Discogs jibqa' mitfi. Minn hemm jiġi biss it-tagħrif tal-album, mhux il-qxur. Link fuq il-lista tat-traċċi juri meta t-tagħrif ikun minn Discogs.
-- **Ma jinstab imkien:** Ikteb it-titli bl-idejn u kklikkja **Issejvja**.
+- **Ma jinstab imkien:** Ikteb it-titli bl-idejn u kklikkja **Issejvja**. Jekk MusicBrainz għadu ma jafx is-CD, tidher **Żid f'MusicBrainz**: jinfetaħ il-browser bid-dettalji mimlija, tiċċekkjahom u tibgħathom hemm int stess b'kont b'xejn. CDs oriġinali mixtrija biss, l-ebda CD maħruq id-dar u l-ebda kopja, u dettalji mill-qoxra jew mis-CD biss. L-ewwel ara jekk l-album diġà hemmx.
 - **Żbalji fil-qari:** Is-CD jibqa' fid-drajv, u t-traċċa kkonċernata tkun immarkata fil-lista tat-traċċi u fir-reġistru. L-album imbagħad jidher fil-lista **X'jitlesta**. Jekk id-drajv jeħel fuq traċċa għal ħames minuti b'kollox, ikompli bit-traċċa li jmiss. **Oħroġ is-CD** jaħdem ukoll waqt il-qari u jikkanċellah.
 - **Protezzjoni kontra l-ikkupjar:** Mis-sena 2000 kien hemm CDs b'werrej ħażin apposta. Il-programm jgħid bihom u ma jaqrahomx.
 

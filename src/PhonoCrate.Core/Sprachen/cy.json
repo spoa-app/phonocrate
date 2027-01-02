@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Nid yw’r cyfrifiadur yn ateb. Ydy PhonoCrate yn dal i redeg yno?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Ni ellir chwarae’r trac hwn yma.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Holi Discogs os yw MusicBrainz yn ansicr (angen allwedd)",
- "Allgemein": "Cyffredinol"
+ "Allgemein": "Cyffredinol",
+ "Bei MusicBrainz eintragen": "Ychwanegu at MusicBrainz",
+ "Bitte beachten": "Sylwer",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Dim ond CDs gwreiddiol a brynwyd. Dim CDs wedi’u llosgi gartref, dim copïau a dim casgliadau personol.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Dim ond manylion sydd ar y clawr neu’r CD. Gad yn wag yr hyn nad wyt yn ei wybod.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Edrych yn gyntaf a yw’r albwm yno eisoes. Wedyn dim ond cysylltu dy CD ag ef sydd raid.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "CD gwreiddiol yw hwn, a daw’r manylion o’r clawr neu’r CD.",
+ "Nachsehen und CD zuordnen": "Gwirio a chysylltu’r CD",
+ "Neues Album eintragen": "Ychwanegu albwm newydd",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Ar gyfer albwm newydd, rho’r artist, yr albwm a’r holl draciau yn y brif ffenestr yn gyntaf.",
+ "Der Browser ist offen. Dort geht es weiter.": "Mae’r porwr ar agor. Dal ati yno.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "Cronfa ddata rydd yw MusicBrainz y gall pawb gyfrannu ati. Os ychwanegi dy CD yno, caiff ei hadnabod i bawb wedyn. Mae’r manylion yn gyhoeddus.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Bydd dy borwr yn agor gyda phopeth wedi’i lenwi. Mae angen cyfrif am ddim yno, ac rwyt ti’n gwirio’r manylion a’u hanfon dy hun. Nid yw PhonoCrate yn anfon dim."
 }

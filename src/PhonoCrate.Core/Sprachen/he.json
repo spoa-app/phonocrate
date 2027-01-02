@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "המחשב אינו מגיב. האם PhonoCrate עדיין פועל שם?",
  "Dieses Stück lässt sich hier nicht abspielen.": "אי אפשר לנגן כאן את הרצועה הזו.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "לשאול את Discogs כש‑MusicBrainz אינו ודאי (דרוש מפתח)",
- "Allgemein": "כללי"
+ "Allgemein": "כללי",
+ "Bei MusicBrainz eintragen": "הוספה ל‑MusicBrainz",
+ "Bitte beachten": "לתשומת לבך",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "רק תקליטורים מקוריים שנקנו. לא תקליטורים צרובים, לא עותקים ולא אוספים פרטיים.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "רק פרטים שכתובים על העטיפה או על התקליטור. מה שלא ידוע יש להשאיר ריק.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "תחילה יש לבדוק אם האלבום כבר קיים שם. אז צריך רק לשייך אליו את התקליטור.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "זהו תקליטור מקורי, והפרטים לקוחים מהעטיפה או מהתקליטור.",
+ "Nachsehen und CD zuordnen": "בדיקה ושיוך התקליטור",
+ "Neues Album eintragen": "הוספת אלבום חדש",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "לאלבום חדש יש להזין תחילה בחלון הראשי את האמן, האלבום וכל הרצועות.",
+ "Der Browser ist offen. Dort geht es weiter.": "הדפדפן פתוח. ממשיכים שם.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz הוא מסד נתונים חופשי שכולם תורמים לו. אם התקליטור יתווסף שם, הוא יזוהה לאחר מכן אצל כולם. הפרטים ציבוריים.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "הדפדפן ייפתח כשהכול כבר ממולא. נדרש שם חשבון חינמי, והבדיקה והשליחה נעשות על ידך. PhonoCrate אינו שולח דבר."
 }

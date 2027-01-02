@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Tölvan svarar ekki. Er PhonoCrate enn í gangi þar?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Ekki er hægt að spila þetta lag hér.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Spyrja Discogs ef MusicBrainz er óvisst (þarf lykil)",
- "Allgemein": "Almennt"
+ "Allgemein": "Almennt",
+ "Bei MusicBrainz eintragen": "Skrá í MusicBrainz",
+ "Bitte beachten": "Athugaðu",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Aðeins keyptir upprunalegir geisladiskar. Engir heimabrenndir diskar, engin afrit og engar eigin safnplötur.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Aðeins upplýsingar sem standa á hulstrinu eða disknum. Skildu það eftir autt sem þú veist ekki.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Gáðu fyrst hvort platan sé þegar þar. Þá tengirðu aðeins diskinn þinn við hana.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Þetta er upprunalegur diskur og upplýsingarnar eru af hulstrinu eða disknum.",
+ "Nachsehen und CD zuordnen": "Gá og tengja disk",
+ "Neues Album eintragen": "Skrá nýja plötu",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Fyrir nýja plötu skaltu fyrst færa inn flytjanda, plötu og öll lög í aðalglugganum.",
+ "Der Browser ist offen. Dort geht es weiter.": "Vafrinn er opinn. Haltu áfram þar.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz er frjáls gagnagrunnur sem allir geta lagt til. Ef þú skráir diskinn þinn þar þekkist hann eftir það hjá öllum. Upplýsingarnar eru opinberar.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Vafrinn þinn opnast og allt er þegar útfyllt. Þú þarft ókeypis aðgang þar, ferð yfir upplýsingarnar og sendir þær inn. PhonoCrate sendir ekkert."
 }

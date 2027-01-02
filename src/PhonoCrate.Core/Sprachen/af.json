@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Die rekenaar antwoord nie. Loop PhonoCrate nog daar?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Hierdie snit kan nie hier gespeel word nie.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Vra Discogs as MusicBrainz onseker is (benodig ’n sleutel)",
- "Allgemein": "Algemeen"
+ "Allgemein": "Algemeen",
+ "Bei MusicBrainz eintragen": "By MusicBrainz invoer",
+ "Bitte beachten": "Let asseblief op",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Net oorspronklike CD’s wat jy gekoop het. Geen selfgebrande CD’s, geen kopieë en geen eie samestellings nie.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Net besonderhede wat op die omslag of die CD staan. Laat oop wat jy nie weet nie.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Kyk eers of die album reeds daar is. Dan koppel jy net jou CD daaraan.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Dit is ’n oorspronklike CD, en die besonderhede kom van die omslag of die CD.",
+ "Nachsehen und CD zuordnen": "Kyk en koppel CD",
+ "Neues Album eintragen": "Voer nuwe album in",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Vir ’n nuwe album, vul eers die kunstenaar, album en alle snitte in die hoofvenster in.",
+ "Der Browser ist offen. Dort geht es weiter.": "Die blaaier is oop. Gaan daar voort.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz is ’n vrye databasis waaraan almal meewerk. As jy jou CD daar invoer, word dit daarna vir almal herken. Die besonderhede is openbaar.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Jou blaaier maak oop met alles reeds ingevul. Jy het daar ’n gratis rekening nodig, gaan die besonderhede na en stuur dit self in. PhonoCrate stuur niks nie."
 }

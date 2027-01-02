@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "PC-ul nu răspunde. Mai rulează PhonoCrate acolo?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Această piesă nu poate fi redată aici.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Întreabă Discogs dacă MusicBrainz nu este sigur (necesită o cheie)",
- "Allgemein": "General"
+ "Allgemein": "General",
+ "Bei MusicBrainz eintragen": "Adaugă în MusicBrainz",
+ "Bitte beachten": "Te rugăm să reții",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Doar CD-uri originale cumpărate. Fără CD-uri inscripționate acasă, copii sau compilații proprii.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Doar date care apar pe copertă sau pe CD. Lasă gol ce nu știi.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Vezi mai întâi dacă albumul este deja acolo. Atunci doar îi asociezi CD-ul tău.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Este un CD original, iar datele provin de pe copertă sau de pe CD.",
+ "Nachsehen und CD zuordnen": "Verifică și asociază CD-ul",
+ "Neues Album eintragen": "Adaugă album nou",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Pentru un album nou, completează mai întâi artistul, albumul și toate piesele în fereastra principală.",
+ "Der Browser ist offen. Dort geht es weiter.": "Browserul este deschis. Continuă acolo.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz este o bază de date liberă la care contribuie toți. Dacă îți adaugi CD-ul acolo, va fi apoi recunoscut pentru toată lumea. Datele sunt publice.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Se deschide browserul cu totul deja completat. Acolo ai nevoie de un cont gratuit, verifici datele și le trimiți tu. PhonoCrate nu trimite nimic."
 }

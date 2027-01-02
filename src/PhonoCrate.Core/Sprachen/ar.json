@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "الحاسوب لا يستجيب. هل ما زال PhonoCrate يعمل عليه؟",
  "Dieses Stück lässt sich hier nicht abspielen.": "لا يمكن تشغيل هذه المقطوعة هنا.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "سؤال Discogs إذا لم تكن نتيجة MusicBrainz مؤكدة (يحتاج إلى مفتاح)",
- "Allgemein": "عام"
+ "Allgemein": "عام",
+ "Bei MusicBrainz eintragen": "إضافة إلى MusicBrainz",
+ "Bitte beachten": "يرجى الانتباه",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "أقراص أصلية مشتراة فقط. لا أقراص منسوخة منزليًا ولا نسخ ولا تجميعات خاصة.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "فقط البيانات المكتوبة على الغلاف أو القرص. اترك ما لا تعرفه فارغًا.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "تحقق أولًا مما إذا كان الألبوم موجودًا هناك. عندئذٍ يكفي أن تربط قرصك به.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "هذا قرص أصلي، والبيانات مأخوذة من الغلاف أو القرص.",
+ "Nachsehen und CD zuordnen": "التحقق وربط القرص",
+ "Neues Album eintragen": "إضافة ألبوم جديد",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "لإضافة ألبوم جديد، أدخل أولًا الفنان والألبوم وجميع المقطوعات في النافذة الرئيسية.",
+ "Der Browser ist offen. Dort geht es weiter.": "المتصفح مفتوح. تابع هناك.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz قاعدة بيانات حرة يشارك فيها الجميع. إذا أضفت قرصك هناك، فسيُتعرَّف عليه بعد ذلك لدى الجميع. البيانات علنية.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "يفتح متصفحك وكل شيء معبأ مسبقًا. تحتاج هناك إلى حساب مجاني، وتراجع البيانات وترسلها بنفسك. لا يرسل PhonoCrate أي شيء."
 }

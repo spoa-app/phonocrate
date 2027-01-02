@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "رایانه پاسخ نمی‌دهد. آیا PhonoCrate هنوز آنجا اجرا می‌شود؟",
  "Dieses Stück lässt sich hier nicht abspielen.": "این قطعه اینجا پخش نمی‌شود.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "پرسش از Discogs وقتی MusicBrainz مطمئن نیست (کلید می‌خواهد)",
- "Allgemein": "عمومی"
+ "Allgemein": "عمومی",
+ "Bei MusicBrainz eintragen": "ثبت در MusicBrainz",
+ "Bitte beachten": "لطفاً توجه کنید",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "فقط سی‌دی‌های اصلی خریداری‌شده. نه سی‌دی رایت‌شده در خانه، نه کپی و نه گلچین شخصی.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "فقط اطلاعاتی که روی جلد یا سی‌دی نوشته شده است. آنچه نمی‌دانید خالی بگذارید.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "نخست ببینید آلبوم از قبل آنجا هست یا نه. در این صورت فقط سی‌دی خود را به آن وصل می‌کنید.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "این یک سی‌دی اصلی است و اطلاعات از جلد یا سی‌دی گرفته شده‌اند.",
+ "Nachsehen und CD zuordnen": "بررسی و وصل کردن سی‌دی",
+ "Neues Album eintragen": "ثبت آلبوم تازه",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "برای آلبوم تازه، نخست هنرمند، آلبوم و همهٔ قطعه‌ها را در پنجرهٔ اصلی وارد کنید.",
+ "Der Browser ist offen. Dort geht es weiter.": "مرورگر باز است. آنجا ادامه دهید.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz یک پایگاه دادهٔ آزاد است که همه در آن مشارکت می‌کنند. اگر سی‌دی خود را آنجا ثبت کنید، پس از آن برای همه شناخته می‌شود. اطلاعات عمومی هستند.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "مرورگر شما باز می‌شود و همه‌چیز از پیش پر شده است. آنجا به یک حساب رایگان نیاز دارید، اطلاعات را بررسی می‌کنید و خودتان می‌فرستید. PhonoCrate چیزی نمی‌فرستد."
 }

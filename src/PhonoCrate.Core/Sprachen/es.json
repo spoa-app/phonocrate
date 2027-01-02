@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "El PC no responde. ¿Sigue PhonoCrate en marcha?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Esta pista no se puede reproducir aquí.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Preguntar a Discogs si MusicBrainz no está seguro (necesita una clave)",
- "Allgemein": "General"
+ "Allgemein": "General",
+ "Bei MusicBrainz eintragen": "Añadir a MusicBrainz",
+ "Bitte beachten": "Ten en cuenta",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Solo CD originales comprados. Nada de CD grabados en casa, copias ni recopilaciones propias.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Solo datos que aparezcan en la carátula o en el CD. Deja en blanco lo que no sepas.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Mira primero si el álbum ya está allí. Entonces solo tienes que asignarle tu CD.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Es un CD original, y los datos proceden de la carátula o del CD.",
+ "Nachsehen und CD zuordnen": "Comprobar y asignar el CD",
+ "Neues Album eintragen": "Añadir álbum nuevo",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Para un álbum nuevo, escribe primero el artista, el álbum y todas las pistas en la ventana principal.",
+ "Der Browser ist offen. Dort geht es weiter.": "El navegador está abierto. Sigue allí.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz es una base de datos libre en la que todos colaboran. Si añades allí tu CD, después se reconocerá para todos. Los datos son públicos.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Se abre tu navegador con todo ya rellenado. Allí necesitas una cuenta gratuita, revisas los datos y los envías tú. PhonoCrate no envía nada."
 }

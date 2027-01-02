@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Le PC ne répond pas. PhonoCrate y est-il encore ouvert ?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Ce morceau ne peut pas être lu ici.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Interroger Discogs si MusicBrainz n’est pas sûr (exige une clé)",
- "Allgemein": "Général"
+ "Allgemein": "Général",
+ "Bei MusicBrainz eintragen": "Ajouter à MusicBrainz",
+ "Bitte beachten": "À respecter",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Uniquement des CD originaux achetés. Pas de CD gravés à la maison, pas de copies ni de compilations personnelles.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Uniquement des informations imprimées sur la pochette ou le CD. Laisse vide ce que tu ne sais pas.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Regarde d’abord si l’album y est déjà. Il suffit alors d’y associer ton CD.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "C’est un CD original, et les informations viennent de la pochette ou du CD.",
+ "Nachsehen und CD zuordnen": "Vérifier et associer le CD",
+ "Neues Album eintragen": "Ajouter un nouvel album",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Pour un nouvel album, saisis d’abord l’artiste, l’album et tous les morceaux dans la fenêtre principale.",
+ "Der Browser ist offen. Dort geht es weiter.": "Le navigateur est ouvert. Continue là-bas.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz est une base de données libre à laquelle tout le monde contribue. Si tu y ajoutes ton CD, il sera ensuite reconnu pour tous. Les informations sont publiques.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Ton navigateur s’ouvre avec tout déjà rempli. Il te faut un compte gratuit là-bas, tu vérifies les informations et tu les envoies toi-même. PhonoCrate n’envoie rien."
 }

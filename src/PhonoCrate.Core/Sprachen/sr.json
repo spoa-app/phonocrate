@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Рачунар не одговара. Да ли PhonoCrate тамо још ради?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Ова нумера не може овде да се пусти.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Питај Discogs кад MusicBrainz није сигуран (тражи кључ)",
- "Allgemein": "Опште"
+ "Allgemein": "Опште",
+ "Bei MusicBrainz eintragen": "Додај у MusicBrainz",
+ "Bitte beachten": "Обрати пажњу",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Само купљени оригинални CD-ови. Без кућно нарезаних CD-ова, копија и сопствених компилација.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Само подаци који пишу на омоту или CD-у. Остави празно оно што не знаш.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Прво погледај да ли албум већ постоји тамо. Тада му само придружујеш свој CD.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Ово је оригинални CD, а подаци су са омота или CD-а.",
+ "Nachsehen und CD zuordnen": "Провери и придружи CD",
+ "Neues Album eintragen": "Додај нови албум",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "За нови албум прво у главном прозору унеси извођача, албум и све нумере.",
+ "Der Browser ist offen. Dort geht es weiter.": "Прегледач је отворен. Настави тамо.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz је слободна база података којој сви доприносе. Ако тамо додаш свој CD, после ће бити препознат код свих. Подаци су јавни.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Отвара се прегледач и све је већ попуњено. Тамо ти треба бесплатан налог, провераваш податке и својеручно их шаљеш. PhonoCrate ништа не шаље."
 }

@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "PC tidak merespons. Apakah PhonoCrate masih berjalan di sana?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Lagu ini tidak dapat diputar di sini.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Tanya Discogs jika MusicBrainz tidak yakin (perlu kunci)",
- "Allgemein": "Umum"
+ "Allgemein": "Umum",
+ "Bei MusicBrainz eintragen": "Tambahkan ke MusicBrainz",
+ "Bitte beachten": "Harap diperhatikan",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Hanya CD asli yang dibeli. Bukan CD bakaran sendiri, salinan, atau kompilasi buatan sendiri.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Hanya data yang tertera di sampul atau CD. Kosongkan yang tidak kamu ketahui.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Periksa dulu apakah albumnya sudah ada di sana. Kalau ada, kamu hanya perlu mengaitkan CD-mu.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Ini CD asli, dan datanya berasal dari sampul atau CD.",
+ "Nachsehen und CD zuordnen": "Periksa dan kaitkan CD",
+ "Neues Album eintragen": "Tambahkan album baru",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Untuk album baru, isi dulu artis, album, dan semua lagu di jendela utama.",
+ "Der Browser ist offen. Dort geht es weiter.": "Browser sudah terbuka. Lanjutkan di sana.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz adalah basis data bebas yang bisa diisi semua orang. Jika kamu menambahkan CD-mu di sana, CD itu akan dikenali bagi semua orang. Datanya bersifat publik.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Browser terbuka dengan semuanya sudah terisi. Di sana kamu perlu akun gratis, memeriksa data, dan mengirimkannya sendiri. PhonoCrate tidak mengirim apa pun."
 }

@@ -328,6 +328,32 @@ public partial class AccessTests
         await Wait(() => model.Status.StartsWith("Diese CD ist nicht bekannt"));
         Assert.Equal("", model.Artist);
         Shoot(main, "strichcode");
+        // Nur wer die CD nicht findet, bekommt das Eintragen angeboten, und ohne Häkchen und Namen geht dort nichts.
+        var opened = new List<string>();
+        Button[] Ways(out SubmitWindow window)
+        {
+            var (album, toc, code) = model.ToSubmit()!.Value;
+            (window = new(album, toc, code, page => { opened.Add(page); return Task.CompletedTask; })).Show();
+            var on = window.GetVisualDescendants().OfType<CheckBox>().Single();
+            var ways = window.GetVisualDescendants().OfType<Button>().Where(b => b.Content is string t && t != "Schließen").ToArray();
+            Assert.All(ways, b => Assert.False(b.IsEnabled));
+            on.IsChecked = true;
+            return ways;
+        }
+        Assert.True(model.CanSubmit);
+        var empty = Ways(out var submit);
+        Assert.Equal([true, false], empty.Select(b => b.IsEnabled));
+        submit.Close();
+        (model.Artist, model.Title) = ("Die Demoband", "Selbst getippt");
+        foreach (var t in model.Tracks) t.Title = $"Stück {t.Number}";
+        var full = Ways(out submit);
+        Shoot(submit, "eintragen");
+        foreach (var b in full) b.RaiseEvent(new(Button.ClickEvent));
+        await Wait(() => opened.Count == 2);
+        Assert.StartsWith("https://musicbrainz.org/cdtoc/attach?id=", opened[0]);
+        Assert.Contains("value=\"Selbst getippt\"", File.ReadAllText(opened[1]));
+        File.Delete(opened[1]);
+        submit.Close();
 
         model.Barcode = "724352190202";
         await model.SearchAsync(true);
@@ -335,6 +361,7 @@ public partial class AccessTests
         model.Barcode = "724352190201";
         await model.SearchAsync(true);
         Assert.Equal(("Testsignale", "724352190201", false), (model.Title, model.Barcode, model.BarcodeReady));
+        Assert.False(model.CanSubmit);
 
         // Der Künstler oben zieht die Titel mit, die genauso oder nur vertippt heißen. Gäste bleiben.
         var was = (model.Artist, model.Tracks.Select(t => t.Artist).ToList());

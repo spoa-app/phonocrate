@@ -1,5 +1,10 @@
 # Änderungen an PhonoCrate
 
+## 0.48.0 (02.01.2027)
+
+- Neu: **Bei MusicBrainz eintragen.** Kennt MusicBrainz deine CD noch nicht, öffnet der Knopf dort die passende Seite, und alles ist schon ausgefüllt. Du prüfst die Angaben und schickst sie mit deinem kostenlosen Konto selbst ab. Danach erkennt jeder diese CD.
+- Vorher steht deutlich da, was erlaubt ist: nur gekaufte Original-CDs, keine selbst gebrannten und keine Kopien, und nur Angaben von der Hülle oder der CD.
+
 ## 0.47.0 (02.01.2027)
 
 - Neu: **Im Browser hören.** Scanne einen QR-Code mit Handy, Tablet oder iPod, und du siehst dort deine Sammlung mit Covern, Suche und Player. Ohne App, nur im eigenen Netz und nur, solange PhonoCrate läuft.

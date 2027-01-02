@@ -580,7 +580,7 @@ public sealed class MainModel : Observable
     public AlbumInfo? SelectedAlbum
     {
         get => _selected;
-        set { if (!Set(ref _selected, value)) return; Changed(nameof(DataPage)); if (value != null) Show(value); }
+        set { if (!Set(ref _selected, value)) return; Changed(nameof(DataPage)); Changed(nameof(CanSubmit)); if (value != null) Show(value); }
     }
 
     public MainModel()
@@ -769,6 +769,7 @@ public sealed class MainModel : Observable
         Changed(nameof(IsStored));
         Changed(nameof(NoDisc));
         Changed(nameof(HasChoice));
+        Changed(nameof(CanSubmit));
     }
 
     private void OnRemoved(IDiscDrive drive)
@@ -920,6 +921,7 @@ public sealed class MainModel : Observable
     private void ShowDisc(IDiscDrive? drive, Toc toc, string? recordPath)
     {
         _recordPath = recordPath;
+        _looked = false;
         Changed(nameof(SaveText));
         Changed(nameof(IsStored));
         _drive = drive;
@@ -938,6 +940,7 @@ public sealed class MainModel : Observable
 
     private async Task StartAsync(IDiscDrive? drive, Toc toc, (string Path, AlbumRecord Record)? stored, string? known = null)
     {
+        _approximate = stored?.Record.Approximate == true;
         ShowDisc(drive, toc, stored?.Path);
         Status = T("CD erkannt. Titeldaten werden gesucht …");
         var ct = _loading!.Token;
@@ -1032,8 +1035,31 @@ public sealed class MainModel : Observable
     public string? DataPage => _selected?.Page;
     public static string DataCredit => OnlineData.DiscogsCredit;
 
+    /// <summary>Das Album stammt aus alten Dateien, sein Inhaltsverzeichnis ist nur geschätzt.</summary>
+    private bool _approximate;
+    /// <summary>Die Suche im Internet ist durch. Vorher ist offen, ob die CD bekannt ist.</summary>
+    private bool _looked;
+
+    /// <summary>MusicBrainz kennt diese CD wohl noch nicht, und sie lässt sich dort eintragen.</summary>
+    public bool CanSubmit => HasView && !_approximate && _looked && _selected?.ReleaseId == null && (_toc ?? _last) is { } toc && Submission.Fits(toc);
+
+    /// <summary>Was gerade im Fenster steht, zum Eintragen bei MusicBrainz.</summary>
+    public (AlbumInfo Album, Toc Toc, string Barcode)? ToSubmit()
+    {
+        if (!CanSubmit) return null;
+        var number = int.TryParse(DiscNumber, out var n) ? Math.Max(1, n) : 1;
+        var album = new AlbumInfo
+        {
+            Artist = Artist.Trim(), Title = Title.Trim(), Year = Year.Trim(), DiscNumber = number, DiscCount = int.TryParse(DiscCount, out var c) ? Math.Max(number, c) : number,
+            Tracks = [.. Tracks.Select(t => new TrackInfo { Number = t.Number, Title = t.Title.Trim(), Artist = t.Artist.Trim() })],
+        };
+        return (album, (_toc ?? _last)!, Barcode);
+    }
+
     private void ShowResults(List<string> problems, List<AlbumInfo> found)
     {
+        // Hat ein Dienst nicht geantwortet, ist offen, ob die CD dort fehlt.
+        _looked = problems.Count == 0;
         Albums.Clear();
         found = [.. found.Select(a => Book.Apply(a).Album)];
         foreach (var a in found) Albums.Add(a);
@@ -1052,6 +1078,7 @@ public sealed class MainModel : Observable
         _selected = null;
         Changed(nameof(SelectedAlbum));
         Changed(nameof(DataPage));
+        Changed(nameof(CanSubmit));
         _cover = null;
         CoverImage = null;
         foreach (var row in Tracks) { row.Title = T($"Titel {row.Number:00}"); row.Artist = ""; row.RecordingId = null; row.OwnNumber = null; }

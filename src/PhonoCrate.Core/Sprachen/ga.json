@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Níl an ríomhaire ag freagairt. An bhfuil PhonoCrate fós ar siúl ann?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Ní féidir an rian seo a sheinm anseo.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Ceistigh Discogs mura bhfuil MusicBrainz cinnte (tá eochair ag teastáil)",
- "Allgemein": "Ginearálta"
+ "Allgemein": "Ginearálta",
+ "Bei MusicBrainz eintragen": "Cuir le MusicBrainz",
+ "Bitte beachten": "Tabhair faoi deara",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Dlúthdhioscaí bunaidh a ceannaíodh amháin. Gan dioscaí dóite sa bhaile, gan chóipeanna ná cnuasaigh phearsanta.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Sonraí atá ar an gclúdach nó ar an diosca amháin. Fág bán an rud nach bhfuil a fhios agat.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Féach ar dtús an bhfuil an t-albam ann cheana. Ansin níl le déanamh ach do dhiosca a nascadh leis.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Is diosca bunaidh é seo, agus tagann na sonraí ón gclúdach nó ón diosca.",
+ "Nachsehen und CD zuordnen": "Seiceáil agus nasc an diosca",
+ "Neues Album eintragen": "Cuir albam nua leis",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Le haghaidh albam nua, iontráil an t-ealaíontóir, an t-albam agus na rianta go léir sa phríomhfhuinneog ar dtús.",
+ "Der Browser ist offen. Dort geht es weiter.": "Tá an brabhsálaí oscailte. Lean ar aghaidh ansin.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "Bunachar sonraí saor in aisce é MusicBrainz ar féidir le gach duine cur leis. Má chuireann tú do dhiosca ann, aithneofar é do chách ina dhiaidh sin. Tá na sonraí poiblí.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Osclaíonn do bhrabhsálaí agus gach rud líonta isteach cheana. Teastaíonn cuntas saor in aisce ann, seiceálann tú na sonraí agus seolann tú féin iad. Ní sheolann PhonoCrate aon rud."
 }

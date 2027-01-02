@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Arvuti ei vasta. Kas PhonoCrate seal veel töötab?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Seda lugu ei saa siin esitada.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Küsi Discogsilt, kui MusicBrainz pole kindel (vajab võtit)",
- "Allgemein": "Üldine"
+ "Allgemein": "Üldine",
+ "Bei MusicBrainz eintragen": "Lisa MusicBrainzi",
+ "Bitte beachten": "Pane tähele",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Ainult ostetud originaal-CD-d. Mitte kodus kirjutatud CD-d, koopiad ega enda kogumikud.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Ainult andmed, mis on ümbrisel või CD-l. Mida sa ei tea, jäta tühjaks.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Vaata enne, kas album on seal juba olemas. Siis seod sellega ainult oma CD.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "See on originaal-CD ja andmed pärinevad ümbriselt või CD-lt.",
+ "Nachsehen und CD zuordnen": "Vaata järele ja seo CD",
+ "Neues Album eintragen": "Lisa uus album",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Uue albumi jaoks sisesta kõigepealt peaaknas esitaja, album ja kõik lood.",
+ "Der Browser ist offen. Dort geht es weiter.": "Brauser on avatud. Jätka seal.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz on vaba andmebaas, millesse panustavad kõik. Kui lisad oma CD sinna, tuntakse see edaspidi ära kõigil. Andmed on avalikud.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Avaneb brauser ja kõik on juba täidetud. Sul on seal vaja tasuta kontot, kontrollid andmeid ja saadad need ise ära. PhonoCrate ei saada midagi."
 }

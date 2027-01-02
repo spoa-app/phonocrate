@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "De PC git kei Antwort. Lauft PhonoCrate deet no?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Das Stuck laat sich da nöd abspiile.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Discogs fröge, wänn MusicBrainz unsicher isch (bruucht en Schlüssel)",
- "Allgemein": "Allgemein"
+ "Allgemein": "Allgemein",
+ "Bei MusicBrainz eintragen": "Bi MusicBrainz iiträge",
+ "Bitte beachten": "Bitte beachte",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Nu kaufti Original-CDs. Kei sälber prännti CDs, kei Kopie und kei eigeni Zämestellige.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Nu Aagabe, wo uf de Hülle oder uf de CD stönd. Was du nöd weisch, laa frei.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Lueg zerscht, öb’s das Album det scho git. Dänn ornisch em nu dini CD zue.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Es isch e Original-CD, und d Aagabe sind vo de Hülle oder de CD.",
+ "Nachsehen und CD zuordnen": "Nacheluege und CD zueornig",
+ "Neues Album eintragen": "Nöis Album iiträge",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Für es nöis Album träg im Hauptfänschter zerscht Künschtler, Album und ali Titel ii.",
+ "Der Browser ist offen. Dort geht es weiter.": "De Browser isch offe. Det gaat’s wiiter.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz isch e freii Datebank, wo ali draa mitschriibed. Wänn du dini CD det iitreisch, wird si nachher bi allne erkännt. D Aagabe sind öffentlich.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Din Browser gaat uf, und ales isch scho usgfüllt. Du bruuchsch det es gratis Konto, prüefsch d Aagabe und schicksch si sälber ab. PhonoCrate verschickt nüt."
 }

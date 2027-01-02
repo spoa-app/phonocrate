@@ -1257,5 +1257,17 @@
  "Der PC antwortet nicht. Läuft PhonoCrate dort noch?": "Kompjuteri nuk përgjigjet. A është ende i hapur PhonoCrate atje?",
  "Dieses Stück lässt sich hier nicht abspielen.": "Kjo këngë nuk mund të luhet këtu.",
  "Discogs fragen, wenn MusicBrainz unsicher ist (braucht Schlüssel)": "Pyet Discogs kur MusicBrainz është i pasigurt (kërkon çelës)",
- "Allgemein": "Të përgjithshme"
+ "Allgemein": "Të përgjithshme",
+ "Bei MusicBrainz eintragen": "Shto në MusicBrainz",
+ "Bitte beachten": "Ki parasysh",
+ "Nur gekaufte Original-CDs. Keine selbst gebrannten CDs, keine Kopien und keine eigenen Zusammenstellungen.": "Vetëm CD origjinale të blera. Jo CD të djegura në shtëpi, jo kopje dhe jo përmbledhje të tuat.",
+ "Nur Angaben, die auf der Hülle oder der CD stehen. Was du nicht weißt, lass frei.": "Vetëm të dhëna që gjenden në kopertinë ose në CD. Lëre bosh atë që nuk e di.",
+ "Sieh zuerst nach, ob es das Album dort schon gibt. Dann ordnest du ihm nur deine CD zu.": "Shiko së pari nëse albumi është tashmë atje. Atëherë vetëm e lidh CD-në tënde me të.",
+ "Es ist eine Original-CD, und die Angaben stammen von der Hülle oder der CD.": "Kjo është CD origjinale dhe të dhënat janë nga kopertina ose CD-ja.",
+ "Nachsehen und CD zuordnen": "Shiko dhe lidh CD-në",
+ "Neues Album eintragen": "Shto album të ri",
+ "Für ein neues Album trag im Hauptfenster zuerst Künstler, Album und alle Titel ein.": "Për një album të ri, shkruaj së pari artistin, albumin dhe të gjitha këngët në dritaren kryesore.",
+ "Der Browser ist offen. Dort geht es weiter.": "Shfletuesi është hapur. Vazhdo atje.",
+ "MusicBrainz ist eine freie Datenbank, an der alle mitschreiben. Trägst du deine CD dort ein, erkennt sie danach jeder. Die Angaben sind öffentlich.": "MusicBrainz është një bazë të dhënash e lirë ku kontribuojnë të gjithë. Nëse e shton atje CD-në tënde, ajo njihet më pas te të gjithë. Të dhënat janë publike.",
+ "Dein Browser öffnet sich, und alles ist schon ausgefüllt. Du brauchst dort ein kostenloses Konto, prüfst die Angaben und schickst sie selbst ab. PhonoCrate verschickt nichts.": "Hapet shfletuesi me gjithçka tashmë të plotësuar. Atje të duhet një llogari falas, i kontrollon të dhënat dhe i dërgon vetë. PhonoCrate nuk dërgon asgjë."
 }
