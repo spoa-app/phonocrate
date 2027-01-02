@@ -59,6 +59,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             if (order.Contains(now)) { if (now != order[0]) problems.Add($"{name}: Nach „{Name(order[^1])}“ geht es zurück zu „{Name(now)}“ statt zum Anfang „{Name(order[0])}“"); break; }
             order.Add(now);
         }
+        if (order.Count == 0) problems.Add($"{name}: Die Tabulatortaste kommt nirgends an (sichtbar {window.IsVisible}, aktiv {window.IsActive}, bedienbar {window.IsEffectivelyEnabled})");
         // Von einer Gruppe aus Reitern oder Zeilen ist immer nur eine ein Halt, dazwischen führen die Pfeiltasten.
         problems.AddRange(Interactive(window).Where(c => c is not (TabItem or ListBoxItem or ListBox) && c.TemplatedParent is not ButtonSpinner && c.IsEffectivelyEnabled && !order.Any(o => o == c || c.IsVisualAncestorOf(o))).Select(c => $"{name}: „{Name(c)}“ ist nicht erreichbar"));
         // Die Knöpfe am unteren Rand kommen nach dem Inhalt.
@@ -158,6 +159,8 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         async Task Check(string name, Window window)
         {
             await Task.Delay(150);
+            // Meldet sich inzwischen ein Fenster eines anderen Tests, ginge die Tabulatortaste dorthin.
+            window.Activate();
             AvaloniaHeadlessPlatform.ForceRenderTimerTick();
             problems.AddRange(check(name, window));
         }
