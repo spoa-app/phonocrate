@@ -1,4 +1,4 @@
-# PhonoCrate 0.40.0
+# PhonoCrate 0.51.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -36,7 +36,10 @@ The demo saves real files in the folder for ripped CDs and uses invented track d
 
 - **Clear match:** The program loads track data and cover, saves everything and ejects the CD. Then you can insert the next one. After ejecting, the last CD read stays on screen until you insert a new one. So you can fix things right away: change artist, album, CD number or titles or search the internet, then **Write tags**. This changes tags, file names and folder. While something is unsaved, the next CD waits. To turn this off: Settings, **Drive**.
 - **No match, or no certain one:** Nothing is saved. The program plays a sound instead. Enter artist and/or album and press Enter. If an album is found that fits in number and length of tracks, the rest runs automatically. Otherwise choose the right edition from the list and click **Save**.
-- **Not found anywhere:** Enter the titles by hand and click **Save**.
+- **Barcode instead of a name:** Type the number below the barcode into the **Barcode** field and press Enter. A handheld scanner that works like a keyboard is fine too, even if the cursor is in the artist or album field. The search uses MusicBrainz. Not every CD has its barcode listed there; in that case search by name.
+- **Scan the barcode:** **Scan** next to the field opens a window with two ways. **Webcam:** Hold the back of the case in front of it; the window closes as soon as the number is recognized. **Phone:** Scan the QR code with the camera app and take a photo of the barcode on the page that opens. The window stays open for the next CDs. You do not have to install anything, but PC and phone must be on the same Wi-Fi. If Windows Firewall asks, allow private networks. The pictures are evaluated only on your PC and are not saved.
+- **Discogs as a second source:** If MusicBrainz finds nothing certain for a barcode or name, the program asks Discogs. You need a free account there and your own token: **Settings > Track data > Get token**, click “Generate new token” at Discogs and paste it in. You do not have to create an application there. Without a token or without the tick, Discogs stays off. Only album data comes from there, no covers. A link above the track list shows when the data is from Discogs.
+- **Not found anywhere:** Enter the titles by hand and click **Save**. If MusicBrainz does not know the CD yet, **Add to MusicBrainz** appears: your browser opens with the details filled in, you check them and submit them there yourself with a free account. Please only original CDs you bought, no home-burned ones, no copies, and only details from the cover or the CD. First check whether the album is already there.
 - **Read errors:** The CD stays in the drive, and the affected track is marked in the track list and in the log. The album then appears in the **To complete** list. If the drive is stuck on a track for five minutes in total, reading goes on with the next one. **Eject** also works while reading and cancels it.
 - **Copy protection:** From the year 2000 there were CDs with a deliberately wrong table of contents. The program reports them and does not read them.
 
@@ -61,7 +64,7 @@ The artists are on the left with their albums beside them, and the chosen album 
 
 Click an artist on the left to see only their albums, or **All artists** to see everything again. Above the list you can switch to **Composers**, for example for the Classical area. The program remembers this for each area. Albums without one are listed under **No composer**; enter it there under **Edit**, also for several albums at once. To see only the albums, choose **Albums** instead of **Artists and albums** at the top right. The collection opens the same way next time.
 
-The collection is a window of its own with its own place in the taskbar. If you close the main window, the collection stays open and the music keeps playing. **More actions**, **Show main window** brings it back, and so does inserting a CD or DVD. The program ends when both windows are closed. You can change this under Settings, Output, with **Collection as its own window**. With **Open collection at startup** it is there right away.
+The collection is a window of its own with its own place in the taskbar. If you close the main window, the collection stays open and the music keeps playing. **More actions**, **Show main window** brings it back, and so does inserting a CD or DVD. The program ends when both windows are closed. You can change this under Settings, Output, with **Collection as its own window**. With **Open collection at startup** it is there right away. You open the **settings** here with the gear at the top right, as in the main window.
 
 The **Collection** button shows all CDs in the collection folder. The search also finds parts of words in title, artist, album, genre and year. Several words narrow it down further, accents do not matter. You can also set a range of years and switch between **Albums** and **Single tracks**. The **All CDs** list below the search shows what is missing and on how many CDs. Choose an entry to see only those, **Select all** and **Edit** changes them in one go:
 
@@ -86,7 +89,7 @@ If the collection folder cannot be reached, for example because the NAS is off, 
 
 **Find cover:** If the cover is missing, **Find cover** and **Choose picture from PC** appear next to the selected album. The search shows covers from the Internet for the artist and album, including different editions. If it finds nothing, shorten the title. The chosen picture goes into the folder and the music files, everything else stays as it is. If none fits, **Search images on Google** opens your browser with the artist and album. Right-click the image there, choose “Copy image” and click **Paste image** in the program or press Ctrl+V. You can also drag the image from the browser, or an image file, into the window. Images from the web may be protected by copyright.
 
-**Unify spellings:** If an artist, album or title appears in the collection in different spellings, such as “AC-DC” and “ACDC”, the button **Spellings** above the list shows the number of suggestions. There you see the spellings with the cover and the number of albums. One click sets the right one, or you type another, for example “AC/DC”. When in doubt, go by the cover. **Look it up online** asks MusicBrainz and Wikidata. The program then unifies all albums in the background, and the spelling also applies to new CDs and imported music. Under **Set** you change or delete it and undo the changes. How often the program looks for new differences is set under Settings, Track data, at **Check spellings**, including “Never”. On its own it only changes what you have set. Files and folders keep their names unless you tick **Rename files and folders by the pattern**.
+**Unify spellings:** If an artist, album or title appears in the collection in different spellings, such as “AC-DC” and “ACDC”, the button **Spellings** above the list shows the number of suggestions. There you see the spellings with the cover and the number of albums. One click sets the right one, or you type another, for example “AC/DC”. When in doubt, go by the cover. **Look it up online** asks MusicBrainz and Wikidata. The program then unifies all albums in the background, and the spelling also applies to new CDs and imported music. Under **Set** you change or delete it and undo the changes. How often the program looks for new differences is set under Settings, Track data, at **Check spellings**, including “Never”. On its own it only changes what you have set. Files and folders keep their names unless you tick **Rename files and folders by the pattern**. Typing errors such as “Alanis Morrisette” and the composer are checked too. In the main window and under **Edit**, the program already asks below the “Artist” field, for example, “Did you mean “Alanis Morissette”?”. For this it sends the name to MusicBrainz if that is switched on. Nothing changes unless you click **Apply**. If you change the album artist, tracks with the same name change along with it.
 
 **Folder:** The folder that holds the files is shown with the selected album. A click opens it.
 
@@ -113,7 +116,7 @@ A song that is on an album and on a best-of does not count as a duplicate. To se
 
 ## Classical music, film music and audiobooks
 
-The program sorts albums into the areas **Music**, **Classical**, **Film music**, **Audiobooks**, **Nature sounds** and **Sounds & effects**. It goes by the genre, for CDs also by MusicBrainz, and counts M4B files as audiobooks. Everything stays in one collection, where you can show a single area. If the program gets it wrong, change the **Area** in the main window or under **Edit**, also for several albums at once. The genre stays as it is.
+The program sorts albums into the areas **Music**, **Classical**, **Film music**, **Audiobooks**, **Nature sounds** and **Sounds & effects**. It goes by the genre, for CDs also by MusicBrainz, and counts M4B files as audiobooks. Everything stays in one collection, where you can show a single area. If the program gets it wrong, change the **Area** in the main window or under **Edit**, also for several albums at once. If you choose the area yourself, the program also fills in the matching genre, for example “Audiobook”. It then comes first, existing genres stay behind it, separated by a semicolon, and meaningless entries such as “misc” are dropped. If you change the area again, it disappears again. Under Settings, **Areas**, you choose for each area which genre that is and whether it is filled in.
 
 **Your own areas:** Under Settings, **Areas**, you create your own, for example for children's songs. You can rename, reorder and turn off every area except Music, and remove your own ones. With **Keywords** the program sorts albums by itself: they count in the genre and as whole words in the album title. A known genre takes precedence over the title, so a “Star Trek” soundtrack stays film music. What you set by hand always stays. If you remove an area, the program asks which other area its albums should go to. The files stay where they are.
 
@@ -124,6 +127,8 @@ The program sorts albums into the areas **Music**, **Classical**, **Film music**
 ## Editing tags and covers
 
 Select an album in the **Collection**, or several with Ctrl and Shift, and click **Edit**. This also works with single tracks if you switch to **Single tracks** at the top.
+
+**Undo:** After a change, the **Undo** button appears at the bottom. It restores tags, file names, folders and covers of all albums in that change, even if there were many. This works for the last change and while the program is open.
 
 **Without going through the collection:** Drag an album folder or its files from Explorer onto the main window or the collection. This also works with albums that are still in the folder for ripped CDs. The folder needs the file `cd-info.json`. If the folder is somewhere else entirely, for example on a stick, only tags and file names change and the folder keeps its name.
 
@@ -143,10 +148,14 @@ In the **Collection**, select albums or tracks and click **Play**. A double clic
 
 - **Queue:** The button with the lines in the bar opens it. Drag albums or tracks into it with the mouse and rearrange them there, or use the buttons and the Alt key with the arrow keys.
 - **Crossfade:** Set up to 12 seconds in the queue. When it is off, tracks follow without a gap, which is right for live albums and classical music.
+- **Music display:** Above the bar in the collection, as two needles like on a tape deck, as bars across the pitches or as a waveform. Green is normal, orange loud, red close to the limit. A click on the heading collapses it.
+- **Equalizer:** Also above the bar, collapsed and off at first. Ten sliders from 31 Hz to 16 kHz, ready-made presets such as **Boost bass** or **Classical**, and your own. Double-click a slider to set it to zero. With **Match the area** the preset changes by itself, for example for audiobooks. It only changes what you hear, never the files, and turns the volume down so that nothing clips. In the equalizer you choose 5, 10, 15 or 31 bands and can enter your own under **Frequencies**.
+- **Make room:** A click on the heading collapses artists, albums, cover or tracks into a narrow strip, the next click brings them back. **Compact** leaves only albums and tracks, **Show everything** brings everything back.
+- **See less:** In the settings under **View**, untick everything you do not need on the windows, or click **Only the essentials**. The functions stay, only the display disappears. You always see warnings and errors.
 - **What comes next:** In the collection and in the queue, the current track is green and carries a ▶. The next one is light yellow (+1), the one after that darker yellow (+2), the third light orange (+3). Auto-DJ also picks the next three in advance as soon as it knows their tempo. If you move something, the order changes at once.
 - **Auto-DJ:** The headphones button in the bar turns it on. It picks the track from the queue whose tempo fits best, adjusts the tempo by up to 8% without changing the pitch, and mixes both on the beat. After that the track returns to its own tempo. Anything you move yourself stays where it is. If no tempo fits or there is no clear beat, it simply crossfades. The first time, it works out the tempo in the background, which takes a few seconds per track. It does not change your music files, only the order of the queue.
 - **Two decks:** The button with the two records in the bar opens them, for mixing yourself. Drag tracks from the collection or the queue onto deck A and deck B. When a track is first loaded, the program works out tempo, beat and waveform. At the top, both waveforms run one above the other: blue is the bass, grey the rest, full lines mark the start of each bar, short ticks the other beats. **In sync** takes over tempo and beat from the other deck, the pitch stays the same. By hand you can change the tempo by up to 16%, a double-click on the slider resets it. The crossfader moves between the decks, **Fade across** does it in 8 seconds. The decks and the normal player never play at the same time. Closing the window stops the music. There is no headphone cueing.
-- **Without DJ mode:** If you want to see neither Auto-DJ nor decks, clear **Show DJ mode** in the settings under **Output**.
+- **Without DJ mode:** If you want to see neither Auto-DJ nor decks, clear **Show DJ mode** in the settings under **View**.
 - **Same loudness for all tracks:** The program measures each track the first time you listen and stores the result next to the settings. It does not change the music files. An album played in order keeps its quiet and loud passages.
 - **Formats:** The program plays FLAC, MP3, OGG, Opus, WAV and AIFF by itself. For M4A, M4B, WMA and others it needs ffmpeg.
 
@@ -181,7 +190,7 @@ The **DVD** tab turns film DVDs into MP4 files and data DVDs into ISO files. Whe
 
 ## Updates
 
-Under Settings, **Updates**, you can see whether there is a new version and what changes. **Update** downloads it from GitHub, verifies the checksum and replaces `PhonoCrate.exe`. Settings and collection stay. At startup the program points out a new version but never installs anything by itself. The program runs only once: starting it a second time brings the open window to the front.
+Under Settings, **Updates**, you can see whether there is a new version and what changes. **Update** downloads it from GitHub, verifies the checksum and replaces `PhonoCrate.exe`. Settings and collection stay. The program checks at startup and then every six hours. As long as a new version is available, the gear and the **Updates** tab are coloured. It never installs anything by itself. The program runs only once: starting it a second time brings the open window to the front.
 
 If a new version does not start, the previous one is next to it as `PhonoCrate.alt.exe`.
 
@@ -292,9 +301,17 @@ Select albums or tracks in the collection and click **Create MP3** at the bottom
 - **Format:** As MP3 it plays on every device. Existing MP3 files are copied, everything else is converted. Otherwise the files are copied as they are.
 - **Next time** the program only copies what is new or changed. It deletes nothing at the destination and leaves files alone that it did not put there. It keeps a record of what it copied there in `phonocrate-export.json`.
 - **Android:** If Windows shows no drive letter for the phone, choose a folder on the PC and then drag it to the phone's “Music” folder in Explorer.
-- **iPhone and iPod:** They only accept music through Apple's own programs. Copy the music as MP3 to a folder on the PC and add that folder there. iTunes does not support FLAC.
+- **iPhone and iPod touch:** The easiest way is the free app [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Copy the music to a folder on the PC here, switch on sharing via Wi-Fi under Network in VLC, open the address it shows in the browser on the PC and drag the files onto the page. Both devices must be on the same Wi-Fi, and VLC has to stay open meanwhile. The music is then in VLC, not in Apple's music app. The steps are also in the window under **iPhone and iPod touch: how it works**. For Apple's music app, add the folder in Apple's program on the PC; iTunes does not support FLAC.
 
 Eject the stick or card in Windows before you remove it. **Transfer to player** is something else: it keeps a device such as the Bluesound Vault in step with the whole collection.
+
+## Listen in the browser
+
+**Listen in the browser** in the collection shows your albums on a phone, tablet or iPod, with covers, search and player. You do not need an app. It is off by default.
+
+- Switch it on in the window and scan the QR code with the camera app. Each code works for one device. Afterwards, save the page as a bookmark.
+- The PC must be on and PhonoCrate running, and both must be on the same network. You can remove connected devices at any time. They cannot change or delete anything.
+- Whatever the browser cannot play is converted to MP3 during playback, so the first track starts a little later. For formats other than FLAC and MP3 this needs ffmpeg.
 
 ## Retagging later
 
@@ -330,6 +347,7 @@ Bonus DVDs are not counted. If the CD number is missing in the track data, enter
 
 - MusicBrainz for track data, Cover Art Archive for covers: turned on, free, no account needed. Wikidata only when you look up a spelling.
 - GnuDB, the successor to freedb: asked when MusicBrainz is not certain. The service requires an e-mail address. Enter it under Settings, Track data, otherwise it is skipped.
+- Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
 - CUETools database for comparing checksums: turned on, no account needed. Only the table of contents of the CD is sent.
 
 The `Datenschutz` folder explains which data is sent (privacy policy, `en.md`).
@@ -356,7 +374,7 @@ Nobody has tried this with a screen reader yet. If you use one, we would be glad
 
 ## If something does not work
 
-You can select messages with the mouse and copy them with Ctrl+C, and lines in lists with a right-click too. **Copy details** in the main window puts everything about the inserted CD on the clipboard.
+You can select text with the mouse and copy it with Ctrl+C. In lists, on buttons and labels, use the right mouse button. **Copy details** in the main window puts everything about the inserted CD on the clipboard.
 
 - The window stays empty or the program does not start: send `start.log`, `fehler.log` and, if it exists, `haenger.dmp` from `%APPDATA%\PhonoCrate`. The files stay on your PC until you send them.
 - A CD is not recognised: click **Read CD** and check the “Drive” field under Settings, Drive.

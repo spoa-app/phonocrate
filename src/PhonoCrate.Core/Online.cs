@@ -16,7 +16,7 @@ public sealed record CoverHit(string Kind, string Id, string Text, byte[] Previe
 public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
 {
     // Keine Konstante: Sonst fügt der Compiler sie fest in Texte ein, und T() findet dazu keine Übersetzung.
-    public static readonly string Version = "0.40.0";
+    public static readonly string Version = "0.51.0";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static DateTime _lastMusicBrainzCall = DateTime.MinValue;
     private static DateTime _musicBrainzPause = DateTime.MinValue;
@@ -57,7 +57,8 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
     /// Sucht nach Künstler und/oder Album. Es zählen nur Ausgaben mit derselben Titelzahl;
     /// die Titellängen entscheiden, welche davon zur CD passt.
     /// </summary>
-    public async Task<List<AlbumInfo>> SearchAsync(string artist, string title, Toc toc, ICollection<string> problems, CancellationToken ct = default)
+    /// <param name="second">Auch Discogs fragen, wenn nichts Sicheres dabei ist.</param>
+    public async Task<List<AlbumInfo>> SearchAsync(string artist, string title, Toc toc, ICollection<string> problems, CancellationToken ct = default, bool second = false)
     {
         var s = settings();
         var terms = new List<string>();
@@ -65,13 +66,39 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         if (title.Trim() != "") terms.Add($"release:({Escape(title)})");
         if (terms.Count == 0) return [];
         terms.Add($"tracksmedium:{toc.AudioTracks.Count()}");
+        var found = (await ReleasesAsync(s, string.Join(" AND ", terms), toc, problems, ct)).Fitting;
+        if (!second || IsCertain(found) || !DiscogsReady(s)) return found;
+        var search = string.Join('&', new[] { ("artist", artist), ("release_title", title) }.Where(t => t.Item2.Trim() != "").Select(t => $"{t.Item1}={Uri.EscapeDataString(t.Item2.Trim())}"));
+        return Better(found, (await DiscogsAsync(s, [search + "&format=CD"], toc, problems, ct)).Fitting);
+    }
+
+    /// <summary>Sucht das Album zur Nummer unter dem Strichcode.</summary>
+    /// <returns>Ausgaben, die zur Titelzahl der CD passen. Passt keine, steht in Other, welches Album es laut Strichcode ist.</returns>
+    public async Task<(List<AlbumInfo> Fitting, (string Artist, string Title)? Other)> FindBarcodeAsync(string barcode, Toc toc, ICollection<string> problems, CancellationToken ct = default)
+    {
+        var s = settings();
+        // Amerikanische Nummern stehen mal mit, mal ohne die führende Null in der Datenbank.
+        var numbers = new[] { barcode, barcode.TrimStart('0'), barcode.TrimStart('0').PadLeft(13, '0') }.Distinct().ToList();
+        var (found, other) = await ReleasesAsync(s, $"barcode:({string.Join(" OR ", numbers)})", toc, problems, ct);
+        if (IsCertain(found) || !DiscogsReady(s)) return (found, other);
+        var (more, known) = await DiscogsAsync(s, numbers.Select(n => "barcode=" + n), toc, problems, ct);
+        found = Better(found, more);
+        return (found, found.Count > 0 ? null : other ?? known);
+    }
+
+    private static List<AlbumInfo> Better(List<AlbumInfo> first, List<AlbumInfo> second) => [.. first.Concat(second).OrderByDescending(a => a.Match)];
+
+    private async Task<(List<AlbumInfo> Fitting, (string Artist, string Title)? Other)> ReleasesAsync(Settings s, string query, Toc toc, ICollection<string> problems, CancellationToken ct)
+    {
         var result = new List<AlbumInfo>();
+        (string, string)? other = null;
         await Try("MusicBrainz", async () =>
         {
             var server = $"{s.MusicBrainzServer.TrimEnd('/')}/ws/2/release";
-            var json = await MusicBrainzCallAsync(s, $"{server}?query={Uri.EscapeDataString(string.Join(" AND ", terms))}&limit=25&fmt=json", ct);
+            var json = await MusicBrainzCallAsync(s, $"{server}?query={Uri.EscapeDataString(query)}&limit=25&fmt=json", ct);
             if (json == null) return;
             using var doc = JsonDocument.Parse(json);
+            if (Items(doc.RootElement, "releases").FirstOrDefault() is { ValueKind: JsonValueKind.Object } first) other = (Credit(first), Str(first, "title"));
             var ids = Items(doc.RootElement, "releases")
                 .OrderByDescending(r => Str(r, "country").Equals(s.PreferredCountry, StringComparison.OrdinalIgnoreCase))
                 .DistinctBy(r => Str(r.TryGetProperty("release-group", out var g) ? g : default, "id") is { Length: > 0 } id ? id : Str(r, "id"))
@@ -83,7 +110,7 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
                 if (full != null) result.AddRange(ParseMusicBrainz([.. "{\"releases\":["u8, .. full, .. "]}"u8], toc, s.PreferredCountry, 3));
             }
         }, problems, ct);
-        return result.OrderByDescending(a => a.Match).ToList();
+        return (result.OrderByDescending(a => a.Match).ToList(), result.Count > 0 ? null : other);
     }
 
     /// <summary>Sucht, an welcher Stelle ein Lied auf dem genannten Album steht. Titel, Album und Länge müssen passen.</summary>
@@ -142,6 +169,33 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
             Take("Wikidata", answers);
         }, problems, ct);
         return result;
+    }
+
+    /// <summary>Prüft bei MusicBrainz, ob ein Künstler anders geschrieben wird. Die Suche findet auch Tippfehler.</summary>
+    /// <returns>Ob es eine Antwort gab, und die andere Schreibweise. Ohne sie stimmt der Name oder ist dort unbekannt.</returns>
+    public async Task<(bool Known, string? Name)> CheckArtistAsync(string artist, CancellationToken ct = default)
+    {
+        var s = settings();
+        var words = artist.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(Escape).Where(w => w != "").ToList();
+        if (!s.UseMusicBrainz || words.Count == 0) return (false, null);
+        (bool, string?) result = (false, null);
+        await Try("MusicBrainz", async () =>
+        {
+            // Kurze Wörter mit Ungenauigkeit träfen zu viel.
+            var query = string.Join(" AND ", words.Select(w => w.Length < 4 ? w : w + "~"));
+            if (await MusicBrainzCallAsync(s, $"{s.MusicBrainzServer.TrimEnd('/')}/ws/2/artist?query={Uri.EscapeDataString(query)}&limit=25&fmt=json", ct) is not { } json) return;
+            using var doc = JsonDocument.Parse(json);
+            result = ParseArtists([.. Items(doc.RootElement, "artists").Select(a => Str(a, "name"))], artist);
+        }, [], ct);
+        return result;
+    }
+
+    public static (bool Known, string? Name) ParseArtists(IReadOnlyList<string> found, string artist)
+    {
+        static string Plain(string name) => SpellingProposal.Plain(name.Trim());
+        if (found.Any(n => Plain(n) == Plain(artist))) return (true, null);
+        // Zuerst dieselben Buchstaben, dann ein Tippfehler. Die Liste beginnt mit dem besten Treffer.
+        return found.FirstOrDefault(n => Spellings.Key(n) == Spellings.Key(artist)) is { } same ? (true, same) : (found.Count > 0, found.FirstOrDefault(n => Spellings.Near(n, artist)));
     }
 
     private const string Wikidata = "https://www.wikidata.org";
@@ -545,9 +599,10 @@ public sealed partial class OnlineData(HttpClient http, Func<Settings> settings)
         : d.AsSpan().StartsWith("GIF8"u8) ? new(d, "image/gif", ".gif", source)
         : null;
 
-    private async Task<byte[]?> GetAsync(Settings s, string url, CancellationToken ct, bool mail = true)
+    private async Task<byte[]?> GetAsync(Settings s, string url, CancellationToken ct, bool mail = true, string? key = null)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        if (key != null) request.Headers.TryAddWithoutValidation("Authorization", key);
         var contact = mail && s.ContactEmail.Contains('@') ? $" ( {s.ContactEmail.Trim()} )" : $" ( {AppUpdate.ProjectUrl} )";
         request.Headers.TryAddWithoutValidation("User-Agent", $"PhonoCrate/{Version}{contact}");
         using var response = await http.SendAsync(request, ct);

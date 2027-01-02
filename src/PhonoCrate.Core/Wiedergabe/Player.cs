@@ -13,9 +13,16 @@ public sealed record PlayerSettings
     public RepeatMode Repeat { get; set; }
     /// <summary>Sucht das nächste Stück nach dem Tempo aus und mischt im Takt.</summary>
     public bool AutoDj { get; set; }
+    public EqualizerSettings Equalizer { get; set; } = new();
+    public MeterKind Meter { get; set; }
+    /// <summary>Die Anzeige und der Equalizer über der Abspielleiste sind aufgeklappt.</summary>
+    public bool MeterOpen { get; set; } = true;
+    public bool EqualizerOpen { get; set; }
 
     public void Normalize()
     {
+        Equalizer = (Equalizer ?? new()).Checked();
+        if (!Enum.IsDefined(Meter)) Meter = MeterKind.Needles;
         Volume = Math.Clamp(Volume, 0, 100);
         FadeSeconds = Math.Clamp(FadeSeconds, 0, LongestFade);
         if (!Enum.IsDefined(Repeat)) Repeat = RepeatMode.Off;
@@ -65,6 +72,7 @@ public sealed class Player : IDisposable
     public Player(PlayerSettings settings, Func<PlayItem, CancellationToken, ISound> open, ISoundOutput output, LoudnessStore? store = null, PlayQueue? queue = null)
     {
         (_queue, _open, _output, _store) = (queue ?? new(), open, output, store);
+        (Meter, MeterKind, Tone) = (new(() => output.Delay), settings.Meter, settings.Equalizer);
         _queue.SetShuffle(settings.Shuffle);
         _queue.Repeat = settings.Repeat;
         (Volume, FadeSeconds, SameLoudness) = (settings.Volume, settings.FadeSeconds, settings.SameLoudness);
@@ -78,7 +86,14 @@ public sealed class Player : IDisposable
     /// <summary>0 bis 100. Quadratisch, weil das Ohr gleichmäßige Schritte so empfindet.</summary>
     public int Volume { get; set { field = Math.Clamp(value, 0, 100); _volume = field * field / 10000f; } }
     public int FadeSeconds { get => _fadeSeconds; set => _fadeSeconds = Math.Clamp(value, 0, PlayerSettings.LongestFade); }
-    public bool SameLoudness { get => _same; set { lock (_gate) { _same = value; Level(); } _measure.Set(); } }
+    /// <summary>Hört für die Aussteuerungsanzeige zu, vor dem Lautstärkeregler: Auch leise gestellt schlägt sie voll aus.</summary>
+    public Meter Meter { get; }
+    public MeterKind MeterKind { get; set; }
+    private readonly Equalizer _equalizer = new();
+    /// <summary>Klang, für jedes Stück oder passend zu seinem Bereich.</summary>
+    public EqualizerSettings Tone { get; set { field = value; lock (_gate) Tune(); } }
+    private void Tune() => _equalizer.Set(Tone.Curve((_main?.Item ?? _queue.Current)?.Area));
+    public bool SameLoudness { get => _same; set { lock (_gate) { _same = value; _changed = true; Level(); } _wake.Set(); _measure.Set(); } }
     /// <summary>Wählt das nächste Stück nach dem Tempo aus und mischt es im Takt hinein.</summary>
     public bool AutoDj { get { lock (_gate) return _dj; } set => Edit(() =>
     {
@@ -488,6 +503,8 @@ public sealed class Player : IDisposable
             }
             else if (n == 0) break;
         }
+        _equalizer.Apply(block);
+        Meter.Write(block);
         for (var i = 0; i < frames; i++)
         {
             var volume = _master + (goal - _master) * (i + 1) / frames;
@@ -516,6 +533,7 @@ public sealed class Player : IDisposable
 
     private void Level()
     {
+        Tune();
         foreach (var v in new[] { _main, _next })
             // Der Auto-DJ stellt die Stücke um, da zählt jedes für sich.
             if (v != null) v.TargetLevel = _same || Dj ? Loudness.GainFor((Dj ? [v.Item] : _queue.AlbumRun(v.Item)).Where(i => i.Loudness != null).Select(i => (i.Loudness!, (double)Math.Max(1, i.Seconds)))) : 1;

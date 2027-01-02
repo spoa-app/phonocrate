@@ -1,4 +1,4 @@
-# PhonoCrate 0.40.0
+# PhonoCrate 0.51.0
 
 Enregistre les CD audio sous Windows 10 et 11 (64 bits) en FLAC, en MP3 ou dans les deux formats, avec les tags, les pochettes et les noms de fichiers de ton choix. L'onglet **DVD** sauvegarde les DVD.
 
@@ -36,7 +36,10 @@ La démo enregistre de vrais fichiers dans le dossier des CD extraits et utilise
 
 - **Correspondance claire :** le programme charge les données et la pochette, enregistre tout et éjecte le CD. Tu peux alors insérer le suivant. Après l’éjection, le dernier CD lu reste affiché jusqu’à ce que tu en insères un nouveau. Tu peux ainsi corriger tout de suite : change l’artiste, l’album, le numéro de CD ou les titres, ou cherche sur Internet, puis **Écrire les tags**. Cela modifie les tags, les noms de fichiers et le dossier. Tant que quelque chose n’est pas enregistré, le CD suivant attend. Pour désactiver : Réglages, **Lecteur**.
 - **Aucune correspondance, ou aucune certaine :** rien n'est enregistré. Le programme émet un son. Saisis l'artiste et/ou l'album et appuie sur Entrée. Si un album correspond par le nombre et la durée des titres, la suite est automatique. Sinon, choisis la bonne édition dans la liste et clique sur **Enregistrer**.
-- **Introuvable :** saisis les titres à la main et clique sur **Enregistrer**.
+- **Code-barres au lieu du nom :** tape le numéro sous le code-barres dans le champ **Code-barres** et appuie sur Entrée. Un lecteur à main qui fonctionne comme un clavier convient aussi, même si le curseur se trouve dans artiste ou album. La recherche passe par MusicBrainz. Le code-barres n'y est pas indiqué pour tous les CD ; cherche alors par nom.
+- **Scanner le code-barres :** **Scanner**, à côté du champ, ouvre une fenêtre avec deux possibilités. **Webcam :** tiens le dos du boîtier devant elle ; la fenêtre se ferme dès que le numéro est reconnu. **Téléphone :** scanne le code QR avec l'application appareil photo et photographie le code-barres sur la page qui s'ouvre. La fenêtre reste ouverte pour les CD suivants. Il n'y a rien à installer, mais le PC et le téléphone doivent être sur le même Wi-Fi. Si le pare-feu Windows demande, autorise les réseaux privés. Les images sont analysées uniquement sur ton PC et ne sont pas enregistrées.
+- **Discogs comme seconde source :** si MusicBrainz ne trouve rien de sûr pour un code-barres ou un nom, le programme interroge Discogs. Il te faut un compte gratuit là-bas et ta propre clé : **Réglages > Données > Obtenir la clé**, clique sur “Generate new token” chez Discogs et colle-la. Pas besoin d'y créer une application. Sans clé ou si la case n’est pas cochée, Discogs reste désactivé. Seules les données d'album viennent de là, pas les pochettes. Un lien au-dessus de la liste des titres indique quand les données viennent de Discogs.
+- **Introuvable :** saisis les titres à la main et clique sur **Enregistrer**. Si MusicBrainz ne connaît pas encore le CD, **Ajouter à MusicBrainz** apparaît : le navigateur s'ouvre avec les informations remplies, tu les vérifies et tu les envoies là-bas toi-même avec un compte gratuit. Uniquement des CD originaux achetés, pas de CD gravés ni de copies, et seulement des informations de la pochette ou du CD. Regarde d'abord si l'album y est déjà.
 - **Erreurs de lecture :** le CD reste dans le lecteur, et le titre concerné est signalé dans la liste des titres et dans le journal. L'album apparaît ensuite dans la liste **À compléter**. Si le lecteur bloque cinq minutes au total sur un titre, il passe au suivant. **Éjecter** fonctionne aussi pendant la lecture et l'annule.
 - **Protection contre la copie :** à partir de l'an 2000, il y a eu des CD dont la table des matières est volontairement fausse. Le programme les signale et ne les lit pas.
 
@@ -61,7 +64,7 @@ Les artistes sont à gauche, leurs albums à côté ; l'album choisi avec sa poc
 
 Clique sur un artiste à gauche pour ne voir que ses albums, ou sur **Tous les artistes** pour tout revoir. Au-dessus de la liste, tu peux passer aux **Compositeurs**, par exemple pour le classique. Le programme le retient pour chaque catégorie. Les albums sans cette indication se trouvent sous **Sans compositeur** ; ajoute-la avec **Modifier**, même pour plusieurs albums à la fois. Pour ne voir que les albums, choisis en haut à droite **Albums** au lieu de **Artistes et albums**. La collection s'ouvrira de la même façon la prochaine fois.
 
-La collection est une fenêtre à part, avec sa propre place dans la barre des tâches. Si tu fermes la fenêtre principale, la collection reste ouverte et la musique continue. **Afficher la fenêtre principale**, parmi les autres actions, la fait revenir, tout comme l'insertion d'un CD ou d'un DVD. Le programme se termine quand les deux fenêtres sont fermées. Tu changes cela dans les réglages, premier onglet, avec **Collection dans sa propre fenêtre**. Avec **Ouvrir la collection au démarrage**, elle est là tout de suite.
+La collection est une fenêtre à part, avec sa propre place dans la barre des tâches. Si tu fermes la fenêtre principale, la collection reste ouverte et la musique continue. **Afficher la fenêtre principale**, parmi les autres actions, la fait revenir, tout comme l'insertion d'un CD ou d'un DVD. Le programme se termine quand les deux fenêtres sont fermées. Tu changes cela dans les réglages, premier onglet, avec **Collection dans sa propre fenêtre**. Avec **Ouvrir la collection au démarrage**, elle est là tout de suite. Tu ouvres les **réglages** ici avec la roue dentée en haut à droite, comme dans la fenêtre principale.
 
 Le bouton **Collection** montre tous les CD du dossier de la collection. La recherche trouve aussi des parties de mots dans le titre, l'artiste, l'album, le genre et l'année. Plusieurs mots affinent la recherche, les accents ne comptent pas. Tu peux aussi limiter les années et passer de **Albums** à **Titres seuls**. Le choix **Tous les CD** sous la recherche montre ce qui manque et pour combien de CD. Choisis une entrée pour n'afficher que ceux-là, **Tout sélectionner** puis **Modifier** les change en une fois :
 
@@ -86,7 +89,7 @@ Si le dossier de la collection est inaccessible, par exemple parce que le NAS es
 
 **Chercher une pochette :** si la pochette manque, **Chercher une pochette** et **Choisir une image du PC** apparaissent à côté de l'album choisi. La recherche montre des pochettes trouvées sur Internet pour l'artiste et l'album, aussi de différentes éditions. Si elle ne trouve rien, raccourcis le titre. L'image choisie va dans le dossier et dans les fichiers de musique, tout le reste ne change pas. Si aucune ne convient, **Chercher des images sur Google** ouvre ton navigateur avec l'artiste et l'album. Fais-y un clic droit sur l'image, choisis « Copier l'image » et clique dans le programme sur **Coller une image** ou appuie sur Ctrl+V. Tu peux aussi glisser dans la fenêtre l'image du navigateur ou un fichier image. Les images trouvées sur le web peuvent être protégées par le droit d'auteur.
 
-**Unifier les noms :** si un artiste, un album ou un titre apparaît dans la collection sous différentes orthographes, comme « AC-DC » et « ACDC », le bouton **Orthographes** au-dessus de la liste indique le nombre de propositions. Tu y vois les orthographes avec la pochette et le nombre d'albums. Un clic fixe la bonne, ou tu en saisis une autre, par exemple « AC/DC ». En cas de doute, c'est la pochette qui compte. **Vérifier sur Internet** interroge MusicBrainz et Wikidata. Le programme unifie ensuite tous les albums en arrière-plan, et l'orthographe vaut aussi pour les nouveaux CD et la musique importée. Sous **Fixées**, tu la modifies ou la supprimes et tu annules les modifications. La fréquence de recherche de nouvelles différences se règle sous Réglages, Données, à **Vérifier les orthographes**, y compris « Jamais ». De lui-même, le programme ne change que ce que tu as fixé. Les fichiers et dossiers gardent leur nom, sauf si tu coches **Renommer fichiers et dossiers selon le modèle**.
+**Unifier les noms :** si un artiste, un album ou un titre apparaît dans la collection sous différentes orthographes, comme « AC-DC » et « ACDC », le bouton **Orthographes** au-dessus de la liste indique le nombre de propositions. Tu y vois les orthographes avec la pochette et le nombre d'albums. Un clic fixe la bonne, ou tu en saisis une autre, par exemple « AC/DC ». En cas de doute, c'est la pochette qui compte. **Vérifier sur Internet** interroge MusicBrainz et Wikidata. Le programme unifie ensuite tous les albums en arrière-plan, et l'orthographe vaut aussi pour les nouveaux CD et la musique importée. Sous **Fixées**, tu la modifies ou la supprimes et tu annules les modifications. La fréquence de recherche de nouvelles différences se règle sous Réglages, Données, à **Vérifier les orthographes**, y compris « Jamais ». De lui-même, le programme ne change que ce que tu as fixé. Les fichiers et dossiers gardent leur nom, sauf si tu coches **Renommer fichiers et dossiers selon le modèle**. Les fautes de frappe comme « Alanis Morrisette » et le compositeur sont aussi vérifiés. Dans la fenêtre principale et lors de la modification, le programme demande déjà sous le champ de l'artiste, par exemple : Voulais-tu dire « Alanis Morissette » ? Pour cela, il envoie le nom à MusicBrainz, si ce service est activé. Rien ne change sans ton clic. Si tu changes l'artiste de l'album, les titres portant le même nom suivent.
 
 **Dossier :** le dossier où se trouvent les fichiers est indiqué avec l'album choisi. Un clic l'ouvre.
 
@@ -113,7 +116,7 @@ Une chanson présente sur un album et sur un best of ne compte pas comme doublon
 
 ## Classique, musique de film et livres audio
 
-Le programme classe les albums dans les domaines **Musique**, **Classique**, **Musique de film**, **Livres audio**, **Sons de la nature** et **Bruitages et effets**. Il se fie au genre, pour les CD aussi à MusicBrainz, et compte les fichiers M4B parmi les livres audio. Tout reste dans une seule collection, où tu peux afficher un domaine seul. Si le programme se trompe, change le **Domaine** dans la fenêtre principale ou sous **Modifier**, aussi pour plusieurs albums à la fois. Le genre reste tel quel.
+Le programme classe les albums dans les domaines **Musique**, **Classique**, **Musique de film**, **Livres audio**, **Sons de la nature** et **Bruitages et effets**. Il se fie au genre, pour les CD aussi à MusicBrainz, et compte les fichiers M4B parmi les livres audio. Tout reste dans une seule collection, où tu peux afficher un domaine seul. Si le programme se trompe, change le **Domaine** dans la fenêtre principale ou sous **Modifier**, aussi pour plusieurs albums à la fois. Si tu choisis toi-même le domaine, le programme inscrit aussi le genre correspondant, par exemple « Livre audio ». Il vient en premier, les genres existants restent derrière, séparés par un point-virgule, et les valeurs vides de sens comme « misc » disparaissent. Si tu changes encore de domaine, il est retiré. Sous Réglages, **Domaines**, tu choisis pour chaque domaine quel genre est inscrit et s'il l'est.
 
 **Tes propres domaines :** sous Réglages, **Domaines**, tu crées les tiens, par exemple pour les chansons pour enfants. Tu peux renommer, ordonner et désactiver tous les domaines sauf Musique, et supprimer les tiens. Avec les **Mots-clés**, le programme classe tout seul : ils comptent dans le genre et comme mots entiers dans le titre de l'album. Un genre connu passe avant le titre, une bande originale de « Star Trek » reste donc de la musique de film. Ce que tu fixes à la main reste toujours. Si tu supprimes un domaine, le programme demande dans quel autre mettre ses albums. Les fichiers restent où ils sont.
 
@@ -124,6 +127,8 @@ Le programme classe les albums dans les domaines **Musique**, **Classique**, **M
 ## Modifier les tags et les pochettes
 
 Sélectionne un album dans la **Collection**, ou plusieurs avec Ctrl et Maj, et clique sur **Modifier**. Cela marche aussi avec des titres isolés si tu passes en haut à **Titres seuls**.
+
+**Annuler la modification :** Après une modification, le bouton **Annuler la modification** apparaît en bas. Il rétablit les tags, noms de fichiers, dossiers et pochettes de tous les albums concernés, même s’ils sont nombreux. Cela vaut pour la dernière modification et tant que le programme est ouvert.
 
 **Sans passer par la collection :** fais glisser un dossier d’album ou ses fichiers depuis l’Explorateur sur la fenêtre principale ou la collection. Cela marche aussi avec les albums encore dans le dossier des CD copiés. Le dossier doit contenir le fichier `cd-info.json`. S’il se trouve ailleurs, par exemple sur une clé, seuls les tags et les noms de fichiers changent, le dossier garde son nom.
 
@@ -143,10 +148,14 @@ Dans la **Collection**, sélectionne des albums ou des titres et clique sur **Li
 
 - **File d’attente :** le bouton avec les lignes dans la barre l'ouvre. Glisses-y des albums ou des titres avec la souris et change leur ordre, ou utilise les boutons et la touche Alt avec les flèches.
 - **Fondu enchaîné :** règle jusqu'à 12 secondes dans la file d'attente. Désactivé, les titres se suivent sans pause, ce qui convient aux albums live et au classique.
+- **Affichage de la musique :** au-dessus de la barre dans la collection, avec deux aiguilles comme sur une platine cassette, des barres selon la hauteur des sons ou la forme d'onde. Vert : normal, orange : fort, rouge : proche de la limite. Un clic sur le titre le replie.
+- **Égaliseur :** lui aussi au-dessus de la barre, replié et désactivé au début. Dix curseurs de 31 Hz à 16 kHz, des modèles comme **Renforcer les graves** ou **Classique**, et les tiens. Un double-clic remet un curseur à zéro. Avec **Selon le domaine**, le modèle change tout seul, par exemple pour les livres audio. Il ne change que ce que tu entends, jamais les fichiers, et baisse le volume pour que rien ne sature. Dans l’égaliseur, tu choisis 5, 10, 15 ou 31 bandes et tu peux saisir les tiennes sous **Fréquences**.
+- **Faire de la place :** Un clic sur l’intitulé replie les interprètes, les albums, la pochette ou les titres en une bande étroite, le clic suivant les rétablit. **Compact** ne laisse que les albums et les titres, **Tout afficher** rétablit tout.
+- **Voir moins :** Dans les réglages, sous **Affichage**, décoche tout ce dont tu n’as pas besoin dans les fenêtres, ou clique sur **L’essentiel seulement**. Les fonctions restent, seul l’affichage disparaît. Les avertissements et les erreurs restent toujours visibles.
 - **Ce qui vient ensuite :** dans la collection et dans la file d'attente, le titre en cours est vert et porte un ▶. Le suivant est jaune clair (+1), celui d'après jaune plus foncé (+2), le troisième orange clair (+3). L'Auto-DJ choisit lui aussi les trois suivants à l'avance dès qu'il connaît leur tempo. Si tu déplaces un titre, l'ordre change aussitôt.
 - **Auto-DJ :** le bouton avec le casque dans la barre l'active. Il choisit dans la file d'attente le titre dont le tempo convient le mieux, ajuste le tempo jusqu'à 8 % sans changer la hauteur du son et mixe les deux en rythme. Ensuite, le titre retrouve son propre tempo. Ce que tu déplaces toi-même reste à sa place. Si aucun tempo ne convient ou si le rythme n'est pas net, il fait un simple fondu enchaîné. La première fois, il détermine le tempo en arrière-plan, quelques secondes par titre. Il ne modifie pas tes fichiers de musique, seulement l'ordre de la file d'attente.
 - **Deux platines :** le bouton avec les deux disques dans la barre les ouvre, pour mixer toi-même. Fais glisser des titres de la collection ou de la file d'attente sur la platine A et la platine B. Au premier chargement, le programme détermine le tempo, la mesure et la forme d'onde. En haut, les deux formes d'onde défilent l'une au-dessus de l'autre : le bleu est la basse, le gris le reste, les lignes entières marquent le début de chaque mesure, les traits courts les autres temps. **Synchro** reprend le tempo et la mesure de l'autre platine, la hauteur du son ne change pas. À la main, tu modifies le tempo de 16 % au plus, un double-clic sur le curseur le rétablit. Le curseur de fondu passe d'une platine à l'autre, **Passer à l’autre** le fait en 8 secondes. Les platines et le lecteur normal ne jouent jamais en même temps. Si tu fermes la fenêtre, la musique s'arrête. Il n'y a pas de préécoute au casque.
-- **Sans mode DJ :** si tu ne veux voir ni Auto-DJ ni platines, décoche **Afficher le mode DJ** dans les réglages, sous **Sortie**.
+- **Sans mode DJ :** si tu ne veux voir ni Auto-DJ ni platines, décoche **Afficher le mode DJ** dans les réglages, sous **Affichage**.
 - **Même volume pour tous les titres :** le programme mesure chaque titre à la première écoute et garde le résultat à côté des réglages. Il ne modifie pas les fichiers de musique. Un album lu dans l'ordre garde ses passages doux et forts.
 - **Formats :** le programme lit lui-même FLAC, MP3, OGG, Opus, WAV et AIFF. Pour M4A, M4B, WMA et d'autres, il lui faut ffmpeg.
 
@@ -181,7 +190,7 @@ L'onglet **DVD** transforme les films en DVD en fichiers MP4 et les DVD de donn�
 
 ## Mises à jour
 
-Dans Réglages, **Mises à jour**, tu vois s'il existe une nouvelle version et ce qui change. Le bouton de mise à jour la télécharge depuis GitHub, vérifie la somme de contrôle et remplace `PhonoCrate.exe`. Les réglages et la collection restent. Au démarrage, le programme signale une nouvelle version, mais n'installe rien de lui-même. Le programme ne tourne qu'une seule fois : un second démarrage ramène la fenêtre ouverte au premier plan.
+Dans Réglages, **Mises à jour**, tu vois s'il existe une nouvelle version et ce qui change. Le bouton de mise à jour la télécharge depuis GitHub, vérifie la somme de contrôle et remplace `PhonoCrate.exe`. Les réglages et la collection restent. Le programme vérifie au démarrage, puis toutes les six heures. Tant qu'une nouvelle version est disponible, la roue dentée et l'onglet **Mises à jour** sont en couleur. Il n'installe rien de lui-même. Le programme ne tourne qu'une seule fois : un second démarrage ramène la fenêtre ouverte au premier plan.
 
 Si une nouvelle version ne démarre pas, la précédente se trouve à côté, sous le nom `PhonoCrate.alt.exe`.
 
@@ -292,9 +301,17 @@ Sélectionne des albums ou des titres dans la collection et clique en bas sur **
 - **Format :** En MP3, tous les appareils la lisent. Les MP3 existants sont copiés, tout le reste est converti. Sinon, les fichiers sont copiés tels quels.
 - **La fois suivante**, le programme ne copie que ce qui est nouveau ou modifié. Il n’efface rien sur la destination et laisse tranquilles les fichiers qui ne viennent pas de lui. Il y note ce qu’il a copié dans `phonocrate-export.json`.
 - **Android :** Si Windows n’affiche pas de lettre de lecteur pour le téléphone, choisis un dossier sur le PC, puis fais-le glisser dans l’Explorateur vers le dossier « Music » du téléphone.
-- **iPhone et iPod :** Ils n’acceptent la musique que par les programmes d’Apple. Copie la musique en MP3 dans un dossier du PC et ajoutes-y ce dossier. iTunes ne connaît pas le FLAC.
+- **iPhone et iPod touch :** Le plus simple est l'application gratuite [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Copie ici la musique dans un dossier du PC, active dans VLC, sous Réseau, le partage par Wi-Fi, ouvre l'adresse affichée dans le navigateur du PC et glisse les fichiers sur la page. Les deux appareils doivent être sur le même Wi-Fi et VLC doit rester ouvert. La musique se trouve ensuite dans VLC, pas dans l'application de musique d'Apple. Les étapes figurent aussi dans la fenêtre, sous **iPhone et iPod touch : comment faire**. Pour l'application de musique d'Apple, ajoute le dossier dans le programme d'Apple sur le PC ; iTunes ne connaît pas le FLAC.
 
 Éjecte la clé ou la carte dans Windows avant de la retirer. **Transférer vers le lecteur** est autre chose : cela garde un appareil comme le Bluesound Vault à jour avec toute la collection.
+
+## Écouter dans le navigateur
+
+**Écouter dans le navigateur** dans la collection affiche tes albums sur téléphone, tablette ou iPod, avec pochettes, recherche et lecteur. Aucune application n’est nécessaire. C’est désactivé au départ.
+
+- Active-le dans la fenêtre et scanne le code QR avec l’application appareil photo. Chaque code sert pour un seul appareil. Enregistre ensuite la page comme favori.
+- Le PC doit être allumé avec PhonoCrate ouvert, et les deux doivent être sur le même réseau. Tu peux retirer les appareils connectés à tout moment. Ils ne peuvent rien modifier ni supprimer.
+- Ce que le navigateur ne sait pas lire est converti en MP3 pendant la lecture, le premier morceau commence alors un peu plus tard. Pour les formats autres que FLAC et MP3, il faut ffmpeg.
 
 ## Retaguer plus tard
 
@@ -330,6 +347,7 @@ Les DVD bonus ne sont pas comptés. Si le numéro du CD manque dans les données
 
 - MusicBrainz pour les titres, Cover Art Archive pour les pochettes : activés, gratuits, sans compte. Wikidata uniquement quand tu vérifies une orthographe.
 - GnuDB, le successeur de freedb : interrogé quand MusicBrainz n'est pas sûr. Le service exige une adresse e-mail. Saisis-la dans Réglages, Données, sinon il est ignoré.
+- Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
 - Base de données CUETools pour comparer les sommes de contrôle : activée, sans compte. Seule la table des matières du CD est transmise.
 
 Le dossier `Datenschutz` explique quelles données sont transmises (`fr.md`).
@@ -356,7 +374,7 @@ Personne n'a encore essayé avec un lecteur d'écran. Si tu en utilises un, ton 
 
 ## Si quelque chose ne marche pas
 
-Tu peux sélectionner les messages à la souris et les copier avec Ctrl+C, et les lignes des listes aussi par un clic droit. **Copier les infos** dans la fenêtre principale met tout ce qui concerne le CD inséré dans le presse-papiers.
+Tu peux sélectionner les textes à la souris et les copier avec Ctrl+C. Dans les listes, sur les boutons et les étiquettes, utilise le clic droit. **Copier les infos** dans la fenêtre principale met tout ce qui concerne le CD inséré dans le presse-papiers.
 
 - La fenêtre reste vide ou le programme ne démarre pas : envoie `start.log`, `fehler.log` et, s'il existe, `haenger.dmp` depuis `%APPDATA%\PhonoCrate`. Ces fichiers restent sur ton PC tant que tu ne les envoies pas.
 - Un CD n'est pas reconnu : clique sur **Lire le CD** et vérifie le champ « Lecteur » dans Réglages, Lecteur.

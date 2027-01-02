@@ -79,7 +79,7 @@ public sealed class DuplicateWindow : Window, IWorking
             Child = new SelectableTextBlock { TextWrapping = TextWrapping.Wrap, Text = T("Auf Netzlaufwerken hat Windows keinen Papierkorb. Gelöschtes ist danach möglicherweise endgültig weg. Ein Papierkorb am Netzlaufwerk selbst, etwa im NAS, kann es auffangen, darauf verlassen kann sich das Programm aber nicht.") },
         };
 
-        var intro = new TextBlock { Classes = { "hint" }, TextWrapping = TextWrapping.Wrap, Text = T("Wähl bei jeder Fassung, was mit ihr geschieht, und klick dann unten auf „Aufräumen“. Vorher fragt das Programm noch einmal. Eine Fassung bleibt immer in der Sammlung.") };
+        var intro = new SelectableTextBlock { Classes = { "hint" }, TextWrapping = TextWrapping.Wrap, Text = T("Wähl bei jeder Fassung, was mit ihr geschieht, und klick dann unten auf „Aufräumen“. Vorher fragt das Programm noch einmal. Eine Fassung bleibt immer in der Sammlung.") };
         var top = new StackPanel { Spacing = 8, Margin = new Thickness(0, 0, 0, 12), Children = { intro, _network, new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Children = { _everything, _advise } }, _songs } };
         _scroll = new ScrollViewer { Content = new StackPanel { Spacing = 16, Children = { _list, _more } } };
         var label = new TextBlock { Text = T("Verschieben nach"), VerticalAlignment = VerticalAlignment.Center };

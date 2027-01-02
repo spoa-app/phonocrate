@@ -37,7 +37,11 @@ public sealed class TrackRow(int number, string length) : Observable
     public int? OwnNumber { get; set; }
     public bool Selected { get => _selected; set => Set(ref _selected, value); }
     public string Title { get => _title; set => Set(ref _title, value); }
-    public string Artist { get => _artist; set => Set(ref _artist, value); }
+    public string Artist { get => _artist; set { Set(ref _artist, value); Follows = Spellings.Follows(value, AlbumArtist()); } }
+    /// <summary>Ändert sich der Künstler oben, geht dieser Titel mit.</summary>
+    public bool Follows { get; private set; } = true;
+    public required Func<string> AlbumArtist { get; init; }
+    public void Follow(string artist) { if (Follows) Set(ref _artist, artist, nameof(Artist)); }
     public string State { get => _state; set => Set(ref _state, value); }
     public double Fraction { get => _fraction; set => Set(ref _fraction, value); }
 }
@@ -280,6 +284,9 @@ public sealed class MainModel : Observable
 
     // ---- Wiedergabe ----
 
+    private WebHost? _web;
+    /// <summary>Die Seite zum Hören auf Handy und Tablet.</summary>
+    public WebHost Web => _web ??= new(this);
     private Player? _player;
     private Decks? _decks;
     private LoudnessStore? _loudness;
@@ -313,9 +320,37 @@ public sealed class MainModel : Observable
     public Decks OpenDecks()
     {
         if (_decks != null) return _decks;
-        _decks = new(OpenSound, NewOutput(), Loudnesses) { Volume = Player.Volume };
+        _decks = new(OpenSound, NewOutput(), Loudnesses) { Volume = Player.Volume, Tone = Player.Tone };
         _decks.Started += Player.Pause;
         return _decks;
+    }
+
+    /// <summary>Was über der Abspielleiste aufgeklappt ist.</summary>
+    public bool MeterOpen { get => Settings.Player.MeterOpen; set { Settings.Player.MeterOpen = value; SavePlayer(); } }
+    public bool EqualizerOpen { get => Settings.Player.EqualizerOpen; set { Settings.Player.EqualizerOpen = value; SavePlayer(); } }
+
+    /// <summary>Gilt sofort für Player und Decks.</summary>
+    public void SetTone(EqualizerSettings tone)
+    {
+        Player.Tone = tone;
+        if (_decks != null) _decks.Tone = tone;
+        SavePlayer();
+    }
+
+    private (Collection? Of, Dictionary<string, Area> Places) _areas = (null, []);
+    /// <summary>Bereich des Albums, in dessen Ordner ein Listeneintrag liegt.</summary>
+    private Area? AreaAt(string path)
+    {
+        if (Collection is not { } all) return null;
+        if (_areas.Of != all)
+        {
+            var places = new Dictionary<string, Area>(StringComparer.OrdinalIgnoreCase);
+            foreach (var i in all.Items) places.TryAdd(Path.GetRelativePath(Settings.EffectiveCollectionFolder, i.Folder).Replace(Path.DirectorySeparatorChar, '/'), i.Album.Area);
+            _areas = (all, places);
+        }
+        for (var at = path.LastIndexOf('/'); at > 0; at = path.LastIndexOf('/', at - 1))
+            if (_areas.Places.TryGetValue(path[..at], out var area)) return area;
+        return null;
     }
 
     public void CloseDecks()
@@ -333,11 +368,11 @@ public sealed class MainModel : Observable
         var root = Settings.EffectiveCollectionFolder;
         var lists = new Playlists(root);
         var numbers = number is { } one ? [one] : item.Album.Tracks.OrderBy(t => t.ShownNumber).Select(t => t.Number);
-        return numbers.Select(n => lists.Entry(item, n)).OfType<PlaylistEntry>().DistinctBy(e => e.Path).Select(e => PlayItem(e, item.Album.Title));
+        return numbers.Select(n => lists.Entry(item, n)).OfType<PlaylistEntry>().DistinctBy(e => e.Path).Select(e => PlayItem(e, item.Album.Title, item.Album.Area));
     }
 
-    public PlayItem PlayItem(PlaylistEntry e, string album = "") =>
-        new(Path.GetFullPath(Path.Combine(Settings.EffectiveCollectionFolder, e.Path.Replace('/', Path.DirectorySeparatorChar))), e.Artist, e.Title, album, e.Seconds);
+    public PlayItem PlayItem(PlaylistEntry e, string album = "", Area? area = null) =>
+        new(Path.GetFullPath(Path.Combine(Settings.EffectiveCollectionFolder, e.Path.Replace('/', Path.DirectorySeparatorChar))), e.Artist, e.Title, album, e.Seconds) { Area = area ?? AreaAt(e.Path) };
 
     /// <summary>Speichert Lautstärke, Überblenden und Schalter, sobald eine Sekunde lang nichts mehr daran gedreht wurde.</summary>
     public void SavePlayer()
@@ -356,7 +391,7 @@ public sealed class MainModel : Observable
     {
         _playerSave?.Stop();
         var p = Player;
-        Settings.Player = new() { Volume = p.Volume, FadeSeconds = p.FadeSeconds, SameLoudness = p.SameLoudness, Shuffle = p.Shuffle, Repeat = p.Repeat, AutoDj = p.AutoDj };
+        Settings.Player = Settings.Player with { Volume = p.Volume, FadeSeconds = p.FadeSeconds, SameLoudness = p.SameLoudness, Shuffle = p.Shuffle, Repeat = p.Repeat, AutoDj = p.AutoDj, Equalizer = p.Tone, Meter = p.MeterKind };
         var save = Settings.Snapshot(Program.SettingsPath);
         try { if (wait) save(); else await Task.Run(save); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Status = T($"Einstellung nicht gespeichert: {e.Message}"); }
@@ -367,6 +402,7 @@ public sealed class MainModel : Observable
         if (_playerSave is { IsEnabled: true }) StorePlayer(true);
         CloseDecks();
         _player?.Dispose();
+        _web?.Close();
     }
 
     public Importer CreateImporter(Area? area) => new(_online, Settings.ForCollection()) { AllArea = area, Fix = a => Book.Apply(a).Album, Journal = _journal };
@@ -465,9 +501,27 @@ public sealed class MainModel : Observable
     private bool _keepStatus;
     private void ShowResult(string text) => (Status, _keepStatus) = (text, true);
     public string DiscText { get => _discText; set => Set(ref _discText, value); }
-    public string Artist { get => _artist; set => Set(ref _artist, value); }
+    public string Artist
+    {
+        get => _artist;
+        set
+        {
+            if (_artist == value) return;
+            Set(ref _artist, value);
+            foreach (var row in Tracks) row.Follow(value);
+        }
+    }
+
+    /// <summary>Kommt der Künstler aus einer sicheren Quelle, muss niemand noch einmal nachsehen.</summary>
+    public bool ArtistIsSure => _selected is { ReleaseId: not null } a && a.Artist == Artist;
     public string Title { get => _title; set => FollowArea(() => Set(ref _title, value)); }
     public string Year { get => _year; set => Set(ref _year, value); }
+    private string _barcode = "", _barcodeTried = "";
+    private string? _barcodeAlbum;
+    /// <summary>Nur zum Suchen, wird nicht gespeichert.</summary>
+    public string Barcode { get => _barcode; set => Set(ref _barcode, value); }
+    /// <summary>Die Nummer steht da und ist noch nicht gesucht.</summary>
+    public bool BarcodeReady => PhonoCrate.Core.Barcode.Parse(Barcode) is { } code && code != _barcodeTried;
     public string DiscNumber { get => _discNumber; set => Set(ref _discNumber, value); }
     public string DiscCount { get => _discCount; set => Set(ref _discCount, value); }
     public string Genre
@@ -492,7 +546,17 @@ public sealed class MainModel : Observable
         Changed(nameof(AreaIndex));
         Changed(nameof(IsClassical));
     }
-    public int AreaIndex { get => Math.Max(0, Array.IndexOf(Areas.All, _area)); set { if (value >= 0 && value < Areas.All.Length && value != AreaIndex) ChooseArea(Areas.All[value]); } }
+    public int AreaIndex { get => Math.Max(0, Array.IndexOf(Areas.All, _area)); set { if (value >= 0 && value < Areas.All.Length && value != AreaIndex && !_areaNamesChange) PickArea(Areas.All[value]); } }
+    private AreaGenre _areaGenre = new();
+    private bool _areaNamesChange;
+    /// <summary>Von Hand gewählt. Dann kommt das Genre des Bereichs nach vorn.</summary>
+    private void PickArea(Area area)
+    {
+        var before = _area;
+        ChooseArea(area);
+        var genre = _areaGenre.Choose(_genre, before, area);
+        Set(ref _genre, genre, nameof(Genre));
+    }
     public bool IsClassical => _area == Area.Classical;
     public string[] AreaNames => [.. Areas.All.Select(Areas.NameOf)];
     /// <summary>Nach einer Änderung der Bereiche.</summary>
@@ -505,7 +569,10 @@ public sealed class MainModel : Observable
         var follows = _area == Areas.Current.Recognize(_genre, _title);
         Areas.Use(Settings);
         if (follows || !Areas.Current.Knows(_area)) _area = Areas.Current.Recognize(_genre, _title);
+        // Die Auswahlliste meldet beim Austausch ihrer Namen kurz eine falsche Stelle.
+        _areaNamesChange = true;
         if (!before.SequenceEqual(AreaNames)) Changed(nameof(AreaNames));
+        _areaNamesChange = false;
         ChooseArea(_area);
         AreasChanged?.Invoke();
     }
@@ -541,7 +608,7 @@ public sealed class MainModel : Observable
     public AlbumInfo? SelectedAlbum
     {
         get => _selected;
-        set { if (Set(ref _selected, value) && value != null) Show(value); }
+        set { if (!Set(ref _selected, value)) return; Changed(nameof(DataPage)); Changed(nameof(CanSubmit)); if (value != null) Show(value); }
     }
 
     public MainModel()
@@ -713,8 +780,9 @@ public sealed class MainModel : Observable
         Tracks.Clear();
         _selected = null;
         Changed(nameof(SelectedAlbum));
-        Artist = Title = Year = Genre = DiscText = "";
-        (AreaIndex, Composer) = (0, "");
+        Changed(nameof(DataPage));
+        Artist = Title = Year = Genre = DiscText = Barcode = _barcodeTried = "";
+        (AreaIndex, Composer, _areaGenre) = (0, "", new());
         DiscNumber = DiscCount = "1";
         DiscChanged();
     }
@@ -729,6 +797,7 @@ public sealed class MainModel : Observable
         Changed(nameof(IsStored));
         Changed(nameof(NoDisc));
         Changed(nameof(HasChoice));
+        Changed(nameof(CanSubmit));
     }
 
     private void OnRemoved(IDiscDrive drive)
@@ -880,6 +949,7 @@ public sealed class MainModel : Observable
     private void ShowDisc(IDiscDrive? drive, Toc toc, string? recordPath)
     {
         _recordPath = recordPath;
+        _looked = false;
         Changed(nameof(SaveText));
         Changed(nameof(IsStored));
         _drive = drive;
@@ -889,7 +959,7 @@ public sealed class MainModel : Observable
         foreach (var t in audio)
         {
             var l = toc.LengthOf(t);
-            Tracks.Add(new TrackRow(t.Number, $"{(int)l.TotalMinutes}:{l.Seconds:00}"));
+            Tracks.Add(new TrackRow(t.Number, $"{(int)l.TotalMinutes}:{l.Seconds:00}") { AlbumArtist = () => Artist });
         }
         DiscChanged();
         _loading = new CancellationTokenSource();
@@ -898,6 +968,7 @@ public sealed class MainModel : Observable
 
     private async Task StartAsync(IDiscDrive? drive, Toc toc, (string Path, AlbumRecord Record)? stored, string? known = null)
     {
+        _approximate = stored?.Record.Approximate == true;
         ShowDisc(drive, toc, stored?.Path);
         Status = T("CD erkannt. Titeldaten werden gesucht …");
         var ct = _loading!.Token;
@@ -988,8 +1059,35 @@ public sealed class MainModel : Observable
         finally { Busy = false; }
     }
 
+    /// <summary>Discogs verlangt neben seinen Angaben einen Hinweis mit Verweis auf die Seite.</summary>
+    public string? DataPage => _selected?.Page;
+    public static string DataCredit => OnlineData.DiscogsCredit;
+
+    /// <summary>Das Album stammt aus alten Dateien, sein Inhaltsverzeichnis ist nur geschätzt.</summary>
+    private bool _approximate;
+    /// <summary>Die Suche im Internet ist durch. Vorher ist offen, ob die CD bekannt ist.</summary>
+    private bool _looked;
+
+    /// <summary>MusicBrainz kennt diese CD wohl noch nicht, und sie lässt sich dort eintragen.</summary>
+    public bool CanSubmit => HasView && !_approximate && _looked && _selected?.ReleaseId == null && (_toc ?? _last) is { } toc && Submission.Fits(toc);
+
+    /// <summary>Was gerade im Fenster steht, zum Eintragen bei MusicBrainz.</summary>
+    public (AlbumInfo Album, Toc Toc, string Barcode)? ToSubmit()
+    {
+        if (!CanSubmit) return null;
+        var number = int.TryParse(DiscNumber, out var n) ? Math.Max(1, n) : 1;
+        var album = new AlbumInfo
+        {
+            Artist = Artist.Trim(), Title = Title.Trim(), Year = Year.Trim(), DiscNumber = number, DiscCount = int.TryParse(DiscCount, out var c) ? Math.Max(number, c) : number,
+            Tracks = [.. Tracks.Select(t => new TrackInfo { Number = t.Number, Title = t.Title.Trim(), Artist = t.Artist.Trim() })],
+        };
+        return (album, (_toc ?? _last)!, Barcode);
+    }
+
     private void ShowResults(List<string> problems, List<AlbumInfo> found)
     {
+        // Hat ein Dienst nicht geantwortet, ist offen, ob die CD dort fehlt.
+        _looked = problems.Count == 0;
         Albums.Clear();
         found = [.. found.Select(a => Book.Apply(a).Album)];
         foreach (var a in found) Albums.Add(a);
@@ -1007,6 +1105,8 @@ public sealed class MainModel : Observable
     {
         _selected = null;
         Changed(nameof(SelectedAlbum));
+        Changed(nameof(DataPage));
+        Changed(nameof(CanSubmit));
         _cover = null;
         CoverImage = null;
         foreach (var row in Tracks) { row.Title = T($"Titel {row.Number:00}"); row.Artist = ""; row.RecordingId = null; row.OwnNumber = null; }
@@ -1034,18 +1134,52 @@ public sealed class MainModel : Observable
         if (!OnlineData.IsCertain(found)) AttentionNeeded?.Invoke();
     }
 
-    public async Task SearchAsync()
+    /// <summary>Eine gescannte Nummer. Liefert, was das Handy anzeigen soll, sobald die Suche etwas gefunden hat.</summary>
+    public async Task<string> TakeBarcodeAsync(string code)
+    {
+        if (!HasDisc) return T("Leg zuerst eine CD ein, dann scanne den Strichcode.");
+        for (var i = 0; _searching && i < 200; i++) await Task.Delay(100);
+        (Barcode, _barcodeAlbum) = (code, null);
+        var work = SearchAsync(true);
+        while (!work.IsCompleted && _barcodeAlbum == null) await Task.Delay(100);
+        return _barcodeAlbum ?? Status;
+    }
+
+    /// <param name="byBarcode">Im Feld für den Strichcode wurde Enter gedrückt.</param>
+    public async Task SearchAsync(bool byBarcode = false)
     {
         if ((_toc ?? _last) is not { } toc || !HasDisc || _searching || _loading == null) return;
-        if (Artist.Trim() == "" && Title.Trim() == "") { Status = T("Trag zuerst Künstler und/oder Album ein."); return; }
+        // Ein Handscanner tippt in das Feld, in dem der Cursor gerade steht.
+        foreach (var scanned in new[] { Artist, Title }.Where(t => PhonoCrate.Core.Barcode.Parse(t) != null).Take(1).ToList())
+        {
+            if (Artist == scanned) Artist = ""; else Title = "";
+            (Barcode, byBarcode) = (scanned.Trim(), true);
+        }
+        string? barcode = null;
+        if (byBarcode || Barcode.Trim() != "" && (BarcodeReady || Artist.Trim() == "" && Title.Trim() == ""))
+        {
+            barcode = PhonoCrate.Core.Barcode.Parse(Barcode);
+            if (barcode == null) { Status = T("Das ist kein gültiger Strichcode. Er hat 12 oder 13 Ziffern, bitte prüfe sie."); return; }
+        }
+        if (barcode == null && Artist.Trim() == "" && Title.Trim() == "") { Status = T("Trag zuerst Künstler und/oder Album ein."); return; }
         _searching = true;
         var ct = _loading.Token;
         Status = T("Suche im Internet, das dauert ein paar Sekunden …");
         try
         {
             var problems = new List<string>();
-            var found = await _online.SearchAsync(Artist, Title, toc, problems, ct);
+            var (found, other) = barcode != null ? await _online.FindBarcodeAsync(barcode, toc, problems, ct) : (await _online.SearchAsync(Artist, Title, toc, problems, ct, true), null);
             if (ct.IsCancellationRequested) return;
+            if (barcode != null && problems.Count == 0) _barcodeTried = barcode;
+            if (barcode != null && found.Count == 0 && problems.Count == 0)
+            {
+                // Künstler und Album stehen damit fest, nur die Titel nicht.
+                if (other is { } o) (Artist, Title) = (o.Artist, o.Title);
+                Status = other is { } known ? T($"Der Strichcode gehört zu „{known.Artist} – {known.Title}“, aber keine bekannte CD davon hat {Tracks.Count} Titel.")
+                    : T("Zu diesem Strichcode ist kein Album bekannt. Such stattdessen nach Künstler und/oder Album.");
+                AttentionNeeded?.Invoke();
+                return;
+            }
             if (found.Count == 0)
             {
                 Status = problems.Count > 0 ? problems[0]
@@ -1054,6 +1188,7 @@ public sealed class MainModel : Observable
                 return;
             }
             ShowResults(problems, found);
+            if (barcode != null) _barcodeAlbum = $"{found[0].Artist} – {found[0].Title}";
             await ContinueAsync(found, ct);
         }
         catch (OperationCanceledException) { }
@@ -1068,7 +1203,7 @@ public sealed class MainModel : Observable
 
     private void Fill(AlbumInfo a)
     {
-        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; ChooseArea(a.Area); Composer = a.Composer ?? "";
+        Artist = a.Artist; Title = a.Title; Year = a.Year; Genre = a.Genre; ChooseArea(a.Area); _areaGenre = new(); Composer = a.Composer ?? "";
         DiscNumber = a.DiscNumber.ToString(); DiscCount = a.DiscCount.ToString();
         foreach (var row in Tracks)
         {
@@ -1298,6 +1433,8 @@ public sealed class MainModel : Observable
     {
         Busy = true;
         var (problems, paths, log) = (new List<string>(), new List<string>(), new List<(string, string, string, string)>());
+        var undo = new List<EditUndo>();
+        _undo = [];
         var (shown, kept) = (new List<(string Before, string Now)>(), "");
         try
         {
@@ -1312,7 +1449,15 @@ public sealed class MainModel : Observable
                 try
                 {
                     var settings = SettingsFor(c.Item.RecordPath);
-                    var written = await Task.Run(() => Retagger.Write(c.Item.RecordPath, c.New, cover, settings, rename, _journal.Waiting ? null : _journal));
+                    var written = await Task.Run(() =>
+                    {
+                        // Lässt sich der alte Stand nicht lesen, geht das Ändern trotzdem, nur nicht das Zurücknehmen.
+                        EditUndo? before = null;
+                        try { before = new(c.Item.RecordPath, cover != null, settings); } catch (Exception e) when (e is IOException or UnauthorizedAccessException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException) { }
+                        var result = Retagger.Write(c.Item.RecordPath, c.New, cover, settings, rename, _journal.Waiting ? null : _journal);
+                        try { if (before != null) { before.Done(result); undo.Add(before); } } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+                        return result;
+                    });
                     paths.AddRange(written);
                     shown.Add((c.Item.RecordPath, written[^1]));
                     log.AddRange(TagEdit.Changes(c.Item.Album, c.New).Select(f => (c.Item.Folder, f.Field, f.Old, f.New)));
@@ -1330,8 +1475,48 @@ public sealed class MainModel : Observable
             // Ist eines der Alben gerade im Hauptfenster offen, wären seine Angaben dort veraltet.
             foreach (var (before, now) in shown) await ShownChangedAsync(before, now);
         }
-        finally { Busy = false; }
+        finally { _undo = undo; Busy = false; }
         if (kept != "" && !BackupRunning) (BackupNeedsLook, BackupText) = (false, T($"„{kept}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“."));
+        return problems;
+    }
+
+    private List<EditUndo> _undo = [];
+    /// <summary>Die Alben der letzten Änderung aus „Bearbeiten“, solange das Programm läuft.</summary>
+    public IReadOnlyList<EditUndo> LastEdit => _undo;
+
+    /// <summary>Nimmt die letzte Änderung zurück. Was nicht geht, bleibt unverändert und lässt sich noch einmal versuchen.</summary>
+    public async Task<List<string>> UndoEditAsync()
+    {
+        Busy = true;
+        var (problems, paths, log, left) = (new List<string>(), new List<string>(), new List<(string, string, string, string)>(), new List<EditUndo>());
+        var (undo, shown) = (_undo, new List<(string, string)>());
+        try
+        {
+            // Rückwärts, denn ein Album kann den Ordner übernommen haben, den ein anderes frei gemacht hat.
+            foreach (var u in undo.Reverse<EditUndo>())
+            {
+                try
+                {
+                    var settings = SettingsFor(u.RecordPath);
+                    var result = await Task.Run(() => u.Run(settings, _journal.Waiting ? null : _journal));
+                    paths.AddRange([.. u.Now, .. result]);
+                    shown.Add((u.Now[^1], result[^1]));
+                    log.Add((Path.GetDirectoryName(u.RecordPath)!, T("Rückgängig gemacht"), "", u.Name));
+                    if (Collection?.Items.FirstOrDefault(i => i.RecordPath.Equals(u.Now[^1], StringComparison.OrdinalIgnoreCase)) is { } item)
+                    {
+                        Follow(item, result);
+                        var album = await Task.Run(() => AlbumRecord.Load(result[^1]).Album);
+                        if (UpdateRework(() => Rework.AfterRetag(u.Now[^1], result[^1], item.Record.Toc, album)) is { Length: > 0 } problem) Status = problem.Trim();
+                    }
+                }
+                catch (Exception e) { left.Insert(0, u); problems.Add($"{u.Name}: {e.Message}"); }
+            }
+            var logs = log.GroupBy(l => SettingsFor(Path.Combine(l.Item1, "cd-info.json")).EffectiveTargetFolder).ToList();
+            await Task.Run(() => logs.ForEach(g => TagEdit.WriteLog(g.Key, g)));
+            await UpdateCollectionAsync([.. paths.Distinct(StringComparer.OrdinalIgnoreCase)]);
+            foreach (var (before, now) in shown) await ShownChangedAsync(before, now);
+        }
+        finally { _undo = left; Busy = false; }
         return problems;
     }
 
@@ -1474,6 +1659,27 @@ public sealed class MainModel : Observable
         var problems = new List<string>();
         var found = await _online.FindSpellingsAsync(p, problems, ct);
         return (found, string.Join(" ", problems.Distinct()));
+    }
+
+    private readonly Dictionary<string, (bool Known, string? Name)> _checkedArtists = [];
+
+    /// <summary>Wie der Künstler wohl richtig heißt. Zuerst gilt, was festgelegt ist, dann MusicBrainz, dann die eigene Sammlung.</summary>
+    /// <param name="sure">Die Schreibweise stammt schon von MusicBrainz.</param>
+    /// <returns>Null, wenn nichts dagegen spricht.</returns>
+    public async Task<string?> SuggestArtistAsync(string artist, bool sure, CancellationToken ct)
+    {
+        artist = artist.Trim();
+        if (artist.Length < 3 || Texts.Is(artist, "Unbekannter Künstler")) return null;
+        if (await Task.Run(() => Book.OfArtist(artist), ct) is { } rule) return rule.Name == artist ? null : rule.Name;
+        if (sure) return null;
+        if (!_checkedArtists.TryGetValue(artist, out var answer))
+        {
+            answer = await _online.CheckArtistAsync(artist, ct);
+            if (answer.Known) _checkedArtists[artist] = answer;
+        }
+        if (answer.Name != null || answer.Known) return answer.Name;
+        var own = (Collection?.Items ?? []).Select(i => i.Album.Artist.Trim()).ToList();
+        return own.Contains(artist) ? null : await Task.Run(() => own.Where(n => Spellings.Alike(n, artist)).GroupBy(n => n).OrderByDescending(g => g.Count()).FirstOrDefault()?.Key, ct);
     }
 
     public bool Aligning => _aligning;
@@ -1726,6 +1932,15 @@ public sealed class MainModel : Observable
         catch (IOException e) { Status = T($"Auswerfen ging nicht: {e.Message}"); }
     }
 
+    /// <summary>In den Einstellungen wurde etwas aus- oder eingeblendet.</summary>
+    public event Action? ViewChanged;
+    public void ShowView() { PlayerChanged?.Invoke(); ViewChanged?.Invoke(); Changed(nameof(TrackColumns)); Changed(nameof(ShowsArtists)); Changed(nameof(ShowsLength)); }
+
+    /// <summary>Die Spalten der Titelliste. Ausgeblendete brauchen keinen Platz.</summary>
+    public string TrackColumns => $"36,48,3*,{(ShowsArtists ? "2*" : "0")},{(ShowsLength ? "100" : "0")},2*";
+    public bool ShowsArtists => Settings.Shows("main.artists");
+    public bool ShowsLength => Settings.Shows("main.length");
+
     public void Apply(Settings s)
     {
         try
@@ -1733,7 +1948,8 @@ public sealed class MainModel : Observable
             // Während das Fenster offen war, kann eine Sicherung fertig geworden sein.
             s.LastBackup = s.BackupFolder == Settings.BackupFolder ? Settings.LastBackup : null;
             s.DatabaseCurrent = Settings.DatabaseCurrent;
-            s.Player = Settings.Player;
+            (s.Player, s.Folded) = (Settings.Player, Settings.Folded);
+            (s.WebPlayer, s.WebAddress, s.WebDevices) = (Settings.WebPlayer, Settings.WebAddress, Settings.WebDevices);
             s.Save(Program.SettingsPath);
             var moved = (s.EffectiveTargetFolder, s.EffectiveCollectionFolder) != (Settings.EffectiveTargetFolder, Settings.EffectiveCollectionFolder);
             Settings = s;
@@ -1741,7 +1957,7 @@ public sealed class MainModel : Observable
             UseAreas();
             _autoBackup?.Reset();
             if (!s.DjMode && _player != null) _player.AutoDj = false;
-            PlayerChanged?.Invoke();
+            ShowView();
             if (moved) RescanCollection();
             Changed(nameof(BatchMode));
             Status = T("Einstellungen gespeichert.");

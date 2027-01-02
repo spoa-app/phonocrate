@@ -30,6 +30,9 @@ public sealed class AlbumInfo
     public string? ReleaseId { get; set; }
     public string? ReleaseGroupId { get; set; }
     public string Source { get; set; } = "";
+    /// <summary>Die Seite, von der die Angaben stammen, wenn der Dienst einen Verweis darauf verlangt.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? Page { get; set; }
     /// <summary>Kurze Beschreibung für die Auswahl, wenn mehrere Ausgaben passen.</summary>
     public string Description { get; set; } = "";
     /// <summary>So lesen Bildschirmleseprogramme die Auswahl der Editionen vor.</summary>

@@ -13,11 +13,13 @@
       <Setter Property="Margin" Value="0,0,12,0" />
       <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
+    <!-- Erklärungen lassen sich markieren, sind aber kein Halt für die Tabulatortaste. -->
+    <Style Selector="SelectableTextBlock.hint"><Setter Property="KeyboardNavigation.IsTabStop" Value="False" /></Style>
     <!-- Avalonia zeichnet Beispieltexte halb durchsichtig, das ist zu blass. Ihre Farbe steht in Look.cs. -->
     <Style Selector="TextBox:empty /template/ TextBlock#PART_Placeholder"><Setter Property="Opacity" Value="1" /></Style>
     <!-- Überschriften, zwischen denen ein Bildschirmleseprogramm springen kann. -->
-    <Style Selector="TextBlock[FontWeight=SemiBold]"><Setter Property="AutomationProperties.HeadingLevel" Value="2" /></Style>
-    <Style Selector="ListBoxItem TextBlock[FontWeight=SemiBold]"><Setter Property="AutomationProperties.HeadingLevel" Value="0" /></Style>
+    <Style Selector=":is(TextBlock)[FontWeight=SemiBold]"><Setter Property="AutomationProperties.HeadingLevel" Value="2" /></Style>
+    <Style Selector="ListBoxItem :is(TextBlock)[FontWeight=SemiBold]"><Setter Property="AutomationProperties.HeadingLevel" Value="0" /></Style>
     <Style Selector="ToolTip"><Setter Property="FontSize" Value="{DynamicResource TipFontSize}" /></Style>
   </Application.Styles>
 </Application>

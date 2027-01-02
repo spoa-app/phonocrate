@@ -38,7 +38,7 @@ public sealed class ReworkWindow : Window
     private void Fill()
     {
         _rows.Children.Clear();
-        if (_list.Entries.Count == 0) _rows.Children.Add(new TextBlock { Text = T("Alles erledigt.") });
+        if (_list.Entries.Count == 0) _rows.Children.Add(new SelectableTextBlock { Text = T("Alles erledigt.") });
         foreach (var entry in _list.Entries.OrderBy(e => e.AddedAt)) _rows.Children.Add(Row(entry));
     }
 

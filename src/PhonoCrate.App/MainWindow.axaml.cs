@@ -17,9 +17,6 @@ public partial class MainWindow : Window
         Startup.Step("Fensterinhalt laden");
         InitializeComponent();
         Look.Size(this, Width, Height);
-        // Ein Zahnrad allein sagt nicht jedem etwas: Der Hinweis erscheint auch bei der Bedienung mit der Tastatur.
-        SettingsButton.GotFocus += (_, e) => { if (e.NavigationMethod is Avalonia.Input.NavigationMethod.Tab or Avalonia.Input.NavigationMethod.Directional) ToolTip.SetIsOpen(SettingsButton, true); };
-        SettingsButton.LostFocus += (_, _) => ToolTip.SetIsOpen(SettingsButton, false);
         Startup.Step("DVD-Teil vorbereiten");
         DockPanel.SetDock(_bar = new PlayerBar(_model, false), Dock.Bottom);
         Root.Children.Insert(Root.Children.Count - 1, _bar);
@@ -29,6 +26,8 @@ public partial class MainWindow : Window
         {
             ShowMain();
             ArtistBox.Focus();
+            // Getippt oder gescannt ersetzt das Neue, was dort steht.
+            ArtistBox.SelectAll();
             Sound(0x30);
         };
         _model.AttentionSound += () => Sound(0x30);
@@ -39,12 +38,16 @@ public partial class MainWindow : Window
             Pausiert = () => _model.NeedsDrive,
         };
         _model.DriveInUse = () => _dvd.Laeuft;
-        _dvd.DvdErkannt += () => { Tabs.SelectedItem = DvdTab; ComeBack(); };
+        _dvd.DvdErkannt += () => { DvdTab.IsVisible = true; Tabs.SelectedItem = DvdTab; ComeBack(); };
         _model.DiscFound += ComeBack;
+        void AskArtist() => Hint.Ask(_model, _model is { HasView: true, IsLocked: false, BatchMode: false } ? _model.Artist : "", _model.ArtistIsSure);
+        Hint.Take = name => _model.Artist = name;
+        _model.PropertyChanged += (_, e) => { if (e.PropertyName is nameof(MainModel.Artist) or nameof(MainModel.HasView) or nameof(MainModel.IsLocked)) AskArtist(); };
         _model.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainModel.BackupNeedsLook) && _model.BackupNeedsLook) ComeBack(); };
         DvdView.DataContext = _dvd;
         _dvd.Starten();
         if (!Program.DemoMode || Program.ForceBackup) _model.StartAutoBackup();
+        if (_model.Settings.WebPlayer) _ = _model.Web.RefreshAsync();
         if (Program.Minimized) WindowState = WindowState.Minimized;
         SingleInstance.OnSecondStart(() => Avalonia.Threading.Dispatcher.UIThread.Post(ShowMain));
         Opened += async (_, _) =>
@@ -54,6 +57,8 @@ public partial class MainWindow : Window
             if (_model.Settings.CollectionAtStart && !Program.Minimized && Program.RetagFolder == null) OpenCollection(null, new());
             await LookForUpdateAsync();
         };
+        _model.ViewChanged += ShowParts;
+        ShowParts();
         Closing += async (_, e) =>
         {
             if (_closing) return;
@@ -72,6 +77,16 @@ public partial class MainWindow : Window
         if (OwnedWindows.FirstOrDefault(w => w is IWorking { Working: true }) is { } working) { working.Activate(); return; }
         foreach (var w in OwnedWindows.ToList()) w.Close();
         Hide();
+    }
+
+    /// <summary>Blendet aus, was in den Einstellungen unter „Ansicht“ abgewählt ist.</summary>
+    private void ShowParts()
+    {
+        foreach (var (part, controls) in new (string, Control[])[] { ("cover", [CoverPart]), ("batch", [BatchPart]), ("numbering", [NumberingLabel, NumberingPart]), ("details", [DetailsPart]), ("barcode", [BarcodeLabel, BarcodePart]),
+            ("genre", [GenreLabel, GenrePart]), ("year", [YearLabel, YearPart]), ("discs", [DiscsPart]), ("area", [AreaLabel, AreaPart, ComposerPart]), ("folder", [FolderPart]), ("retag", [RetagPart]), ("read", [ReadPart]) })
+            foreach (var c in controls) c.IsVisible = _model.Settings.Shows("main." + part);
+        // Liegt gerade eine DVD im Laufwerk, bleibt ihr Reiter bis zum Wechsel.
+        DvdTab.IsVisible = _model.Settings.Shows("main.dvd") || Tabs.SelectedItem == DvdTab;
     }
 
     /// <summary>Holt das geschlossene Hauptfenster zurück, wenn es etwas zu sehen gibt.</summary>
@@ -123,6 +138,38 @@ public partial class MainWindow : Window
         if (e.Key == Avalonia.Input.Key.Enter) await _model.SearchAsync();
     }
 
+    private async void OpenDataPage(object? s, RoutedEventArgs e)
+    {
+        if (_model.DataPage is { } page) await Launcher.LaunchUriAsync(new Uri(page));
+    }
+
+    private ScanWindow? _scan;
+
+    /// <summary>Bleibt neben dem Hauptfenster offen, damit das Handy auch die nächsten CDs scannen kann.</summary>
+    private void Scan(object? s, RoutedEventArgs e)
+    {
+        if (_scan != null) { _scan.Activate(); return; }
+        _scan = new ScanWindow(_model);
+        _scan.Closed += (_, _) => _scan = null;
+        _scan.Show(this);
+    }
+
+    private async void Submit(object? s, RoutedEventArgs e)
+    {
+        if (_model.ToSubmit() is not { } disc) return;
+        await new SubmitWindow(disc.Album, disc.Toc, disc.Barcode, async page =>
+        {
+            if (page.StartsWith("https://", StringComparison.Ordinal)) await Launcher.LaunchUriAsync(new Uri(page));
+            else await Task.Run(() => _model.OpenFile(page));
+        }).ShowDialog(this);
+    }
+
+    private async void SearchBarcode(object? s, Avalonia.Input.KeyEventArgs e)
+    {
+        // Manche Handscanner schicken am Ende einen Tabulator statt Enter.
+        if (e.Key == Avalonia.Input.Key.Enter || e.Key == Avalonia.Input.Key.Tab && e.KeyModifiers == 0 && _model.BarcodeReady) await _model.SearchAsync(true);
+    }
+
     private async void OpenRecord(object? s, RoutedEventArgs e)
     {
         // Meist geht es um das zuletzt gespeicherte Album.
@@ -151,6 +198,15 @@ public partial class MainWindow : Window
         }
         var apart = _model.Settings.CollectionApart;
         _collection = new CollectionWindow(_model, apart ? ShowMain : null);
+        _collection.Settings.Mark(_newVersion);
+        _collection.Settings.Click += async (_, _) =>
+        {
+            if (_collection is not { } from) return;
+            var before = _model.Status;
+            await OpenSettingsAsync(false, from);
+            // Ohne Hauptfenster stünde die Antwort sonst nirgends.
+            if (_model.Status != before) from.Say(_model.Status);
+        };
         // Die Leiste steht immer nur in einem Fenster: in der Sammlung, solange sie zu sehen ist.
         _collection.Closed += (_, _) =>
         {
@@ -197,14 +253,24 @@ public partial class MainWindow : Window
 
     private async void OpenSettings(object? s, RoutedEventArgs e) => await OpenSettingsAsync(false);
 
-    private async Task OpenSettingsAsync(bool updates)
+    private SettingsWindow? _settings;
+
+    /// <param name="from">Das Fenster, aus dem der Klick kam. Das Hauptfenster kann gerade geschlossen sein.</param>
+    private async Task OpenSettingsAsync(bool updates, Window? from = null)
     {
-        var window = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea);
-        var changed = await window.ShowDialog<Settings?>(this);
+        // Zwei offene Fassungen würden sich gegenseitig überschreiben.
+        if (_settings != null) { _settings.Activate(); return; }
+        var owner = from ?? this;
+        var window = _settings = new SettingsWindow(_model.Settings.Clone(), updates, _model.UsesArea, _newVersion);
+        Settings? changed;
+        try { changed = await window.ShowDialog<Settings?>(owner); }
+        finally { _settings = null; }
+        if (_ending) return;
         var databaseFolder = _model.DatabaseFolder;
         var renumber = changed != null && changed.DiscFolders != _model.Settings.DiscFolders;
         if (changed != null) _model.Apply(changed);
-        if (renumber) await RenumberAsync(_model, this, true);
+        ShowNewVersion(_model.Settings.CheckForUpdates ? window.Release : null, false);
+        if (renumber) await RenumberAsync(_model, owner, true);
         var moving = !Folders.Same(databaseFolder, _model.DatabaseFolder);
         var newLanguage = changed != null && Texts.Find(changed.Language) != Texts.Language;
         if (!window.Restart && !newLanguage && !moving) return;
@@ -245,15 +311,38 @@ public partial class MainWindow : Window
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { ErrorLog.Write(e); }
             await Task.WhenAll(AppUpdate.CleanUpAsync(exe), ExeName.CleanUpAsync(exe));
         });
+        await LookForVersionAsync();
+        // Manche lassen das Programm tagelang offen.
+        var again = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromHours(6) };
+        again.Tick += async (_, _) => await LookForVersionAsync();
+        again.Start();
+        Closed += (_, _) => again.Stop();
+    }
+
+    private async Task LookForVersionAsync()
+    {
         if (!_model.Settings.CheckForUpdates) return;
         try
         {
             using var http = OnlineData.CreateClient();
-            if (await new AppUpdate(http).FindNewerAsync(OnlineData.Version) is not { } release) return;
-            (UpdateText.Text, UpdateNote.IsVisible) = (T($"Version {release.Version} ist da."), true);
+            ShowNewVersion(await new AppUpdate(http).FindNewerAsync(OnlineData.Version), true);
         }
         // Ohne Internet nicht stören. Unter Einstellungen, Updates, steht der Grund.
         catch (IOException) { }
+    }
+
+    private AppUpdate.Release? _newVersion;
+
+    /// <summary>Das Zahnrad bleibt farbig, solange eine neue Version bereitsteht. Die Zeile oben kommt je Version nur einmal.</summary>
+    /// <param name="tell">Auch die Zeile oben zeigen.</param>
+    public void ShowNewVersion(AppUpdate.Release? release, bool tell)
+    {
+        var text = release == null ? "" : T($"Version {release.Version} ist da.");
+        if (release == null) UpdateNote.IsVisible = false;
+        else if (tell && release.Version != _newVersion?.Version) (UpdateText.Text, UpdateNote.IsVisible) = (text, true);
+        _newVersion = release;
+        SettingsButton.Mark(release);
+        _collection?.Settings.Mark(release);
     }
 
     /// <summary>Der Zugangsschlüssel stammt aus der Zeit, als das Projekt privat war, die Grafikdatei aus 0.15.3.</summary>

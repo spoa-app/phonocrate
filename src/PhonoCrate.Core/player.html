@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>PhonoCrate</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--back:#fff;--soft:#f0f0f0;--text:#111;--quiet:#555;--blue:#0057b8;--on:#fff;--line:#767676}
+@media (prefers-color-scheme:dark){:root{--back:#161616;--soft:#262626;--text:#f2f2f2;--quiet:#b8b8b8;--blue:#6db3ff;--on:#00254d;--line:#909090}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--back);color:var(--text);font:1rem/1.4 system-ui,-apple-system,sans-serif}
+main{padding:.75rem;padding-bottom:12rem;max-width:72rem;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;text-align:start;cursor:pointer}
+:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}
+.find{display:flex;flex-wrap:wrap;gap:.5rem;position:sticky;top:0;z-index:2;background:var(--back);padding:.5rem 0}
+.find input{flex:1 1 14rem;min-width:0}
+.find input,.find select{padding:.65rem .75rem;border:1px solid var(--line);border-radius:.5rem;background:var(--back);font-size:1rem}
+.blue{background:var(--blue);color:var(--on);border-radius:.5rem;padding:.65rem 1rem;font-weight:600;text-align:center}
+h1,h2{font-size:1.15rem;margin:1rem 0 .5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.9rem;list-style:none;margin:0;padding:0}
+.grid button{display:block;width:100%}
+.pic{display:block;width:100%;aspect-ratio:1;border-radius:.4rem;background:var(--soft);object-fit:cover}
+.a,.b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a{font-weight:600;margin-top:.35rem}
+.b{color:var(--quiet);font-size:.9rem}
+.songs{list-style:none;margin:0;padding:0}
+.songs button{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.5rem;align-items:center;width:100%;min-height:3rem;padding:.35rem .5rem;border-radius:.4rem}
+.songs li:nth-child(odd) button{background:var(--soft)}
+.songs.mixed button{grid-template-columns:1fr auto}
+.songs [aria-current]{box-shadow:inset 0 0 0 2px var(--blue)}
+.songs .a{margin:0;font-weight:400}
+.songs [aria-current] .a{font-weight:700}
+.n{color:var(--quiet);text-align:end}
+.head{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin:.75rem 0}
+.head .pic{width:min(14rem,45vw)}
+.head h1{margin:0;font-size:1.35rem;overflow-wrap:anywhere}
+.head p{margin:.25rem 0}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.row .line,.back{border:1px solid var(--line);border-radius:.5rem;padding:.6rem 1rem}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--back);border-top:1px solid var(--line);padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom))}
+footer>div{max-width:72rem;margin:0 auto}
+.now{display:flex;gap:.75rem;align-items:center}
+.now .pic{width:3rem;flex:none}
+.now .t{flex:1;min-width:0}
+.now .a{margin:0}
+.keys{display:flex;gap:.25rem;flex:none}
+.keys button{width:3rem;height:3rem;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.keys svg{width:1.5rem;height:1.5rem;fill:currentColor}
+.keys .blue{padding:0}
+.time{display:flex;gap:.5rem;align-items:center;font-size:.85rem;color:var(--quiet);font-variant-numeric:tabular-nums;direction:ltr}
+.time input{flex:1;accent-color:var(--blue);height:2rem;min-width:0}
+#say{min-height:1.4rem;margin:.25rem 0}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+<div class="find"><input id="find" type="search" autocomplete="off" spellcheck="false"><select id="area"></select><button id="mix" class="blue"></button></div>
+<p id="say" role="status"></p>
+<div id="list"></div><div id="more"></div>
+<section id="album" hidden></section>
+</main>
+<footer id="bar" hidden><div>
+<div class="now"><img id="pic" class="pic" alt=""><div class="t"><span class="a" id="what"></span><span class="b" id="who"></span></div>
+<div class="keys"><button id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button><button id="play" class="blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="sign" d="M7 4l13 8-13 8z"/></svg></button><button id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h3v16h-3zM4 4l11 8L4 20z"/></svg></button></div></div>
+<div class="time"><span id="at">0:00</span><input id="seek" type="range" min="0" max="1" step="1" value="0"><span id="all">0:00</span></div>
+</div></footer>
+<audio id="audio" preload="auto"></audio>
+<script>
+'use strict';
+const T = "{{texte}}", $ = id => document.getElementById(id), audio = $('audio');
+let albums = [], shown = [], drawn = 0, queue = [], at = -1, asMp3 = false, tries = 0, seeking = false, scroll = 0;
+const plays = ['flac', 'm4a', 'm4b', 'ogg'].filter(e => audio.canPlayType({ flac: 'audio/flac', m4a: 'audio/mp4; codecs="mp4a.40.2"', m4b: 'audio/mp4; codecs="mp4a.40.2"', ogg: 'audio/ogg; codecs="vorbis"' }[e])).join(',');
+const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const clock = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function name(b, text) { b.setAttribute('aria-label', text); b.title = text; }
+function cover(a, big) {
+  const i = el('img', 'pic'); i.alt = '';
+  const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  i.onerror = () => { i.onerror = null; i.src = blank; };
+  i.src = a.mitBild ? '/bild/' + a.bild + (big ? '?g=1' : '') : blank;
+  return i;
+}
+for (const [id, key] of [['prev', 'voriges'], ['next', 'naechstes'], ['seek', 'stelle'], ['area', 'bereich']]) name($(id), T[key]);
+name($('find'), T.suchen); $('find').placeholder = T.suchen; $('mix').textContent = T.zufall;
+
+async function load() {
+  $('say').textContent = T.laedt;
+  try {
+    const r = await fetch('/liste');
+    if (r.status === 403) { location.reload(); return; }
+    const d = await r.json();
+    if (!d.fertig) { setTimeout(load, 3000); return; }
+    albums = d.alben;
+    for (const a of albums) { a.such = fold([a.wer, a.name, a.jahr, a.genre].join(' ')); for (const s of a.lieder) { s.album = a; s.such = fold(s.name + ' ' + (s.wer || a.wer)); } }
+    const area = $('area');
+    area.replaceChildren(new Option(T.alle, ''), ...d.bereiche.map(b => new Option(b, b)));
+    area.hidden = d.bereiche.length < 2;
+    filter(); route();
+  } catch (e) { $('say').textContent = T.weg; setTimeout(load, 10000); }
+}
+
+function songList(songs, mixed) {
+  const ul = el('ul', mixed ? 'songs mixed' : 'songs');
+  songs.forEach((s, n) => {
+    const li = el('li'), b = el('button'), t = el('span', 't');
+    t.style.minWidth = 0;
+    t.append(el('span', 'a', s.name));
+    const by = mixed ? (s.wer || s.album.wer) + ' – ' + s.album.name : s.wer;
+    if (by) t.append(el('span', 'b', by));
+    if (!mixed) b.append(el('span', 'n', s.zeigt));
+    b.append(t, el('span', 'n', s.dauer ? clock(s.dauer) : ''));
+    b.dataset.song = s.cd + '/' + s.nr;
+    b.onclick = () => { queue = songs.slice(); start(n); };
+    li.append(b); ul.append(li);
+  });
+  return ul;
+}
+
+function filter() {
+  const words = fold($('find').value).split(/\s+/).filter(Boolean), area = $('area').value, list = $('list');
+  const here = albums.filter(a => !area || a.bereich === area);
+  shown = words.length ? here.filter(a => words.every(w => a.such.includes(w))) : here;
+  const songs = words.length ? here.flatMap(a => a.lieder).filter(s => words.every(w => s.such.includes(w) || s.album.such.includes(w)) && words.some(w => s.such.includes(w)) && !shown.includes(s.album)).slice(0, 60) : [];
+  list.replaceChildren();
+  drawn = 0;
+  $('say').textContent = shown.length || songs.length ? '' : T.nichts;
+  if (shown.length) { if (songs.length) list.append(el('h2', '', T.alben)); list.append(el('ul', 'grid')); }
+  draw();
+  if (songs.length) list.append(el('h2', '', T.titel), songList(songs, true));
+  mark();
+}
+
+function draw() {
+  const grid = document.querySelector('#list .grid');
+  if (!grid) return;
+  for (const a of shown.slice(drawn, drawn + 60)) {
+    const li = el('li'), b = el('button');
+    b.append(cover(a), el('span', 'a', a.name), el('span', 'b', a.wer + (a.jahr ? ' (' + a.jahr + ')' : '')));
+    b.onclick = () => { location.hash = a.id; };
+    li.append(b); grid.append(li);
+  }
+  drawn += 60;
+}
+new IntersectionObserver(e => { if (e.some(x => x.isIntersecting) && drawn < shown.length && $('album').hidden) { draw(); } }, { rootMargin: '800px' }).observe($('more'));
+addEventListener('scroll', () => { if ($('album').hidden && drawn < shown.length && innerHeight + scrollY > document.documentElement.scrollHeight - 1200) draw(); }, { passive: true });
+
+function route() {
+  const a = albums.find(x => x.id === location.hash.slice(1)), box = $('album');
+  if (a && box.hidden) scroll = scrollY;
+  const was = !box.hidden;
+  $('list').hidden = $('more').hidden = !!a;
+  document.querySelector('.find').hidden = !!a;
+  box.hidden = !a;
+  box.replaceChildren();
+  if (!a) { if (was) scrollTo(0, scroll); return; }
+  const back = el('button', 'back', T.zurueck), head = el('div', 'head'), info = el('div'), row = el('div', 'row'), h = el('h1', '', a.name);
+  back.onclick = () => { if (history.length > 1) history.back(); else location.hash = ''; };
+  const play = el('button', 'blue', T.spielen), mix = el('button', 'line', T.zufall);
+  play.onclick = () => { queue = a.lieder.slice(); start(0); };
+  mix.onclick = () => { queue = shuffle(a.lieder); start(0); };
+  row.append(play, mix);
+  h.tabIndex = -1;
+  info.append(h, el('p', '', a.wer), el('p', 'b', [a.jahr, a.genre].filter(Boolean).join(', ')), row);
+  head.append(cover(a, true), info);
+  box.append(back, head, songList(a.lieder, false));
+  scrollTo(0, 0);
+  h.focus({ preventScroll: true });
+  mark();
+}
+addEventListener('hashchange', route);
+
+function shuffle(list) { const l = list.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }
+
+function start(n) { tries = 0; play(n, false); }
+function play(n, mp3) {
+  const s = queue[n];
+  if (!s) return;
+  at = n; asMp3 = mp3;
+  audio.src = '/lied/' + s.cd + '/' + s.nr + '?k=' + (mp3 ? '' : plays);
+  const going = audio.play();
+  if (going) going.catch(() => { });
+  $('bar').hidden = false;
+  $('what').textContent = s.name;
+  $('who').textContent = (s.wer || s.album.wer) + ' – ' + s.album.name;
+  const pic = cover(s.album); pic.id = 'pic'; $('pic').replaceWith(pic);
+  $('seek').max = s.dauer || 1; $('seek').value = 0; $('at').textContent = '0:00'; $('all').textContent = clock(s.dauer);
+  $('say').textContent = '';
+  document.title = s.name + ' – PhonoCrate';
+  if ('mediaSession' in navigator && window.MediaMetadata)
+    navigator.mediaSession.metadata = new MediaMetadata({ title: s.name, artist: s.wer || s.album.wer, album: s.album.name, artwork: s.album.mitBild ? [{ src: '/bild/' + s.album.bild + '?g=1', sizes: '800x800', type: 'image/jpeg' }] : [] });
+  mark();
+}
+function mark() {
+  const s = queue[at], id = s && s.cd + '/' + s.nr;
+  for (const b of document.querySelectorAll('[data-song]')) if (b.dataset.song === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+}
+function next() { if (at + 1 < queue.length) play(at + 1, false); }
+function previous() { if (audio.currentTime > 4 || at < 1) audio.currentTime = 0; else start(at - 1); }
+function toggle() { if (audio.paused) { const p = audio.play(); if (p) p.catch(() => { }); } else audio.pause(); }
+
+// Manche Dateien kann der Browser trotz passender Endung nicht spielen, dann kommt dasselbe Stück als MP3. Nach drei Fehlern hintereinander ist Schluss.
+audio.onerror = () => {
+  if (!audio.getAttribute('src')) return;
+  if (!asMp3) { play(at, true); return; }
+  $('say').textContent = T.geht;
+  if (++tries < 3) next();
+};
+audio.onplaying = () => { tries = 0; };
+audio.onended = next;
+audio.onplay = audio.onpause = () => { name($('play'), audio.paused ? T.spielen : T.pause); $('sign').setAttribute('d', audio.paused ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'); };
+audio.ondurationchange = () => { if (isFinite(audio.duration) && audio.duration > 0) { $('seek').max = Math.round(audio.duration); $('all').textContent = clock(audio.duration); } };
+audio.ontimeupdate = () => { if (!seeking) { $('seek').value = audio.currentTime; $('at').textContent = clock(audio.currentTime); $('seek').setAttribute('aria-valuetext', clock(audio.currentTime)); } };
+$('seek').oninput = () => { seeking = true; $('at').textContent = clock($('seek').value); };
+$('seek').onchange = () => { audio.currentTime = +$('seek').value; seeking = false; };
+name($('play'), T.spielen);
+$('play').onclick = toggle; $('next').onclick = () => { tries = 0; next(); }; $('prev').onclick = previous;
+$('mix').onclick = () => { const all = shown.flatMap(a => a.lieder); if (all.length) { queue = shuffle(all); start(0); } };
+let typing; $('find').oninput = () => { clearTimeout(typing); typing = setTimeout(filter, 200); }; $('area').onchange = filter;
+if ('mediaSession' in navigator) for (const [what, f] of [['play', toggle], ['pause', toggle], ['nexttrack', next], ['previoustrack', previous], ['seekto', d => { audio.currentTime = d.seekTime; }]]) try { navigator.mediaSession.setActionHandler(what, f); } catch (e) { }
+load();
+</script></body></html>

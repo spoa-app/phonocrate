@@ -49,9 +49,22 @@ public sealed class Settings
     public bool DiscFolders { get; set; }
     /// <summary>Zeigt Auto-DJ und Decks. Der normale Player bleibt immer.</summary>
     public bool DjMode { get; set; } = true;
+    /// <summary>Was auf den Fenstern nicht erscheinen soll, als Kennungen. Unbekannte schaden nicht.</summary>
+    public List<string> Hidden { get; set; } = [];
+    public bool Shows(string part) => !Hidden.Contains(part);
+    /// <summary>Eingeklappte Teile der Sammlung: people, albums, cover, tracks.</summary>
+    public List<string> Folded { get; set; } = [];
     /// <summary>Die Sammlung ist ein eigenes Fenster und hängt nicht am Hauptfenster.</summary>
     public bool CollectionApart { get; set; } = true;
     public bool CollectionAtStart { get; set; }
+    /// <summary>Strichcode scannen: zuletzt mit dem Handy statt der Webcam.</summary>
+    public bool ScanByPhone { get; set; }
+    public string Camera { get; set; } = "";
+    /// <summary>Die Sammlung lässt sich im eigenen Netz im Browser hören.</summary>
+    public bool WebPlayer { get; set; }
+    /// <summary>Bei mehreren Netzen die gewählte Adresse dieses PCs.</summary>
+    public string WebAddress { get; set; } = "";
+    public List<WebDevice> WebDevices { get; set; } = [];
     /// <summary>Die Bereiche neben der Musik in ihrer Reihenfolge, auf Wunsch mit eigenen Ordnern und Namen.</summary>
     public List<AreaSettings> AreaList { get; set; } = [];
     /// <summary>Bis 0.27.0 standen hier die Ordner der Bereiche.</summary>
@@ -73,6 +86,13 @@ public sealed class Settings
     public bool UseGnuDb { get; set; } = true;
     public string GnuDbServer { get; set; } = "https://gnudb.gnudb.org";
     public string ContactEmail { get; set; } = "";
+    /// <summary>Wirkt nur zusammen mit einem Schlüssel.</summary>
+    public bool UseDiscogs { get; set; } = true;
+    /// <summary>Der Zugangsschlüssel für Discogs, unter Windows nur mit dem eigenen Benutzerkonto lesbar.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DiscogsSecret { get; set; }
+    [JsonIgnore]
+    public string DiscogsToken { get => Secret.Open(DiscogsSecret); set => DiscogsSecret = Secret.Close(value.Trim()); }
     public int Id3Version { get; set; } = 3;
 
     // Cover

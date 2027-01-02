@@ -36,7 +36,8 @@ public static class Tagger
         tag.AlbumArtists = [album.Artist];
         tag.Album = album.Title;
         tag.Year = album.Year.Length >= 4 && uint.TryParse(album.Year[..4], out var year) ? year : 0;
-        tag.Genres = album.Genre != "" ? [album.Genre] : [];
+        // In MP3 versteht längst nicht jedes Gerät mehrere Einträge, dort steht alles in einem.
+        tag.Genres = album.Genre == "" ? [] : extension == ".mp3" ? [album.Genre] : [.. Areas.Genres(album.Genre)];
         if (album.Composer is { Length: > 0 } composer && (newComposer || tag.Composers.Length == 0)) tag.Composers = [composer];
         WriteArea(file, album.OwnArea);
         tag.Track = (uint)track.ShownNumber;
@@ -54,7 +55,7 @@ public static class Tagger
 
     private const string Vendor = "com.apple.iTunes";
 
-    private static void WriteArea(TagLib.File file, Area? area)
+    internal static void WriteArea(TagLib.File file, Area? area)
     {
         if (area == null && ReadArea(file) == null) return;
         var value = area?.Id;

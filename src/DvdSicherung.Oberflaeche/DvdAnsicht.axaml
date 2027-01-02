@@ -28,7 +28,7 @@
           </Border>
           <Border Classes="karte" IsVisible="{Binding FfmpegFehlt}">
             <StackPanel Spacing="10">
-              <TextBlock TextWrapping="Wrap" Text="{l:T 'Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.'}" />
+              <SelectableTextBlock KeyboardNavigation.IsTabStop="False" TextWrapping="Wrap" Text="{l:T 'Für Filmdateien fehlt noch das kostenlose Programm ffmpeg. Daten-DVDs lassen sich schon sichern.'}" />
               <WrapPanel ItemSpacing="8" LineSpacing="8">
                 <Button Content="{Binding InstallText}" Click="BeiInstallieren" IsEnabled="{Binding KannInstallieren}" />
                 <Button Content="{l:T 'ffmpeg.exe auswählen …'}" Click="BeiFfmpegWaehlen" />
@@ -39,7 +39,7 @@
           <Border Classes="karte">
             <StackPanel Spacing="14">
               <StackPanel Spacing="4">
-                <TextBlock AutomationProperties.LiveSetting="Polite" Text="{Binding Ueberschrift}" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <SelectableTextBlock KeyboardNavigation.IsTabStop="False" AutomationProperties.LiveSetting="Polite" Text="{Binding Ueberschrift}" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap" />
                 <SelectableTextBlock Classes="leise" Text="{Binding Untertitel}" TextWrapping="Wrap" />
               </StackPanel>
               <ItemsControl ItemsSource="{Binding Titel}" IsVisible="{Binding HatTitel}">
@@ -57,8 +57,8 @@
               </ItemsControl>
               <StackPanel Spacing="6" IsVisible="{Binding Laeuft}">
                 <DockPanel>
-                  <TextBlock DockPanel.Dock="Right" Classes="leise" Text="{Binding Restzeit}" />
-                  <TextBlock><Run Text="{Binding Schritt}" /><Run Text="{Binding Prozent, StringFormat='  {0:0} %'}" /></TextBlock>
+                  <SelectableTextBlock KeyboardNavigation.IsTabStop="False" DockPanel.Dock="Right" Classes="leise" Text="{Binding Restzeit}" />
+                  <SelectableTextBlock KeyboardNavigation.IsTabStop="False"><Run Text="{Binding Schritt}" /><Run Text="{Binding Prozent, StringFormat='  {0:0} %'}" /></SelectableTextBlock>
                 </DockPanel>
                 <ProgressBar AutomationProperties.Name="{l:T 'Fortschritt'}" Value="{Binding Prozent}" Height="8" />
               </StackPanel>
@@ -80,10 +80,10 @@
                   <DockPanel>
                     <Button DockPanel.Dock="Right" Content="{l:T 'Ordner öffnen'}" Click="BeiErgebnisOrdner" IsVisible="{Binding HatOrdner}" VerticalAlignment="Top" />
                     <StackPanel Spacing="4" Margin="0,0,12,0">
-                      <TextBlock TextWrapping="Wrap"><Run Text="{Binding Name}" FontWeight="SemiBold" /><Run Text="{Binding Zustand, StringFormat='   {0}'}" /><Run Text="{Binding Zeit, StringFormat='   {0}'}" /></TextBlock>
+                      <SelectableTextBlock KeyboardNavigation.IsTabStop="False" TextWrapping="Wrap"><Run Text="{Binding Name}" FontWeight="SemiBold" /><Run Text="{Binding Zustand, StringFormat='   {0}'}" /><Run Text="{Binding Zeit, StringFormat='   {0}'}" /></SelectableTextBlock>
                       <SelectableTextBlock Classes="leise" Text="{Binding Meldung}" TextWrapping="Wrap" IsVisible="{Binding !Gut}" />
                       <ItemsControl ItemsSource="{Binding Hinweise}">
-                        <ItemsControl.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Classes="leise" Text="{Binding}" TextWrapping="Wrap" /></DataTemplate></ItemsControl.ItemTemplate>
+                        <ItemsControl.ItemTemplate><DataTemplate x:DataType="x:String"><SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="leise" Text="{Binding}" TextWrapping="Wrap" /></DataTemplate></ItemsControl.ItemTemplate>
                       </ItemsControl>
                     </StackPanel>
                   </DockPanel>
@@ -120,7 +120,7 @@
             <StackPanel Classes="feld"><TextBlock Text="{l:T 'Ordner je DVD'}" /><TextBox Text="{Binding Ordnermuster}" /></StackPanel>
             <StackPanel Classes="feld"><TextBlock Text="{l:T 'Name von ISO und Dateiordner'}" /><TextBox Text="{Binding Dateimuster}" /></StackPanel>
             <StackPanel Classes="feld"><TextBlock Text="{l:T 'Name der Filmdateien'}" /><TextBox Text="{Binding Titelmuster}" /></StackPanel>
-            <TextBlock Classes="leise" TextWrapping="Wrap" Text="{l:T 'Platzhalter: {label} Name der Disc, {art}, {datum}, {zeit}, bei Filmen auch {titel} und {dauer}. Mit \\ legst du Unterordner an.'}" />
+            <SelectableTextBlock KeyboardNavigation.IsTabStop="False" Classes="leise" TextWrapping="Wrap" Text="{l:T 'Platzhalter: {label} Name der Disc, {art}, {datum}, {zeit}, bei Filmen auch {titel} und {dauer}. Mit \\ legst du Unterordner an.'}" />
             <StackPanel Classes="feld"><TextBlock Text="{l:T 'So sieht es aus'}" /><SelectableTextBlock Text="{Binding Vorschau}" TextWrapping="Wrap" FontFamily="Consolas, DejaVu Sans Mono, monospace" /></StackPanel>
             <StackPanel Classes="feld"><TextBlock Text="{l:T 'Wenn der Ordner schon existiert'}" /><ComboBox ItemsSource="{x:Static l:EinstellungenModell.VorhandenWahl}" SelectedValue="{Binding VorhandenWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>
             <StackPanel Classes="feld"><TextBlock Text="{l:T 'Wenn die DVD schon gesichert ist'}" /><ComboBox ItemsSource="{x:Static l:EinstellungenModell.GesichertWahl}" SelectedValue="{Binding GesichertWert}" SelectedValueBinding="{Binding Wert, DataType=l:Wahl}" DisplayMemberBinding="{Binding Text, DataType=l:Wahl}" /></StackPanel>

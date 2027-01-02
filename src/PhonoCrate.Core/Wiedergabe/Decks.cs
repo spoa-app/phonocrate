@@ -35,6 +35,7 @@ public sealed class Decks : IDisposable
         public int Volume = 100;
         public float Gain;
         public string Problem = "";
+        public Meter Meter = null!;
         // Für die Anzeige: Stelle am Ende des letzten berechneten Abschnitts, und ab wo sie zu hören war.
         public double Rendered, From;
         public long At;
@@ -59,6 +60,7 @@ public sealed class Decks : IDisposable
     public Decks(Func<PlayItem, CancellationToken, ISound> open, ISoundOutput output, LoudnessStore? store = null)
     {
         (_open, _output, _store) = (open, output, store);
+        foreach (var d in _decks) d.Meter = new(() => output.Delay);
         _quiet = new(_ => Rest(), null, 250, 250);
     }
 
@@ -66,6 +68,11 @@ public sealed class Decks : IDisposable
 
     /// <summary>Gesamtlautstärke, 0 bis 100.</summary>
     public int Volume { get; set { field = Math.Clamp(value, 0, 100); _volume = field * field / 10000f; } } = 100;
+    /// <summary>Klang für beide Decks zusammen. Welcher Bereich gilt, ist bei zwei Stücken nicht eindeutig, deshalb zählen nur die Regler.</summary>
+    public EqualizerSettings Tone { set => _equalizer.Set(value.Curve(null)); }
+    private readonly Equalizer _equalizer = new();
+    /// <summary>Hört einem Deck zu, vor dem Überblendregler.</summary>
+    public Meter MeterOf(int side) => _decks[side].Meter;
     /// <summary>Überblendregler: 0 ist ganz links, 1 ganz rechts.</summary>
     public double Cross { get { lock (_gate) return _cross; } set { lock (_gate) (_cross, _glide) = (Math.Clamp(value, 0, 1), 0); } }
     /// <summary>Der Regler wandert gerade von selbst.</summary>
@@ -312,6 +319,7 @@ public sealed class Decks : IDisposable
             if (!d.Playing && d.Gain == 0) continue;
             part.Clear();
             voice.Mix(part);
+            d.Meter.Write(part, d.Volume * d.Volume / 10000f);
             for (var i = 0; i < frames; i++)
             {
                 var gain = d.Gain + (goal - d.Gain) * (i + 1) / frames;
@@ -321,6 +329,7 @@ public sealed class Decks : IDisposable
             d.Gain = goal;
             if (voice.Ended) d.Playing = false;
         }
+        _equalizer.Apply(block);
         for (var i = 0; i < frames; i++)
         {
             var peak = Math.Max(Math.Abs(block[2 * i]), Math.Abs(block[2 * i + 1]));

@@ -17,12 +17,14 @@ public partial class SettingsWindow : Window
     public SettingsWindow() : this(new Settings()) { }
 
     /// <param name="usesArea">Sagt, ob Alben zu einem Bereich gehören.</param>
-    public SettingsWindow(Settings settings, bool updates = false, Func<Area, bool>? usesArea = null)
+    /// <param name="known">Die neue Version, falls das Programm schon eine gefunden hat.</param>
+    public SettingsWindow(Settings settings, bool updates = false, Func<Area, bool>? usesArea = null, AppUpdate.Release? known = null)
     {
         _usesArea = usesArea ?? (_ => false);
         _settings = settings;
         DataContext = settings;
         InitializeComponent();
+        AddParts();
         Zugang.Beschrifte(this);
         Help.AddButtons(this);
         Look.Size(this, Width, Height);
@@ -32,8 +34,7 @@ public partial class SettingsWindow : Window
         VersionText.Text = $"PhonoCrate {OnlineData.Version}";
         PathText.Text = T($"Einstellungen: {Program.SettingsPath}\nFehlerprotokoll: {ErrorLog.FilePath}");
         using (var changes = new StreamReader(typeof(SettingsWindow).Assembly.GetManifestResourceStream("CHANGELOG.md")!))
-            ChangesText.Text = string.Join('\n', changes.ReadToEnd().ReplaceLineEndings("\n").Split('\n').Skip(2)
-                .Select(l => l.StartsWith("## ") ? l[3..] : l.StartsWith("- ") ? "•  " + l[2..].Replace("`", "") : l)).Trim();
+            Notes.Show(ChangesText, string.Join('\n', changes.ReadToEnd().ReplaceLineEndings("\n").Split('\n').Skip(2)));
         LanguageBox.ItemsSource = Texts.Languages.Select(l => l.Name).Prepend(T("Wie Windows")).ToList();
         Bitrate.ItemsSource = Encoder.Bitrates;
         PlaceholderText.Text = string.Join('\n', NameTemplate.Placeholders.Select(p => $"{{{p.Name}}}  {p.Meaning}"));
@@ -47,6 +48,7 @@ public partial class SettingsWindow : Window
         AutostartBox.IsChecked = Autostart.Enabled;
         Closed += (_, _) => _closed.Cancel();
         _ = ShowFfmpegAsync();
+        if (known != null) Mark(known);
         if (updates) UpdatesTab.IsSelected = true;
         if (StorePackage.Active)
         {
@@ -58,9 +60,46 @@ public partial class SettingsWindow : Window
         else AppState.Text = T($"Du hast Version {OnlineData.Version}. {""}").TrimEnd();
     }
 
+    private readonly List<(string Id, CheckBox Box)> _parts = [];
+
+    /// <summary>Ein Häkchen je Teil der Fenster, in Spalten.</summary>
+    private void AddParts()
+    {
+        foreach (var (title, parts) in ViewParts.Groups)
+        {
+            var boxes = new WrapPanel { ItemWidth = 270 };
+            foreach (var (id, name) in parts)
+            {
+                var box = new CheckBox { Content = new TextBlock { Text = name, TextWrapping = Avalonia.Media.TextWrapping.Wrap }, IsChecked = _settings.Shows(id), Margin = new(0, 0, 12, 0) };
+                Zugang.Benenne(box, $"{title}: {name}");
+                box.IsCheckedChanged += (_, _) => { _settings.Hidden.Remove(id); if (box.IsChecked != true) _settings.Hidden.Add(id); };
+                _parts.Add((id, box));
+                boxes.Children.Add(box);
+            }
+            ViewList.Children.Add(new TextBlock { Text = title, Classes = { "section" } });
+            ViewList.Children.Add(boxes);
+        }
+    }
+
+    private void ShowAllParts(object? s, RoutedEventArgs e) => SetParts(true);
+    private void ShowFewParts(object? s, RoutedEventArgs e) => SetParts(false);
+    private void SetParts(bool on) { foreach (var (_, box) in _parts) box.IsChecked = on; DjBox.IsChecked = on; }
+
     /// <summary>Nach dem Schließen soll das Programm neu starten.</summary>
     public bool Restart { get; private set; }
     private AppUpdate.Release? _release;
+    /// <summary>Die neue Version, die beim letzten Nachsehen bereitstand.</summary>
+    public AppUpdate.Release? Release => _release;
+
+    /// <summary>Hinterlegt den Reiter „Updates“ farbig, solange eine neue Version bereitsteht. Der Name sagt es auch ohne Farbe.</summary>
+    private void Mark(AppUpdate.Release? release)
+    {
+        _release = release;
+        var text = release == null ? T("Updates") : T($"Version {release.Version} ist da.");
+        UpdatesMark.Classes.Set("new", release != null);
+        Zugang.Benenne(UpdatesTab, release == null ? text : $"{T("Updates")}. {text}");
+        ToolTip.SetTip(UpdatesTab, release == null ? null : text);
+    }
 
     private async Task CheckAppAsync()
     {
@@ -69,11 +108,12 @@ public partial class SettingsWindow : Window
         try
         {
             using var http = OnlineData.CreateClient();
-            _release = await new AppUpdate(http).FindNewerAsync(OnlineData.Version, _closed.Token);
+            Mark(await new AppUpdate(http).FindNewerAsync(OnlineData.Version, _closed.Token));
             AppState.Text = _release == null ? T($"Du hast Version {OnlineData.Version}. Das ist die neueste.") : T($"Du hast Version {OnlineData.Version}. Version {_release.Version} ist da:");
             if (_release != null)
             {
-                (AppNotes.Text, AppNotes.IsVisible) = (string.Join('\n', _release.Notes.ReplaceLineEndings("\n").Split('\n').Select(l => l.StartsWith("- ") ? "•  " + l[2..] : l)), true);
+                Notes.Show(AppNotes, _release.Notes);
+                AppNotes.IsVisible = true;
                 (AppInstall.Content, AppInstall.IsVisible) = (T($"Auf Version {_release.Version} aktualisieren"), true);
             }
         }
@@ -114,6 +154,7 @@ public partial class SettingsWindow : Window
     /// <summary>Bei der Fassung aus dem Store verwaltet Windows den Autostart.</summary>
     private async void OpenAutostart(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri("ms-settings:startupapps"));
     private async void OpenManual(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ManualUrl));
+    private async void OpenDiscogs(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(OnlineData.DiscogsTokenPage));
     private async void OpenProject(object? s, RoutedEventArgs e) => await Launcher.LaunchUriAsync(new Uri(AppUpdate.ProjectUrl));
 
     /// <summary>Öffnet den Ordner für eigene Sprachdateien. Die Vorlage darin ist immer die der laufenden Version.</summary>
@@ -263,15 +304,23 @@ public partial class SettingsWindow : Window
         var use = new CheckBox { Content = T("Bereich verwenden"), IsChecked = !area.Hidden };
         use.IsCheckedChanged += (_, _) => { area.Hidden = use.IsChecked != true; fields.IsEnabled = !area.Hidden; line.Changed(); ShowPreview(); };
         var places = new StackPanel { Spacing = 8, IsEnabled = area.Separate };
-        TextBox? folder = null;
+        TextBox? folder = null, genreBox = null;
         Field(fields, T("Name des Bereichs"), area.Name, area.IsBuiltIn ? Areas.BuiltInName(area.Area) : area.Id, v =>
         {
             area.Name = v;
             line.Changed();
             if (folder != null) folder.PlaceholderText = area.DefaultFolder;
+            if (genreBox != null) genreBox.PlaceholderText = area.DefaultGenre;
         });
         Field(fields, T("Stichwörter"), area.Keywords, "", v => area.Keywords = v);
-        fields.Children.Add(new TextBlock { Classes = { "hint" }, Text = T("Durch Komma getrennt. Kommt eines im Genre oder als Wort im Albumtitel vor, gehört das Album hierher. Was du von Hand festlegst, bleibt.") });
+        fields.Children.Add(new SelectableTextBlock { Classes = { "hint" }, Text = T("Durch Komma getrennt. Kommt eines im Genre oder als Wort im Albumtitel vor, gehört das Album hierher. Was du von Hand festlegst, bleibt.") });
+        var fill = new CheckBox { Content = T("Genre eintragen, wenn du den Bereich auswählst"), IsChecked = area.FillGenre };
+        var genre = new StackPanel { IsEnabled = area.FillGenre };
+        fill.IsCheckedChanged += (_, _) => area.FillGenre = genre.IsEnabled = fill.IsChecked == true;
+        fields.Children.Add(fill);
+        genreBox = Field(genre, T("Genre"), area.Genre, area.DefaultGenre, v => area.Genre = v);
+        fields.Children.Add(genre);
+        fields.Children.Add(new SelectableTextBlock { Classes = { "hint" }, Text = T("Es kommt an die erste Stelle, vorhandene Genres bleiben dahinter. Nichtssagendes wie „misc“ entfällt. Mehrere trennt ein Strichpunkt.") });
         var own = new CheckBox { Content = T("Eigener Ordner"), IsChecked = area.Separate };
         own.IsCheckedChanged += (_, _) => { area.Separate = places.IsEnabled = own.IsChecked == true; ShowPreview(); };
         folder = Field(places, T("Ordner"), area.FolderPattern, area.DefaultFolder, v => area.FolderPattern = v);
@@ -332,6 +381,7 @@ public partial class SettingsWindow : Window
     private void Reset(object? s, RoutedEventArgs e)
     {
         DataContext = _settings = new Settings();
+        foreach (var (id, box) in _parts) box.IsChecked = _settings.Shows(id);
         ShowChoices();
         Problem.Text = T("Standardwerte eingetragen, noch nicht übernommen.");
     }

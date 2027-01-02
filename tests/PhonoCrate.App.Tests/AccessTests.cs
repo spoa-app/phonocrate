@@ -188,9 +188,21 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             await Task.Delay(50);
             foreach (var e in main.GetVisualDescendants().OfType<Expander>()) e.IsExpanded = true;
             await Check("DVD-Einstellungen", main);
+            // Der Verweis auf Discogs steht nur da, wenn die Angaben von dort kommen.
+            tabs[0].SelectedIndex = 0;
+            var credit = main.GetVisualDescendants().OfType<HyperlinkButton>().Single(h => h.Content as string == MainModel.DataCredit);
+            credit.IsVisible = ((Control)credit.Parent!).IsVisible = true;
+            await Check("Hauptfenster mit Herkunft", main);
+            var release = new AppUpdate.Release(new Version(99, 0, 0), "", "", "", 0);
+            main.ShowNewVersion(release, true);
+            await Check("Hauptfenster mit neuer Version", main);
+            main.ShowNewVersion(null, false);
             main.Hide();
 
-            var settings = new SettingsWindow(model.Settings.Clone());
+            // Ohne Abfrage im Netz bleibt der Reiter „Updates“ markiert.
+            var plain = model.Settings.Clone();
+            plain.CheckForUpdates = false;
+            var settings = new SettingsWindow(plain, known: release);
             settings.Show();
             settings.Activate();
             await Task.Delay(50);
@@ -199,7 +211,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             {
                 pages.SelectedIndex = i;
                 ((TabItem)pages.Items[i]!).Focus();
-                await Check($"Einstellungen, {((TabItem)pages.Items[i]!).Header}", settings);
+                await Check($"Einstellungen, {((TabItem)pages.Items[i]!).Header as string ?? "Updates"}", settings);
             }
             settings.Close();
 
@@ -241,6 +253,28 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
             single.GetVisualDescendants().OfType<ComboBox>().First(c => c.ItemCount == 3 && c.Items[2] is string s && s == Texts.T("Einzelne Titel")).SelectedIndex = 2;
             await Check("Sammlung, einzelne Titel", single);
             single.Close();
+            var connected = Camera.List;
+            Camera.List = () => [new("Testkamera", (_, _) => Task.FromResult(() => Task.CompletedTask))];
+            ScanWindow.OwnAddresses = () => [System.Net.IPAddress.Loopback, System.Net.IPAddress.Parse("127.0.0.2")];
+            var scan = new ScanWindow(model);
+            scan.Show();
+            scan.Activate();
+            await Task.Delay(200);
+            await Check("Strichcode, Webcam", scan);
+            scan.GetVisualDescendants().OfType<TabControl>().Single().SelectedIndex = 1;
+            await Task.Delay(300);
+            await Check("Strichcode, Handy", scan);
+            scan.Close();
+            await Open("Bei MusicBrainz eintragen", new SubmitWindow(new() { Artist = "Die Demoband", Title = "Testsignale" }, PhonoCrate.Core.Demo.Toc, "", _ => Task.CompletedTask));
+            await model.Web.SwitchAsync(true);
+            var web = Create(typeof(WebWindow), model);
+            web.Show();
+            web.Activate();
+            await Task.Delay(300);
+            await Check("Im Browser hören", web);
+            web.Close();
+            await model.Web.SwitchAsync(false);
+            (Camera.List, ScanWindow.OwnAddresses) = (connected, PhoneScan.OwnAddresses);
             await Open("Auswahl wird geöffnet", DvdSicherung.Oberflaeche.Auswahl.Hinweis(new()));
             await Open("Alte Musik", Create(typeof(ImportWindow), model));
             var items = model.Collection!.Items.ToList();
@@ -267,6 +301,9 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
                 job.Activate();
                 await Task.Delay(300);
                 await Check(name, job);
+                var more = job.GetVisualDescendants().OfType<Expander>().ToList();
+                foreach (var e in more) e.IsExpanded = true;
+                if (more.Count > 0) await Check($"{name}, aufgeklappt", job);
                 job.Close();
             }
             // Eine zweite Fassung der Demo-CD, damit es etwas zu vergleichen gibt.
@@ -1004,7 +1041,7 @@ public sealed partial class AccessTests : IClassFixture<AccessTests.Stage>
         var window = new SettingsWindow(model.Settings.Clone(), false, model.UsesArea);
         window.Show();
         var pages = window.GetVisualDescendants().OfType<TabControl>().First();
-        pages.SelectedItem = pages.Items.OfType<TabItem>().Single(t => (string)t.Header! == "Bereiche");
+        pages.SelectedItem = pages.Items.OfType<TabItem>().Single(t => t.Header as string == "Bereiche");
         await Task.Delay(100);
         Click(window.FindControl<Button>("AreaNew")!);
         var boxes = window.FindControl<StackPanel>("AreaPanel")!.GetLogicalDescendants().OfType<TextBox>().ToList();

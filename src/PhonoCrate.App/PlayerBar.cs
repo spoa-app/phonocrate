@@ -41,6 +41,7 @@ public sealed class PlayerBar : UserControl
     private readonly Button _decks = Icon(new Button(), DecksShape, T("DJ-Decks"));
     private readonly Slider _volume = new() { Maximum = 100, SmallChange = 5, LargeChange = 10, Width = 90 };
     private readonly Button _queue = Icon(new Button(), QueueShape, T("Warteschlange"));
+    private readonly PathIcon _speaker;
     private readonly DispatcherTimer _timer;
     /// <summary>Die Anzeige ändert Regler und Schalter, ohne dass jemand sie bedient hat.</summary>
     private bool _showing, _dragging, _elsewhere;
@@ -78,8 +79,8 @@ public sealed class PlayerBar : UserControl
         var line = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), ColumnSpacing = 8, FlowDirection = FlowDirection.LeftToRight, Children = { _now, _position, _total } };
         var middle = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { _title, line, _problem } };
         Grid.SetColumn(middle, 1);
-        var speaker = new PathIcon { Data = Geometry.Parse(SpeakerShape), Width = 18, Height = 18, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, VerticalAlignment = VerticalAlignment.Center, FlowDirection = FlowDirection.LeftToRight, Children = { _shuffle, _repeat, _dj, _decks, _queue, speaker, _volume } };
+        _speaker = new PathIcon { Data = Geometry.Parse(SpeakerShape), Width = 18, Height = 18, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, VerticalAlignment = VerticalAlignment.Center, FlowDirection = FlowDirection.LeftToRight, Children = { _shuffle, _repeat, _dj, _decks, _queue, _speaker, _volume } };
         Grid.SetColumn(right, 2);
         var border = new Border
         {
@@ -167,7 +168,10 @@ public sealed class PlayerBar : UserControl
         }
         _shuffle.IsChecked = _player.Shuffle;
         _dj.IsChecked = _player.AutoDj;
-        _dj.IsVisible = _decks.IsVisible = _model.Settings.DjMode;
+        var settings = _model.Settings;
+        _dj.IsVisible = _decks.IsVisible = settings.DjMode;
+        (_shuffle.IsVisible, _repeat.IsVisible, _queue.IsVisible, _volume.IsVisible) = (settings.Shows("player.shuffle"), settings.Shows("player.repeat"), settings.Shows("player.queue"), settings.Shows("player.volume"));
+        _speaker.IsVisible = _volume.IsVisible;
         var repeat = _player.Repeat;
         _repeat.IsChecked = repeat != RepeatMode.Off;
         if (!Equals(_repeat.Tag, repeat)) (_repeat.Tag, ((PathIcon)_repeat.Content!).Data) = (repeat, Geometry.Parse(repeat == RepeatMode.One ? RepeatShape + OneShape : RepeatShape));

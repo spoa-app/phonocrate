@@ -1,5 +1,9 @@
+using PhonoCrate.Core;
+using Avalonia.VisualTree;
 using System.Reflection;
 using System.Text.Json;
+using Avalonia;
+using Avalonia.Headless;
 using Avalonia.Controls;
 using PhonoCrate.App;
 
@@ -44,9 +48,113 @@ public partial class AccessTests
 
         main.Close();
         Assert.False(main.IsVisible);
+        // Die Einstellungen gehen auch von der Sammlung aus auf, aber nur einmal.
+        await Wait(() => ((MainModel)main.DataContext!).Collection != null);
+        main.ShowNewVersion(new AppUpdate.Release(new Version(99, 0, 0), "", "", "", 0), false);
+        Assert.Contains("accent", collection.Settings.Classes);
+        void Press() => collection.Settings.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        Press();
+        Press();
+        var settings = Assert.Single(collection.OwnedWindows.OfType<SettingsWindow>());
+        settings.Close(new Settings { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "leer"), PlaySound = false, WatchDrives = false, CheckForUpdates = false });
+        await Wait(() => collection.GetVisualDescendants().OfType<SelectableTextBlock>().Any(t => t.Text == "Einstellungen gespeichert."));
+        Assert.True(!main.IsVisible && collection.IsVisible && !collection.Settings.Classes.Contains("accent"));
         collection.Close();
         await Wait(() => closed);
         Assert.Null(Shown(main));
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Eine neue Version bleibt am Zahnrad und am Reiter „Updates“ zu sehen und zu hören, auch wenn die Zeile oben weg ist.</summary>
+    [Fact]
+    public Task NeueVersionBleibtSichtbar() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "leer"), PlaySound = false, WatchDrives = false, CheckForUpdates = false });
+        main.Show();
+        var (gear, line) = (main.FindControl<Button>("SettingsButton")!, main.FindControl<Border>("UpdateNote")!);
+        static string? Spoken(Control c) => Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(c).GetName();
+        Assert.Equal(("Einstellungen", false), (Spoken(gear), gear.Classes.Contains("accent")));
+        var release = new AppUpdate.Release(new Version(99, 0, 0), "- Neu: **Fett** und mehr", "", "", 0);
+        main.ShowNewVersion(release, true);
+        Assert.Equal(("Einstellungen. Version 99.0.0 ist da.", true, true), (Spoken(gear), gear.Classes.Contains("accent"), line.IsVisible));
+        // Wer „Später“ wählt, wird zur selben Version nicht noch einmal gestört.
+        line.IsVisible = false;
+        main.ShowNewVersion(release, true);
+        Assert.True(!line.IsVisible && gear.Classes.Contains("accent"));
+
+        var settings = new SettingsWindow(new Settings { CheckForUpdates = false }, known: release);
+        settings.Show();
+        Assert.Equal("Updates. Version 99.0.0 ist da.", Spoken(settings.FindControl<TabItem>("UpdatesTab")!));
+        Assert.Contains("new", settings.FindControl<Border>("UpdatesMark")!.Classes);
+        // „Schlüssel holen“ braucht nur, wer noch keinen hat.
+        var (key, get) = (settings.FindControl<TextBox>("DiscogsKey")!, settings.FindControl<Button>("GetKey")!);
+        Assert.True(get.IsVisible);
+        key.Text = "abc";
+        Assert.False(get.IsVisible);
+        key.Text = "";
+        Assert.True(get.IsVisible);
+        settings.Close();
+
+        main.ShowNewVersion(null, true);
+        Assert.Equal(("Einstellungen", false), (Spoken(gear), gear.Classes.Contains("accent")));
+
+        var box = new SelectableTextBlock();
+        Notes.Show(box, "## 1.0\n\n- Neu: **Fett** und `mehr`\n- 2 ** 3");
+        Assert.Equal("1.0\n\n•  Neu: Fett und mehr\n•  2 ** 3", Spoken(box));
+        Assert.Equal(["1.0", "Fett"], box.Inlines!.OfType<Avalonia.Controls.Documents.Run>().Where(r => r.FontWeight == Avalonia.Media.FontWeight.SemiBold).Select(r => r.Text));
+        main.Close();
+        return true;
+    }, CancellationToken.None);
+
+    private static readonly List<MenuItem> _opened = [];
+    static AccessTests() => Control.LoadedEvent.AddClassHandler<MenuItem>((m, _) => _opened.Add(m));
+
+    /// <summary>Unter dem Künstler steht eine Rückfrage, wenn er in der Sammlung anders heißt. Ein Klick übernimmt ihn samt Titeln.</summary>
+    [Fact]
+    public Task KünstlerVertippt() => _stage.Session.Dispatch(async () =>
+    {
+        var model = (MainModel)(await StartAsync()).DataContext!;
+        var delay = ArtistHint.Delay;
+        ArtistHint.Delay = TimeSpan.Zero;
+        try
+        {
+            var item = model.Collection!.Items.First(i => i.Album.Artist.Split(' ').Any(w => w.Length > 6) && i.Album.Tracks.Any(t => t.Artist == i.Album.Artist));
+            var right = item.Album.Artist;
+            var word = right.Split(' ').First(w => w.Length > 6);
+            var wrong = right.Replace(word, word[..3] + word[2] + word[3..]);
+            var edit = new EditWindow(model, [item]);
+            edit.Show();
+            await Task.Delay(100);
+            var box = edit.GetVisualDescendants().OfType<ComboBox>().First(c => c.IsEditable && c.Text == right);
+            var hint = edit.GetVisualDescendants().OfType<ArtistHint>().Single();
+            Assert.False(hint.IsVisible);
+            int Named(string name) => edit.GetVisualDescendants().OfType<TextBox>().Count(t => t.Text == name);
+            var before = Named(right);
+            box.Text = wrong;
+            Assert.Equal(before, Named(wrong));
+            await Wait(() => hint.IsVisible);
+            Assert.Contains($"„{right}“", hint.Children.OfType<SelectableTextBlock>().Single().Text);
+            hint.Children.OfType<Button>().Single().RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.Equal((false, right, before), (hint.IsVisible, box.Text, Named(right)));
+
+            // Ein Rechtsklick auf eine Beschriftung oder einen Knopf kopiert den Text.
+            Assert.Equal("Kopieren", Avalonia.Application.Current!.FindResource("StringTextFlyoutCopyText"));
+            await Task.Delay(100);
+            foreach (var text in new[] { "Album", "Vorschau" })
+            {
+                var label = edit.GetVisualDescendants().OfType<TextBlock>().First(t => t.Text == text && t.IsEffectivelyVisible);
+                var at = label.TranslatePoint(new Avalonia.Point(5, 5), edit)!.Value;
+                edit.MouseDown(at, Avalonia.Input.MouseButton.Right);
+                edit.MouseUp(at, Avalonia.Input.MouseButton.Right);
+                await Task.Delay(100);
+                var menu = _opened.Last(m => m.Header as string == "Kopieren");
+                menu.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+                await Task.Delay(50);
+                Assert.Equal(text, await Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync(edit.Clipboard!));
+            }
+            edit.Close();
+        }
+        finally { ArtistHint.Delay = delay; }
         return true;
     }, CancellationToken.None);
 
@@ -206,4 +314,155 @@ public partial class AccessTests
         model.ClosePlayer();
         return true;
     }, CancellationToken.None);
+
+    /// <summary>Ein Handscanner tippt die Nummer und Enter, ins eigene Feld oder in das, in dem der Cursor gerade steht.</summary>
+    [Fact]
+    public Task StrichcodeStattName() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "strichcode"), PlaySound = false, WatchDrives = false, CompareChecksums = false, AutoStart = false });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        var drive = (PhonoCrate.Core.SimulatedDrive)typeof(MainModel).GetField("_demoDrive", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!;
+        drive.Insert(PhonoCrate.Core.Demo.UnknownToc);
+        model.ReadAgain();
+        await Wait(() => model.Status.StartsWith("Diese CD ist nicht bekannt"));
+        Assert.Equal("", model.Artist);
+        Shoot(main, "strichcode");
+        // Nur wer die CD nicht findet, bekommt das Eintragen angeboten, und ohne Häkchen und Namen geht dort nichts.
+        var opened = new List<string>();
+        Button[] Ways(out SubmitWindow window)
+        {
+            var (album, toc, code) = model.ToSubmit()!.Value;
+            (window = new(album, toc, code, page => { opened.Add(page); return Task.CompletedTask; })).Show();
+            var on = window.GetVisualDescendants().OfType<CheckBox>().Single();
+            var ways = window.GetVisualDescendants().OfType<Button>().Where(b => b.Content is string t && t != "Schließen").ToArray();
+            Assert.All(ways, b => Assert.False(b.IsEnabled));
+            on.IsChecked = true;
+            return ways;
+        }
+        Assert.True(model.CanSubmit);
+        var empty = Ways(out var submit);
+        Assert.Equal([true, false], empty.Select(b => b.IsEnabled));
+        submit.Close();
+        (model.Artist, model.Title) = ("Die Demoband", "Selbst getippt");
+        foreach (var t in model.Tracks) t.Title = $"Stück {t.Number}";
+        var full = Ways(out submit);
+        Shoot(submit, "eintragen");
+        foreach (var b in full) b.RaiseEvent(new(Button.ClickEvent));
+        await Wait(() => opened.Count == 2);
+        Assert.StartsWith("https://musicbrainz.org/cdtoc/attach?id=", opened[0]);
+        Assert.Contains("value=\"Selbst getippt\"", File.ReadAllText(opened[1]));
+        File.Delete(opened[1]);
+        submit.Close();
+
+        model.Barcode = "724352190202";
+        await model.SearchAsync(true);
+        Assert.StartsWith("Das ist kein gültiger Strichcode", model.Status);
+        model.Barcode = "724352190201";
+        await model.SearchAsync(true);
+        Assert.Equal(("Testsignale", "724352190201", false), (model.Title, model.Barcode, model.BarcodeReady));
+        Assert.False(model.CanSubmit);
+
+        // Der Künstler oben zieht die Titel mit, die genauso oder nur vertippt heißen. Gäste bleiben.
+        var was = (model.Artist, model.Tracks.Select(t => t.Artist).ToList());
+        model.Artist = "Alanis Morrisette";
+        Assert.All(model.Tracks, t => Assert.Equal("Alanis Morrisette", t.Artist));
+        (model.Tracks[1].Artist, model.Tracks[2].Artist) = ("Ein Gast", "Alanis Morisette");
+        model.Artist = "Alanis Morissette";
+        Assert.Equal(["Alanis Morissette", "Ein Gast", "Alanis Morissette"], model.Tracks.Take(3).Select(t => t.Artist));
+        model.Artist = was.Item1;
+        for (var n = 0; n < model.Tracks.Count; n++) model.Tracks[n].Artist = was.Item2[n];
+
+        // Wer den Bereich wählt, bekommt dessen Genre, und beim Zurückschalten das alte.
+        var areas = main.GetVisualDescendants().OfType<ComboBox>().Single(c => c.ItemsSource is string[] names && names.Contains("Hörbücher"));
+        model.Genre = "misc";
+        areas.SelectedItem = "Hörbücher";
+        Assert.Equal("Hörbuch", model.Genre);
+        areas.SelectedItem = "Klassik";
+        Assert.Equal("Klassik", model.Genre);
+        areas.SelectedItem = "Musik";
+        Assert.Equal(("misc", 0), (model.Genre, model.AreaIndex));
+
+        model.ReadAgain();
+        await Wait(() => model.Status.StartsWith("Diese CD ist nicht bekannt"));
+        Assert.Equal("", model.Barcode);
+        var artist = main.FindControl<TextBox>("ArtistBox")!;
+        main.Activate();
+        artist.Focus();
+        Avalonia.Headless.HeadlessWindowExtensions.KeyTextInput(main, "0724352190201");
+        Avalonia.Headless.HeadlessWindowExtensions.KeyPress(main, Avalonia.Input.Key.Enter, Avalonia.Input.RawInputModifiers.None, Avalonia.Input.PhysicalKey.Enter, null);
+        await Wait(() => model.Title == "Testsignale");
+        Assert.Equal(("0724352190201", "Die Demoband"), (model.Barcode, model.Artist));
+        model.ClosePlayer();
+        return true;
+    }, CancellationToken.None);
+
+    /// <summary>Die Webcam sucht das Album und schließt sich, die Seite fürs Handy bleibt für die nächste CD offen.</summary>
+    [Fact]
+    public Task StrichcodeMitKameraUndHandy() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "scannen"), PlaySound = false, WatchDrives = false, CompareChecksums = false, AutoStart = false });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        var drive = (PhonoCrate.Core.SimulatedDrive)typeof(MainModel).GetField("_demoDrive", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(model)!;
+        drive.Insert(PhonoCrate.Core.Demo.UnknownToc);
+        model.ReadAgain();
+        await Wait(() => model.Status.StartsWith("Diese CD ist nicht bekannt"));
+
+        var file = BarcodePicture("0724352190201");
+        var stopped = 0;
+        var connected = Camera.List;
+        Camera.List = () => [new("Testkamera", async (frame, ct) =>
+        {
+            await Task.Yield();
+            _ = Task.Run(async () => { while (!ct.IsCancellationRequested) { frame(file); await Task.Delay(50); } });
+            return () => { stopped++; return Task.CompletedTask; };
+        })];
+        try
+        {
+            var closed = false;
+            var scan = new ScanWindow(model);
+            scan.Closed += (_, _) => closed = true;
+            scan.Show(main);
+            await Wait(() => closed && stopped == 1 && model.Title == "Testsignale");
+            Assert.Equal("724352190201", model.Barcode.TrimStart('0'));
+            Assert.Equal("Testkamera", model.Settings.Camera);
+
+            model.ReadAgain();
+            await Wait(() => model.Status.StartsWith("Diese CD ist nicht bekannt"));
+            Camera.List = () => [];
+            ScanWindow.OwnAddresses = () => [System.Net.IPAddress.Loopback];
+            scan = new ScanWindow(model);
+            scan.Show(main);
+            string State() => string.Join("|", scan.GetVisualDescendants().OfType<SelectableTextBlock>().Select(t => t.Text));
+            await Wait(() => State().Contains("Keine Kamera gefunden"));
+            scan.GetVisualDescendants().OfType<TabControl>().Single().SelectedIndex = 1;
+            await Wait(() => State().Contains("http://"));
+            await Task.Delay(200);
+            Shoot(scan, "strichcode-handy");
+            var address = State().Split('|').Single(t => t.StartsWith("http://"));
+            using var http = new HttpClient();
+            var answer = await Task.Run(async () => await (await http.PostAsync(address, new ByteArrayContent(file))).Content.ReadAsStringAsync());
+            Assert.Equal("724352190201\nDie Demoband – Testsignale", answer.TrimStart('0'));
+            Assert.Equal("Testsignale", model.Title);
+            Assert.True(scan.IsVisible);
+            Assert.True(model.Settings.ScanByPhone);
+            scan.Close();
+            await Assert.ThrowsAsync<HttpRequestException>(() => Task.Run(() => http.GetAsync(address)));
+        }
+        finally { (Camera.List, ScanWindow.OwnAddresses) = (connected, PhonoCrate.Core.PhoneScan.OwnAddresses); }
+        model.ClosePlayer();
+        return true;
+    }, CancellationToken.None);
+
+    private static byte[] BarcodePicture(string code)
+    {
+        var matrix = new ZXing.BarcodeWriterGeneric { Format = ZXing.BarcodeFormat.EAN_13, Options = new() { Width = 600, Height = 300, Margin = 12 } }.Encode(code);
+        using var picture = new Avalonia.Media.Imaging.WriteableBitmap(new Avalonia.PixelSize(matrix.Width, matrix.Height), new Avalonia.Vector(96, 96), Avalonia.Platform.PixelFormat.Bgra8888, Avalonia.Platform.AlphaFormat.Opaque);
+        using (var frame = picture.Lock())
+            for (var y = 0; y < matrix.Height; y++) for (var x = 0; x < matrix.Width; x++) System.Runtime.InteropServices.Marshal.WriteInt32(frame.Address, y * frame.RowBytes + 4 * x, matrix[x, y] ? unchecked((int)0xFF202020) : unchecked((int)0xFFE0E0E0));
+        using var file = new MemoryStream();
+        picture.Save(file, 100);
+        return file.ToArray();
+    }
 }

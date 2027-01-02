@@ -1,4 +1,4 @@
-# PhonoCrate 0.40.0
+# PhonoCrate 0.51.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -36,7 +36,10 @@ Die Demo speichert echte Dateien im Ordner für gerippte CDs und verwendet erfun
 
 - **Eindeutiger Treffer:** Das Programm lädt Titeldaten und Cover, speichert alles und wirft die CD aus. Danach kannst du die nächste einlegen. Nach dem Auswerfen bleibt die zuletzt gelesene CD stehen, bis du eine neue einlegst. So kannst du gleich nachbessern: Künstler, Album, CD-Nummer oder Titel ändern oder im Internet suchen, dann **Tags schreiben**. Das ändert Tags, Dateinamen und Ordner. Solange etwas nicht gespeichert ist, wartet die nächste CD. Abschalten: Einstellungen, **Laufwerk**.
 - **Kein oder kein sicherer Treffer:** Es speichert nichts, sondern meldet sich mit einem Ton. Trag Künstler und/oder Album ein und drücke Enter. Passt ein gefundenes Album in Titelzahl und Titellängen, läuft der Rest automatisch. Sonst wählst du die richtige Ausgabe aus der Liste und klickst auf **Speichern**.
-- **Nirgends zu finden:** Titel von Hand eintragen und **Speichern** klicken.
+- **Strichcode statt Name:** Tipp die Nummer unter dem Strichcode ins Feld **Strichcode** und drücke Enter. Ein Handscanner, der wie eine Tastatur arbeitet, geht auch, sogar wenn der Cursor bei Künstler oder Album steht. Gesucht wird bei MusicBrainz. Nicht zu jeder CD ist dort der Strichcode eingetragen, dann hilft die Suche nach dem Namen.
+- **Strichcode scannen:** **Scannen** neben dem Feld öffnet ein Fenster mit zwei Wegen. **Webcam:** Halte die Rückseite der Hülle davor, das Fenster schließt sich, sobald die Nummer erkannt ist. **Handy:** Scanne den QR-Code mit der Kamera-App und fotografiere auf der Seite, die sich öffnet, den Strichcode. Das Fenster bleibt für die nächsten CDs offen. Installieren musst du nichts, PC und Handy müssen aber im selben WLAN sein. Fragt die Windows-Firewall, erlaube private Netzwerke. Die Bilder werden nur auf deinem PC ausgewertet und nicht gespeichert.
+- **Discogs als zweite Quelle:** Findet MusicBrainz zu Strichcode oder Namen nichts Sicheres, fragt das Programm Discogs. Dafür brauchst du dort ein kostenloses Konto und einen eigenen Schlüssel: **Einstellungen > Titeldaten > Schlüssel holen**, bei Discogs auf „Generate new token“ klicken und ihn einfügen. Eine Anwendung musst du dort nicht anlegen. Ohne Schlüssel oder ohne Häkchen bleibt Discogs aus. Von dort kommen nur Albumdaten, keine Cover. Ein Verweis über der Titelliste zeigt, wenn die Angaben von Discogs stammen.
+- **Nirgends zu finden:** Titel von Hand eintragen und **Speichern** klicken. Kennt MusicBrainz die CD noch nicht, erscheint **Bei MusicBrainz eintragen**: Der Browser öffnet sich mit den ausgefüllten Angaben, du prüfst sie und schickst sie dort mit einem kostenlosen Konto selbst ab. Bitte nur gekaufte Original-CDs, keine selbst gebrannten, keine Kopien, und nur Angaben von der Hülle oder der CD. Sieh vorher nach, ob es das Album dort schon gibt.
 - **Lesefehler:** Die CD bleibt im Laufwerk, und der betroffene Titel ist in der Titelliste und im Protokoll markiert. Das Album steht dann auf der Liste **Nacharbeiten**. Hängt das Laufwerk bei einem Titel insgesamt fünf Minuten, geht es mit dem nächsten weiter. **Auswerfen** geht auch während des Einlesens und bricht es ab.
 - **Kopierschutz:** Ab dem Jahr 2000 gab es CDs mit absichtlich falschem Inhaltsverzeichnis. Das Programm meldet sie und liest sie nicht.
 
@@ -61,7 +64,7 @@ Links stehen die Interpreten, daneben ihre Alben und rechts das gewählte Album 
 
 Ein Klick links zeigt nur die Alben dieses Interpreten, **Alle Interpreten** wieder alle. Über der Liste wechselst du zu **Komponisten**, zum Beispiel für den Bereich Klassik. Das merkt sich das Programm für jeden Bereich. Alben ohne Angabe stehen unter **Ohne Komponist**, dort trägst du ihn unter **Bearbeiten** ein, auch für mehrere Alben auf einmal. Willst du nur die Alben sehen, wähl oben rechts **Alben** statt **Interpreten und Alben**. Beim nächsten Mal geht die Sammlung wieder so auf.
 
-Die Sammlung ist ein eigenes Fenster mit eigenem Platz in der Taskleiste. Schließt du das Hauptfenster, bleibt sie offen und die Musik läuft weiter. **Weitere Aktionen**, **Hauptfenster zeigen** holt es zurück, und auch eine eingelegte CD oder DVD bringt es wieder. Das Programm endet, wenn beide Fenster zu sind. Unter Einstellungen, Ausgabe, schaltest du das mit **Sammlung als eigenes Fenster** um. Mit **Sammlung beim Start öffnen** ist sie gleich da.
+Die Sammlung ist ein eigenes Fenster mit eigenem Platz in der Taskleiste. Schließt du das Hauptfenster, bleibt sie offen und die Musik läuft weiter. **Weitere Aktionen**, **Hauptfenster zeigen** holt es zurück, und auch eine eingelegte CD oder DVD bringt es wieder. Das Programm endet, wenn beide Fenster zu sind. Unter Einstellungen, Ausgabe, schaltest du das mit **Sammlung als eigenes Fenster** um. Mit **Sammlung beim Start öffnen** ist sie gleich da. Die **Einstellungen** öffnest du hier wie im Hauptfenster über das Zahnrad oben rechts.
 
 Der Knopf **Sammlung** zeigt alle CDs im Ordner der Sammlung. Die Suche findet auch Wortteile in Titel, Künstler, Album, Genre und Jahr. Mehrere Wörter grenzen weiter ein, Akzente spielen keine Rolle. Zusätzlich kannst du Jahre von bis angeben und zwischen **Alben** und **Einzelne Titel** umschalten. Die Auswahl **Alle CDs** unter der Suche zeigt, wo etwas fehlt und bei wie vielen CDs. Wähle einen Punkt, dann siehst du nur diese, **Alle markieren** und **Bearbeiten** ändert sie auf einmal:
 
@@ -86,7 +89,7 @@ Ist der Ordner der Sammlung nicht erreichbar, etwa weil das NAS aus ist, zeigt d
 
 **Cover suchen:** Fehlt das Cover, stehen neben dem gewählten Album **Cover suchen** und **Bild vom PC wählen**. Die Suche zeigt Cover aus dem Internet zu Künstler und Album, auch von verschiedenen Ausgaben. Findet sie nichts, kürze den Titel. Das gewählte Bild kommt in den Ordner und in die Musikdateien, alles andere bleibt, wie es ist. Passt keines, öffnet **Bei Google Bilder suchen** deinen Browser mit Künstler und Album. Klick dort mit der rechten Maustaste auf das Bild, wähl „Bild kopieren“ und klick im Programm auf **Bild einfügen** oder drück Strg+V. Du kannst das Bild auch aus dem Browser oder als Datei ins Fenster ziehen. Bilder aus dem Netz können urheberrechtlich geschützt sein.
 
-**Schreibweisen angleichen:** Steht ein Künstler, Album oder Titel in verschiedenen Schreibweisen in der Sammlung, etwa „AC-DC“ und „ACDC“, zeigt der Knopf **Schreibweisen** über der Liste die Zahl der Vorschläge. Darin siehst du die Schreibweisen mit Cover und der Zahl der Alben. Ein Klick legt die richtige fest, oder du tippst eine andere ein, zum Beispiel „AC/DC“. Im Zweifel gilt, was auf dem Cover steht. **Im Internet nachsehen** fragt MusicBrainz und Wikidata. Das Programm gleicht dann alle Alben im Hintergrund an, und die Festlegung gilt auch für neue CDs und übernommene Musik. Unter **Festgelegt** änderst oder löschst du sie und nimmst die Änderungen zurück. Wie oft das Programm nach neuen Unterschieden sucht, stellst du unter Einstellungen, Titeldaten, bei **Schreibweisen prüfen** ein, auch „Nie“. Von selbst ändert es nur, was du festgelegt hast. Dateien und Ordner behalten ihre Namen, außer du setzt den Haken bei **Dateien und Ordner nach dem Muster umbenennen**.
+**Schreibweisen angleichen:** Steht ein Künstler, Album oder Titel in verschiedenen Schreibweisen in der Sammlung, etwa „AC-DC“ und „ACDC“, zeigt der Knopf **Schreibweisen** über der Liste die Zahl der Vorschläge. Darin siehst du die Schreibweisen mit Cover und der Zahl der Alben. Ein Klick legt die richtige fest, oder du tippst eine andere ein, zum Beispiel „AC/DC“. Im Zweifel gilt, was auf dem Cover steht. **Im Internet nachsehen** fragt MusicBrainz und Wikidata. Das Programm gleicht dann alle Alben im Hintergrund an, und die Festlegung gilt auch für neue CDs und übernommene Musik. Unter **Festgelegt** änderst oder löschst du sie und nimmst die Änderungen zurück. Wie oft das Programm nach neuen Unterschieden sucht, stellst du unter Einstellungen, Titeldaten, bei **Schreibweisen prüfen** ein, auch „Nie“. Von selbst ändert es nur, was du festgelegt hast. Dateien und Ordner behalten ihre Namen, außer du setzt den Haken bei **Dateien und Ordner nach dem Muster umbenennen**. Auch Tippfehler wie „Alanis Morrisette“ und der Komponist werden geprüft. Schon im Hauptfenster und unter **Bearbeiten** fragt das Programm unter dem Feld „Künstler“ zum Beispiel „Meintest du „Alanis Morissette“?“. Dafür schickt es den Namen an MusicBrainz, sofern eingeschaltet. Geändert wird nur, wenn du auf **Übernehmen** klickst. Änderst du den Künstler des Albums, gehen die Titel mit demselben Namen gleich mit.
 
 **Ordner:** Beim gewählten Album steht der Ordner, in dem die Dateien liegen. Ein Klick darauf öffnet ihn.
 
@@ -113,7 +116,7 @@ Ein Lied, das auf einem Album und auf einem Best-of liegt, gilt nicht als doppel
 
 ## Klassik, Filmmusik und Hörbücher
 
-Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, **Hörbücher**, **Naturgeräusche** und **Geräusche & Effekte** ein. Es richtet sich nach dem Genre, bei CDs auch nach MusicBrainz, und zählt M4B-Dateien zu den Hörbüchern. Alles bleibt in einer Sammlung, dort zeigst du einen Bereich allein an. Liegt das Programm falsch, änderst du den **Bereich** im Hauptfenster oder unter **Bearbeiten**, auch für mehrere Alben auf einmal. Das Genre bleibt dabei, wie es ist.
+Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, **Hörbücher**, **Naturgeräusche** und **Geräusche & Effekte** ein. Es richtet sich nach dem Genre, bei CDs auch nach MusicBrainz, und zählt M4B-Dateien zu den Hörbüchern. Alles bleibt in einer Sammlung, dort zeigst du einen Bereich allein an. Liegt das Programm falsch, änderst du den **Bereich** im Hauptfenster oder unter **Bearbeiten**, auch für mehrere Alben auf einmal. Wählst du den Bereich selbst, trägt das Programm auch das passende Genre ein, zum Beispiel „Hörbuch“. Es steht dann vorn, vorhandene Genres bleiben dahinter, getrennt durch einen Strichpunkt, und Nichtssagendes wie „misc“ entfällt. Wechselst du den Bereich noch einmal, verschwindet es wieder. Welches Genre das ist und ob es eingetragen wird, stellst du unter Einstellungen, **Bereiche**, für jeden Bereich ein.
 
 **Eigene Bereiche:** Unter Einstellungen, **Bereiche**, legst du eigene an, etwa für Kinderlieder. Alle außer Musik kannst du umbenennen, ordnen und abschalten, eigene auch entfernen. Mit **Stichwörter** ordnet das Programm selbst ein: Sie zählen im Genre und als ganzes Wort im Albumtitel. Ein bekanntes Genre geht dabei dem Titel vor, ein Soundtrack zu „Star Trek“ bleibt also Filmmusik. Was du von Hand festlegst, bleibt immer. Entfernst du einen Bereich, fragt das Programm, in welchen anderen seine Alben kommen. Die Dateien bleiben, wo sie sind.
 
@@ -124,6 +127,8 @@ Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, 
 ## Tags und Cover bearbeiten
 
 Markiere in der **Sammlung** ein Album oder mit Strg und Umschalt mehrere und klick auf **Bearbeiten**. Das geht auch mit einzelnen Titeln, wenn du oben auf **Einzelne Titel** umschaltest.
+
+**Rückgängig:** Nach einer Änderung erscheint unten der Knopf **Rückgängig**. Er stellt Tags, Dateinamen, Ordner und Cover aller Alben dieser Änderung wieder her, auch wenn es viele waren. Das geht für die letzte Änderung und solange das Programm offen ist.
 
 **Ohne Umweg über die Sammlung:** Zieh einen Albumordner oder seine Dateien aus dem Explorer auf das Hauptfenster oder die Sammlung. Das geht auch mit Alben, die noch im Ordner für gerippte CDs liegen. Nötig ist die Datei `cd-info.json` im Ordner. Liegt der Ordner ganz woanders, zum Beispiel auf einem Stick, ändern sich nur Tags und Dateinamen, der Ordner behält seinen Namen.
 
@@ -143,10 +148,14 @@ In der **Sammlung** markierst du Alben oder Titel und klickst auf **Abspielen**.
 
 - **Warteschlange:** Der Knopf mit den Linien in der Leiste öffnet sie. Zieh Alben oder Titel mit der Maus hinein und ordne sie dort um, oder nimm die Knöpfe und die Alt-Taste mit den Pfeiltasten.
 - **Überblenden:** In der Warteschlange stellst du bis zu 12 Sekunden ein. Ausgeschaltet folgen die Stücke ohne Pause aufeinander, richtig für Live-Alben und Klassik.
+- **Anzeige zur Musik:** Über der Leiste in der Sammlung, als zwei Zeiger wie am Tapedeck, als Balken über die Tonhöhen oder als Schwingung. Grün ist normal, orange laut, rot nah an der Grenze. Ein Klick auf die Überschrift klappt sie ein.
+- **Equalizer:** Ebenfalls über der Leiste, anfangs zugeklappt und aus. Zehn Regler von 31 Hz bis 16 kHz, fertige Vorlagen wie **Bass anheben** oder **Klassik** und eigene. Doppelklick auf einen Regler stellt ihn auf null. Mit **Passend zum Bereich** wechselt die Vorlage von selbst, zum Beispiel für Hörbücher. Er ändert nur, was du hörst, nie die Dateien, und regelt so herunter, dass nichts übersteuert. Im Equalizer wählst du 5, 10, 15 oder 31 Bänder und trägst unter **Frequenzen** auf Wunsch eigene ein.
+- **Platz schaffen:** Ein Klick auf die Überschrift klappt Interpreten, Alben, Cover oder Titel zu einem schmalen Streifen ein, der nächste holt sie zurück. **Kompakt** lässt nur Alben und Titel stehen, **Alles zeigen** holt alles zurück.
+- **Weniger sehen:** In den Einstellungen unter **Ansicht** nimmst du den Haken bei allem weg, was du auf den Fenstern nicht brauchst, oder klickst auf **Nur das Nötigste**. Die Funktionen bleiben, nur die Anzeige verschwindet. Warnungen und Fehler siehst du immer.
 - **Was als Nächstes kommt:** In der Sammlung und in der Warteschlange ist das laufende Stück grün und trägt ein ▶. Das nächste ist hellgelb (+1), das übernächste dunkler gelb (+2), das dritte hellorange (+3). Auch der Auto-DJ legt die nächsten drei vorab fest, sobald er ihr Tempo kennt. Verschiebst du etwas, ändert sich die Reihenfolge sofort.
 - **Auto-DJ:** Der Knopf mit dem Kopfhörer in der Leiste schaltet ihn ein. Er nimmt als Nächstes das Stück aus der Warteschlange, dessen Tempo am besten passt, gleicht das Tempo bis zu 8 % an, ohne die Tonhöhe zu ändern, und mischt beide im Takt. Danach läuft das Stück wieder in seinem eigenen Tempo. Was du selbst verschiebst, bleibt an seinem Platz. Passt kein Tempo oder ist kein klarer Takt zu hören, blendet er einfach über. Das Tempo ermittelt er beim ersten Mal im Hintergrund, das dauert je Stück einige Sekunden. Die Musikdateien ändert er nicht, nur die Reihenfolge der Warteschlange.
 - **Zwei Decks:** Der Knopf mit den zwei Platten in der Leiste öffnet sie, zum Selbermischen. Zieh Titel aus der Sammlung oder der Warteschlange auf Deck A und Deck B. Beim ersten Laden ermittelt das Programm Tempo, Takt und Wellenform. Oben laufen beide Wellenformen übereinander: Blau ist der Bass, grau der Rest, durchgehende Linien zeigen den Anfang jedes Takts, kurze Striche die übrigen Schläge. **Im Takt** übernimmt Tempo und Takt vom anderen Deck, die Tonhöhe bleibt. Von Hand änderst du das Tempo um bis zu 16 %, ein Doppelklick auf den Regler stellt es zurück. Mit dem Überblendregler wechselst du zwischen den Decks, **Hinüberblenden** erledigt das in 8 Sekunden. Die Decks und der normale Player spielen nie gleichzeitig. Schließt du das Fenster, hört die Musik auf. Vorhören über einen Kopfhörer gibt es nicht.
-- **Ohne DJ-Modus:** Willst du weder Auto-DJ noch Decks sehen, nimm in den Einstellungen unter **Ausgabe** den Haken bei **DJ-Modus anzeigen** weg.
+- **Ohne DJ-Modus:** Willst du weder Auto-DJ noch Decks sehen, nimm in den Einstellungen unter **Ansicht** den Haken bei **DJ-Modus anzeigen** weg.
 - **Gleiche Lautstärke für alle Stücke:** Das Programm misst jedes Stück beim ersten Hören und merkt sich das Ergebnis neben den Einstellungen. Die Musikdateien ändert es nicht. Ein Album am Stück behält seine leisen und lauten Stellen.
 - **Formate:** FLAC, MP3, OGG, Opus, WAV und AIFF spielt das Programm selbst. Für M4A, M4B, WMA und andere braucht es ffmpeg.
 
@@ -181,7 +190,7 @@ Im Reiter **DVD** werden aus Film-DVDs MP4-Dateien und aus Daten-DVDs ISO-Dateie
 
 ## Updates
 
-Unter Einstellungen, **Updates**, siehst du, ob es eine neue Version gibt und was sich ändert. **Aktualisieren** lädt sie von GitHub, prüft die Prüfsumme und tauscht `PhonoCrate.exe` aus. Einstellungen und Sammlung bleiben. Beim Start weist das Programm auf eine neue Version hin, installiert aber nichts von selbst. Das Programm läuft nur einmal: Ein zweiter Start holt das offene Fenster nach vorn.
+Unter Einstellungen, **Updates**, siehst du, ob es eine neue Version gibt und was sich ändert. **Aktualisieren** lädt sie von GitHub, prüft die Prüfsumme und tauscht `PhonoCrate.exe` aus. Einstellungen und Sammlung bleiben. Das Programm sieht beim Start und danach alle sechs Stunden nach. Solange eine neue Version bereitsteht, sind das Zahnrad und der Reiter **Updates** farbig. Es installiert aber nichts von selbst. Das Programm läuft nur einmal: Ein zweiter Start holt das offene Fenster nach vorn.
 
 Einen Zugangsschlüssel braucht es dafür nicht mehr. Startet eine neue Version nicht, liegt die vorige als `PhonoCrate.alt.exe` daneben.
 
@@ -292,9 +301,17 @@ Markier in der Sammlung Alben oder Titel und klick unten auf **MP3 erstellen**. 
 - **Format:** Als MP3 spielt es jedes Gerät. Vorhandene MP3 werden kopiert, alles andere wird dafür umgewandelt. Sonst kommen die Dateien so mit, wie sie sind.
 - **Beim nächsten Mal** kopiert das Programm nur, was neu oder geändert ist. Am Ziel löscht es nichts, und Dateien, die nicht von ihm stammen, lässt es in Ruhe. Was es kopiert hat, merkt es sich dort in `phonocrate-export.json`.
 - **Android:** Zeigt Windows für das Handy keinen Laufwerksbuchstaben, wähl einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys.
-- **iPhone und iPod:** Sie nehmen Musik nur über die Programme von Apple an. Kopier die Musik als MP3 in einen Ordner auf dem PC und nimm diesen Ordner dort auf. FLAC kennt iTunes nicht.
+- **iPhone und iPod touch:** Am einfachsten geht es mit der kostenlosen App [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Kopier die Musik hier in einen Ordner auf dem PC, schalte in VLC unter Netzwerk das Teilen über WLAN ein, öffne die angezeigte Adresse am PC im Browser und zieh die Dateien auf die Seite. Beide Geräte müssen im selben WLAN sein, und VLC muss dabei offen bleiben. Die Musik liegt danach in VLC, nicht in der Musik-App von Apple. Die Schritte stehen auch im Fenster unter **iPhone und iPod touch: So geht es**. Für Apples Musik-App nimm den Ordner in Apples Programm am PC auf; FLAC kennt iTunes nicht.
 
 Wirf Stick oder Karte in Windows aus, bevor du sie abziehst. **Auf Player übertragen** ist etwas anderes: Es hält ein Gerät wie den Bluesound Vault auf dem Stand der ganzen Sammlung.
+
+## Im Browser hören
+
+**Im Browser hören** in der Sammlung zeigt deine Alben auf Handy, Tablet oder iPod, mit Covern, Suche und Player. Eine App brauchst du nicht. Ab Werk ist das aus.
+
+- Schalte es im Fenster ein und scanne den QR-Code mit der Kamera-App. Jeder Code gilt für ein Gerät. Speichere die Seite danach als Lesezeichen.
+- Der PC muss an sein und PhonoCrate laufen, und beide müssen im selben Netz sein. Verbundene Geräte kannst du jederzeit entfernen. Ändern oder löschen können sie nichts.
+- Was der Browser nicht abspielen kann, wandelt das Programm beim Abspielen in MP3 um, das erste Stück beginnt dann etwas später. Für andere Formate als FLAC und MP3 braucht es dafür ffmpeg.
 
 ## Später neu taggen
 
@@ -330,6 +347,7 @@ Bonus-DVDs zählen nicht mit. Fehlt die CD-Nummer in den Titeldaten, trag sie im
 
 - MusicBrainz für Titeldaten, Cover Art Archive für Cover: eingeschaltet, kostenlos, ohne Anmeldung. Wikidata nur, wenn du nach einer Schreibweise fragst.
 - GnuDB, der Nachfolger von freedb: wird gefragt, wenn MusicBrainz unsicher ist. Der Dienst verlangt eine E-Mail-Adresse. Trag sie unter Einstellungen, Titeldaten, ein, sonst wird er übersprungen.
+- Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
 - CUETools-Datenbank für den Vergleich der Prüfsummen: eingeschaltet, ohne Anmeldung. Übertragen wird nur das Inhaltsverzeichnis der CD.
 
 Welche Daten dabei übertragen werden, steht im Ordner `Datenschutz`.
@@ -356,7 +374,7 @@ Mit einem Bildschirmleseprogramm ausprobiert hat das noch niemand. Wenn du eins 
 
 ## Wenn etwas klemmt
 
-Meldungen kannst du mit der Maus markieren und mit Strg+C kopieren, Zeilen in Listen auch per Rechtsklick. **Angaben kopieren** im Hauptfenster legt alles zur eingelegten CD in die Zwischenablage.
+Texte kannst du mit der Maus markieren und mit Strg+C kopieren. In Listen, auf Knöpfen und Beschriftungen geht es per Rechtsklick. **Angaben kopieren** im Hauptfenster legt alles zur eingelegten CD in die Zwischenablage.
 
 - Das Fenster bleibt leer oder das Programm startet nicht: Schick `start.log`, `fehler.log` und, falls vorhanden, `haenger.dmp` aus `%APPDATA%\PhonoCrate`. Die Dateien bleiben auf deinem PC, bis du sie verschickst.
 - CD wird nicht erkannt: auf **CD einlesen** klicken und unter Einstellungen, Laufwerk, das Feld „Laufwerk“ prüfen.

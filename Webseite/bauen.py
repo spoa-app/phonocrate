@@ -83,7 +83,7 @@ def bauen(aus, version, entwurf):
             zusatz = lambda datei: "" if l == "en" or "en." not in datei else t["englisch"]
             wahl = "".join(f'<li><a href="{zu(x, s)}" lang="{x}" hreflang="{x}"{" aria-current=page" if x == l else ""}>{T[x]["name"]}</a></li>' for x in SPRACHEN)
             oben = f'<div class="oben"><a class="marke" href="{zu(l, "start")}"><img src="{hoch}icon.png" alt="" width="34" height="34">PhonoCrate</a><nav aria-label="{e(t["sprachwahl"])}"><ul class="sprachen">{wahl}</ul></nav></div>'
-            if s == "start": titel, inhalt = t["titel"], start(t, l, version, hoch, oben, kiste, programm, zusatz(datei))
+            if s == "start": titel, inhalt = t["titel"], start(t, l, version, hoch, oben, kiste, programm, zusatz(datei), zu(l, "impressum"))
             elif s == "datenschutz":
                 titel = t["ds"][0]
                 ersatz = {"github": link("https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", e(t["github"])),
@@ -138,7 +138,7 @@ RewriteRule ^([a-z][a-z]/)?legal(/|$) - [F]
             + "".join(f"<url><loc>{ADRESSE}{pfad(l, s)}</loc></url>" for l in SPRACHEN for s in ("start", "datenschutz")) + "</urlset>\n", "utf-8")
 
 
-def start(t, l, version, hoch, oben, kiste, programm, zusatz):
+def start(t, l, version, hoch, oben, kiste, programm, zusatz, impressum):
     f = f"{GIT}/releases/download/v{version}/PhonoCrate-{version}-"
     v = lambda x: e(x).replace("{v}", version)
     punkte = lambda a, aussen: "".join(f"<{aussen}><h3>{e(x)}</h3><p>{e(y)}</p></{aussen}>" for x, y in a)
@@ -147,7 +147,8 @@ def start(t, l, version, hoch, oben, kiste, programm, zusatz):
     return f'''<header class="band kopf">{oben}
 <div class="held"><div><h1 id="inhalt" tabindex="-1">{e(t["h1"])}</h1><p>{e(t["unter"])}</p>
 <div class="knoepfe"><a class="knopf" href="{f}Setup.exe">{e(t["laden"])}</a><a class="knopf leer" href="{GIT}">{e(t["quelle"])}</a></div>
-<p class="klein">{v(t["version"])}</p></div>{kiste}</div></header>
+<p class="klein">{v(t["version"])}</p>
+<p class="wunsch">{e(t["wunsch"]).format(melden=link(GIT + "/issues", e(t["fehler"])), mail=link(impressum, e(t["wunsch_mail"])))}</p></div>{kiste}</div></header>
 <main>
 <section class="band"><div class="ablauf"><div><h2>{e(t["ablauf_h"])}</h2><ol>{punkte(t["ablauf"], "li")}</ol></div>{bild("cd", 1440, 1125)}</div></section>
 <section class="band warm"><h2>{e(t["mehr_h"])}</h2><div class="liste">{punkte(t["mehr"], "div")}</div></section>

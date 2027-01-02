@@ -9,6 +9,8 @@ public sealed class TagEdit
     public string? Genre { get; set; }
     public string? Composer { get; set; }
     public Area? Area { get; set; }
+    /// <summary>Mit dem Bereich bekommt jedes Album auch dessen Genre.</summary>
+    public bool FillGenre { get; set; }
     public int? DiscNumber { get; set; }
     public int? DiscCount { get; set; }
     /// <summary>Macht aus den Alben CD 1 bis n in ihrer Reihenfolge.</summary>
@@ -23,7 +25,7 @@ public sealed class TagEdit
         var number = NumberDiscs ? position : DiscNumber ?? old.DiscNumber;
         return new AlbumInfo
         {
-            Artist = artist, Title = Title ?? old.Title, Year = Year ?? old.Year, Genre = Genre ?? old.Genre, OwnArea = Area ?? old.OwnArea, Composer = Composer ?? old.Composer,
+            Artist = artist, Title = Title ?? old.Title, Year = Year ?? old.Year, Genre = Genre ?? (FillGenre && Area != null ? Areas.Current.GenreFor(old.Genre, old.Area, Area) : old.Genre), OwnArea = Area ?? old.OwnArea, Composer = Composer ?? old.Composer,
             DiscNumber = number, DiscCount = Math.Max(number, NumberDiscs ? count : DiscCount ?? old.DiscCount),
             ReleaseId = old.ReleaseId, ReleaseGroupId = old.ReleaseGroupId, Source = old.Source, Description = old.Description, Numbering = old.Numbering, Match = old.Match,
             Tracks = old.Tracks.Select(t =>

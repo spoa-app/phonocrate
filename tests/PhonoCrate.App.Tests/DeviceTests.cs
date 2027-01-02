@@ -139,4 +139,53 @@ public partial class AccessTests
         model.ClosePlayer();
         return true;
     }, CancellationToken.None);
+
+    /// <summary>Einschalten, Gerät verbinden, entfernen und ausschalten, alles über das Fenster.</summary>
+    [Fact]
+    public Task ImBrowserHören() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "browser"), PlaySound = false, WatchDrives = false, CompareChecksums = false, WriteMp3 = false, WriteFlac = true });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        model.ReadAgain();
+        await Wait(() => model.Collection is { Items.Count: 1 } && !model.Busy);
+        ScanWindow.OwnAddresses = () => [System.Net.IPAddress.Loopback];
+        try
+        {
+            Assert.False(model.Settings.WebPlayer);
+            WebWindow.Open(model, main);
+            var window = main.OwnedWindows.OfType<WebWindow>().Single();
+            string Said() => string.Join("|", window.GetVisualDescendants().OfType<SelectableTextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text));
+            await Task.Delay(200);
+            Assert.DoesNotContain("http://", Said());
+            var on = window.GetVisualDescendants().OfType<CheckBox>().Single();
+            on.IsChecked = true;
+            await Wait(() => Said().Contains("http://"));
+            var address = Said().Split('|').Single(t => t.StartsWith("http://"));
+            using var phone = new HttpClient();
+            phone.DefaultRequestHeaders.Add("User-Agent", "iPhone");
+            Assert.Equal(System.Net.HttpStatusCode.OK, await Task.Run(async () => (await phone.PostAsync(address, null)).StatusCode));
+            await Wait(() => Said().Contains("iPhone ist verbunden."));
+            // Der verbrauchte Code ist durch einen neuen ersetzt.
+            Assert.DoesNotContain(address, Said());
+            Shoot(window, "browser");
+            var root = new Uri(new Uri(address), "/").ToString();
+            await using (var zip = new System.IO.Compression.GZipStream(await Task.Run(() => phone.GetStreamAsync(root + "liste")), System.IO.Compression.CompressionMode.Decompress))
+            using (var reader = new StreamReader(zip)) Assert.Contains(model.Collection!.Items[0].Album.Title, await reader.ReadToEndAsync());
+
+            // Die Einstellungen zu speichern wirft kein Gerät hinaus.
+            model.Apply(new Settings { Language = "de", TargetFolder = model.Settings.TargetFolder, PlaySound = false, WatchDrives = false });
+            Assert.Single(model.Settings.WebDevices);
+            window.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == "Entfernen").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            await Wait(() => Said().Contains("Noch kein Gerät verbunden."));
+            Assert.Equal(System.Net.HttpStatusCode.Forbidden, await Task.Run(async () => (await phone.GetAsync(root)).StatusCode));
+            on.IsChecked = false;
+            await Wait(() => !Said().Contains("http://"));
+            await Assert.ThrowsAsync<HttpRequestException>(() => Task.Run(() => phone.GetAsync(root)));
+            window.Close();
+        }
+        finally { ScanWindow.OwnAddresses = PhoneScan.OwnAddresses; }
+        model.ClosePlayer();
+        return true;
+    }, CancellationToken.None);
 }

@@ -66,6 +66,17 @@ public sealed class DeviceWindow : JobWindow
             panel.Children.AddRange(children);
             return panel;
         }
+        // Apple lässt Musik von außen nur über eine App ins Gerät. VLC ist kostenlos und nimmt sie im Browser entgegen.
+        Expander Apple()
+        {
+            var vlc = new Button { Content = "VLC (App Store)" };
+            vlc.Click += async (_, _) => await Launcher.LaunchUriAsync(new Uri("https://apps.apple.com/app/vlc-media-player/id650377962"));
+            return new Expander
+            {
+                Header = T("iPhone und iPod touch: So geht es"), HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
+                Content = new StackPanel { Spacing = 8, Children = { new SelectableTextBlock { Text = T("1. Installiere dort die kostenlose App „VLC“ aus dem App Store.\n2. Wähl oben einen Ordner auf dem PC und kopier die Musik hinein, am besten als MP3.\n3. Schalte in VLC unter Netzwerk das Teilen über WLAN ein. VLC zeigt dann eine Adresse. Beide Geräte müssen im selben WLAN sein.\n4. Öffne diese Adresse am PC im Browser und zieh die Dateien aus dem Ordner auf die Seite. VLC muss dabei offen bleiben.\n5. Danach spielst du die Musik in VLC ab. In der Musik-App von Apple erscheint sie nicht."), TextWrapping = TextWrapping.Wrap }, vlc } },
+            };
+        }
         static SelectableTextBlock Hint(string text) => new() { Text = text, TextWrapping = TextWrapping.Wrap, Classes = { "hint" } };
         Grid.SetColumn(_browse, 1);
         Grid.SetColumn(_show, 2);
@@ -77,7 +88,8 @@ public sealed class DeviceWindow : JobWindow
                 Group(T("Auswahl"), _what),
                 Group(T("Format"), _mp3, _same, Hint(T($"Vorhandene MP3 werden kopiert, alles andere wird umgewandelt ({Mp3Maker.Describe(model.Settings)}). Die Sammlung bleibt unverändert."))),
                 Group(T("Ordner auf dem Gerät"), new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 8, Children = { _target, _browse, _show } },
-                    Hint(T("Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys. iPhone und iPod nehmen Musik nur über die Programme von Apple an."))),
+                    Hint(T("Handy mit Android: Zeigt Windows dafür keinen Laufwerksbuchstaben, wähl hier einen Ordner auf dem PC und zieh ihn danach im Explorer in den Ordner „Music“ des Handys."))),
+                Apple(),
             },
         });
         Opened += async (_, _) =>

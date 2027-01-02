@@ -1,3 +1,4 @@
+using System.Net;
 using System.Security.Cryptography;
 using PhonoCrate.Core;
 
@@ -157,4 +158,86 @@ public class Mp3Tests
     }
 
     private sealed class Now(Action<(string Text, double Fraction)> action) : IProgress<(string Text, double Fraction)> { public void Report((string, double) value) => action(value); }
+
+    private WebPlayer Page(List<WebDevice> devices, params CollectionItem[] items) => new(IPAddress.Loopback, 0, new(() => Task.FromResult<IReadOnlyList<CollectionItem>?>(items),
+        (i, _) => CoverFiles.Load(i, Settings), (i, n, source, ct) => new Mp3Maker(Settings, NoTool).Convert(i, n, source, ct), () => [.. devices], devices.Add, () => { }));
+
+    [Fact]
+    public async Task ImBrowserHören()
+    {
+        var item = Album("Back in Black", ".flac", false, "Hells Bells", "Shoot to Thrill");
+        var old = Album("Highway to Hell", ".mp3", false, "Touch Too Much");
+        var flac = Directory.GetFiles(item.Folder, "01*.flac").Single();
+        var before = Directory.GetFiles(Root, "*", SearchOption.AllDirectories).ToDictionary(f => f, Hash);
+        var devices = new List<WebDevice>();
+        var page = Page(devices, item, old);
+        using var stranger = new HttpClient();
+        using var phone = new HttpClient();
+        phone.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (iPod touch; CPU iPhone OS 15_8 like Mac OS X)");
+        var invitation = page.Invite();
+        var root = new Uri(new Uri(invitation), "/").ToString();
+
+        // Ohne Einladung gibt es nichts, und ein bloßer Abruf verbraucht sie nicht.
+        foreach (var path in new[] { "", "liste", "neu/falsch" }) Assert.Equal(HttpStatusCode.Forbidden, (await stranger.GetAsync(root + path)).StatusCode);
+        Assert.Contains("method=\"post\"", await stranger.GetStringAsync(invitation));
+        Assert.Empty(devices);
+        Assert.Contains("id=\"audio\"", await (await phone.PostAsync(invitation, null)).Content.ReadAsStringAsync());
+        Assert.Equal("iPod", Assert.Single(devices).Name);
+        Assert.Equal(HttpStatusCode.Forbidden, (await stranger.PostAsync(invitation, null)).StatusCode);
+        page.Invite();
+        page.StopInviting();
+        Assert.Equal(HttpStatusCode.Forbidden, (await stranger.PostAsync(root + "neu/", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await stranger.GetAsync(root + "liste")).StatusCode);
+
+        // Ein fremder Name für diesen PC kommt auch mit Schlüssel nicht durch.
+        var foreign = new HttpRequestMessage(HttpMethod.Get, root) { Headers = { Host = "example.com" } };
+        Assert.Equal(HttpStatusCode.NotFound, (await phone.SendAsync(foreign)).StatusCode);
+        Assert.Equal(HttpStatusCode.MethodNotAllowed, (await phone.DeleteAsync(root + "liste")).StatusCode);
+
+        using var zipped = new System.IO.Compression.GZipStream(await phone.GetStreamAsync(root + "liste"), System.IO.Compression.CompressionMode.Decompress);
+        using var list = await System.Text.Json.JsonDocument.ParseAsync(zipped);
+        Assert.DoesNotContain(Root, list.RootElement.GetRawText());
+        var albums = list.RootElement.GetProperty("alben").EnumerateArray().ToList();
+        Assert.Equal(["Back in Black", "Highway to Hell"], albums.Select(a => a.GetProperty("name").GetString()));
+        var songs = albums[0].GetProperty("lieder").EnumerateArray().ToList();
+        Assert.Equal(["Hells Bells", "Shoot to Thrill"], songs.Select(s => s.GetProperty("name").GetString()));
+        string Song(int album, string can) => $"{root}lied/{albums[album].GetProperty("id").GetString()}/1?k={can}";
+
+        Assert.Equal("image/jpeg", (await phone.GetAsync($"{root}bild/{albums[0].GetProperty("bild").GetString()}")).Content.Headers.ContentType!.MediaType);
+        Assert.Equal(HttpStatusCode.NotFound, (await phone.GetAsync(root + "bild/..%2f..")).StatusCode);
+
+        // FLAC so, wie es ist, auch stückweise wie Safari es holt.
+        var whole = await File.ReadAllBytesAsync(flac);
+        Assert.Equal(whole, await phone.GetByteArrayAsync(Song(0, "flac,ogg")));
+        var some = new HttpRequestMessage(HttpMethod.Get, Song(0, "flac")) { Headers = { Range = new(100, 1099) } };
+        var part = await phone.SendAsync(some);
+        Assert.Equal((HttpStatusCode.PartialContent, $"bytes 100-1099/{whole.Length}"), (part.StatusCode, part.Content.Headers.ContentRange!.ToString()));
+        Assert.Equal(whole[100..1100], await part.Content.ReadAsByteArrayAsync());
+
+        // Kann der Browser kein FLAC, kommt ein MP3, das beim Beenden wieder verschwindet.
+        var mp3 = await phone.GetAsync(Song(0, ""));
+        Assert.Equal("audio/mpeg", mp3.Content.Headers.ContentType!.MediaType);
+        Assert.InRange(mp3.Content.Headers.ContentLength!.Value, 50_000, 200_000);
+        Assert.Equal(HttpStatusCode.OK, (await phone.GetAsync(Song(1, "flac"))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await phone.GetAsync(Song(0, "").Replace("/1?", "/9?"))).StatusCode);
+
+        // Entfernt heißt sofort draußen.
+        devices.Clear();
+        Assert.Equal(HttpStatusCode.Forbidden, (await phone.GetAsync(Song(0, "flac"))).StatusCode);
+        page.Dispose();
+        await Assert.ThrowsAsync<HttpRequestException>(() => phone.GetAsync(root));
+        Assert.Equal(before, Directory.GetFiles(Root, "*", SearchOption.AllDirectories).ToDictionary(f => f, Hash));
+    }
+
+    [Theory]
+    [InlineData("", 0, 99, false)]
+    [InlineData("bytes=0-1", 0, 1, true)]
+    [InlineData("bytes=50-", 50, 99, true)]
+    [InlineData("bytes=-10", 90, 99, true)]
+    [InlineData("bytes=90-500", 90, 99, true)]
+    [InlineData("bytes=100-", -1, 0, true)]
+    [InlineData("bytes=0-1,5-6", 0, 99, false)]
+    [InlineData("bytes=x-y", 0, 99, false)]
+    [InlineData("bytes=5-99999999999999999999", 0, 99, false)]
+    public void TeilDerDatei(string head, long from, long to, bool part) => Assert.Equal((from, to, part), WebPlayer.Range(head, 100));
 }

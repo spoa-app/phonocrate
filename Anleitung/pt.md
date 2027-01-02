@@ -1,4 +1,4 @@
-# PhonoCrate 0.40.0
+# PhonoCrate 0.51.0
 
 Guarda CD de áudio no Windows 10 e 11 (64 bits) como FLAC, MP3 ou ambos, com etiquetas, capas e nomes de ficheiro à tua escolha. O separador **DVD** guarda DVD.
 
@@ -36,7 +36,10 @@ A demonstração guarda ficheiros reais na pasta dos CD extraídos e usa dados i
 
 - **Correspondência clara:** o programa carrega os dados e a capa, guarda tudo e ejeta o CD. Depois podes inserir o seguinte. Depois de ejetado, o último CD lido continua visível até inserires um novo. Assim podes corrigi-lo logo: muda o artista, o álbum, o número do CD ou os títulos, ou procura na internet, e depois **Gravar etiquetas**. Isso altera etiquetas, nomes de ficheiros e pasta. Enquanto houver algo por guardar, o CD seguinte espera. Para desativar: Definições, **Unidade**.
 - **Nenhuma correspondência, ou nenhuma segura:** não guarda nada e avisa-te com um som. Escreve o artista e/ou o álbum e prime Enter. Se um álbum encontrado corresponder no número e na duração das faixas, o resto é automático. Caso contrário, escolhe a edição certa na lista e clica em **Guardar**.
-- **Não se encontra em lado nenhum:** escreve os títulos à mão e clica em **Guardar**.
+- **Código de barras em vez do nome:** escreve o número sob o código de barras no campo **Código de barras** e prime Enter. Um leitor de mão que funcione como teclado também serve, mesmo com o cursor em artista ou álbum. A procura usa o MusicBrainz. Nem todos os CD têm lá o código de barras; nesse caso, procura pelo nome.
+- **Digitalizar o código de barras:** **Digitalizar**, ao lado do campo, abre uma janela com duas opções. **Webcam:** segura a parte de trás da caixa à frente dela; a janela fecha-se logo que o número é reconhecido. **Telemóvel:** digitaliza o código QR com a aplicação da câmara e, na página que se abre, fotografa o código de barras. A janela fica aberta para os CD seguintes. Não precisas de instalar nada, mas o PC e o telemóvel têm de estar no mesmo Wi-Fi. Se a firewall do Windows perguntar, permite redes privadas. As imagens são analisadas apenas no teu PC e não são guardadas.
+- **Discogs como segunda fonte:** se o MusicBrainz não encontrar nada seguro para um código de barras ou um nome, o programa pergunta ao Discogs. Precisas lá de uma conta gratuita e de uma chave própria: **Definições > Dados dos títulos > Obter chave**, clica em “Generate new token” no Discogs e cola-a. Não precisas de criar uma aplicação. Sem chave ou sem a caixa marcada, o Discogs fica desligado. De lá vêm apenas dados do álbum, não capas. Uma ligação por cima da lista de faixas mostra quando os dados são do Discogs.
+- **Não se encontra em lado nenhum:** escreve os títulos à mão e clica em **Guardar**. Se o MusicBrainz ainda não conhecer o CD, aparece **Adicionar ao MusicBrainz**: o navegador abre-se com os dados preenchidos, tu verificas e envia-los lá com uma conta gratuita. Só CD originais comprados, nada de gravados em casa nem cópias, e só dados da capa ou do CD. Vê primeiro se o álbum já lá está.
 - **Erros de leitura:** o CD fica na unidade e a faixa afetada fica assinalada na lista de faixas e no registo. O álbum aparece depois na lista **Por completar**. Se a unidade encravar cinco minutos ao todo numa faixa, passa à seguinte. **Ejetar** também funciona durante a leitura e cancela-a.
 - **Proteção anticópia:** a partir do ano 2000 houve CD com um índice propositadamente errado. O programa avisa e não os lê.
 
@@ -61,7 +64,7 @@ Os artistas estão à esquerda, com os seus álbuns ao lado; o álbum escolhido,
 
 Clica num artista à esquerda para ver só os seus álbuns, ou em **Todos os artistas** para voltar a ver tudo. Por cima da lista podes mudar para **Compositores**, por exemplo para a música clássica. O programa memoriza isso para cada área. Os álbuns sem essa indicação estão em **Sem compositor**; preenche-a aí com **Editar**, também para vários álbuns de uma vez. Para ver só os álbuns, escolhe em cima à direita **Álbuns** em vez de **Artistas e álbuns**. Da próxima vez, a coleção abre da mesma forma.
 
-A coleção é uma janela própria, com o seu lugar na barra de tarefas. Se fechares a janela principal, a coleção continua aberta e a música não para. **Mostrar a janela principal**, entre as outras ações, trá-la de volta, e também a inserção de um CD ou DVD. O programa termina quando as duas janelas estão fechadas. Mudas isto nas definições, no primeiro separador, com **Coleção numa janela própria**. Com **Abrir a coleção ao iniciar** aparece logo.
+A coleção é uma janela própria, com o seu lugar na barra de tarefas. Se fechares a janela principal, a coleção continua aberta e a música não para. **Mostrar a janela principal**, entre as outras ações, trá-la de volta, e também a inserção de um CD ou DVD. O programa termina quando as duas janelas estão fechadas. Mudas isto nas definições, no primeiro separador, com **Coleção numa janela própria**. Com **Abrir a coleção ao iniciar** aparece logo. As **definições** abrem-se aqui com a roda dentada em cima à direita, como na janela principal.
 
 O botão **Coleção** mostra todos os CD da pasta da coleção. A pesquisa também encontra partes de palavras em título, artista, álbum, género e ano. Várias palavras restringem mais o resultado, os acentos não contam. Também podes limitar os anos e alternar entre **Álbuns** e **Faixas individuais**. A lista **Todos os CD** por baixo da pesquisa mostra o que falta e em quantos CD. Escolhe uma entrada para veres só esses; com **Selecionar tudo** e **Editar** mudas todos de uma vez:
 
@@ -86,7 +89,7 @@ Se a pasta da coleção não estiver acessível, por exemplo porque o NAS está 
 
 **Procurar capa:** se faltar a capa, ao lado do álbum escolhido aparecem **Procurar capa** e **Escolher imagem do PC**. A procura mostra capas da Internet para o artista e o álbum, também de edições diferentes. Se não encontrar nada, encurta o título. A imagem escolhida vai para a pasta e para os ficheiros de música, tudo o resto fica como está. Se nenhuma servir, **Procurar imagens no Google** abre o teu navegador com o artista e o álbum. Aí, clica com o botão direito na imagem, escolhe «Copiar imagem» e clica no programa em **Colar imagem** ou prime Ctrl+V. Também podes arrastar para a janela a imagem do navegador ou um ficheiro de imagem. As imagens da rede podem estar protegidas por direitos de autor.
 
-**Uniformizar grafias:** se um artista, álbum ou título aparecer na coleção com grafias diferentes, como «AC-DC» e «ACDC», o botão **Grafias** por cima da lista mostra o número de propostas. Aí vês as grafias com a capa e o número de álbuns. Um clique fixa a certa, ou escreves outra, por exemplo «AC/DC». Em caso de dúvida vale o que está na capa. **Ver na internet** pergunta ao MusicBrainz e ao Wikidata. Depois o programa uniformiza todos os álbuns em segundo plano, e a grafia vale também para CD novos e música importada. Em **Fixadas** alteras ou eliminas a grafia e anulas as alterações. A frequência com que o programa procura novas diferenças define-se em Definições, Dados dos títulos, em **Verificar grafias**, incluindo «Nunca». Por si só, altera apenas o que fixaste. Os ficheiros e as pastas mantêm o nome, a não ser que marques **Mudar os nomes de ficheiros e pastas segundo o padrão**.
+**Uniformizar grafias:** se um artista, álbum ou título aparecer na coleção com grafias diferentes, como «AC-DC» e «ACDC», o botão **Grafias** por cima da lista mostra o número de propostas. Aí vês as grafias com a capa e o número de álbuns. Um clique fixa a certa, ou escreves outra, por exemplo «AC/DC». Em caso de dúvida vale o que está na capa. **Ver na internet** pergunta ao MusicBrainz e ao Wikidata. Depois o programa uniformiza todos os álbuns em segundo plano, e a grafia vale também para CD novos e música importada. Em **Fixadas** alteras ou eliminas a grafia e anulas as alterações. A frequência com que o programa procura novas diferenças define-se em Definições, Dados dos títulos, em **Verificar grafias**, incluindo «Nunca». Por si só, altera apenas o que fixaste. Os ficheiros e as pastas mantêm o nome, a não ser que marques **Mudar os nomes de ficheiros e pastas segundo o padrão**. Também são verificados erros de escrita como «Alanis Morrisette» e o compositor. Na janela principal e ao editar, o programa pergunta logo por baixo do campo do artista, por exemplo: Querias dizer «Alanis Morissette»? Para isso envia o nome ao MusicBrainz, se estiver ligado. Só muda alguma coisa se aceitares. Se mudares o artista do álbum, as faixas com o mesmo nome mudam também.
 
 **Pasta:** junto ao álbum escolhido aparece a pasta onde estão os ficheiros. Um clique abre-a.
 
@@ -113,7 +116,7 @@ Uma canção que está num álbum e num best of não conta como duplicada. Para 
 
 ## Música clássica, bandas sonoras e audiolivros
 
-O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas sonoras**, **Audiolivros**, **Sons da natureza** e **Sons e efeitos**. Guia-se pelo género, nos CD também pelo MusicBrainz, e conta os ficheiros M4B como audiolivros. Tudo fica numa só coleção, onde podes mostrar uma área sozinha. Se o programa se enganar, muda a **Área** na janela principal ou em **Editar**, também para vários álbuns de uma vez. O género fica como está.
+O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas sonoras**, **Audiolivros**, **Sons da natureza** e **Sons e efeitos**. Guia-se pelo género, nos CD também pelo MusicBrainz, e conta os ficheiros M4B como audiolivros. Tudo fica numa só coleção, onde podes mostrar uma área sozinha. Se o programa se enganar, muda a **Área** na janela principal ou em **Editar**, também para vários álbuns de uma vez. Se escolheres tu a área, o programa preenche também o género correspondente, por exemplo «Audiolivro». Fica em primeiro lugar, os géneros existentes ficam a seguir, separados por ponto e vírgula, e valores sem significado como «misc» desaparecem. Se mudares de novo de área, desaparece. Em Definições, **Áreas**, escolhes para cada área qual é o género e se é preenchido.
 
 **Áreas tuas:** em Definições, **Áreas**, crias as tuas, por exemplo para canções infantis. Podes mudar o nome, ordenar e desativar todas menos Música, e remover as tuas. Com as **Palavras-chave** o programa classifica sozinho: contam no género e como palavras inteiras no título do álbum. Um género conhecido vem antes do título, por isso uma banda sonora de «Star Trek» continua em Bandas sonoras. O que defines à mão mantém-se sempre. Se removeres uma área, o programa pergunta para que outra vão os seus álbuns. Os ficheiros ficam onde estão.
 
@@ -124,6 +127,8 @@ O programa divide os álbuns pelas áreas **Música**, **Clássica**, **Bandas s
 ## Editar etiquetas e capas
 
 Seleciona um álbum na **Coleção**, ou vários com Ctrl e Shift, e clica em **Editar**. Também funciona com faixas individuais, se mudares no topo para **Faixas individuais**.
+
+**Desfazer:** Depois de uma alteração aparece em baixo o botão **Desfazer**. Repõe etiquetas, nomes de ficheiros, pastas e capas de todos os álbuns dessa alteração, mesmo que tenham sido muitos. Funciona para a última alteração e enquanto o programa estiver aberto.
 
 **Sem passar pela coleção:** arrasta a pasta de um álbum ou os seus ficheiros do Explorador para a janela principal ou para a coleção. Também funciona com álbuns que ainda estão na pasta dos CD copiados. A pasta precisa do ficheiro `cd-info.json`. Se a pasta estiver noutro sítio, por exemplo numa pen, só mudam as etiquetas e os nomes dos ficheiros, e a pasta mantém o nome.
 
@@ -143,10 +148,14 @@ Na **Coleção**, marca álbuns ou faixas e clica em **Reproduzir**. Um duplo cl
 
 - **Fila de espera:** o botão com as linhas na barra abre-a. Arrasta para lá álbuns ou faixas com o rato e muda a ordem, ou usa os botões e a tecla Alt com as setas.
 - **Transição:** define até 12 segundos na fila. Desligada, as faixas seguem-se sem pausa, o ideal para álbuns ao vivo e música clássica.
+- **Visualização da música:** por cima da barra na coleção, com dois ponteiros como num leitor de cassetes, com barras por altura do som ou como forma de onda. Verde é normal, laranja alto, vermelho perto do limite. Um clique no título recolhe-a.
+- **Equalizador:** também por cima da barra, no início recolhido e desligado. Dez controlos de 31 Hz a 16 kHz, modelos prontos como **Realçar graves** ou **Clássica** e os teus. Um duplo clique põe um controlo a zero. Com **De acordo com a área** o modelo muda sozinho, por exemplo para audiolivros. Só altera o que ouves, nunca os ficheiros, e baixa o volume para que nada distorça. No equalizador escolhes 5, 10, 15 ou 31 bandas e podes introduzir as tuas em **Frequências**.
+- **Ganhar espaço:** Um clique no título recolhe intérpretes, álbuns, capa ou faixas numa tira estreita, o clique seguinte repõe-nos. **Compacto** deixa só álbuns e faixas, **Mostrar tudo** repõe tudo.
+- **Ver menos:** Nas definições, em **Vista**, desmarca tudo o que não precisas nas janelas ou clica em **Só o essencial**. As funções ficam, só desaparece a apresentação. Avisos e erros vês sempre.
 - **O que vem a seguir:** na coleção e na fila, a faixa atual está a verde e tem um ▶. A seguinte é amarelo-claro (+1), a que vem depois amarelo mais escuro (+2) e a terceira laranja-claro (+3). O Auto-DJ também define as três seguintes com antecedência, assim que conhece o tempo delas. Se mudares algo de sítio, a ordem muda logo.
 - **Auto-DJ:** o botão com os auscultadores na barra liga-o. Escolhe da fila a faixa cujo andamento melhor se ajusta, ajusta o andamento até 8 % sem mudar a altura do som e mistura as duas no compasso. Depois, a faixa volta ao seu próprio andamento. O que moves tu fica no seu lugar. Se nenhum andamento servir ou não houver um ritmo claro, faz uma transição simples. Da primeira vez determina o andamento em segundo plano, alguns segundos por faixa. Não altera os teus ficheiros de música, só a ordem da fila.
 - **Dois pratos:** o botão com os dois discos na barra abre-os, para misturares tu mesmo. Arrasta faixas da coleção ou da fila para o prato A e o prato B. Ao carregar uma faixa pela primeira vez, o programa determina tempo, compasso e forma de onda. Em cima correm as duas formas de onda, uma sobre a outra: azul é o baixo, cinzento o resto, as linhas inteiras marcam o início de cada compasso e os traços curtos as outras batidas. **No compasso** assume o tempo e o compasso do outro prato, o tom não muda. À mão mudas o tempo até 16 %, um duplo clique no controlo repõe-no. Com o controlo de transição passas de um prato para o outro, **Passar para o outro** faz isso em 8 segundos. Os pratos e o leitor normal nunca tocam ao mesmo tempo. Se fechares a janela, a música para. Não há pré-escuta com auscultadores.
-- **Sem modo DJ:** se não quiseres ver nem Auto-DJ nem pratos, tira o visto de **Mostrar o modo DJ** nas definições, em **Saída**.
+- **Sem modo DJ:** se não quiseres ver nem Auto-DJ nem pratos, tira o visto de **Mostrar o modo DJ** nas definições, em **Vista**.
 - **Mesmo volume para todas as faixas:** o programa mede cada faixa na primeira audição e guarda o resultado junto das definições. Não altera os ficheiros de música. Um álbum reproduzido por ordem mantém as suas passagens suaves e fortes.
 - **Formatos:** o programa reproduz sozinho FLAC, MP3, OGG, Opus, WAV e AIFF. Para M4A, M4B, WMA e outros precisa do ffmpeg.
 
@@ -181,7 +190,7 @@ O separador **DVD** converte os DVD de filmes em ficheiros MP4 e os DVD de dados
 
 ## Atualizações
 
-Em Definições, **Atualizações**, vês se há uma nova versão e o que muda. O botão de atualização transfere-a do GitHub, verifica a soma de verificação e substitui `PhonoCrate.exe`. As definições e a coleção ficam. No arranque, o programa avisa de uma nova versão, mas não instala nada por si. O programa só corre uma vez: um segundo arranque traz a janela aberta para a frente.
+Em Definições, **Atualizações**, vês se há uma nova versão e o que muda. O botão de atualização transfere-a do GitHub, verifica a soma de verificação e substitui `PhonoCrate.exe`. As definições e a coleção ficam. O programa verifica no arranque e depois de seis em seis horas. Enquanto houver uma nova versão, a roda dentada e o separador **Atualizações** ficam a cores. Não instala nada por si. O programa só corre uma vez: um segundo arranque traz a janela aberta para a frente.
 
 Se uma nova versão não arrancar, a anterior está ao lado como `PhonoCrate.alt.exe`.
 
@@ -292,9 +301,17 @@ Marca álbuns ou faixas na coleção e clica em baixo em **Criar MP3**. Os fiche
 - **Formato:** Em MP3 funciona em qualquer aparelho. Os MP3 existentes são copiados, tudo o resto é convertido. Caso contrário, os ficheiros são copiados tal como estão.
 - **Da próxima vez** o programa só copia o que é novo ou foi alterado. No destino não apaga nada e não mexe em ficheiros que não são dele. O que copiou fica anotado lá em `phonocrate-export.json`.
 - **Android:** Se o Windows não mostrar uma letra de unidade para o telemóvel, escolhe uma pasta no PC e arrasta-a depois no Explorador para a pasta «Music» do telemóvel.
-- **iPhone e iPod:** Só aceitam música através dos programas da Apple. Copia a música em MP3 para uma pasta do PC e adiciona lá essa pasta. O iTunes não suporta FLAC.
+- **iPhone e iPod touch:** O mais simples é a aplicação gratuita [VLC](https://apps.apple.com/app/vlc-media-player/id650377962). Copia aqui a música para uma pasta do PC, ativa no VLC, em Rede, a partilha por Wi-Fi, abre no navegador do PC o endereço mostrado e arrasta os ficheiros para a página. Os dois aparelhos têm de estar no mesmo Wi-Fi e o VLC tem de ficar aberto. A música fica depois no VLC, não na aplicação de música da Apple. Os passos estão também na janela, em **iPhone e iPod touch: como fazer**. Para a aplicação de música da Apple, adiciona a pasta no programa da Apple no PC; o iTunes não suporta FLAC.
 
 Ejeta a pen ou o cartão no Windows antes de os retirares. **Transferir para o leitor** é outra coisa: mantém um aparelho como o Bluesound Vault a par de toda a coleção.
+
+## Ouvir no navegador
+
+**Ouvir no navegador** na coleção mostra os teus álbuns no telemóvel, tablet ou iPod, com capas, pesquisa e leitor. Não precisas de nenhuma aplicação. De início está desligado.
+
+- Liga-o na janela e digitaliza o código QR com a aplicação da câmara. Cada código serve para um dispositivo. Depois guarda a página como marcador.
+- O PC tem de estar ligado com o PhonoCrate a funcionar, e ambos na mesma rede. Podes remover os dispositivos ligados em qualquer altura. Não podem alterar nem apagar nada.
+- O que o navegador não consegue reproduzir é convertido para MP3 durante a reprodução, por isso a primeira faixa começa um pouco mais tarde. Para formatos diferentes de FLAC e MP3 é preciso o ffmpeg.
 
 ## Reescrever as etiquetas mais tarde
 
@@ -330,6 +347,7 @@ Os DVD de bónus não contam. Se faltar o número do CD nos dados, escreve-o na 
 
 - MusicBrainz para os dados dos títulos, Cover Art Archive para as capas: ativos, gratuitos, sem registo. Wikidata apenas quando consultas uma grafia.
 - GnuDB, o sucessor do freedb: é consultado quando o MusicBrainz não tem a certeza. O serviço exige um endereço de e-mail. Escreve-o em Definições, Dados dos títulos, senão é ignorado.
+- Discogs: This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs.
 - Base de dados CUETools para comparar somas de verificação: ativa, sem registo. Só é transmitido o índice do CD.
 
 A pasta `Datenschutz` explica que dados são transmitidos (`pt.md`).
@@ -356,7 +374,7 @@ Ainda ninguém o experimentou com um leitor de ecrã. Se usas um, conta-nos no G
 
 ## Se algo não funcionar
 
-Podes selecionar as mensagens com o rato e copiá-las com Ctrl+C, e as linhas das listas também com o botão direito. **Copiar dados** na janela principal põe na área de transferência tudo sobre o CD inserido.
+Podes selecionar os textos com o rato e copiá-los com Ctrl+C. Em listas, botões e etiquetas, usa o botão direito. **Copiar dados** na janela principal põe na área de transferência tudo sobre o CD inserido.
 
 - A janela fica vazia ou o programa não arranca: envia `start.log`, `fehler.log` e, se existir, `haenger.dmp` de `%APPDATA%\PhonoCrate`. Os ficheiros ficam no teu PC até os enviares.
 - Um CD não é reconhecido: clica em **Ler CD** e verifica o campo «Unidade» em Definições, Unidade.

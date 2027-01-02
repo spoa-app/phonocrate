@@ -18,7 +18,7 @@ public sealed class ChooseDiscWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Escape) Close(); };
         var panel = new StackPanel { Margin = new Thickness(16), Spacing = 8 };
-        panel.Children.Add(new TextBlock { Text = T("In diesem Ordner liegen mehrere CDs. Welche willst du neu taggen?") });
+        panel.Children.Add(new SelectableTextBlock { Text = T("In diesem Ordner liegen mehrere CDs. Welche willst du neu taggen?") });
         foreach (var (file, record) in files.Select(f => (f, Read(f))).Where(x => x.Item2 != null).OrderBy(x => x.Item2!.Album.DiscNumber))
         {
             var button = new Button

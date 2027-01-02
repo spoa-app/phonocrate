@@ -24,7 +24,17 @@ public sealed class EditWindow : Window
         public string Number { get; set; } = track.ShownNumber.ToString();
         public string Album => $"{item.Album.Artist} – {item.Album.Title}{(item.Album.DiscCount > 1 ? T($", CD {item.Album.DiscNumber}") : "")}";
         public string Title { get; set; } = track.Title;
-        public string Artist { get => _artist; set { _artist = value; PropertyChanged?.Invoke(this, new(nameof(Artist))); } }
+        public string Artist { get => _artist; set { _artist = value; Follows = Spellings.Follows(value, AlbumArtist); PropertyChanged?.Invoke(this, new(nameof(Artist))); } }
+        private string AlbumArtist { get; set; } = item.Album.Artist;
+        private bool Follows { get; set; } = Spellings.Follows(track.Artist, item.Album.Artist);
+        /// <summary>Der Künstler des Albums ist geändert, Titel mit demselben Namen gehen mit. Null heißt: wie bisher.</summary>
+        public void Follow(string? artist)
+        {
+            AlbumArtist = artist ?? item.Album.Artist;
+            if (!Follows) return;
+            _artist = artist ?? track.Artist;
+            PropertyChanged?.Invoke(this, new(nameof(Artist)));
+        }
     }
 
     private static string Keep => T("‹beibehalten›");
@@ -82,6 +92,14 @@ public sealed class EditWindow : Window
         _areas = areas.Count > 1 ? [null, .. Areas.All.Cast<Area?>()] : [.. Areas.All.Cast<Area?>()];
         _area.ItemsSource = _areas.Select(a => a is { } known ? Areas.NameOf(known) : Keep).ToList();
         _area.SelectedIndex = _areaBefore = areas.Count > 1 ? 0 : _areas.IndexOf(areas[0]);
+        var (shown, filling) = (_area.SelectedIndex, new AreaGenre());
+        _area.SelectionChanged += (_, _) =>
+        {
+            var at = _area.SelectedIndex;
+            // Bei verschiedenen Genres oder Bereichen rechnet erst das Speichern für jedes Album.
+            if (at >= 0 && shown >= 0 && Value(_genre) is { } genre && _areas[shown] is { } from && _areas[at] is { } to) _genre.Text = filling.Choose(genre, from, to);
+            shown = at;
+        };
         _number.IsVisible = items.Count > 1;
         _number.IsCheckedChanged += (_, _) => _disc.IsEnabled = _discs.IsEnabled = _number.IsChecked != true;
 
@@ -103,7 +121,19 @@ public sealed class EditWindow : Window
             fields.Children.Add(text);
             fields.Children.Add(control);
         }
-        Line(0, T("Künstler"), _artist);
+        var hintLine = new ArtistHint { Take = name => _artist.Text = name };
+        var who = new StackPanel { Children = { _artist, hintLine } };
+        Line(0, T("Künstler"), who);
+        Zugang.Benenne(_artist, T("Künstler"));
+        // Bei verschiedenen Künstlern gibt es nichts zu prüfen.
+        void AskArtist() { if (_wholeAlbums) hintLine.Ask(model, Value(_artist) ?? "", _items.All(i => i.Album.ReleaseId != null && i.Album.Artist == Value(_artist))); }
+        _artist.PropertyChanged += (_, e) =>
+        {
+            if (e.Property != ComboBox.TextProperty || Value(_artist) == "") return;
+            foreach (var r in _rows) r.Follow(Value(_artist));
+            AskArtist();
+        };
+        Opened += (_, _) => AskArtist();
         Line(1, T("Album"), _album);
         Line(2, T("Jahr"), _year);
         Line(3, T("Genre"), _genre);
@@ -124,7 +154,7 @@ public sealed class EditWindow : Window
         };
         Grid.SetColumn(picture, 1);
         var album = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 16, Children = { fields, picture }, IsVisible = _wholeAlbums };
-        var hint = new TextBlock { Classes = { "hint" }, IsVisible = !_wholeAlbums, Text = T("Album, Jahr, Genre und Cover gelten immer für das ganze Album. Dafür in der Sammlung „Alben“ statt „Einzelne Titel“ wählen.") };
+        var hint = new SelectableTextBlock { Classes = { "hint" }, IsVisible = !_wholeAlbums, Text = T("Album, Jahr, Genre und Cover gelten immer für das ganze Album. Dafür in der Sammlung „Alben“ statt „Einzelne Titel“ wählen.") };
 
         var fill = new Button { Content = T("Eintragen") };
         fill.Click += (_, _) => { if ((_performer.Text ?? "").Trim() is { Length: > 0 } name) foreach (var r in _rows) r.Artist = name; };
@@ -210,7 +240,7 @@ public sealed class EditWindow : Window
         grid.Children.AddRange([number, title, artist]);
         if (several)
         {
-            var album = new TextBlock { Text = row.Album, Classes = { "hint" }, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
+            var album = new SelectableTextBlock { Text = row.Album, Classes = { "hint" }, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
             ToolTip.SetTip(album, row.Album);
             Grid.SetColumn(album, 3);
             grid.Children.Add(album);
@@ -257,7 +287,7 @@ public sealed class EditWindow : Window
         if (!_wholeAlbums) return edit;
         (edit.Artist, edit.Title, edit.Year, edit.Genre, edit.NumberDiscs) = (Value(_artist), Value(_album), Value(_year), Value(_genre), _number.IsChecked == true);
         edit.Composer = Value(_composer);
-        if (_area.SelectedIndex != _areaBefore) edit.Area = _areas[_area.SelectedIndex];
+        if (_area.SelectedIndex != _areaBefore) (edit.Area, edit.FillGenre) = (_areas[_area.SelectedIndex], true);
         if (edit.Artist == "" || edit.Title == "") { _status.Text = T("Künstler und Album dürfen nicht leer sein."); return null; }
         if (edit.Year is { Length: > 0 } year && !(year.Length >= 4 && year[..4].All(char.IsAsciiDigit))) { _status.Text = T("Das Jahr braucht vier Ziffern."); return null; }
         if (edit.NumberDiscs) return edit;

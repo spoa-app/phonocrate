@@ -1,5 +1,70 @@
 # Änderungen an PhonoCrate
 
+## 0.51.0 (02.01.2027)
+
+- Neu: **Rückgängig.** Nach dem Bearbeiten erscheint in der Sammlung ein Knopf, der die letzte Änderung zurücknimmt: Tags, Dateinamen, Ordner und Cover, auch bei mehreren Alben auf einmal. Das geht, bis du das Programm schließt oder die nächste Änderung machst. Wurde ein Album danach noch anders geändert, bleibt es, wie es ist, und das Programm sagt es.
+
+## 0.50.0 (02.01.2027)
+
+- Neu: In der Sammlung klappst du Interpreten, Alben, Cover und Titel mit einem Klick auf die Überschrift zu einem schmalen Streifen ein, der nächste Klick holt sie zurück. Die übrigen Teile bekommen den Platz. **Kompakt** lässt nur Alben und Titel stehen, **Alles zeigen** holt alles zurück. Das Programm merkt es sich.
+- Neu: **Einstellungen, Ansicht.** Hier blendest du aus, was du auf den Fenstern nicht brauchst, einzeln oder mit „Nur das Nötigste“. Ab Werk ist alles zu sehen. Warnungen und Fehler erscheinen immer. „DJ-Modus anzeigen“ steht jetzt auch dort.
+- Equalizer: wahlweise 5, 10, 15 oder 31 Bänder, und jede Frequenz lässt sich selbst eintragen. Der eingestellte Klang bleibt dabei möglichst gleich.
+- Behoben: Mit sehr großer Schrift konnte das Zahnrad in der Sammlung aus dem Fenster rutschen.
+
+## 0.49.0 (02.01.2027)
+
+- Neu: **Anzeige zur Musik** über der Abspielleiste der Sammlung, wahlweise zwei Zeiger wie am Tapedeck, Balken mit Frequenzen oder die Schwingung. Grün ist normal, orange laut, rot nah an der Grenze. Auch in den DJ-Decks, je Deck eine.
+- Neu: **Equalizer** mit zehn Bändern von 31 Hz bis 16 kHz, fertigen und eigenen Vorlagen. Ab Werk ist er aus. Er ändert nur, was du hörst, nie die Dateien, und senkt die Lautstärke so weit, dass nichts übersteuert.
+- Auf Wunsch wechselt die Vorlage passend zum Bereich, zum Beispiel für Hörbücher. Auch das ist ab Werk aus.
+- „Gleiche Lautstärke für alle Stücke“ steht jetzt auch direkt über der Abspielleiste.
+- Beide Teile lassen sich mit einem Klick auf die Überschrift einklappen, das Programm merkt es sich.
+
+## 0.48.0 (02.01.2027)
+
+- Neu: **Bei MusicBrainz eintragen.** Kennt MusicBrainz deine CD noch nicht, öffnet der Knopf dort die passende Seite, und alles ist schon ausgefüllt. Du prüfst die Angaben und schickst sie mit deinem kostenlosen Konto selbst ab. Danach erkennt jeder diese CD.
+- Vorher steht deutlich da, was erlaubt ist: nur gekaufte Original-CDs, keine selbst gebrannten und keine Kopien, und nur Angaben von der Hülle oder der CD.
+
+## 0.47.0 (02.01.2027)
+
+- Neu: **Im Browser hören.** Scanne einen QR-Code mit Handy, Tablet oder iPod, und du siehst dort deine Sammlung mit Covern, Suche und Player. Ohne App, nur im eigenen Netz und nur, solange PhonoCrate läuft.
+- Ab Werk ist das aus. Nur verbundene Geräte kommen hinein, sie können nichts ändern und lassen sich jederzeit entfernen.
+- Kann der Browser ein Format nicht abspielen, kommt das Stück als MP3.
+- Das Zahnrad für die Einstellungen steht jetzt auch in der Sammlung oben rechts, auch bei geschlossenem Hauptfenster.
+- Einstellungen, Titeldaten: MusicBrainz, GnuDB und Discogs stehen jetzt in eigenen Abschnitten, und Discogs hat ein eigenes Häkchen. Ein eingetragener Schlüssel wirkt weiter. „Schlüssel holen“ steht nur da, solange keiner eingetragen ist.
+
+## 0.46.0 (02.01.2027)
+
+- Neu: Ist ein Künstler wohl vertippt, fragt das Programm gleich unter dem Feld, zum Beispiel „Meintest du „Alanis Morissette“?“. Im Hauptfenster und unter „Bearbeiten“, geändert wird nur auf Klick.
+- Änderst du den Künstler eines Albums, gehen die Titel mit demselben Namen sofort mit.
+- „Schreibweisen“ findet jetzt auch Tippfehler wie „Morrisette“ und prüft den Komponisten mit.
+- Texte lassen sich fast überall mit der Maus markieren. In Listen, auf Knöpfen und Beschriftungen kopiert ein Rechtsklick.
+
+## 0.45.0 (02.01.2027)
+
+- Neu: **Musik auf iPhone und iPod touch.** Das Fenster „Auf Stick oder Handy“ zeigt Schritt für Schritt, wie sie mit der kostenlosen App VLC über WLAN dorthin kommt.
+- Steht eine neue Version bereit, sind das Zahnrad und der Reiter „Updates“ farbig hinterlegt. Gesucht wird jetzt auch im laufenden Betrieb, alle sechs Stunden.
+- Die Neuigkeiten zeigen Fettschrift statt Sternchen.
+
+## 0.44.0 (02.01.2027)
+
+- Neu: Wählst du bei einer CD oder einem Album den Bereich, steht das passende Genre gleich vorn, zum Beispiel „Hörbuch“. Vorhandene Genres bleiben dahinter, „misc“ und Ähnliches entfällt. Für jeden Bereich einstellbar, auch für eigene.
+- Mehrere Genres trennt ein Strichpunkt. Beim Übernehmen alter Musik bleiben jetzt alle Genres erhalten, nicht nur das erste.
+
+## 0.43.0 (02.01.2027)
+
+- Neu: Discogs als zweite Quelle für Albumdaten, wenn MusicBrainz zu Strichcode oder Namen nichts Sicheres findet. Dafür trägst du einen eigenen kostenlosen Schlüssel ein (Einstellungen, Titeldaten). Ohne Schlüssel bleibt Discogs aus.
+
+## 0.42.0 (02.01.2027)
+
+- Neu: **Scannen** neben dem Feld „Strichcode“ liest die Nummer mit der Webcam.
+- Oder mit dem Handy: QR-Code am Bildschirm scannen, auf der Seite den Strichcode fotografieren, fertig. Ohne App und nur im eigenen Netz. Das Fenster bleibt für die nächsten CDs offen.
+- Der Datenschutztext beschreibt, was dabei mit den Bildern geschieht.
+
+## 0.41.0 (02.01.2027)
+
+- Neu: Eine CD lässt sich auch über den Strichcode finden. Nummer ins Feld „Strichcode“ tippen oder mit einem Handscanner einlesen, Enter drücken. Passen Titelzahl und Titellängen, läuft der Rest automatisch.
+- Steht der Cursor bei Künstler oder Album, erkennt das Programm einen gescannten Strichcode dort ebenfalls.
+
 ## 0.40.0 (02.01.2027)
 
 - Neu: Die Sammlung geht mit den Interpreten links auf, daneben stehen die Alben des gewählten. Die Suche und die Bereiche grenzen beide Listen ein.

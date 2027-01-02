@@ -167,6 +167,12 @@ public class AreaTests
         var file = Directory.GetFiles(moved, "02*" + extension).Single();
         using (var f = TagLib.File.Create(file)) Assert.Equal(("Romantik", "Komponist 2", (Area?)Area.Classical), (f.Tag.FirstGenre, f.Tag.FirstComposer, Tagger.ReadArea(f)));
 
+        // Mehrere Genres stehen in jedem Format in der Datei und kommen vollständig zurück.
+        var more = Assert.Single(Collection.Scan(New).Items);
+        moved = Retagger.Run(more.RecordPath, new TagEdit { Genre = "Klassik; Romantik" }.Apply(more.Album, new Dictionary<int, (string, string)>()), null, s);
+        file = Directory.GetFiles(moved, "02*" + extension).Single();
+        using (var f = TagLib.File.Create(file)) Assert.Equal(["Klassik", "Romantik"], f.Tag.Genres.Select(g => g.Trim()));
+
         // Ein neuer Komponist gilt für alle Titel, und der festgelegte Bereich verschwindet wieder.
         var record = Path.Combine(moved, "cd-info.json");
         var album = new TagEdit { Composer = "Brahms" }.Apply(AlbumRecord.Load(record).Album, new Dictionary<int, (string, string)>());
@@ -199,5 +205,54 @@ public class AreaTests
         Assert.Equal((Area.Music, null), (Parse("Hans", "Live", "rock").Area, Parse("Hans; Franz", "", "rock").Composer));
         var classic = Parse("Mozart; Wiener Philharmoniker", "");
         Assert.Equal((Area.Classical, "Mozart"), (classic.Area, classic.Composer));
+    }
+
+    [Theory]
+    [InlineData("misc", "Music", "Audiobook", "Hörbuch")]
+    [InlineData("", "Music", "Audiobook", "Hörbuch")]
+    [InlineData("Krimi", "Music", "Audiobook", "Hörbuch; Krimi")]
+    [InlineData("audiobook; Krimi; Other", "Music", "Audiobook", "Hörbuch; Krimi")]
+    [InlineData("Classical; Barock", "Music", "Classical", "Klassik; Barock")]
+    [InlineData("Hörbuch; Krimi", "Audiobook", "Soundtrack", "Filmmusik; Krimi")]
+    [InlineData("Hörbuch; Krimi", "Audiobook", "Music", "Krimi")]
+    [InlineData("misc", "Audiobook", "Music", "misc")]
+    [InlineData("Folk, World, & Country", "Music", "Nature", "Naturgeräusche; Folk, World, & Country")]
+    [InlineData("Audiobook", "Audiobook", "Audiobook", "Audiobook")]
+    [InlineData("Yoga", "Music", "Entspannung", "Entspannung; Wellness; Yoga")]
+    [InlineData("misc", "Music", "Effects", "misc")]
+    public void BereichBringtSeinGenreMit(string genre, string from, string to, string expected)
+    {
+        var set = new AreaSet([new() { Id = "Entspannung", Name = "Ruhe", Genre = "Entspannung;Wellness" }, new() { Id = "Effects", FillGenre = false }]);
+        Assert.Equal(expected, set.GenreFor(genre, new(from), new(to)));
+    }
+
+    [Fact]
+    public void AusprobierenDerBereicheVerliertNichts()
+    {
+        var choice = new AreaGenre();
+        Assert.Equal("Hörbuch", choice.Choose("misc", Area.Music, Area.Audiobook));
+        Assert.Equal("Klassik", choice.Choose("Hörbuch", Area.Audiobook, Area.Classical));
+        Assert.Equal("misc", choice.Choose("Klassik", Area.Classical, Area.Music));
+        Assert.Equal("Hörbuch", choice.Choose("misc", Area.Music, Area.Audiobook));
+        // Von Hand ergänzt: Das bleibt.
+        Assert.Equal("Filmmusik; Krimi", choice.Choose("Hörbuch; Krimi", Area.Audiobook, Area.Soundtrack));
+    }
+
+    [Fact]
+    public void MehrereGenresVerratenDenBereich()
+    {
+        Assert.Equal(Area.Classical, Areas.OfGenre("Klassik; Pop"));
+        Assert.Equal(Area.Audiobook, Areas.OfGenre("Krimi; Hörbuch"));
+        Assert.Equal(Area.Music, Areas.OfGenre("Rock; Pop"));
+    }
+
+    [Fact]
+    public void JedesAlbumBekommtDasGenreDesBereichs()
+    {
+        var edit = new TagEdit { Area = Area.Audiobook, FillGenre = true };
+        Assert.Equal("Hörbuch; Krimi", edit.Apply(new() { Genre = "Krimi" }, new Dictionary<int, (string, string)>()).Genre);
+        Assert.Equal("Hörbuch", edit.Apply(new() { Genre = "Other" }, new Dictionary<int, (string, string)>()).Genre);
+        edit.Genre = "Lesung";
+        Assert.Equal("Lesung", edit.Apply(new() { Genre = "Krimi" }, new Dictionary<int, (string, string)>()).Genre);
     }
 }

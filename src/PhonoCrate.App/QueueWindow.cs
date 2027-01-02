@@ -88,7 +88,7 @@ public sealed class QueueWindow : Window
         _fade.Value = _player.FadeSeconds;
         _fade.ValueChanged += (_, _) => { _player.FadeSeconds = (int)Math.Round(_fade.Value); _model.SavePlayer(); ShowFade(); };
         _same.IsChecked = _player.SameLoudness;
-        _same.IsCheckedChanged += (_, _) => { _player.SameLoudness = _same.IsChecked == true; _model.SavePlayer(); };
+        _same.IsCheckedChanged += (_, _) => { if (_player.SameLoudness == (_same.IsChecked == true)) return; _player.SameLoudness = _same.IsChecked == true; _model.SavePlayer(); };
         _dj.IsChecked = _player.AutoDj;
         _dj.IsCheckedChanged += (_, _) => { if (_player.AutoDj == (_dj.IsChecked == true)) return; _player.AutoDj = _dj.IsChecked == true; _model.SavePlayer(); };
         Zugang.Benenne(_dj, T("Auto-DJ: passendes Tempo suchen und im Takt mischen"));

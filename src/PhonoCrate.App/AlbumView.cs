@@ -103,9 +103,9 @@ public sealed class AlbumView : DockPanel
 
     private readonly MainModel _model;
     private readonly CoverBox _cover;
-    private readonly TextBlock _title = new() { FontSize = 18, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
-    private readonly TextBlock _artist = new() { TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
-    private readonly TextBlock _facts = new() { Classes = { "hint" } };
+    private readonly SelectableTextBlock _title = new() { FontSize = 18, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly SelectableTextBlock _artist = new() { TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly SelectableTextBlock _facts = new() { Classes = { "hint" } };
     private readonly TextBlock _path = new() { Classes = { "hint" }, TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis, TextDecorations = TextDecorations.Underline };
     /// <summary>Der Ordner des Albums, ein Klick öffnet ihn.</summary>
     private readonly Button _folder;
@@ -132,7 +132,8 @@ public sealed class AlbumView : DockPanel
     public IReadOnlyList<AlbumTrack> All { get; private set; } = [];
     public List<AlbumTrack> Selected => Tracks.Chosen() is { Count: > 0 } chosen ? [.. All.Where(chosen.Contains)] : [];
 
-    public AlbumView(MainModel model, Covers covers)
+    /// <param name="fold">Klappt „cover“ oder „tracks“ ein oder aus.</param>
+    public AlbumView(MainModel model, Covers covers, Action<string> fold)
     {
         _model = model;
         _cover = new CoverBox(covers, Covers.Large) { VerticalAlignment = VerticalAlignment.Top };
@@ -166,11 +167,12 @@ public sealed class AlbumView : DockPanel
         var text = new StackPanel { Spacing = 4, Children = { _title, _artist, _facts, _folder, _hints, _actions, _status } };
         Grid.SetColumn(text, 1);
         _head = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Margin = new Thickness(0, 0, 0, 8), Children = { _picture, text } };
-        SetDock(_head, Dock.Top);
         Tracks.ItemTemplate = new FuncDataTemplate<AlbumTrack>((t, _) => t == null ? null : new Line(t, _places));
         Zugang.Benenne(Tracks, T("Titel des Albums"));
-        Children.AddRange([_head, Tracks]);
-        Small = false;
+        (_coverPart, _trackPart) = (new("Cover", _head, () => fold("cover")), new(T("Titel"), Tracks, () => fold("tracks")));
+        Children.AddRange([_coverPart, _trackPart]);
+        ShowEdge();
+        ClipToBounds = true;
     }
 
     /// <summary>Nur noch das erste der markierten Alben zeigen.</summary>
@@ -262,7 +264,24 @@ public sealed class AlbumView : DockPanel
     public bool CanChange { set => _search.IsEnabled = _file.IsEnabled = _join.IsEnabled = _renumber.IsEnabled = value; }
 
     /// <summary>Unter der Liste der Alben ist weniger Platz.</summary>
-    public bool Small { set => _cover.Edge = value ? 72 : 150; }
+    public bool Below { get => _small; set { _small = value; ShowEdge(); } }
+    private bool _small;
+    private void ShowEdge() => _cover.Edge = _small ? 72 : _trackPart.Folded && Bounds.Width > 620 ? 300 : 150;
+
+    private readonly Region _coverPart, _trackPart;
+    /// <summary>Klappt die beiden Teile ein oder aus. Sind beide zu, stehen sie als Streifen übereinander.</summary>
+    public void Fold(bool cover, bool tracks)
+    {
+        var strips = cover && tracks;
+        _coverPart.Show(cover, strips);
+        _trackPart.Show(tracks, strips);
+        SetDock(_coverPart, Dock.Top);
+        ShowEdge();
+    }
+
+    /// <summary>Qualität und Ordner unter dem Namen des Albums.</summary>
+    public bool ShowFacts { set { _showFacts = value; _facts.IsVisible = value; _folder.IsVisible = value && _discs.Count > 0; } }
+    private bool _showFacts = true;
 
     /// <param name="chosen">Je Album seine CDs.</param>
     public void Show(IReadOnlyList<IReadOnlyList<CollectionItem>> chosen)
@@ -298,7 +317,7 @@ public sealed class AlbumView : DockPanel
         _artist.Text = $"{a.Artist}{(a.Year != "" ? $" ({a.Year})" : "")}{CollectionWindow.DiscText(discs)}";
         _facts.Text = CollectionWindow.Facts(discs) + (Quality.OfAlbum(discs.SelectMany(i => i.Qualities?.Values ?? [])) is { } q ? $"\n{T($"Qualität: {q.Description}")}" : "");
         var folder = Folder();
-        (_path.Text, _folder.IsVisible) = (folder, true);
+        (_path.Text, _folder.IsVisible) = (folder, _showFacts);
         Zugang.Benenne(_folder, $"{T("Ordner öffnen")}: {folder}");
         ToolTip.SetTip(_folder, $"{T("Ordner öffnen")}: {Texts.Isolate(folder)}");
         ToolTip.SetTip(_head, CollectionWindow.QualityTip(discs));
