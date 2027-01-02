@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Ista knjiga ima pogosto več branj. Če dvomiš, velja, kar piše na ovitku: klikni sliko, da jo vidiš veliko. Pošljeta se le avtor in naslov.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Bralec je vpisan pri vseh zvočnih knjigah.",
  "Vielleicht steht der Name auf dem Cover.": "Morda je ime na ovitku.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "Koncerti in televizijski posnetki se gibljejo bolj gladko, s 50 namesto 25 slikami na sekundo. Traja dlje in zavzame malo več prostora. Kinofilmi ostanejo, kakršni so.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "Gladko gibanje (50 slik na sekundo)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "Vsak jezik dobi dve zvočni sledi: stereo, ki deluje povsod, in zvok z DVD-ja brez izgub, tudi prostorski. Drugo izbereš v predvajalniku.",
+ "Originalton zusätzlich behalten": "Ohrani tudi izvirni zvok",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Imaš različico {0}. Nove različice prihajajo prek trgovine Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Ob odpiranju nastavitev poišči novejši ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Spremeni samodejni zagon v nastavitvah sistema Windows"

@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "У одной книги часто бывает несколько записей. Если сомневаетесь, верьте обложке: нажмите на картинку, чтобы увеличить её. Передаются только автор и название.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Чтец указан у всех аудиокниг.",
  "Vielleicht steht der Name auf dem Cover.": "Возможно, имя есть на обложке.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "Концерты и телезаписи движутся плавнее: 50 кадров в секунду вместо 25. Это занимает больше времени и чуть больше места. Кинофильмы остаются без изменений.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "Плавное движение (50 кадров в секунду)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "Каждый язык получает две звуковые дорожки: стерео, которое работает везде, и звук DVD без потерь, в том числе объёмный. Вторую вы выбираете в проигрывателе.",
+ "Originalton zusätzlich behalten": "Сохранять и оригинальный звук",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "У вас версия {0}. Новые версии приходят через Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Искать более новый ffmpeg при открытии настроек",
  "Autostart in den Windows-Einstellungen ändern": "Изменить автозапуск в параметрах Windows"

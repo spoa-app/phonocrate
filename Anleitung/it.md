@@ -1,4 +1,4 @@
-# PhonoCrate 0.57.0
+# PhonoCrate 0.58.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -202,6 +202,7 @@ La scheda **DVD** trasforma i DVD video in file MP4 e i DVD di dati in file ISO.
 - Se l’unità non risponde durante la lettura, puoi scegliere in ogni momento **Annulla** o **Espelli**. Se per 60 secondi non arriva nulla dal disco, il programma si ferma da solo e dice il motivo. Il tempo si cambia nelle impostazioni dei DVD, nella parte avanzata.
 - Se la cartella esiste già o il DVD è già salvato, decide l'impostazione. Con **Chiedi** il programma attende la tua risposta. Alle impostazioni DVD arrivi anche con l'ingranaggio.
 - Finché viene letto un CD o la modalità in serie è attiva, il riconoscimento dei DVD è sospeso. Al contrario, i CD aspettano mentre si salva un DVD.
+- Per MP4 ci sono due funzioni in più, entrambe disattivabili nelle impostazioni dei DVD. **Movimento fluido** porta concerti e registrazioni televisive a 50 immagini al secondo invece di 25, i film per il cinema restano come sono. **Conserva anche l'audio originale** aggiunge accanto alla traccia stereo l'audio del DVD senza perdita, anche surround. Questa seconda traccia la scegli nel lettore.
 - Per MP4 serve ffmpeg, vedi sotto.
 
 ## Aggiornamenti

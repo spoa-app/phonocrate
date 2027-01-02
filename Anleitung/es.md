@@ -1,4 +1,4 @@
-# PhonoCrate 0.57.0
+# PhonoCrate 0.58.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -202,6 +202,7 @@ La pestaña **DVD** convierte las películas en DVD en archivos MP4 y los DVD de
 - Si la unidad no responde al leer, puedes **Cancelar** o **Expulsar** en cualquier momento. Si no llega nada del disco durante 60 segundos, el programa se detiene solo y dice el motivo. El tiempo se cambia en los ajustes de DVD, en la parte avanzada.
 - Si la carpeta ya existe o el DVD ya está guardado, decide el ajuste. Con **Preguntar**, el programa espera tu respuesta. A los ajustes de DVD también llegas con la rueda dentada.
 - Mientras se lee un CD o el modo en serie está activo, la detección de DVD se detiene. Al revés, los CD esperan mientras se guarda un DVD.
+- Para MP4 hay dos extras, y ambos se pueden desactivar en los ajustes de DVD. **Movimiento fluido** convierte conciertos y grabaciones de televisión a 50 imágenes por segundo en lugar de 25, las películas de cine se quedan como están. **Conservar también el sonido original** añade junto a la pista estéreo el sonido del DVD sin pérdida, también envolvente. Esta segunda pista la eliges en el reproductor.
 - Para MP4 hace falta ffmpeg, ver más abajo.
 
 ## Versiones

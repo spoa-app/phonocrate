@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Der findes ofte flere indlæsninger af samme bog. Er du i tvivl, gælder det, der står på coveret: klik på billedet for at se det stort. Kun forfatter og titel sendes.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Oplæseren er angivet for alle lydbøger.",
  "Vielleicht steht der Name auf dem Cover.": "Måske står navnet på coveret.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "Koncerter og tv-optagelser bevæger sig blødere, med 50 i stedet for 25 billeder i sekundet. Det tager længere tid og fylder lidt mere. Biograffilm forbliver, som de er.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "Flydende bevægelse (50 billeder i sekundet)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "Hvert sprog får to lydspor: stereo, som virker overalt, og dvd'ens lyd uden tab, også som surround. Det andet vælger du i afspilleren.",
+ "Originalton zusätzlich behalten": "Behold også den originale lyd",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Du har version {0}. Nye versioner kommer via Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Søg efter en nyere ffmpeg, når indstillingerne åbnes",
  "Autostart in den Windows-Einstellungen ändern": "Skift automatisk start i Windows-indstillingerne"

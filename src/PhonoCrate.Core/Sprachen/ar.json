@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "غالبًا ما توجد عدة قراءات للكتاب نفسه. عند الشك يُعتمد ما على الغلاف: انقر على الصورة لعرضها كبيرة. يُرسَل المؤلف والعنوان فقط.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "القارئ مُدخل في جميع الكتب الصوتية.",
  "Vielleicht steht der Name auf dem Cover.": "ربما يكون الاسم على الغلاف.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "تصبح حركة الحفلات والتسجيلات التلفزيونية أكثر سلاسة، بمعدل 50 صورة في الثانية بدلاً من 25. يستغرق ذلك وقتًا أطول ويحتاج إلى مساحة أكبر قليلاً. تبقى الأفلام السينمائية كما هي.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "حركة سلسة (50 صورة في الثانية)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "تحصل كل لغة على مسارين صوتيين: ستيريو يعمل في كل مكان، وصوت قرص DVD دون فقدان، بما في ذلك الصوت المحيطي. تختار الثاني في المشغّل.",
+ "Originalton zusätzlich behalten": "الاحتفاظ بالصوت الأصلي أيضًا",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "لديك الإصدار {0}. تصل الإصدارات الجديدة عبر Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "البحث عن إصدار أحدث من ffmpeg عند فتح الإعدادات",
  "Autostart in den Windows-Einstellungen ändern": "تغيير التشغيل التلقائي في إعدادات Windows"

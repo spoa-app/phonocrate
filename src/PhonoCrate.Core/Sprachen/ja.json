@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "同じ本に複数の朗読があることがよくあります。迷ったらカバーの表記に従ってください。画像をクリックすると大きく表示されます。送信するのは著者とタイトルだけです。",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "すべてのオーディオブックに朗読者が入力されています。",
  "Vielleicht steht der Name auf dem Cover.": "カバーに名前があるかもしれません。",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "コンサートやテレビ録画の動きが、毎秒25コマではなく50コマでより滑らかになります。時間が長くかかり、容量も少し増えます。映画はそのままです。",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "滑らかな動き（毎秒50コマ）",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "言語ごとに音声トラックが2つ入ります。どこでも再生できるステレオと、DVDの音声を劣化なしで収めたもの（サラウンドを含む）です。2つ目はプレーヤーで選びます。",
+ "Originalton zusätzlich behalten": "元の音声も残す",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "お使いのバージョンは {0} です。新しい版は Microsoft Store から届きます。",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "設定を開いたときに新しい ffmpeg を探す",
  "Autostart in den Windows-Einstellungen ändern": "自動起動を Windows の設定で変更"

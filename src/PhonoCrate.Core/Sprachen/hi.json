@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "एक ही किताब के अक्सर कई पाठ होते हैं। संदेह हो तो कवर पर लिखा मान्य है: बड़ा देखने के लिए चित्र पर क्लिक करें। केवल लेखक और शीर्षक भेजे जाते हैं।",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "सभी ऑडियोबुक में वाचक दर्ज हैं।",
  "Vielleicht steht der Name auf dem Cover.": "शायद नाम कवर पर हो।",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "कॉन्सर्ट और टीवी रिकॉर्डिंग 25 के बजाय 50 चित्र प्रति सेकंड के साथ अधिक सहज चलती हैं। इसमें अधिक समय और थोड़ी अधिक जगह लगती है। सिनेमा फ़िल्में जैसी हैं वैसी ही रहती हैं।",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "सहज गति (50 चित्र प्रति सेकंड)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "हर भाषा को दो ऑडियो ट्रैक मिलते हैं: स्टीरियो, जो हर जगह चलता है, और DVD की ध्वनि बिना किसी हानि के, सराउंड भी। दूसरा ट्रैक आप प्लेयर में चुनते हैं।",
+ "Originalton zusätzlich behalten": "मूल ध्वनि भी रखें",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "आपका संस्करण {0} है। नए संस्करण Microsoft Store से आते हैं।",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "सेटिंग खोलने पर नया ffmpeg खोजें",
  "Autostart in den Windows-Einstellungen ändern": "स्वतः शुरू होना Windows सेटिंग में बदलें"

@@ -1,4 +1,4 @@
-# PhonoCrate 0.57.0
+# PhonoCrate 0.58.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -202,6 +202,7 @@ Im Reiter **DVD** werden aus Film-DVDs MP4-Dateien und aus Daten-DVDs ISO-Dateie
 - Antwortet das Laufwerk beim Einlesen nicht, kannst du jederzeit **Abbrechen** oder **Auswerfen**. Kommt 60 Sekunden lang nichts von der Disc, hört das Programm von selbst auf und nennt den Grund. Die Zeit stellst du in den Einstellungen für DVDs unter „Erweitert“ ein.
 - Gibt es den Ordner schon oder ist die DVD schon gesichert, entscheidet die Einstellung. Mit **Fragen** wartet das Programm auf deine Antwort. Die Einstellungen für DVDs erreichst du auch über das Zahnrad.
 - Solange eine CD gelesen wird oder der Stapelbetrieb an ist, ruht die DVD-Erkennung. Umgekehrt ruhen die CDs, solange eine DVD gesichert wird.
+- Für MP4 gibt es zwei Extras, beide in den Einstellungen für DVDs abschaltbar. **Flüssige Bewegung** macht aus Konzerten und Fernsehaufnahmen 50 statt 25 Bilder pro Sekunde, Kinofilme bleiben, wie sie sind. **Originalton zusätzlich behalten** legt neben die Stereospur den Ton der DVD ohne Verlust, auch als Surround. Diese zweite Spur wählst du im Player.
 - Für MP4 wird ffmpeg gebraucht, siehe unten.
 
 ## Updates

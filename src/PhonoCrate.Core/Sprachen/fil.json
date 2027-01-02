@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Madalas na may ilang pagbasa ang iisang aklat. Kung may duda, sundin ang nasa pabalat: i-click ang larawan para lumaki. May-akda at pamagat lang ang ipinapadala.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "May tagapagsalaysay na ang lahat ng audiobook.",
  "Vielleicht steht der Name auf dem Cover.": "Baka nasa pabalat ang pangalan.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "Mas maayos ang galaw ng mga konsiyerto at recording sa TV, sa 50 sa halip na 25 larawan bawat segundo. Mas matagal ito at kailangan ng kaunting dagdag na espasyo. Mananatili ang mga pelikula sa kung ano sila.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "Maayos na galaw (50 larawan bawat segundo)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "May dalawang audio track ang bawat wika: stereo na gumagana kahit saan, at ang tunog ng DVD nang walang nawawala, pati surround. Pipiliin mo ang ikalawa sa player.",
+ "Originalton zusätzlich behalten": "Panatilihin din ang orihinal na tunog",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Bersyon {0} ang gamit mo. Dumarating ang mga bagong bersyon sa Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Maghanap ng mas bagong ffmpeg kapag binuksan ang mga setting",
  "Autostart in den Windows-Einstellungen ändern": "Baguhin ang awtomatikong pagsisimula sa Windows Settings"

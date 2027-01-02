@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Ta pati knyga dažnai turi kelis įrašus. Jei abejoji, galioja tai, kas ant viršelio: spustelėk paveikslėlį, kad jį padidintum. Siunčiamas tik autorius ir pavadinimas.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Visose garso knygose skaitovas įrašytas.",
  "Vielleicht steht der Name auf dem Cover.": "Galbūt vardas yra ant viršelio.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "Koncertai ir televizijos įrašai juda sklandžiau, 50 vietoj 25 kadrų per sekundę. Tai trunka ilgiau ir užima šiek tiek daugiau vietos. Kino filmai lieka tokie, kokie yra.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "Sklandus judesys (50 kadrų per sekundę)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "Kiekviena kalba gauna du garso takelius: stereo, kuris veikia visur, ir DVD garsą be nuostolių, taip pat erdvinį. Antrąjį pasirenki leistuve.",
+ "Originalton zusätzlich behalten": "Išsaugoti ir originalų garsą",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Turi {0} versiją. Naujos versijos ateina per „Microsoft Store“.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Atidarius nustatymus ieškoti naujesnio ffmpeg",
  "Autostart in den Windows-Einstellungen ändern": "Keisti automatinį paleidimą „Windows“ nustatymuose"

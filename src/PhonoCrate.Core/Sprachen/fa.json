@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "از یک کتاب اغلب چند خوانش وجود دارد. اگر شک دارید، نوشتهٔ روی جلد معتبر است: برای دیدن تصویر بزرگ روی آن کلیک کنید. فقط نویسنده و عنوان فرستاده می‌شوند.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "گویندهٔ همهٔ کتاب‌های صوتی ثبت شده است.",
  "Vielleicht steht der Name auf dem Cover.": "شاید نام روی جلد باشد.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "کنسرت‌ها و ضبط‌های تلویزیونی با ۵۰ تصویر در ثانیه به‌جای ۲۵ روان‌تر حرکت می‌کنند. این کار بیشتر طول می‌کشد و کمی فضای بیشتری می‌گیرد. فیلم‌های سینمایی همان‌طور که هستند می‌مانند.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "حرکت روان (۵۰ تصویر در ثانیه)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "هر زبان دو تراک صوتی می‌گیرد: استریو که همه‌جا پخش می‌شود و صدای DVD بدون افت، از جمله صدای فراگیر. تراک دوم را در پخش‌کننده انتخاب می‌کنید.",
+ "Originalton zusätzlich behalten": "نگه داشتن صدای اصلی نیز",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "نسخهٔ شما {0} است. نسخه‌های تازه از راه Microsoft Store می‌آیند.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "جست‌وجوی ffmpeg تازه‌تر هنگام باز کردن تنظیمات",
  "Autostart in den Windows-Einstellungen ändern": "تغییر شروع خودکار در تنظیمات ویندوز"

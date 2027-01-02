@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Un même livre existe souvent en plusieurs lectures. En cas de doute, la pochette fait foi : clique sur l’image pour l’agrandir. Seuls l’auteur et le titre sont transmis.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Le narrateur est indiqué pour tous les livres audio.",
  "Vielleicht steht der Name auf dem Cover.": "Le nom figure peut-être sur la pochette.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "Les concerts et les enregistrements télévisés bougent avec plus de fluidité, avec 50 images par seconde au lieu de 25. Cela prend plus de temps et un peu plus de place. Les films de cinéma restent tels quels.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "Mouvement fluide (50 images par seconde)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "Chaque langue reçoit deux pistes audio : la stéréo, qui fonctionne partout, et le son du DVD sans perte, y compris en surround. Tu choisis la seconde dans le lecteur.",
+ "Originalton zusätzlich behalten": "Conserver aussi le son original",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Tu as la version {0}. Les nouvelles versions arrivent par le Microsoft Store.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Chercher un ffmpeg plus récent à l’ouverture des paramètres",
  "Autostart in den Windows-Einstellungen ändern": "Modifier le démarrage automatique dans les paramètres Windows"

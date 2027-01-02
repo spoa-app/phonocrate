@@ -1491,6 +1491,10 @@
  "Vom selben Buch gibt es oft mehrere Lesungen. Im Zweifel gilt, was auf dem Cover steht: Ein Klick auf das Bild zeigt es groß. Übertragen werden nur Autor und Titel.": "Aynı kitabın çoğu zaman birkaç okuması vardır. Emin değilsen kapakta yazan geçerlidir: büyük görmek için resme tıkla. Yalnızca yazar ve başlık gönderilir.",
  "Bei allen Hörbüchern ist der Sprecher eingetragen.": "Tüm sesli kitaplarda seslendiren girilmiş.",
  "Vielleicht steht der Name auf dem Cover.": "Ad belki kapakta yazıyordur.",
+ "Konzerte und Fernsehaufnahmen bewegen sich weicher, mit 50 statt 25 Bildern pro Sekunde. Das dauert länger und braucht etwas mehr Platz. Kinofilme bleiben, wie sie sind.": "Konserler ve TV kayıtları saniyede 25 yerine 50 görüntüyle daha akıcı hareket eder. Daha uzun sürer ve biraz daha fazla yer kaplar. Sinema filmleri oldukları gibi kalır.",
+ "Flüssige Bewegung (50 Bilder pro Sekunde)": "Akıcı hareket (saniyede 50 görüntü)",
+ "Jede Sprache bekommt zwei Tonspuren: Stereo, das überall läuft, und den Ton der DVD ohne Verlust, auch als Surround. Die zweite wählst du im Player.": "Her dil iki ses parçası alır: her yerde çalan stereo ve DVD'nin kayıpsız sesi, surround olarak da. İkincisini oynatıcıda seçersin.",
+ "Originalton zusätzlich behalten": "Orijinal sesi de sakla",
  "Du hast Version {0}. Neue Versionen kommen über den Microsoft Store.": "Sende sürüm {0} var. Yeni sürümler Microsoft Store üzerinden gelir.",
  "Beim Öffnen der Einstellungen nach neuem ffmpeg sehen": "Ayarlar açılınca daha yeni ffmpeg ara",
  "Autostart in den Windows-Einstellungen ändern": "Otomatik başlatmayı Windows ayarlarında değiştir"
