@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "L’essentiel seulement",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ce que tu décoches ici disparaît seulement des fenêtres. Artiste, album, titre, lecture, avertissements et erreurs restent toujours visibles.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Peu de bandes se règlent vite, beaucoup sont plus précises. Le son réglé reste aussi proche que possible.",
- "Wiederholen": "Répéter"
+ "Wiederholen": "Répéter",
+ "Rückgängig": "Annuler la modification",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Annule la dernière modification de « Modifier », y compris les noms de fichiers, les dossiers et la pochette",
+ "Letzte Änderung zurücknehmen": "Annuler la dernière modification",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Ces albums retrouvent leurs tags, noms de fichiers, dossiers et pochettes d’avant. La musique elle-même ne change pas.",
+ "Die letzte Änderung wird zurückgenommen …": "Annulation de la dernière modification …",
+ "Die letzte Änderung ist zurückgenommen.": "La dernière modification est annulée.",
+ "Rückgängig gemacht": "Modification annulée",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "L’album n’est plus là où il était après la modification.",
+ "Das Album wurde seither noch einmal geändert.": "L’album a été modifié de nouveau depuis.",
+ "Der alte Name ist inzwischen vergeben.": "L’ancien nom est déjà pris."
 }

@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "꼭 필요한 것만",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "여기서 선택을 해제하면 창에서만 사라집니다. 아티스트, 앨범, 제목, 재생, 경고, 오류는 항상 보입니다.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "밴드가 적으면 빨리 조정되고, 많으면 더 세밀합니다. 조정한 소리는 가능한 한 그대로 유지됩니다.",
- "Wiederholen": "반복"
+ "Wiederholen": "반복",
+ "Rückgängig": "실행 취소",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "“편집”의 마지막 변경을 파일 이름, 폴더, 커버까지 되돌립니다",
+ "Letzte Änderung zurücknehmen": "마지막 변경 되돌리기",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "이 앨범들의 태그, 파일 이름, 폴더, 커버가 이전 상태로 돌아갑니다. 음악 자체는 바뀌지 않습니다.",
+ "Die letzte Änderung wird zurückgenommen …": "마지막 변경을 되돌리는 중 …",
+ "Die letzte Änderung ist zurückgenommen.": "마지막 변경을 되돌렸습니다.",
+ "Rückgängig gemacht": "되돌림",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "앨범이 변경 후 있던 자리에 더 이상 없습니다.",
+ "Das Album wurde seither noch einmal geändert.": "앨범이 그 뒤로 다시 변경되었습니다.",
+ "Der alte Name ist inzwischen vergeben.": "이전 이름이 이미 사용 중입니다."
 }

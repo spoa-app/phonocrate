@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Chỉ những gì cần thiết",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Những gì bạn bỏ chọn ở đây chỉ biến mất khỏi cửa sổ. Bạn luôn thấy nghệ sĩ, album, tên bài, nút phát, cảnh báo và lỗi.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Ít dải thì chỉnh nhanh, nhiều dải thì chính xác hơn. Âm thanh đã chỉnh được giữ giống nhất có thể.",
- "Wiederholen": "Lặp lại"
+ "Wiederholen": "Lặp lại",
+ "Rückgängig": "Hoàn tác",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Hoàn tác thay đổi gần nhất từ “Chỉnh sửa”, cả tên tệp, thư mục và ảnh bìa",
+ "Letzte Änderung zurücknehmen": "Hoàn tác thay đổi gần nhất",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Các album này lấy lại thẻ, tên tệp, thư mục và ảnh bìa trước đó. Bản thân nhạc không thay đổi.",
+ "Die letzte Änderung wird zurückgenommen …": "Đang hoàn tác thay đổi gần nhất …",
+ "Die letzte Änderung ist zurückgenommen.": "Đã hoàn tác thay đổi gần nhất.",
+ "Rückgängig gemacht": "Đã hoàn tác",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Album không còn ở nơi nó nằm sau khi thay đổi.",
+ "Das Album wurde seither noch einmal geändert.": "Album đã được thay đổi lần nữa từ đó.",
+ "Der alte Name ist inzwischen vergeben.": "Tên cũ hiện đã được dùng."
 }

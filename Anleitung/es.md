@@ -1,4 +1,4 @@
-# PhonoCrate 0.50.0
+# PhonoCrate 0.51.0
 
 Guarda CD de audio en Windows 10 y 11 (64 bits) como FLAC, MP3 o ambos, con las etiquetas, carátulas y nombres de archivo que elijas. La pestaña **DVD** guarda DVD.
 
@@ -127,6 +127,8 @@ El programa reparte los álbumes en las áreas **Música**, **Clásica**, **Band
 ## Editar etiquetas y carátulas
 
 Selecciona un álbum en la **Colección**, o varios con Ctrl y Mayús, y haz clic en **Editar**. También funciona con pistas concretas si cambias arriba a **Pistas sueltas**.
+
+**Deshacer:** Después de un cambio aparece abajo el botón **Deshacer**. Restaura etiquetas, nombres de archivo, carpetas y portadas de todos los álbumes de ese cambio, aunque fueran muchos. Funciona con el último cambio y mientras el programa esté abierto.
 
 **Sin pasar por la colección:** arrastra una carpeta de álbum o sus archivos desde el Explorador a la ventana principal o a la colección. También funciona con álbumes que aún están en la carpeta de los CD copiados. La carpeta necesita el archivo `cd-info.json`. Si la carpeta está en otro sitio, por ejemplo en una memoria USB, solo cambian las etiquetas y los nombres de archivo, y la carpeta conserva su nombre.
 

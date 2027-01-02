@@ -1,4 +1,4 @@
-# PhonoCrate 0.50.0
+# PhonoCrate 0.51.0
 
 Salva i CD audio su Windows 10 e 11 (64 bit) come FLAC, MP3 o entrambi, con tag, copertine e nomi dei file a scelta. La scheda **DVD** salva i DVD.
 
@@ -127,6 +127,8 @@ Il programma divide gli album nei settori **Musica**, **Classica**, **Colonne so
 ## Modificare tag e copertine
 
 Seleziona un album nella **Raccolta**, o più di uno con Ctrl e Maiusc, e fai clic su **Modifica**. Funziona anche con singole tracce, se in alto passi a **Singole tracce**.
+
+**Annulla modifica:** Dopo una modifica compare in basso il pulsante **Annulla modifica**. Ripristina tag, nomi dei file, cartelle e copertine di tutti gli album di quella modifica, anche se erano molti. Vale per l’ultima modifica e finché il programma è aperto.
 
 **Senza passare dalla raccolta:** trascina la cartella di un album o i suoi file da Esplora file sulla finestra principale o sulla raccolta. Funziona anche con gli album ancora nella cartella dei CD copiati. Nella cartella serve il file `cd-info.json`. Se la cartella è altrove, per esempio su una chiavetta, cambiano solo tag e nomi dei file e la cartella mantiene il suo nome.
 

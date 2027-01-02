@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Yalnızca en gereklisi",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Burada kaldırdıkların yalnızca pencerelerden kaybolur. Sanatçı, albüm, başlık, çalma, uyarılar ve hataları her zaman görürsün.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Az bant çabuk ayarlanır, çok bant daha hassas çalışır. Ayarlanan ses olabildiğince aynı kalır.",
- "Wiederholen": "Tekrarla"
+ "Wiederholen": "Tekrarla",
+ "Rückgängig": "Geri al",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "“Düzenle”deki son değişikliği, dosya adları, klasörler ve kapakla birlikte geri alır",
+ "Letzte Änderung zurücknehmen": "Son değişikliği geri al",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Bu albümler önceki etiketlerine, dosya adlarına, klasörlerine ve kapaklarına geri döner. Müziğin kendisi değişmez.",
+ "Die letzte Änderung wird zurückgenommen …": "Son değişiklik geri alınıyor …",
+ "Die letzte Änderung ist zurückgenommen.": "Son değişiklik geri alındı.",
+ "Rückgängig gemacht": "Geri alındı",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albüm artık değişiklikten sonra olduğu yerde değil.",
+ "Das Album wurde seither noch einmal geändert.": "Albüm o zamandan beri yeniden değiştirildi.",
+ "Der alte Name ist inzwischen vergeben.": "Eski ad artık kullanılıyor."
 }

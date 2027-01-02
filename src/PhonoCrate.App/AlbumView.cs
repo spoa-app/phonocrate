@@ -171,7 +171,8 @@ public sealed class AlbumView : DockPanel
         Zugang.Benenne(Tracks, T("Titel des Albums"));
         (_coverPart, _trackPart) = (new("Cover", _head, () => fold("cover")), new(T("Titel"), Tracks, () => fold("tracks")));
         Children.AddRange([_coverPart, _trackPart]);
-        Small = false;
+        ShowEdge();
+        ClipToBounds = true;
     }
 
     /// <summary>Nur noch das erste der markierten Alben zeigen.</summary>
@@ -263,7 +264,7 @@ public sealed class AlbumView : DockPanel
     public bool CanChange { set => _search.IsEnabled = _file.IsEnabled = _join.IsEnabled = _renumber.IsEnabled = value; }
 
     /// <summary>Unter der Liste der Alben ist weniger Platz.</summary>
-    public bool Small { set { _small = value; ShowEdge(); } }
+    public bool Below { get => _small; set { _small = value; ShowEdge(); } }
     private bool _small;
     private void ShowEdge() => _cover.Edge = _small ? 72 : _trackPart.Folded && Bounds.Width > 620 ? 300 : 150;
 

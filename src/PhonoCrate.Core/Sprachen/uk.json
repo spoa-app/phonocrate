@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Лише найнеобхідніше",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Те, що ти тут вимкнеш, зникає лише з вікон. Виконавця, альбом, назву, відтворення, попередження та помилки ти бачиш завжди.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Мало смуг налаштовується швидко, багато діє точніше. Налаштоване звучання лишається якомога схожішим.",
- "Wiederholen": "Повтор"
+ "Wiederholen": "Повтор",
+ "Rückgängig": "Скасувати зміну",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Скасовує останню зміну з «Редагувати», також назви файлів, теки й обкладинку",
+ "Letzte Änderung zurücknehmen": "Скасувати останню зміну",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Ці альбоми отримають назад свої попередні теги, назви файлів, теки й обкладинки. Сама музика не змінюється.",
+ "Die letzte Änderung wird zurückgenommen …": "Остання зміна скасовується …",
+ "Die letzte Änderung ist zurückgenommen.": "Останню зміну скасовано.",
+ "Rückgängig gemacht": "Скасовано",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Альбому вже немає там, де він був після зміни.",
+ "Das Album wurde seither noch einmal geändert.": "Відтоді альбом знову змінили.",
+ "Der alte Name ist inzwischen vergeben.": "Стара назва вже зайнята."
 }

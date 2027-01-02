@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "केवल ज़रूरी",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "यहाँ जो हटाएँगे, वह केवल विंडो से गायब होगा। कलाकार, एल्बम, शीर्षक, चलाना, चेतावनियाँ और त्रुटियाँ आपको हमेशा दिखेंगी।",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "कम बैंड जल्दी सेट होते हैं, अधिक बैंड ज़्यादा सटीक होते हैं। सेट की गई ध्वनि जहाँ तक हो सके वैसी ही रहती है।",
- "Wiederholen": "दोहराएँ"
+ "Wiederholen": "दोहराएँ",
+ "Rückgängig": "पूर्ववत करें",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "“संपादित करें” का अंतिम बदलाव वापस लेता है, फ़ाइल नाम, फ़ोल्डर और कवर सहित",
+ "Letzte Änderung zurücknehmen": "अंतिम बदलाव वापस लें",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "इन एल्बमों को उनके पिछले टैग, फ़ाइल नाम, फ़ोल्डर और कवर वापस मिलते हैं। संगीत खुद नहीं बदलता।",
+ "Die letzte Änderung wird zurückgenommen …": "अंतिम बदलाव वापस लिया जा रहा है …",
+ "Die letzte Änderung ist zurückgenommen.": "अंतिम बदलाव वापस ले लिया गया है।",
+ "Rückgängig gemacht": "पूर्ववत किया गया",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "एल्बम अब वहाँ नहीं है जहाँ वह बदलाव के बाद था।",
+ "Das Album wurde seither noch einmal geändert.": "एल्बम तब से फिर बदला गया है।",
+ "Der alte Name ist inzwischen vergeben.": "पुराना नाम अब इस्तेमाल में है।"
 }

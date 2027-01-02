@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Vain välttämätön",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Minkä poistat tästä, katoaa vain ikkunoista. Esittäjän, albumin, nimen, toiston, varoitukset ja virheet näet aina.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Harvat kaistat on nopea säätää, monet toimivat tarkemmin. Säädetty sointi pysyy mahdollisimman samana.",
- "Wiederholen": "Kertaus"
+ "Wiederholen": "Kertaus",
+ "Rückgängig": "Kumoa",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Kumoaa viimeisen muutoksen ”Muokkaa”-ikkunasta, myös tiedostonimet, kansiot ja kannen",
+ "Letzte Änderung zurücknehmen": "Kumoa viimeinen muutos",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Nämä albumit saavat takaisin aiemmat tunnisteensa, tiedostonimensä, kansionsa ja kantensa. Itse musiikki ei muutu.",
+ "Die letzte Änderung wird zurückgenommen …": "Viimeistä muutosta kumotaan …",
+ "Die letzte Änderung ist zurückgenommen.": "Viimeinen muutos on kumottu.",
+ "Rückgängig gemacht": "Kumottu",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumi ei ole enää siellä, missä se oli muutoksen jälkeen.",
+ "Das Album wurde seither noch einmal geändert.": "Albumia on muutettu sen jälkeen uudelleen.",
+ "Der alte Name ist inzwischen vergeben.": "Vanha nimi on jo käytössä."
 }

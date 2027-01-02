@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Només l’imprescindible",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "El que desmarques aquí només desapareix de les finestres. Artista, àlbum, títol, reproducció, avisos i errors els veus sempre.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Poques bandes s’ajusten de pressa, moltes són més precises. El so ajustat es manté tan igual com és possible.",
- "Wiederholen": "Repeteix"
+ "Wiederholen": "Repeteix",
+ "Rückgängig": "Desfés",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Desfà l’últim canvi d’«Edita», també noms de fitxer, carpetes i portada",
+ "Letzte Änderung zurücknehmen": "Desfés l’últim canvi",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Aquests àlbums recuperen les etiquetes, els noms de fitxer, les carpetes i les portades anteriors. La música mateixa no canvia.",
+ "Die letzte Änderung wird zurückgenommen …": "S’està desfent l’últim canvi …",
+ "Die letzte Änderung ist zurückgenommen.": "S’ha desfet l’últim canvi.",
+ "Rückgängig gemacht": "Desfet",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "L’àlbum ja no és on era després del canvi.",
+ "Das Album wurde seither noch einmal geändert.": "L’àlbum s’ha tornat a canviar des de llavors.",
+ "Der alte Name ist inzwischen vergeben.": "El nom antic ja està ocupat."
 }

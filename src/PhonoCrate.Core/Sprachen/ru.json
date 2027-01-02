@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Только самое нужное",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "То, что вы здесь отключите, исчезнет только из окон. Исполнитель, альбом, название, воспроизведение, предупреждения и ошибки видны всегда.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Мало полос настраивается быстро, много действует точнее. Настроенное звучание остаётся как можно более близким.",
- "Wiederholen": "Повтор"
+ "Wiederholen": "Повтор",
+ "Rückgängig": "Отменить изменение",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Отменяет последнее изменение из «Изменить», включая имена файлов, папки и обложку",
+ "Letzte Änderung zurücknehmen": "Отменить последнее изменение",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Эти альбомы получат обратно прежние теги, имена файлов, папки и обложки. Сама музыка не меняется.",
+ "Die letzte Änderung wird zurückgenommen …": "Последнее изменение отменяется …",
+ "Die letzte Änderung ist zurückgenommen.": "Последнее изменение отменено.",
+ "Rückgängig gemacht": "Отменено",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Альбома больше нет там, где он был после изменения.",
+ "Das Album wurde seither noch einmal geändert.": "С тех пор альбом снова изменили.",
+ "Der alte Name ist inzwischen vergeben.": "Старое имя уже занято."
 }

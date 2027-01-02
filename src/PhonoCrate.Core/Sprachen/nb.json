@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Bare det nødvendigste",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Det du velger bort her, forsvinner bare fra vinduene. Artist, album, tittel, avspilling, advarsler og feil ser du alltid.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Få bånd er raske å stille inn, mange virker mer nøyaktig. Den innstilte klangen forblir så lik som mulig.",
- "Wiederholen": "Gjenta"
+ "Wiederholen": "Gjenta",
+ "Rückgängig": "Angre",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Angrer den siste endringen fra «Rediger», også filnavn, mapper og omslag",
+ "Letzte Änderung zurücknehmen": "Angre siste endring",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Disse albumene får tilbake sine tidligere tagger, filnavn, mapper og omslag. Selve musikken forblir uendret.",
+ "Die letzte Änderung wird zurückgenommen …": "Den siste endringen angres …",
+ "Die letzte Änderung ist zurückgenommen.": "Den siste endringen er angret.",
+ "Rückgängig gemacht": "Angret",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumet ligger ikke lenger der det var etter endringen.",
+ "Das Album wurde seither noch einmal geändert.": "Albumet er endret igjen siden da.",
+ "Der alte Name ist inzwischen vergeben.": "Det gamle navnet er opptatt nå."
 }

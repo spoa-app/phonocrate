@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "فقط ضروری‌ها",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "آنچه اینجا بردارید فقط از پنجره‌ها ناپدید می‌شود. هنرمند، آلبوم، عنوان، پخش، هشدارها و خطاها را همیشه می‌بینید.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "باندهای کم زود تنظیم می‌شوند و باندهای زیاد دقیق‌ترند. صدای تنظیم‌شده تا حد امکان یکسان می‌ماند.",
- "Wiederholen": "تکرار"
+ "Wiederholen": "تکرار",
+ "Rückgängig": "واگرد",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "آخرین تغییر «ویرایش» را برمی‌گرداند، همراه با نام فایل‌ها، پوشه‌ها و جلد",
+ "Letzte Änderung zurücknehmen": "واگرد آخرین تغییر",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "این آلبوم‌ها برچسب‌ها، نام فایل‌ها، پوشه‌ها و جلدهای پیشین خود را پس می‌گیرند. خود موسیقی تغییر نمی‌کند.",
+ "Die letzte Änderung wird zurückgenommen …": "آخرین تغییر در حال واگرد است …",
+ "Die letzte Änderung ist zurückgenommen.": "آخرین تغییر واگرد شد.",
+ "Rückgängig gemacht": "واگرد شد",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "آلبوم دیگر در جایی نیست که پس از تغییر بود.",
+ "Das Album wurde seither noch einmal geändert.": "آلبوم از آن زمان دوباره تغییر کرده است.",
+ "Der alte Name ist inzwischen vergeben.": "نام قدیمی اکنون در حال استفاده است."
 }

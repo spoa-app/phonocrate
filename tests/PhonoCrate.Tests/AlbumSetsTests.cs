@@ -205,4 +205,69 @@ public sealed class AlbumSetsTests : IDisposable
         Assert.Equal((1, BestReason.Name), Best(Song("Track 03", 192), Song("Cryin'", 192)));
         Assert.Null(Best(Song("99 Luftballons", 192), Song("99 Luftballons", 192)));
     }
+
+    /// <summary>Nach dem Zurücknehmen liegt alles wieder wie vorher, auch Umzug, Listen und Bilder.</summary>
+    [Fact]
+    public void ÄnderungZurücknehmen()
+    {
+        foreach (var n in new[] { 1, 2 }) Disc("AC-DC/Box (2002)", "Box", n, 1, 2 + n);
+        var home = Path.Combine(Root, "AC-DC/Box (2002)");
+        File.WriteAllText(Path.Combine(home, "cover.png"), "altes Bild");
+        File.WriteAllText(Path.Combine(home, "Box.m3u8"), "101 Lied 1.mp3\n");
+        foreach (var f in Directory.GetFiles(home, "*.mp3"))
+            using (var file = TagLib.File.Create(f))
+            {
+                (file.Tag.Performers, file.Tag.Genres, file.Tag.Composers, file.Tag.Year, file.Tag.Comment) = (["AC/DC"], ["Rock; Hard Rock"], ["Young"], 1999, "bleibt");
+                file.Save();
+            }
+        Dictionary<string, string> State() => Directory.GetFiles(Root, "*", SearchOption.AllDirectories).ToDictionary(f => Path.GetRelativePath(Root, f), f =>
+        {
+            if (!f.EndsWith(".mp3")) return f.EndsWith(".json") ? AlbumRecord.Load(f).ToJson() : File.ReadAllText(f);
+            using var t = TagLib.File.Create(f);
+            return string.Join("|", t.Tag.Title, t.Tag.JoinedPerformers, t.Tag.JoinedAlbumArtists, t.Tag.Album, t.Tag.JoinedGenres, t.Tag.JoinedComposers, t.Tag.Year, t.Tag.Track, t.Tag.Disc, t.Tag.Comment, t.Tag.Pictures.Length, t.Tag.MusicBrainzReleaseId);
+        });
+        var settings = new Settings { TargetFolder = Root };
+        var journal = new RenameJournal(Path.Combine(_dir, "umbenennen.json"));
+        var before = State();
+        var cover = new Cover([0xFF, 0xD8, 0xFF, 0xE0, 1, 2, 3], "image/jpeg", ".jpg", "");
+        List<EditUndo> Edit(string artist, Cover? picture)
+        {
+            var undo = new List<EditUndo>();
+            foreach (var item in Collection.Scan(Root).Items)
+            {
+                var album = AlbumRecord.Load(item.RecordPath).Album;
+                (album.Artist, album.Genre, album.Year, album.Composer) = (artist, "Pop", "2010", "Jemand");
+                foreach (var t in album.Tracks) (t.Title, t.Artist) = ($"Neu {t.Number}", "");
+                var u = new EditUndo(item.RecordPath, picture != null, settings);
+                u.Done(Retagger.Write(item.RecordPath, album, picture, settings, true, journal));
+                undo.Add(u);
+            }
+            return undo;
+        }
+
+        var edit = Edit("Falsch", cover);
+        Assert.False(Directory.Exists(home));
+        foreach (var u in edit.Reverse<EditUndo>()) Assert.Equal([u.RecordPath], u.Run(settings, journal));
+        Assert.Equal(before, State());
+
+        // Ohne neues Bild bleiben die Bilder unberührt, im selben Ordner ebenso.
+        edit = Edit("AC-DC", null);
+        Assert.NotEqual(before, State());
+        foreach (var u in edit.Reverse<EditUndo>()) u.Run(settings, journal);
+        Assert.Equal(before, State());
+
+        // Danach noch einmal geändert, oder der alte Name ist vergeben: Es bleibt alles, wie es ist.
+        edit = Edit("Falsch", null);
+        var now = State();
+        var taken = Path.Combine(home, before.Keys.Where(k => k.EndsWith(".mp3")).Select(Path.GetFileName).First()!);
+        Directory.CreateDirectory(home);
+        File.WriteAllText(taken, "fremd");
+        Assert.Contains(edit, u => { try { u.Run(settings, journal); return false; } catch (IOException) { return true; } });
+        Assert.Equal("fremd", File.ReadAllText(taken));
+        File.Delete(taken);
+        Edit("Anders", null);
+        now = State();
+        foreach (var u in edit) Assert.Throws<IOException>(() => u.Run(settings, journal));
+        Assert.Equal(now, State());
+    }
 }

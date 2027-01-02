@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Tik būtiniausia",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ką čia atžymi, dingsta tik iš langų. Atlikėją, albumą, pavadinimą, grojimą, įspėjimus ir klaidas matai visada.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Mažai juostų greitai nustatoma, daug veikia tiksliau. Nustatytas skambesys lieka kuo panašesnis.",
- "Wiederholen": "Kartoti"
+ "Wiederholen": "Kartoti",
+ "Rückgängig": "Atšaukti pakeitimą",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Atšaukia paskutinį „Redaguoti“ pakeitimą, taip pat failų vardus, aplankus ir viršelį",
+ "Letzte Änderung zurücknehmen": "Atšaukti paskutinį pakeitimą",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Šie albumai atgauna ankstesnes žymas, failų vardus, aplankus ir viršelius. Pati muzika nesikeičia.",
+ "Die letzte Änderung wird zurückgenommen …": "Paskutinis pakeitimas atšaukiamas …",
+ "Die letzte Änderung ist zurückgenommen.": "Paskutinis pakeitimas atšauktas.",
+ "Rückgängig gemacht": "Atšaukta",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumo nebėra ten, kur jis buvo po pakeitimo.",
+ "Das Album wurde seither noch einmal geändert.": "Nuo tada albumas vėl buvo pakeistas.",
+ "Der alte Name ist inzwischen vergeben.": "Senasis vardas jau užimtas."
 }

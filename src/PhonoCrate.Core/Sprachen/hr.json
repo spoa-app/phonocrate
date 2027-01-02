@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Samo najnužnije",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Što ovdje isključiš, nestaje samo iz prozora. Izvođača, album, naslov, reprodukciju, upozorenja i greške vidiš uvijek.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Malo pojasa brzo se podesi, mnogo djeluje preciznije. Podešeni zvuk ostaje što sličniji.",
- "Wiederholen": "Ponavljanje"
+ "Wiederholen": "Ponavljanje",
+ "Rückgängig": "Poništi",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Poništava zadnju promjenu iz „Uredi“, i nazive datoteka, mape i omot",
+ "Letzte Änderung zurücknehmen": "Poništi zadnju promjenu",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Ovi albumi dobivaju natrag svoje prijašnje oznake, nazive datoteka, mape i omote. Sama glazba ostaje nepromijenjena.",
+ "Die letzte Änderung wird zurückgenommen …": "Zadnja promjena se poništava …",
+ "Die letzte Änderung ist zurückgenommen.": "Zadnja promjena je poništena.",
+ "Rückgängig gemacht": "Poništeno",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Album više nije ondje gdje je bio nakon promjene.",
+ "Das Album wurde seither noch einmal geändert.": "Album je otada ponovno promijenjen.",
+ "Der alte Name ist inzwischen vergeben.": "Stari naziv je u međuvremenu zauzet."
 }

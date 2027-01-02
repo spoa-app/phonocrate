@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Csak a legszükségesebb",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Amit itt kikapcsolsz, csak az ablakokból tűnik el. Az előadót, az albumot, a címet, a lejátszást, a figyelmeztetéseket és a hibákat mindig látod.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Kevés sávot gyors beállítani, sok pontosabban hat. A beállított hangzás a lehető leghasonlóbb marad.",
- "Wiederholen": "Ismétlés"
+ "Wiederholen": "Ismétlés",
+ "Rückgängig": "Visszavonás",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Visszavonja a „Szerkesztés” utolsó módosítását, a fájlneveket, mappákat és a borítót is",
+ "Letzte Änderung zurücknehmen": "Utolsó módosítás visszavonása",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Ezek az albumok visszakapják korábbi címkéiket, fájlneveiket, mappáikat és borítóikat. Maga a zene nem változik.",
+ "Die letzte Änderung wird zurückgenommen …": "Az utolsó módosítás visszavonása folyamatban …",
+ "Die letzte Änderung ist zurückgenommen.": "Az utolsó módosítás visszavonva.",
+ "Rückgängig gemacht": "Visszavonva",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Az album már nem ott van, ahol a módosítás után volt.",
+ "Das Album wurde seither noch einmal geändert.": "Az albumot azóta újra módosították.",
+ "Der alte Name ist inzwischen vergeben.": "A régi név időközben foglalt."
 }

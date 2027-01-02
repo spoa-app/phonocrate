@@ -1,5 +1,9 @@
 # Änderungen an PhonoCrate
 
+## 0.51.0 (02.01.2027)
+
+- Neu: **Rückgängig.** Nach dem Bearbeiten erscheint in der Sammlung ein Knopf, der die letzte Änderung zurücknimmt: Tags, Dateinamen, Ordner und Cover, auch bei mehreren Alben auf einmal. Das geht, bis du das Programm schließt oder die nächste Änderung machst. Wurde ein Album danach noch anders geändert, bleibt es, wie es ist, und das Programm sagt es.
+
 ## 0.50.0 (02.01.2027)
 
 - Neu: In der Sammlung klappst du Interpreten, Alben, Cover und Titel mit einem Klick auf die Überschrift zu einem schmalen Streifen ein, der nächste Klick holt sie zurück. Die übrigen Teile bekommen den Platz. **Kompakt** lässt nur Alben und Titel stehen, **Alles zeigen** holt alles zurück. Das Programm merkt es sich.

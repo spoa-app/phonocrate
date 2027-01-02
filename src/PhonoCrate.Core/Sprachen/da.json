@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Kun det nødvendigste",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Det, du fravælger her, forsvinder kun fra vinduerne. Kunstner, album, titel, afspilning, advarsler og fejl ser du altid.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Få bånd er hurtige at indstille, mange virker mere præcist. Den indstillede klang forbliver så ens som muligt.",
- "Wiederholen": "Gentag"
+ "Wiederholen": "Gentag",
+ "Rückgängig": "Fortryd",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Fortryder den seneste ændring fra „Rediger“, også filnavne, mapper og cover",
+ "Letzte Änderung zurücknehmen": "Fortryd seneste ændring",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Disse album får deres tidligere tags, filnavne, mapper og covere tilbage. Selve musikken forbliver uændret.",
+ "Die letzte Änderung wird zurückgenommen …": "Den seneste ændring fortrydes …",
+ "Die letzte Änderung ist zurückgenommen.": "Den seneste ændring er fortrudt.",
+ "Rückgängig gemacht": "Fortrudt",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albummet ligger ikke længere der, hvor det var efter ændringen.",
+ "Das Album wurde seither noch einmal geändert.": "Albummet er siden blevet ændret igen.",
+ "Der alte Name ist inzwischen vergeben.": "Det gamle navn er i mellemtiden optaget."
 }

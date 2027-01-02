@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Bara det nödvändigaste",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Det du väljer bort här försvinner bara från fönstren. Artist, album, titel, uppspelning, varningar och fel ser du alltid.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Få band är snabba att ställa in, många verkar noggrannare. Den inställda klangen förblir så lik som möjligt.",
- "Wiederholen": "Upprepa"
+ "Wiederholen": "Upprepa",
+ "Rückgängig": "Ångra",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Ångrar den senaste ändringen från ”Redigera”, även filnamn, mappar och omslag",
+ "Letzte Änderung zurücknehmen": "Ångra senaste ändringen",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "De här albumen får tillbaka sina tidigare taggar, filnamn, mappar och omslag. Själva musiken förblir oförändrad.",
+ "Die letzte Änderung wird zurückgenommen …": "Den senaste ändringen ångras …",
+ "Die letzte Änderung ist zurückgenommen.": "Den senaste ändringen är ångrad.",
+ "Rückgängig gemacht": "Ångrat",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumet ligger inte längre där det var efter ändringen.",
+ "Das Album wurde seither noch einmal geändert.": "Albumet har ändrats igen sedan dess.",
+ "Der alte Name ist inzwischen vergeben.": "Det gamla namnet är upptaget nu."
 }

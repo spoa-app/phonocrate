@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Μόνο τα απαραίτητα",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ό,τι αποεπιλέγεις εδώ εξαφανίζεται μόνο από τα παράθυρα. Καλλιτέχνη, άλμπουμ, τίτλο, αναπαραγωγή, προειδοποιήσεις και σφάλματα τα βλέπεις πάντα.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Λίγες ζώνες ρυθμίζονται γρήγορα, πολλές δρουν με μεγαλύτερη ακρίβεια. Ο ήχος που ρύθμισες μένει όσο γίνεται ίδιος.",
- "Wiederholen": "Επανάληψη"
+ "Wiederholen": "Επανάληψη",
+ "Rückgängig": "Αναίρεση",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Αναιρεί την τελευταία αλλαγή από την «Επεξεργασία», και ονόματα αρχείων, φακέλους και εξώφυλλο",
+ "Letzte Änderung zurücknehmen": "Αναίρεση τελευταίας αλλαγής",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Αυτά τα άλμπουμ παίρνουν πίσω τις προηγούμενες ετικέτες, τα ονόματα αρχείων, τους φακέλους και τα εξώφυλλά τους. Η ίδια η μουσική μένει αμετάβλητη.",
+ "Die letzte Änderung wird zurückgenommen …": "Η τελευταία αλλαγή αναιρείται …",
+ "Die letzte Änderung ist zurückgenommen.": "Η τελευταία αλλαγή αναιρέθηκε.",
+ "Rückgängig gemacht": "Αναιρέθηκε",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Το άλμπουμ δεν βρίσκεται πια εκεί που ήταν μετά την αλλαγή.",
+ "Das Album wurde seither noch einmal geändert.": "Το άλμπουμ άλλαξε ξανά από τότε.",
+ "Der alte Name ist inzwischen vergeben.": "Το παλιό όνομα χρησιμοποιείται πλέον."
 }

@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "L-essenzjali biss",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Dak li tneħħi minn hawn jisparixxi biss mit-twieqi. L-artist, l-album, it-titlu, id-daqq, it-twissijiet u l-iżbalji tarahom dejjem.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Ftit meded jiġu ssettjati malajr, ħafna jaħdmu b’aktar preċiżjoni. Il-ħoss issettjat jibqa’ kemm jista’ jkun l-istess.",
- "Wiederholen": "Irrepeti"
+ "Wiederholen": "Irrepeti",
+ "Rückgängig": "Annulla l-bidla",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Iħassar l-aħħar bidla minn “Editja”, inklużi ismijiet tal-fajls, folders u qoxra",
+ "Letzte Änderung zurücknehmen": "Ħassar l-aħħar bidla",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Dawn l-albums jieħdu lura t-tags, l-ismijiet tal-fajls, il-folders u l-qxur ta’ qabel. Il-mużika nnifisha ma tinbidilx.",
+ "Die letzte Änderung wird zurückgenommen …": "L-aħħar bidla qed titħassar …",
+ "Die letzte Änderung ist zurückgenommen.": "L-aħħar bidla tħassret.",
+ "Rückgängig gemacht": "Imħassar",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "L-album m’għadux fejn kien wara l-bidla.",
+ "Das Album wurde seither noch einmal geändert.": "L-album inbidel mill-ġdid minn dakinhar.",
+ "Der alte Name ist inzwischen vergeben.": "L-isem il-qadim issa meħud."
 }

@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Dim ond yr hanfodol",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Dim ond o’r ffenestri mae’r hyn rwyt ti’n ei ddad-dicio yma yn diflannu. Rwyt ti bob amser yn gweld artist, albwm, teitl, chwarae, rhybuddion a gwallau.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Mae ychydig o fandiau’n gyflym i’w gosod, mae llawer yn fwy manwl. Mae’r sain a osodwyd yn aros mor debyg â phosibl.",
- "Wiederholen": "Ailadrodd"
+ "Wiederholen": "Ailadrodd",
+ "Rückgängig": "Dadwneud",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Yn dadwneud y newid diwethaf o “Golygu”, gan gynnwys enwau ffeiliau, ffolderi a chlawr",
+ "Letzte Änderung zurücknehmen": "Dadwneud y newid diwethaf",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Mae’r albymau hyn yn cael eu tagiau, enwau ffeiliau, ffolderi a chloriau blaenorol yn ôl. Nid yw’r gerddoriaeth ei hun yn newid.",
+ "Die letzte Änderung wird zurückgenommen …": "Mae’r newid diwethaf yn cael ei ddadwneud …",
+ "Die letzte Änderung ist zurückgenommen.": "Mae’r newid diwethaf wedi’i ddadwneud.",
+ "Rückgängig gemacht": "Dadwnaed",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Nid yw’r albwm bellach lle’r oedd ar ôl y newid.",
+ "Das Album wurde seither noch einmal geändert.": "Mae’r albwm wedi’i newid eto ers hynny.",
+ "Der alte Name ist inzwischen vergeben.": "Mae’r hen enw bellach yn cael ei ddefnyddio."
 }

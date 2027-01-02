@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "רק ההכרחי",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "מה שמבטלים כאן נעלם רק מהחלונות. אמן, אלבום, שם, ניגון, אזהרות ושגיאות מוצגים תמיד.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "מעט תחומים מכוונים מהר, הרבה תחומים מדויקים יותר. הצליל שכוון נשאר דומה ככל האפשר.",
- "Wiederholen": "חזרה"
+ "Wiederholen": "חזרה",
+ "Rückgängig": "ביטול השינוי",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "מבטל את השינוי האחרון מ„עריכה”, כולל שמות קבצים, תיקיות ועטיפה",
+ "Letzte Änderung zurücknehmen": "ביטול השינוי האחרון",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "האלבומים האלה מקבלים בחזרה את התגים, שמות הקבצים, התיקיות והעטיפות הקודמים. המוזיקה עצמה לא משתנה.",
+ "Die letzte Änderung wird zurückgenommen …": "השינוי האחרון מתבטל …",
+ "Die letzte Änderung ist zurückgenommen.": "השינוי האחרון בוטל.",
+ "Rückgängig gemacht": "בוטל",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "האלבום כבר לא נמצא במקום שבו היה אחרי השינוי.",
+ "Das Album wurde seither noch einmal geändert.": "האלבום שונה שוב מאז.",
+ "Der alte Name ist inzwischen vergeben.": "השם הישן כבר תפוס."
 }

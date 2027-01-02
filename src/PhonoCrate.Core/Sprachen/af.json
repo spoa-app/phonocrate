@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Net die nodigste",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Wat jy hier afmerk, verdwyn net uit die vensters. Kunstenaar, album, titel, speel, waarskuwings en foute sien jy altyd.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Min bande is gou ingestel, baie werk presieser. Die ingestelde klank bly so na as moontlik dieselfde.",
- "Wiederholen": "Herhaal"
+ "Wiederholen": "Herhaal",
+ "Rückgängig": "Ontdoen",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Neem die laaste verandering uit “Wysig” terug, ook lêername, vouers en omslag",
+ "Letzte Änderung zurücknehmen": "Neem laaste verandering terug",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Hierdie albums kry hul vorige etikette, lêername, vouers en omslae terug. Die musiek self bly onveranderd.",
+ "Die letzte Änderung wird zurückgenommen …": "Die laaste verandering word teruggeneem …",
+ "Die letzte Änderung ist zurückgenommen.": "Die laaste verandering is teruggeneem.",
+ "Rückgängig gemacht": "Ontdoen",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Die album lê nie meer waar dit ná die verandering was nie.",
+ "Das Album wurde seither noch einmal geändert.": "Die album is intussen weer verander.",
+ "Der alte Name ist inzwischen vergeben.": "Die ou naam is intussen in gebruik."
 }

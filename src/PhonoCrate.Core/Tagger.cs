@@ -55,7 +55,7 @@ public static class Tagger
 
     private const string Vendor = "com.apple.iTunes";
 
-    private static void WriteArea(TagLib.File file, Area? area)
+    internal static void WriteArea(TagLib.File file, Area? area)
     {
         if (area == null && ReadArea(file) == null) return;
         var value = area?.Id;

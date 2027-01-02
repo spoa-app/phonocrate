@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Aðeins það nauðsynlegasta",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Það sem þú tekur hakið af hér hverfur aðeins úr gluggunum. Flytjanda, plötu, titil, spilun, viðvaranir og villur sérðu alltaf.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Fá svið er fljótlegt að stilla, mörg virka nákvæmar. Stillti hljómurinn helst eins líkur og hægt er.",
- "Wiederholen": "Endurtaka"
+ "Wiederholen": "Endurtaka",
+ "Rückgängig": "Afturkalla",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Afturkallar síðustu breytingu úr „Breyta“, líka skráanöfn, möppur og umslag",
+ "Letzte Änderung zurücknehmen": "Afturkalla síðustu breytingu",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Þessar plötur fá aftur fyrri merki, skráanöfn, möppur og umslög. Tónlistin sjálf breytist ekki.",
+ "Die letzte Änderung wird zurückgenommen …": "Verið er að afturkalla síðustu breytingu …",
+ "Die letzte Änderung ist zurückgenommen.": "Síðasta breyting hefur verið afturkölluð.",
+ "Rückgängig gemacht": "Afturkallað",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Platan er ekki lengur þar sem hún var eftir breytinguna.",
+ "Das Album wurde seither noch einmal geändert.": "Plötunni hefur verið breytt aftur síðan.",
+ "Der alte Name ist inzwischen vergeben.": "Gamla nafnið er nú í notkun."
 }

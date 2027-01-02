@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Solo lo imprescindible",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Lo que desmarcas aquí solo desaparece de las ventanas. Artista, álbum, título, reproducción, avisos y errores los ves siempre.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Pocas bandas se ajustan rápido, muchas son más precisas. El sonido ajustado se mantiene lo más parecido posible.",
- "Wiederholen": "Repetir"
+ "Wiederholen": "Repetir",
+ "Rückgängig": "Deshacer",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Deshace el último cambio de «Editar», también nombres de archivo, carpetas y portada",
+ "Letzte Änderung zurücknehmen": "Deshacer el último cambio",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Estos álbumes recuperan sus etiquetas, nombres de archivo, carpetas y portadas anteriores. La música en sí no cambia.",
+ "Die letzte Änderung wird zurückgenommen …": "Se está deshaciendo el último cambio …",
+ "Die letzte Änderung ist zurückgenommen.": "El último cambio se ha deshecho.",
+ "Rückgängig gemacht": "Deshecho",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "El álbum ya no está donde estaba después del cambio.",
+ "Das Album wurde seither noch einmal geändert.": "El álbum se ha vuelto a cambiar desde entonces.",
+ "Der alte Name ist inzwischen vergeben.": "El nombre antiguo ya está ocupado."
 }

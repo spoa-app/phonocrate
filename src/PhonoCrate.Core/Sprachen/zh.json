@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "仅保留必要内容",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "您在此取消的内容只会从窗口中消失。艺人、专辑、标题、播放、警告和错误始终可见。",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "频段少，调整快；频段多，效果更精细。已调好的声音会尽量保持不变。",
- "Wiederholen": "重复"
+ "Wiederholen": "重复",
+ "Rückgängig": "撤销",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "撤销“编辑”中的上一次更改，包括文件名、文件夹和封面",
+ "Letzte Änderung zurücknehmen": "撤销上一次更改",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "这些专辑将恢复之前的标签、文件名、文件夹和封面。音乐本身保持不变。",
+ "Die letzte Änderung wird zurückgenommen …": "正在撤销上一次更改 …",
+ "Die letzte Änderung ist zurückgenommen.": "上一次更改已撤销。",
+ "Rückgängig gemacht": "已撤销",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "专辑已不在更改后的位置。",
+ "Das Album wurde seither noch einmal geändert.": "此后专辑又被更改过。",
+ "Der alte Name ist inzwischen vergeben.": "旧名称现已被占用。"
 }

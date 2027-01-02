@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Only the essentials",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "What you untick here only disappears from the windows. You always see artist, album, title, play, warnings and errors.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "A few bands are quick to set, many are more precise. The sound you set stays as close as possible.",
- "Wiederholen": "Repeat"
+ "Wiederholen": "Repeat",
+ "Rückgängig": "Undo",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Undoes the last change from “Edit”, including file names, folders and cover",
+ "Letzte Änderung zurücknehmen": "Undo last change",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "These albums get back their previous tags, file names, folders and covers. The music itself stays unchanged.",
+ "Die letzte Änderung wird zurückgenommen …": "Undoing the last change …",
+ "Die letzte Änderung ist zurückgenommen.": "The last change has been undone.",
+ "Rückgängig gemacht": "Undone",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "The album is no longer where it was after the change.",
+ "Das Album wurde seither noch einmal geändert.": "The album has been changed again since then.",
+ "Der alte Name ist inzwischen vergeben.": "The old name is taken by now."
 }

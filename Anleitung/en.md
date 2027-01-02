@@ -1,4 +1,4 @@
-# PhonoCrate 0.50.0
+# PhonoCrate 0.51.0
 
 Saves audio CDs on Windows 10 and 11 (64-bit) as FLAC, MP3 or both, with tags, covers and file names of your choice. The **DVD** tab backs up DVDs.
 
@@ -127,6 +127,8 @@ The program sorts albums into the areas **Music**, **Classical**, **Film music**
 ## Editing tags and covers
 
 Select an album in the **Collection**, or several with Ctrl and Shift, and click **Edit**. This also works with single tracks if you switch to **Single tracks** at the top.
+
+**Undo:** After a change, the **Undo** button appears at the bottom. It restores tags, file names, folders and covers of all albums in that change, even if there were many. This works for the last change and while the program is open.
 
 **Without going through the collection:** Drag an album folder or its files from Explorer onto the main window or the collection. This also works with albums that are still in the folder for ripped CDs. The folder needs the file `cd-info.json`. If the folder is somewhere else entirely, for example on a stick, only tags and file names change and the folder keeps its name.
 

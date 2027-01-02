@@ -205,7 +205,8 @@ public static class Retagger
 
     internal static string Parked(string to) => $"{to}.umbenennen";
 
-    private static List<string> Move(string recordPath, AlbumRecord record, AlbumInfo album, Cover? cover, Settings settings, List<FileMove> moves)
+    /// <param name="home">Wie die cd-info.json nach einem Umzug heißen soll, sonst nach der CD.</param>
+    internal static List<string> Move(string recordPath, AlbumRecord record, AlbumInfo album, Cover? cover, Settings settings, List<FileMove> moves, string? home = null)
     {
         var (toc, folder) = (record.Toc, Path.GetDirectoryName(Path.GetFullPath(recordPath))!);
         var waiting = new List<FileMove>();
@@ -231,7 +232,7 @@ public static class Retagger
         var paths = new List<string>();
         foreach (var f in folders)
         {
-            var path = f == folder ? recordPath : AlbumRecord.PathFor(f, toc);
+            var path = f == folder ? recordPath : home != null && Path.GetDirectoryName(home) == f ? home : AlbumRecord.PathFor(f, toc);
             var fresh = AlbumRecord.Create(f, toc, album, results);
             (fresh.Approximate, fresh.ImportedFrom, fresh.SavedAt) = (record.Approximate, record.ImportedFrom, record.SavedAt);
             fresh.Save(path);

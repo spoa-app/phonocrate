@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "必要なものだけ",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "ここで外したものは、ウィンドウから消えるだけです。アーティスト、アルバム、タイトル、再生、警告、エラーは常に表示されます。",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "バンドが少ないとすぐに調整でき、多いとより細かく効きます。調整した音はできるだけ保たれます。",
- "Wiederholen": "リピート"
+ "Wiederholen": "リピート",
+ "Rückgängig": "元に戻す",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "「編集」での最後の変更を、ファイル名、フォルダー、ジャケットも含めて元に戻します",
+ "Letzte Änderung zurücknehmen": "最後の変更を元に戻す",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "これらのアルバムのタグ、ファイル名、フォルダー、ジャケットが以前の状態に戻ります。音楽そのものは変わりません。",
+ "Die letzte Änderung wird zurückgenommen …": "最後の変更を元に戻しています …",
+ "Die letzte Änderung ist zurückgenommen.": "最後の変更を元に戻しました。",
+ "Rückgängig gemacht": "元に戻しました",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "アルバムは、変更後にあった場所にもうありません。",
+ "Das Album wurde seither noch einmal geändert.": "アルバムはその後さらに変更されています。",
+ "Der alte Name ist inzwischen vergeben.": "以前の名前はすでに使われています。"
 }

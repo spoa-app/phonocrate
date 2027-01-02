@@ -1,4 +1,4 @@
-# PhonoCrate 0.50.0
+# PhonoCrate 0.51.0
 
 Speichert Audio-CDs unter Windows 10 und 11 (64 Bit) als FLAC, MP3 oder beides, mit Tags, Cover und wählbaren Dateinamen. Der Reiter **DVD** sichert DVDs.
 
@@ -127,6 +127,8 @@ Das Programm teilt Alben in die Bereiche **Musik**, **Klassik**, **Filmmusik**, 
 ## Tags und Cover bearbeiten
 
 Markiere in der **Sammlung** ein Album oder mit Strg und Umschalt mehrere und klick auf **Bearbeiten**. Das geht auch mit einzelnen Titeln, wenn du oben auf **Einzelne Titel** umschaltest.
+
+**Rückgängig:** Nach einer Änderung erscheint unten der Knopf **Rückgängig**. Er stellt Tags, Dateinamen, Ordner und Cover aller Alben dieser Änderung wieder her, auch wenn es viele waren. Das geht für die letzte Änderung und solange das Programm offen ist.
 
 **Ohne Umweg über die Sammlung:** Zieh einen Albumordner oder seine Dateien aus dem Explorer auf das Hauptfenster oder die Sammlung. Das geht auch mit Alben, die noch im Ordner für gerippte CDs liegen. Nötig ist die Datei `cd-info.json` im Ordner. Liegt der Ordner ganz woanders, zum Beispiel auf einem Stick, ändern sich nur Tags und Dateinamen, der Ordner behält seinen Namen.
 

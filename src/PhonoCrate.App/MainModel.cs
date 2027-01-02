@@ -1433,6 +1433,8 @@ public sealed class MainModel : Observable
     {
         Busy = true;
         var (problems, paths, log) = (new List<string>(), new List<string>(), new List<(string, string, string, string)>());
+        var undo = new List<EditUndo>();
+        _undo = [];
         var (shown, kept) = (new List<(string Before, string Now)>(), "");
         try
         {
@@ -1447,7 +1449,15 @@ public sealed class MainModel : Observable
                 try
                 {
                     var settings = SettingsFor(c.Item.RecordPath);
-                    var written = await Task.Run(() => Retagger.Write(c.Item.RecordPath, c.New, cover, settings, rename, _journal.Waiting ? null : _journal));
+                    var written = await Task.Run(() =>
+                    {
+                        // Lässt sich der alte Stand nicht lesen, geht das Ändern trotzdem, nur nicht das Zurücknehmen.
+                        EditUndo? before = null;
+                        try { before = new(c.Item.RecordPath, cover != null, settings); } catch (Exception e) when (e is IOException or UnauthorizedAccessException or TagLib.CorruptFileException or TagLib.UnsupportedFormatException) { }
+                        var result = Retagger.Write(c.Item.RecordPath, c.New, cover, settings, rename, _journal.Waiting ? null : _journal);
+                        try { if (before != null) { before.Done(result); undo.Add(before); } } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+                        return result;
+                    });
                     paths.AddRange(written);
                     shown.Add((c.Item.RecordPath, written[^1]));
                     log.AddRange(TagEdit.Changes(c.Item.Album, c.New).Select(f => (c.Item.Folder, f.Field, f.Old, f.New)));
@@ -1465,8 +1475,48 @@ public sealed class MainModel : Observable
             // Ist eines der Alben gerade im Hauptfenster offen, wären seine Angaben dort veraltet.
             foreach (var (before, now) in shown) await ShownChangedAsync(before, now);
         }
-        finally { Busy = false; }
+        finally { _undo = undo; Busy = false; }
         if (kept != "" && !BackupRunning) (BackupNeedsLook, BackupText) = (false, T($"„{kept}“ ist festgelegt und bleibt so. Ändern kannst du das in der Sammlung unter „Schreibweisen“."));
+        return problems;
+    }
+
+    private List<EditUndo> _undo = [];
+    /// <summary>Die Alben der letzten Änderung aus „Bearbeiten“, solange das Programm läuft.</summary>
+    public IReadOnlyList<EditUndo> LastEdit => _undo;
+
+    /// <summary>Nimmt die letzte Änderung zurück. Was nicht geht, bleibt unverändert und lässt sich noch einmal versuchen.</summary>
+    public async Task<List<string>> UndoEditAsync()
+    {
+        Busy = true;
+        var (problems, paths, log, left) = (new List<string>(), new List<string>(), new List<(string, string, string, string)>(), new List<EditUndo>());
+        var (undo, shown) = (_undo, new List<(string, string)>());
+        try
+        {
+            // Rückwärts, denn ein Album kann den Ordner übernommen haben, den ein anderes frei gemacht hat.
+            foreach (var u in undo.Reverse<EditUndo>())
+            {
+                try
+                {
+                    var settings = SettingsFor(u.RecordPath);
+                    var result = await Task.Run(() => u.Run(settings, _journal.Waiting ? null : _journal));
+                    paths.AddRange([.. u.Now, .. result]);
+                    shown.Add((u.Now[^1], result[^1]));
+                    log.Add((Path.GetDirectoryName(u.RecordPath)!, T("Rückgängig gemacht"), "", u.Name));
+                    if (Collection?.Items.FirstOrDefault(i => i.RecordPath.Equals(u.Now[^1], StringComparison.OrdinalIgnoreCase)) is { } item)
+                    {
+                        Follow(item, result);
+                        var album = await Task.Run(() => AlbumRecord.Load(result[^1]).Album);
+                        if (UpdateRework(() => Rework.AfterRetag(u.Now[^1], result[^1], item.Record.Toc, album)) is { Length: > 0 } problem) Status = problem.Trim();
+                    }
+                }
+                catch (Exception e) { left.Insert(0, u); problems.Add($"{u.Name}: {e.Message}"); }
+            }
+            var logs = log.GroupBy(l => SettingsFor(Path.Combine(l.Item1, "cd-info.json")).EffectiveTargetFolder).ToList();
+            await Task.Run(() => logs.ForEach(g => TagEdit.WriteLog(g.Key, g)));
+            await UpdateCollectionAsync([.. paths.Distinct(StringComparer.OrdinalIgnoreCase)]);
+            foreach (var (before, now) in shown) await ShownChangedAsync(before, now);
+        }
+        finally { _undo = left; Busy = false; }
         return problems;
     }
 

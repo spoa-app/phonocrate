@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Ang kailangan lang",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ang inalis mo rito ay nawawala lang sa mga window. Lagi mong makikita ang artist, album, pamagat, pag-play, mga babala at error.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Mabilis itakda ang kaunting band, mas eksakto ang marami. Nananatiling halos pareho ang itinakda mong tunog.",
- "Wiederholen": "Ulitin"
+ "Wiederholen": "Ulitin",
+ "Rückgängig": "I-undo",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Binabawi ang huling pagbabago mula sa “I-edit”, pati mga pangalan ng file, folder at cover",
+ "Letzte Änderung zurücknehmen": "Bawiin ang huling pagbabago",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Maibabalik sa mga album na ito ang dating mga tag, pangalan ng file, folder at cover. Hindi nagbabago ang mismong musika.",
+ "Die letzte Änderung wird zurückgenommen …": "Binabawi ang huling pagbabago …",
+ "Die letzte Änderung ist zurückgenommen.": "Nabawi na ang huling pagbabago.",
+ "Rückgängig gemacht": "Binawi",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Wala na ang album sa kinaroroonan nito pagkatapos ng pagbabago.",
+ "Das Album wurde seither noch einmal geändert.": "Muling binago ang album mula noon.",
+ "Der alte Name ist inzwischen vergeben.": "Gamit na ngayon ang dating pangalan."
 }

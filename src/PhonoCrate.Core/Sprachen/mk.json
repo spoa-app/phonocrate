@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Само најнужното",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Тоа што ќе го исклучиш тука исчезнува само од прозорците. Изведувач, албум, наслов, пуштање, предупредувања и грешки гледаш секогаш.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Малку појаси брзо се местат, многу дејствуваат попрецизно. Наместениот звук останува што е можно посличен.",
- "Wiederholen": "Повторување"
+ "Wiederholen": "Повторување",
+ "Rückgängig": "Врати",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Ја враќа последната промена од „Уреди“, и имиња на датотеки, папки и обвивка",
+ "Letzte Änderung zurücknehmen": "Врати ја последната промена",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Овие албуми ги добиваат назад претходните ознаки, имиња на датотеки, папки и обвивки. Самата музика останува непроменета.",
+ "Die letzte Änderung wird zurückgenommen …": "Последната промена се враќа …",
+ "Die letzte Änderung ist zurückgenommen.": "Последната промена е вратена.",
+ "Rückgängig gemacht": "Вратено",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Албумот повеќе не е таму каде што беше по промената.",
+ "Das Album wurde seither noch einmal geändert.": "Албумот оттогаш е повторно променет.",
+ "Der alte Name ist inzwischen vergeben.": "Старото име во меѓувреме е зафатено."
 }

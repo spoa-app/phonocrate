@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Doar strictul necesar",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ce debifezi aici dispare doar din ferestre. Artistul, albumul, titlul, redarea, avertismentele și erorile le vezi mereu.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Puține benzi se reglează repede, multe sunt mai precise. Sunetul reglat rămâne cât mai asemănător.",
- "Wiederholen": "Repetare"
+ "Wiederholen": "Repetare",
+ "Rückgängig": "Anulează modificarea",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Anulează ultima modificare din „Editează”, inclusiv numele fișierelor, dosarele și coperta",
+ "Letzte Änderung zurücknehmen": "Anulează ultima modificare",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Aceste albume își recapătă etichetele, numele fișierelor, dosarele și copertele anterioare. Muzica în sine rămâne neschimbată.",
+ "Die letzte Änderung wird zurückgenommen …": "Ultima modificare se anulează …",
+ "Die letzte Änderung ist zurückgenommen.": "Ultima modificare a fost anulată.",
+ "Rückgängig gemacht": "Anulat",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumul nu mai este acolo unde era după modificare.",
+ "Das Album wurde seither noch einmal geändert.": "Albumul a fost modificat din nou între timp.",
+ "Der alte Name ist inzwischen vergeben.": "Vechiul nume este ocupat între timp."
 }

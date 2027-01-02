@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Tylko najpotrzebniejsze",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "To, co tu odznaczysz, znika tylko z okien. Wykonawcę, album, tytuł, odtwarzanie, ostrzeżenia i błędy widzisz zawsze.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Mało pasm ustawia się szybko, dużo działa dokładniej. Ustawione brzmienie pozostaje możliwie takie samo.",
- "Wiederholen": "Powtarzanie"
+ "Wiederholen": "Powtarzanie",
+ "Rückgängig": "Cofnij",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Cofa ostatnią zmianę z „Edytuj”, także nazwy plików, foldery i okładkę",
+ "Letzte Änderung zurücknehmen": "Cofnij ostatnią zmianę",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Te albumy odzyskują poprzednie tagi, nazwy plików, foldery i okładki. Sama muzyka się nie zmienia.",
+ "Die letzte Änderung wird zurückgenommen …": "Ostatnia zmiana jest cofana …",
+ "Die letzte Änderung ist zurückgenommen.": "Ostatnia zmiana została cofnięta.",
+ "Rückgängig gemacht": "Cofnięto",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumu nie ma już tam, gdzie był po zmianie.",
+ "Das Album wurde seither noch einmal geändert.": "Od tego czasu album znów zmieniono.",
+ "Der alte Name ist inzwischen vergeben.": "Stara nazwa jest już zajęta."
 }

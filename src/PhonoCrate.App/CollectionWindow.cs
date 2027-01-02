@@ -67,6 +67,7 @@ public sealed class CollectionWindow : Window
     private readonly SelectableTextBlock _summary = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
     private readonly ListBox _list = new() { SelectionMode = SelectionMode.Multiple };
     private readonly Button _edit = new() { Content = T("Bearbeiten") };
+    private readonly Button _undo = new() { Content = T("Rückgängig"), IsVisible = false };
     private readonly Button _retag = new() { Content = T("Neu taggen") };
     private readonly MenuItem _covers = new() { Header = T("Cover ergänzen") };
     private readonly Button _spellings = new();
@@ -246,6 +247,8 @@ public sealed class CollectionWindow : Window
             }
         };
         _edit.Click += async (_, _) => await EditAsync();
+        _undo.Click += async (_, _) => await UndoAsync();
+        ToolTip.SetTip(_undo, T("Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover"));
         ToolTip.SetTip(_edit, T("Tags und Cover ändern, auch für mehrere Alben oder Titel. Mit Strg oder Umschalt wählst du mehrere aus."));
         _covers.Click += async (_, _) =>
         {
@@ -297,7 +300,7 @@ public sealed class CollectionWindow : Window
             Children = { first, new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, Children = { filters, tools } } },
         };
         // Mit langen Beschriftungen stehen die Knöpfe in zwei Zeilen.
-        var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _play, _queue, _enlist, _edit, _retag, _mp3, _device, _web, _folder } };
+        var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _play, _queue, _enlist, _edit, _undo, _retag, _mp3, _device, _web, _folder } };
         Grid.SetColumn(_all, 1);
         var bottom = new StackPanel { Spacing = 8, Margin = new Thickness(0, 8, 0, 0), Children = { new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _summary, _all } }, buttons } };
         _split = new Grid { Children = { _left, _middle, _album } };
@@ -325,8 +328,8 @@ public sealed class CollectionWindow : Window
         var whole = new DockPanel { Children = { bar, sound, main } };
         Content = whole;
         // Auf niedrigen Fenstern und mit großer Schrift rollt dieser Teil, damit die Alben Platz behalten.
-        void Fit() => sound.MaxHeight = Math.Max(46, whole.Bounds.Height - bar.Bounds.Height - top.Bounds.Height - bottom.Bounds.Height - 32 - 20 - 130);
-        foreach (var part in new Control[] { whole, bar, top, bottom }) part.SizeChanged += (_, _) => Fit();
+        _fit = () => sound.MaxHeight = Math.Max(46, whole.Bounds.Height - bar.Bounds.Height - top.Bounds.Height - bottom.Bounds.Height - 32 - 20 - (_album.Below ? 420 : 130));
+        foreach (var part in new Control[] { whole, bar, top, bottom }) part.SizeChanged += (_, _) => _fit();
         Zugang.Reihenfolge(main, sound, bar);
 
         // Solange die Maustaste gedrückt ist, bleibt die Liste stehen. Sonst ginge der Klick ins Leere.
@@ -359,6 +362,7 @@ public sealed class CollectionWindow : Window
 
     private bool _composers;
     private string _layout = "";
+    private Action _fit = () => { };
 
     private static readonly string[] Parts = ["people", "albums", "cover", "tracks"];
     private string[] Folds => [.. Parts.Where(_model.Settings.Folded.Contains)];
@@ -405,7 +409,7 @@ public sealed class CollectionWindow : Window
         if (first == 1) widths.Add(list && album && !people ? "*" : $"{left}");
         if (!ShowsAlbums || below) widths.Add("*");
         else widths.AddRange([list ? $"{Region.Strip}" : album ? "*" : "5*", album ? $"{Region.Strip}" : list ? "*" : "6*"]);
-        var (columns, rows) = (string.Join(',', widths), ShowsAlbums && below ? Closed("tracks") ? "*,Auto" : "*,*" : "*");
+        var (columns, rows) = (string.Join(',', widths), ShowsAlbums && below ? Closed("tracks") ? "*,Auto" : "2*,3*" : "*");
         if (_layout != columns + rows)
         {
             _layout = columns + rows;
@@ -416,7 +420,8 @@ public sealed class CollectionWindow : Window
         Grid.SetColumn(_middle, first);
         Grid.SetColumn(_album, ShowsAlbums && !below ? first + 1 : first);
         Grid.SetRow(_album, ShowsAlbums && below ? 1 : 0);
-        _album.Small = below;
+        _album.Below = below;
+        _fit();
         var (text, tip) = Folds.Length == 0 ? (T("Kompakt"), T("Klappt Interpreten, Cover, Anzeige und Equalizer ein. Übrig bleiben die Alben mit ihren Titeln.")) : (T("Alles zeigen"), T("Holt alle eingeklappten Teile zurück."));
         if (_compact.Content as string == text) return;
         Zugang.Benenne(_compact, (string)(_compact.Content = text));
@@ -584,6 +589,8 @@ public sealed class CollectionWindow : Window
         _device.IsEnabled = _model.Collection is { Offline: false, Items.Count: > 0 };
         _retag.IsEnabled = one && _model.CanChange;
         _renumber.IsEnabled = _model.CanChange;
+        // Der Knopf erscheint erst, wenn es etwas zurückzunehmen gibt.
+        (_undo.IsVisible, _undo.IsEnabled) = (_model.LastEdit.Count > 0, _model.CanChange);
         _enlist.IsEnabled = _play.IsEnabled = _queue.IsEnabled = albums > 0 && _model.Collection is { Offline: false };
         _album.CanChange = _model.CanChange && _model.Collection is { Offline: false };
         _edit.IsEnabled = albums > 0 && _model.CanChange && _model.Collection is { Offline: false };
@@ -617,6 +624,17 @@ public sealed class CollectionWindow : Window
             _model.Player.Play(all, all.FirstOrDefault(i => i.Path == chosen[0].Path));
         }
         else _model.Player.Play(chosen);
+    }
+
+    private async Task UndoAsync()
+    {
+        if (!_model.CanChange || _model.LastEdit is not { Count: > 0 } edit) return;
+        var names = string.Join("\n", edit.Take(12).Select(u => u.Name)) + (edit.Count > 12 ? "\n…" : "");
+        var text = names + "\n\n" + T("Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.");
+        if (!await new AskWindow(T("Letzte Änderung zurücknehmen") + "?", text, T("Rückgängig"), T("Abbrechen")).ShowDialog<bool>(this) || !_model.CanChange) return;
+        _summary.Text = T("Die letzte Änderung wird zurückgenommen …");
+        var problems = await _model.UndoEditAsync();
+        _summary.Text = problems.Count == 0 ? T("Die letzte Änderung ist zurückgenommen.") : string.Join("\n", problems.Take(5));
     }
 
     private async Task EditAsync()

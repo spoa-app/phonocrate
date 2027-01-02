@@ -99,4 +99,44 @@ public partial class AccessTests
         model.ClosePlayer();
         return true;
     }, CancellationToken.None);
+
+    /// <summary>Bearbeiten, umbenennen, und mit einem Knopf zurück.</summary>
+    [Fact]
+    public Task Rückgängig() => _stage.Session.Dispatch(async () =>
+    {
+        var main = await SecondAsync(new { Language = "de", TargetFolder = Path.Combine(_stage.Folder, "zurueck"), PlaySound = false, WatchDrives = false, CompareChecksums = false, WriteMp3 = true, WriteFlac = true });
+        var model = (MainModel)main.DataContext!;
+        main.Show();
+        model.ReadAgain();
+        await Wait(() => model.Collection is { Items.Count: 1 } && !model.Busy);
+        var window = new CollectionWindow(model);
+        window.Show(main);
+        static T Field<T>(object o, string name) => (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(o)!;
+        string[] Names() => [.. Directory.GetFiles(model.Settings.EffectiveTargetFolder, "*", SearchOption.AllDirectories).Where(f => !f.EndsWith(".csv") && !Path.GetFileName(f).StartsWith("Änder")).Order()];
+        var (before, undo) = (Names(), Field<Button>(window, "_undo"));
+        Assert.False(undo.IsVisible);
+
+        var item = model.Collection!.Items[0];
+        var album = AlbumRecord.Load(item.RecordPath).Album;
+        (album.Artist, album.Title) = ("Falsch", "Ganz falsch");
+        Assert.Empty(await model.EditAsync([new(item, album)], null, true, new Progress<int>()));
+        await Task.Delay(100);
+        Assert.Equal("Falsch", Assert.Single(model.Collection.Items).Album.Artist);
+        Assert.True(undo.IsEffectivelyVisible && undo.IsEnabled);
+        Shoot(window, "rueckgaengig");
+        undo.RaiseEvent(new(Button.ClickEvent));
+        await Wait(() => window.OwnedWindows.OfType<AskWindow>().Any());
+        var ask = window.OwnedWindows.OfType<AskWindow>().Single();
+        Shoot(ask, "rueckgaengig-frage");
+        ask.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == "Rückgängig").RaiseEvent(new(Button.ClickEvent));
+        await Wait(() => model.LastEdit.Count == 0 && !model.Busy);
+        await Task.Delay(100);
+        Assert.Equal("Die Demoband", Assert.Single(model.Collection.Items).Album.Artist);
+        Assert.Equal(before, Names().Where(before.Contains));
+        Assert.DoesNotContain(Names(), n => n.Contains("Falsch"));
+        Assert.False(undo.IsVisible);
+        window.Close();
+        model.ClosePlayer();
+        return true;
+    }, CancellationToken.None);
 }

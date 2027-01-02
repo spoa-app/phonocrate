@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "An riachtanas amháin",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ní imíonn an rud a dhíthiceálann tú anseo ach ó na fuinneoga. Feiceann tú ealaíontóir, albam, teideal, seinm, rabhaidh agus earráidí i gcónaí.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Is tapa beagán bandaí a shocrú, tá go leor níos cruinne. Fanann an fhuaim a shocraigh tú chomh cosúil agus is féidir.",
- "Wiederholen": "Athdhéan"
+ "Wiederholen": "Athdhéan",
+ "Rückgängig": "Cealaigh an t-athrú",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Cealaíonn sé an t-athrú deireanach ó “Cuir in eagar”, ainmneacha comhad, fillteáin agus clúdach san áireamh",
+ "Letzte Änderung zurücknehmen": "Cealaigh an t-athrú deireanach",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Faigheann na halbaim seo a gclibeanna, a n-ainmneacha comhad, a bhfillteáin agus a gclúdaigh roimhe seo ar ais. Ní athraíonn an ceol féin.",
+ "Die letzte Änderung wird zurückgenommen …": "Tá an t-athrú deireanach á chealú …",
+ "Die letzte Änderung ist zurückgenommen.": "Cealaíodh an t-athrú deireanach.",
+ "Rückgängig gemacht": "Cealaithe",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Níl an t-albam san áit ina raibh sé tar éis an athraithe a thuilleadh.",
+ "Das Album wurde seither noch einmal geändert.": "Athraíodh an t-albam arís ó shin.",
+ "Der alte Name ist inzwischen vergeben.": "Tá an seanainm in úsáid anois."
 }

@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Tikai nepieciešamākais",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Tas, ko šeit izslēdz, pazūd tikai no logiem. Izpildītāju, albumu, nosaukumu, atskaņošanu, brīdinājumus un kļūdas redzi vienmēr.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Maz joslu var ātri noregulēt, daudz darbojas precīzāk. Noregulētais skanējums paliek pēc iespējas līdzīgs.",
- "Wiederholen": "Atkārtot"
+ "Wiederholen": "Atkārtot",
+ "Rückgängig": "Atsaukt izmaiņas",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Atsauc pēdējās izmaiņas no „Rediģēt“, arī failu nosaukumus, mapes un vāku",
+ "Letzte Änderung zurücknehmen": "Atsaukt pēdējās izmaiņas",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Šie albumi atgūst iepriekšējās birkas, failu nosaukumus, mapes un vākus. Pati mūzika nemainās.",
+ "Die letzte Änderung wird zurückgenommen …": "Pēdējās izmaiņas tiek atsauktas …",
+ "Die letzte Änderung ist zurückgenommen.": "Pēdējās izmaiņas ir atsauktas.",
+ "Rückgängig gemacht": "Atsaukts",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albums vairs nav tur, kur tas bija pēc izmaiņām.",
+ "Das Album wurde seither noch einmal geändert.": "Albums kopš tā laika ir vēlreiz mainīts.",
+ "Der alte Name ist inzwischen vergeben.": "Vecais nosaukums tagad ir aizņemts."
 }

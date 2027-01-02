@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Vetëm më e nevojshmja",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Ajo që çaktivizon këtu zhduket vetëm nga dritaret. Artistin, albumin, titullin, luajtjen, paralajmërimet dhe gabimet i sheh gjithmonë.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Pak breza rregullohen shpejt, shumë veprojnë më saktë. Tingulli i rregulluar mbetet sa më i njëjtë.",
- "Wiederholen": "Përsërit"
+ "Wiederholen": "Përsërit",
+ "Rückgängig": "Zhbëj",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Zhbën ndryshimin e fundit nga “Ndrysho”, edhe emrat e skedarëve, dosjet dhe kopertinën",
+ "Letzte Änderung zurücknehmen": "Zhbëj ndryshimin e fundit",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Këto albume marrin përsëri etiketat, emrat e skedarëve, dosjet dhe kopertinat e mëparshme. Vetë muzika nuk ndryshon.",
+ "Die letzte Änderung wird zurückgenommen …": "Ndryshimi i fundit po zhbëhet …",
+ "Die letzte Änderung ist zurückgenommen.": "Ndryshimi i fundit u zhbë.",
+ "Rückgängig gemacht": "U zhbë",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Albumi nuk është më aty ku ishte pas ndryshimit.",
+ "Das Album wurde seither noch einmal geändert.": "Albumi është ndryshuar përsëri që atëherë.",
+ "Der alte Name ist inzwischen vergeben.": "Emri i vjetër tani është i zënë."
 }

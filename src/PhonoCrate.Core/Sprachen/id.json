@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Hanya yang perlu",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Yang kamu hapus centangnya di sini hanya hilang dari jendela. Artis, album, judul, pemutaran, peringatan, dan kesalahan selalu terlihat.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Sedikit pita cepat diatur, banyak pita lebih teliti. Suara yang diatur tetap semirip mungkin.",
- "Wiederholen": "Ulangi"
+ "Wiederholen": "Ulangi",
+ "Rückgängig": "Urungkan",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Membatalkan perubahan terakhir dari “Edit”, termasuk nama file, folder, dan sampul",
+ "Letzte Änderung zurücknehmen": "Urungkan perubahan terakhir",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Album ini mendapatkan kembali tag, nama file, folder, dan sampul sebelumnya. Musiknya sendiri tidak berubah.",
+ "Die letzte Änderung wird zurückgenommen …": "Perubahan terakhir sedang diurungkan …",
+ "Die letzte Änderung ist zurückgenommen.": "Perubahan terakhir telah diurungkan.",
+ "Rückgängig gemacht": "Diurungkan",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Album tidak lagi berada di tempatnya setelah perubahan.",
+ "Das Album wurde seither noch einmal geändert.": "Album sudah diubah lagi sejak itu.",
+ "Der alte Name ist inzwischen vergeben.": "Nama lama sudah dipakai."
 }

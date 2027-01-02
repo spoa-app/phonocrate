@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Ainult kõige vajalikum",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Mille sa siin maha võtad, kaob ainult akendest. Esitajat, albumit, pealkirja, esitamist, hoiatusi ja vigu näed alati.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Väheseid ribasid on kiire seada, paljud toimivad täpsemalt. Seatud kõla jääb võimalikult samaks.",
- "Wiederholen": "Kordamine"
+ "Wiederholen": "Kordamine",
+ "Rückgängig": "Võta tagasi",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Võtab tagasi viimase muudatuse „Muutmisest“, ka failinimed, kaustad ja kaane",
+ "Letzte Änderung zurücknehmen": "Võta viimane muudatus tagasi",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Need albumid saavad tagasi oma varasemad sildid, failinimed, kaustad ja kaaned. Muusika ise ei muutu.",
+ "Die letzte Änderung wird zurückgenommen …": "Viimast muudatust võetakse tagasi …",
+ "Die letzte Änderung ist zurückgenommen.": "Viimane muudatus on tagasi võetud.",
+ "Rückgängig gemacht": "Tagasi võetud",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Album ei ole enam seal, kus see pärast muudatust oli.",
+ "Das Album wurde seither noch einmal geändert.": "Albumit on vahepeal uuesti muudetud.",
+ "Der alte Name ist inzwischen vergeben.": "Vana nimi on vahepeal hõivatud."
 }

@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Mo il pli necessari",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Quai che ti deselecziuneschas qua svanescha mo da las fanestras. Artist, album, titel, far ir, avertiments ed errurs vesas ti adina.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Paucs bindels èn spert reglads, blers èn pli precis. Il tun reglà resta uschè sumegliant sco pussaivel.",
- "Wiederholen": "Repeter"
+ "Wiederholen": "Repeter",
+ "Rückgängig": "Revocar",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Revochescha l’ultima midada da «Modifitgar», era nums da datotecas, ordinaturs e cuvert",
+ "Letzte Änderung zurücknehmen": "Revocar l’ultima midada",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Quests albums survegnan enavos lur tags, nums da datotecas, ordinaturs e cuverts precedents. La musica sezza na mida betg.",
+ "Die letzte Änderung wird zurückgenommen …": "L’ultima midada vegn revocada …",
+ "Die letzte Änderung ist zurückgenommen.": "L’ultima midada è revocada.",
+ "Rückgängig gemacht": "Revocà",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "L’album n’è betg pli là nua ch’el era suenter la midada.",
+ "Das Album wurde seither noch einmal geändert.": "L’album è vegnì midà anc ina giada dapi lura.",
+ "Der alte Name ist inzwischen vergeben.": "Il num vegl è occupà en il fratemp."
 }

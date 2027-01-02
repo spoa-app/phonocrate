@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "الضروري فقط",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "ما تلغي تحديده هنا يختفي من النوافذ فقط. الفنان والألبوم والعنوان والتشغيل والتحذيرات والأخطاء تراها دائمًا.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "النطاقات القليلة تُضبط بسرعة، والكثيرة أدق. يبقى الصوت المضبوط كما هو قدر الإمكان.",
- "Wiederholen": "تكرار"
+ "Wiederholen": "تكرار",
+ "Rückgängig": "تراجع",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "يتراجع عن آخر تغيير من «تحرير»، بما في ذلك أسماء الملفات والمجلدات والغلاف",
+ "Letzte Änderung zurücknehmen": "التراجع عن آخر تغيير",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "تستعيد هذه الألبومات وسومها وأسماء ملفاتها ومجلداتها وأغلفتها السابقة. تبقى الموسيقى نفسها دون تغيير.",
+ "Die letzte Änderung wird zurückgenommen …": "جارٍ التراجع عن آخر تغيير …",
+ "Die letzte Änderung ist zurückgenommen.": "تم التراجع عن آخر تغيير.",
+ "Rückgängig gemacht": "تم التراجع",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "لم يعد الألبوم في المكان الذي كان فيه بعد التغيير.",
+ "Das Album wurde seither noch einmal geändert.": "تغيّر الألبوم مرة أخرى منذ ذلك الحين.",
+ "Der alte Name ist inzwischen vergeben.": "الاسم القديم مستخدم الآن."
 }

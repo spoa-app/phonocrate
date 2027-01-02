@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Solo l’indispensabile",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Quello che deselezioni qui sparisce solo dalle finestre. Artista, album, titolo, riproduzione, avvisi ed errori li vedi sempre.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Poche bande si regolano in fretta, molte sono più precise. Il suono regolato resta il più simile possibile.",
- "Wiederholen": "Ripeti"
+ "Wiederholen": "Ripeti",
+ "Rückgängig": "Annulla modifica",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Annulla l’ultima modifica di «Modifica», anche nomi dei file, cartelle e copertina",
+ "Letzte Änderung zurücknehmen": "Annulla l’ultima modifica",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Questi album riprendono i loro tag, nomi dei file, cartelle e copertine precedenti. La musica stessa non cambia.",
+ "Die letzte Änderung wird zurückgenommen …": "Annullamento dell’ultima modifica in corso …",
+ "Die letzte Änderung ist zurückgenommen.": "L’ultima modifica è stata annullata.",
+ "Rückgängig gemacht": "Modifica annullata",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "L’album non si trova più dov’era dopo la modifica.",
+ "Das Album wurde seither noch einmal geändert.": "Da allora l’album è stato modificato di nuovo.",
+ "Der alte Name ist inzwischen vergeben.": "Il vecchio nome nel frattempo è occupato."
 }

@@ -1,4 +1,4 @@
-# PhonoCrate 0.50.0
+# PhonoCrate 0.51.0
 
 Jissejvja CDs tal-awdjo fuq Windows 10 u 11 (64 bit) bħala FLAC, MP3 jew it-tnejn, bit-tags, il-qxur u l-ismijiet tal-fajls li tagħżel int. It-tab **DVD** jagħmel kopji ta' DVDs.
 
@@ -127,6 +127,8 @@ Il-programm iqassam l-albums fl-oqsma **Mużika**, **Klassika**, **Mużika tal-f
 ## Kif teditja t-tags u l-qxur
 
 Agħżel album fil-**Kollezzjoni**, jew diversi b'Ctrl u Shift, u kklikkja **Editja**. Dan jaħdem ukoll bi traċċi waħidhom jekk taqleb fuq għal **Traċċi waħidhom**.
+
+**Annulla l-bidla:** Wara bidla tidher il-buttuna **Annulla l-bidla** isfel. Din iġġib lura t-tags, l-ismijiet tal-fajls, il-folders u l-qxur tal-albums kollha ta’ dik il-bidla, anke jekk kienu ħafna. Dan jaħdem għall-aħħar bidla u sakemm il-programm ikun miftuħ.
 
 **Mingħajr ma tgħaddi mill-kollezzjoni:** Kaxkar folder ta’ album jew il-fajls tiegħu mill-Explorer fuq it-tieqa prinċipali jew fuq il-kollezzjoni. Dan jaħdem ukoll b’albums li għadhom fil-folder tas-CDs ikkupjati. Il-folder irid ikollu l-fajl `cd-info.json`. Jekk il-folder ikun x’imkien ieħor, pereżempju fuq stick, jinbidlu biss it-tags u l-ismijiet tal-fajls, u l-folder iżomm ismu.
 

@@ -1306,5 +1306,15 @@
  "Nur das Nötigste": "Jen to nejnutnější",
  "Was du hier abwählst, verschwindet nur von den Fenstern. Künstler, Album, Titel, Abspielen, Warnungen und Fehler siehst du immer.": "Co tu odškrtneš, zmizí jen z oken. Interpreta, album, název, přehrávání, varování a chyby vidíš vždy.",
  "Wenige Bänder sind schnell eingestellt, viele wirken genauer. Der eingestellte Klang bleibt dabei möglichst gleich.": "Málo pásem nastavíš rychle, mnoho působí přesněji. Nastavený zvuk zůstane co nejpodobnější.",
- "Wiederholen": "Opakování"
+ "Wiederholen": "Opakování",
+ "Rückgängig": "Zpět",
+ "Nimmt die letzte Änderung aus „Bearbeiten“ zurück, auch Dateinamen, Ordner und Cover": "Vrátí poslední změnu z „Upravit“, i názvy souborů, složky a obal",
+ "Letzte Änderung zurücknehmen": "Vrátit poslední změnu",
+ "Diese Alben bekommen ihre vorherigen Tags, Dateinamen, Ordner und Cover zurück. Die Musik selbst bleibt unverändert.": "Tato alba dostanou zpět své předchozí tagy, názvy souborů, složky a obaly. Samotná hudba se nemění.",
+ "Die letzte Änderung wird zurückgenommen …": "Poslední změna se vrací …",
+ "Die letzte Änderung ist zurückgenommen.": "Poslední změna je vrácena.",
+ "Rückgängig gemacht": "Vráceno",
+ "Das Album liegt nicht mehr dort, wo es nach der Änderung war.": "Album už není tam, kde bylo po změně.",
+ "Das Album wurde seither noch einmal geändert.": "Album bylo mezitím znovu změněno.",
+ "Der alte Name ist inzwischen vergeben.": "Starý název je mezitím obsazený."
 }
